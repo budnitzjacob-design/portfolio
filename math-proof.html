@@ -49,6 +49,7 @@
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Ramsey theory</span></summary>
 <a href="#ramsey-44"><span><span class="proof-title">A 44-vertex doubly saturated Ramsey graph<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">Exoo showed in 1998 that a network with these properties exists. His example used 51 points. This one uses 44, seven fewer. We don’t know whether anyone published an example with 44 or fewer points earlier.</small></span></a>
+<a href="#ramsey-order-16"><span><span class="proof-title">How small can a doubly saturated (4,6) graph be?</span><small class="novelty-note">A published example uses 25 points. Earlier theorems rule out every size below 16. This calculation rules out 16 too, leaving 17 through 25. We don’t know who first ruled out 16.</small><small class="record-status">In progress</small></span></a>
 </details>
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Coding theory</span></summary>
@@ -387,11 +388,17 @@
 <img src="images/proof-visuals/isolation-paths.png?v=clear-labels" width="600" height="249" loading="lazy" alt="Paths with five numbered vertices highlight the center, a vertex next to an end, and an end. Reflection covers the other two choices."/>
 <figcaption class="visual-caption">Each component starts as a five-vertex path. The proof tracks these local openings while both players may switch components.</figcaption>
 </figure>
+<figure class="math-visual proof-visual" data-proof="ramsey-order-16" hidden id="ramsey-order-16-visual">
+<button aria-label="Enlarge diagram of the six-point deletion witness" class="window-control visual-expand" data-visual="ramsey-order-16-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>The six points exposed by one deletion</h3>
+<img src="images/proof-visuals/ramsey-order-16.png" width="840" height="300" loading="lazy" alt="The first group has six points and exactly one internal link. The second group has ten points. No links touching the second group are specified."/>
+<figcaption class="visual-caption">Only the links inside the group of six are fixed. Every link touching one of the other ten points is a choice for the calculation.</figcaption>
+</figure>
 <figure class="math-visual proof-visual" data-proof="ramsey-44" hidden id="ramsey-44-visual">
 <button aria-label="Enlarge diagram: Two cyclic layers" class="window-control visual-expand" data-visual="ramsey-44-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
 <h3>Two cyclic layers</h3>
 <img src="images/proof-visuals/ramsey-44.png?v=clear-labels" width="600" height="302" loading="lazy" alt="Two circles with 22 vertices each show all within-layer edges. Red edges show the four cross-layer neighbors of vertex zero."/>
-<figcaption class="visual-caption">The cross-layer differences are 0, 1, 3 and 9. Shift both endpoints modulo 22 to get every other cross-layer edge.</figcaption>
+<figcaption class="visual-caption">The cross-layer differences are 0, 1, 3 and 9. Shift both endpoints modulo 22 to get every other cross-layer edge. <a href="#ramsey-order-16">Related question: the smallest (4,6) graph</a>.</figcaption>
 </figure>
 <figure class="math-visual proof-visual" data-proof="quasigroup-orders" hidden id="quasigroup-orders-visual">
 <button aria-label="Enlarge diagram: Four cells in one constraint" class="window-control visual-expand" data-visual="quasigroup-orders-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
@@ -647,6 +654,18 @@
 <section class="proof" data-pdf="manuscripts/preorder-gamma.pdf" data-source="manuscripts/sources/preorder-gamma.zip" data-title="The Γ-triangle of a preorder counts matroid activities" id="preorder-gamma"></section>
 <section class="proof" data-pdf="manuscripts/preorder-stars.pdf" data-source="manuscripts/sources/preorder-stars.zip" data-title="Two star facets for the transmuted M-triangles of a preorder" id="preorder-stars"></section>
 <section class="proof" data-pdf="manuscripts/hoch-facets.pdf" data-source="manuscripts/sources/hoch-facets.zip" data-title="The four distinguished facets of the dual Hochschild polytope" id="hoch-facets"></section>
+<section class="proof" id="ramsey-order-16" tabindex="-1" data-title="How small can a doubly saturated (4,6) graph be?">
+<h2>How small can a doubly saturated (4,6) graph be?</h2>
+<p><strong>At least 17 points are needed, and 25 suffice.</strong> Przybocki, Mackey, Heule and Subercaseaux built a 25-point example and asked whether a smaller one exists. Earlier theorems together rule out every size below 16. The calculation here rules out 16 as well. The exact minimum and who first excluded 16 remain open here.</p>
+<h3>What the network must do</h3>
+<p>Start with a simple undirected network on at least two points. No four points may all be linked to one another, and no six may all be unlinked from one another. Adding any missing link must create a group of four all linked. Removing any link must create a group of six all unlinked.</p>
+<h3>Why every 16-point example would be found</h3>
+<p>Remove any link and look at the six points that become mutually unlinked. The removed link must have been the only one among those six. Label its endpoints first, the four other members next, and the ten remaining points last. Within each group the labels are interchangeable. The calculation permits every arrangement of links consistent with these observations and the rules of the problem.</p>
+<p>Lean’s standard checker verified a certificate of impossibility for the resulting formula, with 108,209 actions on 54,807 clauses. The download includes the formula, the certificate, the checker and a written proof that every candidate graph would give a satisfying assignment. The graph-to-formula argument has not been formalized in Lean.</p>
+<h3>Where the earlier numbers come from</h3>
+<p>The original paper gives 13 as a lower bound and constructs a graph on 25 points. The degree inequality in Kim and coauthors’ Theorem 2.3 excludes 13 and 14 when combined with the original degree bound. At 15, every point would need six neighbors. A theorem of Surányi allows at most seven such points in this case. The download gives the deductions and sources.</p>
+<div class="links"><a href="manuscripts/sources/ramsey-4-6-order-16.zip" download>Download the certificate and replay instructions</a> · <a href="https://arxiv.org/html/2604.21187v1">Original question, §§3 and 5</a> · <a href="https://par.nsf.gov/servlets/purl/10399748">Degree inequality, proof of Theorem 2.3</a> · <a href="https://doi.org/10.1007/s004930170005">Surányi’s bound, proof of Theorem 6</a></div>
+</section>
 <section class="proof" data-pdf="manuscripts/ramsey-44.pdf" data-source="manuscripts/sources/ramsey-44-verification.zip" data-title="A 44-vertex doubly saturated Ramsey graph" id="ramsey-44"></section>
 <section class="proof" data-pdf="manuscripts/quasigroup-orders.pdf" data-source="manuscripts/sources/quasigroup-orders.zip" data-title="Multiples of maximally nonassociative quasigroup orders" id="quasigroup-orders"></section>
 <section class="proof" data-pdf="manuscripts/shared-subtrees.pdf" data-source="manuscripts/sources/shared-subtrees.zip" data-title="A sharp parsimony bound for trees with shared subtrees" id="shared-subtrees"></section>

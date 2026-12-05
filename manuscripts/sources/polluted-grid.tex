@@ -6,6 +6,8 @@
 \makeatletter
 \patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
 \patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% Shift the abstract upward while keeping the first section in place.
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
 \makeatother
 \usepackage{amssymb}
 \usepackage[hidelinks]{hyperref}
@@ -50,7 +52,7 @@ Bre\v{s}ar, Hed\v{z}et and Henning asked whether their lower bound for the worst
 \setlength{\belowdisplayskip}{1.2\baselineskip}
 \setlength{\abovedisplayshortskip}{1.1\baselineskip}
 \setlength{\belowdisplayshortskip}{1.1\baselineskip}
-\vspace{-3.5\baselineskip}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
 \section{The sharpness question}
 Let $G=P_m\square P_n$ be a rectangular grid, with adjacency by a shared side. Delete a set $A$ of blocked sites and start with a set of active sites, called seeds, in $H=G-A$. In each round, every site with at least two neighbors active in the preceding round becomes active. Active sites remain active. Write $b(H)$ for the least number of seeds that eventually activate every site of $H$.
 

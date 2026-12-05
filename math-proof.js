@@ -283,7 +283,7 @@ function selectProof(revealInIndex = false) {
   if (!paper) reader.before(readerFiles);
   if (paper) {
     const versionedPaper = new URL(paper, location.href);
-    versionedPaper.searchParams.set('v', 'layout-4');
+    versionedPaper.searchParams.set('v', 'illustrated-1');
     $('#original').href = versionedPaper.href;
     openFile(versionedPaper.href);
   } else {

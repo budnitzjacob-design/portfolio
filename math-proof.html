@@ -142,6 +142,7 @@
 <a href="#information-profile-collision"><span><span class="proof-title">Indistinguishable information profiles across locality classes</span><small class="novelty-note">Two regular languages share fixed-length mutual-information profiles even after every tier projection. Only one is strictly local.</small></span></a>
 <a href="#tier-complement-normal-form"><span><span class="proof-title">Complement closure for context-sensitive tier projection</span><small class="novelty-note">One deleting projection and opposite final-suffix tests recognize a tier language and its ordinary complement.</small></span></a>
 <a href="#reset-memory-efficiency"><span><span class="proof-title">Memory efficiency can fall as phonotactic support expands</span><small class="novelty-note">With matched uniform reset automata, a strictly larger word language has less predictive memory and can have arbitrarily lower efficiency.</small></span></a>
+<a href="#weak-determinism-direction"><span><span class="proof-title">Two definitions of weak determinism disagree on bidirectional spreading</span><small class="novelty-note">For each input letter, the printed bimachine condition forces a single look direction. Directional spreading gives a separation that survives reassignment of output origins. Priority remains unresolved.</small></span></a>
 <a href="#tier-sample-exponent"><span><span class="proof-title">The alphabet exponent of multitier learning</span><small class="novelty-note">The worst-case number of positive examples grows at exponential base two with alphabet size. Lean verifies the finite bounds for Yi’s rate question. Priority for the construction remains unresolved.</small></span></a>
 <a href="#single-tier-sample-bounds"><span><span class="proof-title">Sharp sample bounds for single-tier languages</span><small class="novelty-note">For one unknown tier, the sharp worst-case sample orders are qᵏ words and kqᵏ total letters. Lean verifies the finite bounds. Priority remains unresolved.</small></span></a>
 </details>
@@ -468,6 +469,12 @@
 <img src="images/proof-visuals/reset-memory-efficiency.png" width="600" height="251" loading="lazy" alt="Chart shows exact efficiency one for the strictly local source and a falling upper bound from one third at alphabet size four for the source with greater support."/>
 <figcaption class="visual-caption">At each even alphabet size, the two sources have two predictive states and the same mean word length. The descending curve is an upper bound.</figcaption>
 </figure>
+<figure class="math-visual proof-visual" data-proof="weak-determinism-direction" hidden id="weak-determinism-direction-visual">
+<button aria-label="Enlarge diagram: The faithful cell in bidirectional spreading" class="window-control visual-expand" data-visual="weak-determinism-direction-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>The faithful cell in bidirectional spreading</h3>
+<img src="images/proof-visuals/weak-determinism-direction.png" width="600" height="223" loading="lazy" alt="Maasai vowel table with four entries. The vowel is unchanged with no trigger on either side and raised when there is a trigger on either side."/>
+<figcaption class="visual-caption">For the published nonlow vowel, the condition must license the unchanged output even though its row and column both vary.</figcaption>
+</figure>
 <figure class="math-visual proof-visual" data-proof="finite-delicate" hidden id="finite-delicate-visual">
 <button aria-label="Enlarge diagram: Eight flips of the first block" class="window-control visual-expand" data-visual="finite-delicate-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
 <h3>Eight flips of the first block</h3>
@@ -543,6 +550,7 @@
 <section class="proof" data-pdf="manuscripts/information-profile-collision.pdf" data-source="manuscripts/sources/information-profile-collision-verification.zip" data-title="Indistinguishable information profiles across locality classes" id="information-profile-collision"></section>
 <section class="proof" data-pdf="manuscripts/tier-complement-normal-form.pdf" data-source="manuscripts/sources/tier-complement-normal-form-verification.zip" data-title="Complement closure for context-sensitive tier projection" id="tier-complement-normal-form"></section>
 <section class="proof" data-pdf="manuscripts/reset-memory-efficiency.pdf" data-source="manuscripts/sources/reset-memory-efficiency-verification.zip" data-title="Memory efficiency can fall as phonotactic support expands" id="reset-memory-efficiency"></section>
+<section class="proof" data-pdf="manuscripts/weak-determinism-direction.pdf" data-source="manuscripts/sources/weak-determinism-direction-verification.zip" data-title="Two definitions of weak determinism disagree on bidirectional spreading" id="weak-determinism-direction"></section>
 <section class="proof" data-pdf="manuscripts/tier-sample-exponent.pdf" data-source="manuscripts/sources/tier-sample-exponent-verification.zip" data-title="The alphabet exponent of multitier learning" id="tier-sample-exponent"></section>
 <section class="proof" data-pdf="manuscripts/single-tier-sample-bounds.pdf" data-source="manuscripts/sources/single-tier-sample-bounds-verification.zip" data-title="Sharp sample bounds for single-tier languages" id="single-tier-sample-bounds"></section>
 <section class="proof" id="injective-edge-lists" tabindex="-1">

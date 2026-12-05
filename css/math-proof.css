@@ -44,7 +44,17 @@ a:focus-visible, button:focus-visible, select:focus-visible, #pages:focus-visibl
 .palette { border: 2px solid; border-color: #534f44 #fffdf2 #fffdf2 #534f44; box-shadow: inset 0 0 0 1px var(--shadow); }
 .tab, .select-menu a { display: flex; align-items: center; padding: 8px 10px; }
 .tab { font-size: 14px; font-weight: bold; border-bottom: 1px solid #504e43; box-shadow: inset 0 1px white; }
-.tab:not(:first-child) { border-top: 1px solid #827f70; }
+.select-menu details + details .tab { border-top: 1px solid #827f70; }
+.select-menu summary { list-style: none; cursor: pointer; }
+.select-menu summary::-webkit-details-marker { display: none; }
+.select-menu summary::after {
+  content: ""; flex: none; margin-left: auto;
+  width: 0; height: 0;
+  border-block: 4px solid transparent;
+  border-left: 5px solid #244c76;
+}
+.select-menu details[open] summary::after { transform: rotate(90deg); }
+.select-menu summary:focus-visible { outline: 2px dotted currentColor; outline-offset: -3px; }
 .select-menu a {
   gap: 9px;
   border-top: 1px solid white;
@@ -59,6 +69,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, #pages:focus-visibl
 }
 .select-menu a > span { flex: 1; min-width: 0; }
 .proof-title { display: flex; align-items: center; }
+.record-status { display: block; margin-top: 3px; font-size: 11px; }
 .novelty-note { display: block; margin-top: 3px; font-size: 12px; font-weight: normal; line-height: 1.35; color: #444842; }
 .select-menu a:not([aria-current]) .novelty-note,
 .novelty-note[hidden] { display: none; }
@@ -155,8 +166,6 @@ footer a { flex: none; }
   .desktop { padding: 14px 5px 5px; }
   .content { padding: 8px; }
   .panes { grid-template-columns: minmax(0,1fr); gap: 10px; }
-  .select-menu { display: grid; grid-template-columns: 1fr 1fr; }
-  .tab { grid-column: 1/-1; }
   .select-menu a { font-size: 12px; padding: 6px; }
   .select-menu a::before { flex-basis: 11px; height: 11px; }
   .sidebar { gap: 7px; }

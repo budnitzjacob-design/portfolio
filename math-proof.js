@@ -1,6 +1,7 @@
 const $ = selector => document.querySelector(selector);
 const menu = $('.select-menu');
 const choices = [...menu.querySelectorAll('a')];
+const defaultChoice = menu.querySelector('details[open] a');
 const reader = $('#reader');
 const pages = $('#pages');
 const zoomPreset = $('#zoom-preset');
@@ -115,7 +116,8 @@ async function openFile(url) {
 }
 function selectProof() {
   const hash = location.hash === '#in-progress' ? '#dissonant-canon' : location.hash;
-  const selected = choices.find(link => link.hash === hash) ?? choices[0];
+  const selected = choices.find(link => link.hash === hash) ?? defaultChoice;
+  selected.closest('details').open = true;
   const selectedRecord = $(selected.hash);
   if (selectedRecord === record) return;
   requestAnimationFrame(() => window.scrollTo({top: 0, behavior: 'instant'}));
@@ -242,18 +244,22 @@ new ResizeObserver(() => {
 }).observe(pages);
 menu.addEventListener('keydown', event => {
   const direction = {ArrowDown: 1, ArrowUp: -1}[event.key];
-  const index = choices.indexOf(event.target);
-  if (!direction || index < 0) return;
+  if (!direction) return;
+  const visible = [...menu.querySelectorAll('summary, details[open] a')];
+  const index = visible.indexOf(event.target);
+  if (index < 0) return;
   event.preventDefault();
-  choices[(index + direction + choices.length) % choices.length].focus();
+  visible[(index + direction + visible.length) % visible.length].focus();
 });
-let group;
-for (const item of menu.children) {
-  if (item.matches('h2')) {
-    group = document.createElement('optgroup');
-    group.label = item.textContent;
-    picker.append(group);
-  } else group.append(new Option(item.querySelector('.proof-title')?.textContent || item.textContent, item.hash));
+for (const subfield of menu.querySelectorAll('details')) {
+  const group = document.createElement('optgroup');
+  group.label = subfield.querySelector('.subfield-name').textContent;
+  for (const link of subfield.querySelectorAll('a')) {
+    const title = link.querySelector('.proof-title')?.textContent || link.textContent;
+    const status = link.querySelector('.record-status')?.textContent;
+    group.append(new Option(status ? `${title} (${status})` : title, link.hash));
+  }
+  picker.append(group);
 }
 $('.compact-index').hidden = false;
 picker.addEventListener('change', () => { location.hash = picker.value; });

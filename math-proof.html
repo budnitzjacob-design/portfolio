@@ -102,6 +102,7 @@
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Graph domination and isolation</span></summary>
 <a data-default-proof href="#proof-2"><span><span class="proof-title">Deleting one leaf separates every domination mode</span><small class="novelty-note">Goyal already showed that removing a leaf from a tree can shift the most common size of a covering set down by two. This example gives a Lean-checked drop of at least three, even allowing ties. A separate manuscript argues that drops can be arbitrarily large. An earlier proof of the bound used to locate the peaks may exist.</small></span></a>
+<a href="#leaf-counts"><span><span class="proof-title">Leaf counts and game domination</span><small class="novelty-note">Count the leaves at each support vertex to find the shortest possible game for either starting player. Joining the supports in a clique attains both bounds. Earlier work covered a uniform minimum leaf count. Priority for the full formula is unresolved.</small></span></a>
 <a href="#loose-parity"><span><span class="proof-title">Total domination games on loose paths, cycles and middle graphs<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">This settles several cases of a conjecture about how long a two-player covering game lasts. For example, on an odd chain of overlapping groups with at least four points per group, play lasts exactly one move more than the number of groups when the player trying to prolong the game starts. For groups of three, the corresponding odd-chain case remains open. An earlier proof of the settled cases may exist.</small></span></a>
 <a href="#uniform-threshold"><span><span class="proof-title">Five moves in a uniform hypergraph<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">An earlier example forced a long game with 51 points in each group. This does it with just 16 points per group and works for every larger group size, whichever player starts. We don’t know whether an earlier example reached 16.</small></span></a>
 <a href="#isolation-packing"><span><span class="proof-title">A packing bound for total isolation at minimum degree four<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">This proves a case of the two-thirds conjecture. If every point has at least four neighbors, the first player can finish the game in at most two moves per three points. The proof also bounds a second game. An earlier proof may exist.</small></span></a>
@@ -247,6 +248,12 @@
 <h3>Which facets can meet?</h3>
 <img src="images/proof-visuals/hoch-facets.png" width="720" loading="lazy" alt="Four-by-four matrix with dots on and above its diagonal. Three separate paths join L2 to D1 through U2, L3 to D2 through U3, and L4 to D3 through U4."/>
 <figcaption class="visual-caption">In dimension four, each dot or line identifies two facets that are disjoint. Every set avoiding all these pairs meets. Marking the four L facets gives the face count predicted by the corolla poset.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="leaf-counts" hidden id="leaf-counts-visual">
+<button aria-label="Enlarge the four leaf groups" class="window-control visual-expand" data-visual="leaf-counts-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Four leaf groups force seven or eight moves</h3>
+<img src="images/proof-visuals/leaf-counts.png" width="1000" loading="lazy" alt="Four stars have two, three, four and five leaves. Their respective weights are one half, one quarter, one eighth and one sixteenth."/>
+<figcaption class="visual-caption">The weights add to 15/16. When these four centers dominate the graph, play lasts seven moves if Dominator starts and eight if Staller starts.</figcaption>
 </figure>
 <figure class="math-visual proof-visual" data-proof="loose-parity" hidden id="loose-parity-visual">
 <button aria-label="Enlarge the middle graph move" class="window-control visual-expand" data-visual="loose-parity-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
@@ -976,6 +983,7 @@
 <div class="links"><a href="https://ajc.maths.uq.edu.au/pdf/96/ajc_v96_p287-303.pdf#page=13">Conjecture 4.5 in the original paper</a></div>
 </section>
 <section class="proof" data-pdf="manuscripts/sink-attachments.pdf" data-source="manuscripts/sources/sink-attachments-verification.zip" data-title="Real zeros of line-graph sink polynomials" id="sink-roots"></section>
+<section class="proof" data-pdf="manuscripts/leaf-counts.pdf" data-source="manuscripts/sources/leaf-counts.zip" data-title="Leaf counts and game domination" id="leaf-counts"></section>
 <section class="proof" data-pdf="manuscripts/loose-parity.pdf" data-source="manuscripts/sources/loose-parity.zip" data-title="Total domination games on loose paths, cycles and middle graphs" id="loose-parity"></section>
 <section class="proof" data-pdf="manuscripts/uniform-threshold.pdf" data-source="manuscripts/sources/uniform-threshold.zip" data-title="Five moves in a uniform hypergraph" id="uniform-threshold"></section>
 <section class="proof" data-pdf="manuscripts/isolation-packing.pdf" data-source="manuscripts/sources/isolation-packing.zip" data-title="A packing bound for total isolation at minimum degree four" id="isolation-packing"></section>

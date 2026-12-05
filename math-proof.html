@@ -129,6 +129,7 @@
 </details>
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Mathematical linguistics</span></summary>
+<a href="#bpe-vocabulary"><span><span class="proof-title">How many initial token types can make greedy compression fail?</span><small class="novelty-note">With a budget of k merges, a starting vocabulary of order k to the three-quarters power is necessary and sufficient for the inverse-square-root loss. The paper constructs the upper examples and credits Xiaoyu He for the lower bounds. Lean verifies construction lemmas and a 55-step example. Priority for the upper construction is provisional.</small></span></a>
 <a href="#bpe-square-root"><span><span class="proof-title">How much compression can greedy BPE lose when tokens share a spelling?</span><small class="novelty-note">Xiaoyu He proved the inverse-square-root bound on November 26, 2026. This note verifies the construction and counting lemmas in Lean. The paper identifies the steps proved in writing.</small></span></a>
 <a href="#bpe-ambiguity"><span><span class="proof-title">Can ambiguous token spellings break the BPE compression guarantee?</span><small class="novelty-note">Four greedy merges save 132 tokens where four alternatives save 288. This is a small Lean verification example for the failure established earlier by Xiaoyu He.</small></span></a>
 <a href="#marginal-tokenisation"><span><span class="proof-title">A rotation bound for marginal unigram tokenisation</span><small class="novelty-note">This is a partial proof about how hard it is to choose a vocabulary that breaks text into pieces. Lean checked supporting steps. The argument for the full result and the search for earlier proofs are still under review.</small><small class="record-status">In progress</small></span></a>
@@ -385,6 +386,12 @@
 <img src="images/proof-visuals/hk-transfer.png?v=clear-labels" width="600" height="284" loading="lazy" alt="The segment from w_i minus e outside the ball to w_i inside crosses the boundary at u_i. A support line passes through u_i."/>
 <figcaption class="visual-caption">A schematic two-dimensional section shows one segment crossing the radius-r boundary at uᵢ = wᵢ − tᵢe with 0 &lt; tᵢ &lt; 1. The line represents the supporting hyperplane fᵢ(x) = r. Since fᵢ(e) &lt; 0, each uᵢ − ae with a &gt; 0 lies outside the ball.</figcaption>
 </figure>
+<figure class="math-visual proof-visual" data-proof="bpe-vocabulary" hidden id="bpe-vocabulary-visual">
+<button aria-label="Enlarge diagram" class="window-control visual-expand" data-visual="bpe-vocabulary-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>How four group names distinguish seven transitions</h3>
+<img src="images/proof-visuals/bpe-vocabulary.png" width="920" height="217" loading="lazy" alt="Eight levels alternate even and odd group names. Each ordered pair of adjacent groups appears once."/>
+<figcaption class="visual-caption">A pair of neighboring group names identifies a level. The alternating choices u and v identify the row. Together they let a small starting vocabulary distinguish many adjacent pairs.</figcaption>
+</figure>
 <figure class="math-visual proof-visual" data-proof="bpe-square-root" hidden id="bpe-square-root-visual">
 <button aria-label="Enlarge diagram" class="window-control visual-expand" data-visual="bpe-square-root-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
 <h3>Different pairs produce the same token spelling</h3>
@@ -564,6 +571,7 @@
 <section class="proof" data-pdf="manuscripts/hk-transfer.pdf" data-source="manuscripts/sources/hk-transfer.zip" data-title="One period suffices for the five-agent escape criterion" id="hk-transfer"></section>
 <section class="proof" data-pdf="manuscripts/hk-facets.pdf" data-source="manuscripts/sources/hk-facets.zip" data-title="All periods for a rhombic dodecahedral confidence ball" id="hk-facets"></section>
 <section class="proof" data-pdf="manuscripts/hk-switch.pdf" data-source="manuscripts/sources/hk-switch.zip" data-title="A five-agent opinion cycle with three confidence neighborhoods" id="hk-switch"></section>
+<section class="proof" data-pdf="manuscripts/bpe-vocabulary.pdf" data-source="manuscripts/sources/bpe-vocabulary.zip" data-title="How many initial token types can make greedy compression fail?" id="bpe-vocabulary"></section>
 <section class="proof" data-pdf="manuscripts/bpe-square-root.pdf" data-source="manuscripts/sources/bpe-square-root.zip" data-title="How much compression can greedy BPE lose when tokens share a spelling?" id="bpe-square-root"></section>
 <section class="proof" data-pdf="manuscripts/bpe-ambiguity.pdf" data-source="manuscripts/sources/bpe-ambiguity.zip" data-title="Can ambiguous token spellings break the BPE compression guarantee?" id="bpe-ambiguity"></section>
 <section class="proof" data-pdf="manuscripts/marginal-tokenisation.pdf" data-source="manuscripts/sources/marginal-tokenisation.zip" data-title="A rotation bound for marginal unigram tokenisation" id="marginal-tokenisation"></section>

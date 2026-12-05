@@ -67,6 +67,15 @@
 <a href="#total-isolation"><span><span class="proof-title">The total isolation game</span><small class="record-status">In progress</small></span></a>
 </details>
 <details>
+<summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Graph coloring</span></summary>
+<a href="#injective-edge-lists"><span><span class="proof-title">A double star with no injective coloring from two-element lists</span><small class="record-status">Research note</small></span></a>
+<a href="#injective-edge-five"><span><span class="proof-title">Five injective edge colors for subcubic bipartite graphs</span><small class="record-status">Bounded search</small></span></a>
+</details>
+<details>
+<summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Graph distances</span></summary>
+<a href="#edge-wiener-dumbbells"><span><span class="proof-title">Small-order exceptions to the edge-Wiener dumbbell conjecture</span><small class="record-status">Research note</small></span></a>
+</details>
+<details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Graph polynomials</span></summary>
 <a href="#sink-roots"><span><span class="proof-title">Real zeros of line-graph sink polynomials<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">Possible first for two families. Both extend known examples.</small><small class="record-status">In progress</small></span></a>
 </details>
@@ -125,6 +134,27 @@
 <section class="proof" data-pdf="manuscripts/hao-31.pdf" data-source="manuscripts/sources/hao-31-verification.zip" data-title="Recognizing the first eligible stress" id="hao-31"></section>
 <section class="proof" data-pdf="manuscripts/output-tiers.pdf" data-source="manuscripts/sources/output-tiers-verification.zip" data-title="Intersection fails for output-local tiers" id="output-tier-closure"></section>
 <section class="proof" data-pdf="manuscripts/piecewise-output-tiers.pdf" data-source="manuscripts/sources/piecewise-output-tiers-verification.zip" data-title="Piecewise testability on an output-local tier" id="piecewise-output-tiers"></section>
+<section class="proof" id="injective-edge-lists" tabindex="-1">
+<h2>A double star with no injective coloring from two-element lists</h2>
+<div class="status">Research note</div>
+<p>Ferdjallah, Kerdjoudj and Raspaud ask whether the list-injective and ordinary injective edge chromatic indices always agree. Join two centers by an edge and attach three leaves to each center. In the conflict graph of Cardoso and coauthors, the leaf edges form <i>K</i><sub>3,3</sub> and the center edge is isolated. There are four injective edge colorings with the fixed palette {1, 2}.</p>
+<p>Give the three leaf edges at each center the lists {1, 2}, {1, 3} and {2, 3}, and give the center edge {1, 2}. Each side must use at least two colors, and the sides must use disjoint colors. Erdős, Rubin and Taylor give this list obstruction for <i>K</i><sub>3,3</sub>. A direct replay checked all 128 assignments and found zero admissible colorings.</p>
+<div class="links"><a href="https://arxiv.org/pdf/1907.09838#page=23">Original question</a> · <a href="https://arxiv.org/pdf/1510.02626#page=10">Conflict graph, Lemma 4.10</a> · <a href="https://www.renyi.hu/~p_erdos/1980-07.pdf#page=2">List obstruction, p. 126</a> · <a href="manuscripts/sources/three-graph-pilots.zip">Checker and data</a></div>
+</section>
+<section class="proof" id="injective-edge-five" tabindex="-1">
+<h2>Five injective edge colors for subcubic bipartite graphs</h2>
+<div class="status">Bounded search</div>
+<p>Conjecture 8.2 of Ferdjallah, Kerdjoudj and Raspaud asks whether five colors suffice for every subcubic bipartite graph. Every one of the 73 color-class-preserving generator outputs for connected cubic bipartite graphs of orders 6–16 has an explicit injective edge coloring with at most five colors. The library may include duplicates under exchange of the two color classes.</p>
+<p>Every edge in the library can serve as the deleted edge when joining blocks in a ring with a common five-color palette. Of 1,626 marked edges, 1,621 satisfy the stronger condition that the marked color is absent from all four incident neighbors. Both orientations of the remaining five satisfy a one-sided condition, and explicit rings passed direct coloring checks. The general conjecture remains open.</p>
+<div class="links"><a href="https://arxiv.org/pdf/1907.09838#page=22">Original conjecture</a> · <a href="manuscripts/sources/three-graph-pilots.zip">Checker and certificates</a></div>
+</section>
+<section class="proof" id="edge-wiener-dumbbells" tabindex="-1">
+<h2>Small-order exceptions to the edge-Wiener dumbbell conjecture</h2>
+<div class="status">Research note</div>
+<p>The literal all-orders reading of Knor, Škrekovski and Tepeh’s Conjecture 69 fails at orders 3 and 7. The triangle has line-graph Wiener index 3, while the three-vertex path has index 1. The order-three comparison follows from Proposition 1 of Dankelmann and coauthors. At order 7, the complete graph has index 315 and every dumbbell checked has index at most 175, including the convention allowing two nonempty cliques joined directly by a single edge.</p>
+<p>The order-seven check enumerates all unordered pairs of positive clique sizes and the corresponding connecting path. It compares distances computed in the line graph with distances computed from edge endpoints. The large-order extremal problem remains open in this record.</p>
+<div class="links"><a href="https://arxiv.org/pdf/2303.11405#page=26">Original conjecture</a> · <a href="https://doi.org/10.1016/j.disc.2008.09.040">Proposition 1</a> · <a href="manuscripts/sources/three-graph-pilots.zip">Checker and data</a></div>
+</section>
 <section class="proof" id="domineering-four" tabindex="-1">
 <h2>A Domineering position of value ∗4</h2>
 <div class="status">Bounded search</div>

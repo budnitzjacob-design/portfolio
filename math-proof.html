@@ -137,6 +137,7 @@
 <a href="#boundary-cut-information"><span><span class="proof-title">An exact finite information test for boundary-sensitive strict locality</span><small class="novelty-note">Variable-length word flanks detect boundary-sensitive strict locality from finitely many cuts of a DFA language.</small></span></a>
 <a href="#information-profile-collision"><span><span class="proof-title">Indistinguishable information profiles across locality classes</span><small class="novelty-note">Two regular languages share fixed-length mutual-information profiles even after every tier projection. Only one is strictly local.</small></span></a>
 <a href="#tier-complement-normal-form"><span><span class="proof-title">Complement closure for context-sensitive tier projection</span><small class="novelty-note">One deleting projection and opposite final-suffix tests recognize a tier language and its ordinary complement.</small></span></a>
+<a href="#reset-memory-efficiency"><span><span class="proof-title">Memory efficiency can fall as phonotactic support expands</span><small class="novelty-note">With matched uniform reset automata, a strictly larger word language has less predictive memory and can have arbitrarily lower efficiency.</small></span></a>
 <a href="#tier-sample-exponent"><span><span class="proof-title">The alphabet exponent of multitier learning</span><small class="novelty-note">The worst-case number of positive examples grows at exponential base two with alphabet size. Lean verifies the finite bounds for Yi’s rate question. Priority for the construction remains unresolved.</small></span></a>
 <a href="#single-tier-sample-bounds"><span><span class="proof-title">Sharp sample bounds for single-tier languages</span><small class="novelty-note">For one unknown tier, the sharp worst-case sample orders are qᵏ words and kqᵏ total letters. Lean verifies the finite bounds. Priority remains unresolved.</small></span></a>
 </details>
@@ -445,6 +446,12 @@
 <img src="images/proof-visuals/tier-complement-normal-form.png" width="600" height="205" loading="lazy" alt="The original tier is a b a a b. The modified tier is a b a, with b a highlighted as the first illegal factor. Later letters are suppressed."/>
 <figcaption class="visual-caption">In the published input-only example the tier language is one or more a letters followed by one b. The frozen suffix ba preserves the evidence for rejection.</figcaption>
 </figure>
+<figure class="math-visual proof-visual" data-proof="reset-memory-efficiency" hidden id="reset-memory-efficiency-visual">
+<button aria-label="Enlarge diagram: Efficiency falls under matched reset sampling" class="window-control visual-expand" data-visual="reset-memory-efficiency-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Efficiency falls under matched reset sampling</h3>
+<img src="images/proof-visuals/reset-memory-efficiency.png" width="600" height="251" loading="lazy" alt="Chart shows exact efficiency one for the strictly local source and a falling upper bound from one third at alphabet size four for the source with greater support."/>
+<figcaption class="visual-caption">At each even alphabet size, the two sources have two predictive states and the same mean word length. The descending curve is an upper bound.</figcaption>
+</figure>
 <figure class="math-visual proof-visual" data-proof="finite-delicate" hidden id="finite-delicate-visual">
 <button aria-label="Enlarge diagram: Eight flips of the first block" class="window-control visual-expand" data-visual="finite-delicate-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
 <h3>Eight flips of the first block</h3>
@@ -518,6 +525,7 @@
 <section class="proof" data-pdf="manuscripts/boundary-cut-information.pdf" data-source="manuscripts/sources/boundary-cut-information-verification.zip" data-title="An exact finite information test for boundary-sensitive strict locality" id="boundary-cut-information"></section>
 <section class="proof" data-pdf="manuscripts/information-profile-collision.pdf" data-source="manuscripts/sources/information-profile-collision-verification.zip" data-title="Indistinguishable information profiles across locality classes" id="information-profile-collision"></section>
 <section class="proof" data-pdf="manuscripts/tier-complement-normal-form.pdf" data-source="manuscripts/sources/tier-complement-normal-form-verification.zip" data-title="Complement closure for context-sensitive tier projection" id="tier-complement-normal-form"></section>
+<section class="proof" data-pdf="manuscripts/reset-memory-efficiency.pdf" data-source="manuscripts/sources/reset-memory-efficiency-verification.zip" data-title="Memory efficiency can fall as phonotactic support expands" id="reset-memory-efficiency"></section>
 <section class="proof" data-pdf="manuscripts/tier-sample-exponent.pdf" data-source="manuscripts/sources/tier-sample-exponent-verification.zip" data-title="The alphabet exponent of multitier learning" id="tier-sample-exponent"></section>
 <section class="proof" data-pdf="manuscripts/single-tier-sample-bounds.pdf" data-source="manuscripts/sources/single-tier-sample-bounds-verification.zip" data-title="Sharp sample bounds for single-tier languages" id="single-tier-sample-bounds"></section>
 <section class="proof" id="injective-edge-lists" tabindex="-1">

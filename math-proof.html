@@ -6,7 +6,7 @@
 <title>Mathematics — Jacob Budnitz</title>
 <meta content="A record of mathematical proofs by Jacob Budnitz, with manuscripts and verification files." name="description"/>
 <link href="https://jacobbudnitz.com/math-proof.html" rel="canonical"/><link href="images/favicon.ico" rel="icon"/>
-<link href="css/math-proof.css?v=collapsed-index" rel="stylesheet"/>
+<link href="css/math-proof.css?v=sidebar-figures" rel="stylesheet"/>
 </head>
 <body>
 <main class="desktop">
@@ -114,6 +114,150 @@
 <canvas aria-label="Seven by seven percolation grid; click to enlarge" height="98" id="grid" role="img" tabindex="0" width="98"></canvas>
 <div><output id="round"></output><button id="step" type="button">Next round</button></div>
 </fieldset><div aria-label="Interactive example of the two endpoint choices in a three-edge uniform linear hyperpath" class="math-visual" hidden="" id="endpoint-visual"><button aria-label="Enlarge endpoint choices diagram" class="window-control visual-expand" data-visual="endpoint-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button><h3>Endpoint choices</h3><p>For three edges of size 3, choose one vertex from the left free end and one from the right. Each end has two choices, giving four strong independent sets.</p><div aria-label="Three edges: a b c, c d e, and e f g. The selected endpoint vertices are highlighted." class="hyperpath-edges" role="img" tabindex="0"><div class="hyperedge"><strong>E₁</strong><span class="vertex" data-vertex="a">a</span><span class="vertex" data-vertex="b">b</span><span class="vertex shared">c</span></div><div class="hyperedge"><strong>E₂</strong><span class="vertex shared">c</span><span class="vertex">d</span><span class="vertex shared">e</span></div><div class="hyperedge"><strong>E₃</strong><span class="vertex shared">e</span><span class="vertex" data-vertex="f">f</span><span class="vertex" data-vertex="g">g</span></div></div><div class="endpoint-controls"><fieldset><legend>Left choice</legend><button aria-pressed="true" data-choice="a" data-end="left" type="button">a</button><button aria-pressed="false" data-choice="b" data-end="left" type="button">b</button></fieldset><fieldset><legend>Right choice</legend><button aria-pressed="true" data-choice="f" data-end="right" type="button">f</button><button aria-pressed="false" data-choice="g" data-end="right" type="button">g</button></fieldset><output aria-live="polite" id="endpoint-result">Selected set: {a, f} · choice 1 of 4</output></div><p class="visual-caption">The shared vertices c and e join adjacent edges. The highlighted vertices meet each edge at most once.</p></div>
+<figure class="math-visual proof-visual" data-proof="proof-2" hidden id="proof-2-visual">
+<button aria-label="Enlarge diagram: Tree at the center" class="window-control visual-expand" data-visual="proof-2-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Tree at the center</h3>
+<img src="images/proof-visuals/proof-2.png" width="600" height="312" loading="lazy" alt="A central vertex w has two direct leaves, a repeated broom w–a–b with k tips and a repeated path w–u–z."/>
+<figcaption class="visual-caption">Delete v and keep the other direct leaf. Each of the N two-edge paths contributes the same factor to both domination polynomials.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="proof-5" hidden id="proof-5-visual">
+<button aria-label="Enlarge diagram: Why each square is negative" class="window-control visual-expand" data-visual="proof-5-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Why each square is negative</h3>
+<img src="images/proof-visuals/proof-5.png" width="600" height="278" loading="lazy" alt="The unit square in coordinates one and two has three positive edges and one negative edge."/>
+<figcaption class="visual-caption">In the plane quadrangulation every edge appears on two face sides. Its two signs cancel, so the number of negative faces is even.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="product-bounds" hidden id="product-bounds-visual">
+<button aria-label="Enlarge diagram: The two graph constructions" class="window-control visual-expand" data-visual="product-bounds-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>The two graph constructions</h3>
+<img src="images/proof-visuals/product-bounds.png" width="600" height="280" loading="lazy" alt="Left is K4 joined to a five-cycle at vertex 0. Right is the eight-vertex graph H, a triangle with edge 1–3 and four leaves."/>
+<figcaption class="visual-caption">The first construction squares the same factor. The second takes the direct product of the displayed H with a three-vertex path.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="torus-two-holes" hidden id="torus-two-holes-visual">
+<button aria-label="Enlarge diagram: The intact rectangle" class="window-control visual-expand" data-visual="torus-two-holes-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>The intact rectangle</h3>
+<img src="images/proof-visuals/torus-two-holes.png" width="600" height="295" loading="lazy" alt="An unwrapped five-by-seven torus has holes in the top row and left column. The other four-by-six cells form a rectangle."/>
+<figcaption class="visual-caption">Fill the green rectangle first. Then activate the surviving sites on the excluded row and column, saving their intersection for last.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="torus-best-placement" hidden id="torus-best-placement-visual">
+<button aria-label="Enlarge diagram: A band around the shorter cycle" class="window-control visual-expand" data-visual="torus-best-placement-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>A band around the shorter cycle</h3>
+<img src="images/proof-visuals/torus-best-placement.png" width="600" height="306" loading="lazy" alt="Four full columns of a five-by-nine toroidal grid are shaded, marking twenty sites."/>
+<figcaption class="visual-caption">The green band wraps in the five-row direction. A prefix of its activation order gives a best placement with exactly 19 surviving sites.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="three-hole-torus" hidden id="three-hole-torus-visual">
+<button aria-label="Enlarge diagram: Three holes can raise the minimum" class="window-control visual-expand" data-visual="three-hole-torus-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Three holes can raise the minimum</h3>
+<img src="images/proof-visuals/three-hole-torus.png" width="600" height="290" loading="lazy" alt="Deleting the diagonal of the three-by-three torus leaves a cycle on six vertices."/>
+<figcaption class="visual-caption">The six-cycle needs three seeds at threshold two. The intact torus needs two.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="triangular-cylinder" hidden id="triangular-cylinder-visual">
+<button aria-label="Enlarge diagram: Alternating seeds on the cylinder" class="window-control visual-expand" data-visual="triangular-cylinder-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Alternating seeds on the cylinder</h3>
+<img src="images/proof-visuals/triangular-cylinder.png" width="600" height="266" loading="lazy" alt="Four triangle layers joined at corresponding vertices. Seeds alternate between colors zero and one, with an extra color-two seed in each end layer."/>
+<figcaption class="visual-caption">Every triangle needs a seed, and each end needs two. The alternating pattern lets activation proceed from the first triangle to the last.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="strong-product-thresholds" hidden id="strong-product-thresholds-visual">
+<button aria-label="Enlarge diagram: How the seed set doubles" class="window-control visual-expand" data-visual="strong-product-thresholds-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>How the seed set doubles</h3>
+<img src="images/proof-visuals/strong-product-thresholds.png" width="600" height="242" loading="lazy" alt="Three layers of a strong cube. Layers zero and one carry identical three-seed patterns. Layer two has just its center seeded."/>
+<figcaption class="visual-caption">The example builds S₃ from two copies of S₂ and one center seed. In general the recursion sends 2ᵈ − 1 seeds to 2ᵈ⁺¹ − 1.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="strong-four-factors" hidden id="strong-four-factors-visual">
+<button aria-label="Enlarge diagram: 15 seeds in the 81-cell box" class="window-control visual-expand" data-visual="strong-four-factors-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>15 seeds in the 81-cell box</h3>
+<img src="images/proof-visuals/strong-four-factors.png" width="600" height="335" loading="lazy" alt="Nine three-by-three blocks show all four-coordinate cells. Green zeroes are the fifteen seeds. Other numbers are the synchronous activation rounds."/>
+<figcaption class="visual-caption">Within each block, c increases down the rows and d across the columns. All 81 cells activate by round 14.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="five-subtrees" hidden id="five-subtrees-visual">
+<button aria-label="Enlarge diagram: The two rival resolutions" class="window-control visual-expand" data-visual="five-subtrees-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>The two rival resolutions</h3>
+<img src="images/proof-visuals/five-subtrees.png" width="600" height="460" loading="lazy" alt="Three five-leaf skeletons show ab and de, ac and be, then ad and be as the paired branches."/>
+<figcaption class="visual-caption">With no shared cherry, the rival either changes the middle leaf or keeps it. Each letter stands for the same rooted subtree in every row.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="shared-subtrees" hidden id="shared-subtrees-visual">
+<button aria-label="Enlarge diagram: What stays shared" class="window-control visual-expand" data-visual="shared-subtrees-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>What stays shared</h3>
+<img src="images/proof-visuals/shared-subtrees.png" width="600" height="300" loading="lazy" alt="Two quartet skeletons connect the same subtrees A through D using splits AB|CD and AC|BD."/>
+<figcaption class="visual-caption">Only the connecting tree changes. The theorem sums the excess above two leaves over the shared subtrees, with arbitrary connecting trees.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="nonchalant" hidden id="nonchalant-visual">
+<button aria-label="Enlarge diagram: Five insertions, then a stop" class="window-control visual-expand" data-visual="nonchalant-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Five insertions, then a stop</h3>
+<img src="images/proof-visuals/nonchalant.png" width="600" height="275" loading="lazy" alt="The trajectory is s, s3, s31, s312, s3121, then 1s3121."/>
+<figcaption class="visual-caption">The rule appends 3, 1, 2 and 1, then prepends 1. No squarefree insertion remains at length 48.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="hk-switch" hidden id="hk-switch-visual">
+<button aria-label="Enlarge diagram: The mover’s four-step cycle" class="window-control visual-expand" data-visual="hk-switch-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>The mover’s four-step cycle</h3>
+<img src="images/proof-visuals/hk-switch.png" width="600" height="312" loading="lazy" alt="Four boxes show the visible anchors in order: all four, A, A and B, all four, then return."/>
+<figcaption class="visual-caption">The stationary anchors stay fixed. The mover visits four distinct positions and sees three distinct neighborhoods.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="uniform-threshold" hidden id="uniform-threshold-visual">
+<button aria-label="Enlarge diagram: Seven hyperedges from seven points" class="window-control visual-expand" data-visual="uniform-threshold-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Seven hyperedges from seven points</h3>
+<img src="images/proof-visuals/uniform-threshold.png" width="600" height="301" loading="lazy" alt="Each row marks the four eligible core groups outside the translated Fano line and has two private vertices."/>
+<figcaption class="visual-caption">Every pair of core groups lies on a common excluded line, so some hyperedge misses that pair. Trimming core copies preserves this property.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="isolation-paths" hidden id="isolation-paths-visual">
+<button aria-label="Enlarge diagram: The three openings on P₅" class="window-control visual-expand" data-visual="isolation-paths-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>The three openings on P₅</h3>
+<img src="images/proof-visuals/isolation-paths.png" width="600" height="249" loading="lazy" alt="Paths with five numbered vertices highlight the center, a vertex next to an end, and an end. Reflection covers the other two choices."/>
+<figcaption class="visual-caption">Each component starts as a five-vertex path. The proof tracks these local openings while both players may switch components.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="ramsey-44" hidden id="ramsey-44-visual">
+<button aria-label="Enlarge diagram: Two cyclic layers" class="window-control visual-expand" data-visual="ramsey-44-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Two cyclic layers</h3>
+<img src="images/proof-visuals/ramsey-44.png" width="600" height="302" loading="lazy" alt="Two circles with 22 vertices each show all within-layer edges. Red edges show the four cross-layer neighbors of vertex zero."/>
+<figcaption class="visual-caption">The cross-layer differences are 0, 1, 3 and 9. Shift both endpoints modulo 22 to get every other cross-layer edge.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="quasigroup-orders" hidden id="quasigroup-orders-visual">
+<button aria-label="Enlarge diagram: Four cells in one constraint" class="window-control visual-expand" data-visual="quasigroup-orders-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Four cells in one constraint</h3>
+<img src="images/proof-visuals/quasigroup-orders.png" width="600" height="268" loading="lazy" alt="Two paths from the triple u, v, w to the same quotient product display the four weighted cells."/>
+<figcaption class="visual-caption">A nondiagonal associative triple in the quotient lifts precisely when the two sums of offsets agree. Once three weights are fixed, the fourth has one forbidden value.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="hk-transfer" hidden id="hk-transfer-visual">
+<button aria-label="Enlarge diagram: Move a witness to the boundary" class="window-control visual-expand" data-visual="hk-transfer-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Move a witness to the boundary</h3>
+<img src="images/proof-visuals/hk-transfer.png" width="600" height="284" loading="lazy" alt="The segment from w_i minus e outside the ball to w_i inside crosses the boundary at u_i. A support line passes through u_i."/>
+<figcaption class="visual-caption">Take uᵢ = wᵢ − tᵢe with 0 &lt; tᵢ &lt; 1. A supporting functional at uᵢ has fᵢ(e) &lt; 0, so subtracting any positive multiple of e takes uᵢ outside.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="hao-31" hidden id="hao-31-visual">
+<button aria-label="Enlarge diagram: The first eligible stress" class="window-control visual-expand" data-visual="hao-31-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>The first eligible stress</h3>
+<img src="images/proof-visuals/hao-31.png" width="600" height="255" loading="lazy" alt="Five syllables populate level one. Positions two and four reach level two. Only position two reaches level three and receives stress."/>
+<figcaption class="visual-caption">The middle rule identifies eligible syllables. The final rule raises the leftmost eligible syllable to the stress level.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="output-tier-closure" hidden id="output-tier-closure-visual">
+<button aria-label="Enlarge diagram: One block flips the final tier symbol" class="window-control visual-expand" data-visual="output-tier-closure-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>One block flips the final tier symbol</h3>
+<img src="images/proof-visuals/output-tier-closure.png" width="600" height="263" loading="lazy" alt="The tier ends in b after an even number of cab blocks and in a after an odd number."/>
+<figcaption class="visual-caption">The initial b starts in the accepting state. Each cab block switches the final tier symbol, so the intersection accepts exactly even numbers of blocks.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="alternating-tier" hidden id="alternating-tier-visual">
+<button aria-label="Enlarge diagram: How the tier remembers its opening" class="window-control visual-expand" data-visual="alternating-tier-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>How the tier remembers its opening</h3>
+<img src="images/proof-visuals/alternating-tier.png" width="600" height="243" loading="lazy" alt="Two valid tiers highlight the first interblock gap: one d after an opening a and two after an opening b."/>
+<figcaption class="visual-caption">In later blocks the tier retains one d for an opening a and two for an opening b. This lets a local end test compare the closing marker with the opening.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="finite-delicate" hidden id="finite-delicate-visual">
+<button aria-label="Enlarge diagram: Eight flips of the first block" class="window-control visual-expand" data-visual="finite-delicate-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Eight flips of the first block</h3>
+<img src="images/proof-visuals/finite-delicate.png" width="600" height="278" loading="lazy" alt="Eight mutated versions of 01101001 show each changed bit in red and one resulting overlap in green."/>
+<figcaption class="visual-caption">Every one-bit flip creates an overlap. The proof uses this base case and recovers the two-bit substitution alignment to double the tolerated number of flips.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="hk-facets" hidden id="hk-facets-visual">
+<button aria-label="Enlarge diagram: The confidence unit ball" class="window-control visual-expand" data-visual="hk-facets-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>The confidence unit ball</h3>
+<img src="images/proof-visuals/hk-facets.png" width="600" height="277" loading="lazy" alt="A wireframe rhombic dodecahedron with six axial vertices and eight half-coordinate vertices."/>
+<figcaption class="visual-caption">Twelve inequalities define the ball. The certificate uses three of their linear forms to show that the shifted witnesses lie outside the confidence radius.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="ejr-counting" hidden id="ejr-counting-visual">
+<button aria-label="Enlarge diagram: Voters in the two-approver reduction" class="window-control visual-expand" data-visual="ejr-counting-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Voters in the two-approver reduction</h3>
+<img src="images/proof-visuals/ejr-counting.png" width="600" height="257" loading="lazy" alt="An original edge joins voters u and v. Each has a pendant candidate shared with its own private voter."/>
+<figcaption class="visual-caption">A selected edge candidate represents two original voters. A pendant represents just one. At the minimum cover size, covering every original voter therefore gives a perfect matching.</figcaption>
+</figure>
 </aside>
 <div class="workspace">
 <fieldset class="files"><legend>Research record</legend>
@@ -245,6 +389,6 @@
 </div>
 </main>
 <dialog aria-label="Enlarged mathematical visual" id="visual-dialog"><div class="visual-dialog-title"><strong id="visual-dialog-title">Visual</strong><button aria-label="Close enlarged visual" id="visual-close" type="button">✕</button></div><div id="visual-dialog-body"></div></dialog>
-<script defer="" src="math-proof.js?v=collapsed-index"></script>
+<script defer="" src="math-proof.js?v=sidebar-figures"></script>
 <script defer="" src="math-proof-cursor.js?v=cursor-3"></script>
 </body></html>

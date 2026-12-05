@@ -208,6 +208,9 @@ function selectProof(revealInIndex = false) {
   $('#file-status').textContent = record.dataset.title || record.querySelector('h2').textContent;
   $('#activation').hidden = selected.hash !== '#proof-4';
   $('#endpoint-visual').hidden = selected.hash !== '#proof-3';
+  for (const visual of document.querySelectorAll('.proof-visual')) {
+    visual.hidden = visual.dataset.proof !== record.id;
+  }
   round = 0;
   if (!$('#activation').hidden) drawGrid();
   const source = $('#word-source');
@@ -404,7 +407,7 @@ function enlargeVisual(id) {
   const visual = $('#' + id);
   if (!visual || visualDialog.open) return;
   visualHome = {visual, parent: visual.parentNode, next: visual.nextSibling};
-  $('#visual-dialog-title').textContent = id === 'activation' ? 'Activation grid' : 'Endpoint choices';
+  $('#visual-dialog-title').textContent = id === 'activation' ? 'Activation grid' : visual.querySelector('h3').textContent;
   visualBody.append(visual);
   visualDialog.showModal();
   $('#visual-close').focus();

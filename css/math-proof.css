@@ -218,7 +218,12 @@ footer a { flex: none; }
 /* Keep paper records uncluttered; diagrams live in the index sidebar. */
 #reader { height: clamp(500px, calc(100dvh - 135px), 1200px); }
 .maximized #reader { height: calc(100dvh - 70px); }
-.sidebar #endpoint-visual { margin: 0; padding: 10px; }
+.sidebar #endpoint-visual,
+.sidebar .proof-visual { margin: 0; padding: 10px; }
+.proof-visual { position: relative; }
+.proof-visual h3 { padding-right: 28px; }
+.proof-visual img { display: block; width: 100%; height: auto; }
+#visual-dialog .proof-visual { max-width: 600px; margin: 0 auto; }
 .sidebar #endpoint-visual .hyperpath-edges { gap: 6px; }
 .sidebar #endpoint-visual .hyperedge { width: 100%; justify-content: center; padding: 6px; }
 .sidebar #endpoint-visual .vertex { width: 29px; height: 29px; }
@@ -258,6 +263,16 @@ footer a { flex: none; }
   .sidebar { display: block; min-height: 0; overflow: auto; scrollbar-gutter: stable; }
   .sidebar .palette { margin-bottom: 14px; }
   .sidebar #activation { margin-bottom: 14px; }
+  .sidebar:has(> .proof-visual:not([hidden])) {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    overflow: hidden;
+  }
+  .sidebar:has(> .proof-visual:not([hidden])) > .palette {
+    min-height: 0;
+    overflow: auto;
+    margin-bottom: 0;
+  }
   .workspace { height: 100%; min-height: 0; overflow: hidden; }
   .workspace .files:not([hidden]) { flex: 1; overflow: auto; }
   #reader, .maximized #reader { flex: 1; height: auto; min-height: 0; }

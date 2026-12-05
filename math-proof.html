@@ -672,6 +672,25 @@
 </details>
 <p>The fixed seventeen-mark block shown above cannot extend to a 22-mark obstruction. Keeping the induced block and its original marks, any five additional marks give a compatible six, wherever those marks or attachments lie. The joined 21-mark example shows sharpness for extensions of this block. Two independent checks found that the original seventeen marks are the only selection among the 3,124,550 possible on this 26-edge block with no compatible five. <a href="manuscripts/sources/seventeen-mark-extension-verification.zip">Attachment proof and replay</a></p>
 <div class="links"><a href="https://houseofgraphs.org/meta-directory/cubic">Published cubic objects</a> · <a href="manuscripts/sources/connected-twenty-three-reduction.zip">Reduction and complete census replay</a></div>
+<h3>Twenty-two marks guarantee six when a bridge separates marks</h3>
+<div class="status">Sharp partial result</div>
+<p>In a connected finite simple bipartite graph of maximum degree three, any twenty-two marked edges contain six compatible edges if deleting a bridge leaves at least one marked edge strictly on each side. The bridge may itself be marked or unmarked. The joined 21-mark example above makes this bound sharp.</p>
+<figure>
+<img src="images/marked-bridge-separation.svg" width="340" height="112" style="max-width:100%;height:auto" alt="Two marked edges meet opposite ends of a dashed bridge. This is the only way marks lying strictly on opposite sides can conflict.">
+<figcaption>Marks on opposite sides can conflict only when both meet the bridge. The bridge itself may also carry a mark.</figcaption>
+</figure>
+<details>
+<summary>Why marks on both sides force six</summary>
+<p>Each side has a vertex of spare degree after the bridge is removed. A side whose largest compatible set has size one, two, three or four can hold at most four, eight, twelve or seventeen marks, respectively. Combining packs after omitting the marks incident to one bridge endpoint rules out every split for an unmarked bridge. With the bridge marked, only splits of 19 and 2 or 17 and 4 need a separate argument. The first uses the two compatible marks at the smaller endpoint. In the second, either the smaller side supplies a compatible pair, or one of its four pairwise conflicting edges avoids the bridge and can join it with four marks from the larger side.</p>
+</details>
+<p>A connected 22-mark obstruction can have only pendant bridges in the graph induced by its marked endpoints. At 23 marks even those are excluded, so the endpoint graph of a counterexample must be 2-connected.</p>
+<p>Replacing any bridge by a path of any positive length preserves the 22-mark obstructions by a bijection. A failing marking is confined to one old side, with at most the adjacent path edge representing the old bridge mark. In particular, every path length of the bridge in the joined 21-mark example gives a host with exact threshold 22 for arbitrary markings.</p>
+<p>Das and Santra give earlier local bridge-state rules in Lemma 1 and §3.3.1, Equation (1), of their work on cactus graphs. Priority for the present marked threshold remains unresolved. <a href="https://doi.org/10.2139/ssrn.7539438">Das and Santra’s paper</a></p>
+<h4>Subdivision checks and a sufficient condition</h4>
+<p>Subdividing a single edge twice in the cubic catalogue through order 16 gives 410 distinct hosts from 1,305 eligible edge choices. Four compatible classes certify 404 hosts. Direct checks of 9,375,931 seventeen-mark selections on the other six recover only the known row-89 marked block above.</p>
+<p>Every 22-mark selection on each of 312 distinct subdivision layouts of the joined lower example has six compatible edges. These layouts, of order at most 30, all admit four compatible classes with at most one edge omitted.</p>
+<p>More generally, start with a connected simple bipartite parent of maximum degree three that guarantees six among 22 marks, and replace its edges by arbitrary odd-length paths. Twenty-three marks suffice in the subdivision if at most one isolated three-edge replacement is eligible for the two-outer-mark pattern, or if only one can support that pattern after pruning marks with fewer than five conflicts.</p>
+<div class="links"><a href="https://houseofgraphs.org/meta-directory/cubic">Published cubic objects</a> · <a href="manuscripts/sources/bridge-and-subdivision-verification.zip">Proofs, certificate data and replay</a></div>
 <h3>Earlier reductions for twenty-four marks</h3>
 <div class="status">Proof ingredients and bounded census</div>
 <p>The earlier argument covered three cases: both sides have a full marked three-edge star, both sides have at most thirteen marked endpoints, or every mark has at least six marked conflicts. These cases reduce a hypothetical failure to a side with no full marked star and a marked edge with exactly five conflicts. The eighteen-mark theorem above resolves that remaining case.</p>

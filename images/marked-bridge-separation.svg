@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="112" viewBox="0 0 340 112" role="img" aria-labelledby="title description">
+  <title id="title">The two sides of a bridge</title>
+  <desc id="description">A path has one marked edge on each side of a middle bridge from u to v. Marked edges that cross from one side to the other can conflict only if both meet the bridge.</desc>
+  <rect x="1" y="1" width="338" height="110" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+  <g fill="#334155" font-family="system-ui,sans-serif" font-size="12" text-anchor="middle">
+    <text x="84" y="25">Left side</text>
+    <text x="256" y="25">Right side</text>
+    <text x="170" y="52">Bridge</text>
+    <text x="127" y="97">u</text>
+    <text x="213" y="97">v</text>
+  </g>
+  <g stroke-width="4" stroke-linecap="round">
+    <path d="M41 73H127" stroke="#6d28d9"/>
+    <path d="M127 73H213" stroke="#475569" stroke-dasharray="6 6"/>
+    <path d="M213 73H299" stroke="#0369a1"/>
+  </g>
+  <g fill="#fff" stroke="#334155" stroke-width="2">
+    <circle cx="41" cy="73" r="5"/>
+    <circle cx="127" cy="73" r="5"/>
+    <circle cx="213" cy="73" r="5"/>
+    <circle cx="299" cy="73" r="5"/>
+  </g>
+</svg>

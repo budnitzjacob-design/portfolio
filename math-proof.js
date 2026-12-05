@@ -3,12 +3,16 @@ const menu = $('.select-menu');
 const choices = [...menu.querySelectorAll('a')];
 const reader = $('#reader');
 const pages = $('#pages');
-const zoom = $('#zoom');
+const zoomPreset = $('#zoom-preset');
+const zoomOptions = $('#zoom-options');
+const zoomSlider = $('#zoom-slider');
+const zoomNumber = $('#zoom-number');
 const message = $('#reader-message');
 const previous = $('#prev');
 const next = $('#next');
 const picker = $('#record-picker');
 let record, loader, pdf, pageNumber = 1, generation = 0, drawing = 0, resizeTimer, frameWidth = 0;
+let zoomMode = 'fit', zoomTimer;
 const pdfModule = () => import('./vendor/pdfjs-5.4.624/pdf.js');
 
 function pageControls() {
@@ -19,11 +23,11 @@ function pageControls() {
 function visiblePage() {
   const frames = [...pages.querySelectorAll('.paper-page')];
   if (!frames.length) return;
-  const center = pages.scrollTop + pages.clientHeight / 2;
-  let closest = frames[0], distance = Infinity;
+  const readingEdge = pages.scrollTop + Math.min(40, pages.clientHeight / 4);
+  let closest = frames[0];
   for (const frame of frames) {
-    const gap = Math.abs(frame.offsetTop + frame.offsetHeight / 2 - center);
-    if (gap < distance) { closest = frame; distance = gap; }
+    if (frame.offsetTop > readingEdge) break;
+    closest = frame;
   }
   pageNumber = Number(closest.dataset.page);
   pageControls();
@@ -42,7 +46,11 @@ async function drawPages(resetScroll = false) {
       const page = await file.getPage(number);
       if (ticket !== drawing) return;
       const width = pages.clientWidth - 2 * parseFloat(getComputedStyle(pages).paddingLeft);
-      const scale = zoom.value === 'fit' ? width / page.getViewport({scale: 1}).width : Number(zoom.value) * 96 / 72;
+      const scale = zoomMode === 'fit' ? width / page.getViewport({scale: 1}).width : Number(zoomMode) / 100 * 96 / 72;
+      if (number === 1 && zoomMode === 'fit') {
+        zoomSlider.value = Math.max(20, Math.min(200, Math.round(scale * 75)));
+        zoomNumber.value = zoomSlider.value;
+      }
       const viewport = page.getViewport({scale});
       const frame = document.createElement('div');
       frame.className = 'paper-page';
@@ -121,8 +129,10 @@ function selectProof() {
   $('.files').hidden = Boolean(paper);
   reader.hidden = !paper;
   if (paper) {
-    $('#original').href = paper;
-    openFile(paper);
+    const versionedPaper = new URL(paper, location.href);
+    versionedPaper.searchParams.set('v', 'layout-3');
+    $('#original').href = versionedPaper.href;
+    openFile(versionedPaper.href);
   } else {
     generation++;
     drawing++;
@@ -145,10 +155,72 @@ pages.addEventListener('keydown', event => {
   event.preventDefault();
   turnPage(event.key === 'ArrowRight' ? 1 : -1);
 });
-zoom.addEventListener('change', () => drawPages());
+function closeZoomOptions() {
+  zoomOptions.hidden = true;
+  zoomPreset.setAttribute('aria-expanded', 'false');
+}
+function setZoom(value, render = true) {
+  zoomMode = value;
+  const label = value === 'fit' ? 'Fit width' : `${value}%`;
+  $('#zoom-preset-value').textContent = label;
+  if (value !== 'fit') {
+    zoomSlider.value = value;
+    zoomNumber.value = value;
+  }
+  zoomOptions.querySelectorAll('[data-zoom]').forEach(option => {
+    option.setAttribute('aria-selected', String(option.dataset.zoom === value));
+  });
+  if (render) drawPages();
+}
+zoomPreset.addEventListener('click', () => {
+  const opening = zoomOptions.hidden;
+  zoomOptions.hidden = !opening;
+  zoomPreset.setAttribute('aria-expanded', String(opening));
+  if (opening) zoomOptions.querySelector('[aria-selected="true"]')?.focus();
+});
+zoomOptions.addEventListener('click', event => {
+  const option = event.target.closest('[data-zoom]');
+  if (!option) return;
+  setZoom(option.dataset.zoom);
+  closeZoomOptions();
+  zoomPreset.focus();
+});
+zoomOptions.addEventListener('keydown', event => {
+  const options = [...zoomOptions.querySelectorAll('[data-zoom]')];
+  const index = options.indexOf(document.activeElement);
+  if (event.key === 'Escape') { closeZoomOptions(); zoomPreset.focus(); return; }
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    event.preventDefault();
+    options[(index + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length].focus();
+  }
+});
+document.addEventListener('click', event => {
+  if (!event.target.closest('.xp-combo')) closeZoomOptions();
+});
+zoomSlider.addEventListener('input', () => {
+  setZoom(zoomSlider.value, false);
+  clearTimeout(zoomTimer);
+  zoomTimer = setTimeout(() => drawPages(), 140);
+});
+zoomSlider.addEventListener('change', () => {
+  clearTimeout(zoomTimer);
+  drawPages();
+});
+zoomNumber.addEventListener('input', () => {
+  const value = Number(zoomNumber.value);
+  if (!Number.isInteger(value) || value < 20 || value > 200) return;
+  setZoom(String(value), false);
+  clearTimeout(zoomTimer);
+  zoomTimer = setTimeout(() => drawPages(), 140);
+});
+zoomNumber.addEventListener('change', () => {
+  const value = Math.max(20, Math.min(200, Number(zoomNumber.value) || 100));
+  clearTimeout(zoomTimer);
+  setZoom(String(value));
+});
 new ResizeObserver(() => {
   const width = pages.clientWidth;
-  if (reader.hidden || zoom.value !== 'fit' || width === frameWidth) return;
+  if (reader.hidden || zoomMode !== 'fit' || width === frameWidth) return;
   frameWidth = width;
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => drawPages(), 100);
@@ -221,5 +293,40 @@ endpointVisual.addEventListener('click', event => {
   updateEndpoints();
 });
 updateEndpoints();
+const visualDialog = $('#visual-dialog');
+const visualBody = $('#visual-dialog-body');
+let visualHome;
+function enlargeVisual(id) {
+  const visual = $('#' + id);
+  if (!visual || visualDialog.open) return;
+  visualHome = {visual, parent: visual.parentNode, next: visual.nextSibling};
+  $('#visual-dialog-title').textContent = id === 'activation' ? 'Activation grid' : 'Endpoint choices';
+  visualBody.append(visual);
+  visualDialog.showModal();
+  $('#visual-close').focus();
+}
+document.querySelectorAll('.visual-expand').forEach(button => {
+  button.addEventListener('click', () => setTimeout(() => enlargeVisual(button.dataset.visual), 0));
+});
+for (const [selector, id] of [['#grid', 'activation'], ['.hyperpath-edges', 'endpoint-visual']]) {
+  const target = $(selector);
+  target.addEventListener('click', () => setTimeout(() => enlargeVisual(id), 0));
+  target.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    setTimeout(() => enlargeVisual(id), 0);
+  });
+}
+$('#visual-close').addEventListener('click', () => visualDialog.close());
+visualDialog.addEventListener('click', event => {
+  if (event.target === visualDialog) visualDialog.close();
+});
+visualDialog.addEventListener('close', () => {
+  if (!visualHome) return;
+  visualHome.parent.insertBefore(visualHome.visual, visualHome.next);
+  const expand = visualHome.visual.querySelector('.visual-expand');
+  visualHome = undefined;
+  expand?.focus();
+});
 window.addEventListener('hashchange', selectProof);
 selectProof();

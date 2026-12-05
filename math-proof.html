@@ -6,7 +6,7 @@
 <title>Mathematics — Jacob Budnitz</title>
 <meta content="A record of mathematical proofs by Jacob Budnitz, with manuscripts and verification files." name="description"/>
 <link href="https://jacobbudnitz.com/math-proof.html" rel="canonical"/><link href="images/favicon.ico" rel="icon"/>
-<link href="css/math-proof.css?v=studio-2" rel="stylesheet"/>
+<link href="css/math-proof.css?v=studio-3" rel="stylesheet"/>
 </head>
 <body>
 <main class="desktop">
@@ -33,9 +33,10 @@
 </nav></div>
 <fieldset hidden="" id="activation">
 <legend>Activation grid</legend>
-<canvas aria-label="Seven by seven percolation grid" height="98" id="grid" role="img" width="98"></canvas>
+<button aria-label="Enlarge activation grid" class="visual-expand" data-visual="activation" title="Enlarge visual" type="button">□</button>
+<canvas aria-label="Seven by seven percolation grid; click to enlarge" height="98" id="grid" role="img" tabindex="0" width="98"></canvas>
 <div><output id="round"></output><button id="step" type="button">Next round</button></div>
-</fieldset><div aria-label="Interactive example of the two endpoint choices in a three-edge uniform linear hyperpath" class="math-visual" hidden="" id="endpoint-visual"><h3>Endpoint choices</h3><p>For three edges of size 3, choose one vertex from the left free end and one from the right. Each end has two choices, giving four strong independent sets.</p><div aria-label="Three edges: a b c, c d e, and e f g. The selected endpoint vertices are highlighted." class="hyperpath-edges" role="img"><div class="hyperedge"><strong>E₁</strong><span class="vertex" data-vertex="a">a</span><span class="vertex" data-vertex="b">b</span><span class="vertex shared">c</span></div><div class="hyperedge"><strong>E₂</strong><span class="vertex shared">c</span><span class="vertex">d</span><span class="vertex shared">e</span></div><div class="hyperedge"><strong>E₃</strong><span class="vertex shared">e</span><span class="vertex" data-vertex="f">f</span><span class="vertex" data-vertex="g">g</span></div></div><div class="endpoint-controls"><fieldset><legend>Left choice</legend><button aria-pressed="true" data-choice="a" data-end="left" type="button">a</button><button aria-pressed="false" data-choice="b" data-end="left" type="button">b</button></fieldset><fieldset><legend>Right choice</legend><button aria-pressed="true" data-choice="f" data-end="right" type="button">f</button><button aria-pressed="false" data-choice="g" data-end="right" type="button">g</button></fieldset><output aria-live="polite" id="endpoint-result">Selected set: {a, f} · choice 1 of 4</output></div><p class="visual-caption">The shared vertices c and e join adjacent edges. The highlighted vertices meet each edge at most once.</p></div>
+</fieldset><div aria-label="Interactive example of the two endpoint choices in a three-edge uniform linear hyperpath" class="math-visual" hidden="" id="endpoint-visual"><button aria-label="Enlarge endpoint choices diagram" class="visual-expand" data-visual="endpoint-visual" title="Enlarge visual" type="button">□</button><h3>Endpoint choices</h3><p>For three edges of size 3, choose one vertex from the left free end and one from the right. Each end has two choices, giving four strong independent sets.</p><div aria-label="Three edges: a b c, c d e, and e f g. The selected endpoint vertices are highlighted." class="hyperpath-edges" role="img" tabindex="0"><div class="hyperedge"><strong>E₁</strong><span class="vertex" data-vertex="a">a</span><span class="vertex" data-vertex="b">b</span><span class="vertex shared">c</span></div><div class="hyperedge"><strong>E₂</strong><span class="vertex shared">c</span><span class="vertex">d</span><span class="vertex shared">e</span></div><div class="hyperedge"><strong>E₃</strong><span class="vertex shared">e</span><span class="vertex" data-vertex="f">f</span><span class="vertex" data-vertex="g">g</span></div></div><div class="endpoint-controls"><fieldset><legend>Left choice</legend><button aria-pressed="true" data-choice="a" data-end="left" type="button">a</button><button aria-pressed="false" data-choice="b" data-end="left" type="button">b</button></fieldset><fieldset><legend>Right choice</legend><button aria-pressed="true" data-choice="f" data-end="right" type="button">f</button><button aria-pressed="false" data-choice="g" data-end="right" type="button">g</button></fieldset><output aria-live="polite" id="endpoint-result">Selected set: {a, f} · choice 1 of 4</output></div><p class="visual-caption">The shared vertices c and e join adjacent edges. The highlighted vertices meet each edge at most once.</p></div>
 </aside>
 <div class="workspace">
 <fieldset class="files"><legend>Research record</legend>
@@ -66,7 +67,25 @@
 <output aria-live="polite" id="page-count"></output>
 <button aria-label="Next page" class="arrow" id="next" title="Next page" type="button">▶</button>
 </div>
-<label class="zoom">Zoom <select id="zoom"><option value="fit">Fit width</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select></label>
+<div class="zoom-controls">
+<span id="zoom-label">Zoom</span>
+<div class="xp-combo">
+<button aria-controls="zoom-options" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="zoom-label zoom-preset-value" id="zoom-preset" type="button"><span id="zoom-preset-value">Fit width</span><span aria-hidden="true" class="combo-arrow"></span></button>
+<div aria-label="Zoom preset" hidden="" id="zoom-options" role="listbox">
+<button aria-selected="true" data-zoom="fit" role="option" type="button">Fit width</button>
+<button aria-selected="false" data-zoom="20" role="option" type="button">20%</button>
+<button aria-selected="false" data-zoom="50" role="option" type="button">50%</button>
+<button aria-selected="false" data-zoom="75" role="option" type="button">75%</button>
+<button aria-selected="false" data-zoom="100" role="option" type="button">100%</button>
+<button aria-selected="false" data-zoom="125" role="option" type="button">125%</button>
+<button aria-selected="false" data-zoom="150" role="option" type="button">150%</button>
+<button aria-selected="false" data-zoom="200" role="option" type="button">200%</button>
+</div>
+</div>
+<input aria-label="Zoom percentage slider" id="zoom-slider" max="200" min="20" step="1" type="range" value="100"/>
+<input aria-label="Zoom percentage" id="zoom-number" max="200" min="20" step="1" type="number" value="100"/>
+<span aria-hidden="true" class="zoom-unit">%</span>
+</div>
 <a download="" id="original">Download PDF</a>
 </div>
 <div aria-label="Manuscript page" id="pages" role="region" tabindex="0"></div>
@@ -77,5 +96,6 @@
 <footer><span hidden="" id="file-status"></span><a href="index.html">Home</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/tree/d59a006f15f58dbafe0a53e27743d147604b6de4">Verification archive</a></footer>
 </div>
 </main>
-<script defer="" src="math-proof.js?v=studio-2"></script>
+<dialog aria-label="Enlarged mathematical visual" id="visual-dialog"><div class="visual-dialog-title"><strong id="visual-dialog-title">Visual</strong><button aria-label="Close enlarged visual" id="visual-close" type="button">✕</button></div><div id="visual-dialog-body"></div></dialog>
+<script defer="" src="math-proof.js?v=studio-3"></script>
 </body></html>

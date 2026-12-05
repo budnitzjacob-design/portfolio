@@ -1,7 +1,7 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[letterpaper,margin=0.9in]{geometry}
 \usepackage{amssymb}
-\usepackage[hidelinks,pdftitle={A counterexample to sharpness in polluted grid bootstrap percolation}]{hyperref}
+\usepackage[hidelinks,pdftitle={A counterexample to sharpness in\\[0.35em] polluted grid bootstrap percolation}]{hyperref}
 \newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
 \theoremstyle{archivecolon}
 \newtheorem{theorem}{Theorem}
@@ -36,11 +36,12 @@ How much can blocking $k$ sites in a rectangular grid increase the minimum size 
 \end{abstract}
 \maketitle
 \thispagestyle{fancy}
+\vspace{-3.5\baselineskip}
 
 \section{The sharpness question}
 Let $G=\grid$ be the Cartesian product of paths on $m$ and $n$ vertices. Two sites are neighbors if they differ by one in one coordinate and agree in the other. Block a set $A$ of sites by deleting its vertices and incident edges. In the remaining graph $H=G-A$, start with a set of active vertices, called \emph{seeds}. In each round every vertex with at least two active neighbors becomes active, and active vertices stay active. A seed set \emph{percolates} if eventually every vertex of $H$ is active. Write $b(H)$ for the minimum size of such a set.
 
-\par\addvspace{1\baselineskip}\noindent\textbf{Problem.}
+\par\noindent\textbf{Problem.}
 For $2\le n\le m$ and $1\le k\le\lceil(m-2)(n-2)/2\rceil$, Bre\v{s}ar, Hed\v{z}et and Henning~\cite[Theorem~3.7]{bhh} prove that
 \begin{equation}\label{eq:bound}
   \max_{\substack{A\subseteq V(G)\\ |A|=k}} b(G-A)
@@ -52,7 +53,6 @@ They ask whether equality always holds~\cite[\S4, p.~36]{bhh}. Our goal is to de
 In $P_7\mathbin\square P_7$, let $A$ consist of the eight sites at Manhattan distance two from the center. Then $b(G-A)=16$. In particular, inequality~\eqref{eq:bound} can be strict.
 \end{theorem}
 
-\par\addvspace{1.25\baselineskip}
 \section{Counting seeds component by component}
 \begin{lemma}\label{lem:count}
 If a graph with $v$ vertices and $e$ edges percolates from $s$ seeds under the two-neighbor rule, then $2(v-s)\le e$.
@@ -61,7 +61,6 @@ If a graph with $v$ vertices and $e$ edges percolates from $s$ seeds under the t
 For each nonseed choose two edges joining it to vertices active in strictly earlier rounds. An edge can be chosen only by its later endpoint. The $v-s$ nonseeds therefore choose $2(v-s)$ distinct edges.
 \end{proof}
 
-\newpage
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 Use coordinates $0,\ldots,6$ in each direction, so the center is $(3,3)$. The eight sites of $A$ are pairwise nonadjacent interior vertices. Their deletion removes $32$ of the grid's $84$ edges, leaving $41$ vertices and $52$ edges. The center and its four neighbors form a component isomorphic to $K_{1,4}$, since every other neighbor of each leaf lies in $A$. Each leaf has degree one and must be a seed. The subgraph exterior to the star has $36$ vertices and $48$ edges. It receives no activation from the star, so Lemma~\ref{lem:count} requires at least $36-48/2=12$ exterior seeds. Thus $b(G-A)\ge 4+12=16$.
 
@@ -84,7 +83,6 @@ $\begin{array}{rrrrrrr}
 Finally, $k=8$ lies in the stated range because $\lceil 25/2\rceil=13$. The right-hand side of~\eqref{eq:bound} is $7+8=15$, while its left-hand side is at least $16$.
 \end{proof}
 
-\par\addvspace{1\baselineskip}
 \paragraph{Extent of the result.}
 The value $16$ is exact for the displayed placement. Determining the maximum over all eight-site placements on the same board remains a separate problem. The accompanying Lean declaration \texttt{Polluted.exact\_counterexample} verifies the lower bound, attainment under the synchronous update rule, and the failure of the proposed universal upper bound. Priority for this counterexample remains unresolved.
 

@@ -36,11 +36,12 @@ Ng, Chia and Ong conjectured that an odd three-dimensional grid requires one mor
 \end{abstract}
 \maketitle
 \thispagestyle{fancy}
+\vspace{-3.5\baselineskip}
 
 \section{The edge-deletion problem}
 The \emph{skewness} $\sk(G)$ of a finite graph $G$ is the least number of edges one must delete to obtain a planar graph. Write $P_k$ for the path on $k$ vertices and $P_k^{\square d}$ for the Cartesian product of $d$ copies of $P_k$. A grid vertex is an integer vector, and adjacent vertices differ by one in exactly one coordinate. In particular, the parity of the coordinate sum gives a bipartition.
 
-\par\addvspace{1\baselineskip}\noindent\textbf{Problem.}
+\par\noindent\textbf{Problem.}
 Let $G$ have $v$ vertices and $e$ edges. In the two families below the bipartite planar edge bound forces at least $\pi(G)=e-2v+4$ deletions. Ng, Chia and Ong~\cite[Theorems~1.2 and~2.3(ii)]{nco} constructed planar subgraphs using at most $\pi(G)+1$ deletions. They asked whether the extra deletion is necessary in every case. Our goal is to exclude a planar spanning subgraph with $2v-4$ edges.
 
 \begin{theorem}\label{thm:sk}
@@ -53,7 +54,6 @@ For each of the following grids, $\sk(G)=e-2v+5$:
 \end{enumerate}
 \end{theorem}
 
-\par\addvspace{1.25\baselineskip}
 \section{A parity obstruction for square faces}
 A quadrangulation is a connected plane graph in which each face, including the outer face, is bounded by a four-cycle. The following observation also applies when the path orders differ or the dimension is even.
 
@@ -79,7 +79,6 @@ Both families have odd order, since $v=abc$ or $v=k^d$. Suppose $\pi(G)$ deletio
 so the mean facial length is four. Every face is therefore a square and their number is odd. This contradicts Lemma~\ref{lem:parity}. At least $\pi(G)+1$ deletions are therefore required. The matching upper bounds follow from~\cite[Theorem~2.3(ii)]{nco} for the three-path products and~\cite[Theorem~1.2]{nco} for the powers.
 \end{proof}
 
-\par\addvspace{1\baselineskip}
 \paragraph{Verification and attribution.}
 The accompanying Lean file verifies square parity and the even face count from the edge incidences. The final declaration in \texttt{GridParity.lean} assumes the numerical bounds and the reduction from equality to square faces. The proof above supplies these graph-theoretic steps using~\cite{nco}. The signing itself is classical. Priority for its application to the two skewness conjectures remains unresolved.
 

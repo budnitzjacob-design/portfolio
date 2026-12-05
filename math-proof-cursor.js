@@ -1,99 +1,142 @@
-const pointer = window.matchMedia('(any-pointer: fine)');
+const finePointer = window.matchMedia('(any-pointer: fine)');
 
-if (pointer.matches) {
+if (finePointer.matches) {
   const root = document.documentElement;
-  root.classList.add('archive-cursor');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const canvas = document.createElement('canvas');
+  canvas.id = 'dodeca-cursor';
+  canvas.setAttribute('aria-hidden', 'true');
+  const ctx = canvas.getContext('2d');
+  document.body.append(canvas);
 
-  const trail = document.createElement('canvas');
-  trail.id = 'cursor-trail';
-  trail.setAttribute('aria-hidden', 'true');
-  const context = trail.getContext('2d');
-  document.body.append(trail);
+  // The five points around each icosahedron vertex form a pentagonal face
+  // of its dual, the regular dodecahedron.
+  const phi = (1 + Math.sqrt(5)) / 2;
+  const ico = [];
+  for (const a of [-1, 1]) for (const b of [-1, 1]) {
+    ico.push([0, a, b * phi], [a, b * phi, 0], [b * phi, 0, a]);
+  }
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const norm = a => { const length = Math.hypot(...a); return a.map(v => v / length); };
+  const triangles = [];
+  for (let i = 0; i < ico.length; i++) for (let j = i + 1; j < ico.length; j++) for (let k = j + 1; k < ico.length; k++) {
+    const distance = (a, b) => a.reduce((sum, v, n) => sum + (v - b[n]) ** 2, 0);
+    if ([distance(ico[i], ico[j]), distance(ico[j], ico[k]), distance(ico[k], ico[i])].every(d => Math.abs(d - 4) < 0.001)) triangles.push([i, j, k]);
+  }
+  const vertices = triangles.map(face => norm(face.reduce((sum, index) => sum.map((v, axis) => v + ico[index][axis]), [0, 0, 0])));
+  const faces = ico.map((axis, index) => {
+    const normal = norm(axis);
+    const reference = Math.abs(normal[2]) < 0.9 ? [0, 0, 1] : [0, 1, 0];
+    const u = norm(cross(reference, normal));
+    const v = cross(normal, u);
+    const points = triangles.map((triangle, point) => triangle.includes(index) ? point : -1).filter(point => point >= 0);
+    points.sort((a, b) => Math.atan2(dot(vertices[a], v), dot(vertices[a], u)) - Math.atan2(dot(vertices[b], v), dot(vertices[b], u)));
+    return points;
+  });
 
-  const lifetime = 3000;
   const hotspot = { x: 8, y: 2 };
-  const shape = [
-    '  #####  ',
-    ' ####### ',
-    '###   ###',
-    '##     ##',
-    '      ###',
-    '     ### ',
-    '    ###  ',
-    '   ###   ',
-    '   ##    ',
-    '         ',
-    '   ##    ',
-    '   ##    '
-  ];
-  const pixels = shape.flatMap((row, y) =>
-    Array.from(row, (pixel, x) => pixel === '#' ? { x: x + 3, y: y + 2 } : null).filter(Boolean)
-  );
-
-  function drawCursor(color) {
-    const canvas = document.createElement('canvas');
-    canvas.width = 24;
-    canvas.height = 26;
-    const ctx = canvas.getContext('2d');
-    ctx.scale(1.5, 1.5);
-    const paint = (fill, border, offsetY = 0) => {
-      ctx.fillStyle = fill;
-      for (const {x, y} of pixels) {
-        ctx.fillRect(x - border, y - border + offsetY, 1 + 2 * border, 1 + 2 * border);
-      }
-    };
-    paint('#121c2a', 2, 1);
-    paint('#fff', 1.5);
-    paint('#202939', 0.75);
-    paint(color, 0);
-    return canvas;
-  }
-
-  const cursors = ['#ef3038', '#ffdf28', '#37bf52'].map(drawCursor);
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let color = 0;
-  let animation = 0;
-  let marks = [];
-
-  function showCursor() {
-    root.style.setProperty('--archive-cursor', `url("${cursors[color].toDataURL()}") ${hotspot.x} ${hotspot.y}, auto`);
-  }
-
-  function sizeTrail() {
-    const density = window.devicePixelRatio || 1;
-    trail.width = Math.ceil(innerWidth * density);
-    trail.height = Math.ceil(innerHeight * density);
-    context.setTransform(density, 0, 0, density, 0, 0);
-  }
-
-  function fade(now) {
-    context.clearRect(0, 0, innerWidth, innerHeight);
-    marks = marks.filter(mark => now - mark.time < lifetime);
-    for (const mark of marks) {
-      context.globalAlpha = 0.46 * Math.max(0, 1 - (now - mark.time) / lifetime);
-      context.drawImage(cursors[mark.color], mark.x - hotspot.x, mark.y - hotspot.y);
+  const shape = ['  #####  ', ' ####### ', '###   ###', '##     ##', '      ###', '     ### ', '    ###  ', '   ###   ', '   ##    ', '         ', '   ##    ', '   ##    '];
+  const pixels = shape.flatMap((row, y) => Array.from(row, (pixel, x) => pixel === '#' ? { x: x + 3, y: y + 2 } : null).filter(Boolean));
+  function questionMark(color) {
+    const art = document.createElement('canvas');
+    art.width = 24;
+    art.height = 26;
+    const paint = art.getContext('2d');
+    paint.scale(1.5, 1.5);
+    for (const [fill, border, offset] of [['#121c2a', 2, 1], ['#fff', 1.5, 0], ['#202939', 0.75, 0], [color, 0, 0]]) {
+      paint.fillStyle = fill;
+      for (const {x, y} of pixels) paint.fillRect(x - border, y - border + offset, 1 + 2 * border, 1 + 2 * border);
     }
-    animation = marks.length ? requestAnimationFrame(fade) : 0;
+    return art.toDataURL();
   }
+  const questionMarks = ['#ef3038', '#ffdf28', '#37bf52'].map(questionMark);
+  let cursor = 0;
+  let position = null;
+  let frame = 0;
 
+  function resize() {
+    const density = devicePixelRatio || 1;
+    canvas.width = Math.ceil(innerWidth * density);
+    canvas.height = Math.ceil(innerHeight * density);
+    ctx.setTransform(density, 0, 0, density, 0, 0);
+  }
+  function rotate(point, angle) {
+    const [x, y, z] = point;
+    const cy = Math.cos(angle), sy = Math.sin(angle);
+    const cx = Math.cos(angle * 0.67), sx = Math.sin(angle * 0.67);
+    const x1 = x * cy + z * sy;
+    const z1 = z * cy - x * sy;
+    return [x1, y * cx - z1 * sx, y * sx + z1 * cx];
+  }
+  function render(now) {
+    frame = 0;
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    if (cursor !== 0 || !position) return;
+    const angle = reducedMotion.matches ? 0.55 : now * 0.0011 + 0.55;
+    const transformed = vertices.map(point => rotate(point, angle));
+    const projected = transformed.map(([x, y, z]) => {
+      const scale = 17.5 * 3.5 / (3.5 - z);
+      return [position.x + 18 + x * scale, position.y + 18 - y * scale];
+    });
+    const visible = faces.map(points => {
+      const [a, b, c] = points.map(i => transformed[i]);
+      const normal = norm(cross(b.map((value, i) => value - a[i]), c.map((value, i) => value - a[i])));
+      return { points, normal, depth: points.reduce((sum, i) => sum + transformed[i][2], 0) / points.length };
+    }).filter(face => face.normal[2] > 0).sort((a, b) => a.depth - b.depth);
+    ctx.save();
+    ctx.shadowColor = '#001a4099';
+    ctx.shadowBlur = 4;
+    ctx.shadowOffsetY = 2;
+    for (const face of visible) {
+      const light = Math.max(0, dot(face.normal, norm([-0.5, 0.7, 1])));
+      ctx.beginPath();
+      face.points.forEach((index, number) => {
+        const [x, y] = projected[index];
+        if (number) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = `hsl(${207 + Math.round(light * 13)} 72% ${28 + Math.round(light * 40)}%)`;
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = '#102947';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+    ctx.restore();
+    // This point marks the actual click location, beside the rotating solid.
+    ctx.fillStyle = '#fff';
+    ctx.strokeStyle = '#103457';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(position.x, position.y, 2.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    if (!reducedMotion.matches) frame = requestAnimationFrame(render);
+  }
+  function updateCursor() {
+    root.style.setProperty('--archive-cursor', cursor === 0 ? 'none' : `url("${questionMarks[cursor - 1]}") ${hotspot.x} ${hotspot.y}, auto`);
+    if (cursor !== 0) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+    } else if (position && !frame) frame = requestAnimationFrame(render);
+  }
   window.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
-    const last = marks.at(-1);
-    const time = performance.now();
-    const { clientX: x, clientY: y } = event;
-    if (last && (time - last.time < 16 || Math.hypot(x - last.x, y - last.y) < 9)) return;
-    marks.push({x, y, time, color});
-    if (!animation) animation = requestAnimationFrame(fade);
+    if (event.pointerType !== 'mouse') return;
+    position = { x: event.clientX, y: event.clientY };
+    if (cursor === 0 && !frame) frame = requestAnimationFrame(render);
   }, {passive: true});
-
+  document.addEventListener('mouseleave', () => { position = null; ctx.clearRect(0, 0, innerWidth, innerHeight); });
   window.addEventListener('contextmenu', event => {
     if (event.button !== 2) return;
     event.preventDefault();
-    color = (color + 1) % cursors.length;
-    showCursor();
+    cursor = (cursor + 1) % 4;
+    updateCursor();
   });
-
-  window.addEventListener('resize', sizeTrail);
-  sizeTrail();
-  showCursor();
+  window.addEventListener('resize', resize);
+  reducedMotion.addEventListener('change', () => { if (cursor === 0 && position && !frame) frame = requestAnimationFrame(render); });
+  resize();
+  root.classList.add('archive-cursor');
+  updateCursor();
 }

@@ -51,6 +51,10 @@
 <a href="#ramsey-44"><span><span class="proof-title">A 44-vertex doubly saturated Ramsey graph<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">Exoo showed in 1998 that a network with these properties exists. His example used 51 points. This one uses 44, seven fewer. We don’t know whether anyone published an example with 44 or fewer points earlier.</small></span></a>
 </details>
 <details>
+<summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Coding theory</span></summary>
+<a href="#typed-memory"><span><span class="proof-title">Exact transition counts in memories with adversarial read errors</span><small class="novelty-note">A writer can use exactly the required number of each cell transition and still recover the message after any sublinear number of read errors. The construction attains the counting rate in deterministic polynomial time. Noiseless existence and the finite-write capacity region were known. Priority for the constructive noisy result is provisional.</small></span></a>
+</details>
+<details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Discrete probability</span></summary>
 <a href="#binomial-smoothing"><span><span class="proof-title">How many coin tosses make every bounded integer distribution unimodal?</span><small class="novelty-note">Earlier work showed that enough fair coin tosses eventually smooth out extra peaks in a distribution. This gives the exact number that always suffices from the width alone. For a starting range from 0 to 4, twelve tosses can leave two peaks and thirteen always suffice. An earlier proof of the exact cutoff may exist.</small></span></a>
 </details>
@@ -188,6 +192,12 @@
 <h3>Two paths meet a fork</h3>
 <img src="images/proof-visuals/arbor-tilting.png" width="720" loading="lazy" alt="Two paths enter a square from opposite children and turn toward the parent. One ends across the upper edge and one continues."/>
 <figcaption>The two paths turn toward the parent square. A bit records whether one ends just across the shared side.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="typed-memory" hidden id="typed-memory-visual">
+<button aria-label="Enlarge the memory block example" class="window-control visual-expand" data-visual="typed-memory-visual" title="Enlarge figure" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Identical weights can hide different writing constraints</h3>
+<img src="images/proof-visuals/typed-memory.png" width="720" loading="lazy" alt="Five six-bit blocks each contain three ones. The second and fifth labels are forced to 101 and 110. The outer encoder can choose the other three symbols."/>
+<figcaption>Each six-bit write has three ones. A public table turns it into one of eight symbols. The encoder knows which symbols are forced, and the reader uses the same table on every block.</figcaption>
 </figure>
 <figure class="math-visual proof-visual" data-proof="binomial-smoothing" hidden id="binomial-smoothing-visual">
 <button aria-label="Enlarge the coin-toss comparison" class="window-control visual-expand" data-visual="binomial-smoothing-visual" title="Enlarge figure" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
@@ -614,6 +624,7 @@
 <fieldset class="files"><legend>Research record</legend>
 <section class="proof" data-pdf="manuscripts/arbor-cap.pdf" data-source="manuscripts/sources/arbor-cap.zip" data-title="Cap fans realize the F-triangle of a unary-binary arbor" id="arbor-cap"></section>
 <section class="proof" data-pdf="manuscripts/arbor-tilting.pdf" data-source="manuscripts/sources/arbor-tilting.zip" data-title="Counting support τ-tilting objects of unary-binary arbor algebras" id="arbor-tilting"></section>
+<section class="proof" data-pdf="manuscripts/typed-memory.pdf" data-source="manuscripts/sources/typed-memory.zip" data-title="Exact transition counts in memories with adversarial read errors" id="typed-memory"></section>
 <section class="proof" data-pdf="manuscripts/binomial-smoothing.pdf" data-source="manuscripts/sources/binomial-smoothing.zip" data-title="How many coin tosses make every bounded integer distribution unimodal?" id="binomial-smoothing"></section>
 <section class="proof" data-pdf="manuscripts/coherent-paths.pdf" data-source="manuscripts/sources/coherent-paths.zip" data-title="Eventual ultra-log-concavity of coherent path lengths on the second hypersimplex" id="coherent-paths"></section>
 <section class="proof" data-pdf="manuscripts/hook-threshold.pdf" data-source="manuscripts/sources/hook-threshold.zip" data-title="The last reversal of adjacent hook counts in two partition classes" id="hook-threshold"></section>

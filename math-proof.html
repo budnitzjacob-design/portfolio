@@ -447,6 +447,26 @@
 </details>
 <p>All 29,579 order-twenty-four colorings were independently checked by three-edge walks. The archive contains the full matching count, the original input and assignments, and a replay that uses only Python’s standard library. The full five-color conjecture remains open.</p>
 <div class="links"><a href="https://arxiv.org/pdf/1907.09838v2#page=6">Published six-color theorem and Figure 1</a> · <a href="manuscripts/sources/twenty-six-mark-verification.zip">Proof and order-twenty-four replay</a></div>
+<h3>When one bipartition class has no three marked spokes</h3>
+<div class="status">Classification and bounded checks</div>
+<p>Let a finite simple connected bipartite graph of maximum degree at most three have a nonempty set of marked edges. Suppose no vertex on one side of the bipartition is incident to three marks. Then every mark has at least six marked conflicts exactly when the graph is cubic, has girth at least six, and the marked edges are the complement of a perfect matching. In that case each mark has exactly six conflicts.</p>
+<details>
+<summary>Proof of the six-conflict classification</summary>
+<p>Call the two sides L and R, with no full marked star in R. A spoke at a full star in L can get at most two conflict continuations through the other two marked spokes combined, and four at its other end. Six distinct conflicts force equality. Thus each right neighbor of a left star has two marked edges leading to left star centers and one unmarked edge leading to a left vertex with exactly two marks.</p>
+<p>Let W be all left vertices with exactly two marks, and Y their right neighbors along marks. Since each vertex of Y has at most two marks, |Y| ≥ |W|. A mark between W and Y gets at most three continuations from its W endpoint. To get the remaining three, its Y endpoint needs an unmarked edge to a vertex in W. A marked middle edge there supplies at most one continuation, since Y has no neighbors that are full left star centers. Distinct vertices of Y need distinct unmarked incidences at W, so |Y| ≤ |W|. Equality uses every such incidence, leaving none for a neighbor of a left star. Thus there are no full left stars.</p>
+<p>If W is nonempty, the same equality makes W and Y a saturated cubic component with two marks at each vertex. It is the whole connected host. If only R has a vertex with two marks, exchange the sides. A marked matching has at most four conflicts per mark and cannot occur here. The unmarked edges now form a perfect matching. There are six possible conflict paths from each mark, with duplicate end edges precisely from squares with opposite marked edges. Every square contains an opposite pair of marks, because its unmarked edges are a matching. Hence the six-conflict condition holds exactly when there are no squares.</p>
+</details>
+<p>Five conflicts per mark do not suffice for this classification. On the published 16-vertex host <code>OsX@?_OAOL?g?_?G?AW?M</code>, the marking below has minimum marked conflict degree five. Vertex 3 has the only full marked star. A direct check found 45 conflicting pairs among the 16 marks.</p>
+<figure>
+<img src="images/shore-five-incidence.svg" width="216" height="233" style="max-width:100%;height:auto" alt="Eight-by-eight incidence diagram of the sharp example, with filled circles for the sixteen marked edges and outlined squares for the eight other host edges.">
+<figcaption>Rows and columns are the two sides of the host graph. The three marks at vertex 3 give the only full marked star.</figcaption>
+</figure>
+<details>
+<summary>Exact sixteen marked edges</summary>
+<p><code>0–1, 0–3, 1–4, 2–4, 2–6, 3–7, 3–8, 5–10, 5–11, 6–12, 7–9, 8–10, 9–14, 11–15, 13–14, 13–15</code></p>
+</details>
+<p>A separate bounded test found six compatible edges among every 21 marks on all 703 connected cubic bipartite hosts of order 20. Four-color certificates covered 676 hosts, integer covers covered 17, and both SAT and SMT excluded an obstruction on the remaining ten. A systematic sample of 64 hosts at order 22 and another 64 at order 24 all had four-color certificates. The samples cover only those selections. The exact connected threshold for six compatible marks remains open. Priority for the classification and sharp marking remains unresolved.</p>
+<div class="links"><a href="https://doi.org/10.1090/mcom/3701">Brinkmann, Goedgebeur and McKay census</a> · <a href="https://houseofgraphs.org/meta-directory/cubic">House of Graphs objects</a> · <a href="manuscripts/sources/six-conflict-shore-verification.zip">Proof, exact marking and bounded replay</a></div>
 <h3>Whole-graph catalogue checks through order 24</h3>
 <p>All 34,623 connected cubic bipartite graphs through order 24 in the House of Graphs census have explicit injective five-colorings. This adds 29,579 graphs at order twenty-four to the 5,044 already checked through order twenty-two. These are whole-graph color assignments. The nineteen-mark proof uses separate integer covers.</p>
 <p>The earlier check through order eighteen verified colorings of all 209 graphs and matched the sixty earlier objects through order sixteen. It also ruled out a fifteen-mark obstruction to a compatible four in all 207 eligible graphs. The two smaller graphs had fewer than fifteen edges.</p>

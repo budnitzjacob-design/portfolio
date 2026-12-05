@@ -6,7 +6,7 @@
 <title>Mathematics — Jacob Budnitz</title>
 <meta content="A record of mathematical proofs by Jacob Budnitz, with manuscripts and verification files." name="description"/>
 <link href="https://jacobbudnitz.com/math-proof.html" rel="canonical"/><link href="images/favicon.ico" rel="icon"/>
-<link href="css/math-proof.css?v=sidebar-figures" rel="stylesheet"/>
+<link href="css/math-proof.css?v=manuscript-search" rel="stylesheet"/>
 </head>
 <body>
 <main class="desktop">
@@ -374,11 +374,16 @@
 </div>
 </div>
 <input aria-label="Zoom percentage slider" id="zoom-slider" max="200" min="20" step="1" type="range" value="100"/>
-<input aria-label="Zoom percentage" id="zoom-number" max="200" min="20" step="1" type="number" value="100"/>
-<span aria-hidden="true" class="zoom-unit">%</span>
 </div>
+<div class="reader-files">
 <a download="" hidden="" id="word-source">Verification files</a>
+<form id="manuscript-search" role="search" aria-label="Search manuscript">
+<input aria-label="Search manuscript text" id="manuscript-query" type="search" placeholder="Search manuscript" autocomplete="off"/>
+<button class="arrow" type="submit" aria-label="Next matching page" title="Next matching page" disabled>↓</button>
+<output id="manuscript-matches" role="status" hidden></output>
+</form>
 <a download="" id="original">Download PDF</a>
+</div>
 </div>
 <div aria-label="Manuscript page" id="pages" role="region" tabindex="0"></div>
 <p id="reader-message" role="status"></p>
@@ -389,6 +394,6 @@
 </div>
 </main>
 <dialog aria-label="Enlarged mathematical visual" id="visual-dialog"><div class="visual-dialog-title"><strong id="visual-dialog-title">Visual</strong><button aria-label="Close enlarged visual" id="visual-close" type="button">✕</button></div><div id="visual-dialog-body"></div></dialog>
-<script defer="" src="math-proof.js?v=sidebar-figures"></script>
+<script defer="" src="math-proof.js?v=manuscript-search"></script>
 <script defer="" src="math-proof-cursor.js?v=cursor-3"></script>
 </body></html>

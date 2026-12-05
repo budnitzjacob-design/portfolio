@@ -7,7 +7,11 @@ const pages = $('#pages');
 const zoomPreset = $('#zoom-preset');
 const zoomOptions = $('#zoom-options');
 const zoomSlider = $('#zoom-slider');
-const zoomNumber = $('#zoom-number');
+const searchForm = $('#manuscript-search');
+const searchInput = $('#manuscript-query');
+const searchStatus = $('#manuscript-matches');
+const searchNext = searchForm.querySelector('button');
+let matchingPages = [], matchIndex = -1, searchable = false;
 const message = $('#reader-message');
 const previous = $('#prev');
 const next = $('#next');
@@ -102,6 +106,39 @@ function visiblePage() {
   pageNumber = Number(closest.dataset.page);
   pageControls();
 }
+function normalizeQuery(text) {
+  return text.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+function showSearchMatch(scroll) {
+  pages.querySelector('.search-match')?.classList.remove('search-match');
+  const query = normalizeQuery(searchInput.value);
+  searchStatus.hidden = !query;
+  searchNext.disabled = matchingPages.length < 2;
+  const frame = matchingPages[matchIndex];
+  searchStatus.textContent = frame ? `${matchIndex + 1} of ${matchingPages.length} pages`
+    : searchable ? 'No matches' : 'Searching…';
+  if (!frame) return;
+  frame.classList.add('search-match');
+  if (scroll) pages.scrollTop = frame.offsetTop - parseFloat(getComputedStyle(pages).paddingTop);
+}
+function findMatchingPages(scroll) {
+  const query = normalizeQuery(searchInput.value);
+  const activePage = matchingPages[matchIndex]?.dataset.page;
+  matchingPages = query && searchable ? [...pages.querySelectorAll('.paper-page')].filter(frame => {
+    const text = [...frame.querySelectorAll('.textLayer span[role="presentation"]')]
+      .map(span => span.textContent).join(' ');
+    return normalizeQuery(text).includes(query);
+  }) : [];
+  matchIndex = scroll ? 0 : Math.max(0, matchingPages.findIndex(frame => frame.dataset.page === activePage));
+  showSearchMatch(scroll);
+}
+searchInput.addEventListener('input', () => findMatchingPages(true));
+searchForm.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!matchingPages.length) return;
+  matchIndex = (matchIndex + 1) % matchingPages.length;
+  showSearchMatch(true);
+});
 async function drawPages(resetScroll = false) {
   if (!pdf) return;
   const ticket = ++drawing;
@@ -109,6 +146,9 @@ async function drawPages(resetScroll = false) {
   const file = pdf;
   const mode = zoomMode;
   const {TextLayer} = await pdfModule();
+  if (ticket !== drawing) return;
+  searchable = false;
+  searchNext.disabled = true;
   pages.replaceChildren();
   message.textContent = 'Rendering manuscript…';
   const padding = getComputedStyle(pages);
@@ -126,7 +166,6 @@ async function drawPages(resetScroll = false) {
       }
       if (number === 1 && fitLabels[mode]) {
         zoomSlider.value = Math.max(20, Math.min(200, Math.round(scale * 75)));
-        zoomNumber.value = zoomSlider.value;
       }
       const viewport = page.getViewport({scale});
       const frame = document.createElement('div');
@@ -156,6 +195,8 @@ async function drawPages(resetScroll = false) {
     pages.scrollTop = resetScroll ? 0 : oldFraction * (pages.scrollHeight - pages.clientHeight);
     if (resetScroll) pages.scrollLeft = 0;
     message.textContent = '';
+    searchable = true;
+    findMatchingPages(matchIndex === 0 && !matchingPages.length);
     visiblePage();
   } catch {
     if (ticket === drawing) message.textContent = 'This manuscript could not be displayed. Download the PDF to read it.';
@@ -163,6 +204,10 @@ async function drawPages(resetScroll = false) {
 }
 async function openFile(url) {
   const ticket = ++generation;
+  drawing++;
+  searchable = false;
+  searchInput.value = '';
+  findMatchingPages(false);
   message.textContent = 'Opening manuscript…';
   loader?.destroy();
   loader = pdf = undefined;
@@ -258,7 +303,6 @@ function setZoom(value, render = true) {
   $('#zoom-preset-value').textContent = label;
   if (!fitLabels[value]) {
     zoomSlider.value = value;
-    zoomNumber.value = value;
   }
   zoomOptions.querySelectorAll('[data-zoom]').forEach(option => {
     option.setAttribute('aria-selected', String(option.dataset.zoom === value));
@@ -269,7 +313,7 @@ zoomPreset.addEventListener('click', () => {
   const opening = zoomOptions.hidden;
   zoomOptions.hidden = !opening;
   zoomPreset.setAttribute('aria-expanded', String(opening));
-  if (opening) zoomOptions.querySelector('[aria-selected="true"]')?.focus();
+  if (opening) (zoomOptions.querySelector('[aria-selected="true"]') ?? zoomOptions.firstElementChild).focus();
 });
 zoomOptions.addEventListener('click', event => {
   const option = event.target.closest('[data-zoom]');
@@ -298,18 +342,6 @@ zoomSlider.addEventListener('input', () => {
 zoomSlider.addEventListener('change', () => {
   clearTimeout(zoomTimer);
   drawPages();
-});
-zoomNumber.addEventListener('input', () => {
-  const value = Number(zoomNumber.value);
-  if (!Number.isInteger(value) || value < 20 || value > 200) return;
-  setZoom(String(value), false);
-  clearTimeout(zoomTimer);
-  zoomTimer = setTimeout(() => drawPages(), 140);
-});
-zoomNumber.addEventListener('change', () => {
-  const value = Math.max(20, Math.min(200, Number(zoomNumber.value) || 100));
-  clearTimeout(zoomTimer);
-  setZoom(String(value));
 });
 new ResizeObserver(() => {
   const width = pages.clientWidth;

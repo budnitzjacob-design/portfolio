@@ -148,6 +148,7 @@
 <a href="#tier-complement-normal-form"><span><span class="proof-title">Complement closure for context-sensitive tier projection</span><small class="novelty-note">One deleting projection and opposite final-suffix tests recognize a tier language and its ordinary complement.</small></span></a>
 <a href="#reset-memory-efficiency"><span><span class="proof-title">Memory efficiency can fall as phonotactic support expands</span><small class="novelty-note">With matched uniform reset automata, a strictly larger word language has less predictive memory and can have arbitrarily lower efficiency.</small></span></a>
 <a href="#weak-determinism-direction"><span><span class="proof-title">Two definitions of weak determinism disagree on bidirectional spreading</span><small class="novelty-note">For each input letter, the printed bimachine condition forces a single look direction. Directional spreading gives a separation that survives reassignment of output origins. Priority remains unresolved.</small></span></a>
+<a href="#tree-substitution-decision"><span><span class="proof-title">Deciding definability by tree substitution grammars</span><small class="novelty-note">An effective reduction decides when a regular tree language has a finite grammar of literal tree fragments. Lean verifies the reduction and grammar reconstruction. Priority remains unresolved.</small></span></a>
 <a href="#tier-sample-exponent"><span><span class="proof-title">The alphabet exponent of multitier learning</span><small class="novelty-note">The worst-case number of positive examples grows at exponential base two with alphabet size. Lean verifies the finite bounds for Yi’s rate question. Priority for the construction remains unresolved.</small></span></a>
 <a href="#single-tier-sample-bounds"><span><span class="proof-title">Sharp sample bounds for single-tier languages</span><small class="novelty-note">For one unknown tier, the sharp worst-case sample orders are qᵏ words and kqᵏ total letters. Lean verifies the finite bounds. Priority remains unresolved.</small></span></a>
 </details>
@@ -492,6 +493,12 @@
 <img src="images/proof-visuals/weak-determinism-direction.png" width="600" height="223" loading="lazy" alt="Maasai vowel table with four entries. The vowel is unchanged with no trigger on either side and raised when there is a trigger on either side."/>
 <figcaption class="visual-caption">For the published nonlow vowel, the condition must license the unchanged output even though its row and column both vary.</figcaption>
 </figure>
+<figure class="math-visual proof-visual" data-proof="tree-substitution-decision" hidden id="tree-substitution-decision-visual">
+<button aria-label="Enlarge diagram: Counting the height of a tree fragment" class="window-control visual-expand" data-visual="tree-substitution-decision-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Counting the height of a tree fragment</h3>
+<img src="images/proof-visuals/tree-substitution-decision.png" width="600" height="236" loading="lazy" alt="An example branching tree split into two fragments. A dashed cut above the second x resets the counter to zero. The largest value on any displayed branch is one, giving fragment height two."/>
+<figcaption class="visual-caption">A cut starts a new fragment and resets the counter. At the parent fragment it marks an open leaf carrying the same label.</figcaption>
+</figure>
 <figure class="math-visual proof-visual" data-proof="finite-delicate" hidden id="finite-delicate-visual">
 <button aria-label="Enlarge diagram: Eight flips of the first block" class="window-control visual-expand" data-visual="finite-delicate-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
 <h3>Eight flips of the first block</h3>
@@ -570,6 +577,7 @@
 <section class="proof" data-pdf="manuscripts/tier-complement-normal-form.pdf" data-source="manuscripts/sources/tier-complement-normal-form-verification.zip" data-title="Complement closure for context-sensitive tier projection" id="tier-complement-normal-form"></section>
 <section class="proof" data-pdf="manuscripts/reset-memory-efficiency.pdf" data-source="manuscripts/sources/reset-memory-efficiency-verification.zip" data-title="Memory efficiency can fall as phonotactic support expands" id="reset-memory-efficiency"></section>
 <section class="proof" data-pdf="manuscripts/weak-determinism-direction.pdf" data-source="manuscripts/sources/weak-determinism-direction-verification.zip" data-title="Two definitions of weak determinism disagree on bidirectional spreading" id="weak-determinism-direction"></section>
+<section class="proof" data-pdf="manuscripts/tree-substitution-decision.pdf" data-source="manuscripts/sources/tree-substitution-decision-verification.zip" data-title="Deciding definability by tree substitution grammars" id="tree-substitution-decision"></section>
 <section class="proof" data-pdf="manuscripts/tier-sample-exponent.pdf" data-source="manuscripts/sources/tier-sample-exponent-verification.zip" data-title="The alphabet exponent of multitier learning" id="tier-sample-exponent"></section>
 <section class="proof" data-pdf="manuscripts/single-tier-sample-bounds.pdf" data-source="manuscripts/sources/single-tier-sample-bounds-verification.zip" data-title="Sharp sample bounds for single-tier languages" id="single-tier-sample-bounds"></section>
 <section class="proof" id="injective-edge-lists" tabindex="-1">

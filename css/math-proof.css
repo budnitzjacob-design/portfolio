@@ -82,6 +82,8 @@ h1 { margin: 0; font-size: 24px; }
 .select-menu a[aria-current] { background: var(--blue); color: white; }
 .proof { padding: 14px; }
 .proof h2 { font-size: 19px; line-height: 1.25; margin: 0 0 8px; }
+.proof h3 { font-size: 15px; margin: 1.4em 0 0.35em; }
+.proof h3 + p { margin: 0 0 1em; }
 .status { font-size: 14px; color: #555449; }
 .links {
   display: grid;

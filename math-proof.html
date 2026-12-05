@@ -5,7 +5,7 @@
 <title>math proof — Jacob Budnitz</title>
 <meta name="description" content="A record of mathematical proofs by Jacob Budnitz, with manuscripts and verification files.">
 <link rel="canonical" href="https://jacobbudnitz.com/math-proof.html"><link rel="icon" href="images/favicon.ico">
-<link rel="stylesheet" href="css/math-proof.css?v=luna">
+<link rel="stylesheet" href="css/math-proof.css?v=grid-papers">
 
 </head>
 <body>
@@ -16,17 +16,49 @@
       <a href="index.html">Home</a>
       <a href="https://github.com/budnitzjacob-design/math-proofs-record">GitHub</a>
     </nav>
-    <div class="content"><h1>Proof archive</h1><p class="intro">Verification snapshot · December 4, 2026<br><a class="repo" href="https://github.com/budnitzjacob-design/math-proofs-record/tree/b0e62e6">Browse the dated GitHub snapshot</a></p>
+    <div class="content"><h1>Proof archive</h1><p class="intro">Verification snapshot · December 4, 2026<br><a class="repo" href="https://github.com/budnitzjacob-design/math-proofs-record/tree/d59a006f15f58dbafe0a53e27743d147604b6de4">Browse the dated GitHub snapshot</a></p>
 <div class="panes">
 <div class="palette"><div class="tab">Proofs</div>
 <nav class="select-menu" aria-label="Select a proof">
   <a href="#proof-1"><span aria-hidden="true">01</span>A sharp precinct size for deletion-robust instant runoff</a>
   <a href="#proof-2"><span aria-hidden="true">02</span>Deleting one leaf separates every domination mode</a>
   <a href="#proof-3"><span aria-hidden="true">03</span>Two free endpoint choices in a uniform linear hyperpath</a>
+  <a href="#proof-4"><span aria-hidden="true">04</span>A counterexample to sharpness in polluted grid bootstrap percolation</a>
+  <a href="#proof-5"><span aria-hidden="true">05</span>The skewness of odd Cartesian grids</a>
 </nav></div>
 <fieldset class="files"><legend>Proof files</legend>
 <section class="proof" id="proof-1" tabindex="-1"><h2>A sharp precinct size for deletion-robust instant runoff</h2><div class="inner"><div class="status">Registered in the Solved ledger</div><p>Written proof and formal Lean statement for the precinct problem.</p><div class="links"><a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/b0e62e6/precinct/manuscript.pdf">Read PDF</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/b0e62e6/precinct/manuscript.tex">TeX source</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/b0e62e6/precinct/Precinct.lean">Lean proof</a></div></div></section>
 <section class="proof" id="proof-2" tabindex="-1"><h2>Deleting one leaf separates every domination mode</h2><div class="inner"><div class="status">Registered in the Solved ledger</div><p>Tree domination polynomial result with a complete verification archive. The manuscript records its priority limits.</p><div class="links"><a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/b0e62e6/leaf-modes/leaf-modes.pdf">Read PDF</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/b0e62e6/leaf-modes/leaf-modes.tex">TeX source</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/b0e62e6/leaf-modes/leaf-modes-artifact-v1.zip">Verification archive</a></div></div></section>
 <section class="proof" id="proof-3" tabindex="-1"><h2>Two free endpoint choices in a uniform linear hyperpath</h2><div class="inner"><div class="status">Published preprint · Zenodo</div><p>A direct explanation of the square factor in Galvin and Sharpe’s count. The numerical divisibility theorem is prior work. Historical priority for this explanation remains unresolved.</p><div class="links"><a href="https://doi.org/10.5281/zenodo.24848772">Published record</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/b0e62e6/hyperpath/hyperpath-note.pdf">Read PDF</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/b0e62e6/hyperpath/hyperpath-note.tex">TeX source</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/b0e62e6/hyperpath/Hyperpath.lean">Lean proof</a></div></div></section>
+<section class="proof" id="proof-4" tabindex="-1">
+  <h2>A counterexample to sharpness in polluted grid bootstrap percolation</h2>
+  <div class="inner">
+    <div class="status">Lean-verified counterexample</div>
+    <h3>Problem</h3>
+    <p>How many seeds can a rectangular grid require after a fixed number of sites are blocked? Brešar, Hedžet and Henning asked whether their worst-case lower bound is always exact.</p>
+    <h3>Result</h3>
+    <p>Eight blocked sites on a 7 × 7 board leave a grid that requires exactly 16 seeds. The proposed formula gives 15. The paper gives the lower bound and an activation table. Lean verifies the full counterexample. Priority remains unresolved.</p>
+    <div class="links">
+      <a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/d59a006f15f58dbafe0a53e27743d147604b6de4/polluted-grid/polluted-grid.pdf">Read PDF</a>
+      <a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/d59a006f15f58dbafe0a53e27743d147604b6de4/polluted-grid/polluted-grid.tex">TeX source</a>
+      <a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/d59a006f15f58dbafe0a53e27743d147604b6de4/polluted-grid/Polluted.lean">Lean proof</a>
+    </div>
+  </div>
+</section>
+<section class="proof" id="proof-5" tabindex="-1">
+  <h2>The skewness of odd Cartesian grids</h2>
+  <div class="inner">
+    <div class="status">Written proof with a Lean-verified parity argument</div>
+    <h3>Problem</h3>
+    <p>How many edges must be removed to make an odd grid planar? Ng, Chia and Ong asked this for products of three odd-order paths and for Cartesian powers of a single odd-order path in dimension at least three. All path orders are at least three.</p>
+    <h3>Result</h3>
+    <p>Both conjectures hold. A grid with E edges and V vertices in either family requires exactly E − 2V + 5 deletions. Lean verifies the square-parity obstruction. The manuscript supplies the planar reduction and cites the matching upper bounds. Priority for this application remains unresolved.</p>
+    <div class="links">
+      <a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/d59a006f15f58dbafe0a53e27743d147604b6de4/odd-grids/odd-grids.pdf">Read PDF</a>
+      <a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/d59a006f15f58dbafe0a53e27743d147604b6de4/odd-grids/odd-grids.tex">TeX source</a>
+      <a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/d59a006f15f58dbafe0a53e27743d147604b6de4/odd-grids/GridParity.lean">Lean parity proof</a>
+    </div>
+  </div>
+</section>
 </fieldset></div>
-</div><div class="footer">Pinned Lean and Mathlib dependencies, verification instructions and SHA-256 checksums are in the <a href="https://github.com/budnitzjacob-design/math-proofs-record/tree/b0e62e6">repository</a>.</div></div></main><script src="math-proof.js" defer></script></body></html>
+</div><div class="footer">Pinned Lean and Mathlib dependencies, verification instructions and SHA-256 checksums are in the <a href="https://github.com/budnitzjacob-design/math-proofs-record/tree/d59a006f15f58dbafe0a53e27743d147604b6de4">repository</a>.</div></div></main><script src="math-proof.js" defer></script></body></html>

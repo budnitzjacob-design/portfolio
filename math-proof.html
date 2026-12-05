@@ -58,6 +58,7 @@
 <details open>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Graph domination and isolation</span></summary>
 <a href="#proof-2"><span><span class="proof-title">Deleting one leaf separates every domination mode</span><small class="novelty-note">Earlier solutions exist. This proof uses a finite smoothing bound.</small></span></a>
+<a href="#isolation-packing"><span><span class="proof-title">A packing bound for total isolation at minimum degree four</span><small class="novelty-note">Priority unresolved. The two-thirds conjecture holds for all graphs of minimum degree at least four. The proof also bounds total domination.</small></span></a>
 <a href="#isolation-paths"><span><span class="proof-title">The total isolation game on disjoint five-vertex paths</span><small class="novelty-note">Priority unresolved. The two starting-player values are proved for every number of paths. Henning and Rall give the one-path case.</small></span></a>
 <a href="#total-isolation"><span><span class="proof-title">The total isolation game</span><small class="record-status">In progress</small></span></a>
 </details>
@@ -139,12 +140,13 @@
 <div class="links"><a href="https://ajc.maths.uq.edu.au/pdf/96/ajc_v96_p287-303.pdf#page=13">Conjecture 4.5 in the original paper</a></div>
 </section>
 <section class="proof" data-pdf="manuscripts/sink-attachments.pdf" data-title="Real zeros of line-graph sink polynomials" id="sink-roots"></section>
+<section class="proof" data-pdf="manuscripts/isolation-packing.pdf" data-source="manuscripts/sources/isolation-packing.zip" data-title="A packing bound for total isolation at minimum degree four" id="isolation-packing"></section>
 <section class="proof" data-pdf="manuscripts/isolation-paths.pdf" data-source="manuscripts/sources/isolation-paths.zip" data-title="The total isolation game on disjoint five-vertex paths" id="isolation-paths"></section>
 <section class="proof" id="total-isolation" tabindex="-1">
 <h2>The total isolation game</h2>
 <div class="status">In progress</div>
 <h3>Problem</h3><p>When Dominator starts, can optimal play always finish within two-thirds of the number of vertices, assuming every component has at least three vertices?</p>
-<h3>Progress</h3><p>Exact play respected the bound in all 494,515 pairs of connected components of orders 3–7 and all 477,191 triples of orders 3–6, up to isomorphism. The bound for arbitrary graphs remains open. The <a href="#isolation-paths">five-vertex path theorem</a> gives exact lengths for any number of those paths.</p>
+<h3>Progress</h3><p>Exact play respected the bound in all 494,515 pairs of connected components of orders 3–7 and all 477,191 triples of orders 3–6, up to isomorphism. The <a href="#isolation-packing">packing bound</a> proves the conjecture when every vertex has at least four neighbors. The general case remains open. The <a href="#isolation-paths">five-vertex path theorem</a> gives exact lengths for any number of those paths.</p>
 <div class="links"><a href="https://arxiv.org/abs/2601.03363">Conjecture 1 in the original paper</a></div>
 </section>
 </fieldset>

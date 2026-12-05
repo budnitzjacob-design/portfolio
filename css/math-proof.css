@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single:wght@700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+:root {
+  color-scheme: dark;
+  --yellow: #eaff43;
+  --pink: #ff65c5;
+  --cyan: #7cf4ff;
+  --panel: #141423;
+  background: #090910;
+  color: #f2efff;
+  font: 16px/1.55 'IBM Plex Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+
+.desktop {
+  min-height: 100vh;
+  padding: clamp(16px, 5vw, 72px);
+  background: repeating-linear-gradient(transparent 0 3px, #aaaaff09 3px 4px);
+}
+
+.window { max-width: 980px; margin: auto; }
+
+.menu {
+  display: flex;
+  justify-content: space-between;
+  border-block: 1px solid #52526c;
+  padding: 9px 0;
+  color: var(--cyan);
+}
+
+h1 {
+  margin: 22px 0 0;
+  color: var(--yellow);
+  font: 700 clamp(3rem, 12vw, 8rem)/1 'Bitcount Prop Single', monospace;
+  text-shadow: 4px 4px #59345a;
+}
+
+.intro { margin: 12px 0 42px; color: #c9c6df; }
+.repo { color: var(--cyan); }
+
+.proof {
+  --accent: var(--yellow);
+  margin: 0 7px 26px 0;
+  padding: clamp(16px, 3vw, 30px);
+  border: 1px solid var(--accent);
+  background: var(--panel);
+  box-shadow: 6px 6px 0 var(--accent);
+}
+
+.proof:nth-of-type(2) { --accent: var(--pink); }
+.proof:nth-of-type(3) { --accent: var(--cyan); }
+.proof h2 { margin: 0 0 8px; font-size: clamp(1.12rem, 2.9vw, 1.65rem); line-height: 1.2; }
+.status { color: var(--accent); font-size: .875rem; }
+.proof p { max-width: 70ch; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.links a {
+  border: 1px solid var(--accent);
+  padding: 8px 12px;
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.links a:hover { background: var(--accent); color: #090910; }
+.footer { margin-top: 36px; color: #c9c6df; font-size: .875rem; }

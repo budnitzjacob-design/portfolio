@@ -115,7 +115,7 @@
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Graph coloring</span></summary>
 <a href="#injective-edge-lists"><span><span class="proof-title">A double star with no injective coloring from two-element lists</span><small class="novelty-note">This answers a coloring question with a small network. Two shared colors suffice, but giving each link its own list of two allowed colors can make the job impossible. The example joins the centers of two three-leaf stars. The reason the lists fail was already known in another coloring problem. An earlier application here may exist.</small><small class="record-status">Research note</small></span></a>
-<a href="#injective-edge-five"><span><span class="proof-title">Five injective edge colors for subcubic bipartite graphs</span><small class="novelty-note">In connected hosts, thirteen marks guarantee four compatible edges and nineteen guarantee five. Both thresholds are sharp. The conjecture about coloring the whole graph remains open.</small><small class="record-status">Partial results</small></span></a>
+<a href="#injective-edge-five"><span><span class="proof-title">Five injective edge colors for subcubic bipartite graphs</span><small class="novelty-note">In connected hosts, twenty-three marks guarantee six compatible edges. The exact threshold is twenty-two or twenty-three. The whole-graph five-color conjecture remains open.</small><small class="record-status">Partial results</small></span></a>
 </details>
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Graph distances</span></summary>
@@ -769,6 +769,20 @@
 <section class="proof" id="injective-edge-five" tabindex="-1">
 <h2>Five injective edge colors for subcubic bipartite graphs</h2>
 <div class="status">Partial results and bounded search</div>
+<h3 id="connected-twenty-three-mark-theorem">Twenty-three marked edges guarantee six in connected hosts</h3>
+<div class="status">Computer-assisted partial result</div>
+<p>In every finite connected simple bipartite graph of maximum degree three, any twenty-three marked edges contain six that can share one injective color. The known connected 21-mark example has no compatible six, so the exact threshold is twenty-two or twenty-three.</p>
+<p>The proof classifies the graphs induced by the endpoints of seventeen marks with no compatible five. Only two endpoint graphs occur, with the following markings.</p>
+<ul>
+<li>The Franklin graph with all eighteen host edges present and any seventeen marked.</li>
+<li>The induced graph from row 89 of the order-24 cubic bipartite census, with its six-cycle, ten-cycle and single-edge marking.</li>
+</ul>
+<details>
+<summary>How the seventeen-mark classification proves the connected guarantee</summary>
+<p>The earlier reduction forces a mark with exactly five conflicts in any putative 23-mark obstruction. The seventeen marks compatible with it would form one of the two classified marked graphs. Franklin is cubic and has only eighteen host edges. The row-89 marking forces six in every connected extension retaining those seventeen marks and any five additional marks.</p>
+<p>The balanced large-shore replay verified 153 SAT exclusions and three analytic cases. The small-shore certificate check and the 10,503 large-shore support checks are included in the archive. The same classification also forces every mark in any 22-mark obstruction to have at least five marked conflicts.</p>
+</details>
+<p>The general 22-mark guarantee and the whole-graph five-color conjecture remain open. <a href="manuscripts/sources/connected-twenty-three-mark-verification.zip">Connected theorem, classification and exact replay</a></p>
 <p>Conjecture 8.2 of Ferdjallah, Kerdjoudj and Raspaud asks whether five colors suffice for every subcubic bipartite graph. Every one of the 73 color-class-preserving generator outputs for connected cubic bipartite graphs of orders 6–16 has an explicit injective edge coloring with at most five colors. Forgetting the bipartition labels leaves 60 graphs up to isomorphism, with 1, 1, 2, 5, 13 and 38 at successive even orders.</p>
 <p>Every edge in the library can serve as the deleted edge when joining blocks in a ring with a common five-color palette. Of 1,626 marked edges, 1,621 satisfy the stronger condition that the marked color is absent from all four incident neighbors. Both orientations of the remaining five satisfy a one-sided condition. An independent checker accepted all 3,252 oriented marks, and explicit rings passed direct coloring checks. The general conjecture remains open.</p>
 <p>A separate check covered every ordered choice of two roots from the 1,084 vertex records and every bijection between their three neighbors. After deleting the roots and joining the matched neighbors across the cut, each of the 7,050,336 choices admits an explicit injective edge coloring with at most five colors. Many choices give isomorphic graphs. The check groups the roots into 33 classes by the color sets available at their three ports, and replays all 6,534 ordered class-pair and bijection cases on constructed graphs. The checker also rejected deliberately damaged colorings.</p>
@@ -838,7 +852,7 @@
 <div class="links"><a href="manuscripts/sources/connected-twenty-mark-proof.zip">Written proof and Franklin classification replay</a></div>
 <h3>Twenty-six marked edges guarantee six compatible edges</h3>
 <div class="status">Computer-assisted partial result</div>
-<p>In every finite simple bipartite graph of maximum degree at most three, any twenty-six marked edges contain six that can share one injective color. The published six-color theorem gives six among thirty-one marks. Twenty-five marks can fail in five disjoint copies of the five distinguished edges in Figure 1. The connected threshold lies between twenty-two and twenty-four, as shown below.</p>
+<p>In every finite simple bipartite graph of maximum degree at most three, any twenty-six marked edges contain six that can share one injective color. The published six-color theorem gives six among thirty-one marks. Twenty-five marks can fail in five disjoint copies of the five distinguished edges in Figure 1.</p>
 <details>
 <summary>Proof of the twenty-six-mark guarantee</summary>
 <p>If the marks meet several components and there is no compatible six, their maximum compatible sizes add to at most five. The earlier guarantees imply that each component contains at most five marks per edge in its largest compatible set, for at most twenty-five marks. The same argument applies after restricting the host to marked endpoints, since that restriction preserves every conflict.</p>
@@ -865,11 +879,11 @@
 <summary>Exact sixteen marked edges</summary>
 <p><code>0–1, 0–3, 1–4, 2–4, 2–6, 3–7, 3–8, 5–10, 5–11, 6–12, 7–9, 8–10, 9–14, 11–15, 13–14, 13–15</code></p>
 </details>
-<p>A separate bounded test found six compatible edges among every 21 marks on all 703 connected cubic bipartite hosts of order 20. Four-color certificates covered 676 hosts, integer covers covered 17, and both SAT and SMT excluded an obstruction on the remaining ten. A systematic sample of 64 hosts at order 22 and another 64 at order 24 all had four-color certificates. The samples cover only those selections. The connected threshold remains between twenty-two and twenty-four. Priority for the classification and sharp marking remains unresolved.</p>
+<p>A separate bounded test found six compatible edges among every 21 marks on all 703 connected cubic bipartite hosts of order 20. Four-color certificates covered 676 hosts, integer covers covered 17, and both SAT and SMT excluded an obstruction on the remaining ten. A systematic sample of 64 hosts at order 22 and another 64 at order 24 all had four-color certificates. The samples cover only those selections. Priority for the classification and sharp marking remains unresolved.</p>
 <div class="links"><a href="https://doi.org/10.1090/mcom/3701">Brinkmann, Goedgebeur and McKay census</a> · <a href="https://houseofgraphs.org/meta-directory/cubic">House of Graphs objects</a> · <a href="manuscripts/sources/six-conflict-shore-verification.zip">Proof, exact marking and bounded replay</a></div>
 <h3>Twenty-five marked edges suffice in connected hosts</h3>
 <div class="status">Computer-assisted partial result</div>
-<p>In every finite simple connected bipartite graph of maximum degree at most three, any twenty-five marked edges contain six that can share one injective color. The stronger twenty-four-mark result below supersedes this connected upper bound. Twenty-six remains sharp for arbitrary hosts.</p>
+<p>In every finite simple connected bipartite graph of maximum degree at most three, any twenty-five marked edges contain six that can share one injective color. The twenty-three-mark theorem above gives the current connected upper bound. Twenty-six remains sharp for arbitrary hosts.</p>
 <figure>
 <img src="images/two-marked-stars.svg" width="282" height="203" style="max-width:100%;height:auto" alt="Two marked stars centered at x and z share one neighbor q. The two dashed spokes to q are omitted. The other four solid spokes form a compatible set.">
 <figcaption>If two marked stars share exactly one neighbor, keep the four spokes away from that neighbor. Two compatible far edges would complete a set of six.</figcaption>
@@ -884,7 +898,7 @@
 <p>The sharpness examples at twenty-five marks also admit an exact classification for arbitrary hosts. Every component containing marks is the ten-vertex Möbius ladder of Figure 1. Mark either an alternating five-edge matching of its ten-cycle or the whole cycle. The possible marked component sizes are 5 + 5 + 5 + 5 + 5, 10 + 5 + 5 + 5, and 10 + 10 + 5. The earlier thresholds force equality in each component, and the independent rim check identifies the possible markings. <a href="manuscripts/sources/mobius-rim-verification.zip">Component proof and rim replay</a></p>
 <h3>Twenty-four marked edges guarantee six in connected hosts</h3>
 <div class="status">Computer-assisted partial result</div>
-<p>In every finite simple connected bipartite graph of maximum degree at most three, any twenty-four marked edges contain six that can share one injective color. A connected example with twenty-one marks has no compatible six, so the exact connected threshold lies between twenty-two and twenty-four. Twenty-six remains sharp for arbitrary hosts.</p>
+<p>In every finite simple connected bipartite graph of maximum degree at most three, any twenty-four marked edges contain six that can share one injective color. The twenty-three-mark theorem above strengthens this earlier connected guarantee. Twenty-six remains sharp for arbitrary hosts.</p>
 <h3>The Franklin graph is the only connected eighteen-mark exception</h3>
 <div class="status">Computer-assisted partial result</div>
 <p>In a finite simple connected bipartite graph of maximum degree at most three, any eighteen marked edges contain five that can share one injective color, except when the host is the Franklin graph and all eighteen of its edges are marked. The example above has forty-two compatible four-sets and no compatible five.</p>
@@ -909,9 +923,9 @@
 </details>
 <p>Direct checks of the joined example found 480 compatible five-sets and no compatible six among its 54,264 six-edge selections. Priority remains unresolved for the marking and the thresholds. The original five-color conjecture remains open.</p>
 <div class="links"><a href="https://houseofgraphs.org/meta-directory/cubic">Published cubic objects</a> · <a href="manuscripts/sources/residual-eighteen-verification.zip">Proof, integer certificates and exact witnesses</a></div>
-<h3>A smaller search space for connected twenty-three marks</h3>
+<h3>The earlier reduction used in the twenty-three-mark proof</h3>
 <div class="status">Necessary conditions and bounded census</div>
-<p>Any connected 23-mark obstruction to a compatible six must have a connected graph induced by its marked endpoints. Each mark conflicts with at least five others, and some mark conflicts with exactly five. The larger shore of the endpoint graph has fourteen to sixteen vertices, with at most 32 vertices overall. The exact connected threshold remains between twenty-two and twenty-four.</p>
+<p>The reduction used in the twenty-three-mark proof starts from a hypothetical obstruction and shows that its marked endpoint graph is connected. Its minimum marked conflict degree is exactly five, and some mark attains that minimum. The larger shore has fourteen to sixteen vertices, with at most 32 vertices overall.</p>
 <details>
 <summary>How the cubic census bounds twenty-three-mark obstructions</summary>
 <p>Every selection of 22 marks contains a compatible six on all 280,228 eligible connected cubic bipartite hosts through order 26. Of these, 280,158 admit four compatible classes with at most one edge omitted. At least 21 marks then lie in those four classes. The other 70 hosts have exact integer covers ruling out every failing selection.</p>
@@ -935,7 +949,7 @@
 <p>Das and Santra give earlier local bridge-state rules in Lemma 1 and §3.3.1, Equation (1), of their work on cactus graphs. Priority for the present marked threshold remains unresolved. <a href="https://doi.org/10.2139/ssrn.7539438">Das and Santra’s paper</a></p>
 <h4>Two unmarked cut edges also force six at twenty-three marks</h4>
 <p>If deleting two unmarked edges leaves two connected sides with marks on both sides, then among twenty-three marks there are six compatible edges. For each cut edge, omit marks meeting one of its endpoints and combine compatible sets from the resulting sides. Checking all four choices against the side bounds eliminates every possible count at twenty-three.</p>
-<p>Thus, after contracting every marked edge in the endpoint graph of a putative 23-mark obstruction, the resulting multigraph has no edge cut of size one or two. Its cuts retain edge multiplicities. The general threshold remains between twenty-two and twenty-four. Priority for this cut bound remains unresolved. <a href="manuscripts/sources/two-edge-cut-verification.zip">Proof and arithmetic replay</a></p>
+<p>Thus, after contracting every marked edge in the endpoint graph of a putative 23-mark obstruction, the resulting multigraph has no edge cut of size one or two. Its cuts retain edge multiplicities. Priority for this cut bound remains unresolved. <a href="manuscripts/sources/two-edge-cut-verification.zip">Proof and arithmetic replay</a></p>
 <h4>Twenty-two marks guarantee six across two unmarked cut edges</h4>
 <div class="status">Computer-assisted partial result</div>
 <p>In a connected finite simple bipartite graph of maximum degree three, suppose two unmarked cut edges separate two connected sides, each with at least one internal mark. Any twenty-two marks then contain six compatible edges, including in the 21+1 split. The bound is sharp. Adding the unmarked edge 7–26 to the joined 21-mark example gives two unmarked cut edges and still leaves no compatible six.</p>
@@ -984,7 +998,7 @@
 <summary>How the marked cut edge strengthens the side count</summary>
 <p>When a compatible set on the smaller side touches <i>d</i> cut endpoints, omit at most 2<i>d</i> marks on the larger side. If the chosen set can also share a color with the marked cut edge, retain that edge as a pendant edge of the larger side. Apply the side bound to the extra mark there. This leaves three finite connector searches at six, eight and ten smaller-side marks. All returned zero failures. Before using the marked pendant edge, the ten-mark search left the historical Möbius ladder with one port chord removed and all ten rim edges marked. Two rim edges can join the marked cut edge, so this case also yields six.</p>
 </details>
-<p>The cutoff applies to cuts with exactly one marked edge. The general connected threshold remains between twenty-two and twenty-four, and priority for the cut result remains unresolved. <a href="manuscripts/sources/one-marked-edge-cut-verification.zip">Proof and portable replay</a></p>
+<p>The cutoff applies to cuts with exactly one marked edge. Priority for the cut result remains unresolved. <a href="manuscripts/sources/one-marked-edge-cut-verification.zip">Proof and portable replay</a></p>
 <h4>Subdivision checks and a sufficient condition</h4>
 <p>Subdividing a single edge twice in the cubic catalogue through order 16 gives 410 distinct hosts from 1,305 eligible edge choices. Four compatible classes certify 404 hosts. Direct checks of 9,375,931 seventeen-mark selections on the other six recover only the known row-89 marked block above.</p>
 <p>The order-18 parent census adds 4,023 edge choices giving 1,951 distinct children. Four classes certify 1,928 of them. Exact counting on the other 23 covers 1,193,606,505 selections of seventeen marks and finds no new exception. The previously identified block is therefore still the only exception among subdivisions of parents through order 18. <a href="manuscripts/sources/order-eighteen-subdivision-verification.zip">Order-18 certificates and replay</a></p>

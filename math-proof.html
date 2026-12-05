@@ -143,6 +143,7 @@
 </details>
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Mathematical linguistics</span></summary>
+<a href="#exchange-finite-horizon"><span><span class="proof-title">How many path lengths make a power ranking hard?</span><small class="novelty-note">Counting paths through length three takes polynomial time on bipartite networks. From four lengths onward, checking a specified power ranking is complete for polynomial time with parallel NP queries, even when both bargaining payoffs are fixed at one. This includes the eight-term index. Priority is provisional.</small></span></a>
 <a href="#exchange-leaf-rank"><span><span class="proof-title">Can two theories agree about an actor’s bargaining power?</span><small class="novelty-note">Two actors can receive zero in every balanced bargain while their structural power scores differ. For the index counting all disjoint simple paths, checking a specified pair’s ranking is complete for polynomial time with parallel NP queries, even on connected bipartite networks. Priority is provisional.</small></span></a>
 <a href="#bpe-two-slot-cut"><span><span class="proof-title">When do full token merges become hard to optimize?</span><small class="novelty-note">One new spelling admits a linear-time algorithm. With two slots, optimizing full merges is already NP-hard and APX-complete, even on one presegmented unary string. The result holds at every larger fixed cap. The paper credits the earlier cut construction and one-slot algorithm. Priority for the fixed-cap classification is provisional.</small></span></a>
 <a href="#bpe-cap-forest"><span><span class="proof-title">Can the best partial merges be found for a fixed vocabulary budget?</span><small class="novelty-note">This gives an exact way to find the most space that token merges can save when the number of new spellings is fixed. The algorithm can choose which occurrences to merge. It finds the best saving without trying every possible sequence of choices, even when training must stop as soon as the last spelling is added. An earlier algorithm may exist.</small></span></a>
@@ -464,6 +465,12 @@
 <img src="images/proof-visuals/hk-transfer.png?v=clear-labels" width="600" height="284" loading="lazy" alt="The segment from w_i minus e outside the ball to w_i inside crosses the boundary at u_i. A support line passes through u_i."/>
 <figcaption class="visual-caption">A schematic two-dimensional section shows one segment crossing the radius-r boundary at uᵢ = wᵢ − tᵢe with 0 &lt; tᵢ &lt; 1. The line represents the supporting hyperplane fᵢ(x) = r. Since fᵢ(e) &lt; 0, each uᵢ − ae with a &gt; 0 lies outside the ball.</figcaption>
 </figure>
+<figure class="math-visual proof-visual" data-proof="exchange-finite-horizon" hidden id="exchange-finite-horizon-visual">
+<button aria-label="Enlarge diagram" class="window-control visual-expand" data-visual="exchange-finite-horizon-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Eight counts for a path and a star</h3>
+<img src="images/proof-visuals/exchange-finite-horizon.png" width="920" height="311" loading="lazy" alt="Two four-vertex inputs give rooted count vectors 4, 4, 4, 2, 2, 1, 1, 1 and 4, 4, 4, 1, 1, 1, 1, 0."/>
+<figcaption class="visual-caption">After the three marked pairs cancel, the first and last counts determine the score. A four-vertex path fits in the first input. The star has no such path.</figcaption>
+</figure>
 <figure class="math-visual proof-visual" data-proof="exchange-leaf-rank" hidden id="exchange-leaf-rank-visual">
 <button aria-label="Enlarge diagram" class="window-control visual-expand" data-visual="exchange-leaf-rank-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
 <h3>Two actors with the same bargaining payoff</h3>
@@ -726,6 +733,7 @@
 <section class="proof" data-pdf="manuscripts/hk-transfer.pdf" data-source="manuscripts/sources/hk-transfer.zip" data-title="One period suffices for the five-agent escape criterion" id="hk-transfer"></section>
 <section class="proof" data-pdf="manuscripts/hk-facets.pdf" data-source="manuscripts/sources/hk-facets.zip" data-title="All periods for a rhombic dodecahedral confidence ball" id="hk-facets"></section>
 <section class="proof" data-pdf="manuscripts/hk-switch.pdf" data-source="manuscripts/sources/hk-switch.zip" data-title="A five-agent opinion cycle with three confidence neighborhoods" id="hk-switch"></section>
+<section class="proof" data-pdf="manuscripts/exchange-finite-horizon.pdf" data-source="manuscripts/sources/exchange-finite-horizon.zip" data-title="How many path lengths make a power ranking hard?" id="exchange-finite-horizon"></section>
 <section class="proof" data-pdf="manuscripts/exchange-leaf-rank.pdf" data-source="manuscripts/sources/exchange-leaf-rank.zip" data-title="Can two theories agree about an actor’s bargaining power?" id="exchange-leaf-rank"></section>
 <section class="proof" data-pdf="manuscripts/bpe-two-slot-cut.pdf" data-source="manuscripts/sources/bpe-two-slot-cut.zip" data-title="When do full token merges become hard to optimize?" id="bpe-two-slot-cut"></section>
 <section class="proof" data-pdf="manuscripts/bpe-cap-forest.pdf" data-source="manuscripts/sources/bpe-cap-forest.zip" data-title="Can the best partial merges be found for a fixed vocabulary budget?" id="bpe-cap-forest"></section>

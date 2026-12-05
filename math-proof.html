@@ -119,6 +119,7 @@
 <a href="#narrow-tier-sample-length"><span><span class="proof-title">Exponential sample length with three-symbol tiers<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">Yi’s earlier examples required many short words and allowed the number of symbols on a tier to grow. Here both grammars use at most three symbols per tier, yet a single example distinguishing them must be exponentially long as the grammars grow. Priority for this bound is open.</small></span></a>
 <a href="#two-symbol-tier-length"><span><span class="proof-title">Exponential sample length with two-symbol tiers</span><small class="novelty-note">Two-symbol tiers and full-alphabet adjacency can force exponentially long positive observations. Lean verifies the bounds. Priority remains unresolved.</small></span></a>
 <a href="#singleton-tier-length"><span><span class="proof-title">Quadratic positive samples with singleton tiers</span><small class="novelty-note">With full-alphabet adjacency and singleton tiers, the worst-case positive sample length and cardinality are quadratic. Lean verifies the bounds.</small></span></a>
+<a href="#tier-independence"><span><span class="proof-title">Tier-element independence implies constraint uniqueness for strings</span><small class="novelty-note">A string bigram admits at most one valid independent tier. Lean verifies the argument for the literal intervener sets in Swanson’s question.</small></span></a>
 <a href="#tier-sample-exponent"><span><span class="proof-title">The alphabet exponent of multitier learning</span><small class="novelty-note">The worst-case number of positive examples grows at exponential base two with alphabet size. Lean verifies the finite bounds for Yi’s rate question. Priority for the construction remains unresolved.</small></span></a>
 <a href="#single-tier-sample-bounds"><span><span class="proof-title">Sharp sample bounds for single-tier languages</span><small class="novelty-note">For one unknown tier, the sharp worst-case sample orders are qᵏ words and kqᵏ total letters. Lean verifies the finite bounds. Priority remains unresolved.</small></span></a>
 </details>
@@ -355,6 +356,12 @@
 <img src="images/proof-visuals/singleton-tier-length.png" width="600" height="208" loading="lazy" alt="The word x a b a c x shortens to x a c x by removing b and the second a. The replacement still uses an original adjacency a to c."/>
 <figcaption class="visual-caption">A repeated interior letter lets us remove the intervening loop. This retains an x-to-x walk, preserves the allowed adjacencies, and cannot introduce a duplicate on a singleton tier.</figcaption>
 </figure>
+<figure class="math-visual proof-visual" data-proof="tier-independence" hidden id="tier-independence-visual">
+<button aria-label="Enlarge diagram: Why the minimum-size condition matters" class="window-control visual-expand" data-visual="tier-independence-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Why the minimum-size condition matters</h3>
+<img src="images/proof-visuals/tier-independence.png" width="600" height="188" loading="lazy" alt="The string adb has intervener set {d} for ab. The string acdb has intervener set {c,d}. The latter is smallest for c but d has the smaller witness {d}."/>
+<figcaption class="visual-caption">A tier containing c must account for the whole smallest witness of c. The displayed witness contains d, whose smaller witness violates the independence condition.</figcaption>
+</figure>
 <figure class="math-visual proof-visual" data-proof="finite-delicate" hidden id="finite-delicate-visual">
 <button aria-label="Enlarge diagram: Eight flips of the first block" class="window-control visual-expand" data-visual="finite-delicate-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
 <h3>Eight flips of the first block</h3>
@@ -416,6 +423,7 @@
 <section class="proof" data-pdf="manuscripts/narrow-tier-sample-length.pdf" data-source="manuscripts/sources/narrow-tier-sample-length-verification.zip" data-title="Exponential sample length with three-symbol tiers" id="narrow-tier-sample-length"></section>
 <section class="proof" data-pdf="manuscripts/two-symbol-tier-length.pdf" data-source="manuscripts/sources/two-symbol-tier-length-verification.zip" data-title="Exponential sample length with two-symbol tiers" id="two-symbol-tier-length"></section>
 <section class="proof" data-pdf="manuscripts/singleton-tier-length.pdf" data-source="manuscripts/sources/singleton-tier-length-verification.zip" data-title="Quadratic positive samples with singleton tiers" id="singleton-tier-length"></section>
+<section class="proof" data-pdf="manuscripts/tier-independence.pdf" data-source="manuscripts/sources/tier-independence-verification.zip" data-title="Tier-element independence implies constraint uniqueness for strings" id="tier-independence"></section>
 <section class="proof" data-pdf="manuscripts/tier-sample-exponent.pdf" data-source="manuscripts/sources/tier-sample-exponent-verification.zip" data-title="The alphabet exponent of multitier learning" id="tier-sample-exponent"></section>
 <section class="proof" data-pdf="manuscripts/single-tier-sample-bounds.pdf" data-source="manuscripts/sources/single-tier-sample-bounds-verification.zip" data-title="Sharp sample bounds for single-tier languages" id="single-tier-sample-bounds"></section>
 <section class="proof" id="injective-edge-lists" tabindex="-1">

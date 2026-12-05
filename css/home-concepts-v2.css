@@ -12,6 +12,6 @@ body { background: #1a1a1a; color: #eee; font-family: "Times New Roman", Times, 
 
 @media (hover: hover) and (pointer: fine) {
   #departures-board, .board-link {
-    cursor: url("../images/relay-sphere-cursor.png") 12 12, auto;
+    cursor: url("../images/relay-sphere-cursor.png?v=2") 7 7, auto;
   }
 }

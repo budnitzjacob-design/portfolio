@@ -182,6 +182,7 @@
 <a href="#epenthesis-trigger-borders"><span><span class="proof-title">Word borders classify one-sided epenthesis</span><small class="novelty-note">When the trigger omits the inserted letter, its output is always star-free. A prefix that is also a proper suffix decides whether strict locality survives.</small></span></a>
 <a href="#epenthesis-run-thresholds"><span><span class="proof-title">Three output classes from one epenthesis rule</span><small class="novelty-note">Inserting x after two separated x-runs gives a strictly local, star-free nonlocal, or counting output according to the two run lengths.</small></span></a>
 <a href="#epenthesis-internal-retraction"><span><span class="proof-title">Internal epenthesis gives a local range</span><small class="novelty-note">A finite family of internal insertion contexts can enforce ordinary factor avoidance while sending some strictly local input to a parity language.</small></span></a>
+<a href="#epenthesis-composition-regular"><span><span class="proof-title">Regular languages from two epenthesis passes</span><small class="novelty-note">Two individually local insertion passes recover any regular language on a fixed-block section. Lean verified.</small></span></a>
 <a href="#tier-sample-exponent"><span><span class="proof-title">The alphabet exponent of multitier learning</span><small class="novelty-note">Yi gave an upper bound on how many examples it takes to teach a family of word rules. This shows that the exponential growth in that bound is necessary. As the alphabet grows, the worst-case number has exponential base two. An earlier matching bound may exist.</small></span></a>
 <a href="#single-tier-sample-bounds"><span><span class="proof-title">Sharp sample bounds for single-tier languages</span><small class="novelty-note">This pins down how many examples it can take to teach a grammar that ignores some letters and checks blocks of the remaining letters. With q letters available and blocks of length k, the worst case takes about qᵏ examples totaling about kqᵏ letters. The proof gives both the teaching set and a family that needs that many. An earlier proof may exist.</small></span></a>
 </details>
@@ -706,6 +707,12 @@
 <img src="images/proof-visuals/epenthesis-internal-retraction.png" width="600" height="218" loading="lazy" alt="Inserting x between a and b gives the unrestricted output language of all words avoiding ab. Both inputs ab and axb produce axb."/>
 <figcaption class="visual-caption">The full range has a local definition. Two different preimages supply the building blocks for a restricted parity image.</figcaption>
 </figure>
+<figure class="math-visual proof-visual" data-proof="epenthesis-composition-regular" hidden id="epenthesis-composition-regular-visual">
+<button aria-label="Enlarge diagram: The fixed second pass hides each bit" class="window-control visual-expand" data-visual="epenthesis-composition-regular-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>The fixed second pass hides each bit</h3>
+<img src="images/proof-visuals/epenthesis-composition-regular.png" width="600" height="215" loading="lazy" alt="Both the zero bit written AB and the one bit written AxB become AxB after inserting x between adjacent A and B."/>
+<figcaption class="visual-caption">The first pass constrains the hidden bits to encode an accepting run. The second pass maps both slot spellings to the same surface block.</figcaption>
+</figure>
 <figure class="math-visual proof-visual" data-proof="finite-delicate" hidden id="finite-delicate-visual">
 <button aria-label="Enlarge diagram: Eight flips of the first block" class="window-control visual-expand" data-visual="finite-delicate-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
 <h3>Eight flips of the first block</h3>
@@ -822,6 +829,7 @@
 <section class="proof" data-pdf="manuscripts/epenthesis-trigger-borders.pdf" data-source="manuscripts/sources/epenthesis-trigger-borders-verification.zip" data-title="Word borders classify one-sided epenthesis" id="epenthesis-trigger-borders"></section>
 <section class="proof" data-pdf="manuscripts/epenthesis-run-thresholds.pdf" data-source="manuscripts/sources/epenthesis-run-thresholds-verification.zip" data-title="Three output classes from one epenthesis rule" id="epenthesis-run-thresholds"></section>
 <section class="proof" data-pdf="manuscripts/epenthesis-internal-retraction.pdf" data-source="manuscripts/sources/epenthesis-internal-retraction-verification.zip" data-title="Internal epenthesis gives a local range" id="epenthesis-internal-retraction"></section>
+<section class="proof" data-pdf="manuscripts/epenthesis-composition-regular.pdf" data-source="manuscripts/sources/epenthesis-composition-regular-verification.zip" data-title="Regular languages from two epenthesis passes" id="epenthesis-composition-regular"></section>
 <section class="proof" data-pdf="manuscripts/tier-sample-exponent.pdf" data-source="manuscripts/sources/tier-sample-exponent-verification.zip" data-title="The alphabet exponent of multitier learning" id="tier-sample-exponent"></section>
 <section class="proof" data-pdf="manuscripts/single-tier-sample-bounds.pdf" data-source="manuscripts/sources/single-tier-sample-bounds-verification.zip" data-title="Sharp sample bounds for single-tier languages" id="single-tier-sample-bounds"></section>
 <section class="proof" id="injective-edge-lists" tabindex="-1">

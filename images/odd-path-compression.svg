@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="356" height="173" viewBox="0 0 356 173" role="img" aria-labelledby="title desc">
+  <title id="title">Compressing unmarked odd replacement paths</title>
+  <desc id="desc">Top row: a three-edge path with both outer edges marked stays as it is. Bottom row: an entirely unmarked odd path is replaced by its unmarked parent edge.</desc>
+  <rect x="1" y="1" width="354" height="171" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <path d="M15 96H341" stroke="#e2e8f0"/>
+  <g fill="#334155" font-family="system-ui,sans-serif" font-size="12" text-anchor="middle">
+    <text x="92" y="22" font-weight="600">Subdivision</text>
+    <text x="265" y="22" font-weight="600">Compressed host</text>
+    <text x="178" y="83">Keep the two outer marks</text>
+    <text x="178" y="154">Restore the unmarked parent edge</text>
+  </g>
+  <g stroke="#6d28d9" stroke-width="4" stroke-linecap="round">
+    <path d="M28 56H70 M113 56H155 M201 56H243 M286 56H328"/>
+  </g>
+  <g stroke="#64748b" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round">
+    <path d="M70 56H113 M243 56H286 M28 128H155 M201 128H328"/>
+  </g>
+  <g fill="#94a3b8">
+    <path d="M169 54h10v-4l8 6-8 6v-4h-10z"/>
+    <path d="M169 126h10v-4l8 6-8 6v-4h-10z"/>
+  </g>
+  <g stroke="#0f766e" stroke-width="1.6">
+    <g fill="#0f766e">
+      <circle cx="28" cy="56" r="4"/><circle cx="113" cy="56" r="4"/>
+      <circle cx="201" cy="56" r="4"/><circle cx="286" cy="56" r="4"/>
+      <circle cx="28" cy="128" r="4"/><circle cx="79" cy="128" r="4"/><circle cx="130" cy="128" r="4"/>
+      <circle cx="201" cy="128" r="4"/>
+    </g>
+    <g fill="#fff">
+      <circle cx="70" cy="56" r="4"/><circle cx="155" cy="56" r="4"/>
+      <circle cx="243" cy="56" r="4"/><circle cx="328" cy="56" r="4"/>
+      <circle cx="53" cy="128" r="4"/><circle cx="105" cy="128" r="4"/><circle cx="155" cy="128" r="4"/>
+      <circle cx="328" cy="128" r="4"/>
+    </g>
+  </g>
+</svg>

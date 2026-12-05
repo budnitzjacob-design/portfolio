@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 230" role="img" aria-labelledby="title desc">
+<title id="title">Four compatible spokes from two marked stars</title>
+<desc id="desc">Centers x and z lie on the same side of the graph. The dashed spokes reach their unique common neighbor q and are omitted. The four solid spokes are compatible.</desc>
+<rect width="320" height="230" fill="#fff"/>
+<g fill="#22384e" font-family="system-ui,sans-serif" font-size="13" font-weight="600">
+  <text x="12" y="21">Star centers</text>
+  <text x="12" y="154">Their neighbors</text>
+</g>
+<g stroke="#1b638c" stroke-width="4" stroke-linecap="round">
+  <path d="M90 56 L32 122 M90 56 L98 122 M230 56 L222 122 M230 56 L288 122"/>
+</g>
+<g stroke="#8d5b3d" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round">
+  <path d="M90 56 L160 122 M230 56 L160 122"/>
+</g>
+<g fill="#23384e">
+  <circle cx="90" cy="56" r="5"/><circle cx="230" cy="56" r="5"/>
+  <circle cx="32" cy="122" r="4"/><circle cx="98" cy="122" r="4"/><circle cx="160" cy="122" r="5"/>
+  <circle cx="222" cy="122" r="4"/><circle cx="288" cy="122" r="4"/>
+</g>
+<g fill="#22384e" font-family="system-ui,sans-serif" font-size="15" font-weight="600" text-anchor="middle">
+  <text x="90" y="44">x</text><text x="230" y="44">z</text><text x="160" y="142">q</text>
+</g>
+<g fill="#22384e" font-family="system-ui,sans-serif" font-size="13">
+  <path d="M23 183h28" stroke="#1b638c" stroke-width="4" stroke-linecap="round"/>
+  <text x="63" y="188">Four compatible spokes</text>
+  <path d="M23 207h28" stroke="#8d5b3d" stroke-width="3" stroke-dasharray="6 5"/>
+  <text x="63" y="212">Spokes to the common neighbor</text>
+</g>
+</svg>

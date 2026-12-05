@@ -449,7 +449,7 @@
 <div class="links"><a href="manuscripts/sources/connected-twenty-mark-proof.zip">Written proof and Franklin classification replay</a></div>
 <h3>Twenty-six marked edges guarantee six compatible edges</h3>
 <div class="status">Computer-assisted partial result</div>
-<p>In every finite simple bipartite graph of maximum degree at most three, any twenty-six marked edges contain six that can share one injective color. The published six-color theorem gives six among thirty-one marks. Twenty-five marks can fail in five disjoint copies of the five distinguished edges in Figure 1. The exact connected threshold for six remains open.</p>
+<p>In every finite simple bipartite graph of maximum degree at most three, any twenty-six marked edges contain six that can share one injective color. The published six-color theorem gives six among thirty-one marks. Twenty-five marks can fail in five disjoint copies of the five distinguished edges in Figure 1. The connected threshold lies between twenty-one and twenty-five, as shown below.</p>
 <details>
 <summary>Proof of the twenty-six-mark guarantee</summary>
 <p>If the marks meet several components and there is no compatible six, their maximum compatible sizes add to at most five. The earlier guarantees imply that each component contains at most five marks per edge in its largest compatible set, for at most twenty-five marks. The same argument applies after restricting the host to marked endpoints, since that restriction preserves every conflict.</p>
@@ -476,10 +476,24 @@
 <summary>Exact sixteen marked edges</summary>
 <p><code>0–1, 0–3, 1–4, 2–4, 2–6, 3–7, 3–8, 5–10, 5–11, 6–12, 7–9, 8–10, 9–14, 11–15, 13–14, 13–15</code></p>
 </details>
-<p>A separate bounded test found six compatible edges among every 21 marks on all 703 connected cubic bipartite hosts of order 20. Four-color certificates covered 676 hosts, integer covers covered 17, and both SAT and SMT excluded an obstruction on the remaining ten. A systematic sample of 64 hosts at order 22 and another 64 at order 24 all had four-color certificates. The samples cover only those selections. The exact connected threshold for six compatible marks remains open. Priority for the classification and sharp marking remains unresolved.</p>
+<p>A separate bounded test found six compatible edges among every 21 marks on all 703 connected cubic bipartite hosts of order 20. Four-color certificates covered 676 hosts, integer covers covered 17, and both SAT and SMT excluded an obstruction on the remaining ten. A systematic sample of 64 hosts at order 22 and another 64 at order 24 all had four-color certificates. The samples cover only those selections. The connected threshold remains between twenty-one and twenty-five. Priority for the classification and sharp marking remains unresolved.</p>
 <div class="links"><a href="https://doi.org/10.1090/mcom/3701">Brinkmann, Goedgebeur and McKay census</a> · <a href="https://houseofgraphs.org/meta-directory/cubic">House of Graphs objects</a> · <a href="manuscripts/sources/six-conflict-shore-verification.zip">Proof, exact marking and bounded replay</a></div>
-<h3>Whole-graph catalogue checks through order 24</h3>
-<p>All 34,623 connected cubic bipartite graphs through order 24 in the House of Graphs census have explicit injective five-colorings. This adds 29,579 graphs at order twenty-four to the 5,044 already checked through order twenty-two. These are whole-graph color assignments. The nineteen-mark proof uses separate integer covers.</p>
+<h3>Twenty-five marked edges suffice in connected hosts</h3>
+<div class="status">Computer-assisted partial result</div>
+<p>In every finite simple connected bipartite graph of maximum degree at most three, any twenty-five marked edges contain six that can share one injective color. A connected example with twenty marks has no compatible six, so the exact connected threshold lies between twenty-one and twenty-five. Twenty-six remains sharp for arbitrary hosts.</p>
+<figure>
+<img src="images/two-marked-stars.svg" width="282" height="203" style="max-width:100%;height:auto" alt="Two marked stars centered at x and z share one neighbor q. The two dashed spokes to q are omitted. The other four solid spokes form a compatible set.">
+<figcaption>If two marked stars share exactly one neighbor, keep the four spokes away from that neighbor. Two compatible far edges would complete a set of six.</figcaption>
+</figure>
+<details>
+<summary>Why two stars bound the census</summary>
+<p>A counterexample would have at least six conflicts per mark by the connected nineteen-mark theorem. The six-conflict classification and the odd number of marks force a full marked star on each side. Each star has at most eight far marks, all compatible with its three spokes. If two centers on the same side share exactly one neighbor, four compatible spokes remain after dropping the two edges to it. Five far marks common to both centers supply a compatible pair and would complete the six.</p>
+<p>On a side with fourteen or fifteen marked endpoints, counting vertices incident to one, two or three marks forces such a pair of centers with at least five common far marks. Thus each side has at most thirteen marked endpoints. Pairing deficient vertices and adding vertices for any leftover triples reduces the problem to connected cubic bipartite graphs through order 26.</p>
+</details>
+<p>The earlier integer covers handle orders through 22. All 29,579 order-24 objects admit four compatible color classes omitting at most four edges. All 245,627 order-26 objects have independently verified five-colorings with a designated fifth class of at most four edges. In both cases at least 21 of the 25 marks fall in four classes, so one class contains six. The order-26 graphs are pairwise nonisomorphic and their count matches the published census. Priority remains unresolved.</p>
+<div class="links"><a href="https://doi.org/10.1090/mcom/3701">Published cubic bipartite census</a> · <a href="manuscripts/sources/connected-twenty-five-mark-verification.zip">Two-star proof and certificate replay</a></div>
+<h3>Whole-graph catalogue checks through order 26</h3>
+<p>All 280,250 connected cubic bipartite graphs through order 26 in the House of Graphs census have explicit injective five-colorings. The 245,627 order-26 assignments extend the 34,623 already checked through order 24. These are whole-graph color assignments. The nineteen-mark proof uses separate integer covers, and the order-24 omission certificates serve a separate role in the twenty-five-mark proof. The general five-color conjecture remains open.</p>
 <p>The earlier check through order eighteen verified colorings of all 209 graphs and matched the sixty earlier objects through order sixteen. It also ruled out a fifteen-mark obstruction to a compatible four in all 207 eligible graphs. The two smaller graphs had fewer than fifteen edges.</p>
 <div class="links"><a href="https://houseofgraphs.org/meta-directory/cubic">House of Graphs cubic catalogue</a> · <a href="manuscripts/sources/cubic-catalogue-verification.zip">Catalogue inputs, coloring certificates and SAT replay</a></div>
 </section>

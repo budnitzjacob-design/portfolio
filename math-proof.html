@@ -51,6 +51,10 @@
 <a href="#ramsey-44"><span><span class="proof-title">A 44-vertex doubly saturated Ramsey graph<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">This is a smaller solution to a previously solved problem. Exoo’s 1998 example used 51 points. This one uses 44. We don’t know whether anyone published an example this small earlier.</small></span></a>
 </details>
 <details>
+<summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Discrete probability</span></summary>
+<a href="#binomial-smoothing"><span><span class="proof-title">How many coin tosses make every bounded integer distribution unimodal?</span><small class="novelty-note">For starting distributions of width d ≥ 2, exactly d² − 3 fair tosses suffice in the worst case. With width four, twelve tosses can leave two peaks and thirteen always suffice. The paper gives sharp criteria for three noise distributions and a bound on monotone path lengths in iterated pyramids. Earlier work gives eventual smoothing for a fixed starting law. Priority for the sharp thresholds is provisional.</small></span></a>
+</details>
+<details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Partition theory</span></summary>
 <a href="#hook-threshold"><span><span class="proof-title">The last reversal of adjacent hook counts in two partition classes</span><small class="novelty-note">Ferudun showed that longer hooks can outnumber shorter ones well beyond a proposed linear cutoff. This paper locates the last reversal in two families of diagrams. At hook length 126 the formula gives 5,647.60; the last reversal in a check through size 7,519 occurred at 5,646. The proof gives a bounded error as hook length grows. Priority for the threshold is provisional.</small></span></a>
 </details>
@@ -179,6 +183,12 @@
 <h3>Two paths meet a fork</h3>
 <img src="images/proof-visuals/arbor-tilting.png" width="720" loading="lazy" alt="Two paths enter a square from opposite children and turn toward the parent. One ends across the upper edge and one continues."/>
 <figcaption>The two paths turn toward the parent square. A bit records whether one ends just across the shared side.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="binomial-smoothing" hidden id="binomial-smoothing-visual">
+<button aria-label="Enlarge the coin-toss comparison" class="window-control visual-expand" data-visual="binomial-smoothing-visual" title="Enlarge figure" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>What changes on the thirteenth toss</h3>
+<img src="images/proof-visuals/binomial-smoothing.png" width="720" loading="lazy" alt="Equal starting masses at zero and four yield two central peaks of 1012 around a dip of 990 after twelve tosses. At thirteen tosses the four central coefficients all equal 2002."/>
+<figcaption>Each panel shows the central coefficients, with its maximum scaled to one. Thirteen is the first number of fair tosses that works for every starting distribution of width four.</figcaption>
 </figure>
 <figure class="math-visual proof-visual" data-proof="coherent-paths" hidden id="coherent-paths-visual">
 <button aria-label="Enlarge the short-path curvature comparison" class="window-control visual-expand" data-visual="coherent-paths-visual" title="Enlarge figure" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
@@ -569,6 +579,7 @@
 <fieldset class="files"><legend>Research record</legend>
 <section class="proof" data-pdf="manuscripts/arbor-cap.pdf" data-source="manuscripts/sources/arbor-cap.zip" data-title="Cap fans realize the F-triangle of a unary-binary arbor" id="arbor-cap"></section>
 <section class="proof" data-pdf="manuscripts/arbor-tilting.pdf" data-source="manuscripts/sources/arbor-tilting.zip" data-title="Counting support τ-tilting objects of unary-binary arbor algebras" id="arbor-tilting"></section>
+<section class="proof" data-pdf="manuscripts/binomial-smoothing.pdf" data-source="manuscripts/sources/binomial-smoothing.zip" data-title="How many coin tosses make every bounded integer distribution unimodal?" id="binomial-smoothing"></section>
 <section class="proof" data-pdf="manuscripts/coherent-paths.pdf" data-source="manuscripts/sources/coherent-paths.zip" data-title="Eventual ultra-log-concavity of coherent path lengths on the second hypersimplex" id="coherent-paths"></section>
 <section class="proof" data-pdf="manuscripts/hook-threshold.pdf" data-source="manuscripts/sources/hook-threshold.zip" data-title="The last reversal of adjacent hook counts in two partition classes" id="hook-threshold"></section>
 <section class="proof" data-pdf="manuscripts/clique-probes.pdf?edition=joint-endpoints" data-source="manuscripts/sources/clique-probes.zip?edition=joint-endpoints" data-title="Recovering a Young diagram from unweighted clique energies" id="clique-probes"></section>

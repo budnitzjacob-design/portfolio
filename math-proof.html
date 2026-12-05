@@ -126,6 +126,7 @@
 <a href="#singleton-tier-length"><span><span class="proof-title">Quadratic positive samples with singleton tiers</span><small class="novelty-note">With full-alphabet adjacency and singleton tiers, the worst-case positive sample length and cardinality are quadratic. Lean verifies the bounds.</small></span></a>
 <a href="#tier-independence"><span><span class="proof-title">Tier-element independence implies constraint uniqueness for strings</span><small class="novelty-note">A string bigram admits at most one valid independent tier. Lean verifies the argument for the literal intervener sets in Swanson’s question.</small></span></a>
 <a href="#tree-tier-independence"><span><span class="proof-title">Three necessary independent sibling constraints</span><small class="novelty-note">A five-letter tree language satisfies tier-element independence. Lean verifies that every equivalent grammar still needs three tiers for the same sibling factor.</small></span></a>
+<a href="#boundary-cut-information"><span><span class="proof-title">An exact finite information test for boundary-sensitive strict locality</span><small class="novelty-note">Variable-length word flanks detect boundary-sensitive strict locality from finitely many cuts of a DFA language.</small></span></a>
 <a href="#tier-sample-exponent"><span><span class="proof-title">The alphabet exponent of multitier learning</span><small class="novelty-note">The worst-case number of positive examples grows at exponential base two with alphabet size. Lean verifies the finite bounds for Yi’s rate question. Priority for the construction remains unresolved.</small></span></a>
 <a href="#single-tier-sample-bounds"><span><span class="proof-title">Sharp sample bounds for single-tier languages</span><small class="novelty-note">For one unknown tier, the sharp worst-case sample orders are qᵏ words and kqᵏ total letters. Lean verifies the finite bounds. Priority remains unresolved.</small></span></a>
 </details>
@@ -386,6 +387,12 @@
 <img src="images/proof-visuals/tree-tier-independence.png" width="600" height="210" loading="lazy" alt="A tree rooted at a has children a, c and d, where d dominates b. A repaired tree adds e between c and d, then the tier containing a, b and e no longer has adjacent siblings a and b."/>
 <figcaption class="visual-caption">On the tier containing a, b and e, the rejected tree projects to a root with adjacent a and b children. Adding e between the two branches prevents that adjacency.</figcaption>
 </figure>
+<figure class="math-visual proof-visual" data-proof="boundary-cut-information" hidden id="boundary-cut-information-visual">
+<button aria-label="Enlarge diagram: A missing cross in the parity language" class="window-control visual-expand" data-visual="boundary-cut-information-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>A missing cross in the parity language</h3>
+<img src="images/proof-visuals/boundary-cut-information.png" width="600" height="195" loading="lazy" alt="Two-by-two table for shared block a. Flanks empty and a occur on each side. Only the crossed pairs are accepted."/>
+<figcaption class="visual-caption">Even-length words permit each flank separately. The acceptance table has two missing combinations, producing positive conditional information.</figcaption>
+</figure>
 <figure class="math-visual proof-visual" data-proof="finite-delicate" hidden id="finite-delicate-visual">
 <button aria-label="Enlarge diagram: Eight flips of the first block" class="window-control visual-expand" data-visual="finite-delicate-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
 <h3>Eight flips of the first block</h3>
@@ -451,6 +458,7 @@
 <section class="proof" data-pdf="manuscripts/singleton-tier-length.pdf" data-source="manuscripts/sources/singleton-tier-length-verification.zip" data-title="Quadratic positive samples with singleton tiers" id="singleton-tier-length"></section>
 <section class="proof" data-pdf="manuscripts/tier-independence.pdf" data-source="manuscripts/sources/tier-independence-verification.zip" data-title="Tier-element independence implies constraint uniqueness for strings" id="tier-independence"></section>
 <section class="proof" data-pdf="manuscripts/tree-tier-independence.pdf" data-source="manuscripts/sources/tree-tier-independence-verification.zip" data-title="Three necessary independent sibling constraints" id="tree-tier-independence"></section>
+<section class="proof" data-pdf="manuscripts/boundary-cut-information.pdf" data-source="manuscripts/sources/boundary-cut-information-verification.zip" data-title="An exact finite information test for boundary-sensitive strict locality" id="boundary-cut-information"></section>
 <section class="proof" data-pdf="manuscripts/tier-sample-exponent.pdf" data-source="manuscripts/sources/tier-sample-exponent-verification.zip" data-title="The alphabet exponent of multitier learning" id="tier-sample-exponent"></section>
 <section class="proof" data-pdf="manuscripts/single-tier-sample-bounds.pdf" data-source="manuscripts/sources/single-tier-sample-bounds-verification.zip" data-title="Sharp sample bounds for single-tier languages" id="single-tier-sample-bounds"></section>
 <section class="proof" id="injective-edge-lists" tabindex="-1">

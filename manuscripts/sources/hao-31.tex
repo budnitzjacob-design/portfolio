@@ -1,0 +1,115 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+
+% Align the first title with the text margin and give wrapped lines room.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+\makeatother
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Shared reading-edition format for future manuscripts.
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{2\baselineskip}{\baselineskip}{\large\bfseries}}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\abovedisplayskip}{1.2\baselineskip}
+\setlength{\belowdisplayskip}{1.2\baselineskip}
+\setlength{\abovedisplayshortskip}{1.1\baselineskip}
+\setlength{\belowdisplayshortskip}{1.1\baselineskip}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}\raggedbottom
+
+\title{\LARGE\bfseries Recognizing the first eligible stress}
+\date{December 5, 2026}
+\begin{document}
+\begin{abstract}
+A three-level grid with an input strictly local middle rule can be recognized by locally deleting syllables and testing short factors of the resulting tier. We give a deleting projection over the original stress-marked alphabet. Lean verifies the inclusion for stress systems in Hao's sense. A separate argument treats grids that may leave a word unstressed. Priority is unresolved.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{-3.5\baselineskip}
+
+\section{The grid and its output language}
+
+Let $\Sigma$ be a finite syllable alphabet and set $A=\Sigma\times\{0,1\}$, where $1$ marks primary stress. Write $\overline w$ for the word obtained by forgetting the marks in $w\in A^*$. A tier projection $\pi:A^*\to A^*$ deletes positions and keeps the symbols at the others. An I-TSL language is the inverse image under an input strictly local tier projection of a language defined by permitted factors of fixed length in words padded with distinct left and right boundary symbols.
+
+In Hao's Conjecture~31 \cite[\S5.3]{Hao}, the first grid rule puts each syllable in level~1. The middle rule raises some of these syllables to level~2 and preserves the syllable labels. The last rule raises the leftmost level-2 syllable to level~3, and the output puts a stress mark at that syllable. Under Hao's Definition~9 the stress system must assign stress to every nonempty word. We also consider the range of the grid composition alone, which leaves a word with no level-2 syllable completely unmarked.
+
+\begin{lemma}
+A length-preserving input strictly local transduction has a fixed two-sided window determining each aligned output symbol, with truncation of the window at the word edges. Conversely, deleting from a fixed two-sided window is an input strictly local tier projection.
+\end{lemma}
+\begin{proof}
+Write $f(uv)=p_u\,R_u(v)$ where $p_u$ is the longest common prefix of $\{f(uv):v\in\Sigma^*\}$. Input strict locality says that $R_u$ depends only on the suffix of $u$ of some fixed length $k$, or on all of $u$ if it is shorter. This is the tail characterization of Chandlee, Eyraud and Heinz \cite[Definition~2 and Theorem~3]{CEH}. In particular, $\lvert R_u(\epsilon)\rvert\le k$ by taking the suffix itself as the representative and using length preservation. The output at a position with prefix $u$ is at offset $\lvert R_u(\epsilon)\rvert$ in the residual output (with offsets starting at zero). It is determined once the current symbol and the following $k$ symbols have been read, if that many remain. At that point the common output prefix is longer than $u$ because the delay is at most $k$. If the word ends sooner, use the final residual. The suffix of $u$ and this right window therefore suffice.
+
+For the converse, delay the keep-or-delete decision for each position until its right window is read. The state is a bounded suffix holding the pending symbols and the left context for the next decision. At the end, use the shortened right windows. Two prefixes with the same state have identical remaining-output functions, so removing the longest common prefix of each such function gives equal canonical residuals. The transduction always emits the original symbol or nothing.
+\end{proof}
+
+\section{A two-factor grammar for stress systems}
+
+A position is \emph{eligible} if the middle rule promotes that position in the grid built from $\overline w$. Eligibility depends on a fixed window of the stress-marked input, by Lemma~1. Let $M$ and $U$ be the stressed and unstressed symbol sets of $A$.
+
+\begin{theorem}
+If every singleton syllable is eligible in its one-letter word, the language assigning stress to the first eligible position, or no stress when there is no eligible position, is the inverse image of $\{\epsilon\}\cup MU^*$ under an input strictly local tier projection.
+\end{theorem}
+\begin{proof}
+Keep every marked or eligible position and the immediate predecessor of every ineligible marked position. Make one exception. If the first position carries an ineligible mark and the next position is unmarked, drop the first position and keep the second instead. All decisions have bounded context. The two-factor grammar for $\{\epsilon\}\cup MU^*$ allows initial stress, unmarked symbols after the initial mark, and the empty tier.
+
+If the input has no mark, its tier is empty exactly when there is no eligible position. If it has several marks, they survive unless the first is deleted by the exception. In that case the tier begins with the unmarked second position. Either way the tier is rejected. If there is one mark and it is ineligible at a noninitial position, its retained predecessor causes rejection. If the ineligible mark is initial, its word has at least two syllables by the singleton hypothesis. The exception again causes rejection. Finally, if the only mark is eligible, its tier starts with that mark exactly when there is no earlier eligible position.
+\end{proof}
+
+Hao's Definition~9 implies the singleton hypothesis, so Lemma~1 and Theorem~2 give the stated inclusion.
+
+\section{Grids permitting unstressed singleton outputs}
+
+Without the singleton hypothesis a different construction avoids accepting an ineligible mark on a one-letter input. Write $B\subseteq M$ for the marked symbols whose underlying syllables are ineligible when presented alone. Use the following projection, with positions numbered from zero.
+
+\begin{enumerate}
+\item Keep each marked position. An eligible unmarked position $j$ contributes the position $\max(0,j-1)$ to the set of positions kept.
+\item A noninitial ineligible marked position contributes its predecessor to that set, except that a final mark in $B$ at index $i$ contributes $\max(0,i-2)$. A mark in $B$ in a word of length at least two also contributes its successor if it has one, and otherwise its predecessor.
+\item An ineligible initial mark followed by an unmarked syllable is deleted and the second position is kept. Suspend this exception on a word of length three whose final symbol lies in $B$.
+\item On a word of length two with unmarked first syllable and final symbol in $B$, delete the first position if it is eligible or if the final syllable is ineligible.
+\end{enumerate}
+
+The tier is read in the original order, retaining each kept position once. These decisions have bounded context. The tier language is
+\[
+\{\epsilon\}\;\cup\;(M\setminus B)U^*\;\cup\;BU^+\;\cup\;UB .
+\]
+This language is strictly 4-local. An initial unmarked symbol must appear in the anchored factor $\lhd u b\rhd$, with $u\in U$ and $b\in B$. Every noninitial mark must appear in the same kind of factor. For an initial mark in $B$, also disallow the anchored singleton $\lhd b\rhd$. These requirements only inspect bounded factors. A restriction on a shorter factor can be enforced on the length-four factors containing it, using boundary padding for these edge tests.
+
+To check the projection, a word with no marks retains some position exactly when eligibility occurs. A word with at least two marks retains all marks except possibly the first. If deleting the first leaves exactly one surviving mark, the second symbol is unmarked and is kept before it. When the surviving mark is a final symbol in $B$, the sole possible acceptance with that leading unmarked symbol would be $UB$. A surviving mark at index two in this case triggers the suspension in rule~3, and a surviving mark at index at least three causes a second leading symbol to be kept, its own predecessor. All such multiple-mark inputs are rejected.
+
+Consider a word with a single mark. If it is initial, an invalid mark is either a rejected singleton in $B$ or is deleted by rule~3, leaving an unmarked symbol. A valid initial mark in $B$ occurs in a word of length at least two and its successor is kept. The other valid initial marks already satisfy the tier grammar.
+
+If the sole mark is noninitial and is not a final symbol in $B$, the tier starts with that mark exactly when it is eligible and no earlier position is eligible. Ineligibility retains the predecessor, and earlier eligibility retains a position strictly before the mark. A nonfinal mark in $B$ always retains its successor, precluding accidental acceptance as $UB$.
+
+If the sole mark is a final symbol in $B$ at index one, the earlier unmarked symbol is kept exactly when the mark is eligible and its predecessor is ineligible, by rule~4. Otherwise the tier is a rejected singleton in $B$. For a final mark in $B$ at index $i\ge2$, the predecessor is always kept. Ineligibility of the mark or eligibility anywhere earlier keeps a position at or before $i-2$. Thus the tier is $UB$ exactly when the mark is the first eligible site. This exhausts all possibilities and establishes the range inclusion under the broader grid convention.
+
+\section{Relation to prior work}
+
+Hao's Proposition~30 covers three-letter Dybo's Rule. His Theorem~29 concerns computing the stress mark. Baek \cite[\S\S3--5]{Baek} treats specific patterns with structural features. De Santo and Graf \cite[Definitions~5--6]{DG} define context-sensitive deletion. Priority for the uniform construction remains unresolved.
+
+\begin{thebibliography}{9}
+\bibitem{Baek}
+H. Baek, \emph{Computational representation of unbounded stress: tiers with structural features}, Chicago Linguistic Society 53, 13--24, 2018.
+\bibitem{CEH}
+J. Chandlee, R. Eyraud, and J. Heinz, \emph{Learning strictly local subsequential functions}, TACL 2, 491--504, 2014.
+\bibitem{DG}
+A. De Santo and T. Graf, \emph{Structure sensitive tier projection: applications and formal properties}, Formal Grammar, 35--50, 2019.
+\bibitem{Hao}
+Y. Hao, \emph{Metrical grids and generalized tier projection}, SCiL 3, 261--271, 2020. \href{https://doi.org/10.7275/scil.1227}{doi:10.7275/scil.1227}.
+\end{thebibliography}
+\end{document}

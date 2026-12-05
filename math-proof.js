@@ -14,7 +14,7 @@ const next = $('#next');
 const picker = $('#record-picker');
 const subjectGroups = [...menu.querySelectorAll(':scope > details')];
 const folders = {};
-let novelOnly = false;
+let activeFilter = null;
 for (const [key, title] of [['manuscripts', 'Manuscripts'], ['progress', 'In progress']]) {
   const folder = document.createElement('details');
   folder.className = 'folder-group';
@@ -27,7 +27,7 @@ for (const [key, title] of [['manuscripts', 'Manuscripts'], ['progress', 'In pro
   if (key === 'manuscripts') {
     const actions = document.createElement('div');
     actions.className = 'folder-actions';
-    actions.innerHTML = '<button aria-pressed="false" class="novel-filter" type="button">★ Novel solves</button>';
+    actions.append($('.compact-index .index-filters').cloneNode(true));
     folder.append(actions);
   }
   folders[key] = folder;
@@ -60,23 +60,24 @@ function updateIndexCounts() {
     folder.querySelector(':scope > summary .item-count').textContent = `(${total})`;
   }
 }
-function setNoveltyFilter(active) {
-  novelOnly = active;
-  for (const link of folders.manuscripts.querySelectorAll('.subject-group > a')) {
-    link.hidden = active && !link.querySelector('.novelty-star');
+function setIndexFilter(filter) {
+  activeFilter = filter;
+  for (const link of choices) {
+    link.hidden = filter === 'priority' && !link.querySelector('.priority-badge')
+      || filter === 'novel' && folders.manuscripts.contains(link) && !link.querySelector('.novelty-star');
   }
-  for (const button of document.querySelectorAll('.novel-filter')) button.setAttribute('aria-pressed', String(active));
-  for (const option of picker.querySelectorAll('option')) {
-    const link = choices.find(choice => choice.hash === option.value);
-    if (link) option.hidden = active && folders.manuscripts.contains(link) && link.hidden;
+  for (const button of document.querySelectorAll('.index-filter')) {
+    button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
   }
   updateIndexCounts();
+  folders.progress.hidden = !folders.progress.querySelector('a:not([hidden])');
+  rebuildPicker();
 }
 updateIndexCounts();
-for (const button of document.querySelectorAll('.novel-filter')) button.addEventListener('click', () => {
-  setNoveltyFilter(!novelOnly);
-  const selected = choices.find(link => link.hash === location.hash) ?? defaultChoice;
-  if (novelOnly && selected.hidden) location.hash = folders.manuscripts.querySelector('.subject-group > a:not([hidden])').hash;
+for (const button of document.querySelectorAll('.index-filter')) button.addEventListener('click', () => {
+  setIndexFilter(activeFilter === button.dataset.filter ? null : button.dataset.filter);
+  const selected = menu.querySelector('a[aria-current]') ?? defaultChoice;
+  if (selected.hidden) location.hash = choices.find(link => !link.hidden).hash;
 });
 let record, loader, pdf, pageNumber = 1, generation = 0, drawing = 0, resizeTimer, frameWidth = 0, frameHeight = 0;
 const fitLabels = {'fit-page': 'Fit page', 'fit-width': 'Fit width'};
@@ -183,7 +184,7 @@ async function openFile(url) {
 function selectProof() {
   const hash = location.hash === '#in-progress' ? '#dissonant-canon' : location.hash;
   const selected = choices.find(link => link.hash === hash) ?? defaultChoice;
-  if (selected.hidden) setNoveltyFilter(false);
+  if (selected.hidden) setIndexFilter(null);
   selected.closest('.subject-group').open = true;
   selected.closest('.folder-group').open = true;
   const selectedRecord = $(selected.hash);
@@ -319,16 +320,24 @@ menu.addEventListener('keydown', event => {
   event.preventDefault();
   visible[(index + direction + visible.length) % visible.length].focus();
 });
-for (const subfield of menu.querySelectorAll('.subject-group')) {
-  const group = document.createElement('optgroup');
-  group.label = subfield.querySelector('.subfield-name').textContent;
-  for (const link of subfield.querySelectorAll('a')) {
-    const title = link.querySelector('.proof-title')?.textContent || link.textContent;
-    const status = link.querySelector('.record-status')?.textContent;
-    group.append(new Option(status ? `${title} (${status})` : title, link.hash));
+function rebuildPicker() {
+  picker.replaceChildren();
+  for (const subfield of menu.querySelectorAll('.subject-group:not([hidden])')) {
+    const group = document.createElement('optgroup');
+    group.label = subfield.querySelector('.subfield-name').textContent;
+    for (const link of subfield.querySelectorAll('a:not([hidden])')) {
+      const title = link.querySelector('.proof-title').firstChild.textContent;
+      const badges = [...link.querySelectorAll('.proof-title [role="img"]')].map(badge => badge.textContent);
+      const status = link.querySelector('.record-status')?.textContent;
+      const label = [title, ...badges].join(' ');
+      group.append(new Option(status ? `${label} (${status})` : label, link.hash));
+    }
+    picker.append(group);
   }
-  picker.append(group);
+  const selected = menu.querySelector('a[aria-current]:not([hidden])');
+  if (selected) picker.value = selected.hash;
 }
+rebuildPicker();
 $('.compact-index').hidden = false;
 picker.addEventListener('change', () => { location.hash = picker.value; });
 const expand = $('#expand');

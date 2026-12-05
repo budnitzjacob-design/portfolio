@@ -6,3 +6,5 @@
 ## Proof archive novelty
 
 For every proof, review the exact claim against prior work. Add the pixel star when that review supports a likely original result, proof, or counterexample. In the selected entry, briefly name the contribution and state whether an earlier solution exists, none was found in the review, or priority is unresolved. Identify special cases explicitly. Reserve an unqualified first-solution claim for established priority.
+
+Lead the selected entry’s note with its priority assessment. Add the outlined white “1st” badge before the star when the review supports likely first public priority for the stated result. Name the case when priority applies to a restricted family. Use “possible first” or “priority unresolved” for weaker assessments. The Likely priority filter follows the badge.

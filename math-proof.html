@@ -61,6 +61,7 @@
 </details>
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Partition theory</span></summary>
+<a href="#noncyclic-power"><span><span class="proof-title">Power thresholds for noncyclic sources over Gaussian feedback channels</span><small class="novelty-note">An earlier spectral test covered sources with one Jordan chain per unstable eigenvalue. This paper gives a convex test for arbitrary Jordan blocks. On two identical channels, sources with eigenvalues 2, 2 and 3 need total power above 22 or 38 depending on the repeated mode. Priority for the general formula is provisional.</small></span></a>
 <a href="#radix-partitions"><span><span class="proof-title">Local inequalities for colored partitions into powers of two</span><small class="novelty-note">Four or more colors give strict log-concavity at every positive index. With three colors there is equality at 1, and only the odd indices from 3 to 23 reverse the inequality. The earlier OEIS table contains these finite values. The proof rules out all later exceptions and gives a sharp threshold for higher determinants. Priority for the general theorems is provisional.</small></span></a>
 <a href="#hook-threshold"><span><span class="proof-title">The last reversal of adjacent hook counts in two partition classes</span><small class="novelty-note">Ferudun showed that longer hooks in a partition diagram can outnumber shorter ones much later than predicted. This estimates the last reversal in two families of diagrams, with an error that stays bounded as the hooks grow. For hooks of length 126, the estimate was 5,647.60 and the last observed reversal was at 5,646. An earlier estimate this precise may exist.</small></span></a>
 </details>
@@ -221,6 +222,12 @@
 <h3>Why short paths need two estimates</h3>
 <img src="images/proof-visuals/coherent-paths.png" width="720" loading="lazy" alt="Two curves show the fractions of the short-path curvature margin due to the leading zeros and the dominant eigenvalue. The curves cross when the length offset is about 3.85 times the square root of the number of updates."/>
 <figcaption>The length offset k measures distance from the shortest path. At offsets of order √m after m updates, both terms contribute to the excess over binomial curvature.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="noncyclic-power" hidden id="noncyclic-power-visual">
+<button aria-label="Enlarge the power budget comparison" class="window-control visual-expand" data-visual="noncyclic-power-visual" title="Enlarge figure" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Power budgets for the same three poles</h3>
+<img src="images/proof-visuals/noncyclic-power.png" width="490" loading="lazy" alt="Two channel power boundaries for eigenvalues 2, 2 and 3. The equal-budget threshold per channel is 11 with one Jordan chain for 2 and 19 with two independent eigenvectors."/>
+<figcaption>Each point gives the budgets of two unit-noise channels. Feasible budgets lie above and to the right of the boundary for the corresponding source.</figcaption>
 </figure>
 <figure class="math-visual proof-visual" data-proof="radix-partitions" hidden id="radix-partitions-visual">
 <button aria-label="Enlarge the three-color partition signs" class="window-control visual-expand" data-visual="radix-partitions-visual" title="Enlarge figure" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
@@ -704,6 +711,7 @@
 <section class="proof" data-pdf="manuscripts/typed-memory.pdf" data-source="manuscripts/sources/typed-memory.zip" data-title="Exact transition counts in memories with adversarial read errors" id="typed-memory"></section>
 <section class="proof" data-pdf="manuscripts/binomial-smoothing.pdf" data-source="manuscripts/sources/binomial-smoothing.zip" data-title="How many coin tosses make every bounded integer distribution unimodal?" id="binomial-smoothing"></section>
 <section class="proof" data-pdf="manuscripts/coherent-paths.pdf" data-source="manuscripts/sources/coherent-paths.zip" data-title="Eventual ultra-log-concavity of coherent path lengths on the second hypersimplex" id="coherent-paths"></section>
+<section class="proof" data-pdf="manuscripts/noncyclic-power.pdf" data-source="manuscripts/sources/noncyclic-power.zip" data-title="Power thresholds for noncyclic sources over Gaussian feedback channels" id="noncyclic-power"></section>
 <section class="proof" data-pdf="manuscripts/radix-partitions.pdf" data-source="manuscripts/sources/radix-partitions.zip" data-title="Local inequalities for colored partitions into powers of two" id="radix-partitions"></section>
 <section class="proof" data-pdf="manuscripts/hook-threshold.pdf" data-source="manuscripts/sources/hook-threshold.zip" data-title="The last reversal of adjacent hook counts in two partition classes" id="hook-threshold"></section>
 <section class="proof" data-pdf="manuscripts/clique-probes.pdf?edition=joint-endpoints" data-source="manuscripts/sources/clique-probes.zip?edition=joint-endpoints" data-title="Recovering a Young diagram from unweighted clique energies" id="clique-probes"></section>

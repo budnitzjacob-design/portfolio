@@ -1,4 +1,5 @@
 \documentclass[11pt,reqno]{amsart}
+\usepackage{graphicx}
 \usepackage[letterpaper,margin=0.9in]{geometry}
 
 % Align the first title with the text margin and give wrapped lines room.
@@ -43,6 +44,7 @@
 \renewcommand{\headrulewidth}{0pt}
 \pagestyle{fancy}
 
+\graphicspath{{../../images/proof-visuals/}}
 \begin{document}
 \begin{abstract}
 A manuscript by Agent~31 dated December~1, 2026 gives a written argument for arbitrarily large changes
@@ -102,6 +104,14 @@ Put $k=256$, $d=2^{k+1}+1$, $n=3+d(k+2)$, $L=n+4$, $m=1000(L+1)^3$, and $N=3m$. 
 
 \section{Domination polynomials of the two trees}
 \subsection{Factorization at the center}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.68\linewidth]{proof-2.png}
+\caption{Delete v and keep the other direct leaf. Each of the N two-edge paths contributes the same factor to both domination polynomials.}
+\label{fig:construction}
+\end{figure}
+
 All indicated branches and paths share only $w$, so the graph is a tree.
 Deleting $v$ leaves one direct leaf at $w$ and all other branches intact. For a single branch, condition on the center $w$. If $b$ is selected, the other $k+1$ branch vertices are free. If $b$ is omitted, all its leaves are forced; $a$ is forced only when $w$ is omitted. Thus the absent- and selected-center branch factors are
 \begin{equation}\label{eq:DS}
@@ -262,7 +272,6 @@ As of this version, the exposition and the literature assessment have
 received no independent human expert review.
 
 % Keep the reproducibility note with the references on the final page.
-\newpage
 \paragraph{Reproducibility.} The archive \texttt{leaf-modes-artifact-v1.zip} (version 1.0.0) contains the
 Lean modules, a pinned dependency manifest, an axiom check, and the Python
 scripts for the finite computations. The Lean build checks the fixed

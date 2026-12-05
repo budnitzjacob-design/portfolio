@@ -1,4 +1,5 @@
 \documentclass[11pt,reqno]{amsart}
+\usepackage{graphicx}
 \usepackage[letterpaper,margin=0.9in]{geometry}
 
 % Align the first title with the text margin and give wrapped lines room.
@@ -35,6 +36,7 @@
 
 \title{\LARGE\bfseries Two percolation counterexamples\\[0.35em]in direct products}
 \date{December 5, 2026}
+\graphicspath{{../../images/proof-visuals/}}
 \begin{document}
 \begin{abstract}
 At threshold two, a connected graph can require arbitrarily many seeds while its direct square requires only two. In the opposite direction, we exhibit connected factors with seed minima two and four whose direct product requires ten. These constructions answer Problems 4 and 3 of Bre\v{s}ar, Hed\v{z}et and Herrman.
@@ -49,6 +51,14 @@ Write $m(G)$ for the minimum size of a set that activates a finite simple graph 
 \begin{theorem}
 For $t\geq1$, identify a vertex $0$ of $K_4$ with a vertex of $C_{2t+1}$ to form $G_t$. Then $m(G_t)=t+1$ and $m(G_t\times G_t)=2$.
 \end{theorem}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.72\linewidth]{product-bounds.png}
+\caption{The first construction squares the same factor. The second takes the direct product of the displayed H with a three-vertex path.}
+\label{fig:construction}
+\end{figure}
+
 \begin{proof}
 Label the cycle $0,c_1,\ldots,c_{2t},0$. Each pair $\{c_{2i-1},c_{2i}\}$ needs a seed, since neither member can activate first using only its one neighbor outside the pair. The three clique vertices other than $0$ also need a seed among them. Conversely, seed one of these vertices and $c_1,c_3,\ldots,c_{2t-1}$. Vertex $0$ activates first, after which the remaining clique vertices and even-indexed cycle vertices can all activate.
 
@@ -83,6 +93,7 @@ $(1,5),(1,7)$ & 24 & $2,2,1,2,2,4,1,0$
 To reproduce a step from the edge list, let $R_i$ be the set of active second coordinates in row $i$. Adjoin $h$ to either end row when $|N_H(h)\cap R_1|\ge2$. Adjoin $h$ to the middle row when $|N_H(h)\cap R_0|+|N_H(h)\cap R_2|\ge2$. The table exhausts nine seeds and exhibits ten that suffice.
 \end{proof}
 
+\par\newpage
 \section{Scope and verification}
 Adams et al.\ prove submultiplicativity for the Cartesian product \cite[Thm.~3.2]{adams}. Their direct-product upper bound \cite[Thm.~4.2]{adams} gives $12$ here. Proposition~2 of \cite{bhh} requires a factor of minimum degree at least the threshold. Both factors of the second example have leaves.
 

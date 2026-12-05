@@ -1,4 +1,5 @@
 \documentclass[11pt,reqno]{amsart}
+\usepackage{graphicx}
 \usepackage[letterpaper,margin=0.9in]{geometry}
 
 % Align the first title with the text margin and give wrapped lines room.
@@ -37,6 +38,7 @@
 \author{Jacob Budnitz}
 \date{December 5, 2026}
 \hypersetup{pdftitle={A terminating seed for squarefree greedy insertion},pdfauthor={Jacob Budnitz}}
+\graphicspath{{../../images/proof-visuals/}}
 \begin{document}
 \begin{abstract}
 Grytczuk, Kordulewski and Pawlik conjectured that a squarefree word with more than two internal squarefree extensions generates an infinite sequence under their nonchalant insertion rule. We give a ternary word of length 43 with exactly three such extensions. Four right-end insertions and one left-end insertion take it to an extremal word of length 48.
@@ -66,6 +68,14 @@ Length & Word & Legal pairs in order\\ \hline
 48 & $1s3121$ & none
 \end{tabular}
 \end{center}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.72\linewidth]{nonchalant.png}
+\caption{The rule appends 3, 1, 2 and 1, then prepends 1. No squarefree insertion remains at length 48.}
+\label{fig:construction}
+\end{figure}
+
 The internal pairs in the first row give three distinct words. The last row covers all $49\cdot3=147$ single-letter insertions, including both ends. Thus the unique greedy trajectory from $s$ is finite. The direct enumeration below verifies the squarefreeness of the seed and every row of the table.
 \end{proof}
 
@@ -95,6 +105,7 @@ while True:
 assert w == "1" + s + "3121"
 \end{verbatim}
 
+\par\newpage
 Mol and Rampersad~\cite[Thm.~1.1]{mr} classified the lengths of extremal ternary words. That classification supplies possible endpoints. The additional property here is reachability from a seed satisfying the internal-potential hypothesis. Hng and Rathke~\cite[Thm.~1.7]{hr} exclude extremal words on alphabets of size at least five. The original single-letter starting condition in Conjecture~3 of~\cite{gkp} remains a separate question.
 
 \textbf{Verification and priority.} The accompanying Lean 4 theorem

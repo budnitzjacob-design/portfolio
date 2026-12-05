@@ -1,4 +1,5 @@
 \documentclass[11pt,reqno]{amsart}
+\usepackage{graphicx}
 \usepackage[letterpaper,margin=0.9in]{geometry}
 
 % Align the first title with the text margin and give wrapped lines room.
@@ -39,6 +40,7 @@
 \hypersetup{pdftitle={Parsimony reconstruction across five common subtrees},pdfauthor={Jacob Budnitz}}
 \newcommand{\gap}{\mathcal G}
 \newcommand{\NN}{\mathcal N}
+\graphicspath{{../../images/proof-visuals/}}
 \begin{document}
 \begin{abstract}
 Consider all binary characters that require exactly $k$ changes on a given tree. If the tree has at least $3k+3$ leaves, its total parsimony score is strictly smaller than that of every alternative way of connecting five fixed rooted subtrees. We express the score difference as a sum of two four-subtree comparisons and a correction with nonnegative coefficient in the required range. This establishes a restricted case of Fischer's Conjecture~2 for every $k\ge1$.
@@ -72,6 +74,14 @@ Name the branches $a,b,c,d,e$. A five-leaf skeleton has two cherries (pairs of l
   ab,de & ad,be & c
 \end{array}
 \]
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.53\linewidth]{five-subtrees.png}
+\caption{The two displayed rivals share no cherry with the reference skeleton. One changes the middle leaf and the other keeps it. Each letter stands for the same rooted subtree in every row.}
+\label{fig:construction}
+\end{figure}
+
 Let $I$ be $0$ for the first row and $1$ for the second. In this notation the gap is
 \begin{align*}
  \gap_{T,U}={}&\NN(ac,b,d,e)+\NN(de,a,b,c)\\
@@ -85,7 +95,6 @@ Each four-branch term has $n$ leaves and hence a positive coefficient. It remain
 \]
 vertices, respectively, and $x_+=\max(x,0)$. Its coefficient is zero at $k=1$ and four at $k=2$. For $k=j+3$ the five paths have at least $n-11\ge3j+1$ vertices in total. The path-forest coefficient bound \cite{nni} gives $[X^{j+1}]P>[X^j]P$. The correction is therefore nonnegative in every case, proving Theorem~\ref{thm}.
 
-\clearpage
 \section{Verification and scope}
 The Lean declaration \texttt{FiveBlocks.exact\_layer} checks both displayed representatives for every five rooted binary trees and every eligible $k$, summing over leaf-character outcomes with their multiplicities. The passage from arbitrary labelled resolutions to the representatives is the matching argument above. A separate integer minimum-cost recursion checked every coefficient for both representatives on four sets of subtrees, including negative coefficients beyond the theorem's range.
 
@@ -99,6 +108,7 @@ For a numerical check, the table gives the coefficient at $k$ for the two rows o
 (3,1,2,4,2)&3&72&72
 \end{array}
 \]
+\par\newpage
 The accompanying verification archive includes the Lean source, a replay script with the pinned dependency hashes, and the independent two-state recursion. Rebuilding the six upstream modules with Lean 4.36 and mathlib 4.36 gives only the standard axioms of propositional extensionality, classical choice, and quotient soundness for the target declaration.
 
 The adjacent-edge contraction is a special case of the edge-contract-and-refine operation \cite{ecr}. Prior work counts topological neighborhoods \cite{counts}, proves injectivity of $T\mapsto A_k(T)$ \cite{inject}, and treats global score three and disjoint balanced-quartet replacements \cite{quartets}. The unrestricted exact-score conjecture remains open. We found no earlier proof of this five-subtree comparison in the sources reviewed. Priority remains unresolved.

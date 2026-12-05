@@ -1,4 +1,5 @@
 \documentclass[11pt,reqno]{amsart}
+\usepackage{graphicx}
 \usepackage[letterpaper,margin=0.9in]{geometry}
 
 % Align the first title with the text margin and give wrapped lines room.
@@ -36,6 +37,7 @@
 \title[Best placement of blocked sites on a torus]{\LARGE\bfseries Best placement of blocked sites\\[0.35em]on a toroidal grid}
 \hypersetup{pdftitle={Best placement of blocked sites on a toroidal grid}}
 \date{December 5, 2026}
+\graphicspath{{../../images/proof-visuals/}}
 \begin{document}
 \begin{abstract}
 For every two-dimensional toroidal grid and every number of permanently blocked sites, we determine the minimum two-neighbor percolating set size over placements of the blocks. We first maximize the number of vertices reachable with a given seed budget on the intact torus. Below the spanning threshold, a square or a band wrapping around the shorter cycle attains the maximum. Truncating a legal activation order converts this capacity into the best placement for any prescribed number of surviving sites.
@@ -89,6 +91,14 @@ For positive $q$, the ratio $F(q)/q$ is nondecreasing. For the first expression 
 An ordinary $p$-by-$q$ rectangle fills from $\lceil(p+q)/2\rceil$ seeds. Follow two adjacent sides from one corner to the diagonally opposite corner. Seed every other vertex of this path starting with the first, and include the last vertex. The intervening path sites activate. From the two full sides, successive sites see one active neighbor in each coordinate direction. The construction also works for a single row or column.
 
 Below the spanning threshold the dimensions $u$ and $2s-u$ fit in the torus, giving the first candidate area. For the second put $h=2s-a+1$. If $h\ge1$, fill an ordinary $(a-1)$-by-$h$ rectangle with $s$ seeds. In each of its $h$ columns the one remaining site has both cyclic neighbors active, giving area $ah$. When $h\le0$ this candidate cannot improve the first bound. Finally, an $(a-1)$-by-$(b-1)$ rectangle fills from $\lceil(a+b-2)/2\rceil$ seeds. Complete its columns and then its rows; this is also the classical whole-torus construction \cite{flocchini}. This proves Theorem~\ref{formula}.
+
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.72\linewidth]{torus-best-placement.png}
+\caption{The green band wraps in the five-row direction. A prefix of its activation order gives a best placement with exactly 19 surviving sites.}
+\label{fig:construction}
+\end{figure}
 
 \section{Prior work and verification}
 Flocchini et al.\ \cite{flocchini} bound the dimensions spanned by a seed set and determine the intact torus threshold. Bre\v{s}ar et al.\ \cite{bhh} determine the best placement on products of paths and the single-deletion value on a torus. The rectangle-merging argument is related to the classical rectangles process; see, for example, Hartarsky and Lichev \cite[Cor.~9]{hl}. The formula above describes partial coverage on a torus, including wrapping bands and disconnected seeds. The maximum over placements of the blocks is a separate question.

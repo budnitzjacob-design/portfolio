@@ -1,4 +1,5 @@
 \documentclass[11pt,reqno]{amsart}
+\usepackage{graphicx}
 \usepackage[letterpaper,margin=0.9in]{geometry}
 
 % Align the first title with the text margin and give wrapped lines room.
@@ -36,6 +37,7 @@
 \title[Minimum percolating sets in strong products]{\LARGE\bfseries Minimum percolating sets\\[0.35em]in strong products of graphs}
 \hypersetup{pdftitle={Minimum percolating sets in strong products of graphs}}
 \date{December 5, 2026}
+\graphicspath{{../../images/proof-visuals/}}
 \begin{document}
 \begin{abstract}
 Consider a strong product of $k$ nontrivial finite connected graphs, exactly $\ell$ of which have at least three vertices. For every $2\le r\le (2^\ell-1)2^{k-\ell}$, the minimum size of an $r$-neighbor percolating set is $r$. This answers Questions 21 and 22 of Bre\v{s}ar and Hed\v{z}et for every $3\le\ell\le k$. The construction duplicates a seed set on two adjacent layers and places a single extra seed above their center.
@@ -71,6 +73,14 @@ For each $d\ge1$, there is a percolating set $S_d$ of size $R_d$ in $B_d$ at thr
 \begin{proof}
 Seed the center of $P_3$ when $d=1$. Given $S_d$, place a copy in each of layers $0$ and $1$ of $B_{d+1}$. Place one additional seed in layer $2$ above the center $(1,\ldots,1)$ of $B_d$. This gives $2R_d+1=R_{d+1}$ seeds.
 
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.72\linewidth]{strong-product-thresholds.png}
+\caption{The example builds S$_3$ from two copies of S$_2$ and one center seed. In general the recursion sends $2^d$ $-$ 1 seeds to $2^{d+1}$ $-$ 1.}
+\label{fig:construction}
+\end{figure}
+
 Follow an activation order for $B_d$. When an originally unseeded vertex $x$ is reached, its $R_d$ earlier neighbors already have active copies in both layers. First activate $(x,1)$ using those $2R_d$ copies and the extra seed, which is adjacent to every vertex in the middle layer. Then activate $(x,0)$ using the same copies and $(x,1)$. Thus layer $1$ fills. Lemma~\ref{slice} fills layer $2$.
 \end{proof}
 
@@ -83,6 +93,7 @@ Each remaining factor is $K_2$. Their strong product replaces each vertex of the
 Delete any $T-r$ seeds and replay all originally unseeded activations. Each such vertex loses at most $T-r$ earlier neighbors. If seeds were deleted, each omitted seed now has at most $T-r-1$ other inactive vertices. The minimum degree is at least $2^k-1$, by choosing independently in each coordinate between staying and moving to a neighbor and excluding the original tuple. Since $T\le2^k-1$, every omitted seed can now activate. Fewer than $r$ seeds cannot trigger a first activation, and the graph has at least $2^k>r$ vertices.
 \end{proof}
 
+\par\newpage
 \section{Verification and priority}
 The accompanying \href{https://jacobbudnitz.com/manuscripts/sources/StrongAll.lean}{Lean proof} checks both bounds for arbitrary finite connected factors and every threshold in the theorem. The advance over \cite{bh,four} is the recursive construction for arbitrarily many larger factors. A December 2026 review located no earlier proof of this general equality. Priority remains provisional. This AI-assisted manuscript has not undergone external peer review.
 

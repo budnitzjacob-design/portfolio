@@ -1,4 +1,5 @@
 \documentclass[11pt,reqno]{amsart}
+\usepackage{graphicx}
 \usepackage[letterpaper,margin=0.9in]{geometry}
 
 % Align the first title with the text margin and give wrapped lines room.
@@ -36,6 +37,7 @@
 \title[Fifteen seeds in strong products]{\LARGE\bfseries Fifteen seeds in a strong product\\[0.35em]of four graphs}
 \hypersetup{pdftitle={Fifteen seeds in a strong product of four graphs}}
 \date{December 5, 2026}
+\graphicspath{{../../images/proof-visuals/}}
 \begin{document}
 \begin{abstract}
 Fifteen seeds suffice at threshold fifteen in the strong product of any four finite connected graphs of order at least three. A percolating set on 81 vertices and a layer-extension argument give the exact minimum. With $k-4$ additional edge factors, the minimum equals the threshold throughout the range $2\le r\le15\cdot 2^{k-4}$.
@@ -59,6 +61,14 @@ Starting with these 15 cells, the numbers of new cells in successive synchronous
 \[
  1,\ 1,\ 1,\ 1,\ 1,\ 2,\ 2,\ 2,\ 3,\ 6,\ 14,\ 19,\ 11,\ 2.
 \]
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\expandafter\def\csname @captype\endcsname{figure}
+\centering
+\includegraphics[width=.80\linewidth]{strong-four-factors.png}
+\caption{Within each block, c increases down the rows and d across the columns. All 81 cells activate by round 14.}
+\label{fig:construction}
+\end{minipage}\par\medskip
+
 For a direct verification, decode each remaining cell and count the active tuples whose four coordinate differences all have absolute value at most one. Adjoin simultaneously the cells whose counts reach fifteen. The increments sum to $66$, filling $B$.
 
 Now consider a copy of $B$ in which a 27-vertex slice is active. A slice fixes one of the four coordinates at $0$, $1$ or $2$. Pass to a neighboring value of that coordinate. In the new slice, activate vertices in increasing order of the number $h$ of endpoint coordinates among the other three. A vertex with $h$ endpoints sees $2^h3^{3-h}$ vertices in the old slice. Among the vertices of the new slice already processed, it sees at least $(2^h-1)$ more: change any nonempty subset of its endpoint coordinates to $1$ and leave the rest fixed. For $h=2$ this gives $12+3=15$, and for $h=3$ it gives $8+7=15$. For $h=0,1$ the old slice alone suffices. Repeat across the remaining slice if necessary.

@@ -1,5 +1,6 @@
 \documentclass[11pt,reqno]{amsart}
-\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage{graphicx}
+\usepackage[letterpaper,hmargin=0.9in,vmargin=.72in]{geometry}
 
 % Align the first title with the text margin and give wrapped lines room.
 \usepackage{etoolbox}
@@ -35,6 +36,7 @@
 
 \title{\LARGE\bfseries Recognizing the first eligible stress}
 \date{December 5, 2026}
+\graphicspath{{../../images/proof-visuals/}}
 \begin{document}
 \begin{abstract}
 A three-level grid with an input strictly local middle rule can be recognized by locally deleting syllables and testing short factors of the resulting tier. We give a deleting projection over the original stress-marked alphabet. Lean verifies the inclusion for stress systems in Hao's sense. A separate argument treats grids that may leave a word unstressed. Priority is unresolved.
@@ -48,6 +50,14 @@ A three-level grid with an input strictly local middle rule can be recognized by
 Let $\Sigma$ be a finite syllable alphabet and set $A=\Sigma\times\{0,1\}$, where $1$ marks primary stress. Write $\overline w$ for the word obtained by forgetting the marks in $w\in A^*$. A tier projection $\pi:A^*\to A^*$ deletes positions and keeps the symbols at the others. An I-TSL language is the inverse image under an input strictly local tier projection of a language defined by permitted factors of fixed length in words padded with distinct left and right boundary symbols.
 
 In Hao's Conjecture~31 \cite[\S5.3]{Hao}, the first grid rule puts each syllable in level~1. The middle rule raises some of these syllables to level~2 and preserves the syllable labels. The last rule raises the leftmost level-2 syllable to level~3, and the output puts a stress mark at that syllable. Under Hao's Definition~9 the stress system must assign stress to every nonempty word. We also consider the range of the grid composition alone, which leaves a word with no level-2 syllable completely unmarked.
+
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.72\linewidth]{hao-31.png}
+\caption{The middle rule identifies eligible syllables. The final rule raises the leftmost eligible syllable to the stress level.}
+\label{fig:construction}
+\end{figure}
 
 \begin{lemma}
 A length-preserving input strictly local transduction has a fixed two-sided window determining each aligned output symbol, with truncation of the window at the word edges. Conversely, deleting from a fixed two-sided window is an input strictly local tier projection.
@@ -98,6 +108,7 @@ If the sole mark is noninitial and is not a final symbol in $B$, the tier starts
 
 If the sole mark is a final symbol in $B$ at index one, the earlier unmarked symbol is kept exactly when the mark is eligible and its predecessor is ineligible, by rule~4. Otherwise the tier is a rejected singleton in $B$. For a final mark in $B$ at index $i\ge2$, the predecessor is always kept. Ineligibility of the mark or eligibility anywhere earlier keeps a position at or before $i-2$. Thus the tier is $UB$ exactly when the mark is the first eligible site. This exhausts all possibilities and establishes the range inclusion under the broader grid convention.
 
+\par\newpage
 \section{Relation to prior work}
 
 Hao's Proposition~30 covers three-letter Dybo's Rule. His Theorem~29 concerns computing the stress mark. Baek \cite[\S\S3--5]{Baek} treats specific patterns with structural features. De Santo and Graf \cite[Definitions~5--6]{DG} define context-sensitive deletion. Priority for the uniform construction remains unresolved.

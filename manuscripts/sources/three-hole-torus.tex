@@ -1,4 +1,5 @@
 \documentclass[11pt,reqno]{amsart}
+\usepackage{graphicx}
 \usepackage[letterpaper,margin=0.9in]{geometry}
 
 % Align the first title with the text margin and give wrapped lines room.
@@ -36,6 +37,7 @@
 \title[Three holes in a triangular torus]{\LARGE\bfseries Three holes in a triangular torus}
 \hypersetup{pdftitle={Three holes in a triangular torus}}
 \date{December 5, 2026}
+\graphicspath{{../../images/proof-visuals/}}
 \begin{document}
 \begin{abstract}
 Delete three vertices from $C_3\square C_b$ and run two-neighbor bootstrap percolation. The smallest seed minimum over hole placements is $\lfloor b/2\rfloor+1$ and the largest is $\lceil b/2\rceil+1$. An extra seed is therefore possible precisely at odd lengths. The proof reduces the upper bound to four finite cases by inserting two intact triangle columns at a cost of one seed.
@@ -46,6 +48,14 @@ Delete three vertices from $C_3\square C_b$ and run two-neighbor bootstrap perco
 
 \section{Three deletions}
 Write $m(G)$ for the minimum size of a set that activates $G$ when each vertex becomes permanently active on seeing two active neighbors. Bre\v{s}ar, Hed\v{z}et and Henning \cite[\S4]{bhh} ask for the extrema of $m$ over placements of $k$ deleted vertices on $C_a\square C_b$. One and two holes preserve the intact value for every placement \cite{bhh,two}. Three can increase it: removing the diagonal of $C_3\square C_3$ leaves a six-cycle. At threshold two a cycle needs a vertex cover, so its minimum is three, compared with two on the intact torus.
+
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.72\linewidth]{three-hole-torus.png}
+\caption{The six-cycle needs three seeds at threshold two. The intact torus needs two.}
+\label{fig:construction}
+\end{figure}
 
 \begin{theorem}
 For $T_b=C_3\square C_b$ and $b\ge3$,
@@ -82,6 +92,7 @@ $b$ & minimum 2 & minimum 3 & minimum 4\\ \hline
 \end{center}
 Thus $M_b\le\lceil b/2\rceil+1$ for all $b$. At even lengths this equals the intact lower bound.
 
+\par\newpage
 \medskip\noindent\textbf{Odd lengths.}
 For $b=2s+1$, remove colors $0,1$ in column $0$ and color $2$ in column $1$. No matching edge remains between these columns. In the resulting linear sequence of columns $1,2,\ldots,2s,0$, the singleton at one end must be seeded. The two vertices at the other end also need a seed among them: each has only one neighbor outside the pair. Two consecutive empty interior columns cannot acquire a first active vertex, since each of their vertices has at most one neighbor outside the two columns.
 

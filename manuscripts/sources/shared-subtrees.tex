@@ -1,4 +1,5 @@
 \documentclass[11pt,reqno]{amsart}
+\usepackage{graphicx}
 \usepackage[letterpaper,margin=0.9in]{geometry}
 
 % Align the first title with the text margin and give wrapped lines room.
@@ -39,6 +40,7 @@
 \hypersetup{pdftitle={A sharp parsimony bound for trees with shared subtrees},pdfauthor={Jacob Budnitz}}
 \newcommand{\pos}[1]{(#1)_+}
 \newcommand{\cD}{\mathcal D}
+\graphicspath{{../../images/proof-visuals/}}
 \begin{document}
 \begin{abstract}
 Two phylogenetic trees are formed by connecting the same rooted subtrees in different ways. We give a sharp sufficient condition for the reference tree to have lower total parsimony score on the complete alignment of its score-$k$ binary characters. Each shared subtree with $b$ leaves contributes $\max(b-2,0)$ toward a threshold of $3k-5$. The number of shared subtrees and the distance between the two connecting trees are unrestricted. A previously known four-subtree family shows that decreasing the threshold by one fails for every $k\ge2$.
@@ -48,6 +50,14 @@ Two phylogenetic trees are formed by connecting the same rooted subtrees in diff
 \vspace{-3.5\baselineskip}
 \section{A condition on the shared subtrees}
 Attach the same nonempty rooted binary trees $B_1,\ldots,B_m$ to the leaves of two distinct unrooted binary trees on $[m]$. Each $B_i$ has its own disjoint set of $n_i$ labelled leaves, and a single leaf is allowed. Call the resulting reference tree $T$ and its competitor $U$. For a binary character $f$, write $\ell_T(f)$ for the minimum number of changes in an extension to the internal vertices. Count a character and its complement separately.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.72\linewidth]{shared-subtrees.png}
+\caption{Only the connecting tree changes. The theorem sums the excess above two leaves over the shared subtrees, with arbitrary connecting trees.}
+\label{fig:construction}
+\end{figure}
+
 \begin{theorem}\label{thm}
 Let $k\ge1$ and put $L=\sum_{i=1}^m\pos{n_i-2}$, where $x_+=\max(x,0)$. If $L\ge3k-5$, then
 \[
@@ -83,7 +93,6 @@ It follows that $w_D(s)>w_D(s+1)$ when $s\ge1$ and $d+s\le k$. At the last such 
 
 For $D=\varnothing$ the two connecting trees differ. An internal split of the reference tree missing from the competitor supplies a binary character of scores $1$ and at least $2$. Thus $C_1>0$. As $k\ge1$, we have $w_\varnothing(1)>w_\varnothing(2)$. The unmasked term is strictly positive, proving the first assertion of Theorem~\ref{thm}. For the second, take the known negative one-edge example with branch sizes $(2,2,2,3k-4)$ \cite{package}. It has $L=3k-6$. This establishes sharpness as a uniform condition on $L$ alone.
 
-\clearpage
 \section{Checks and scope}
 The Lean target \texttt{SharedBlocks.strict\_score\_layer} uses the enumerated Fitch profiles of arbitrary rooted blocks. Its inputs also specify, for each $D$, two induced trees with equally many leaves and an assignment correspondence preserving score-zero characters. Strictness requires a score-one character lost by the unmasked competitor. The pruning and missing-split argument above supplies these data for actual grafted trees. This graph-to-input step is part of the written proof. The second target, \texttt{SharedBlocks.boundary}, checks the negative family and its value of $L$.
 

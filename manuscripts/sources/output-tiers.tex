@@ -1,5 +1,6 @@
 \documentclass[11pt,reqno]{amsart}
-\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage{graphicx}
+\usepackage[letterpaper,hmargin=0.9in,vmargin=.69in]{geometry}
 
 % Align the first title with the text margin and give wrapped lines room.
 \usepackage{etoolbox}
@@ -35,6 +36,7 @@
 
 \title{\LARGE\bfseries Intersection fails for output-local tiers}
 \date{December 5, 2026}
+\graphicspath{{../../images/proof-visuals/}}
 \begin{document}
 \begin{abstract}
 An output-tier-based strictly local language that excludes adjacent repeats is strictly local. The proof uses the fact that repeating an erased input symbol leaves an output-only projection unchanged. A three-letter example then answers Graf's closure question in the negative. Lean verifies the argument. Priority remains unresolved.
@@ -74,9 +76,18 @@ Define an output-only projection $\pi$ by the following keep rules. With an empt
 
 Starting after the initial $b$, reading the block $cab$ takes a tier ending in $b$ to one ending in $a$. It takes a tier ending in $a$ to one ending in $b$. Hence $U\cap K=b(cabcab)^*$. It remains to rule out SL. Suppose a fixed input context width $k$ suffices. Choose an odd $n$ with $n\ge k$. Every symbol test on $b(cab)^n$ succeeds, because this word is a prefix of the accepted word $b(cab)^{n+1}$. The two words also have the same length-$k$ suffix, so their final tests agree. The odd word would be accepted, a contradiction.
 
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.72\linewidth]{output-tier-closure.png}
+\caption{The initial b starts in the accepting state. Each cab block switches the final tier symbol, so the intersection accepts exactly even numbers of blocks.}
+\label{fig:construction}
+\end{figure}
+
 Every word in $U\cap K$ has distinct adjacent symbols. By Theorem~1, if this intersection were O-TSL it would be SL. This gives the claimed failure of closure.
 \end{proof}
 
+\par\newpage
 Lean verifies the duplicate-insertion argument, the two operand grammars, the alternating run, and nonclosure at arbitrary locality width. Priority for the closure result and the adjacent-repeat characterization remains unresolved.
 
 \begin{thebibliography}{9}

@@ -1,4 +1,5 @@
 \documentclass[11pt,reqno]{amsart}
+\usepackage{graphicx}
 \usepackage[letterpaper,margin=0.9in]{geometry}
 
 % Align the first title with the text margin and give wrapped lines room.
@@ -35,6 +36,7 @@
 
 \title{\LARGE\bfseries Two blocked vertices on a toroidal grid}
 \date{December 5, 2026}
+\graphicspath{{../../images/proof-visuals/}}
 \begin{document}
 \begin{abstract}
 Deleting any two vertices from $C_a\square C_b$ preserves its minimum two-neighbor percolating set size. The proof places both holes outside an intact rectangle and activates every surviving vertex from that rectangle in two further steps.
@@ -53,6 +55,14 @@ For $a,b\ge3$, let $T=C_a\square C_b$ and let $D$ be any two distinct vertices. 
 A set that fills $T-D$ also fills $T$: each deleted vertex has at least three neighbors outside $D$. The intact torus requires $\lceil(a+b)/2\rceil-1$ seeds \cite{flocchini}. This gives the lower bound even when the holes are adjacent.
 
 Take the row through one hole and the column through the other. Removing this row and column leaves an intact rectangle $P_{a-1}\square P_{b-1}$. Write its dimensions as $p\le q$. Seed the diagonal of its first $p$-by-$p$ square. Successive parallel diagonals fill from two neighbors each. To extend the filled square by two columns, put a seed in the second new column in the first row. The intervening site in that row sees the seed and the filled rectangle. The first new column then fills downwards, followed by the second. A final single column needs one seed in its first row. The seed count is $p+\lceil(q-p)/2\rceil=\lceil(a+b)/2\rceil-1$.
+
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.72\linewidth]{torus-two-holes.png}
+\caption{Fill the green rectangle first. Then activate the surviving sites on the excluded row and column, saving their intersection for last.}
+\label{fig:construction}
+\end{figure}
 
 Every surviving site on the removed row, except the intersection, now has its two vertical neighbors active. On the removed column the two horizontal neighbors suffice. These neighbors are distinct even when $a=3$ or $b=3$. If the intersection survives, at least two of its four neighbors survive and are now active. This also handles holes sharing a row or column.
 \end{proof}

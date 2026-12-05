@@ -1,4 +1,5 @@
 \documentclass[11pt,reqno]{amsart}
+\usepackage{graphicx}
 \usepackage[letterpaper,margin=0.9in]{geometry}
 
 % Align the first title with the text margin and give wrapped lines room.
@@ -35,6 +36,7 @@
 
 \title{\LARGE\bfseries Three-neighbor percolation\\[0.35em]on a triangular cylinder}
 \date{December 5, 2026}
+\graphicspath{{../../images/proof-visuals/}}
 \begin{document}
 \begin{abstract}
 The minimum three-neighbor percolating set on $C_3\square P_n$ has size $n+2$. One seed per triangle and one extra at each end suffice.
@@ -51,6 +53,14 @@ For every $n\ge2$, the minimum size of a three-neighbor percolating set on $C_3\
 \end{theorem}
 \begin{proof}
 Index the triangle layers by $j=0,\ldots,n-1$ and label their vertices by colors $0,1,2$. Edges between consecutive triangles join equal colors. If a triangle starts empty, every vertex in it sees at most two active vertices outside it. The triangle stays empty. At either end, if two vertices start inactive, each of them has degree three and an inactive neighbor in the pair. Neither can activate first. Thus every triangle needs one seed and each of the two ends needs one more.
+
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.72\linewidth]{triangular-cylinder.png}
+\caption{Every triangle needs a seed, and each end needs two. The alternating pattern lets activation proceed from the first triangle to the last.}
+\label{fig:construction}
+\end{figure}
 
 Put a seed of color $j\bmod 2$ in triangle $j$, and seed color $2$ at both ends. The first triangle's missing color $1$ sees two seeds in its triangle and color $1$ in the next triangle. After the first triangle fills, proceed along the chain. Suppose triangle $j-1$ is full and $j$ is interior. Set $b=(j+1)\bmod 2$. Color $b$ in triangle $j$ sees color $b$ in both adjacent triangles and the seed of the other parity in its own triangle. It activates. The remaining color in triangle $j$ now sees two neighbors there and a third in the preceding triangle. At the last end, the two initial seeds and the preceding full triangle suffice. The same end argument applies directly after the first step when $n=2$.
 \end{proof}

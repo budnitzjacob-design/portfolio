@@ -1,5 +1,6 @@
 \documentclass[11pt,reqno]{amsart}
-\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage{graphicx}
+\usepackage[letterpaper,hmargin=0.9in,vmargin=.64in]{geometry}
 
 % Align the first title with the text margin and give wrapped lines room.
 \usepackage{etoolbox}
@@ -37,6 +38,7 @@
 \renewcommand{\headrulewidth}{0pt}
 \pagestyle{fancy}
 
+\graphicspath{{../../images/proof-visuals/}}
 \begin{document}
 \begin{abstract}
 Ng, Chia and Ong conjectured that an odd three-dimensional grid requires one more edge deletion for planarity than the bipartite planar edge bound predicts. They posed the same conjecture for Cartesian powers of a single odd-order path in dimension at least three. We prove both conjectures. A signing of the grid edges makes every square negative, so a plane quadrangulation in the grid must have an even number of faces. A spanning quadrangulation on an odd number of vertices would have an odd number of faces. The resulting obstruction gives the lower bound matching the published constructions. A Lean formalization verifies the parity obstruction.
@@ -74,6 +76,14 @@ Index the coordinates from $1$ to $d$ and let $u_i$ be the $i$th unit vector. Gi
 \]
 This is the path-grid version of the hypercube signing in Laplante, Naserasr and Sunny~\cite[\S4.1]{lns}.
 Every four-cycle is a unit square. Indeed, the four steps of a closed walk must cancel in each coordinate. A single path contains no cycle, so a simple four-cycle uses two coordinates, taking one positive and one negative step in each. Simplicity forces the two coordinates to alternate.
+
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.72\linewidth]{proof-5.png}
+\caption{In the plane quadrangulation every edge appears on two face sides. Its two signs cancel, so the number of negative faces is even.}
+\label{fig:construction}
+\end{figure}
 
 For a square in directions $i<j$, the two $i$-edges have the same sign, since their lower endpoints differ only in coordinate $j$. The two $j$-edges have opposite signs, since their lower endpoints differ by $u_i$. Thus the four signs multiply to $-1$ on every face. In the product over all $f$ faces, each edge occurs twice, once for each incident side. Hence $(-1)^f=\prod_e\sigma(e)^2=1$.
 \end{proof}

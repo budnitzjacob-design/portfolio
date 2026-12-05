@@ -73,45 +73,42 @@ if (finePointer.matches) {
     frame = 0;
     ctx.clearRect(0, 0, innerWidth, innerHeight);
     if (cursor !== 0 || !position) return;
-    const angle = reducedMotion.matches ? 0.55 : now * 0.0011 + 0.55;
+    const angle = reducedMotion.matches ? 0.55 : now * 0.00048 + 0.55;
     const transformed = vertices.map(point => rotate(point, angle));
     const projected = transformed.map(([x, y, z]) => {
-      const scale = 17.5 * 3.5 / (3.5 - z);
-      return [position.x + 18 + x * scale, position.y + 18 - y * scale];
+      const scale = 11.7 * 3.5 / (3.5 - z);
+      return [position.x + x * scale, position.y - y * scale];
     });
-    const visible = faces.map(points => {
+    const visible = faces.map((points, index) => {
       const [a, b, c] = points.map(i => transformed[i]);
       const normal = norm(cross(b.map((value, i) => value - a[i]), c.map((value, i) => value - a[i])));
-      return { points, normal, depth: points.reduce((sum, i) => sum + transformed[i][2], 0) / points.length };
+      return { points, index, normal, depth: points.reduce((sum, i) => sum + transformed[i][2], 0) / points.length };
     }).filter(face => face.normal[2] > 0).sort((a, b) => a.depth - b.depth);
     ctx.save();
-    ctx.shadowColor = '#001a4099';
-    ctx.shadowBlur = 4;
-    ctx.shadowOffsetY = 2;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
     for (const face of visible) {
       const light = Math.max(0, dot(face.normal, norm([-0.5, 0.7, 1])));
+      const hue = [210, 186, 258, 44, 168, 224, 197, 286, 34, 175, 232, 205][face.index];
+      const points2d = face.points.map(index => projected[index]);
+      const ys = points2d.map(point => point[1]);
+      const gradient = ctx.createLinearGradient(0, Math.min(...ys), 0, Math.max(...ys) + 0.01);
+      gradient.addColorStop(0, `hsl(${hue} 48% ${Math.round(58 + light * 24)}%)`);
+      gradient.addColorStop(0.34, `hsl(${hue} 55% ${Math.round(34 + light * 23)}%)`);
+      gradient.addColorStop(0.52, `hsl(${hue} 28% ${Math.round(74 + light * 13)}%)`);
+      gradient.addColorStop(1, `hsl(${hue} 58% ${Math.round(29 + light * 19)}%)`);
       ctx.beginPath();
-      face.points.forEach((index, number) => {
-        const [x, y] = projected[index];
+      points2d.forEach(([x, y], number) => {
         if (number) ctx.lineTo(x, y); else ctx.moveTo(x, y);
       });
       ctx.closePath();
-      ctx.fillStyle = `hsl(${207 + Math.round(light * 13)} 72% ${28 + Math.round(light * 40)}%)`;
+      ctx.fillStyle = gradient;
       ctx.fill();
-      ctx.shadowColor = 'transparent';
-      ctx.strokeStyle = '#102947';
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = '#203747';
+      ctx.lineWidth = 0.8;
       ctx.stroke();
     }
     ctx.restore();
-    // This point marks the actual click location, beside the rotating solid.
-    ctx.fillStyle = '#fff';
-    ctx.strokeStyle = '#103457';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(position.x, position.y, 2.4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
     if (!reducedMotion.matches) frame = requestAnimationFrame(render);
   }
   function updateCursor() {

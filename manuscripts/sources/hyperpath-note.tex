@@ -4,7 +4,7 @@
 \newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
 \theoremstyle{archivecolon}
 \newtheorem{proposition}{Proposition}
-\title{\LARGE\bfseries Two free endpoint choices in a uniform linear hyperpath}
+\title{\huge\bfseries Two free endpoint choices in a uniform linear hyperpath}
 \author{Jacob Budnitz}
 \date{December 4, 2026}
 
@@ -16,6 +16,8 @@
 \makeatother
 
 
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
 \setlength{\abovedisplayskip}{1.2\baselineskip}
 \setlength{\belowdisplayskip}{1.2\baselineskip}
 \setlength{\abovedisplayshortskip}{1.1\baselineskip}
@@ -54,6 +56,7 @@ For any record $(i,M,j)$ that occurs, the possible ordered pairs of endpoints ar
 Indeed, the first difference consists of the vertices whose incident interval ends at $i$, and the second of those whose interval begins at $j$. Any pair from the product therefore fits around $M$, even when $j=i+1$ and $M$ is empty. Their order recovers both choices. Each difference has size $\ell-1$, so the block has size $(\ell-1)^2$.
 \end{proof}
 
+\newpage
 When $k=2$, each $i<j$ gives one block, for a total of $\binom n2(\ell-1)^2$ pairs. Galvin and Sharpe assign each shared vertex to its later edge in their enumeration \cite[\S2.3]{GS}. Recording opposite boundaries at the two ends isolates the square factor. Priority for this explanation remains unresolved.
 
 \emph{Acknowledgment.} GPT-6.2 Astra assisted with the endpoint argument, computational checks, Lean formalization, and drafting.

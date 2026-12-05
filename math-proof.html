@@ -412,8 +412,19 @@
 </details>
 <p>The proof uses the earlier thirteen-mark theorem. The same argument restricts any nonempty marking with at least seven conflicts per mark and no compatible five to six cubic bipartite hosts on eight or twelve vertices. The separate census check found that only the Franklin graph satisfies both conditions, with all eighteen edges marked. Priority remains unresolved.</p>
 <div class="links"><a href="manuscripts/sources/connected-twenty-mark-proof.zip">Written proof and Franklin classification replay</a></div>
-<h3>Whole-graph catalogue checks through order 22</h3>
-<p>All 5,044 connected cubic bipartite graphs through order 22 in the House of Graphs census have explicit injective five-colorings. This includes 703 graphs on twenty vertices and 4,132 on twenty-two vertices. These are whole-graph color assignments. The nineteen-mark proof uses separate integer covers.</p>
+<h3>Twenty-six marked edges guarantee six compatible edges</h3>
+<div class="status">Computer-assisted partial result</div>
+<p>In every finite simple bipartite graph of maximum degree at most three, any twenty-six marked edges contain six that can share one injective color. The published six-color theorem gives six among thirty-one marks. Twenty-five marks can fail in five disjoint copies of the five distinguished edges in Figure 1. The exact connected threshold for six remains open.</p>
+<details>
+<summary>Proof of the twenty-six-mark guarantee</summary>
+<p>If the marks meet several components and there is no compatible six, their maximum compatible sizes add to at most five. The earlier guarantees imply that each component contains at most five marks per edge in its largest compatible set, for at most twenty-five marks. The same argument applies after restricting the host to marked endpoints, since that restriction preserves every conflict.</p>
+<p>In a connected counterexample, each mark has at least seven conflicting marks, or nineteen compatible neighbors would contain five by the earlier connected theorem. The host induced on marked endpoints is therefore cubic. Charging conflicts along a maximal marked matching of size <i>t</i>, with <i>u</i> uncovered vertices and minimum marked conflict degree δ, gives δ<i>t</i> ≤ 78 + <i>t</i> − 3<i>u</i>. The order 2<i>t</i> + <i>u</i> is at most twenty-six.</p>
+<p>Equality would force every nonmatching marked edge to touch an uncovered vertex for every maximal matching. The middle edge of a marked three-edge path violates this after extending the two end edges to a maximal matching. Without a three-edge path, the marked support is a star forest and has more vertices than its twenty-six edges. Thus the cubic host has order at most twenty-four. The checked five-colorings on that census put at least six of the twenty-six marks in one class.</p>
+</details>
+<p>All 29,579 order-twenty-four colorings were independently checked by three-edge walks. The archive contains the full matching count, the original input and assignments, and a replay that uses only Python’s standard library. The full five-color conjecture remains open.</p>
+<div class="links"><a href="https://arxiv.org/pdf/1907.09838v2#page=6">Published six-color theorem and Figure 1</a> · <a href="manuscripts/sources/twenty-six-mark-verification.zip">Proof and order-twenty-four replay</a></div>
+<h3>Whole-graph catalogue checks through order 24</h3>
+<p>All 34,623 connected cubic bipartite graphs through order 24 in the House of Graphs census have explicit injective five-colorings. This adds 29,579 graphs at order twenty-four to the 5,044 already checked through order twenty-two. These are whole-graph color assignments. The nineteen-mark proof uses separate integer covers.</p>
 <p>The earlier check through order eighteen verified colorings of all 209 graphs and matched the sixty earlier objects through order sixteen. It also ruled out a fifteen-mark obstruction to a compatible four in all 207 eligible graphs. The two smaller graphs had fewer than fifteen edges.</p>
 <div class="links"><a href="https://houseofgraphs.org/meta-directory/cubic">House of Graphs cubic catalogue</a> · <a href="manuscripts/sources/cubic-catalogue-verification.zip">Catalogue inputs, coloring certificates and SAT replay</a></div>
 </section>

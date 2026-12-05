@@ -595,6 +595,16 @@
 <h3>Twenty-four marked edges guarantee six in connected hosts</h3>
 <div class="status">Computer-assisted partial result</div>
 <p>In every finite simple connected bipartite graph of maximum degree at most three, any twenty-four marked edges contain six that can share one injective color. A connected example with twenty-one marks has no compatible six, so the exact connected threshold lies between twenty-two and twenty-four. Twenty-six remains sharp for arbitrary hosts.</p>
+<h3>The Franklin graph is the only connected eighteen-mark exception</h3>
+<div class="status">Computer-assisted partial result</div>
+<p>In a finite simple connected bipartite graph of maximum degree at most three, any eighteen marked edges contain five that can share one injective color, except when the host is the Franklin graph and all eighteen of its edges are marked. The example above has forty-two compatible four-sets and no compatible five.</p>
+<details>
+<summary>How the eighteen-mark exception is checked</summary>
+<p>The proof separates markings with a star-free side, covered by the result below, from markings that contain a full marked star on each side. At most seven same-side vertices lie within distance two of a star center. The marks farther away are compatible with all three spokes. Five pairwise conflicting marks would fill a cubic component with only fifteen edges, so at most four farther vertices can touch marks. With at most eleven endpoints on each side, cubic completion uses at most 22 vertices. The finite checks classify eighteen marks on 5,040 cubic bipartite hosts through order 22 and seventeen marks on 908 possible cubic parents through order 20. Both return only the Franklin graph, with every edge marked in the eighteen-mark case, and every choice of seventeen edges in the parent case.</p>
+<p>In the parent case, the original graph has an edge subdivided into a three-edge path. The replay checks every choice of the subdivided edge and the other unmarked parent edge. All 306 choices retain a compatible five using edges outside the new path. Priority for the classification remains unresolved.</p>
+<p>As a consequence, every mark in a connected 23-mark obstruction to a compatible six would have at least five conflicts among the marks. With fewer conflicts it could join five of its eighteen or more nonconflicts. The sole exception is too small to host 23 marks.</p>
+</details>
+<div class="links"><a href="https://perso.limos.fr/ffoucaud/Publications/Papers/C17_ExactDistanceCliques_LAGOS2021.pdf#page=6">Published Franklin graph, Figure 1</a> · <a href="https://houseofgraphs.org/meta-directory/cubic">Cubic bipartite census</a> · <a href="manuscripts/sources/franklin-exception-verification.zip">Reduction, certificates and Python replay</a></div>
 <h4>Sharp eighteen-mark bound with a star-free side</h4>
 <p>If no vertex on one side of the bipartition is incident to three marks, eighteen marks guarantee five compatible edges. Seventeen can fail even when both sides have marked degree at most two. The example uses row 89 of the published order-24 catalogue. Its marked edges form a six-cycle, a ten-cycle and an isolated marked edge.</p>
 <figure>

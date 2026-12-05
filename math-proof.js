@@ -112,15 +112,17 @@ function selectProof() {
     else choice.removeAttribute('aria-current');
   }
   $('#file-status').hidden = false;
-  $('#file-status').textContent = record.querySelector('h2').textContent.replace(/^Title: /, '');
+  $('#file-status').textContent = record.dataset.title || record.querySelector('h2').textContent;
   $('#activation').hidden = selected.hash !== '#proof-4';
+  $('#endpoint-visual').hidden = selected.hash !== '#proof-3';
   round = 0;
   if (!$('#activation').hidden) drawGrid();
-  const paper = record.querySelector('.read-paper');
+  const paper = record.dataset.pdf;
+  $('.files').hidden = Boolean(paper);
   reader.hidden = !paper;
   if (paper) {
-    $('#original').href = paper.href;
-    openFile(paper.href);
+    $('#original').href = paper;
+    openFile(paper);
   } else {
     generation++;
     drawing++;

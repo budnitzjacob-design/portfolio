@@ -188,3 +188,17 @@ footer a { flex: none; }
 .endpoint-controls button[aria-pressed="true"] { color: #fff; background: #2867b2; }
 #endpoint-result { padding-bottom: 5px; font-weight: bold; }
 .math-visual .visual-caption { margin: 10px 0 0; color: #414a49; font-size: 12px; }
+/* Keep paper records uncluttered; diagrams live in the index sidebar. */
+#reader { height: clamp(500px, calc(100dvh - 135px), 1200px); }
+.maximized #reader { height: calc(100dvh - 70px); }
+.sidebar #endpoint-visual { margin: 0; padding: 10px; }
+.sidebar #endpoint-visual .hyperpath-edges { gap: 6px; }
+.sidebar #endpoint-visual .hyperedge { width: 100%; justify-content: center; padding: 6px; }
+.sidebar #endpoint-visual .vertex { width: 29px; height: 29px; }
+.sidebar #endpoint-visual .endpoint-controls { gap: 6px; }
+.sidebar #endpoint-visual #endpoint-result { font-size: 12px; }
+@media (max-width: 720px) {
+  #reader, .maximized #reader { height: max(500px, 80dvh); }
+  .sidebar #endpoint-visual .hyperpath-edges { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .sidebar #endpoint-visual .hyperedge { flex-wrap: wrap; }
+}

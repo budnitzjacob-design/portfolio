@@ -136,6 +136,7 @@ function selectProof() {
   $('#endpoint-visual').hidden = selected.hash !== '#proof-3';
   round = 0;
   if (!$('#activation').hidden) drawGrid();
+  $('#word-source').hidden = selected.hash !== '#nonchalant';
   const paper = record.dataset.pdf;
   $('.files').hidden = Boolean(paper);
   reader.hidden = !paper;

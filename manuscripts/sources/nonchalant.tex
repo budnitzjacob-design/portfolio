@@ -1,0 +1,114 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+
+% Align the first title with the text margin and give wrapped lines room.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+\makeatother
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Shared reading-edition format for future manuscripts.
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{2\baselineskip}{\baselineskip}{\large\bfseries}}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\abovedisplayskip}{1.2\baselineskip}
+\setlength{\belowdisplayskip}{1.2\baselineskip}
+\setlength{\abovedisplayshortskip}{1.1\baselineskip}
+\setlength{\belowdisplayshortskip}{1.1\baselineskip}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+
+\title{\LARGE\bfseries A terminating seed for squarefree greedy insertion}
+\author{Jacob Budnitz}
+\date{December 5, 2026}
+\hypersetup{pdftitle={A terminating seed for squarefree greedy insertion},pdfauthor={Jacob Budnitz}}
+\begin{document}
+\begin{abstract}
+Grytczuk, Kordulewski and Pawlik conjectured that a squarefree word with more than two internal squarefree extensions generates an infinite sequence under their nonchalant insertion rule. We give a ternary word of length 43 with exactly three such extensions. Four right-end insertions and one left-end insertion take it to an extremal word of length 48.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{-3.5\baselineskip}
+\section{A finite trajectory}
+A word is \emph{squarefree} if it contains no contiguous factor $XX$ with $X$ nonempty. Order the alphabet by $1<2<3$. For a word $w$ of length $n$, number the gaps from $0$ to $n$ by the number of letters to their left. An insertion is legal if the resulting word is squarefree. At each step the nonchalant rule chooses the largest legal gap, then the smallest legal letter there. With no legal gap it stops. The \emph{internal potential} counts the distinct legal extensions at gaps $1,\ldots,n-1$.
+
+\begin{theorem}
+Conjecture~11 of Grytczuk, Kordulewski and Pawlik~\cite{gkp} is false. The following squarefree seed has internal potential three and terminates after five steps:
+\[
+\mathtt{3123213231213123213231321232132312131232132}.
+\]
+\end{theorem}
+\begin{proof}
+Write $s$ for the displayed seed. Juxtaposition denotes concatenation. The table gives all legal pairs (gap, letter), in the order in which the rule examines them. The first pair in each nonempty row gives the next word.
+\begin{center}
+\begin{tabular}{@{}r l l@{}}
+Length & Word & Legal pairs in order\\ \hline
+43 & $s$ & $(43,3),(42,1),(36,2),(1,2),(0,1),(0,2)$\\
+44 & $s3$ & $(44,1),(36,2),(1,2),(0,1),(0,2)$\\
+45 & $s31$ & $(45,2),(45,3),(36,2),(0,1),(0,2)$\\
+46 & $s312$ & $(46,1),(46,3),(0,1),(0,2)$\\
+47 & $s3121$ & $(0,1),(0,2)$\\
+48 & $1s3121$ & none
+\end{tabular}
+\end{center}
+The internal pairs in the first row give three distinct words. The last row covers all $49\cdot3=147$ single-letter insertions, including both ends. Thus the unique greedy trajectory from $s$ is finite. The direct enumeration below verifies the squarefreeness of the seed and every row of the table.
+\end{proof}
+
+\section{Reproducing the table}
+A square in a word of length $n$ has a start $i$ and a positive half-length $h$ satisfying $i+2h\le n$. The Python code uses these bounds to compare its two halves. Each printed list contains all successful pairs, ordered first by decreasing gap and then by increasing letter.
+\begin{verbatim}
+def squarefree(w):
+    n = len(w)
+    return all(w[i:i+h] != w[i+h:i+2*h]
+               for h in range(1, n//2 + 1)
+               for i in range(n - 2*h + 1))
+
+s = "3123213231213123213231321232132312131232132"
+assert squarefree(s)
+w = s
+while True:
+    moves = [(i, a) for i in range(len(w), -1, -1)
+             for a in "123" if squarefree(w[:i] + a + w[i:])]
+    print(len(w), moves)
+    if w == s:
+        assert len({w[:i] + a + w[i:] for i, a in moves
+                    if 0 < i < len(w)}) == 3
+    if not moves:
+        break
+    i, a = moves[0]
+    w = w[:i] + a + w[i:]
+assert w == "1" + s + "3121"
+\end{verbatim}
+
+Mol and Rampersad~\cite[Thm.~1.1]{mr} classified the lengths of extremal ternary words. That classification supplies possible endpoints. The additional property here is reachability from a seed satisfying the internal-potential hypothesis. Hng and Rathke~\cite[Thm.~1.7]{hr} exclude extremal words on alphabets of size at least five. The original single-letter starting condition in Conjecture~3 of~\cite{gkp} remains a separate question.
+
+\textbf{Verification and priority.} The accompanying Lean 4 theorem
+\texttt{Nonchalant.counterexample} refutes the ternary specialization by checking the potential, all five steps and the terminal test. AI assistance was used for discovery, independent reimplementation, formalization and writing. A search of indexed publications and public deposits on December 5, 2026 found no earlier disproof of the arbitrary-seed assertion. Priority remains unresolved. \href{https://jacobbudnitz.com/manuscripts/sources/nonchalant-verification.zip}{Verification files and replay instructions}.
+
+\begin{thebibliography}{9}
+\bibitem{gkp} J. Grytczuk, H. Kordulewski and B. Pawlik,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL24/Grytczuk/grytczuk7.pdf}{Squarefree extensions of words},
+\emph{J. Integer Seq.} \textbf{24} (2021), Article 21.8.7, Conj.~11. See also \href{https://arxiv.org/abs/2104.04841v3}{arXiv:2104.04841v3}, Conj.~4.
+\bibitem{mr} L. Mol and N. Rampersad,
+\href{https://doi.org/10.55016/ojs/cdm.v16i1.69831}{Lengths of extremal square-free ternary words},
+\emph{Contrib. Discrete Math.} \textbf{16} (2021), no.~1, 8--19.
+\bibitem{hr} E. K. Hng and S. Rathke,
+\href{https://arxiv.org/abs/2608.10591}{No extremal square-free words over alphabets of size at least 5},
+arXiv:2608.10591 (2026).
+\end{thebibliography}
+\end{document}

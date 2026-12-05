@@ -826,6 +826,14 @@
 <p>The four actual links required by a 21+1 obstruction already use at least four incidences missing from its residual graph. Thus the seventeen residual marks must contain a marked three-edge star. They must also contain a marked three-edge path, because a support consisting only of stars is incompatible with a positive deficit in this setting.</p>
 </details>
 <p>The 21+1 case and the connected threshold of twenty-two to twenty-four remain open. <a href="manuscripts/sources/star-free-deficit-verification.zip">Proof, sharp witness and eight-shard replay</a></p>
+<h4>Cubic completion bounds the size of the 21+1 residual</h4>
+<div class="status">Computer-assisted partial result</div>
+<p>In a hypothetical 21+1 obstruction, at least one shore of the seventeen-mark residual has ten or more vertices. If both shores have at most eleven vertices, the residual has at least 26 host edges. These conditions count all edges in the induced residual graph.</p>
+<details>
+<summary>How cubic completion gives the residual size bound</summary>
+<p>A flow criterion embeds any bipartite subcubic host with at most eleven vertices per shore and at most 25 edges in a cubic host of order at most 22. The order-22 replay checked all 4,132 connected cubic bipartite graphs using 4,093 four-colorings, seven earlier integer bounds and 32 new bounds. The earlier smaller-order check leaves only Franklin as an exception to the seventeen-mark bound. The four-link requirement excludes that case because a residual that embeds in Franklin has at most two missing degree incidences.</p>
+</details>
+<p>The 21+1 case remains open. <a href="manuscripts/sources/singleton-cubic-completion-verification.zip">Completion proof and order-22 replay</a></p>
 <h4>One marked cut edge also forces six at twenty-three marks</h4>
 <div class="status">Computer-assisted partial result</div>
 <p>Suppose deleting two edges leaves two connected sides in a finite simple bipartite graph of maximum degree three. If exactly one of the cut edges is marked and each side contains a mark strictly inside it, then twenty-three marks guarantee six compatible edges. Together with the unmarked case, this forces both edges of every two-edge cut with at least two vertices on each side of a failing endpoint graph to be marked. Cuts that isolate a single vertex fall outside this conclusion.</p>

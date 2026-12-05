@@ -119,7 +119,8 @@
 </details>
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Mathematical sociology</span></summary>
-<a href="#spider-jumps"><span><span class="proof-title">Can improving moves cycle on a spider?</span><small class="novelty-note">Six agents cycle on a nine-site spider with three vacancies. Lean verifies the twenty jumps and a family with every larger vacancy count. The two-vacancy case remains open. Priority is provisional.</small></span></a>
+<a href="#spider-thresholds"><span><span class="proof-title">When do diversity-seeking jumps converge on a spider?</span><small class="novelty-note">An improving cycle needs at least six agents and four arms. A single example attains both minima. Below either threshold, Lean verifies a bound of 15 times the number of edges plus 27 moves, for any number of vacancies. Priority for the necessity proof is provisional.</small></span></a>
+<a href="#spider-jumps"><span><span class="proof-title">Can improving moves cycle on a spider?</span><small class="novelty-note">Six agents cycle on a nine-site spider with three vacancies. Lean verifies twenty jumps and a family with every larger vacancy count. The companion paper proves that six agents and four arms are the minima. The two-vacancy case remains open. Priority is provisional.</small></span></a>
 <a href="#tree-reachability"><span><span class="proof-title">Can a tree have an equilibrium that improving moves cannot reach?</span><small class="novelty-note">On a 39-site tree, every agent is free to move and an equilibrium exists. From the displayed start, each placement has exactly one improving jump and the cycle has no exit. Lean verifies every reachable placement. Priority is provisional.</small></span></a>
 <a href="#cubic-cycles"><span><span class="proof-title">When can improving moves cycle on a cubic network?</span><small class="novelty-note">Three vacant sites suffice on the ordinary cube. Lean checked every move of a cycle that restores all five agents. A second example and a construction give connected cubic counterexamples for every larger vacancy count. Priority is provisional.</small></span></a>
 <a href="#regular-jumps"><span><span class="proof-title">Do improving moves always end when two sites are vacant?</span><small class="novelty-note">On every finite regular network with two vacancies, agents who seek a higher fraction of different-type neighbors reach stability after at most twice as many moves as there are edges. Lean verified convergence. The companion paper gives a three-vacancy cycle on the cube. Priority is provisional.</small></span></a>
@@ -365,6 +366,12 @@
 <img src="images/proof-visuals/quasigroup-orders.png?v=clear-labels" width="600" height="268" loading="lazy" alt="Two paths from the triple u, v, w to the same quotient product display the four weighted cells."/>
 <figcaption class="visual-caption">A nondiagonal associative triple in the quotient lifts precisely when the two sums of offsets agree. Once three weights are fixed, the fourth has one forbidden value.</figcaption>
 </figure>
+<figure class="math-visual proof-visual" data-proof="spider-thresholds" hidden id="spider-thresholds-visual">
+<button aria-label="Enlarge diagram" class="window-control visual-expand" data-visual="spider-thresholds-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Why the fifth agent sees at most one neighbor</h3>
+<img src="images/proof-visuals/spider-thresholds.png" width="920" height="426" loading="lazy" alt="A spider with a red agent at the hub and three agents beside it. Vacant site x sees one blue agent and vacant site y sees one red agent."/>
+<figcaption class="visual-caption">Remove the moving agent. When the four remaining agents occupy the hub and three of its neighbors, every vacant site can see at most one of them. This observation lets the same potential cover spiders with arbitrarily many arms.</figcaption>
+</figure>
 <figure class="math-visual proof-visual" data-proof="spider-jumps" hidden id="spider-jumps-visual">
 <button aria-label="Enlarge diagram" class="window-control visual-expand" data-visual="spider-jumps-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
 <h3>The same spider before and after five jumps</h3>
@@ -591,6 +598,7 @@
 <section class="proof" data-pdf="manuscripts/ejr-voters.pdf" data-source="manuscripts/sources/ejr-voters.zip" data-title="Counting EJR+ committees by voter count" id="ejr-voters"></section>
 <section class="proof" data-pdf="manuscripts/ejr-parameter.pdf" data-source="manuscripts/sources/ejr-parameter.zip" data-title="Counting EJR+ committees by committee size" id="ejr-parameter"></section>
 <section class="proof" data-pdf="manuscripts/ejr-counting.pdf" data-source="manuscripts/sources/ejr-counting.zip" data-title="Counting EJR+ committees with few approvers" id="ejr-counting"></section>
+<section class="proof" data-pdf="manuscripts/spider-thresholds.pdf" data-source="manuscripts/sources/spider-thresholds.zip" data-title="When do diversity-seeking jumps converge on a spider?" id="spider-thresholds"></section>
 <section class="proof" data-pdf="manuscripts/spider-jumps.pdf" data-source="manuscripts/sources/spider-jumps.zip" data-title="Can improving moves cycle on a spider?" id="spider-jumps"></section>
 <section class="proof" data-pdf="manuscripts/tree-reachability.pdf" data-source="manuscripts/sources/tree-reachability.zip" data-title="Can a tree have an equilibrium that improving moves cannot reach?" id="tree-reachability"></section>
 <section class="proof" data-pdf="manuscripts/cubic-cycles.pdf" data-source="manuscripts/sources/cubic-cycles.zip" data-title="When can improving moves cycle on a cubic network?" id="cubic-cycles"></section>

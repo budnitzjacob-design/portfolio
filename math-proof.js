@@ -281,7 +281,7 @@ function selectProof(revealInIndex = false) {
   if (!paper) reader.before(readerFiles);
   if (paper) {
     const versionedPaper = new URL(paper, location.href);
-    versionedPaper.searchParams.set('v', 'illustrated-1');
+    versionedPaper.searchParams.set('v', 'clear-labels');
     $('#original').href = versionedPaper.href;
     openFile(versionedPaper.href);
   } else {
@@ -412,7 +412,7 @@ function drawGrid() {
   times.forEach((row, y) => [...row].forEach((cell, x) => {
     const live = cell !== 'x' && Number(cell) <= round;
     if (live) active++;
-    ctx.fillStyle = cell === 'x' ? '#55586b' : !live ? '#fffcf2' : cell === '0' ? '#2155a5' : '#4b9144';
+    ctx.fillStyle = cell === 'x' ? '#55586b' : !live ? '#f3f5f7' : cell === '0' ? '#2155a5' : '#4b9144';
     ctx.fillRect(14*x,14*y,13,13);
     if (cell === 'x') {
       ctx.fillStyle = '#d8d8d1';

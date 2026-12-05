@@ -274,6 +274,7 @@ function selectProof(revealInIndex = false) {
   if (record.dataset.source) source.href = record.dataset.source;
   else source.removeAttribute('href');
   const paper = record.dataset.pdf;
+  readerFiles.hidden = !paper;
   $('.files').hidden = Boolean(paper);
   reader.hidden = !paper;
   $('#original').hidden = !paper;

@@ -4,13 +4,14 @@
   color-scheme: light;
   font: 15px/1.46 Tahoma, Verdana, Arial, sans-serif;
   color: #171813;
-  background: #000;
+  background: #75afe0;
   --face: #ece9d8;
   --shadow: #928f81;
   --selection: #316ac5;
 }
 * { box-sizing: border-box; }
 body, h1, h2, h3, p { margin: 0; }
+body { background: #75afe0 url("../images/hills-background.jpg") center bottom / cover no-repeat fixed; }
 a { color: #16478e; }
 a:focus-visible, button:focus-visible, select:focus-visible, #pages:focus-visible {
   outline: 2px dotted currentColor;

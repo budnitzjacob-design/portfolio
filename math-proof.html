@@ -48,6 +48,7 @@
 </details>
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Ramsey theory</span></summary>
+<a href="#ramsey-seven-examples"><span><span class="proof-title">Eleven larger examples for the (3,7) Ramsey problem</span><small class="novelty-note">The 2026 paper found a network with 20 points. Eleven networks in older catalogues pass the same test, seven with 21 points and four with 22. Lean verified that changing any one link breaks the required pattern in each network. We don’t know who first noticed this property in them.</small></span></a>
 <a href="#ramsey-44"><span><span class="proof-title">A 44-vertex doubly saturated Ramsey graph<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">A network Exoo published in 1998 already solves this case. This example uses 44 points instead of 51, seven fewer. We don’t know the smallest possible size or whether anyone published an example this small before.</small></span></a>
 <a href="#ramsey-order-16"><span><span class="proof-title">How small can a doubly saturated (4,6) graph be?</span><small class="novelty-note">A published example uses 25 points. Earlier theorems rule out every size below 16. The earlier calculation ruled out 16. The new one rules out 17, leaving 18 through 25. An earlier proof of this bound may exist.</small><small class="record-status">In progress</small></span></a>
 </details>
@@ -455,6 +456,12 @@
 <img src="images/proof-visuals/ramsey-order-17.png" width="840" height="375" loading="lazy" alt="One point has six neighbors. Among its ten nonneighbors, four must become independent with the two endpoints when the highlighted link is removed. Six other nonneighbors remain."/>
 <figcaption class="visual-caption">Deleting the highlighted link must leave its endpoints and four other points mutually unlinked. The diagram shows the six-neighbor case. The calculation also covers five, seven and eight neighbors.</figcaption>
 </figure>
+<figure class="math-visual proof-visual" data-proof="ramsey-seven-examples" hidden id="ramsey-seven-edits-visual">
+<button aria-label="Enlarge the two edge edits" class="window-control visual-expand" data-visual="ramsey-seven-edits-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Two link changes in a 21-point example</h3>
+<img src="images/proof-visuals/ramsey-seven-edits.png" width="840" height="260" loading="lazy" alt="Adding the missing link between points 0 and 1 completes a triangle through point 7. Removing the link between 0 and 7 leaves points 0, 7, 2, 5, 10, 15 and 16 mutually unlinked."/>
+<figcaption class="visual-caption">Each dashed line marks the link being changed. In the right panel it is the only link among the seven points shown.</figcaption>
+</figure>
 <figure class="math-visual proof-visual" data-proof="ramsey-44" hidden id="ramsey-44-visual">
 <button aria-label="Enlarge diagram: Two cyclic layers" class="window-control visual-expand" data-visual="ramsey-44-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
 <h3>Two cyclic layers</h3>
@@ -805,6 +812,7 @@
 <p>The original paper gives 13 as a lower bound and constructs a graph on 25 points. The degree inequality in Kim and coauthors’ Theorem 2.3 excludes 13 and 14 when combined with the original degree bound. At 15, every point would need six neighbors. A theorem of Surányi allows at most seven such points in this case. The download gives the deductions and sources.</p>
 <div class="links"><a href="manuscripts/sources/ramsey-4-6-order-17.zip" download>Replay the four 17-point cases</a> · <a href="manuscripts/sources/ramsey-4-6-order-16.zip" download>Replay the earlier 16-point case</a> · <a href="https://arxiv.org/html/2604.21187v1">Original question, §§3 and 5</a> · <a href="https://par.nsf.gov/servlets/purl/10399748">Degree inequality, proof of Theorem 2.3</a> · <a href="https://doi.org/10.1007/s004930170005">Surányi’s bound, proof of Theorem 6</a></div>
 </section>
+<section class="proof" data-pdf="manuscripts/ramsey-seven-examples.pdf" data-source="manuscripts/sources/ramsey-seven-verification.zip" data-title="Eleven larger examples for the (3,7) Ramsey problem" id="ramsey-seven-examples"></section>
 <section class="proof" data-pdf="manuscripts/ramsey-44.pdf" data-source="manuscripts/sources/ramsey-44-verification.zip" data-title="A 44-vertex doubly saturated Ramsey graph" id="ramsey-44"></section>
 <section class="proof" data-pdf="manuscripts/quasigroup-orders.pdf" data-source="manuscripts/sources/quasigroup-orders.zip" data-title="Multiples of maximally nonassociative quasigroup orders" id="quasigroup-orders"></section>
 <section class="proof" data-pdf="manuscripts/shared-subtrees.pdf" data-source="manuscripts/sources/shared-subtrees.zip" data-title="A sharp parsimony bound for trees with shared subtrees" id="shared-subtrees"></section>

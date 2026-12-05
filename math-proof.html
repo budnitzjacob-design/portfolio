@@ -104,6 +104,7 @@
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Graph domination and isolation</span></summary>
 <a data-default-proof href="#proof-2"><span><span class="proof-title">Deleting one leaf separates every domination mode</span><small class="novelty-note">Goyal already showed that removing a leaf from a tree can shift the most common size of a covering set down by two. This example gives a Lean-checked drop of at least three, even allowing ties. A separate manuscript argues that drops can be arbitrarily large. An earlier proof of the bound used to locate the peaks may exist.</small></span></a>
+<a href="#joining-stars"><span><span class="proof-title">Joining stars in the domination game</span><small class="novelty-note">Which edges can join star centers without changing either game length, even when players can move elsewhere? A neighborhood test gives the exact answer. A connected representative always exists for star inputs. Priority for the characterization is unresolved.</small></span></a>
 <a href="#leaf-counts"><span><span class="proof-title">Leaf counts and game domination</span><small class="novelty-note">Count the leaves at each support vertex to find the shortest possible game for either starting player. Joining the supports in a clique attains both bounds. Earlier work covered a uniform minimum leaf count. Priority for the full formula is unresolved.</small></span></a>
 <a href="#loose-parity"><span><span class="proof-title">Total domination games on loose paths, cycles and middle graphs<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">This settles several cases of a conjecture about how long a two-player covering game lasts. For example, on an odd chain of overlapping groups with at least four points per group, play lasts exactly one move more than the number of groups when the player trying to prolong the game starts. For groups of three, the corresponding odd-chain case remains open. An earlier proof of the settled cases may exist.</small></span></a>
 <a href="#uniform-threshold"><span><span class="proof-title">Five moves in a uniform hypergraph<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">An earlier example forced a long game with 51 points in each group. This does it with just 16 points per group and works for every larger group size, whichever player starts. We don’t know whether an earlier example reached 16.</small></span></a>
@@ -258,6 +259,12 @@
 <h3>Which facets can meet?</h3>
 <img src="images/proof-visuals/hoch-facets.png" width="720" loading="lazy" alt="Four-by-four matrix with dots on and above its diagonal. Three separate paths join L2 to D1 through U2, L3 to D2 through U3, and L4 to D3 through U4."/>
 <figcaption class="visual-caption">In dimension four, each dot or line identifies two facets that are disjoint. Every set avoiding all these pairs meets. Marking the four L facets gives the face count predicted by the corolla poset.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="joining-stars" hidden id="joining-stars-visual">
+<button aria-label="Enlarge the path and cycle comparison" class="window-control visual-expand" data-visual="joining-stars-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Why three centers in a path fail the test</h3>
+<img src="images/proof-visuals/joining-stars.png" width="1000" loading="lazy" alt="A three-center path with one private leaf at each center, beside a four-center cycle with one private leaf per center. Opposite cycle vertices are labeled v and w."/>
+<figcaption class="visual-caption">After Staller takes the leaf at the middle of the path, neither other center covers both neighbors. She can force a fourth move. On the cycle, the opposite center covers both neighbors in one reply.</figcaption>
 </figure>
 <figure class="math-visual proof-visual" data-proof="leaf-counts" hidden id="leaf-counts-visual">
 <button aria-label="Enlarge the four leaf groups" class="window-control visual-expand" data-visual="leaf-counts-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
@@ -1026,6 +1033,7 @@
 <div class="links"><a href="https://ajc.maths.uq.edu.au/pdf/96/ajc_v96_p287-303.pdf#page=13">Conjecture 4.5 in the original paper</a></div>
 </section>
 <section class="proof" data-pdf="manuscripts/sink-attachments.pdf" data-source="manuscripts/sources/sink-attachments-verification.zip" data-title="Real zeros of line-graph sink polynomials" id="sink-roots"></section>
+<section class="proof" data-pdf="manuscripts/joining-stars.pdf" data-source="manuscripts/sources/joining-stars.zip" data-title="Joining stars in the domination game" id="joining-stars"></section>
 <section class="proof" data-pdf="manuscripts/leaf-counts.pdf" data-source="manuscripts/sources/leaf-counts.zip" data-title="Leaf counts and game domination" id="leaf-counts"></section>
 <section class="proof" data-pdf="manuscripts/loose-parity.pdf" data-source="manuscripts/sources/loose-parity.zip" data-title="Total domination games on loose paths, cycles and middle graphs" id="loose-parity"></section>
 <section class="proof" data-pdf="manuscripts/uniform-threshold.pdf" data-source="manuscripts/sources/uniform-threshold.zip" data-title="Five moves in a uniform hypergraph" id="uniform-threshold"></section>

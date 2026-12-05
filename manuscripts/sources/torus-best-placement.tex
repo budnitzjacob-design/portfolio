@@ -1,0 +1,103 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+
+% Align the first title with the text margin and give wrapped lines room.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+\makeatother
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Shared reading-edition format for future manuscripts.
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{2\baselineskip}{\baselineskip}{\large\bfseries}}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\abovedisplayskip}{1.2\baselineskip}
+\setlength{\belowdisplayskip}{1.2\baselineskip}
+\setlength{\abovedisplayshortskip}{1.1\baselineskip}
+\setlength{\belowdisplayshortskip}{1.1\baselineskip}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+
+\title[Best placement of blocked sites on a torus]{\LARGE\bfseries Best placement of blocked sites\\[0.35em]on a toroidal grid}
+\hypersetup{pdftitle={Best placement of blocked sites on a toroidal grid}}
+\date{December 5, 2026}
+\begin{document}
+\begin{abstract}
+For every two-dimensional toroidal grid and every number of permanently blocked sites, we determine the minimum two-neighbor percolating set size over placements of the blocks. We first maximize the number of vertices reachable with a given seed budget on the intact torus. Below the spanning threshold, a square or a band wrapping around the shorter cycle attains the maximum. Truncating a legal activation order converts this capacity into the best placement for any prescribed number of surviving sites.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{-3.5\baselineskip}
+\section{The best placement}
+Write $T=C_a\square C_b$, where $3\le a\le b$. A site becomes permanently active when two distinct neighbors are active. Write $m(H)$ for the fewest initially active sites that fill $H$. Bre\v{s}ar, Hed\v{z}et and Henning \cite[\S4]{bhh} ask for the extrema of $m(T-D)$ over sets of $k$ blocked sites. Their Theorem~1.1 determines the minimum on an ordinary rectangular grid. We determine the minimum on the torus for every $k$.
+
+\begin{theorem}\label{formula}
+Let $M(s)$ be the maximum number of sites activated on $T$ from at most $s$ seeds, including the seeds. Then $M(0)=0$. For $s\ge1$, put $u=\min(s,a-1)$. We have
+\[
+ M(s)=\begin{cases}
+ ab,&2s\ge a+b-2,\\
+ \max\{u(2s-u),\ a(2s-a+1)\},&2s<a+b-2.
+ \end{cases}
+\]
+For each $0\le k\le ab$, the best placement satisfies
+\[
+ \min_{|D|=k}m(T-D)=\min\{s\ge0:M(s)\ge ab-k\}.
+\]
+\end{theorem}
+
+For example, on $C_5\square C_9$ the successive capacities at budgets zero through six are $0,1,4,10,20,30,45$. Four seeds can fill a band of four full columns. To retain exactly 19 sites, follow such an activation sequence until the nineteenth site and block the remaining 26. Three seeds can reach at most ten sites.
+
+The inversion works on every finite graph. Activations on a surviving induced subgraph replay on the whole graph. Conversely, if at most $s$ seeds reach at least $t$ vertices, keep the seeds and the first subsequent activations until exactly $t$ sites have been retained. Every nonseed in this prefix keeps its two earlier neighbors. If the starting set already has more than $t$ members, retain any $t$ of them as seeds. This proves the second assertion once the capacity is known.
+
+\section{Covering a growing set by rectangles}
+A cyclic interval is either a consecutive set of sites of a cycle or the entire cycle. In a cycle of length $n$, replace any interval of length $n-1$ by the full cycle. Call the resulting intervals normalized, and give an interval of length $h$ the cost $c_n(h)=\min(h,n-1)$. A rectangle is the product of two normalized intervals. Its cost is the sum of their costs.
+
+\begin{lemma}\label{cover}
+The closure of $s$ seeds lies in a union of rectangles with positive integer seed counts $s_i$ summing to $s$. Each rectangle has cost at most $2s_i$.
+\end{lemma}
+\begin{proof}
+Start with one singleton rectangle per seed. Whenever two rectangles have graph distance at most two, merge them as follows. In each coordinate let $I,J$ be their projected intervals and $d$ their distance in that cycle. Join $I,J$ by a shortest arc and normalize their union. Its cost is at most $c(I)+c(J)+d-1$. For disjoint intervals the arc adds at most $d-1$ sites. Intersecting intervals save at least one site in the union. If one interval is full, the inequality follows from $d=0$ and the positive cost of the other interval. Normalization leaves the cost unchanged.
+
+The two coordinate distances sum to the rectangle distance, hence the new cost is at most the sum of the old costs. Assign the new rectangle the sum of their seed counts. Each merge decreases the number of rectangles, so the process stops.
+
+A normalized rectangle is closed under the two-neighbor rule. A vertex outside it has at most one neighbor inside, since a proper coordinate interval leaves at least two consecutive sites missing. A site seeing neighbors in two different final rectangles would put those rectangles at distance at most two. Thus the final union is closed and contains all seeds.
+\end{proof}
+
+\section{Optimizing the cover}
+Assume $2s<a+b-2$ and write $F(q)$ for the maximum of the two expressions in the second line of Theorem~\ref{formula}, with budget $q$. Consider a rectangle of cost at most $2q$, where $1\le q\le s$. It cannot fill both cycles. If it wraps around the shorter cycle, its area is at most $a(2q-a+1)$. If it wraps around the longer cycle, its area is at most $b(2q-b+1)$. Subtracting the former bound from the latter gives $(b-a)(2q+1-a-b)\le0$.
+
+If neither coordinate wraps, its dimensions $h,j$ satisfy $h+j\le2q$ and $h\le a-2$. When $q\le a-1$, the area is at most $q^2$. When $q>a-1$, the function $h(2q-h)$ is increasing through $a-1$, so the area is at most $(a-1)(2q-a+1)$. Thus $F(q)$ bounds the area in every case.
+
+For positive $q$, the ratio $F(q)/q$ is nondecreasing. For the first expression the ratio is $q$ up to $a-1$, then $2(a-1)-(a-1)^2/q$, with the two pieces agreeing at $a-1$. For the second it is $2a-a(a-1)/q$. Consequently $\sum_i F(s_i)\le\sum_i s_iF(s)/s=F(s)$. Lemma~\ref{cover} now gives $M(s)\le F(s)$ even when the active sites form several components.
+
+\section{Constructions}
+An ordinary $p$-by-$q$ rectangle fills from $\lceil(p+q)/2\rceil$ seeds. Follow two adjacent sides from one corner to the diagonally opposite corner. Seed every other vertex of this path starting with the first, and include the last vertex. The intervening path sites activate. From the two full sides, successive sites see one active neighbor in each coordinate direction. The construction also works for a single row or column.
+
+Below the spanning threshold the dimensions $u$ and $2s-u$ fit in the torus, giving the first candidate area. For the second put $h=2s-a+1$. If $h\ge1$, fill an ordinary $(a-1)$-by-$h$ rectangle with $s$ seeds. In each of its $h$ columns the one remaining site has both cyclic neighbors active, giving area $ah$. When $h\le0$ this candidate cannot improve the first bound. Finally, an $(a-1)$-by-$(b-1)$ rectangle fills from $\lceil(a+b-2)/2\rceil$ seeds. Complete its columns and then its rows; this is also the classical whole-torus construction \cite{flocchini}. This proves Theorem~\ref{formula}.
+
+\section{Prior work and verification}
+Flocchini et al.\ \cite{flocchini} bound the dimensions spanned by a seed set and determine the intact torus threshold. Bre\v{s}ar et al.\ \cite{bhh} determine the best placement on products of paths and the single-deletion value on a torus. The rectangle-merging argument is related to the classical rectangles process; see, for example, Hartarsky and Lichev \cite[Cor.~9]{hl}. The formula above describes partial coverage on a torus, including wrapping bands and disconnected seeds. The maximum over placements of the blocks is a separate question.
+
+The \href{https://jacobbudnitz.com/manuscripts/sources/TorusCapacity.lean}{formal proof} checks the equivalence in Theorem~\ref{formula} for all dimensions, budgets and survivor counts. It uses the actual cyclic adjacency and legal activation steps on each surviving board. Independent finite checks used successive activations, simultaneous updates and direct enumeration of blocked sets. A December 2026 search found no earlier formula for this full range of parameters. Priority remains provisional. This AI-assisted manuscript has not undergone external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{bhh} B. Bre\v{s}ar, J. Hed\v{z}et and M. A. Henning, On polluted bootstrap percolation in Cartesian grids, \emph{Australas. J. Combin.} \textbf{96} (2026), 27--37. \href{https://ajc.maths.uq.edu.au/pdf/96/ajc_v96_p027.pdf}{Journal article}.
+\bibitem{flocchini} P. Flocchini, E. Lodi, F. Luccio, L. Pagli and N. Santoro, Dynamic monopolies in tori, \emph{Discrete Appl. Math.} \textbf{137} (2004), 197--212. \href{https://doi.org/10.1016/S0166-218X(03)00261-0}{Journal article}.
+\bibitem{hl} I. Hartarsky and L. Lichev, Explosive appearance of cores and bootstrap percolation on lattices, \emph{Combinatorica} \textbf{46} (2026), 17. \href{https://doi.org/10.1007/s00493-026-00213-2}{Journal article}.
+\end{thebibliography}
+\end{document}

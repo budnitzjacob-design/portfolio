@@ -307,7 +307,7 @@ footer a { flex: none; }
   font-size: 0;
 }
 .novelty-star { background-image: url("../images/novelty-star.png"); }
-.priority-badge { width: 20px; height: 12px; background-image: url("../images/priority-first.png"); }
+.priority-badge { width: 20px; height: 12px; background-image: url("../images/priority-first.png?v=2"); image-rendering: auto; }
 .proof-title .priority-badge + .novelty-star { margin-left: 0; border-left-width: 4px; }
 .index-filters { display: flex; flex-wrap: wrap; gap: 4px; }
 .index-filter .priority-badge { margin: 0; border: 0; }

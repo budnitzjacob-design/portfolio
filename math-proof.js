@@ -121,6 +121,9 @@ function selectProof() {
   requestAnimationFrame(() => window.scrollTo({top: 0, behavior: 'instant'}));
   record = selectedRecord;
   picker.value = selected.hash;
+  const compactNote = $('#compact-novelty');
+  compactNote.textContent = selected.querySelector('.novelty-note')?.textContent || '';
+  compactNote.hidden = !compactNote.textContent;
   for (const choice of choices) {
     const active = choice === selected;
     $(choice.hash).hidden = !active;
@@ -249,7 +252,7 @@ for (const item of menu.children) {
     group = document.createElement('optgroup');
     group.label = item.textContent;
     picker.append(group);
-  } else group.append(new Option(item.textContent, item.hash));
+  } else group.append(new Option(item.querySelector('.proof-title')?.textContent || item.textContent, item.hash));
 }
 $('.compact-index').hidden = false;
 picker.addEventListener('change', () => { location.hash = picker.value; });

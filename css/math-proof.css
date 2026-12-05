@@ -56,6 +56,11 @@ a:focus-visible, button:focus-visible, select:focus-visible, #pages:focus-visibl
   border: 1px solid; border-color: #45443b white white #45443b;
   box-shadow: inset 1px 1px #8a897f; background: #fffef7;
 }
+.select-menu a > span { flex: 1; min-width: 0; }
+.proof-title { display: flex; align-items: center; }
+.novelty-note { display: block; margin-top: 3px; font-size: 12px; font-weight: normal; line-height: 1.35; color: #444842; }
+.novelty-note[hidden] { display: none; }
+.select-menu a[aria-current] .novelty-note { color: inherit; }
 .select-menu a:hover { background: #f8f6eb; }
 .select-menu a[aria-current] { background: var(--selection); color: white; }
 .select-menu a[aria-current]::before { content: "✓"; color: #171813; font: bold 13px/12px Arial, sans-serif; text-align: center; }
@@ -166,7 +171,7 @@ footer a { flex: none; }
 @media (max-width: 720px) {
   .sidebar:has(.compact-index:not([hidden])) .palette { display: none; }
   .compact-index:not([hidden]) { display: grid; gap: 3px; font-size: 12px; }
-  .compact-index > span { display: flex; align-items: center; gap: 5px; }
+  .compact-index > label { display: flex; align-items: center; gap: 5px; }
   .compact-index select { width: 100%; min-width: 0; padding: 5px; border: 1px solid #7f9db9; background: white; color: inherit; font: inherit; }
 }
 /* The selected record stays above a continuous manuscript reader. */

@@ -104,6 +104,7 @@
 <a href="#piecewise-output-tiers"><span><span class="proof-title">Piecewise testability on an output-local tier</span><small class="novelty-note">This settles two parts of Graf and Mayer’s conjecture. If a word rule checks for short letter sequences in order, with gaps allowed, another test can recognize it by keeping selected letters and checking them locally. The other three comparisons remain open here. An earlier proof may exist.</small></span></a>
 <a href="#alternating-tier"><span><span class="proof-title">A tier for Graf and Mayer’s proposed separator</span><small class="novelty-note">A five-letter example was proposed to show the limits of a word test. This gives a way for the test to recognize it. Keeping one or two filler letters records how the word began. We don’t know whether someone found this solution earlier.</small></span></a>
 <a href="#learning-output-tiers"><span><span class="proof-title">Learning output tiers at arbitrary fixed order</span><small class="novelty-note">Positive examples show which output letters a rule needs to remember. For any fixed alphabets and memory length, Lean verifies that checking a finite set of examples finds every valid choice of letters. An earlier proof may exist.</small></span></a>
+<a href="#learning-partial-output-tiers"><span><span class="proof-title">Learning partial output-tier functions</span><small class="novelty-note">Some inputs can have no output. Lean verifies that positive examples determine the full mapping and a valid choice of letters to remember when the alphabets and memory length are fixed. An earlier proof may exist.</small></span></a>
 </details>
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Topological graph theory</span></summary>
@@ -248,6 +249,12 @@
 <img src="images/proof-visuals/learning-output-tiers.png" width="600" height="243" loading="lazy" alt="For a rule that repeats the last a or b at the end, examples extending ad and add recover their prefix outputs. Both leave tier suffix a and add a as their final contribution."/>
 <figcaption class="visual-caption">The rule copies the input and repeats its last a or b at the end. Extensions ending in a and b expose P(ad) and P(add). Both tier suffixes are a, and both final contributions are a. The learner also compares what each possible next letter contributes.</figcaption>
 </figure>
+<figure class="math-visual proof-visual" data-proof="learning-partial-output-tiers" hidden id="learning-partial-output-tiers-visual">
+<button aria-label="Enlarge diagram: Comparing candidate probe domains" class="window-control visual-expand" data-visual="learning-partial-output-tiers-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Comparing candidate probe domains</h3>
+<img src="images/proof-visuals/learning-partial-output-tiers.png" width="600" height="240" loading="lazy" alt="Rows show the examples and two candidate maps on empty input, a, and b. Both agree on the first two, while only the second gives b an output."/>
+<figcaption class="visual-caption">Both candidates match the two shown positive examples. The first leaves b undefined and has two defined probes. The second defines b and has three. The learner chooses a candidate with the smallest defined count over the full probe window.</figcaption>
+</figure>
 <figure class="math-visual proof-visual" data-proof="finite-delicate" hidden id="finite-delicate-visual">
 <button aria-label="Enlarge diagram: Eight flips of the first block" class="window-control visual-expand" data-visual="finite-delicate-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
 <h3>Eight flips of the first block</h3>
@@ -297,6 +304,7 @@
 <section class="proof" data-pdf="manuscripts/piecewise-output-tiers.pdf" data-source="manuscripts/sources/piecewise-output-tiers-verification.zip" data-title="Piecewise testability on an output-local tier" id="piecewise-output-tiers"></section>
 <section class="proof" data-pdf="manuscripts/alternating-tier.pdf" data-source="manuscripts/sources/alternating-tier-verification.zip" data-title="A tier for Graf and Mayer’s proposed separator" id="alternating-tier"></section>
 <section class="proof" data-pdf="manuscripts/learning-output-tiers.pdf" data-source="manuscripts/sources/learning-output-tiers-verification.zip" data-title="Learning output tiers at arbitrary fixed order" id="learning-output-tiers"></section>
+<section class="proof" data-pdf="manuscripts/learning-partial-output-tiers.pdf" data-source="manuscripts/sources/learning-partial-output-tiers-verification.zip" data-title="Learning partial output-tier functions" id="learning-partial-output-tiers"></section>
 <section class="proof" id="injective-edge-lists" tabindex="-1">
 <h2>A double star with no injective coloring from two-element lists</h2>
 <div class="status">Research note</div>

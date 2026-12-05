@@ -1,11 +1,11 @@
 (() => {
   'use strict';
   const projects = [
+    ['MATHEMATICS', 'math-proof.html', 'RESEARCH'],
     ['BIOCOOLER', 'biocooler.html', 'BIOMEDICAL'],
     ['SYLLABUS', 'https://syllabus.fly.dev/', 'SOFTWARE'],
     ['PEPTOCOPIA', 'https://peptocopeia.com', 'MEDICINE'],
     ['ORGANISM LOGGER', 'https://organism-logger.fly.dev', 'FIELD NOTES'],
-    ['THERMOROID', 'thermoroid.html', 'INVENTION'],
     ['ARTWORKS', 'artworks.html', 'CREATIVE WORK'],
     ['RELAY', 'https://relaycallbell.com', 'CONNECTION'],
     ['CURRICULUM VITAE', 'research.html', 'EXPERIENCE'],

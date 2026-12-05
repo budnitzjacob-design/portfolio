@@ -5,12 +5,12 @@
   desktop.addEventListener('change', e => { if (!e.matches) location.replace('index.html'); });
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const projects = [
+    ['MATHEMATICS', 'math-proof.html'],
     ['BIOCOOLER', 'biocooler.html'], ['SYLLABUS', 'https://syllabus.fly.dev/'],
     ['PEPTOCOPIA', 'https://peptocopeia.com'],
-    ['ORGANISM LOGGER', 'https://organism-logger.fly.dev'], ['THERMOROID', 'thermoroid.html'],
+    ['ORGANISM LOGGER', 'https://organism-logger.fly.dev'],
     ['ARTWORKS', 'artworks.html'], ['RELAY', 'https://relaycallbell.com'],
-    ['CURRICULUM VITAE', 'research.html'], ['PATENTS', 'projects.html'], ['BIOGRAPHY', 'biography.html'],
-    ['MATHEMATICS', 'math-proof.html']
+    ['CURRICULUM VITAE', 'research.html'], ['PATENTS', 'projects.html'], ['BIOGRAPHY', 'biography.html']
   ];
   const board = document.querySelector('#departures-board');
   const canvas = document.querySelector('#tiles');

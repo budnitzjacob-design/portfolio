@@ -9,3 +9,9 @@ body { background: #1a1a1a; color: #eee; font-family: "Times New Roman", Times, 
 .board-link:hover { outline: 1px solid #ffffff35; outline-offset: 2px; }
 .board-link:focus-visible { outline: 1px solid #eee; outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (hover: hover) and (pointer: fine) {
+  #departures-board, .board-link {
+    cursor: url("../images/relay-sphere-cursor.png") 12 12, auto;
+  }
+}

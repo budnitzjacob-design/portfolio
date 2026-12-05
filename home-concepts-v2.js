@@ -9,7 +9,8 @@
     ['PEPTOCOPIA', 'https://peptocopeia.com'],
     ['ORGANISM LOGGER', 'https://organism-logger.fly.dev'], ['THERMOROID', 'thermoroid.html'],
     ['ARTWORKS', 'artworks.html'], ['RELAY', 'https://relaycallbell.com'],
-    ['CURRICULUM VITAE', 'research.html'], ['PATENTS', 'projects.html'], ['BIOGRAPHY', 'biography.html']
+    ['CURRICULUM VITAE', 'research.html'], ['PATENTS', 'projects.html'], ['BIOGRAPHY', 'biography.html'],
+    ['math proof', 'math-proof.html']
   ];
   const board = document.querySelector('#departures-board');
   const canvas = document.querySelector('#tiles');

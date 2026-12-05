@@ -1,7 +1,7 @@
 const $ = selector => document.querySelector(selector);
 const menu = $('.select-menu');
 const choices = [...menu.querySelectorAll('a')];
-const defaultChoice = menu.querySelector('details[open] a');
+const defaultChoice = menu.querySelector('a[data-default-proof]') ?? choices[0];
 const reader = $('#reader');
 const pages = $('#pages');
 const zoomPreset = $('#zoom-preset');
@@ -19,7 +19,6 @@ for (const [key, title] of [['manuscripts', 'Manuscripts'], ['progress', 'In pro
   const folder = document.createElement('details');
   folder.className = 'folder-group';
   folder.dataset.folder = key;
-  folder.open = key === 'manuscripts';
   const heading = document.createElement('summary');
   heading.className = 'folder-heading';
   heading.innerHTML = `<span aria-hidden="true" class="pixel ${key === 'manuscripts' ? 'folder-icon' : 'work-icon'}"></span><span>${title}</span><span class="item-count"></span>`;
@@ -33,7 +32,6 @@ for (const original of subjectGroups) {
     if (!matching.length) continue;
     const subject = document.createElement('details');
     subject.className = 'subject-group';
-    subject.open = original.open;
     subject.append(original.querySelector('summary').cloneNode(true));
     subject.querySelector('.pixel')?.remove();
     subject.querySelector('summary').append(Object.assign(document.createElement('span'), {className: 'item-count'}));
@@ -41,7 +39,15 @@ for (const original of subjectGroups) {
     folder.append(subject);
   }
 }
-const desktopFilters = $('.compact-index .index-filters').cloneNode(true);
+const filterBadges = {priority: '.priority-badge', novel: '.novelty-star'};
+const compactFilters = $('.compact-index .index-filters');
+for (const button of compactFilters.querySelectorAll('.index-filter')) {
+  const key = button.dataset.filter;
+  const links = key === 'novel' ? folders.manuscripts.querySelectorAll('a') : choices;
+  const count = [...links].filter(link => link.querySelector(filterBadges[key])).length;
+  button.append(` (${count})`);
+}
+const desktopFilters = compactFilters.cloneNode(true);
 menu.replaceChildren(desktopFilters, folders.manuscripts, folders.progress);
 function updateIndexCounts() {
   for (const folder of Object.values(folders)) {
@@ -58,8 +64,8 @@ function updateIndexCounts() {
 function setIndexFilter(filter) {
   activeFilter = filter;
   for (const link of choices) {
-    link.hidden = filter === 'priority' && !link.querySelector('.priority-badge')
-      || filter === 'novel' && folders.manuscripts.contains(link) && !link.querySelector('.novelty-star');
+    const filterApplies = filter === 'priority' || (filter === 'novel' && folders.manuscripts.contains(link));
+    link.hidden = filterApplies && !link.querySelector(filterBadges[filter]);
   }
   for (const button of document.querySelectorAll('.index-filter')) {
     button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
@@ -176,12 +182,14 @@ async function openFile(url) {
     if (ticket === generation) message.textContent = 'This manuscript could not be displayed. Download the PDF to read it.';
   }
 }
-function selectProof() {
+function selectProof(revealInIndex = false) {
   const hash = location.hash === '#in-progress' ? '#dissonant-canon' : location.hash;
   const selected = choices.find(link => link.hash === hash) ?? defaultChoice;
   if (selected.hidden) setIndexFilter(null);
-  selected.closest('.subject-group').open = true;
-  selected.closest('.folder-group').open = true;
+  if (revealInIndex) {
+    selected.closest('.subject-group').open = true;
+    selected.closest('.folder-group').open = true;
+  }
   const selectedRecord = $(selected.hash);
   if (selectedRecord === record) return;
   requestAnimationFrame(() => window.scrollTo({top: 0, behavior: 'instant'}));
@@ -424,6 +432,6 @@ visualDialog.addEventListener('close', () => {
   visualHome = undefined;
   expand?.focus();
 });
-window.addEventListener('hashchange', selectProof);
+window.addEventListener('hashchange', () => selectProof(true));
 if (matchMedia('(min-width: 1500px)').matches) setZoom('118', false);
 selectProof();

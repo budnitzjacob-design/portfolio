@@ -61,6 +61,7 @@
 </details>
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Partition theory</span></summary>
+<a href="#radix-partitions"><span><span class="proof-title">Local inequalities for colored partitions into powers of two</span><small class="novelty-note">Four or more colors give strict log-concavity at every positive index. With three colors there is equality at 1, and only the odd indices from 3 to 23 reverse the inequality. The earlier OEIS table contains these finite values. The proof rules out all later exceptions and gives a sharp threshold for higher determinants. Priority for the general theorems is provisional.</small></span></a>
 <a href="#hook-threshold"><span><span class="proof-title">The last reversal of adjacent hook counts in two partition classes</span><small class="novelty-note">Ferudun showed that longer hooks in a partition diagram can outnumber shorter ones much later than predicted. This estimates the last reversal in two families of diagrams, with an error that stays bounded as the hooks grow. For hooks of length 126, the estimate was 5,647.60 and the last observed reversal was at 5,646. An earlier estimate this precise may exist.</small></span></a>
 </details>
 <details>
@@ -214,6 +215,12 @@
 <h3>Why short paths need two estimates</h3>
 <img src="images/proof-visuals/coherent-paths.png" width="720" loading="lazy" alt="Two curves show the fractions of the short-path curvature margin due to the leading zeros and the dominant eigenvalue. The curves cross when the length offset is about 3.85 times the square root of the number of updates."/>
 <figcaption>The length offset k measures distance from the shortest path. At offsets of order √m after m updates, both terms contribute to the excess over binomial curvature.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="radix-partitions" hidden id="radix-partitions-visual">
+<button aria-label="Enlarge the three-color partition signs" class="window-control visual-expand" data-visual="radix-partitions-visual" title="Enlarge figure" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>The last reversal is at 23</h3>
+<img src="images/proof-visuals/radix-partitions.png" width="720" loading="lazy" alt="Signs at indices one through thirty for three-color binary partitions. One is zero, odd indices three through twenty-three are negative, and every other sign is positive."/>
+<figcaption>A positive sign means the square of the central count exceeds the product of its neighbors. Every index beyond those shown has a positive sign.</figcaption>
 </figure>
 <figure class="math-visual proof-visual" data-proof="hook-threshold" hidden id="hook-threshold-visual">
 <button aria-label="Enlarge the hook-count threshold" class="window-control visual-expand" data-visual="hook-threshold-visual" title="Enlarge figure" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
@@ -655,6 +662,7 @@
 <section class="proof" data-pdf="manuscripts/typed-memory.pdf" data-source="manuscripts/sources/typed-memory.zip" data-title="Exact transition counts in memories with adversarial read errors" id="typed-memory"></section>
 <section class="proof" data-pdf="manuscripts/binomial-smoothing.pdf" data-source="manuscripts/sources/binomial-smoothing.zip" data-title="How many coin tosses make every bounded integer distribution unimodal?" id="binomial-smoothing"></section>
 <section class="proof" data-pdf="manuscripts/coherent-paths.pdf" data-source="manuscripts/sources/coherent-paths.zip" data-title="Eventual ultra-log-concavity of coherent path lengths on the second hypersimplex" id="coherent-paths"></section>
+<section class="proof" data-pdf="manuscripts/radix-partitions.pdf" data-source="manuscripts/sources/radix-partitions.zip" data-title="Local inequalities for colored partitions into powers of two" id="radix-partitions"></section>
 <section class="proof" data-pdf="manuscripts/hook-threshold.pdf" data-source="manuscripts/sources/hook-threshold.zip" data-title="The last reversal of adjacent hook counts in two partition classes" id="hook-threshold"></section>
 <section class="proof" data-pdf="manuscripts/clique-probes.pdf?edition=joint-endpoints" data-source="manuscripts/sources/clique-probes.zip?edition=joint-endpoints" data-title="Recovering a Young diagram from unweighted clique energies" id="clique-probes"></section>
 <section class="proof" data-pdf="manuscripts/plactic-cutoff.pdf" data-source="manuscripts/sources/plactic-cutoff.zip" data-title="The sharp stabilization threshold for plactic centralizers" id="plactic-cutoff"></section>

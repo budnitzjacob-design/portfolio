@@ -105,6 +105,7 @@
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Graph domination and isolation</span></summary>
 <a data-default-proof href="#proof-2"><span><span class="proof-title">Deleting one leaf separates every domination mode</span><small class="novelty-note">Goyal already showed that removing a leaf from a tree can shift the most common size of a covering set down by two. This example gives a Lean-checked drop of at least three, even allowing ties. A separate manuscript argues that drops can be arbitrarily large. An earlier proof of the bound used to locate the peaks may exist.</small></span></a>
+<a href="#diameter-three"><span><span class="proof-title">Embedding domination games in diameter three</span><small class="novelty-note">Every nonempty graph fits inside a connected graph of diameter at most three with the same two optimal game lengths. At most one new vertex per original vertex suffices. A small example shows how a separate game can distinguish them. Priority for the embedding remains unresolved.</small></span></a>
 <a href="#module-domination"><span><span class="proof-title">Replacing a module in the domination game</span><small class="novelty-note">When can a whole subgraph be replaced by independent vertices? A condition on its shared neighbors is necessary and sufficient for the rule to work across all attached graphs. The proof also explains when a covered vertex must be retained. Priority for the general characterization remains unresolved.</small></span></a>
 <a href="#joining-stars"><span><span class="proof-title">Joining stars in the domination game</span><small class="novelty-note">A neighborhood test determines which edges can join star centers without changing play. For any union of graphs with a universal vertex in each component, a score computed from their Grundy domination numbers determines equivalence in every exterior. Priority remains unresolved.</small></span></a>
 <a href="#leaf-counts"><span><span class="proof-title">Leaf counts and game domination</span><small class="novelty-note">Count the leaves at each support vertex to find the shortest possible game for either starting player. Joining the supports in a clique attains both bounds. Earlier work covered a uniform minimum leaf count. Priority for the full formula is unresolved.</small></span></a>
@@ -272,6 +273,12 @@
 <h3>Which facets can meet?</h3>
 <img src="images/proof-visuals/hoch-facets.png" width="720" loading="lazy" alt="Four-by-four matrix with dots on and above its diagonal. Three separate paths join L2 to D1 through U2, L3 to D2 through U3, and L4 to D3 through U4."/>
 <figcaption class="visual-caption">In dimension four, each dot or line identifies two facets that are disjoint. Every set avoiding all these pairs meets. Marking the four L facets gives the face count predicted by the corolla poset.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="diameter-three" hidden id="diameter-three-visual">
+<button aria-label="Enlarge the connected graph construction" class="window-control visual-expand" data-visual="diameter-three-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Connecting an edge and an isolated vertex</h3>
+<img src="images/proof-visuals/diameter-three.png" width="1000" loading="lazy" alt="An edge joins the white vertices a and b. A third white vertex c is isolated in the original graph. Two black vertices link a and b to c through the added clique."/>
+<figcaption class="visual-caption">The black vertices represent two distinct closed neighborhoods. Joining them makes the graph connected while keeping the original edge and all three original vertices. The shortest path from b to c now has three edges.</figcaption>
 </figure>
 <figure class="math-visual proof-visual" data-proof="module-domination" hidden id="module-domination-visual">
 <button aria-label="Enlarge the covered leaf comparison" class="window-control visual-expand" data-visual="module-domination-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
@@ -1132,6 +1139,7 @@
 <div class="links"><a href="https://ajc.maths.uq.edu.au/pdf/96/ajc_v96_p287-303.pdf#page=13">Conjecture 4.5 in the original paper</a></div>
 </section>
 <section class="proof" data-pdf="manuscripts/sink-attachments.pdf" data-source="manuscripts/sources/sink-attachments-verification.zip" data-title="Real zeros of line-graph sink polynomials" id="sink-roots"></section>
+<section class="proof" data-pdf="manuscripts/diameter-three.pdf" data-source="manuscripts/sources/diameter-three.zip" data-title="Embedding domination games in diameter three" id="diameter-three"></section>
 <section class="proof" data-pdf="manuscripts/module-domination.pdf" data-source="manuscripts/sources/module-domination.zip" data-title="Replacing a module in the domination game" id="module-domination"></section>
 <section class="proof" data-pdf="manuscripts/joining-stars.pdf" data-source="manuscripts/sources/joining-stars.zip" data-title="Joining stars in the domination game" id="joining-stars"></section>
 <section class="proof" data-pdf="manuscripts/leaf-counts.pdf" data-source="manuscripts/sources/leaf-counts.zip" data-title="Leaf counts and game domination" id="leaf-counts"></section>

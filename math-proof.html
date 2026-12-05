@@ -938,20 +938,28 @@
 <p>Thus, after contracting every marked edge in the endpoint graph of a putative 23-mark obstruction, the resulting multigraph has no edge cut of size one or two. Its cuts retain edge multiplicities. The general threshold remains between twenty-two and twenty-four. Priority for this cut bound remains unresolved. <a href="manuscripts/sources/two-edge-cut-verification.zip">Proof and arithmetic replay</a></p>
 <h4>Twenty-two marks guarantee six across two unmarked cut edges</h4>
 <div class="status">Computer-assisted partial result</div>
-<p>In a connected finite simple bipartite graph of maximum degree three, suppose two unmarked cut edges separate two connected sides, each with at least two internal marks. Any twenty-two marks then contain six compatible edges. The bound is sharp. Adding the unmarked edge 7–26 to the joined 21-mark example gives two unmarked cut edges and still leaves no compatible six. In the graph induced by the marked endpoints of a hypothetical 22-mark obstruction, a two-unmarked-edge cut could therefore only separate a single marked edge from the other twenty-one marks. Whether such an obstruction exists remains open.</p>
+<p>In a connected finite simple bipartite graph of maximum degree three, suppose two unmarked cut edges separate two connected sides, each with at least one internal mark. Any twenty-two marks then contain six compatible edges, including in the 21+1 split. The bound is sharp. Adding the unmarked edge 7–26 to the joined 21-mark example gives two unmarked cut edges and still leaves no compatible six.</p>
 <details>
 <summary>How the twenty-two-mark cut cases are excluded</summary>
 <p>The side-count test leaves splits of 16 and 6, 14 and 8, and 12 and 10 under this hypothesis. Exact connector checks exclude the first two. In the last split, the ten-mark side provides three compatible edges and retains at least two after omitting both ports. The twelve-mark side would then have packing number at most three, and its eight marks away from both ports would have packing number at most two. An exhaustive connected-side check rules this out for both relative port shores.</p>
 </details>
-<p><a href="manuscripts/sources/unmarked-cut-refinement-verification.zip">Proof and portable replay</a></p>
-<h4>A four-link requirement for the remaining 21+1 split</h4>
+<p><a href="manuscripts/sources/unmarked-cut-refinement-verification.zip">Earlier proof for two or more marks per side</a></p>
+<figure>
+<img src="images/singleton-two-edge-cut.svg" width="350" height="196" style="max-width:100%;height:auto" alt="One marked edge meets a larger side through two dashed unmarked cut edges. Each cut endpoint on the larger side meets two marked spokes. Filled and outlined vertices indicate the bipartition.">
+<figcaption>In the last 21+1 split, removing the isolated mark and the four spokes that conflict with it leaves seventeen residual marks.</figcaption>
+</figure>
+<h4>A sharp deficit bound closes the 21+1 split</h4>
+<p>Every connected endpoint graph on seventeen marks with no compatible five has at most two missing cubic incidences. The row-89 marking attains two. If the marking contains a full three-edge star, the only possibility is seventeen of Franklin’s eighteen edges.</p>
+<p>The large-shore replay excluded all 10,503 marked supports. The dense-rectangle replay checked 15,826 subcubic containing graphs and recovered one marked exception, isomorphic to the row-89 object. The seventeen residual marks in a 21+1 obstruction would require a missing degree incidence for each of at least four actual links. The deficit bound rules out that split.</p>
+<p><a href="manuscripts/sources/unmarked-two-edge-cut-verification.zip">Full cut proof, certificate data and replay</a></p>
+<h4>The four-link requirement used in the 21+1 proof</h4>
 <p>In the same class of connected bipartite hosts of maximum degree three, suppose twenty-two marks have no compatible six and an unmarked two-edge cut in their endpoint graph separates a single marked edge from the other twenty-one marks. The separated edge conflicts with four marks at the opposite cut endpoints. Omitting that edge and its four conflicts leaves seventeen marks. At least four host edges must join the endpoints of those seventeen marks to the rest of the endpoint graph.</p>
 <details>
 <summary>Why three links cannot suffice</summary>
 <p>Each of the two cut endpoints on the larger side has two compatible marked spokes. If neither spoke at one endpoint reaches a residual vertex, its two spokes need at least three external links to conflict with five of the seventeen marks. Under a budget of three links, this forces at least one direct spoke from each cut endpoint. Three direct spokes would leave the fourth spoke at a leaf.</p>
 <p>With exactly two direct spokes, close their residual endpoints with a marked edge if they are nonadjacent. Apply the eighteen-mark result to the closure, then lift the compatible set back to the original graph. The Franklin exception is handled by deleting the closure edge and checking the remaining marks directly. If the endpoints are already adjacent, the third link cannot reach both exterior tips. A spoke at the untouched tip joins the opposite direct spoke and four compatible residual marks.</p>
 </details>
-<p>The 21+1 case remains open, and the general connected threshold is still between twenty-two and twenty-four. <a href="manuscripts/sources/residual-four-links-verification.zip">Proof and verification</a></p>
+<p><a href="manuscripts/sources/residual-four-links-verification.zip">Four-link proof and verification</a></p>
 <h4>Seventeen star-free marks leave at most two missing incidences</h4>
 <div class="status">Computer-assisted partial result</div>
 <p>In a connected simple bipartite host of maximum degree three induced on the endpoints of seventeen marks, suppose no vertex meets three marks and there is no compatible five. Then the total degree deficit, obtained by summing three minus the host degree over all vertices, is at most two. The row-89 example above attains two with eighteen endpoints and twenty-six host edges.</p>
@@ -960,7 +968,7 @@
 <p>The marks are a union of paths and even cycles. The independent deficit-three replay handles 1,111 support types up to a global shore interchange. A SAT solver excludes 1,086 types, and a matching count excludes the other 25. The direct historical witness check recovers 128 compatible four-sets and no compatible five at deficit two.</p>
 <p>The four actual links required by a 21+1 obstruction already use at least four incidences missing from its residual graph. Thus the seventeen residual marks must contain a marked three-edge star. They must also contain a marked three-edge path, because a support consisting only of stars is incompatible with a positive deficit in this setting.</p>
 </details>
-<p>The 21+1 case and the connected threshold of twenty-two to twenty-four remain open. <a href="manuscripts/sources/star-free-deficit-verification.zip">Proof, sharp witness and eight-shard replay</a></p>
+<p><a href="manuscripts/sources/star-free-deficit-verification.zip">Earlier star-free proof, sharp witness and eight-shard replay</a></p>
 <h4>Cubic completion bounds the size of the 21+1 residual</h4>
 <div class="status">Computer-assisted partial result</div>
 <p>In a hypothetical 21+1 obstruction, at least one shore of the seventeen-mark residual has ten or more vertices. If both shores have at most eleven vertices, the residual has at least 26 host edges. These conditions count all edges in the induced residual graph.</p>
@@ -968,7 +976,7 @@
 <summary>How cubic completion gives the residual size bound</summary>
 <p>A flow criterion embeds any bipartite subcubic host with at most eleven vertices per shore and at most 25 edges in a cubic host of order at most 22. The order-22 replay checked all 4,132 connected cubic bipartite graphs using 4,093 four-colorings, seven earlier integer bounds and 32 new bounds. The earlier smaller-order check leaves only Franklin as an exception to the seventeen-mark bound. The four-link requirement excludes that case because a residual that embeds in Franklin has at most two missing degree incidences.</p>
 </details>
-<p>The 21+1 case remains open. <a href="manuscripts/sources/singleton-cubic-completion-verification.zip">Completion proof and order-22 replay</a></p>
+<p><a href="manuscripts/sources/singleton-cubic-completion-verification.zip">Earlier completion proof and order-22 replay</a></p>
 <h4>One marked cut edge also forces six at twenty-three marks</h4>
 <div class="status">Computer-assisted partial result</div>
 <p>Suppose deleting two edges leaves two connected sides in a finite simple bipartite graph of maximum degree three. If exactly one of the cut edges is marked and each side contains a mark strictly inside it, then twenty-three marks guarantee six compatible edges. Together with the unmarked case, this forces both edges of every two-edge cut with at least two vertices on each side of a failing endpoint graph to be marked. Cuts that isolate a single vertex fall outside this conclusion.</p>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="196" viewBox="0 0 350 196" role="img" aria-labelledby="title description">
+  <title id="title">The last two-edge cut case</title>
+  <desc id="description">An isolated marked edge on the left links to two hubs in a larger marked graph through dashed unmarked cut edges. Marked spokes shown at both hubs conflict with the isolated mark. The graph's shores are distinguished by filled and outlined vertices.</desc>
+  <rect x="1" y="1" width="348" height="194" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="14" y="36" width="81" height="145" rx="9" fill="#fff" stroke="#cbd5e1"/>
+  <rect x="146" y="36" width="189" height="145" rx="9" fill="#fff" stroke="#cbd5e1"/>
+  <g fill="#334155" font-family="system-ui,sans-serif" text-anchor="middle">
+    <g font-size="13" font-weight="600">
+      <text x="55" y="25">One mark</text>
+      <text x="241" y="25">Twenty-one marks</text>
+    </g>
+    <text x="281" y="104" font-size="12">Seventeen</text>
+    <text x="281" y="121" font-size="12">remaining marks</text>
+  </g>
+  <g stroke-linecap="round">
+    <path d="M57 76H171M57 141H171" stroke="#64748b" stroke-width="3" stroke-dasharray="6 6"/>
+    <path d="M57 76V141M171 76L222 57M171 76L222 93M171 141L222 124M171 141L222 160" stroke="#6d28d9" stroke-width="4"/>
+  </g>
+  <g stroke="#0f766e" stroke-width="2">
+    <g fill="#0f766e">
+      <circle cx="57" cy="76" r="5"/>
+      <circle cx="171" cy="141" r="5"/>
+      <circle cx="222" cy="57" r="5"/>
+      <circle cx="222" cy="93" r="5"/>
+    </g>
+    <g fill="#fff">
+      <circle cx="57" cy="141" r="5"/>
+      <circle cx="171" cy="76" r="5"/>
+      <circle cx="222" cy="124" r="5"/>
+      <circle cx="222" cy="160" r="5"/>
+    </g>
+  </g>
+</svg>

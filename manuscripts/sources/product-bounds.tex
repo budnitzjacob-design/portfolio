@@ -1,0 +1,95 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+
+% Align the first title with the text margin and give wrapped lines room.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+\makeatother
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Shared reading-edition format for future manuscripts.
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{2\baselineskip}{\baselineskip}{\large\bfseries}}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\abovedisplayskip}{1.2\baselineskip}
+\setlength{\belowdisplayskip}{1.2\baselineskip}
+\setlength{\abovedisplayshortskip}{1.1\baselineskip}
+\setlength{\belowdisplayshortskip}{1.1\baselineskip}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+
+\title{\LARGE\bfseries Two percolation counterexamples\\[0.35em]in direct products}
+\date{December 5, 2026}
+\begin{document}
+\begin{abstract}
+At threshold two, a connected graph can require arbitrarily many seeds while its direct square requires only two. In the opposite direction, we exhibit connected factors with seed minima two and four whose direct product requires ten. These constructions answer Problems 4 and 3 of Bre\v{s}ar, Hed\v{z}et and Herrman.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{-3.5\baselineskip}
+
+\section{A square activated by two seeds}
+Write $m(G)$ for the minimum size of a set that activates a finite simple graph $G$ when each vertex becomes permanently active upon seeing two active neighbors. In the direct product $G\times H$, vertices are adjacent when their entries are adjacent in both coordinates. Bre\v{s}ar, Hed\v{z}et and Herrman ask whether $m(G\times H)\geq\min\{m(G),m(H)\}$ \cite[Problem 4]{bhh}.
+
+\begin{theorem}
+For $t\geq1$, identify a vertex $0$ of $K_4$ with a vertex of $C_{2t+1}$ to form $G_t$. Then $m(G_t)=t+1$ and $m(G_t\times G_t)=2$.
+\end{theorem}
+\begin{proof}
+Label the cycle $0,c_1,\ldots,c_{2t},0$. Each pair $\{c_{2i-1},c_{2i}\}$ needs a seed, since neither member can activate first using only its one neighbor outside the pair. The three clique vertices other than $0$ also need a seed among them. Conversely, seed one of these vertices and $c_1,c_3,\ldots,c_{2t-1}$. Vertex $0$ activates first, after which the remaining clique vertices and even-indexed cycle vertices can all activate.
+
+Label the clique $0,1,2,3$ and seed $(0,1),(0,2)$. For each $i\ne0$ in the clique, $(i,0)$ and $(i,3)$ see both seeds. Every remaining clique pair $(i,j)$ now sees two such active vertices: choose two distinct nonzero rows different from $i$ and, in each, a column in $\{0,3\}$ different from $j$. Thus the whole clique square activates.
+
+If $K_4\times\{v\}$ is active and $w$ is adjacent to $v$, each vertex of $K_4\times\{w\}$ sees three active vertices there. Connectivity gives an active $K_4\times G_t$. Likewise an active $\{v\}\times G_t$ fills $\{w\}\times G_t$ across any edge $vw$, since every vertex of $G_t$ has at least two neighbors. The whole square fills. One seed cannot start an activation.
+\end{proof}
+
+The layer argument also appears in \cite[Prop.~3]{bhh}, whose authors report a two-seed result with a fixed $K_4$ factor. In this construction both factors have the same unbounded minimum.
+
+\section{A product that needs ten seeds}
+Problem 3 of \cite{bhh} asks whether $m(G\times H)\leq m(G)m(H)$ for connected graphs with at least one nonbipartite factor. Both factors in the next example contain edges. This avoids the isolated-vertex obstruction available if a singleton factor is admitted.
+
+\begin{theorem}
+Let $P$ be the path $0,1,2$. On vertices $0,\ldots,7$, form $H$ from the triangle $012$ by adding edges $13$, $04$, $05$, $36$ and $37$. Then
+$m(P)=2$, $m(H)=4$ and $m(P\times H)=10$.
+\end{theorem}
+\begin{proof}
+Both graphs are connected and $012$ is a triangle in $H$. Every leaf is forced. The two ends fill $P$, and the four leaves of $H$ first activate $0,3$, then $1$, then $2$.
+
+The eight product leaves $F=\{0,2\}\times\{4,5,6,7\}$ are forced. The set $B=\{(0,3),(2,3),(1,6),(1,7)\}$ also needs a seed: each member has at most one neighbor outside $B$. Thus a set of at most nine seeds can only succeed if it consists of $F$ and one member of $B$.
+
+Here are the finite closure checks. Start with $F$ and the indicated additional vertices. After each simultaneous step count the newly active vertices, stopping at the first zero. Swapping the ends of $P$ or the leaves $6,7$ of $H$ gives the other choices in $B$.
+\begin{center}
+\begin{tabular}{lcl}
+Additional seeds & Final total & Numbers added in successive steps\\ \hline
+$(0,3)$ & 14 & $2,2,1,0$\\
+$(1,6)$ & 14 & $2,2,1,0$\\
+$(1,5),(1,7)$ & 24 & $2,2,1,2,2,4,1,0$
+\end{tabular}
+\end{center}
+To reproduce a step from the edge list, let $R_i$ be the set of active second coordinates in row $i$. Adjoin $h$ to either end row when $|N_H(h)\cap R_1|\ge2$. Adjoin $h$ to the middle row when $|N_H(h)\cap R_0|+|N_H(h)\cap R_2|\ge2$. The table exhausts nine seeds and exhibits ten that suffice.
+\end{proof}
+
+\section{Scope and verification}
+Adams et al.\ prove submultiplicativity for the Cartesian product \cite[Thm.~3.2]{adams}. Their direct-product upper bound \cite[Thm.~4.2]{adams} gives $12$ here. Proposition~2 of \cite{bhh} requires a factor of minimum degree at least the threshold. Both factors of the second example have leaves.
+
+The accompanying \href{https://jacobbudnitz.com/manuscripts/sources/Products.lean}{Lean file} certifies both strict inequalities and their graph hypotheses for fixed examples (the first at $t=3$). The family proof and exact value ten are given above. This AI-assisted manuscript has not undergone external peer review. A December 2026 literature search found no earlier statement of these nontrivial counterexamples. Priority remains open to earlier or unindexed work.
+
+\begin{thebibliography}{9}
+\bibitem{bhh} B. Bre\v{s}ar, J. Hed\v{z}et and R. Herrman, Bootstrap percolation and $P_3$-hull number in direct products of graphs, \emph{Discuss. Math. Graph Theory} \textbf{46} (2026), 257--278. \href{https://doi.org/10.7151/dmgt.2603}{doi:10.7151/dmgt.2603}.
+\bibitem{adams} S. S. Adams, Z. Brass, C. Stokes and D. S. Troxell, Irreversible $k$-threshold and majority conversion processes on complete multipartite graphs and graph products, \emph{Australas. J. Combin.} \textbf{56} (2013), 47--60.
+\end{thebibliography}
+\end{document}

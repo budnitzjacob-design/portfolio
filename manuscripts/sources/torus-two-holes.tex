@@ -1,0 +1,66 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+
+% Align the first title with the text margin and give wrapped lines room.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+\makeatother
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Shared reading-edition format for future manuscripts.
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{2\baselineskip}{\baselineskip}{\large\bfseries}}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\abovedisplayskip}{1.2\baselineskip}
+\setlength{\belowdisplayskip}{1.2\baselineskip}
+\setlength{\abovedisplayshortskip}{1.1\baselineskip}
+\setlength{\belowdisplayshortskip}{1.1\baselineskip}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+
+\title{\LARGE\bfseries Two blocked vertices on a toroidal grid}
+\date{December 5, 2026}
+\begin{document}
+\begin{abstract}
+Deleting any two vertices from $C_a\square C_b$ preserves its minimum two-neighbor percolating set size. The proof places both holes outside an intact rectangle and activates every surviving vertex from that rectangle in two further steps.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{-3.5\baselineskip}
+
+\section{The two-hole case}
+Write $m(G,2)$ for the fewest seeds that fill $G$ when a vertex activates permanently upon seeing two active neighbors. Delete blocked vertices at the outset. Bre\v{s}ar, Hed\v{z}et and Henning \cite[\S4]{bhh} give the single-deletion formula and ask for the smallest and largest possible values after $k$ deletions.
+
+\begin{theorem}
+For $a,b\ge3$, let $T=C_a\square C_b$ and let $D$ be any two distinct vertices. Then $m(T-D,2)=\left\lceil\frac{a+b}{2}\right\rceil-1$. In particular the minimum and maximum over placements of the two holes coincide.
+\end{theorem}
+\begin{proof}
+A set that fills $T-D$ also fills $T$: each deleted vertex has at least three neighbors outside $D$. The intact torus requires $\lceil(a+b)/2\rceil-1$ seeds \cite{flocchini}. This gives the lower bound even when the holes are adjacent.
+
+Take the row through one hole and the column through the other. Removing this row and column leaves an intact rectangle $P_{a-1}\square P_{b-1}$. Write its dimensions as $p\le q$. Seed the diagonal of its first $p$-by-$p$ square. Successive parallel diagonals fill from two neighbors each. To extend the filled square by two columns, put a seed in the second new column in the first row. The intervening site in that row sees the seed and the filled rectangle. The first new column then fills downwards, followed by the second. A final single column needs one seed in its first row. The seed count is $p+\lceil(q-p)/2\rceil=\lceil(a+b)/2\rceil-1$.
+
+Every surviving site on the removed row, except the intersection, now has its two vertical neighbors active. On the removed column the two horizontal neighbors suffice. These neighbors are distinct even when $a=3$ or $b=3$. If the intersection survives, at least two of its four neighbors survive and are now active. This also handles holes sharing a row or column.
+\end{proof}
+
+Three holes can block the intersection. Independent checks covered six sizes through $7\times8$. A December 2026 search found no earlier two-hole formula. Priority and external review of this AI-assisted note remain open.
+
+\begin{thebibliography}{9}
+\bibitem{bhh} B. Bre\v{s}ar, J. Hed\v{z}et and M. A. Henning, On polluted bootstrap percolation in Cartesian grids, \emph{Australas. J. Combin.} \textbf{96} (2026), 27--37.
+\bibitem{flocchini} P. Flocchini, E. Lodi, F. Luccio, L. Pagli and N. Santoro, Dynamic monopolies in tori, \emph{Discrete Appl. Math.} \textbf{137} (2004), 197--212.
+\end{thebibliography}
+\end{document}

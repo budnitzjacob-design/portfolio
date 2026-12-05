@@ -1,0 +1,66 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+
+% Align the first title with the text margin and give wrapped lines room.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+\makeatother
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Shared reading-edition format for future manuscripts.
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{2\baselineskip}{\baselineskip}{\large\bfseries}}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\abovedisplayskip}{1.2\baselineskip}
+\setlength{\belowdisplayskip}{1.2\baselineskip}
+\setlength{\abovedisplayshortskip}{1.1\baselineskip}
+\setlength{\belowdisplayshortskip}{1.1\baselineskip}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+
+\title{\LARGE\bfseries Three-neighbor percolation\\[0.35em]on a triangular cylinder}
+\date{December 5, 2026}
+\begin{document}
+\begin{abstract}
+The minimum three-neighbor percolating set on $C_3\square P_n$ has size $n+2$. One seed per triangle and one extra at each end suffice.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{-3.5\baselineskip}
+
+\section{The triangular circumference}
+Bushaw and Clifton ask for the minimum size of a three-neighbor percolating set in $C_a\square P_b$ \cite[Question 3.2]{bc}. In this Cartesian product, vertices activate permanently upon seeing three active neighbors.
+
+\begin{theorem}
+For every $n\ge2$, the minimum size of a three-neighbor percolating set on $C_3\square P_n$ is $n+2$.
+\end{theorem}
+\begin{proof}
+Index the triangle layers by $j=0,\ldots,n-1$ and label their vertices by colors $0,1,2$. Edges between consecutive triangles join equal colors. If a triangle starts empty, every vertex in it sees at most two active vertices outside it. The triangle stays empty. At either end, if two vertices start inactive, each of them has degree three and an inactive neighbor in the pair. Neither can activate first. Thus every triangle needs one seed and each of the two ends needs one more.
+
+Put a seed of color $j\bmod 2$ in triangle $j$, and seed color $2$ at both ends. The first triangle's missing color $1$ sees two seeds in its triangle and color $1$ in the next triangle. After the first triangle fills, proceed along the chain. Suppose triangle $j-1$ is full and $j$ is interior. Set $b=(j+1)\bmod 2$. Color $b$ in triangle $j$ sees color $b$ in both adjacent triangles and the seed of the other parity in its own triangle. It activates. The remaining color in triangle $j$ now sees two neighbors there and a third in the preceding triangle. At the last end, the two initial seeds and the preceding full triangle suffice. The same end argument applies directly after the first step when $n=2$.
+\end{proof}
+
+Dreyer and Roberts \cite[Thm.~3]{dr} determine the minimum for $P_3\square C_n$, which wraps the cycle of length $n$. At $n=4$ that graph has eight vertices of degree three, while the triangular cylinder has six. Their results for $C_3\square C_n$ concern a torus with both directions periodic. The theorem above answers the circumference-three part of Question 3.2.
+
+Independent checks included lengths $2$ and $101$. A December 2026 search found no earlier formula for this orientation. Priority and external review of this AI-assisted note remain open.
+
+\begin{thebibliography}{9}
+\bibitem{bc} N. Bushaw and A. Clifton, 3-Neighbor bootstrap percolation on two-dimensional grids, \href{https://arxiv.org/abs/2608.06133}{arXiv:2608.06133v2} (2026).
+\bibitem{dr} P. A. Dreyer, Jr.\ and F. S. Roberts, Irreversible $k$-threshold processes: Graph-theoretical threshold models of the spread of disease and of opinion, \emph{Discrete Appl. Math.} \textbf{157} (2009), 1615--1627.
+\end{thebibliography}
+\end{document}

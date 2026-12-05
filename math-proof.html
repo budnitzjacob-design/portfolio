@@ -121,6 +121,7 @@
 </details>
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Mathematical linguistics</span></summary>
+<a href="#bpe-ambiguity"><span><span class="proof-title">Can ambiguous token spellings break the BPE compression guarantee?</span><small class="novelty-note">Four greedy merges save 132 tokens on this input. Four alternative merges save 288, enough to disprove the proposed guarantee. Lean verifies the weighted table. An independent check tests every greedy order on the single string. Priority is provisional.</small></span></a>
 <a href="#marginal-tokenisation"><span><span class="proof-title">A rotation bound for marginal unigram tokenisation</span><small class="novelty-note">This is a partial proof about how hard it is to choose a vocabulary that breaks text into pieces. Lean checked supporting steps. The argument for the full result and the search for earlier proofs are still under review.</small><small class="record-status">In progress</small></span></a>
 <a href="#hao-31"><span><span class="proof-title">Recognizing the first eligible stress<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">Hao recognized one stress pattern and conjectured a rule for a whole family. This construction recognizes the first eligible stressed syllable throughout that family. Priority for the uniform construction is open.</small></span></a>
 <a href="#output-tier-closure"><span><span class="proof-title">Intersection fails for output-local tiers<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">Graf credited Zelenskii with an earlier two-letter example. The new proof explains why that example falls outside the class and gives explicit three-letter rules whose intersection also falls outside it. Priority for the general proof remains open.</small></span></a>
@@ -348,6 +349,12 @@
 <img src="images/proof-visuals/hk-transfer.png?v=clear-labels" width="600" height="284" loading="lazy" alt="The segment from w_i minus e outside the ball to w_i inside crosses the boundary at u_i. A support line passes through u_i."/>
 <figcaption class="visual-caption">A schematic two-dimensional section shows one segment crossing the radius-r boundary at uᵢ = wᵢ − tᵢe with 0 &lt; tᵢ &lt; 1. The line represents the supporting hyperplane fᵢ(x) = r. Since fᵢ(e) &lt; 0, each uᵢ − ae with a &gt; 0 lies outside the ball.</figcaption>
 </figure>
+<figure class="math-visual proof-visual" data-proof="bpe-ambiguity" hidden id="bpe-ambiguity-visual">
+<button aria-label="Enlarge diagram" class="window-control visual-expand" data-visual="bpe-ambiguity-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>How equal spellings make four merges possible</h3>
+<img src="images/proof-visuals/bpe-ambiguity.png" width="920" height="306" loading="lazy" alt="Four rounds double the central run of a characters in a row with initial token lengths 8, 2, 1, 1 and 4."/>
+<figcaption class="visual-caption">Token identity follows spelling. The first merge creates a token spelled aa, which can immediately merge with the existing token spelled aa. The same happens at the two longer spellings.</figcaption>
+</figure>
 <figure class="math-visual proof-visual" data-proof="hao-31" hidden id="hao-31-visual">
 <button aria-label="Enlarge diagram: The first eligible stress" class="window-control visual-expand" data-visual="hao-31-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
 <h3>The first eligible stress</h3>
@@ -495,6 +502,7 @@
 <section class="proof" data-pdf="manuscripts/hk-transfer.pdf" data-source="manuscripts/sources/hk-transfer.zip" data-title="One period suffices for the five-agent escape criterion" id="hk-transfer"></section>
 <section class="proof" data-pdf="manuscripts/hk-facets.pdf" data-source="manuscripts/sources/hk-facets.zip" data-title="All periods for a rhombic dodecahedral confidence ball" id="hk-facets"></section>
 <section class="proof" data-pdf="manuscripts/hk-switch.pdf" data-source="manuscripts/sources/hk-switch.zip" data-title="A five-agent opinion cycle with three confidence neighborhoods" id="hk-switch"></section>
+<section class="proof" data-pdf="manuscripts/bpe-ambiguity.pdf" data-source="manuscripts/sources/bpe-ambiguity.zip" data-title="Can ambiguous token spellings break the BPE compression guarantee?" id="bpe-ambiguity"></section>
 <section class="proof" data-pdf="manuscripts/marginal-tokenisation.pdf" data-source="manuscripts/sources/marginal-tokenisation.zip" data-title="A rotation bound for marginal unigram tokenisation" id="marginal-tokenisation"></section>
 <section class="proof" data-pdf="manuscripts/hao-31.pdf" data-source="manuscripts/sources/hao-31-verification.zip" data-title="Recognizing the first eligible stress" id="hao-31"></section>
 <section class="proof" data-pdf="manuscripts/output-tiers.pdf" data-source="manuscripts/sources/output-tiers-verification.zip" data-title="Intersection fails for output-local tiers" id="output-tier-closure"></section>

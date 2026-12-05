@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="332" height="387" viewBox="0 0 332 387" role="img" aria-labelledby="title desc">
+  <title id="title">The row-89 cubic parent with twenty-one marks</title>
+  <desc id="desc">A twelve-by-twelve incidence grid for the bipartite graph. Seventeen purple circles are the original marks, four amber squares the extra marks, and fifteen gray dots the unmarked host edges.</desc>
+  <rect x="1" y="1" width="330" height="385" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="50" y="49" width="264" height="264" fill="#fff" stroke="#cbd5e1"/>
+  <g stroke="#e2e8f0" stroke-width="1">
+    <path d="M72 49v264 M50 71h264"/>
+    <path d="M94 49v264 M50 93h264"/>
+    <path d="M116 49v264 M50 115h264"/>
+    <path d="M138 49v264 M50 137h264"/>
+    <path d="M160 49v264 M50 159h264"/>
+    <path d="M182 49v264 M50 181h264"/>
+    <path d="M204 49v264 M50 203h264"/>
+    <path d="M226 49v264 M50 225h264"/>
+    <path d="M248 49v264 M50 247h264"/>
+    <path d="M270 49v264 M50 269h264"/>
+    <path d="M292 49v264 M50 291h264"/>
+  </g>
+  <g fill="#334155" font-family="system-ui,sans-serif" font-size="10" text-anchor="middle">
+    <text x="182" y="22" font-size="12" font-weight="600">Opposite shore labels</text>
+    <text x="19" y="181" font-size="11" transform="rotate(-90 19 181)">First shore labels</text>
+    <text x="61" y="42">1</text>
+    <text x="83" y="42">2</text>
+    <text x="105" y="42">3</text>
+    <text x="127" y="42">7</text>
+    <text x="149" y="42">8</text>
+    <text x="171" y="42">12</text>
+    <text x="193" y="42">13</text>
+    <text x="215" y="42">14</text>
+    <text x="237" y="42">18</text>
+    <text x="259" y="42">19</text>
+    <text x="281" y="42">20</text>
+    <text x="303" y="42">21</text>
+    <text x="39" y="64">0</text>
+    <text x="39" y="86">4</text>
+    <text x="39" y="108">5</text>
+    <text x="39" y="130">6</text>
+    <text x="39" y="152">9</text>
+    <text x="39" y="174">10</text>
+    <text x="39" y="196">11</text>
+    <text x="39" y="218">15</text>
+    <text x="39" y="240">16</text>
+    <text x="39" y="262">17</text>
+    <text x="39" y="284">22</text>
+    <text x="39" y="306">23</text>
+  </g>
+  <rect x="56" y="55" width="10" height="10" rx="1" fill="#b45309"/>
+  <circle cx="83" cy="60" r="2.6" fill="#64748b"/>
+  <circle cx="105" cy="60" r="2.6" fill="#64748b"/>
+  <circle cx="61" cy="82" r="2.6" fill="#64748b"/>
+  <circle cx="61" cy="104" r="2.6" fill="#64748b"/>
+  <rect x="78" y="77" width="10" height="10" rx="1" fill="#b45309"/>
+  <circle cx="83" cy="104" r="2.6" fill="#64748b"/>
+  <circle cx="105" cy="82" r="2.6" fill="#64748b"/>
+  <rect x="100" y="121" width="10" height="10" rx="1" fill="#b45309"/>
+  <rect x="122" y="99" width="10" height="10" rx="1" fill="#b45309"/>
+  <circle cx="127" cy="126" r="5" fill="#6d28d9"/>
+  <circle cx="149" cy="126" r="2.6" fill="#64748b"/>
+  <circle cx="127" cy="148" r="2.6" fill="#64748b"/>
+  <circle cx="149" cy="170" r="5" fill="#6d28d9"/>
+  <circle cx="149" cy="192" r="5" fill="#6d28d9"/>
+  <circle cx="171" cy="148" r="5" fill="#6d28d9"/>
+  <circle cx="193" cy="148" r="5" fill="#6d28d9"/>
+  <circle cx="171" cy="170" r="2.6" fill="#64748b"/>
+  <circle cx="193" cy="170" r="5" fill="#6d28d9"/>
+  <circle cx="171" cy="192" r="5" fill="#6d28d9"/>
+  <circle cx="215" cy="192" r="2.6" fill="#64748b"/>
+  <circle cx="193" cy="214" r="2.6" fill="#64748b"/>
+  <circle cx="215" cy="236" r="5" fill="#6d28d9"/>
+  <circle cx="215" cy="258" r="5" fill="#6d28d9"/>
+  <circle cx="237" cy="214" r="5" fill="#6d28d9"/>
+  <circle cx="259" cy="214" r="5" fill="#6d28d9"/>
+  <circle cx="237" cy="236" r="2.6" fill="#64748b"/>
+  <circle cx="281" cy="236" r="5" fill="#6d28d9"/>
+  <circle cx="259" cy="258" r="2.6" fill="#64748b"/>
+  <circle cx="303" cy="258" r="5" fill="#6d28d9"/>
+  <circle cx="237" cy="280" r="5" fill="#6d28d9"/>
+  <circle cx="259" cy="302" r="5" fill="#6d28d9"/>
+  <circle cx="281" cy="280" r="2.6" fill="#64748b"/>
+  <circle cx="281" cy="302" r="5" fill="#6d28d9"/>
+  <circle cx="303" cy="280" r="5" fill="#6d28d9"/>
+  <circle cx="303" cy="302" r="2.6" fill="#64748b"/>
+  <g fill="#334155" font-family="system-ui,sans-serif" font-size="11">
+    <circle cx="59" cy="334" r="5" fill="#6d28d9"/><text x="72" y="338">17 original marks</text>
+    <rect x="181" y="329" width="10" height="10" rx="1" fill="#b45309"/><text x="199" y="338">4 additional marks</text>
+    <circle cx="59" cy="357" r="2.6" fill="#64748b"/><text x="72" y="361">15 unmarked edges</text>
+  </g>
+</svg>

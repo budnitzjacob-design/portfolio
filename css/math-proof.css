@@ -67,3 +67,25 @@ h1 {
 
 .links a:hover { background: var(--accent); color: #090910; }
 .footer { margin-top: 36px; color: #c9c6df; font-size: .875rem; }
+
+.select-menu {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 24px;
+  border-block: 1px solid #52526c;
+  padding: 8px 0;
+}
+
+.select-menu a {
+  display: grid;
+  grid-template-columns: 3ch 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding: 10px 12px;
+  text-decoration: none;
+}
+
+.select-menu a span { color: var(--cyan); }
+.select-menu a:hover { background: var(--panel); }
+.select-menu a[aria-current] { background: var(--yellow); color: #090910; font-weight: 600; }
+.select-menu a[aria-current] span { color: #090910; }

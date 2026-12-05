@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 316 332" role="img" aria-labelledby="title description">
+<title id="title">The seventeen-mark witness on its marked endpoints</title>
+<desc id="description">A nine-by-nine incidence grid. Filled circles denote seventeen marked edges and outlined squares nine unmarked host edges. Vertices 6 and 7 have spare degree.</desc>
+<rect width="316" height="332" fill="#fff"/>
+<g font-family="system-ui,sans-serif" font-size="13" fill="#263544">
+<text x="174" y="21" text-anchor="middle" font-weight="600">Column shore</text>
+<text x="18" y="151" transform="rotate(-90 18 151)" text-anchor="middle" font-weight="600">Row shore</text>
+<text x="44" y="63" text-anchor="middle">6</text>
+<text x="44" y="89" text-anchor="middle">9</text>
+<text x="44" y="115" text-anchor="middle">10</text>
+<text x="44" y="141" text-anchor="middle">11</text>
+<text x="44" y="167" text-anchor="middle">15</text>
+<text x="44" y="193" text-anchor="middle">16</text>
+<text x="44" y="219" text-anchor="middle">17</text>
+<text x="44" y="245" text-anchor="middle">22</text>
+<text x="44" y="271" text-anchor="middle">23</text>
+<text x="70" y="36" text-anchor="middle">7</text>
+<text x="96" y="36" text-anchor="middle">8</text>
+<text x="122" y="36" text-anchor="middle">12</text>
+<text x="148" y="36" text-anchor="middle">13</text>
+<text x="174" y="36" text-anchor="middle">14</text>
+<text x="200" y="36" text-anchor="middle">18</text>
+<text x="226" y="36" text-anchor="middle">19</text>
+<text x="252" y="36" text-anchor="middle">20</text>
+<text x="278" y="36" text-anchor="middle">21</text>
+</g>
+<g fill="none" stroke="#c7d2de">
+<rect x="57" y="45" width="234" height="234"/>
+<path d="M57 71h234 M83 45v234"/>
+<path d="M57 97h234 M109 45v234"/>
+<path d="M57 123h234 M135 45v234"/>
+<path d="M57 149h234 M161 45v234"/>
+<path d="M57 175h234 M187 45v234"/>
+<path d="M57 201h234 M213 45v234"/>
+<path d="M57 227h234 M239 45v234"/>
+<path d="M57 253h234 M265 45v234"/>
+</g>
+<circle cx="70" cy="58" r="6" fill="#1b638c" data-edge="6,7" data-kind="marked"/>
+<rect x="91" y="53" width="10" height="10" fill="none" stroke="#85401d" stroke-width="2" data-edge="6,8" data-kind="unmarked"/>
+<rect x="65" y="79" width="10" height="10" fill="none" stroke="#85401d" stroke-width="2" data-edge="9,7" data-kind="unmarked"/>
+<circle cx="122" cy="84" r="6" fill="#1b638c" data-edge="9,12" data-kind="marked"/>
+<circle cx="148" cy="84" r="6" fill="#1b638c" data-edge="9,13" data-kind="marked"/>
+<circle cx="96" cy="110" r="6" fill="#1b638c" data-edge="10,8" data-kind="marked"/>
+<rect x="117" y="105" width="10" height="10" fill="none" stroke="#85401d" stroke-width="2" data-edge="10,12" data-kind="unmarked"/>
+<circle cx="148" cy="110" r="6" fill="#1b638c" data-edge="10,13" data-kind="marked"/>
+<circle cx="96" cy="136" r="6" fill="#1b638c" data-edge="11,8" data-kind="marked"/>
+<circle cx="122" cy="136" r="6" fill="#1b638c" data-edge="11,12" data-kind="marked"/>
+<rect x="169" y="131" width="10" height="10" fill="none" stroke="#85401d" stroke-width="2" data-edge="11,14" data-kind="unmarked"/>
+<rect x="143" y="157" width="10" height="10" fill="none" stroke="#85401d" stroke-width="2" data-edge="15,13" data-kind="unmarked"/>
+<circle cx="200" cy="162" r="6" fill="#1b638c" data-edge="15,18" data-kind="marked"/>
+<circle cx="226" cy="162" r="6" fill="#1b638c" data-edge="15,19" data-kind="marked"/>
+<circle cx="174" cy="188" r="6" fill="#1b638c" data-edge="16,14" data-kind="marked"/>
+<rect x="195" y="183" width="10" height="10" fill="none" stroke="#85401d" stroke-width="2" data-edge="16,18" data-kind="unmarked"/>
+<circle cx="252" cy="188" r="6" fill="#1b638c" data-edge="16,20" data-kind="marked"/>
+<circle cx="174" cy="214" r="6" fill="#1b638c" data-edge="17,14" data-kind="marked"/>
+<rect x="221" y="209" width="10" height="10" fill="none" stroke="#85401d" stroke-width="2" data-edge="17,19" data-kind="unmarked"/>
+<circle cx="278" cy="214" r="6" fill="#1b638c" data-edge="17,21" data-kind="marked"/>
+<circle cx="200" cy="240" r="6" fill="#1b638c" data-edge="22,18" data-kind="marked"/>
+<rect x="247" y="235" width="10" height="10" fill="none" stroke="#85401d" stroke-width="2" data-edge="22,20" data-kind="unmarked"/>
+<circle cx="278" cy="240" r="6" fill="#1b638c" data-edge="22,21" data-kind="marked"/>
+<circle cx="226" cy="266" r="6" fill="#1b638c" data-edge="23,19" data-kind="marked"/>
+<circle cx="252" cy="266" r="6" fill="#1b638c" data-edge="23,20" data-kind="marked"/>
+<rect x="273" y="261" width="10" height="10" fill="none" stroke="#85401d" stroke-width="2" data-edge="23,21" data-kind="unmarked"/>
+<circle cx="70" cy="295" r="6" fill="#1b638c"/>
+<rect x="65" y="311" width="10" height="10" fill="none" stroke="#85401d" stroke-width="2"/>
+<g font-family="system-ui,sans-serif" font-size="13" fill="#263544">
+<text x="85" y="300">Marked edge</text>
+<text x="85" y="321">Unmarked host edge</text>
+</g></svg>

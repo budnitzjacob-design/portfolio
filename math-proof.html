@@ -145,6 +145,7 @@
 </details>
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Mathematical linguistics</span></summary>
+<a href="#lexical-stratified-null"><span><span class="proof-title">What changes when lexical labels are shuffled within documents?</span><small class="novelty-note">When shuffles preserve counts in each document, all 89 eligible English and Spanish forms give both labels a private context under the full frame definition. Counting strong assignments changes from polynomial at two focal tokens per document to #P-complete at three. Priority is provisional.</small></span></a>
 <a href="#lexical-context-null"><span><span class="proof-title">How often does a context identify a lexical category by chance?</span><small class="novelty-note">Keep the observed contexts of a word form and shuffle its two lexical labels at fixed frequencies. In three annotated test sets, 83 of 93 eligible word forms give both tags an exclusive context under every shuffle. The paper gives an exact test for that guarantee and proves that counting weak failures is #P-complete. Priority is provisional.</small></span></a>
 <a href="#exchange-finite-horizon"><span><span class="proof-title">How many path lengths make a power ranking hard?</span><small class="novelty-note">Counting paths through length three takes polynomial time on bipartite networks. From four lengths onward, checking a specified power ranking is complete for polynomial time with parallel NP queries, even when both bargaining payoffs are fixed at one. This includes the eight-term index. Priority is provisional.</small></span></a>
 <a href="#exchange-leaf-rank"><span><span class="proof-title">Can two theories agree about an actor’s bargaining power?</span><small class="novelty-note">Two actors can receive zero in every balanced bargain while their structural power scores differ. For the index counting all disjoint simple paths, checking a specified pair’s ranking is complete for polynomial time with parallel NP queries, even on connected bipartite networks. Priority is provisional.</small></span></a>
@@ -482,6 +483,12 @@
 <img src="images/proof-visuals/hk-transfer.png?v=clear-labels" width="600" height="284" loading="lazy" alt="The segment from w_i minus e outside the ball to w_i inside crosses the boundary at u_i. A support line passes through u_i."/>
 <figcaption class="visual-caption">A schematic two-dimensional section shows one segment crossing the radius-r boundary at uᵢ = wᵢ − tᵢe with 0 &lt; tᵢ &lt; 1. The line represents the supporting hyperplane fᵢ(x) = r. Since fᵢ(e) &lt; 0, each uᵢ − ae with a &gt; 0 lies outside the ball.</figcaption>
 </figure>
+<figure class="math-visual proof-visual" data-proof="lexical-stratified-null" hidden id="lexical-stratified-null-visual">
+<button aria-label="Enlarge diagram" class="window-control visual-expand" data-visual="lexical-stratified-null-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Three occurrences of one variable</h3>
+<img src="images/proof-visuals/lexical-stratified-null.png" width="920" height="234" loading="lazy" alt="Three occurrence boxes lie on a directed cycle. Each arrow rules out a true choice followed by a false choice."/>
+<figcaption class="visual-caption">Each arrow represents one lower context. Satisfying all three implications leaves two choices: all true or all false.</figcaption>
+</figure>
 <figure class="math-visual proof-visual" data-proof="lexical-context-null" hidden id="lexical-context-null-visual">
 <button aria-label="Enlarge diagram" class="window-control visual-expand" data-visual="lexical-context-null-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
 <h3>Two corpora with identical frame frequencies</h3>
@@ -772,6 +779,7 @@
 <section class="proof" data-pdf="manuscripts/hk-transfer.pdf" data-source="manuscripts/sources/hk-transfer.zip" data-title="One period suffices for the five-agent escape criterion" id="hk-transfer"></section>
 <section class="proof" data-pdf="manuscripts/hk-facets.pdf" data-source="manuscripts/sources/hk-facets.zip" data-title="All periods for a rhombic dodecahedral confidence ball" id="hk-facets"></section>
 <section class="proof" data-pdf="manuscripts/hk-switch.pdf" data-source="manuscripts/sources/hk-switch.zip" data-title="A five-agent opinion cycle with three confidence neighborhoods" id="hk-switch"></section>
+<section class="proof" data-pdf="manuscripts/lexical-stratified-null.pdf" data-source="manuscripts/sources/lexical-stratified-null.zip" data-title="What changes when lexical labels are shuffled within documents?" id="lexical-stratified-null"></section>
 <section class="proof" data-pdf="manuscripts/lexical-context-null.pdf" data-source="manuscripts/sources/lexical-context-null.zip" data-title="How often does a context identify a lexical category by chance?" id="lexical-context-null"></section>
 <section class="proof" data-pdf="manuscripts/exchange-finite-horizon.pdf" data-source="manuscripts/sources/exchange-finite-horizon.zip" data-title="How many path lengths make a power ranking hard?" id="exchange-finite-horizon"></section>
 <section class="proof" data-pdf="manuscripts/exchange-leaf-rank.pdf" data-source="manuscripts/sources/exchange-leaf-rank.zip" data-title="Can two theories agree about an actor’s bargaining power?" id="exchange-leaf-rank"></section>

@@ -803,6 +803,15 @@
 <p>With exactly two direct spokes, close their residual endpoints with a marked edge if they are nonadjacent. Apply the eighteen-mark result to the closure, then lift the compatible set back to the original graph. The Franklin exception is handled by deleting the closure edge and checking the remaining marks directly. If the endpoints are already adjacent, the third link cannot reach both exterior tips. A spoke at the untouched tip joins the opposite direct spoke and four compatible residual marks.</p>
 </details>
 <p>The 21+1 case remains open, and the general connected threshold is still between twenty-two and twenty-four. <a href="manuscripts/sources/residual-four-links-verification.zip">Proof and verification</a></p>
+<h4>Seventeen star-free marks leave at most two missing incidences</h4>
+<div class="status">Computer-assisted partial result</div>
+<p>In a connected simple bipartite host of maximum degree three induced on the endpoints of seventeen marks, suppose no vertex meets three marks and there is no compatible five. Then the total degree deficit, obtained by summing three minus the host degree over all vertices, is at most two. The row-89 example above attains two with eighteen endpoints and twenty-six host edges.</p>
+<details>
+<summary>Why the deficit bound restricts the 21+1 split</summary>
+<p>The marks are a union of paths and even cycles. The independent deficit-three replay handles 1,111 support types up to a global shore interchange. A SAT solver excludes 1,086 types, and a matching count excludes the other 25. The direct historical witness check recovers 128 compatible four-sets and no compatible five at deficit two.</p>
+<p>The four actual links required by a 21+1 obstruction already use at least four incidences missing from its residual graph. Thus the seventeen residual marks must contain a marked three-edge star. They must also contain a marked three-edge path, because a support consisting only of stars is incompatible with a positive deficit in this setting.</p>
+</details>
+<p>The 21+1 case and the connected threshold of twenty-two to twenty-four remain open. <a href="manuscripts/sources/star-free-deficit-verification.zip">Proof, sharp witness and eight-shard replay</a></p>
 <h4>One marked cut edge also forces six at twenty-three marks</h4>
 <div class="status">Computer-assisted partial result</div>
 <p>Suppose deleting two edges leaves two connected sides in a finite simple bipartite graph of maximum degree three. If exactly one of the cut edges is marked and each side contains a mark strictly inside it, then twenty-three marks guarantee six compatible edges. Together with the unmarked case, this forces both edges of every two-edge cut with at least two vertices on each side of a failing endpoint graph to be marked. Cuts that isolate a single vertex fall outside this conclusion.</p>

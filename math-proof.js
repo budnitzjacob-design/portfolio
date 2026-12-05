@@ -418,4 +418,5 @@ visualDialog.addEventListener('close', () => {
   expand?.focus();
 });
 window.addEventListener('hashchange', selectProof);
+if (matchMedia('(min-width: 1500px)').matches) setZoom('118', false);
 selectProof();

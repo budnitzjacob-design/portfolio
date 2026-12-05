@@ -49,7 +49,7 @@
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Ramsey theory</span></summary>
 <a href="#ramsey-44"><span><span class="proof-title">A 44-vertex doubly saturated Ramsey graph<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">Exoo showed in 1998 that a network with these properties exists. His example used 51 points. This one uses 44, seven fewer. We don’t know whether anyone published an example with 44 or fewer points earlier.</small></span></a>
-<a href="#ramsey-order-16"><span><span class="proof-title">How small can a doubly saturated (4,6) graph be?</span><small class="novelty-note">A published example uses 25 points. Earlier theorems rule out every size below 16. This calculation rules out 16 too, leaving 17 through 25. We don’t know who first ruled out 16.</small><small class="record-status">In progress</small></span></a>
+<a href="#ramsey-order-16"><span><span class="proof-title">How small can a doubly saturated (4,6) graph be?</span><small class="novelty-note">A published example uses 25 points. Earlier theorems rule out every size below 16. The earlier calculation ruled out 16. The new one rules out 17, leaving 18 through 25. An earlier proof of this bound may exist.</small><small class="record-status">In progress</small></span></a>
 </details>
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Coding theory</span></summary>
@@ -407,10 +407,10 @@
 <figcaption class="visual-caption">Each component starts as a five-vertex path. The proof tracks these local openings while both players may switch components.</figcaption>
 </figure>
 <figure class="math-visual proof-visual" data-proof="ramsey-order-16" hidden id="ramsey-order-16-visual">
-<button aria-label="Enlarge diagram of the six-point deletion witness" class="window-control visual-expand" data-visual="ramsey-order-16-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
-<h3>The six points exposed by one deletion</h3>
-<img src="images/proof-visuals/ramsey-order-16.png" width="840" height="300" loading="lazy" alt="The first group has six points and exactly one internal link. The second group has ten points. No links touching the second group are specified."/>
-<figcaption class="visual-caption">Only the links inside the group of six are fixed. Every link touching one of the other ten points is a choice for the calculation.</figcaption>
+<button aria-label="Enlarge diagram of the root and its deletion witnesses" class="window-control visual-expand" data-visual="ramsey-order-16-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>A 17-point candidate with six neighbors at its root</h3>
+<img src="images/proof-visuals/ramsey-order-17.png" width="840" height="375" loading="lazy" alt="One point has six neighbors. Among its ten nonneighbors, four must become independent with the two endpoints when the highlighted link is removed. Six other nonneighbors remain."/>
+<figcaption class="visual-caption">Deleting the highlighted link must leave its endpoints and four other points mutually unlinked. The diagram shows the six-neighbor case. The calculation also covers five, seven and eight neighbors.</figcaption>
 </figure>
 <figure class="math-visual proof-visual" data-proof="ramsey-44" hidden id="ramsey-44-visual">
 <button aria-label="Enlarge diagram: Two cyclic layers" class="window-control visual-expand" data-visual="ramsey-44-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
@@ -699,15 +699,18 @@
 <section class="proof" data-pdf="manuscripts/hoch-facets.pdf" data-source="manuscripts/sources/hoch-facets.zip" data-title="The four distinguished facets of the dual Hochschild polytope" id="hoch-facets"></section>
 <section class="proof" id="ramsey-order-16" tabindex="-1" data-title="How small can a doubly saturated (4,6) graph be?">
 <h2>How small can a doubly saturated (4,6) graph be?</h2>
-<p><strong>At least 17 points are needed, and 25 suffice.</strong> Przybocki, Mackey, Heule and Subercaseaux built a 25-point example and asked whether a smaller one exists. Earlier theorems together rule out every size below 16. The calculation here rules out 16 as well. The exact minimum and who first excluded 16 remain open here.</p>
+<p><strong>At least 18 points are needed, and 25 suffice.</strong> Przybocki, Mackey, Heule and Subercaseaux built a 25-point example and asked whether a smaller one exists. The previous bound left 17 as a possibility. Four checked certificates now rule it out. We still don’t know the exact minimum or whether someone ruled out 17 earlier.</p>
 <h3>What the network must do</h3>
 <p>Start with a simple undirected network on at least two points. No four points may all be linked to one another, and no six may all be unlinked from one another. Adding any missing link must create a group of four all linked. Removing any link must create a group of six all unlinked.</p>
-<h3>Why every 16-point example would be found</h3>
+<h3>How four cases cover every 17-point network</h3>
+<p>Pick a point with the fewest neighbors and call it the root. The published degree bounds imply that it must have five, six, seven or eight neighbors. Choose one link from the root. Deleting it must leave both endpoints and four other points mutually unlinked. We can label those four points first among the root’s nonneighbors. This applies even to a network with no symmetry.</p>
+<p>Each choice of neighbor count gives a separate formula. Lean’s standard checker verified a refutation for each of the four formulas. The download gives the written proof that every candidate network would satisfy one of them, and the files needed to rebuild and check each formula. The translation from graphs to formulas is justified in writing.</p>
+<h3>The earlier 16-point exclusion</h3>
 <p>Remove any link and look at the six points that become mutually unlinked. The removed link must have been the only one among those six. Label its endpoints first, the four other members next, and the ten remaining points last. Within each group the labels are interchangeable. The calculation permits every arrangement of links consistent with these observations and the rules of the problem.</p>
-<p>Lean’s standard checker verified a certificate of impossibility for the resulting formula, with 108,209 actions on 54,807 clauses. The download includes the formula, the certificate, the checker and a written proof that every candidate graph would give a satisfying assignment. The graph-to-formula argument has not been formalized in Lean.</p>
+<p>Lean’s standard checker verified a certificate of impossibility for the resulting formula, with 108,209 actions on 54,807 clauses. Its original certificate and replay instructions are available below.</p>
 <h3>Where the earlier numbers come from</h3>
 <p>The original paper gives 13 as a lower bound and constructs a graph on 25 points. The degree inequality in Kim and coauthors’ Theorem 2.3 excludes 13 and 14 when combined with the original degree bound. At 15, every point would need six neighbors. A theorem of Surányi allows at most seven such points in this case. The download gives the deductions and sources.</p>
-<div class="links"><a href="manuscripts/sources/ramsey-4-6-order-16.zip" download>Download the certificate and replay instructions</a> · <a href="https://arxiv.org/html/2604.21187v1">Original question, §§3 and 5</a> · <a href="https://par.nsf.gov/servlets/purl/10399748">Degree inequality, proof of Theorem 2.3</a> · <a href="https://doi.org/10.1007/s004930170005">Surányi’s bound, proof of Theorem 6</a></div>
+<div class="links"><a href="manuscripts/sources/ramsey-4-6-order-17.zip" download>Replay the four 17-point cases</a> · <a href="manuscripts/sources/ramsey-4-6-order-16.zip" download>Replay the earlier 16-point case</a> · <a href="https://arxiv.org/html/2604.21187v1">Original question, §§3 and 5</a> · <a href="https://par.nsf.gov/servlets/purl/10399748">Degree inequality, proof of Theorem 2.3</a> · <a href="https://doi.org/10.1007/s004930170005">Surányi’s bound, proof of Theorem 6</a></div>
 </section>
 <section class="proof" data-pdf="manuscripts/ramsey-44.pdf" data-source="manuscripts/sources/ramsey-44-verification.zip" data-title="A 44-vertex doubly saturated Ramsey graph" id="ramsey-44"></section>
 <section class="proof" data-pdf="manuscripts/quasigroup-orders.pdf" data-source="manuscripts/sources/quasigroup-orders.zip" data-title="Multiples of maximally nonassociative quasigroup orders" id="quasigroup-orders"></section>

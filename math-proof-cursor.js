@@ -34,6 +34,10 @@ if (finePointer.matches) {
     points.sort((a, b) => Math.atan2(dot(vertices[a], v), dot(vertices[a], u)) - Math.atan2(dot(vertices[b], v), dot(vertices[b], u)));
     return points;
   });
+  const edges = [...new Map(faces.flatMap(points => points.map((a, i) => {
+    const b = points[(i + 1) % points.length];
+    return [[Math.min(a, b), Math.max(a, b)].join('-'), [a, b]];
+  }))).values()];
 
   const hotspot = { x: 8, y: 2 };
   const shape = ['  #####  ', ' ####### ', '###   ###', '##     ##', '      ###', '     ### ', '    ###  ', '   ###   ', '   ##    ', '         ', '   ##    ', '   ##    '];
@@ -79,33 +83,20 @@ if (finePointer.matches) {
       const scale = 11.7 * 3.5 / (3.5 - z);
       return [position.x + x * scale, position.y - y * scale];
     });
-    const visible = faces.map((points, index) => {
-      const [a, b, c] = points.map(i => transformed[i]);
-      const normal = norm(cross(b.map((value, i) => value - a[i]), c.map((value, i) => value - a[i])));
-      return { points, index, normal, depth: points.reduce((sum, i) => sum + transformed[i][2], 0) / points.length };
-    }).filter(face => face.normal[2] > 0).sort((a, b) => a.depth - b.depth);
     ctx.save();
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
-    for (const face of visible) {
-      const light = Math.max(0, dot(face.normal, norm([-0.5, 0.7, 1])));
-      const hue = [210, 186, 258, 44, 168, 224, 197, 286, 34, 175, 232, 205][face.index];
-      const points2d = face.points.map(index => projected[index]);
-      const ys = points2d.map(point => point[1]);
-      const gradient = ctx.createLinearGradient(0, Math.min(...ys), 0, Math.max(...ys) + 0.01);
-      gradient.addColorStop(0, `hsl(${hue} 48% ${Math.round(58 + light * 24)}%)`);
-      gradient.addColorStop(0.34, `hsl(${hue} 55% ${Math.round(34 + light * 23)}%)`);
-      gradient.addColorStop(0.52, `hsl(${hue} 28% ${Math.round(74 + light * 13)}%)`);
-      gradient.addColorStop(1, `hsl(${hue} 58% ${Math.round(29 + light * 19)}%)`);
+    for (const [a, b] of edges.sort((left, right) =>
+      (transformed[left[0]][2] + transformed[left[1]][2]) - (transformed[right[0]][2] + transformed[right[1]][2]))) {
+      const depth = (transformed[a][2] + transformed[b][2]) / 2;
       ctx.beginPath();
-      points2d.forEach(([x, y], number) => {
-        if (number) ctx.lineTo(x, y); else ctx.moveTo(x, y);
-      });
-      ctx.closePath();
-      ctx.fillStyle = gradient;
-      ctx.fill();
-      ctx.strokeStyle = '#203747';
-      ctx.lineWidth = 0.8;
+      ctx.moveTo(...projected[a]);
+      ctx.lineTo(...projected[b]);
+      ctx.strokeStyle = '#064b25';
+      ctx.lineWidth = depth < 0 ? 1.7 : 2.7;
+      ctx.stroke();
+      ctx.strokeStyle = depth < 0 ? '#3cad62' : '#88f77e';
+      ctx.lineWidth = depth < 0 ? 0.75 : 1.3;
       ctx.stroke();
     }
     ctx.restore();

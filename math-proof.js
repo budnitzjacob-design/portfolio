@@ -12,6 +12,72 @@ const message = $('#reader-message');
 const previous = $('#prev');
 const next = $('#next');
 const picker = $('#record-picker');
+const subjectGroups = [...menu.querySelectorAll(':scope > details')];
+const folders = {};
+let novelOnly = false;
+for (const [key, title] of [['manuscripts', 'Manuscripts'], ['progress', 'In progress']]) {
+  const folder = document.createElement('details');
+  folder.className = 'folder-group';
+  folder.dataset.folder = key;
+  folder.open = key === 'manuscripts';
+  const heading = document.createElement('summary');
+  heading.className = 'folder-heading';
+  heading.innerHTML = `<span aria-hidden="true" class="pixel ${key === 'manuscripts' ? 'folder-icon' : 'work-icon'}"></span><span>${title}</span><span class="item-count"></span>`;
+  folder.append(heading);
+  if (key === 'manuscripts') {
+    const actions = document.createElement('div');
+    actions.className = 'folder-actions';
+    actions.innerHTML = '<button aria-pressed="false" class="novel-filter" type="button">★ Novel solves</button>';
+    folder.append(actions);
+  }
+  folders[key] = folder;
+}
+for (const original of subjectGroups) {
+  const links = [...original.querySelectorAll(':scope > a')];
+  for (const [key, folder] of Object.entries(folders)) {
+    const matching = links.filter(link => Boolean(link.querySelector('.record-status')) === (key === 'progress'));
+    if (!matching.length) continue;
+    const subject = document.createElement('details');
+    subject.className = 'subject-group';
+    subject.open = original.open;
+    subject.append(original.querySelector('summary').cloneNode(true));
+    subject.querySelector('.pixel')?.remove();
+    subject.querySelector('summary').append(Object.assign(document.createElement('span'), {className: 'item-count'}));
+    subject.append(...matching);
+    folder.append(subject);
+  }
+}
+menu.replaceChildren(folders.manuscripts, folders.progress);
+function updateIndexCounts() {
+  for (const folder of Object.values(folders)) {
+    let total = 0;
+    for (const subject of folder.querySelectorAll('.subject-group')) {
+      const count = [...subject.querySelectorAll(':scope > a')].filter(link => !link.hidden).length;
+      subject.hidden = count === 0;
+      subject.querySelector('.item-count').textContent = `(${count})`;
+      total += count;
+    }
+    folder.querySelector(':scope > summary .item-count').textContent = `(${total})`;
+  }
+}
+function setNoveltyFilter(active) {
+  novelOnly = active;
+  for (const link of folders.manuscripts.querySelectorAll('.subject-group > a')) {
+    link.hidden = active && !link.querySelector('.novelty-star');
+  }
+  for (const button of document.querySelectorAll('.novel-filter')) button.setAttribute('aria-pressed', String(active));
+  for (const option of picker.querySelectorAll('option')) {
+    const link = choices.find(choice => choice.hash === option.value);
+    if (link) option.hidden = active && folders.manuscripts.contains(link) && link.hidden;
+  }
+  updateIndexCounts();
+}
+updateIndexCounts();
+for (const button of document.querySelectorAll('.novel-filter')) button.addEventListener('click', () => {
+  setNoveltyFilter(!novelOnly);
+  const selected = choices.find(link => link.hash === location.hash) ?? defaultChoice;
+  if (novelOnly && selected.hidden) location.hash = folders.manuscripts.querySelector('.subject-group > a:not([hidden])').hash;
+});
 let record, loader, pdf, pageNumber = 1, generation = 0, drawing = 0, resizeTimer, frameWidth = 0, frameHeight = 0;
 const fitLabels = {'fit-page': 'Fit page', 'fit-width': 'Fit width'};
 let zoomMode = 'fit-page', zoomTimer;
@@ -117,7 +183,9 @@ async function openFile(url) {
 function selectProof() {
   const hash = location.hash === '#in-progress' ? '#dissonant-canon' : location.hash;
   const selected = choices.find(link => link.hash === hash) ?? defaultChoice;
-  selected.closest('details').open = true;
+  if (selected.hidden) setNoveltyFilter(false);
+  selected.closest('.subject-group').open = true;
+  selected.closest('.folder-group').open = true;
   const selectedRecord = $(selected.hash);
   if (selectedRecord === record) return;
   requestAnimationFrame(() => window.scrollTo({top: 0, behavior: 'instant'}));
@@ -245,13 +313,13 @@ new ResizeObserver(() => {
 menu.addEventListener('keydown', event => {
   const direction = {ArrowDown: 1, ArrowUp: -1}[event.key];
   if (!direction) return;
-  const visible = [...menu.querySelectorAll('summary, details[open] a')];
+  const visible = [...menu.querySelectorAll('.folder-group > summary, .folder-group[open] .subject-group:not([hidden]) > summary, .folder-group[open] .subject-group[open] > a:not([hidden])')];
   const index = visible.indexOf(event.target);
   if (index < 0) return;
   event.preventDefault();
   visible[(index + direction + visible.length) % visible.length].focus();
 });
-for (const subfield of menu.querySelectorAll('details')) {
+for (const subfield of menu.querySelectorAll('.subject-group')) {
   const group = document.createElement('optgroup');
   group.label = subfield.querySelector('.subfield-name').textContent;
   for (const link of subfield.querySelectorAll('a')) {

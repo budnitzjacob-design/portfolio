@@ -5,28 +5,44 @@
 <title>math proof — Jacob Budnitz</title>
 <meta name="description" content="A record of mathematical proofs by Jacob Budnitz, with manuscripts and verification files.">
 <link rel="canonical" href="https://jacobbudnitz.com/math-proof.html"><link rel="icon" href="images/favicon.ico">
-<link rel="stylesheet" href="css/math-proof.css?v=reader-1">
+<link rel="stylesheet" href="css/math-proof.css?v=studio-2">
 
 </head>
 <body>
 <main class="desktop">
   <div class="window">
-    <header class="titlebar"><h1>Proof archive</h1></header>
+    <header class="titlebar">
+      <h1><span class="pixel archive-icon" aria-hidden="true"></span>Proof archive</h1>
+      <button id="expand" aria-label="Maximize workspace" title="Maximize workspace" aria-pressed="false" hidden><span aria-hidden="true"></span></button>
+    </header>
     <div class="content">
 <div class="panes">
-<div class="palette">
+<aside class="sidebar">
+  <label class="compact-index" hidden><span><span class="pixel folder-icon" aria-hidden="true"></span> Research index</span><select id="record-picker"></select></label>
+  <div class="palette">
 <nav class="select-menu" aria-label="Research index">
-  <h2 class="tab">Manuscripts</h2>
+  <h2 class="tab"><span class="pixel folder-icon" aria-hidden="true"></span>Manuscripts</h2>
   <a href="#proof-1">A sharp precinct size for deletion-robust instant runoff</a>
   <a href="#proof-2">Deleting one leaf separates every domination mode</a>
   <a href="#proof-3">Two free endpoint choices in a uniform linear hyperpath</a>
   <a href="#proof-4">A counterexample to sharpness in polluted grid bootstrap percolation</a>
   <a href="#proof-5">The skewness of odd Cartesian grids</a>
-  <h2 class="tab" id="in-progress">In progress</h2>
+  <h2 class="tab" id="in-progress"><span class="pixel work-icon" aria-hidden="true"></span>In progress</h2>
   <a href="#dissonant-canon">Dissonant canon permutations</a>
   <a href="#sink-roots">Real zeros of line-graph sink polynomials</a>
   <a href="#total-isolation">The total isolation game</a>
 </nav></div>
+  <fieldset id="activation" hidden>
+    <legend>Activation grid</legend>
+    <canvas id="grid" width="98" height="98" role="img" aria-label="Seven by seven percolation grid"></canvas>
+    <div><output id="round"></output><button type="button" id="step">Next round</button></div>
+  </fieldset>
+</aside>
+<div class="workspace">
+  <div class="views" role="group" aria-label="Record view" hidden>
+    <button type="button" id="show-paper" aria-pressed="false"><span class="pixel paper-icon" aria-hidden="true"></span>Manuscript</button>
+    <button type="button" id="show-notes" aria-pressed="false"><span class="pixel work-icon" aria-hidden="true"></span>Research notes</button>
+  </div>
 <fieldset class="files"><legend>Research record</legend>
 <section class="proof" id="proof-1" tabindex="-1"><h2>A sharp precinct size for deletion-robust instant runoff</h2><div class="inner"><div class="status">Registered in the Solved ledger</div><p>Two equal precincts elect the same candidate separately and a rival when combined, even after any single ballot is removed. Fourteen voters per precinct are necessary and sufficient.</p><div class="links"><a class="read-paper" href="manuscripts/manuscript.pdf">Read manuscript</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/b0e62e6/precinct/manuscript.tex">TeX source</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/b0e62e6/precinct/Precinct.lean">Lean proof</a></div></div></section>
 <section class="proof" id="proof-2" tabindex="-1"><h2>Deleting one leaf separates every domination mode</h2><div class="inner"><div class="status">Registered in the Solved ledger</div><p>Deleting a leaf can shift every most frequent dominating-set size by at least three. The paper gives an explicit tree construction and discusses earlier examples.</p><div class="links"><a class="read-paper" href="manuscripts/leaf-modes.pdf">Read manuscript</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/b0e62e6/leaf-modes/leaf-modes.tex">TeX source</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/b0e62e6/leaf-modes/leaf-modes-artifact-v1.zip">Verification archive</a></div></div></section>
@@ -82,20 +98,24 @@
   <h3>Progress</h3><p>Exact play respected the bound in all 494,515 pairs of connected components of orders 3–7 and all 477,191 triples of orders 3–6, up to isomorphism. The bound for arbitrary graphs remains open.</p>
   <div class="links"><a href="https://arxiv.org/abs/2601.03363">Conjecture 1 in the original paper</a></div>
 </section>
-</fieldset></div>
+</fieldset>
+<section id="reader" aria-label="Manuscript reader" hidden>
+  <div class="reader-tools">
+    <div class="pager">
+      <button id="prev" class="arrow" type="button" title="Previous page" aria-label="Previous page">◀</button>
+      <output id="page-count" aria-live="polite"></output>
+      <button id="next" class="arrow" type="button" title="Next page" aria-label="Next page">▶</button>
+    </div>
+    <label class="zoom">Zoom <select id="zoom"><option value="fit">Fit width</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select></label>
+    <a id="original" download>Download PDF</a>
+  </div>
+  <div id="pages" tabindex="0" role="region" aria-label="Manuscript page"></div>
+  <p id="reader-message" role="status"></p>
+</section>
+</div></div>
 </div>
-    <footer><a href="index.html">Home</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/tree/d59a006f15f58dbafe0a53e27743d147604b6de4">Verification archive</a></footer>
+    <footer><span id="file-status" hidden></span><a href="index.html">Home</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/tree/d59a006f15f58dbafe0a53e27743d147604b6de4">Verification archive</a></footer>
   </div>
 </main>
-<dialog id="reader" aria-labelledby="reader-title">
-  <header class="titlebar"><h2 id="reader-title">Manuscript</h2><button id="close-reader" type="button" aria-label="Close manuscript" autofocus>×</button></header>
-  <div class="reader-tools">
-    <label>Zoom <select id="zoom"><option value="fit">Fit width</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select></label>
-    <span id="page-count"></span>
-    <a id="original" target="_blank" rel="noopener">Open original PDF</a>
-  </div>
-  <div id="pages" tabindex="0" aria-label="Manuscript pages"></div>
-  <p id="reader-message" role="status"></p>
-</dialog>
-<script src="math-proof.js?v=reader-1" defer></script>
+<script src="math-proof.js?v=studio-2" defer></script>
 </body></html>

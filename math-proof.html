@@ -56,6 +56,7 @@
 </details>
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Computational social choice</span></summary>
+<a href="#ejr-slots"><span><span class="proof-title">Keeping winners after candidate withdrawals</span><small class="novelty-note">If two candidates’ supporter groups always nest or are disjoint, a committee can keep every surviving winner after withdrawals and still meet the EJR+ representation rule. Lean checked the rule on the ordered domain. The question for overlapping groups remains open. An earlier proof of this special case may exist.</small></span></a>
 <a href="#ejr-voters"><span><span class="proof-title">Counting EJR+ committees by voter count<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">Boehmer, Glessen and Peters counted committees under the JR representation rule and asked about EJR+. This gives an exact count for EJR+ with a fixed polynomial exponent, even as the number of distinct ballots changes. The running time also has a factor depending on ballot diversity. Priority for this algorithm is open.</small></span></a>
 <a href="#ejr-parameter"><span><span class="proof-title">Counting EJR+ committees by committee size<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">An earlier decision proof used two designated candidates. Three counts with candidates removed recover the quantity needed to prove counting hardness for EJR+ when the number of seats is the parameter. Priority for this counting result is open.</small></span></a>
 <a href="#ejr-counting"><span><span class="proof-title">Counting EJR+ committees with few approvers<span aria-label="Likely priority for the stated result" class="priority-badge" role="img" title="Likely priority for the stated result">🏆</span><span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">Earlier counting results covered other representation rules. For EJR+, one supporter per candidate permits an efficient count. Allowing two already makes exact counting as hard as counting satisfying assignments. This appears to be the first proof of that threshold.</small></span></a>
@@ -125,6 +126,12 @@
 <h3>Playing an interior edge</h3>
 <img src="images/proof-visuals/loose-parity.png" width="1000" loading="lazy" alt="The two open endpoint circles become filled after the edge between them is played. The middle square representing the edge stays open."/>
 <figcaption class="visual-caption">The move dominates both endpoints. The played edge can still need domination. Counting it as one exception reduces the remaining budget by one.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="ejr-slots" hidden id="ejr-slots-visual">
+<button aria-label="Enlarge withdrawal example" class="window-control visual-expand" data-visual="ejr-slots-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Three seats after a withdrawal</h3>
+<img src="images/proof-visuals/ejr-slots.png" width="920" height="249" loading="lazy" alt="Bars show five nested or disjoint supporter groups over six voters. Voters 2, 4 and 6 first choose R, L and T. After R leaves, they choose L, M and T."/>
+<figcaption class="visual-caption">Each bar shows who approves a candidate. After R withdraws, L moves to the first slot. M fills the second slot and T stays. Both surviving winners keep their seats.</figcaption>
 </figure>
 <figure class="math-visual proof-visual" data-proof="ejr-voters" hidden id="ejr-voters-visual">
 <button aria-label="Enlarge utility grid" class="window-control visual-expand" data-visual="ejr-voters-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
@@ -320,6 +327,7 @@
 <section class="proof" data-pdf="manuscripts/triangular-cylinder.pdf" data-source="manuscripts/sources/triangular-cylinder-verification.zip" data-title="Three-neighbor percolation on a triangular cylinder" id="triangular-cylinder"></section>
 <section class="proof" data-pdf="manuscripts/delicate.pdf" data-source="manuscripts/sources/delicate-verification.zip" data-title="Finite Thue–Morse blocks resistant to bit changes" id="finite-delicate"></section>
 <section class="proof" data-pdf="manuscripts/nonchalant.pdf" data-source="manuscripts/sources/nonchalant-verification.zip" data-title="A terminating seed for squarefree greedy insertion" id="nonchalant"></section>
+<section class="proof" data-pdf="manuscripts/ejr-slots.pdf" data-source="manuscripts/sources/ejr-slots.zip" data-title="Keeping winners after candidate withdrawals" id="ejr-slots"></section>
 <section class="proof" data-pdf="manuscripts/ejr-voters.pdf" data-source="manuscripts/sources/ejr-voters.zip" data-title="Counting EJR+ committees by voter count" id="ejr-voters"></section>
 <section class="proof" data-pdf="manuscripts/ejr-parameter.pdf" data-source="manuscripts/sources/ejr-parameter.zip" data-title="Counting EJR+ committees by committee size" id="ejr-parameter"></section>
 <section class="proof" data-pdf="manuscripts/ejr-counting.pdf" data-source="manuscripts/sources/ejr-counting.zip" data-title="Counting EJR+ committees with few approvers" id="ejr-counting"></section>

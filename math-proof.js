@@ -7,11 +7,13 @@ const pages = $('#pages');
 const zoomPreset = $('#zoom-preset');
 const zoomOptions = $('#zoom-options');
 const zoomSlider = $('#zoom-slider');
+const readerTools = $('.reader-tools');
+const readerFiles = $('.reader-files');
 const searchForm = $('#manuscript-search');
 const searchInput = $('#manuscript-query');
-const searchStatus = $('#manuscript-matches');
-const searchNext = searchForm.querySelector('button');
-let matchingPages = [], matchIndex = -1, searchable = false;
+const searchResults = $('#manuscript-results');
+const searchStatus = $('#manuscript-status');
+const searchMatches = $('#manuscript-matches');
 const message = $('#reader-message');
 const previous = $('#prev');
 const next = $('#next');
@@ -106,39 +108,57 @@ function visiblePage() {
   pageNumber = Number(closest.dataset.page);
   pageControls();
 }
-function normalizeQuery(text) {
+function normalizeTitle(text) {
   return text.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
 }
-function showSearchMatch(scroll) {
-  pages.querySelector('.search-match')?.classList.remove('search-match');
-  const query = normalizeQuery(searchInput.value);
-  searchStatus.hidden = !query;
-  searchNext.disabled = matchingPages.length < 2;
-  const frame = matchingPages[matchIndex];
-  searchStatus.textContent = frame ? `${matchIndex + 1} of ${matchingPages.length} pages`
-    : searchable ? 'No matches' : 'Searching…';
-  if (!frame) return;
-  frame.classList.add('search-match');
-  if (scroll) pages.scrollTop = frame.offsetTop - parseFloat(getComputedStyle(pages).paddingTop);
+const manuscriptTitles = choices.flatMap(link => {
+  const entry = $(link.hash);
+  if (!entry.dataset.pdf) return [];
+  const title = link.querySelector('.proof-title').firstChild.textContent.trim();
+  return [{hash: link.hash, title, terms: normalizeTitle(title + ' ' + (entry.dataset.title || ''))}];
+});
+function showTitleMatches() {
+  const query = normalizeTitle(searchInput.value);
+  searchMatches.replaceChildren();
+  searchResults.hidden = !query;
+  if (!query) return;
+  const words = query.split(' ');
+  for (const manuscript of manuscriptTitles) {
+    if (!words.every(word => manuscript.terms.includes(word))) continue;
+    const result = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = manuscript.hash;
+    link.textContent = manuscript.title;
+    result.append(link);
+    searchMatches.append(result);
+  }
+  const count = searchMatches.children.length;
+  searchStatus.textContent = count ? `${count} matching ${count === 1 ? 'title' : 'titles'}` : 'No matching titles';
 }
-function findMatchingPages(scroll) {
-  const query = normalizeQuery(searchInput.value);
-  const activePage = matchingPages[matchIndex]?.dataset.page;
-  matchingPages = query && searchable ? [...pages.querySelectorAll('.paper-page')].filter(frame => {
-    const text = [...frame.querySelectorAll('.textLayer span[role="presentation"]')]
-      .map(span => span.textContent).join(' ');
-    return normalizeQuery(text).includes(query);
-  }) : [];
-  matchIndex = scroll ? 0 : Math.max(0, matchingPages.findIndex(frame => frame.dataset.page === activePage));
-  showSearchMatch(scroll);
-}
-searchInput.addEventListener('input', () => findMatchingPages(true));
+searchInput.addEventListener('input', showTitleMatches);
+searchInput.addEventListener('focus', showTitleMatches);
 searchForm.addEventListener('submit', event => {
   event.preventDefault();
-  if (!matchingPages.length) return;
-  matchIndex = (matchIndex + 1) % matchingPages.length;
-  showSearchMatch(true);
+  if (!searchResults.hidden) searchMatches.querySelector('a')?.click();
 });
+searchMatches.addEventListener('click', event => {
+  if (!event.target.closest('a') || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  searchInput.value = '';
+  searchResults.hidden = true;
+  searchInput.blur();
+});
+searchForm.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !searchResults.hidden) {
+    event.preventDefault();
+    searchInput.focus();
+    searchResults.hidden = true;
+  }
+});
+for (const eventName of ['pointerdown', 'focusin']) {
+  document.addEventListener(eventName, event => {
+    if (!searchForm.contains(event.target)) searchResults.hidden = true;
+  });
+}
 async function drawPages(resetScroll = false) {
   if (!pdf) return;
   const ticket = ++drawing;
@@ -147,8 +167,6 @@ async function drawPages(resetScroll = false) {
   const mode = zoomMode;
   const {TextLayer} = await pdfModule();
   if (ticket !== drawing) return;
-  searchable = false;
-  searchNext.disabled = true;
   pages.replaceChildren();
   message.textContent = 'Rendering manuscript…';
   const padding = getComputedStyle(pages);
@@ -195,8 +213,6 @@ async function drawPages(resetScroll = false) {
     pages.scrollTop = resetScroll ? 0 : oldFraction * (pages.scrollHeight - pages.clientHeight);
     if (resetScroll) pages.scrollLeft = 0;
     message.textContent = '';
-    searchable = true;
-    findMatchingPages(matchIndex === 0 && !matchingPages.length);
     visiblePage();
   } catch {
     if (ticket === drawing) message.textContent = 'This manuscript could not be displayed. Download the PDF to read it.';
@@ -205,9 +221,6 @@ async function drawPages(resetScroll = false) {
 async function openFile(url) {
   const ticket = ++generation;
   drawing++;
-  searchable = false;
-  searchInput.value = '';
-  findMatchingPages(false);
   message.textContent = 'Opening manuscript…';
   loader?.destroy();
   loader = pdf = undefined;
@@ -265,6 +278,9 @@ function selectProof(revealInIndex = false) {
   const paper = record.dataset.pdf;
   $('.files').hidden = Boolean(paper);
   reader.hidden = !paper;
+  $('#original').hidden = !paper;
+  if (paper && readerFiles.parentElement !== readerTools) readerTools.append(readerFiles);
+  if (!paper) reader.before(readerFiles);
   if (paper) {
     const versionedPaper = new URL(paper, location.href);
     versionedPaper.searchParams.set('v', 'layout-4');

@@ -107,6 +107,7 @@
 <a href="#learning-output-tiers"><span><span class="proof-title">Learning output tiers at arbitrary fixed order<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">Earlier work learned output tiers of order two. This gives an explicit learner for every fixed order on fixed alphabets. It uses positive examples to recover a valid choice of letters to retain. An earlier learner at this generality may exist.</small></span></a>
 <a href="#learning-partial-output-tiers"><span><span class="proof-title">Learning partial output-tier functions<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">The earlier learner in this archive assumes every input has an output. This extends the construction to partial functions at fixed alphabets and order, recovering both the domain and a valid tier from positive data in the limit. Priority for this extension is open.</small></span></a>
 <a href="#narrow-tier-sample-length"><span><span class="proof-title">Exponential sample length with three-symbol tiers<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">Yi’s earlier examples required many short words and allowed the number of symbols on a tier to grow. Here both grammars use at most three symbols per tier, yet a single example distinguishing them must be exponentially long as the grammars grow. Priority for this bound is open.</small></span></a>
+<a href="#tier-sample-exponent"><span><span class="proof-title">The alphabet exponent of multitier learning</span><small class="novelty-note">The worst-case number of positive examples grows at exponential base two with alphabet size. Lean verifies the finite bounds for Yi’s rate question. Priority for the construction remains unresolved.</small></span></a>
 </details>
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Topological graph theory</span></summary>
@@ -275,6 +276,12 @@
 <img src="images/proof-visuals/narrow-tier-sample-length.png?v=clear-labels" width="600" height="221" loading="lazy" alt="An eight-letter word begins with s and ends with x subscript 2. Each of two level-one letters is preceded by two level-zero children. A projection retains x subscript 0, x subscript 1, x subscript 0, y subscript 1."/>
 <figcaption class="visual-caption">The depth-two witness contains one level-two letter, two level-one letters and four level-zero letters after the anchor. The middle row shows one of the three-symbol projections. The rival rejects the projection onto {s, x₂}.</figcaption>
 </figure>
+<figure class="math-visual proof-visual" data-proof="tier-sample-exponent" hidden id="tier-sample-exponent-visual">
+<button aria-label="Enlarge diagram: Why two supports need separate examples" class="window-control visual-expand" data-visual="tier-sample-exponent-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Why two supports need separate examples</h3>
+<img src="images/proof-visuals/tier-sample-exponent.png" width="600" height="210" loading="lazy" alt="Two positive words use different two-letter interior supports. With letters 1 and 2 erased, the first projects to adjacent a and b and the second retains 3 between them."/>
+<figcaption class="visual-caption">With four interior letters and a threshold of two, the shown rival erases letters 1 and 2 and forbids adjacent a and b. It rejects a word with exactly that support and accepts the example with support {1,3}. Since the endpoints each occur at most once, one positive word can distinguish at most one of the six rivals.</figcaption>
+</figure>
 <figure class="math-visual proof-visual" data-proof="finite-delicate" hidden id="finite-delicate-visual">
 <button aria-label="Enlarge diagram: Eight flips of the first block" class="window-control visual-expand" data-visual="finite-delicate-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
 <h3>Eight flips of the first block</h3>
@@ -327,6 +334,7 @@
 <section class="proof" data-pdf="manuscripts/learning-output-tiers.pdf" data-source="manuscripts/sources/learning-output-tiers-verification.zip" data-title="Learning output tiers at arbitrary fixed order" id="learning-output-tiers"></section>
 <section class="proof" data-pdf="manuscripts/learning-partial-output-tiers.pdf" data-source="manuscripts/sources/learning-partial-output-tiers-verification.zip" data-title="Learning partial output-tier functions" id="learning-partial-output-tiers"></section>
 <section class="proof" data-pdf="manuscripts/narrow-tier-sample-length.pdf" data-source="manuscripts/sources/narrow-tier-sample-length-verification.zip" data-title="Exponential sample length with three-symbol tiers" id="narrow-tier-sample-length"></section>
+<section class="proof" data-pdf="manuscripts/tier-sample-exponent.pdf" data-source="manuscripts/sources/tier-sample-exponent-verification.zip" data-title="The alphabet exponent of multitier learning" id="tier-sample-exponent"></section>
 <section class="proof" id="injective-edge-lists" tabindex="-1">
 <h2>A double star with no injective coloring from two-element lists</h2>
 <div class="status">Research note</div>

@@ -49,8 +49,7 @@ const filterBadges = {priority: '.priority-badge', novel: '.novelty-star'};
 const compactFilters = $('.compact-index .index-filters');
 for (const button of compactFilters.querySelectorAll('.index-filter')) {
   const key = button.dataset.filter;
-  const links = key === 'novel' ? folders.manuscripts.querySelectorAll('a') : choices;
-  const count = [...links].filter(link => link.querySelector(filterBadges[key])).length;
+  const count = choices.filter(link => link.querySelector(filterBadges[key])).length;
   button.append(` (${count})`);
 }
 const desktopFilters = compactFilters.cloneNode(true);
@@ -70,8 +69,7 @@ function updateIndexCounts() {
 function setIndexFilter(filter) {
   activeFilter = filter;
   for (const link of choices) {
-    const filterApplies = filter === 'priority' || (filter === 'novel' && folders.manuscripts.contains(link));
-    link.hidden = filterApplies && !link.querySelector(filterBadges[filter]);
+    link.hidden = Boolean(filter) && !link.querySelector(filterBadges[filter]);
   }
   for (const button of document.querySelectorAll('.index-filter')) {
     button.setAttribute('aria-pressed', String(button.dataset.filter === filter));

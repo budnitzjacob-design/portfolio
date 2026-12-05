@@ -1,0 +1,66 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{proposition}{Proposition}
+\title{\LARGE\bfseries Two free endpoint choices in a uniform linear hyperpath}
+\author{Jacob Budnitz}
+\date{December 4, 2026}
+
+% Website reading edition: typography only; mathematical content unchanged.
+\usepackage{fancyhdr}
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{2\baselineskip}{\baselineskip}{\large\bfseries}}
+\makeatother
+
+
+\setlength{\abovedisplayskip}{1.2\baselineskip}
+\setlength{\belowdisplayskip}{1.2\baselineskip}
+\setlength{\abovedisplayshortskip}{1.1\baselineskip}
+\setlength{\belowdisplayshortskip}{1.1\baselineskip}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+
+\begin{document}
+\begin{abstract}
+In a path of $n$ edges of size $\ell$, Galvin and Sharpe showed that the number of ways to select $k$ vertices with at most one in each edge is divisible by $(\ell-1)^2$ for $n,k,\ell\ge2$. We give a direct explanation. Fixing the interior selections and two boundary indices leaves $\ell-1$ independent choices at each end.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+
+
+
+
+Suppose two edges of size $\ell$ share a single vertex. A pair meeting each edge at most once must take one vertex from each edge outside the intersection, giving $(\ell-1)^2$ possibilities. On a longer path even a shared vertex can be selected. Why does the same square still divide the count for every $k\ge2$? Galvin and Sharpe posed this question after deriving an exact formula \cite[Theorem~1.5 and p.~101]{GS}.
+
+Let $E_1,\ldots,E_n$ be the edges of a \emph{uniform linear hyperpath}. Each has $\ell$ vertices, consecutive edges share exactly one vertex, and all other pairs of edges are disjoint. Their union is the vertex set. A selection meeting each edge in at most one vertex is called a \emph{strong independent set}.
+
+\begin{proposition}
+For $n,\ell,k\ge2$, the strong independent sets of size $k$ partition into blocks of size $(\ell-1)^2$.
+\end{proposition}
+\begin{proof}
+For each selected vertex $v$, its incident edge indices form an interval $I(v)$ of length one or two. These intervals are disjoint, since two selected vertices cannot share an edge. Thus the selection has a unique leftmost vertex $u$ and rightmost vertex $v$.
+
+Keep the set $M$ of selected vertices strictly between $u$ and $v$. Record the last edge containing $u$ and the first containing $v$, with indices $i=\max I(u)$ and $j=\min I(v)$. Then $i<j$, and all intervals belonging to $M$ lie strictly between them.
+
+For any record $(i,M,j)$ that occurs, the possible ordered pairs of endpoints are exactly
+\[
+       (E_i\setminus E_{i+1})\ \times\ (E_j\setminus E_{j-1}).
+\]
+Indeed, the first difference consists of the vertices whose incident interval ends at $i$, and the second of those whose interval begins at $j$. Any pair from the product therefore fits around $M$, even when $j=i+1$ and $M$ is empty. Their order recovers both choices. Each difference has size $\ell-1$, so the block has size $(\ell-1)^2$.
+\end{proof}
+
+When $k=2$, each $i<j$ gives one block, for a total of $\binom n2(\ell-1)^2$ pairs. Galvin and Sharpe assign each shared vertex to its later edge in their enumeration \cite[\S2.3]{GS}. Recording opposite boundaries at the two ends isolates the square factor. Priority for this explanation remains unresolved.
+
+\emph{Acknowledgment.} GPT-6.2 Astra assisted with the endpoint argument, computational checks, Lean formalization, and drafting.
+
+\begin{thebibliography}{1}
+\bibitem{GS} D. Galvin and C. Sharpe,
+\href{https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p093.pdf}{\emph{Independent set sequence of some linear hypertrees}},
+Australas. J. Combin. \textbf{94} (2026), 93--121.
+\end{thebibliography}
+\end{document}

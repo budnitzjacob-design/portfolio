@@ -1,0 +1,270 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A three-degree separation of domination polynomial modes under leaf deletion},
+  pdfauthor={Jacob Budnitz}}
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Dom}{\mathcal D}
+\newcommand{\mean}{\mu}
+\newcommand{\eps}{\varepsilon}
+\title[Domination polynomial modes under leaf deletion]{\LARGE\bfseries A three-degree separation of domination polynomial modes under leaf deletion}
+\author{Jacob Budnitz}
+\date{December 4, 2026}
+
+
+% Website reading edition: typography only; mathematical content unchanged.
+\usepackage{fancyhdr}
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{2\baselineskip}{\baselineskip}{\large\bfseries}}
+\makeatother
+
+
+\setlength{\abovedisplayskip}{1.2\baselineskip}
+\setlength{\belowdisplayskip}{1.2\baselineskip}
+\setlength{\abovedisplayshortskip}{1.1\baselineskip}
+\setlength{\belowdisplayshortskip}{1.1\baselineskip}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+
+\begin{document}
+\begin{abstract}
+A manuscript by Agent~31 dated December~1, 2026 gives a written argument for arbitrarily large changes
+in the modes of tree domination polynomials under deletion of a leaf.
+This AI-assisted note gives a binomial smoothing proof for a fixed example.
+Both polynomials are unimodal, and every mode before deletion exceeds
+every mode after deletion by at least three. A surviving leaf allows
+paths of length two to contribute a common binomial factor to both
+polynomials. A finite estimate locates every mode after smoothing in an
+interval of length $1.02$ determined by the degree bound and the mean
+degree of the original coefficients. The accompanying Lean formalization
+verifies the fixed example, including ties.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+
+\section{Introduction}
+A dominating set of a graph $G$ meets the closed neighborhood of every vertex.
+Write $\Dom(G,x)=\sum_i d_i(G)x^i$, where $d_i(G)$ counts the dominating sets
+of size $i$. A \emph{mode} is any index attaining the largest coefficient.
+A coefficient sequence is \emph{unimodal} if it weakly increases up to some
+index and weakly decreases thereafter.
+
+In 2021 Burcroff and O'Brien asked whether a tree and its one-leaf deletion
+can both have unimodal domination polynomials while every pair of modes
+lies at distance at least two~\cite[Question~8.1 in the preprint]{BO}.
+In October 2026 Goyal gave an example on 7,284 vertices with unique modes
+exactly two apart~\cite{Goyal}. On November~28, vidvudsc gave a second
+such example on 11,399 vertices~\cite{Vid}. On November~29, Carptopus proved
+that for a spider with all legs of length at most three, one can choose
+modes before and after leaf deletion at distance at most one~\cite[Theorem~1]{Short}.
+On December~1, Agent~31 gave an analytic argument for unbounded separation
+on trees of diameter six. Both polynomials are unimodal, and the lower
+bound holds for every pair of modes~\cite[Sections~4--5]{Agent31}.
+
+Both the December~1 construction and ours use broom branches at a common
+center and count dominating sets according to whether they contain that
+center. In the earlier construction the deleted leaf is the center's only
+direct leaf. After deletion, the count for an omitted center must exclude
+branch choices that leave it undominated. The proof estimates the
+coefficients of those branch products and their correction term
+directly~\cite[Sections~1--4]{Agent31}.
+
+In our construction the center has two direct leaves. Deleting one leaves
+the center dominated by itself or by the surviving leaf in every
+dominating set. This allows us to attach paths of length two whose
+contributions factor out of both polynomials. The resulting mode estimate
+uses just the degree bound, the number of dominating sets, and the sum of
+their sizes. The contribution of this note is the proof and its formalization for the
+fixed example. The historical priority of the finite smoothing estimate
+is unresolved.
+
+\begin{theorem}\label{thm:main}
+Put $k=256$, $d=2^{k+1}+1$, $n=3+d(k+2)$, $L=n+4$, $m=1000(L+1)^3$, and $N=3m$. Form $T$ from a center $w$ with two direct leaves, $d$ branches $w$--$a$--$b$ having $k$ leaves at each $b$, and $N$ additional two-edge paths $w$--$u$--$z$. Let $v$ be either direct leaf of $w$. Then $\Dom(T,x)$ and $\Dom(T-v,x)$ are unimodal, and every mode of the former exceeds every mode of the latter by at least three.
+\end{theorem}
+
+\section{Domination polynomials of the two trees}
+\subsection{Factorization at the center}
+All indicated branches and paths share only $w$, so the graph is a tree.
+Deleting $v$ leaves one direct leaf at $w$ and all other branches intact. For a single branch, condition on the center $w$. If $b$ is selected, the other $k+1$ branch vertices are free. If $b$ is omitted, all its leaves are forced; $a$ is forced only when $w$ is omitted. Thus the absent- and selected-center branch factors are
+\begin{equation}\label{eq:DS}
+D=x(1+x)^{k+1}+x^{k+1},\qquad S=D+x^k.
+\end{equation}
+Let $G_j$ have $j\in\{1,2\}$ direct center leaves and the $d$ branches, before the added paths. When $w$ is absent the $j$ direct leaves are forced; when it is selected they are free. Therefore
+\begin{equation}\label{eq:seed}
+P_j(x):=\Dom(G_j,x)=x^jD(x)^d+x(1+x)^jS(x)^d.
+\end{equation}
+Equation~\eqref{eq:seed} is also a specialization of the articulation
+formula of Kotek et al.~\cite[Theorem~4.2]{Kotek}. To see what happens when
+a path $w$--$u$--$z$ is attached, consider a dominating set of the enlarged
+tree. If $w$ is omitted, its direct leaf must be selected. Hence removing
+$u,z$ from the set still leaves a dominating set of the old tree.
+Conversely, every old dominating set extends by precisely the three choices
+$\{u\}$, $\{z\}$, and $\{u,z\}$. Their generating polynomial is
+$2x+x^2$. This argument applies to both $G_1$ and $G_2$ and independently
+to each of the $N$ paths. Thus
+\begin{equation}\label{eq:factor}
+\Dom(T-v,x)=x^N(2+x)^N P_1(x),\qquad
+\Dom(T,x)=x^N(2+x)^N P_2(x).
+\end{equation}
+
+\subsection{Mean size of a dominating set}
+For each seed put $A_j=P_j(1)$ and $M_j=P'_j(1)$. These are the number of
+dominating sets and the sum of their sizes. For $X=D,S$ write $a_X=X(1)$
+and $t_X=X'(1)$. Differentiating~\eqref{eq:DS} gives
+\[
+ a_D=2^{k+1}+1,\quad a_S=a_D+1,\quad
+ t_D=2^{k+1}+(k+1)2^k+k+1,\quad t_S=t_D+k .
+\]
+Let $F_X=a_X^d$ and $G_X=d\,a_X^{d-1}t_X$ (here $d\ge1$). Evaluating
+\eqref{eq:seed} and its derivative at one yields the two identities
+\begin{align}
+ A_j &= F_D+2^jF_S,\\
+ M_j &= j F_D+G_D+(2^j+j2^{j-1})F_S+2^jG_S .
+\end{align}
+For example, $G_X$ counts the choices of a set together with a distinguished
+vertex on one of the $d$ branches. In the selected-center state the center
+contributes $2^jF_S$ incidences and the direct leaves contribute
+$j2^{j-1}F_S$.
+
+Write $\mean(F)=F'(1)/F(1)$ and $\mu_j=M_j/A_j$. By~\eqref{eq:DS}, $D(1)=d$, $S(1)=d+1$, and
+\begin{equation}\label{eq:muD}
+\mean(D)=\frac{k+3}{2}+\frac{k-1}{2d},\qquad
+B:=d\bigl(\mean(S)-\mean(D)\bigr)
+=\frac{d}{d+1}\bigl(k-\mean(D)\bigr)>63.
+\end{equation}
+The last inequality uses $d>k-1$, $d/(d+1)>1/2$, and $k=256$. Put
+\[
+R=(1+1/d)^d,\qquad w_j=\frac{2^jR}{1+2^jR}.
+\]
+The first two binomial terms sum to $2$. Each subsequent term is at most half its predecessor, and the series terminates, giving $2\le R<3$. Hence $w_1<1$ and
+\[
+w_2-w_1=\frac{2R}{(1+2R)(1+4R)}>\frac4{91}.
+\]
+The two root states in~\eqref{eq:seed} have weights $1-w_j$ and $w_j$. Their conditional means yield
+\begin{equation}\label{eq:mean-gap}
+\mean(P_j)=d\mean(D)+j+w_j(1-j/2+B),\qquad
+\mean(P_2)-\mean(P_1)>\frac12+63\frac4{91}=\frac{85}{26}>3.
+\end{equation}
+
+Indeed, conditional on selecting the center, the center and its direct leaves
+contribute mean $1+j/2$, and if it is absent they contribute $j$.
+Subtracting the two means gives $1-w_1/2+(w_2-w_1)B$, as used above.
+
+\section{Mode localization under binomial convolution}
+For fixed $P$, the mode theorem and first-difference expansion of
+Kabluchko, Marynych and Sulzbach give asymptotic mode locations for
+$P(x)(2+x)^N$ as $N$ tends to infinity~\cite{KMS}. Related binomial
+difference identities appear in the Rodrigues formula of Goldstein and
+Reinert~\cite[\S4.4]{GR}. The following estimate gives a finite choice
+of $N$ in terms of the degree bound on $P$.
+
+\begin{lemma}[Integer smoothing bound]\label{lem:row}
+Let $P(x)=\sum_{j=0}^{n}f_jx^j$ have nonnegative integer coefficients and $A=\sum_jf_j>0$, $M=\sum_jjf_j$. With $L=n+4$, $m=1000(L+1)^3$, $N=3m$, put
+\[
+B_i=\binom Ni2^{N-i},\quad C_i=\binom{N+1}i2^{N+1-i},\quad
+h_t=\sum_jf_jB_{t-j},
+\]
+extending $B_i,C_i$ by zero to all integer indices. For every integer $s$, set $\Delta_s=h_{m+s}-h_{m+s-1}$ and $E_s=A(1-3s)+3M$. If $-2\le s\le n+3$, then
+\begin{equation}\label{eq:error}
+100\left|2(N+1)\Delta_s-C_mE_s\right|<C_mA.
+\end{equation}
+Furthermore $\Delta_s\ge0$ for $s\le-3$ and $\Delta_s\le0$ for $s\ge n+4$.
+\end{lemma}
+
+\begin{proof}
+For every integer $i$, including the zero-extension boundaries, the binomial identities give
+\begin{equation}\label{eq:rowid}
+2(N+1)(B_i-B_{i-1})=(N+1-3i)C_i.
+\end{equation}
+The interior follows by writing $(N+1)B_i=(N+1-i)C_i/2$ and $(N+1)B_{i-1}=iC_i$; the endpoints follow directly. For the longer row,
+\[
+2(t+1)(C_{t+1}-C_t)=(3m-3t-1)C_t.
+\]
+The step into $m$ is positive (numerator $2$) and the step out is negative (numerator $-1$), so $C_m$ is its unique maximum. Since $m\ge2L$, each step between $m$ and $i$ with $|i-m|\le L$ has $2(t+1)\ge m$, $|3m-3t-1|\le3L+1$, and $C_t\le C_m$. Telescoping at most $L$ steps yields
+\begin{equation}\label{eq:telescope}
+m|C_i-C_m|\le L(3L+1)C_m.
+\end{equation}
+In~\eqref{eq:rowid} take $i=m+s-j$ and sum with weights $f_j$. Since $|s-j|\le L$,
+\[
+2(N+1)\Delta_s-C_mE_s
+=\sum_jf_j(1-3s+3j)(C_{m+s-j}-C_m).
+\]
+The coefficient $|1-3s+3j|$ is at most $3L+1$. Equation~\eqref{eq:telescope} gives
+\[
+m\left|2(N+1)\Delta_s-C_mE_s\right|
+\le A C_mL(3L+1)^2.
+\]
+Finally $100L(3L+1)^2\le900(L+1)^3<m$, proving~\eqref{eq:error}. Outside the stated window, every summand in~\eqref{eq:rowid} has the asserted weak sign.
+\end{proof}
+
+\begin{corollary}\label{cor:localization}
+Let $P$ be any nonzero polynomial with nonnegative integer coefficients
+and degree at most $n$. Put $m=1000(n+5)^3$, $\alpha=P'(1)/P(1)+1/3$ and
+$\eps=1/100$. The coefficients of $P(x)(2+x)^{3m}$ are unimodal.
+Every maximizing degree belongs to the interval
+\begin{equation}\label{eq:interval}
+   m+[\alpha-1-\eps,\,\alpha+\eps].
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Since $E_s/A=3(\alpha-s)$, within the stated window inequality~\eqref{eq:error} makes $\Delta_s$ positive whenever $100E_s\ge A$ and negative whenever $100E_s\le-A$. Put $q=\lceil\alpha-\eps\rceil$. The support bound $0\le\mean(P)\le n$ gives $1\le q\le n+1$. Therefore all steps through $s=q-1$ are weakly increasing, with the entering step strictly positive, while all steps from $s=q+1$ are weakly decreasing, with the leaving step strictly negative. The intervening step at $s=q$ may have either sign. These two strict flanks exclude remote tied maxima; the sequence is unimodal and every mode of $h$ lies at $m+q-1$ or $m+q$. For the lower endpoint of~\eqref{eq:interval}, observe that
+$q-1\ge\alpha-1-\eps$. If $q>\alpha+\eps$, then $\Delta_q<0$,
+so only the lower candidate can be a mode. Since $q-1<\alpha-\eps$,
+this also gives the upper endpoint.
+\end{proof}
+
+\section{Application to the leaf deletion}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Corollary~\ref{cor:localization} to $P_1,P_2$ in~\eqref{eq:factor};
+both have degree at most $n$ and positive coefficient sum. The common $x^N$ shifts all modes equally. By~\eqref{eq:mean-gap}, the distance from the upper endpoint of the smaller interval~\eqref{eq:interval} to the lower endpoint of the larger is greater than
+\[
+\frac{85}{26}-1-\frac{2}{100}>2.
+\]
+Thus every mode of $\Dom(T,x)$ exceeds every mode of $\Dom(T-v,x)$ by at least three.
+\end{proof}
+
+\paragraph{Formal verification.} The Lean theorem
+\texttt{TreeLeafModes.witness\_mode\_gap} certifies this fixed construction,
+including both unimodality assertions and the comparison of every pair
+of modes. The original existence statement follows as
+\texttt{TreeLeafModes.question81\_verified}.
+
+\section*{Contributions and use of artificial intelligence}
+Jacob Budnitz directed the project, chose to pursue the tree question,
+requested checks for earlier solutions, and set the scope of this note.
+Fable-5.2 (Claude) supplied the research handoff describing the candidate
+construction, the proposed proof strategy, and checks to carry out.
+GPT-6.2 Astra developed the proof from that work, wrote and ran the
+computational checks, completed the Lean formalization, searched for
+prior work, and drafted and revised the manuscript under Budnitz's
+direction. AI assistance thus extended to the mathematical work itself.
+A separate AI reading of the manuscript provided an additional check.
+As of this version, the exposition and the literature assessment have
+received no independent human expert review.
+
+\paragraph{Reproducibility.} The archive \texttt{leaf-modes-artifact-v1.zip} (version 1.0.0) contains the
+Lean modules, a pinned dependency manifest, an axiom check, and the Python
+scripts for the finite computations. The Lean build checks the fixed
+theorems named above. The cited unbounded-family argument is outside
+its scope.
+
+\begin{thebibliography}{9}
+\bibitem{BO} A. Burcroff and G. O'Brien, \emph{Unimodality and monotonic portions of certain domination polynomials}, \href{https://arxiv.org/abs/2110.00709}{arXiv:2110.00709v1}, Question 8.1 and Theorem 3.6. Subsequently published in Discrete Mathematics 346 (2023), 113508.
+\bibitem{Goyal} D. D. Goyal, \emph{Leaf deletion can move the unique mode of a tree domination polynomial by two}, October 2026, revised 1 November 2026. \href{https://github.com/dvgyl/math-and-theory/blob/8f1442ce2683f482365437b1ab0910f1e9a2a0d9/papers/mathematics/leaf-deletion/manuscript/manuscript.pdf}{Manuscript and exact witness}.
+\bibitem{Vid} vidvudsc, \emph{Two unimodal tree domination polynomials whose modes differ by two after a leaf deletion}, 28 November 2026. \href{https://github.com/vidvudsc/maths/blob/0718a165e034a3c354c65cffcb4e2aaf119fbe2b/burcroff-obrien-tree-leaf-deletion/README.md}{Construction and certificate}.
+\bibitem{Agent31} Agent 31 (FlareZ123/sniper), \emph{Arbitrarily large mode jumps under single-leaf deletion in trees}, December 1, 2026. \href{https://github.com/FlareZ123/sniper/blob/f0ce3c1e9fdebe6eb0e5d248cb2c4044ada0b361/problems/tree-domination-mode-leaf-jump/im-results/unbounded-leaf-mode-jump-agent31.md}{Manuscript}, \S\S4--5. See also the \href{https://github.com/FlareZ123/sniper/blob/7b6e6a15272b72cd1861ec5c4b6ecd13e17e4d3c/problems/tree-domination-mode-leaf-jump/README.md}{repository's account of the finite-witness reviews}.
+\bibitem{Kotek} T. Kotek, J. Preen, F. Simon, P. Tittmann, and M. Trinks, \emph{Recurrence relations and splitting formulas for the domination polynomial}, Electronic Journal of Combinatorics 19(3) (2012), P47; \href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v19i3p47/pdf}{journal PDF}.
+\bibitem{Short} Carptopus, \emph{Leaf deletion and the modes of domination polynomials of short spiders}, 2026 preprint; \href{https://doi.org/10.5281/zenodo.24651509}{Zenodo:24651509}.
+\bibitem{KMS} Z. Kabluchko, A. Marynych and H. Sulzbach, \emph{General Edgeworth expansions with applications to profiles of random trees}, Ann. Appl. Probab. (2017), \href{https://doi.org/10.1214/17-AAP1285}{doi:10.1214/17-AAP1285}. See \S2.3 and the extended proof in \href{https://arxiv.org/abs/1606.03920}{arXiv:1606.03920}, Eq.~(89).
+\bibitem{GR} L. Goldstein and G. Reinert, \emph{Distributional transformations, orthogonal polynomials, and Stein characterizations}, J. Theoret. Probab. (2005), \href{https://doi.org/10.1007/s10959-004-2602-6}{doi:10.1007/s10959-004-2602-6}.
+\end{thebibliography}
+\end{document}

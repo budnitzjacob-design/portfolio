@@ -1,0 +1,92 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks,pdftitle={The skewness of odd Cartesian grids}]{hyperref}
+\DeclareMathOperator{\sk}{sk}
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{\LARGE\bfseries The skewness of odd Cartesian grids}
+\date{December 4, 2026}
+\keywords{Graph skewness, Cartesian product, planar subgraph, quadrangulation, signed graph}
+
+% Website reading edition: typography only; mathematical content unchanged.
+\usepackage{fancyhdr}
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{2\baselineskip}{\baselineskip}{\large\bfseries}}
+\makeatother
+
+
+\setlength{\abovedisplayskip}{1.2\baselineskip}
+\setlength{\belowdisplayskip}{1.2\baselineskip}
+\setlength{\abovedisplayshortskip}{1.1\baselineskip}
+\setlength{\belowdisplayshortskip}{1.1\baselineskip}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+
+\begin{document}
+\begin{abstract}
+Ng, Chia and Ong conjectured that an odd three-dimensional grid requires one more edge deletion for planarity than the bipartite planar edge bound predicts. They posed the same conjecture for Cartesian powers of a single odd-order path in dimension at least three. We prove both conjectures. A signing of the grid edges makes every square negative, so a plane quadrangulation in the grid must have an even number of faces. A spanning quadrangulation on an odd number of vertices would have an odd number of faces. The resulting obstruction gives the lower bound matching the published constructions. A Lean formalization verifies the parity obstruction.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+
+\section{The edge-deletion problem}
+The \emph{skewness} $\sk(G)$ of a finite graph $G$ is the least number of edges one must delete to obtain a planar graph. Write $P_k$ for the path on $k$ vertices and $P_k^{\square d}$ for the Cartesian product of $d$ copies of $P_k$. A grid vertex is an integer vector, and adjacent vertices differ by one in exactly one coordinate. In particular, the parity of the coordinate sum gives a bipartition.
+
+\par\addvspace{1\baselineskip}\noindent\textbf{Problem.}
+Let $G$ have $v$ vertices and $e$ edges. In the two families below the bipartite planar edge bound forces at least $\pi(G)=e-2v+4$ deletions. Ng, Chia and Ong~\cite[Theorems~1.2 and~2.3(ii)]{nco} constructed planar subgraphs using at most $\pi(G)+1$ deletions. They asked whether the extra deletion is necessary in every case. Our goal is to exclude a planar spanning subgraph with $2v-4$ edges.
+
+\begin{theorem}\label{thm:sk}
+For each of the following grids, $\sk(G)=e-2v+5$:
+\begin{enumerate}
+\item $G=P_a\mathbin\square P_b\mathbin\square P_c$ for odd $a,b,c\ge3$
+\textup{(Conjecture~2.4 of~\cite{nco})};
+\item $G=P_k^{\square d}$ for odd $k\ge3$ and every $d\ge3$
+\textup{(Conjecture~1.3 of~\cite{nco})}.
+\end{enumerate}
+\end{theorem}
+
+\par\addvspace{1.25\baselineskip}
+\section{A parity obstruction for square faces}
+A quadrangulation is a connected plane graph in which each face, including the outer face, is bounded by a four-cycle. The following observation also applies when the path orders differ or the dimension is even.
+
+\begin{lemma}\label{lem:parity}
+Every quadrangulation contained in a Cartesian product of paths has an even number of faces.
+\end{lemma}
+\begin{proof}
+Index the coordinates from $1$ to $d$ and let $u_i$ be the $i$th unit vector. Give the unoriented edge joining $x$ and $x+u_i$ the sign
+\[
+  \sigma(\{x,x+u_i\})=(-1)^{x_1+\cdots+x_{i-1}} .
+\]
+This is the path-grid version of the hypercube signing in Laplante, Naserasr and Sunny~\cite[\S4.1]{lns}.
+Every four-cycle is a unit square. Indeed, the four steps of a closed walk must cancel in each coordinate. A single path contains no cycle, so a simple four-cycle uses two coordinates, taking one positive and one negative step in each. Simplicity forces the two coordinates to alternate.
+
+For a square in directions $i<j$, the two $i$-edges have the same sign, since their lower endpoints differ only in coordinate $j$. The two $j$-edges have opposite signs, since their lower endpoints differ by $u_i$. Thus the four signs multiply to $-1$ on every face. In the product over all $f$ faces, each edge occurs twice, once for each incident side. Hence $(-1)^f=\prod_e\sigma(e)^2=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sk}]
+Both families have odd order, since $v=abc$ or $v=k^d$. Suppose $\pi(G)$ deletions suffice. The resulting planar spanning subgraph has $2v-4$ edges. By~\cite[Lemma~2.1]{nco}, equality in this edge bound for a graph of girth four yields a spanning quadrangulation. The lemma applies because the grids are bipartite and contain a unit square. For completeness, the equality case can also be seen directly. If the spanning subgraph were disconnected, two of its components could be redrawn with the endpoints of a joining grid edge on their outer faces. Adding that edge would exceed the planar bipartite bound. A leaf is likewise impossible, since its removal would leave $2v-5$ edges on $v-1$ vertices, exceeding $2(v-1)-4$. Thus there are no immediate reversals on a facial walk. Bipartiteness and simplicity force each facial walk to have length at least four, with equality only for a four-cycle. The sum of the facial lengths is $4v-8$, and Euler's formula gives
+\[
+  f=2-v+(2v-4)=v-2,
+\]
+so the mean facial length is four. Every face is therefore a square and their number is odd. This contradicts Lemma~\ref{lem:parity}. At least $\pi(G)+1$ deletions are therefore required. The matching upper bounds follow from~\cite[Theorem~2.3(ii)]{nco} for the three-path products and~\cite[Theorem~1.2]{nco} for the powers.
+\end{proof}
+
+\par\addvspace{1\baselineskip}
+\paragraph{Verification and attribution.}
+The accompanying Lean file verifies square parity and the even face count from the edge incidences. The final declaration in \texttt{GridParity.lean} assumes the numerical bounds and the reduction from equality to square faces. The proof above supplies these graph-theoretic steps using~\cite{nco}. The signing itself is classical. Priority for its application to the two skewness conjectures remains unresolved.
+
+\begin{thebibliography}{9}
+\bibitem{lns} S. Laplante, R. Naserasr and A. Sunny,
+\href{https://doi.org/10.4230/LIPIcs.MFCS.2020.62}{Sensitivity lower bounds from linear dependencies},
+in \emph{45th International Symposium on Mathematical Foundations of Computer Science}, LIPIcs \textbf{170} (2020), 62:1--62:14.
+\bibitem{nco} C. L. Ng, G. L. Chia and P.-H. Ong,
+\href{https://ajc.maths.uq.edu.au/pdf/96/ajc_v96_p412-422.pdf}{On the skewness of hypercubes of paths},
+\emph{Australas. J. Combin.} \textbf{96} (2026), no.~3, 412--422.
+\end{thebibliography}
+\end{document}

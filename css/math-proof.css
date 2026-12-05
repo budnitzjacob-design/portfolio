@@ -158,3 +158,33 @@ footer a { flex: none; }
   .compact-index > span { display: flex; align-items: center; gap: 5px; }
   .compact-index select { width: 100%; min-width: 0; padding: 5px; border: 1px solid #7f9db9; background: white; color: inherit; font: inherit; }
 }
+/* The selected record stays above a continuous manuscript reader. */
+.workspace { display: flex; flex-direction: column; gap: 0; }
+.files { padding: 18px clamp(16px, 3vw, 38px) 22px; border-bottom: 0; }
+.files legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.proof h2 { max-width: none; margin-bottom: 10px; }
+.proof h3 { margin: 12px 0 3px; }
+.proof p { max-width: 95ch; }
+.proof .inner { display: contents; }
+.proof .status { margin: 8px 0; }
+.proof .links { margin-top: 12px; }
+#reader { height: clamp(500px, calc(100dvh - 210px), 1120px); }
+.maximized #reader { height: calc(100dvh - 210px); }
+.paper-page { margin: 0 auto 16px; scroll-margin-top: 10px; }
+@media (max-width: 720px) { #reader, .maximized #reader { height: max(440px, 75dvh); } }
+.math-visual { max-width: 840px; margin: 18px 0 8px; padding: 14px; border: 1px solid #969b8d; background: #f4f1e5; box-shadow: inset 1px 1px #fff; }
+.math-visual h3 { margin-top: 0; }
+.math-visual > p { margin: 5px 0 12px; }
+.hyperpath-edges { display: flex; align-items: stretch; gap: 9px; margin: 12px 0; flex-wrap: wrap; }
+.hyperedge { display: flex; align-items: center; gap: 7px; padding: 9px; border: 2px solid #6887a8; border-radius: 5px; background: #e4effb; }
+.hyperedge strong { margin-right: 3px; color: #294a70; }
+.vertex { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #727b78; border-radius: 50%; background: white; font-weight: bold; }
+.vertex.shared { background: #ddd9c7; }
+.vertex.selected { color: white; border-color: #17467e; background: #2867b2; box-shadow: 0 0 0 2px #afcee9; }
+.endpoint-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 10px 17px; }
+.endpoint-controls fieldset { display: flex; gap: 5px; padding: 5px 8px 7px; border: 1px solid #a5a393; }
+.endpoint-controls legend { position: static; width: auto; height: auto; overflow: visible; clip-path: none; padding: 0 3px; color: #294a70; font-size: 12px; font-weight: bold; }
+.endpoint-controls button { min-width: 31px; padding: 3px 7px; border: 1px solid #6c788c; background: #fff; cursor: pointer; }
+.endpoint-controls button[aria-pressed="true"] { color: #fff; background: #2867b2; }
+#endpoint-result { padding-bottom: 5px; font-weight: bold; }
+.math-visual .visual-caption { margin: 10px 0 0; color: #414a49; font-size: 12px; }

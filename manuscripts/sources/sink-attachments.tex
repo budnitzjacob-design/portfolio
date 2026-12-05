@@ -1,0 +1,120 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\im}{\operatorname{Im}}
+\title{\LARGE\bfseries Cycle attachments and real zeros of acyclic sink polynomials}
+\author{Jacob Budnitz}
+\date{December 4, 2026}
+
+% Website reading edition: typography only; mathematical content unchanged.
+\usepackage{fancyhdr}
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{2\baselineskip}{\baselineskip}{\large\bfseries}}
+\makeatother
+
+
+\setlength{\abovedisplayskip}{1.2\baselineskip}
+\setlength{\belowdisplayskip}{1.2\baselineskip}
+\setlength{\abovedisplayshortskip}{1.1\baselineskip}
+\setlength{\belowdisplayshortskip}{1.1\baselineskip}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+
+\begin{document}
+\begin{abstract}
+We study the polynomial that counts acyclic orientations of a line graph by their number of sinks. For a connected unicyclic root graph, all zeros are real if every off-cycle branch meets the cycle at the same vertex. The attached rooted tree can have arbitrary degrees and depth. With two attachment vertices, two paths of length two already give an infinite family with nonreal zeros. Both results follow from the unicyclic matching formula of Alexandersson and Leite. The positive result uses a pair of interlacing cycle polynomials, and the obstruction follows from an exact derivative inequality at a single point.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+
+
+
+\section{The two results}
+For a finite simple graph $H$, write $S^a_H(t)=\sum_O t^{s(O)}$, where the sum is over acyclic orientations and $s(O)$ is the number of vertices with outdegree zero. The vertices of the line graph $L(G)$ are the edges of $G$, with adjacency given by incidence. Alexandersson and Leite ask for which $G$ the polynomial $S^a_{L(G)}$ has only real zeros \cite[Question 3.23]{AL}.
+\begin{theorem}\label{positive}
+Let $G$ be obtained by identifying the root of any finite tree with one vertex of a cycle of length $c\ge3$. All zeros of $S^a_{L(G)}$ are real and nonpositive.
+\end{theorem}
+\begin{theorem}\label{negative}
+Choose two vertices that divide a cycle of length $c$ into arcs of lengths $d,e\ge4$. Attach a new path of length two at each chosen vertex. If $4\mid d$, $4\mid e$ and $c=d+e\equiv4\pmod 8$, then $S^a_{L(G)}$ has a nonreal conjugate pair.
+\end{theorem}
+Thus one attachment vertex always suffices for real-rootedness. Two suffice for failure at arbitrarily large cycle lengths, even with both attachments of fixed size: take $d=4$, $e=8m$ for any $m\ge1$. The case $m=1$ is the published counterexample \cite[Example 3.20]{AL}. For a single path, Wang and Zhou \cite[Theorem 3.5]{WZ} already give the full chromatic symmetric function of the line graph; Stanley's sink specialization recovers its acyclic sink enumerator \cite[Proposition 6.3]{AL}.
+
+\section{The matching formula}
+Give an edge $uv$ weight $\omega_{uv}=1/(\deg_G u\,\deg_G v)$. For a subgraph $H$ with inherited weights, define its matching generating polynomial by
+\[ M_H(x)=\sum_{M\text{ matching in }H}x^{|M|}\prod_{f\in M}\omega_f. \] Put $\epsilon=2^{1-c}$ and $Z=\prod_v(\deg_G v)!$. For a connected unicyclic $G$ with cycle $C$, the starting identity is
+\begin{equation}\label{source}
+ F(x):=Z^{-1} S^a_{L(G)}(1+x)=M_G(x)-\epsilon M_{G-E(C)}(x).
+\end{equation}
+This is \cite[Theorem 3.19]{AL}. For a forest $H$ with $h$ vertices define $\chi_H(y)=y^h M_H(-y^{-2})$. This is the characteristic polynomial of the real symmetric matrix with entry $\sqrt{\omega_{ij}}$ on each edge and zero elsewhere: in the determinant expansion the nontrivial permutation cycles are disjoint transpositions.
+
+\section{One attachment vertex}
+Let $v$ be the root, $T$ its tree including $v$, and $N=|V(G)|$. Let $P_j(y)=2^{-j}U_j(y)$ be the characteristic polynomial of a $j$-vertex path whose adjacency entries are $1/2$. Indeed, $P_0=1$, $P_1=y$, and $P_j=yP_{j-1}-P_{j-2}/4$. Define
+\[
+ A=P_{c-1}-\epsilon y^{c-1},\qquad D=P_{c-2}.
+\]
+Splitting by whether a matching contains a cycle edge incident to $v$ gives
+\begin{equation}\label{one}
+ y^N F(-y^{-2})=A(y)\chi_T(y)
+   -\frac{1}{\deg_G v} D(y)\chi_{T-v}(y).
+\end{equation}
+If neither such edge is used, deleting $v$ from the cycle leaves the $(c-1)$-vertex path. If either is used, its weight is $1/(2\deg_G v)$ and the surviving cycle path has $c-2$ vertices. The correction in \eqref{source} has $c-1$ isolated cycle vertices, giving the subtracted monomial in $A$.
+
+The $c-2$ zeros of $D$ are $r_k=\cos(k\pi/(c-1))$, $1\le k\le c-2$, in descending order. The identity $U_j(\cos\theta)=\sin((j+1)\theta)/\sin\theta$ gives
+\[
+ A(r_k)=\epsilon\big((-1)^k-r_k^{c-1}\big).
+\]
+Its sign is $(-1)^k$. Since $A$ has degree $c-1$ and positive leading coefficient $1-\epsilon$, the signs at both infinities and at the $r_k$ place a simple real zero in each complementary interval. Thus $D/A$ has simple real poles with positive residues: at the $j$th zero of $A$ the signs of $D$ and $A'$ agree by strict interlacing. The ratio is proper, so its imaginary part is strictly negative in the upper half-plane.
+
+Let $B$ be the weighted adjacency matrix of $T-v$ and $b$ its vector of couplings to $v$. By the Schur complement,
+\[
+ \frac{\chi_T(y)}{\chi_{T-v}(y)}
+   =y-b^{\mathsf T}(yI-B)^{-1}b .
+\]
+Diagonalizing $B$ shows that this ratio has strictly positive imaginary part for $\im y>0$, including when $T$ is a single vertex. Hence it cannot equal $D(y)/(\deg_G v\,A(y))$ there. Neither denominator vanishes there. Equation \eqref{one} and conjugation give only real zeros in $y$. A nonreal zero $x$ of $F$ would yield a nonreal $y$ satisfying $y^2=-1/x$ and contradict \eqref{one}. Finally $S^a_{L(G)}$ is positive on the positive real axis, proving Theorem~\ref{positive}.
+
+\section{Two attachment vertices}
+Let $p_j(x)$ count matchings of a $j$-vertex path with constant edge weight $1/4$. Thus $p_0=p_1=1$ and $p_j=p_{j-1}+(x/4)p_{j-2}$. At each attachment, an unused cycle vertex leaves a tail factor $R=1+2x/3$; if a cycle edge incident to it is selected, the edge and the remaining tail contribute $K=(x/6)(1+x/2)$. These weights use the degrees $3,2,1$ along the attached path. Put $D_i=p_{d-i}$ and $E_i=p_{e-i}$. Choosing at each attachment no cycle edge or one of its two incident cycle edges yields
+\begin{align*}
+ M_G={}&R^2D_1E_1+2RK(D_2E_1+D_1E_2)\\
+       &+K^2(D_3E_1+D_1E_3+2D_2E_2).
+\end{align*}
+Here the last three terms distinguish choosing both edges on the first arc, both on the second, or one on each. Also $F=M_G-\epsilon R^2$.
+
+For $4\mid L$, the two path values needed at $x=-2$ are
+\[
+ p_{L-1}(-2)=0,\quad h_L:=p_{L-2}(-2)=-2^{1-L/2}(-1)^{L/4},
+ \qquad p'_{L-1}(-2)=Lh_L/4 .
+\]
+Indeed near $-2$, with $s=\sqrt{-1-x}$ and $\theta=\arctan s$,
+$p_{L-1}=2(\sqrt{-x}/2)^L\sin(L\theta)/s$ by the two characteristic roots $(1\pm\mathrm{i}s)/2$. At $-2$, $\theta=\pi/4$ and $\theta'=-1/4$.
+Since $R(-2)=-1/3$, $K(-2)=0$, and $K'(-2)=-1/6$, the displayed decomposition gives $M_G(-2)=M_G'(-2)=0$. Its quadratic Taylor coefficient is
+\[
+ h_d h_e\left(\frac{de}{144}+\frac{d+e}{36}+\frac1{18}\right).
+\]
+In particular $M_G''(-2)=(-1)^{c/4}(de+4c+8)/(18\cdot 2^{c/2})$.
+
+Every real-rooted polynomial $f$ satisfies $(f')^2-ff''\ge0$ on the real line, since away from roots this equals $f^2\sum_r(x-r)^{-2}$ with zeros listed by multiplicity. But
+\[
+ \big((F')^2-FF''\big)(-2)
+     =\frac{8\epsilon^2}{81}+\frac{\epsilon}{9}M_G''(-2).
+\]
+If $c\equiv4\bmod 8$, the second derivative is negative. Its magnitude exceeds $8\epsilon/9$ because $(de+4c+8)2^{c/2}>32$ for $d,e\ge4$. This violates the inequality and proves Theorem~\ref{negative}.
+
+\subsection*{Verification}
+The Lean declaration \texttt{SinkTwoSites.two\_site\_obstruction} verifies Theorem~\ref{negative} from the normalized matching expression, for all arc lengths $8i+4$, $8j+8$ with $i,j\ge0$. It checks the path recurrences, the derivative inequality for polynomials splitting over the reals, and its strict violation. Equation~\eqref{source} and the graph decomposition are the combinatorial inputs. Theorem~\ref{positive} is a written proof.
+
+\subsection*{Scope and provenance}
+The residue-class condition is sufficient for failure. A positive value of the derivative test does not classify the remaining graphs. The arguments extend the cited unicyclic identity, and we found no earlier proof of these two stated family results in the sources reviewed. Priority remains unresolved. Jacob Budnitz directed the investigation. GPT-6.2 Astra developed these arguments, wrote the computational checks and formalization, and drafted this note.
+\begin{thebibliography}{2}
+\bibitem{AL} P. Alexandersson and L. Saud Maia Leite, \emph{Sink polynomials of line graphs and weighted matching polynomials}, \href{https://arxiv.org/abs/2610.41502}{arXiv:2610.41502} (2026).
+\bibitem{WZ} D. G. L. Wang and J. Z. F. Zhou, \emph{A composition method for neat formulas of chromatic symmetric functions}, Adv. Appl. Math. \textbf{167} (2025), 102886. \href{https://doi.org/10.1016/j.aam.2025.102886}{Journal article}.
+\end{thebibliography}
+\end{document}

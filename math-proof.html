@@ -1,121 +1,104 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>math proof — Jacob Budnitz</title>
-<meta name="description" content="A record of mathematical proofs by Jacob Budnitz, with manuscripts and verification files.">
-<link rel="canonical" href="https://jacobbudnitz.com/math-proof.html"><link rel="icon" href="images/favicon.ico">
-<link rel="stylesheet" href="css/math-proof.css?v=studio-2">
-
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Mathematics — Jacob Budnitz</title>
+<meta content="A record of mathematical proofs by Jacob Budnitz, with manuscripts and verification files." name="description"/>
+<link href="https://jacobbudnitz.com/math-proof.html" rel="canonical"/><link href="images/favicon.ico" rel="icon"/>
+<link href="css/math-proof.css?v=studio-2" rel="stylesheet"/>
 </head>
 <body>
 <main class="desktop">
-  <div class="window">
-    <header class="titlebar">
-      <h1><span class="pixel archive-icon" aria-hidden="true"></span>Proof archive</h1>
-      <button id="expand" aria-label="Maximize workspace" title="Maximize workspace" aria-pressed="false" hidden><span aria-hidden="true"></span></button>
-    </header>
-    <div class="content">
+<div class="window">
+<header class="titlebar">
+<h1><span aria-hidden="true" class="pixel archive-icon"></span>Proof archive</h1>
+<button aria-label="Maximize workspace" aria-pressed="false" hidden="" id="expand" title="Maximize workspace"><span aria-hidden="true"></span></button>
+</header>
+<div class="content">
 <div class="panes">
 <aside class="sidebar">
-  <label class="compact-index" hidden><span><span class="pixel folder-icon" aria-hidden="true"></span> Research index</span><select id="record-picker"></select></label>
-  <div class="palette">
-<nav class="select-menu" aria-label="Research index">
-  <h2 class="tab"><span class="pixel folder-icon" aria-hidden="true"></span>Manuscripts</h2>
-  <a href="#proof-1">A sharp precinct size for deletion-robust instant runoff</a>
-  <a href="#proof-2">Deleting one leaf separates every domination mode</a>
-  <a href="#proof-3">Two free endpoint choices in a uniform linear hyperpath</a>
-  <a href="#proof-4">A counterexample to sharpness in polluted grid bootstrap percolation</a>
-  <a href="#proof-5">The skewness of odd Cartesian grids</a>
-  <h2 class="tab" id="in-progress"><span class="pixel work-icon" aria-hidden="true"></span>In progress</h2>
-  <a href="#dissonant-canon">Dissonant canon permutations</a>
-  <a href="#sink-roots">Real zeros of line-graph sink polynomials</a>
-  <a href="#total-isolation">The total isolation game</a>
+<label class="compact-index" hidden=""><span><span aria-hidden="true" class="pixel folder-icon"></span> Research index</span><select id="record-picker"></select></label>
+<div class="palette">
+<nav aria-label="Research index" class="select-menu">
+<h2 class="tab"><span aria-hidden="true" class="pixel folder-icon"></span>Manuscripts</h2>
+<a href="#proof-2">Deleting one leaf separates every domination mode</a>
+<a href="#proof-3">Two free endpoint choices in a uniform linear hyperpath</a>
+<a href="#proof-4">A counterexample to sharpness in polluted grid bootstrap percolation</a>
+<a href="#proof-5">The skewness of odd Cartesian grids</a>
+<h2 class="tab" id="in-progress"><span aria-hidden="true" class="pixel work-icon"></span>In progress</h2>
+<a href="#dissonant-canon">Dissonant canon permutations</a>
+<a href="#sink-roots">Real zeros of line-graph sink polynomials</a>
+<a href="#total-isolation">The total isolation game</a>
 </nav></div>
-  <fieldset id="activation" hidden>
-    <legend>Activation grid</legend>
-    <canvas id="grid" width="98" height="98" role="img" aria-label="Seven by seven percolation grid"></canvas>
-    <div><output id="round"></output><button type="button" id="step">Next round</button></div>
-  </fieldset>
+<fieldset hidden="" id="activation">
+<legend>Activation grid</legend>
+<canvas aria-label="Seven by seven percolation grid" height="98" id="grid" role="img" width="98"></canvas>
+<div><output id="round"></output><button id="step" type="button">Next round</button></div>
+</fieldset>
 </aside>
 <div class="workspace">
-  <div class="views" role="group" aria-label="Record view" hidden>
-    <button type="button" id="show-paper" aria-pressed="false"><span class="pixel paper-icon" aria-hidden="true"></span>Manuscript</button>
-    <button type="button" id="show-notes" aria-pressed="false"><span class="pixel work-icon" aria-hidden="true"></span>Research notes</button>
-  </div>
 <fieldset class="files"><legend>Research record</legend>
-<section class="proof" id="proof-1" tabindex="-1"><h2>A sharp precinct size for deletion-robust instant runoff</h2><div class="inner"><div class="status">Registered in the Solved ledger</div><p>Two equal precincts elect the same candidate separately and a rival when combined, even after any single ballot is removed. Fourteen voters per precinct are necessary and sufficient.</p><div class="links"><a class="read-paper" href="manuscripts/manuscript.pdf">Read manuscript</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/b0e62e6/precinct/manuscript.tex">TeX source</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/b0e62e6/precinct/Precinct.lean">Lean proof</a></div></div></section>
-<section class="proof" id="proof-2" tabindex="-1"><h2>Deleting one leaf separates every domination mode</h2><div class="inner"><div class="status">Registered in the Solved ledger</div><p>Deleting a leaf can shift every most frequent dominating-set size by at least three. The paper gives an explicit tree construction and discusses earlier examples.</p><div class="links"><a class="read-paper" href="manuscripts/leaf-modes.pdf">Read manuscript</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/b0e62e6/leaf-modes/leaf-modes.tex">TeX source</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/b0e62e6/leaf-modes/leaf-modes-artifact-v1.zip">Verification archive</a></div></div></section>
-<section class="proof" id="proof-3" tabindex="-1"><h2>Two free endpoint choices in a uniform linear hyperpath</h2><div class="inner"><div class="status">Published preprint · Zenodo</div><p>A direct explanation of the square factor in Galvin and Sharpe’s count. The numerical divisibility theorem is prior work. Historical priority for this explanation remains unresolved.</p><div class="links"><a href="https://doi.org/10.5281/zenodo.24848772">Published record</a><a class="read-paper" href="manuscripts/hyperpath-note.pdf">Read manuscript</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/b0e62e6/hyperpath/hyperpath-note.tex">TeX source</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/b0e62e6/hyperpath/Hyperpath.lean">Lean proof</a></div></div></section>
+<section class="proof" id="proof-2" tabindex="-1"><h2>Title: Deleting one leaf separates every domination mode</h2><h3>Question statement</h3><p>Can deleting one leaf of a tree move every mode of its domination polynomial at least two degrees while both polynomials remain unimodal?</p><h3>Abstract</h3><div class="inner"><p>Deleting a leaf can shift every most frequent dominating-set size by at least three. The paper gives an explicit tree construction and discusses earlier examples.</p><div class="links"><a href="manuscripts/sources/leaf-modes.tex">TeX source</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/b0e62e6/leaf-modes/leaf-modes-artifact-v1.zip">Verification archive</a></div></div><a class="read-paper" hidden="" href="manuscripts/leaf-modes.pdf">Read manuscript</a></section>
+<section class="proof" id="proof-3" tabindex="-1"><h2>Title: Two free endpoint choices in a uniform linear hyperpath</h2><h3>Question statement</h3><p>Why is the number of strong independent sets of size k in a uniform linear hyperpath divisible by (ℓ − 1)²?</p><h3>Abstract</h3><div class="inner"><p>A direct explanation of the square factor in Galvin and Sharpe’s count. The numerical divisibility theorem is prior work. Historical priority for this explanation remains unresolved.</p><div aria-label="Interactive example of the two endpoint choices in a three-edge uniform linear hyperpath" class="math-visual" id="endpoint-visual"><h3>Endpoint choices</h3><p>For three edges of size 3, choose one vertex from the left free end and one from the right. Each end has two choices, giving four strong independent sets.</p><div aria-label="Three edges: a b c, c d e, and e f g. The selected endpoint vertices are highlighted." class="hyperpath-edges" role="img"><div class="hyperedge"><strong>E₁</strong><span class="vertex" data-vertex="a">a</span><span class="vertex" data-vertex="b">b</span><span class="vertex shared">c</span></div><div class="hyperedge"><strong>E₂</strong><span class="vertex shared">c</span><span class="vertex">d</span><span class="vertex shared">e</span></div><div class="hyperedge"><strong>E₃</strong><span class="vertex shared">e</span><span class="vertex" data-vertex="f">f</span><span class="vertex" data-vertex="g">g</span></div></div><div class="endpoint-controls"><fieldset><legend>Left choice</legend><button aria-pressed="true" data-choice="a" data-end="left" type="button">a</button><button aria-pressed="false" data-choice="b" data-end="left" type="button">b</button></fieldset><fieldset><legend>Right choice</legend><button aria-pressed="true" data-choice="f" data-end="right" type="button">f</button><button aria-pressed="false" data-choice="g" data-end="right" type="button">g</button></fieldset><output aria-live="polite" id="endpoint-result">Selected set: {a, f} · choice 1 of 4</output></div><p class="visual-caption">The shared vertices c and e join adjacent edges. The highlighted vertices meet each edge at most once.</p></div><div class="links"><a href="https://doi.org/10.5281/zenodo.24848772">Published record</a><a href="manuscripts/sources/hyperpath-note.tex">TeX source</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/b0e62e6/hyperpath/Hyperpath.lean">Lean proof</a></div></div><a class="read-paper" hidden="" href="manuscripts/hyperpath-note.pdf">Read manuscript</a></section>
 <section class="proof" id="proof-4" tabindex="-1">
-  <h2>A counterexample to sharpness in polluted grid bootstrap percolation</h2>
-  <div class="inner">
-    <div class="status">Lean-verified counterexample</div>
-    <h3>Problem</h3>
-    <p>How many seeds can a rectangular grid require after a fixed number of sites are blocked? Brešar, Hedžet and Henning asked whether their worst-case lower bound is always exact.</p>
-    <h3>Result</h3>
-    <p>Eight blocked sites on a 7 × 7 board leave a grid that requires exactly 16 seeds. The proposed formula gives 15. The paper gives the lower bound and an activation table. Lean verifies the full counterexample. Priority remains unresolved.</p>
-    <div class="links">
-      <a class="read-paper" href="manuscripts/polluted-grid.pdf">Read manuscript</a>
-      <a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/d59a006f15f58dbafe0a53e27743d147604b6de4/polluted-grid/polluted-grid.tex">TeX source</a>
-      <a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/d59a006f15f58dbafe0a53e27743d147604b6de4/polluted-grid/Polluted.lean">Lean proof</a>
-    </div>
-  </div>
-</section>
+<h2>Title: A counterexample to sharpness in polluted grid bootstrap percolation</h2><h3>Question statement</h3><p>Is the published lower bound for the maximum minimum seed count in a polluted rectangular grid always exact?</p><h3>Abstract</h3>
+<div class="inner">
+<p>Eight blocked sites on a 7 × 7 board leave a grid that requires exactly 16 seeds. The proposed formula gives 15. The paper gives the lower bound and an activation table. Lean verifies the full counterexample. Priority remains unresolved.</p>
+<div class="links">
+<a href="manuscripts/sources/polluted-grid.tex">TeX source</a>
+<a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/d59a006f15f58dbafe0a53e27743d147604b6de4/polluted-grid/Polluted.lean">Lean proof</a>
+</div>
+</div>
+<a class="read-paper" hidden="" href="manuscripts/polluted-grid.pdf">Read manuscript</a></section>
 <section class="proof" id="proof-5" tabindex="-1">
-  <h2>The skewness of odd Cartesian grids</h2>
-  <div class="inner">
-    <div class="status">Written proof with a Lean-verified parity argument</div>
-    <h3>Problem</h3>
-    <p>How many edges must be removed to make an odd grid planar? Ng, Chia and Ong asked this for products of three odd-order paths and for Cartesian powers of a single odd-order path in dimension at least three. All path orders are at least three.</p>
-    <h3>Result</h3>
-    <p>Both conjectures hold. A grid with E edges and V vertices in either family requires exactly E − 2V + 5 deletions. Lean verifies the square-parity obstruction. The manuscript supplies the planar reduction and cites the matching upper bounds. Priority for this application remains unresolved.</p>
-    <div class="links">
-      <a class="read-paper" href="manuscripts/odd-grids.pdf">Read manuscript</a>
-      <a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/d59a006f15f58dbafe0a53e27743d147604b6de4/odd-grids/odd-grids.tex">TeX source</a>
-      <a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/d59a006f15f58dbafe0a53e27743d147604b6de4/odd-grids/GridParity.lean">Lean parity proof</a>
-    </div>
-  </div>
-</section>
+<h2>Title: The skewness of odd Cartesian grids</h2><h3>Question statement</h3><p>Do odd three-dimensional grids and odd Cartesian path powers require one more edge deletion for planarity than the bipartite planar edge bound predicts?</p><h3>Abstract</h3>
+<div class="inner">
+<p>Both conjectures hold. A grid with E edges and V vertices in either family requires exactly E − 2V + 5 deletions. Lean verifies the square-parity obstruction. The manuscript supplies the planar reduction and cites the matching upper bounds. Priority for this application remains unresolved.</p>
+<div class="links">
+<a href="manuscripts/sources/odd-grids.tex">TeX source</a>
+<a href="https://github.com/budnitzjacob-design/math-proofs-record/blob/d59a006f15f58dbafe0a53e27743d147604b6de4/odd-grids/GridParity.lean">Lean parity proof</a>
+</div>
+</div>
+<a class="read-paper" hidden="" href="manuscripts/odd-grids.pdf">Read manuscript</a></section>
 <section class="proof" id="dissonant-canon" tabindex="-1">
-  <h2>Dissonant canon permutations</h2>
-  <div class="status">In progress</div>
-  <h3>Problem</h3><p>Are the descent polynomials of all dissonant canon permutations γ-positive, as Beck and Deligeorgaki conjectured?</p>
-  <h3>Progress</h3><p>Two independent counts agree for every allowed deletion pattern at (5, 2) and (5, 3). All 272 patterns have nonnegative γ-coefficients. The conjecture for arbitrary sizes remains open.</p>
-  <div class="links"><a href="https://ajc.maths.uq.edu.au/pdf/96/ajc_v96_p287-303.pdf#page=13">Conjecture 4.5 in the original paper</a></div>
+<h2>Dissonant canon permutations</h2>
+<div class="status">In progress</div>
+<h3>Problem</h3><p>Are the descent polynomials of all dissonant canon permutations γ-positive, as Beck and Deligeorgaki conjectured?</p>
+<h3>Progress</h3><p>Two independent counts agree for every allowed deletion pattern at (5, 2) and (5, 3). All 272 patterns have nonnegative γ-coefficients. The conjecture for arbitrary sizes remains open.</p>
+<div class="links"><a href="https://ajc.maths.uq.edu.au/pdf/96/ajc_v96_p287-303.pdf#page=13">Conjecture 4.5 in the original paper</a></div>
 </section>
 <section class="proof" id="sink-roots" tabindex="-1">
-  <h2>Real zeros of line-graph sink polynomials</h2>
-  <div class="status">In progress</div>
-  <h3>Problem</h3><p>Which graphs have a line graph whose acyclic sink polynomial has only real zeros? The polynomial counts acyclic orientations according to their number of sinks.</p>
-  <h3>Progress</h3><p>For a cycle with branches attached at a single vertex, the manuscript proves that every zero is real. Attaching two short paths at different vertices gives an infinite family with nonreal zeros. A general classification remains open.</p>
-  <div class="links"><a class="read-paper" href="manuscripts/sink-attachments.pdf">Read working manuscript</a><a href="https://arxiv.org/abs/2610.41502">Question 3.23 in the original paper</a></div>
-</section>
+<h2>Title: Real zeros of line-graph sink polynomials</h2><h3>Question statement</h3><p>Which graphs have a line graph whose acyclic sink polynomial has only real zeros?</p><h3>Abstract</h3>
+<p>Which graphs have a line graph whose acyclic sink polynomial has only real zeros? The polynomial counts acyclic orientations according to their number of sinks.</p>
+<h3>Progress</h3><p>For a cycle with branches attached at a single vertex, the manuscript proves that every zero is real. Attaching two short paths at different vertices gives an infinite family with nonreal zeros. A general classification remains open.</p>
+<div class="links"><a href="manuscripts/sources/sink-attachments.tex">TeX source</a><a href="https://arxiv.org/abs/2610.41502">Question 3.23 in the original paper</a></div>
+<a class="read-paper" hidden="" href="manuscripts/sink-attachments.pdf">Read manuscript</a></section>
 <section class="proof" id="total-isolation" tabindex="-1">
-  <h2>The total isolation game</h2>
-  <div class="status">In progress</div>
-  <h3>Problem</h3><p>When Dominator starts, can optimal play always finish within two-thirds of the number of vertices, assuming every component has at least three vertices?</p>
-  <h3>Progress</h3><p>Exact play respected the bound in all 494,515 pairs of connected components of orders 3–7 and all 477,191 triples of orders 3–6, up to isomorphism. The bound for arbitrary graphs remains open.</p>
-  <div class="links"><a href="https://arxiv.org/abs/2601.03363">Conjecture 1 in the original paper</a></div>
+<h2>The total isolation game</h2>
+<div class="status">In progress</div>
+<h3>Problem</h3><p>When Dominator starts, can optimal play always finish within two-thirds of the number of vertices, assuming every component has at least three vertices?</p>
+<h3>Progress</h3><p>Exact play respected the bound in all 494,515 pairs of connected components of orders 3–7 and all 477,191 triples of orders 3–6, up to isomorphism. The bound for arbitrary graphs remains open.</p>
+<div class="links"><a href="https://arxiv.org/abs/2601.03363">Conjecture 1 in the original paper</a></div>
 </section>
 </fieldset>
-<section id="reader" aria-label="Manuscript reader" hidden>
-  <div class="reader-tools">
-    <div class="pager">
-      <button id="prev" class="arrow" type="button" title="Previous page" aria-label="Previous page">◀</button>
-      <output id="page-count" aria-live="polite"></output>
-      <button id="next" class="arrow" type="button" title="Next page" aria-label="Next page">▶</button>
-    </div>
-    <label class="zoom">Zoom <select id="zoom"><option value="fit">Fit width</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select></label>
-    <a id="original" download>Download PDF</a>
-  </div>
-  <div id="pages" tabindex="0" role="region" aria-label="Manuscript page"></div>
-  <p id="reader-message" role="status"></p>
+<section aria-label="Manuscript reader" hidden="False" id="reader">
+<div class="reader-tools">
+<div class="pager">
+<button aria-label="Previous page" class="arrow" id="prev" title="Previous page" type="button">◀</button>
+<output aria-live="polite" id="page-count"></output>
+<button aria-label="Next page" class="arrow" id="next" title="Next page" type="button">▶</button>
+</div>
+<label class="zoom">Zoom <select id="zoom"><option value="fit">Fit width</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select></label>
+<a download="" id="original">Download PDF</a>
+</div>
+<div aria-label="Manuscript page" id="pages" role="region" tabindex="0"></div>
+<p id="reader-message" role="status"></p>
 </section>
 </div></div>
 </div>
-    <footer><span id="file-status" hidden></span><a href="index.html">Home</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/tree/d59a006f15f58dbafe0a53e27743d147604b6de4">Verification archive</a></footer>
-  </div>
+<footer><span hidden="" id="file-status"></span><a href="index.html">Home</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/tree/d59a006f15f58dbafe0a53e27743d147604b6de4">Verification archive</a></footer>
+</div>
 </main>
-<script src="math-proof.js?v=studio-2" defer></script>
+<script defer="" src="math-proof.js?v=studio-2"></script>
 </body></html>

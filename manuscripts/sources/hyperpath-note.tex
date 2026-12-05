@@ -1,10 +1,17 @@
 \documentclass[11pt]{amsart}
 \usepackage[letterpaper,margin=0.9in]{geometry}
+
+% Align the first title with the text margin and give wrapped lines room.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+\makeatother
 \usepackage[hidelinks]{hyperref}
 \newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
 \theoremstyle{archivecolon}
 \newtheorem{proposition}{Proposition}
-\title{\LARGE\bfseries Two free endpoint choices in a\\[0.35em] uniform linear hyperpath}
+\title{\LARGE\bfseries Two free endpoint choices in a\\ uniform linear hyperpath}
 \author{Jacob Budnitz}
 \date{December 4, 2026}
 

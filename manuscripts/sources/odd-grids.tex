@@ -1,5 +1,12 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[letterpaper,margin=0.9in]{geometry}
+
+% Align the first title with the text margin and give wrapped lines room.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+\makeatother
 \usepackage{amssymb}
 \usepackage[hidelinks,pdftitle={The skewness of odd Cartesian grids}]{hyperref}
 \DeclareMathOperator{\sk}{sk}

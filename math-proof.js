@@ -11,8 +11,9 @@ const message = $('#reader-message');
 const previous = $('#prev');
 const next = $('#next');
 const picker = $('#record-picker');
-let record, loader, pdf, pageNumber = 1, generation = 0, drawing = 0, resizeTimer, frameWidth = 0;
-let zoomMode = 'fit', zoomTimer;
+let record, loader, pdf, pageNumber = 1, generation = 0, drawing = 0, resizeTimer, frameWidth = 0, frameHeight = 0;
+const fitLabels = {'fit-page': 'Fit page', 'fit-width': 'Fit width'};
+let zoomMode = 'fit-page', zoomTimer;
 const pdfModule = () => import('./vendor/pdfjs-5.4.624/pdf.js');
 
 function pageControls() {
@@ -37,17 +38,24 @@ async function drawPages(resetScroll = false) {
   const ticket = ++drawing;
   const oldFraction = pages.scrollTop / Math.max(1, pages.scrollHeight - pages.clientHeight);
   const file = pdf;
+  const mode = zoomMode;
   const {TextLayer} = await pdfModule();
-  const frames = [];
   pages.replaceChildren();
   message.textContent = 'Rendering manuscript…';
+  const padding = getComputedStyle(pages);
+  const width = pages.clientWidth - parseFloat(padding.paddingLeft) - parseFloat(padding.paddingRight);
+  const height = pages.clientHeight - parseFloat(padding.paddingTop) - parseFloat(padding.paddingBottom);
   try {
     for (let number = 1; number <= file.numPages; number++) {
       const page = await file.getPage(number);
       if (ticket !== drawing) return;
-      const width = pages.clientWidth - 2 * parseFloat(getComputedStyle(pages).paddingLeft);
-      const scale = zoomMode === 'fit' ? width / page.getViewport({scale: 1}).width : Number(zoomMode) / 100 * 96 / 72;
-      if (number === 1 && zoomMode === 'fit') {
+      const unscaled = page.getViewport({scale: 1});
+      let scale = Number(mode) / 75;
+      if (fitLabels[mode]) {
+        scale = width / unscaled.width;
+        if (mode === 'fit-page') scale = Math.min(scale, height / unscaled.height);
+      }
+      if (number === 1 && fitLabels[mode]) {
         zoomSlider.value = Math.max(20, Math.min(200, Math.round(scale * 75)));
         zoomNumber.value = zoomSlider.value;
       }
@@ -59,6 +67,7 @@ async function drawPages(resetScroll = false) {
       frame.setAttribute('aria-label', `Page ${number} of ${file.numPages}`);
       frame.style.width = viewport.width + 'px';
       frame.style.height = viewport.height + 'px';
+      if (mode === 'fit-page') frame.style.marginBottom = Math.max(16, height - viewport.height + 16) + 'px';
       frame.style.setProperty('--total-scale-factor', scale);
       const canvas = document.createElement('canvas');
       canvas.setAttribute('aria-hidden', 'true');
@@ -69,7 +78,6 @@ async function drawPages(resetScroll = false) {
       layer.className = 'textLayer';
       frame.append(canvas, layer);
       pages.append(frame);
-      frames.push(frame);
       await page.render({canvasContext: canvas.getContext('2d'), viewport,
         transform: [density, 0, 0, density, 0, 0]}).promise;
       if (ticket !== drawing) return;
@@ -130,7 +138,7 @@ function selectProof() {
   reader.hidden = !paper;
   if (paper) {
     const versionedPaper = new URL(paper, location.href);
-    versionedPaper.searchParams.set('v', 'layout-3');
+    versionedPaper.searchParams.set('v', 'layout-4');
     $('#original').href = versionedPaper.href;
     openFile(versionedPaper.href);
   } else {
@@ -145,7 +153,8 @@ function selectProof() {
 function turnPage(offset) {
   const target = pageNumber + offset;
   if (!pdf || target < 1 || target > pdf.numPages) return;
-  pages.querySelector(`[data-page="${target}"]`)?.scrollIntoView({block: 'start', behavior: 'smooth'});
+  const frame = pages.querySelector(`[data-page="${target}"]`);
+  if (frame) pages.scrollTo({top: frame.offsetTop - parseFloat(getComputedStyle(pages).paddingTop), behavior: 'smooth'});
 }
 previous.addEventListener('click', () => turnPage(-1));
 next.addEventListener('click', () => turnPage(1));
@@ -161,9 +170,9 @@ function closeZoomOptions() {
 }
 function setZoom(value, render = true) {
   zoomMode = value;
-  const label = value === 'fit' ? 'Fit width' : `${value}%`;
+  const label = fitLabels[value] ?? `${value}%`;
   $('#zoom-preset-value').textContent = label;
-  if (value !== 'fit') {
+  if (!fitLabels[value]) {
     zoomSlider.value = value;
     zoomNumber.value = value;
   }
@@ -220,8 +229,10 @@ zoomNumber.addEventListener('change', () => {
 });
 new ResizeObserver(() => {
   const width = pages.clientWidth;
-  if (reader.hidden || zoomMode !== 'fit' || width === frameWidth) return;
+  const height = pages.clientHeight;
+  if (reader.hidden || !fitLabels[zoomMode] || (width === frameWidth && height === frameHeight)) return;
   frameWidth = width;
+  frameHeight = height;
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => drawPages(), 100);
 }).observe(pages);

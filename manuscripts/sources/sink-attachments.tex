@@ -1,5 +1,12 @@
 \documentclass[11pt]{amsart}
 \usepackage[letterpaper,margin=0.9in]{geometry}
+
+% Align the first title with the text margin and give wrapped lines room.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+\makeatother
 \usepackage{amssymb,mathtools}
 \usepackage[hidelinks]{hyperref}
 \newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
@@ -7,7 +14,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\im}{\operatorname{Im}}
-\title{\LARGE\bfseries Cycle attachments and real zeros of\\[0.35em] acyclic sink polynomials}
+\title{\LARGE\bfseries Cycle attachments and real zeros of\\ acyclic sink polynomials}
 \author{Jacob Budnitz}
 \date{December 4, 2026}
 
@@ -111,7 +118,6 @@ Every real-rooted polynomial $f$ satisfies $(f')^2-ff''\ge0$ on the real line, s
 \]
 If $c\equiv4\bmod 8$, the second derivative is negative. Its magnitude exceeds $8\epsilon/9$ because $(de+4c+8)2^{c/2}>32$ for $d,e\ge4$. This violates the inequality and proves Theorem~\ref{negative}.
 
-\newpage
 \subsection*{Verification}
 The Lean declaration \texttt{SinkTwoSites.two\_site\_obstruction} verifies Theorem~\ref{negative} from the normalized matching expression, for all arc lengths $8i+4$, $8j+8$ with $i,j\ge0$. It checks the path recurrences, the derivative inequality for polynomials splitting over the reals, and its strict violation. Equation~\eqref{source} and the graph decomposition are the combinatorial inputs. Theorem~\ref{positive} is a written proof.
 

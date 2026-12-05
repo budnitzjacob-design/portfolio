@@ -1,13 +1,20 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[letterpaper,margin=0.9in]{geometry}
+
+% Align the first title with the text margin and give wrapped lines room.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+\makeatother
 \usepackage{amssymb}
-\usepackage[hidelinks,pdftitle={A counterexample to sharpness in\\[0.35em] polluted grid bootstrap percolation}]{hyperref}
+\usepackage[hidelinks,pdftitle={A counterexample to sharpness in polluted grid bootstrap percolation}]{hyperref}
 \newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
 \theoremstyle{archivecolon}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\grid}{P_m\mathbin\square P_n}
-\title[Polluted grid bootstrap percolation]{\LARGE\bfseries A counterexample to sharpness in polluted grid bootstrap percolation}
+\title[Polluted grid bootstrap percolation]{\LARGE\bfseries A counterexample to sharpness in\\ polluted grid bootstrap percolation}
 \date{December 4, 2026}
 \keywords{Bootstrap percolation, Cartesian grid, percolating set, blocked sites}
 

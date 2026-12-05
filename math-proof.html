@@ -6,7 +6,7 @@
 <title>Mathematics — Jacob Budnitz</title>
 <meta content="A record of mathematical proofs by Jacob Budnitz, with manuscripts and verification files." name="description"/>
 <link href="https://jacobbudnitz.com/math-proof.html" rel="canonical"/><link href="images/favicon.ico" rel="icon"/>
-<link href="css/math-proof.css?v=studio-3" rel="stylesheet"/>
+<link href="css/math-proof.css?v=layout-4" rel="stylesheet"/>
 </head>
 <body>
 <main class="desktop">
@@ -70,9 +70,10 @@
 <div class="zoom-controls">
 <span id="zoom-label">Zoom</span>
 <div class="xp-combo">
-<button aria-controls="zoom-options" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="zoom-label zoom-preset-value" id="zoom-preset" type="button"><span id="zoom-preset-value">Fit width</span><span aria-hidden="true" class="combo-arrow"></span></button>
+<button aria-controls="zoom-options" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="zoom-label zoom-preset-value" id="zoom-preset" type="button"><span id="zoom-preset-value">Fit page</span><span aria-hidden="true" class="combo-arrow"></span></button>
 <div aria-label="Zoom preset" hidden="" id="zoom-options" role="listbox">
-<button aria-selected="true" data-zoom="fit" role="option" type="button">Fit width</button>
+<button aria-selected="true" data-zoom="fit-page" role="option" type="button">Fit page</button>
+<button aria-selected="false" data-zoom="fit-width" role="option" type="button">Fit width</button>
 <button aria-selected="false" data-zoom="20" role="option" type="button">20%</button>
 <button aria-selected="false" data-zoom="50" role="option" type="button">50%</button>
 <button aria-selected="false" data-zoom="75" role="option" type="button">75%</button>
@@ -97,5 +98,6 @@
 </div>
 </main>
 <dialog aria-label="Enlarged mathematical visual" id="visual-dialog"><div class="visual-dialog-title"><strong id="visual-dialog-title">Visual</strong><button aria-label="Close enlarged visual" id="visual-close" type="button">✕</button></div><div id="visual-dialog-body"></div></dialog>
-<script defer="" src="math-proof.js?v=studio-3"></script>
+<script defer="" src="math-proof.js?v=layout-4"></script>
+<script defer="" src="math-proof-cursor.js?v=layout-4"></script>
 </body></html>

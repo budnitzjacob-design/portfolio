@@ -1,8 +1,15 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[letterpaper,margin=0.9in]{geometry}
+
+% Align the first title with the text margin and give wrapped lines room.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+\makeatother
 \usepackage{amssymb}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={A three-degree separation of domination\\[0.35em] polynomial modes under leaf deletion},
+\hypersetup{pdftitle={A three-degree separation of domination polynomial modes under leaf deletion},
   pdfauthor={Jacob Budnitz}}
 \newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
 \theoremstyle{archivecolon}
@@ -12,7 +19,7 @@
 \newcommand{\Dom}{\mathcal D}
 \newcommand{\mean}{\mu}
 \newcommand{\eps}{\varepsilon}
-\title[Domination polynomial modes under leaf deletion]{\LARGE\bfseries A three-degree separation of domination polynomial modes under leaf deletion}
+\title[Domination polynomial modes under leaf deletion]{\LARGE\bfseries A three-degree separation of domination\\ polynomial modes under leaf deletion}
 \author{Jacob Budnitz}
 \date{December 4, 2026}
 
@@ -254,6 +261,8 @@ A separate AI reading of the manuscript provided an additional check.
 As of this version, the exposition and the literature assessment have
 received no independent human expert review.
 
+% Keep the reproducibility note with the references on the final page.
+\newpage
 \paragraph{Reproducibility.} The archive \texttt{leaf-modes-artifact-v1.zip} (version 1.0.0) contains the
 Lean modules, a pinned dependency manifest, an axiom check, and the Python
 scripts for the finite computations. The Lean build checks the fixed

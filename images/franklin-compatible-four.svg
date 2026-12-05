@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 306" role="img" aria-labelledby="title desc">
+<title id="title">The Franklin graph with four compatible edges</title>
+<desc id="desc">A twelve-vertex cycle with six chords. Four thick purple edges mark a compatible set. All other edges are thinner. Crossings are not vertices.</desc>
+<rect width="306" height="306" fill="#fff"/>
+<g stroke-linecap="round">
+<line x1="153.00" y1="30.00" x2="214.50" y2="259.52" stroke="#65798c" stroke-width="2"/>
+<line x1="214.50" y1="46.48" x2="259.52" y2="91.50" stroke="#65798c" stroke-width="2"/>
+<line x1="214.50" y1="46.48" x2="46.48" y2="214.50" stroke="#65798c" stroke-width="2"/>
+<line x1="259.52" y1="91.50" x2="276.00" y2="153.00" stroke="#65798c" stroke-width="2"/>
+<line x1="259.52" y1="91.50" x2="91.50" y2="259.52" stroke="#65798c" stroke-width="2"/>
+<line x1="276.00" y1="153.00" x2="46.48" y2="91.50" stroke="#65798c" stroke-width="2"/>
+<line x1="259.52" y1="214.50" x2="214.50" y2="259.52" stroke="#65798c" stroke-width="2"/>
+<line x1="214.50" y1="259.52" x2="153.00" y2="276.00" stroke="#65798c" stroke-width="2"/>
+<line x1="153.00" y1="276.00" x2="91.50" y2="259.52" stroke="#65798c" stroke-width="2"/>
+<line x1="153.00" y1="276.00" x2="91.50" y2="46.48" stroke="#65798c" stroke-width="2"/>
+<line x1="91.50" y1="259.52" x2="46.48" y2="214.50" stroke="#65798c" stroke-width="2"/>
+<line x1="46.48" y1="214.50" x2="30.00" y2="153.00" stroke="#65798c" stroke-width="2"/>
+<line x1="30.00" y1="153.00" x2="46.48" y2="91.50" stroke="#65798c" stroke-width="2"/>
+<line x1="46.48" y1="91.50" x2="91.50" y2="46.48" stroke="#65798c" stroke-width="2"/>
+<line x1="153.00" y1="30.00" x2="214.50" y2="46.48" stroke="#6e2a83" stroke-width="5"/>
+<line x1="153.00" y1="30.00" x2="91.50" y2="46.48" stroke="#6e2a83" stroke-width="5"/>
+<line x1="276.00" y1="153.00" x2="259.52" y2="214.50" stroke="#6e2a83" stroke-width="5"/>
+<line x1="259.52" y1="214.50" x2="30.00" y2="153.00" stroke="#6e2a83" stroke-width="5"/>
+</g><g fill="#23384e">
+<circle cx="153.00" cy="30.00" r="4.25"/>
+<circle cx="214.50" cy="46.48" r="4.25"/>
+<circle cx="259.52" cy="91.50" r="4.25"/>
+<circle cx="276.00" cy="153.00" r="4.25"/>
+<circle cx="259.52" cy="214.50" r="4.25"/>
+<circle cx="214.50" cy="259.52" r="4.25"/>
+<circle cx="153.00" cy="276.00" r="4.25"/>
+<circle cx="91.50" cy="259.52" r="4.25"/>
+<circle cx="46.48" cy="214.50" r="4.25"/>
+<circle cx="30.00" cy="153.00" r="4.25"/>
+<circle cx="46.48" cy="91.50" r="4.25"/>
+<circle cx="91.50" cy="46.48" r="4.25"/>
+</g></svg>

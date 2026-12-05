@@ -77,7 +77,7 @@
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Graph coloring</span></summary>
 <a href="#injective-edge-lists"><span><span class="proof-title">A double star with no injective coloring from two-element lists</span><small class="novelty-note">The double star answers the list-coloring question by combining a published conflict-graph description with the classical list obstruction on six vertices. An earlier explicit application may exist.</small><small class="record-status">Research note</small></span></a>
-<a href="#injective-edge-five"><span><span class="proof-title">Five injective edge colors for subcubic bipartite graphs<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">A published six-color bound guarantees four edges can share a color among 19 marked edges. This proof brings 19 down to 13 for connected hosts, and the cube shows 12 can fail. Priority for the 13-edge guarantee is open. The conjecture about coloring the whole graph remains open.</small><small class="record-status">Partial results</small></span></a>
+<a href="#injective-edge-five"><span><span class="proof-title">Five injective edge colors for subcubic bipartite graphs</span><small class="novelty-note">In connected hosts, thirteen marks guarantee four compatible edges and nineteen guarantee five. Both thresholds are sharp. The conjecture about coloring the whole graph remains open.</small><small class="record-status">Partial results</small></span></a>
 </details>
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Graph distances</span></summary>
@@ -381,7 +381,7 @@
 <p>The Franklin graph gives a limit on extending these guarantees to five compatible edges. An independent check of all 8,568 five-edge subsets found zero compatible sets, even with all eighteen edges marked. It found 42 compatible four-sets. <a href="https://perso.limos.fr/ffoucaud/Publications/Papers/C17_ExactDistanceCliques_LAGOS2021.pdf#page=6">Published Franklin graph, Figure 1</a></p>
 <h3>Twenty-one marked edges guarantee five compatible edges</h3>
 <div class="status">Sharp corollary of the marked-edge bounds</div>
-<p>In every finite simple bipartite graph of maximum degree at most three, any twenty-one marked edges contain five that can share one injective color. The published six-color theorem gives five among twenty-five marks. Four disjoint copies of the five distinguished edges in Figure 1 show that twenty marks can fail. For connected hosts, twenty marks suffice and eighteen can fail on the Franklin graph. Nineteen is the remaining threshold question.</p>
+<p>In every finite simple bipartite graph of maximum degree at most three, any twenty-one marked edges contain five that can share one injective color. The published six-color theorem gives five among twenty-five marks. Four disjoint copies of the five distinguished edges in Figure 1 show that twenty marks can fail. For connected hosts, the sharp threshold is nineteen, as shown below.</p>
 <details>
 <summary>Proof of the twenty-one-mark guarantee</summary>
 <p>In a connected host with twenty-one marks and no compatible five, each marked edge must conflict with at least eight other marks. Otherwise thirteen of the other marks would be compatible with it, and the connected thirteen-mark theorem would supply four among those. There are at most eight conflicts per edge, from two choices of middle edge at each endpoint and two continuations. Thus all eight extensions exist, end at distinct edges, and lead to marks. The endpoints and their neighbors have degree three. A four-cycle through a mark would repeat the opposite edge.</p>
@@ -390,9 +390,19 @@
 </details>
 <p>A separate census check confirmed a compatible set of size at least six in each of the thirteen cubic bipartite graphs of order fourteen. The proof uses the earlier marked-edge theorems. Priority remains unresolved, and the whole-host five-color conjecture remains open.</p>
 <div class="links"><a href="https://arxiv.org/pdf/1907.09838v2#page=6">Published six-color theorem and Figure 1</a> · <a href="manuscripts/sources/twenty-one-mark-proof.zip">Written proof and census replay</a></div>
-<h3>Twenty marks suffice in a connected host</h3>
+<h3>Nineteen marked edges are sharp in connected hosts</h3>
+<div class="status">Computer-assisted partial result</div>
+<p>In any finite simple connected bipartite graph of maximum degree at most three, any nineteen marked edges contain five that can share one injective color. The Franklin graph has eighteen edges and its largest compatible sets have size four. For arbitrary hosts, twenty-one remains sharp.</p>
+<figure>
+<img src="images/franklin-compatible-four.svg" width="196" height="196" style="max-width:100%;height:auto" alt="The Franklin graph shown as a twelve-vertex cycle with six chords. Four thicker purple edges form a compatible set. Crossings are not vertices.">
+<figcaption>All eighteen edges of the Franklin graph are marked. The four thicker edges can share a color. Every five contain a conflict.</figcaption>
+</figure>
+<p>The proof reduces any counterexample to a connected cubic bipartite graph on 14, 16, 18, 20 or 22 vertices. Nine smaller graphs in the 5,044-object census have too few edges for nineteen marks. All 5,035 eligible graphs have integer covers by compatible sets, certified independently by direct three-edge walks. The largest ratio of cover classes to the minimum edge multiplicity was 14/3, strictly below 19/4. If a set of nineteen marks contained no compatible five, counting its appearances in the classes would require a ratio of at least 19/4.</p>
+<p>The claim-specific literature review found no earlier implication of this threshold for arbitrary markings of connected hosts. Priority remains unresolved. The five-color conjecture for the whole host remains open.</p>
+<div class="links"><a href="https://perso.limos.fr/ffoucaud/Publications/Papers/C17_ExactDistanceCliques_LAGOS2021.pdf#page=6">Published Franklin graph, Figure 1</a> · <a href="https://houseofgraphs.org/meta-directory/cubic">House of Graphs census</a> · <a href="manuscripts/sources/connected-nineteen-mark-verification.zip">Proof, certificates and replay files</a></div>
+<h3>Earlier connected twenty-mark proof</h3>
 <div class="status">Connected corollary</div>
-<p>In every finite simple connected bipartite graph of maximum degree at most three, any twenty marked edges contain five that can share one injective color. Franklin’s eighteen-edge example leaves nineteen as the only unsettled connected threshold.</p>
+<p>In every finite simple connected bipartite graph of maximum degree at most three, any twenty marked edges contain five that can share one injective color. The sharp nineteen-mark theorem above strengthens this earlier bound.</p>
 <details>
 <summary>Proof of the connected twenty-mark guarantee</summary>
 <p>Without a compatible five, every mark conflicts with at least seven other marks, since thirteen compatible neighbors would contain a compatible four by the connected thirteen-mark theorem. At most one of the eight possible path extensions from each mark can be missing, unmarked, or a duplicate.</p>
@@ -402,8 +412,9 @@
 </details>
 <p>The proof uses the earlier thirteen-mark theorem. The same argument restricts any nonempty marking with at least seven conflicts per mark and no compatible five to six cubic bipartite hosts on eight or twelve vertices. The separate census check found that only the Franklin graph satisfies both conditions, with all eighteen edges marked. Priority remains unresolved.</p>
 <div class="links"><a href="manuscripts/sources/connected-twenty-mark-proof.zip">Written proof and Franklin classification replay</a></div>
-<h3>Catalogue check through order 18</h3>
-<p>All 209 connected cubic bipartite graphs through order 18 in House of Graphs have independently checked five-color certificates, including all 149 graphs at order 18. The 60 earlier graphs through order 16 matched up to isomorphism. On all 207 catalogue graphs with at least fifteen edges, an exact SAT check ruled out any selection of fifteen marks with no compatible four. The two smaller graphs have fewer than fifteen edges. The check had no timeouts.</p>
+<h3>Whole-graph catalogue checks through order 22</h3>
+<p>All 5,044 connected cubic bipartite graphs through order 22 in the House of Graphs census have explicit injective five-colorings. This includes 703 graphs on twenty vertices and 4,132 on twenty-two vertices. These are whole-graph color assignments. The nineteen-mark proof uses separate integer covers.</p>
+<p>The earlier check through order eighteen verified colorings of all 209 graphs and matched the sixty earlier objects through order sixteen. It also ruled out a fifteen-mark obstruction to a compatible four in all 207 eligible graphs. The two smaller graphs had fewer than fifteen edges.</p>
 <div class="links"><a href="https://houseofgraphs.org/meta-directory/cubic">House of Graphs cubic catalogue</a> · <a href="manuscripts/sources/cubic-catalogue-verification.zip">Catalogue inputs, coloring certificates and SAT replay</a></div>
 </section>
 <section class="proof" id="edge-wiener-dumbbells" tabindex="-1">

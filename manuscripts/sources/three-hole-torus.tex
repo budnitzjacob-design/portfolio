@@ -1,0 +1,99 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+
+% Align the first title with the text margin and give wrapped lines room.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+\makeatother
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Shared reading-edition format for future manuscripts.
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{2\baselineskip}{\baselineskip}{\large\bfseries}}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\abovedisplayskip}{1.2\baselineskip}
+\setlength{\belowdisplayskip}{1.2\baselineskip}
+\setlength{\abovedisplayshortskip}{1.1\baselineskip}
+\setlength{\belowdisplayshortskip}{1.1\baselineskip}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+
+\title[Three holes in a triangular torus]{\LARGE\bfseries Three holes in a triangular torus}
+\hypersetup{pdftitle={Three holes in a triangular torus}}
+\date{December 5, 2026}
+\begin{document}
+\begin{abstract}
+Delete three vertices from $C_3\square C_b$ and run two-neighbor bootstrap percolation. The smallest seed minimum over hole placements is $\lfloor b/2\rfloor+1$ and the largest is $\lceil b/2\rceil+1$. An extra seed is therefore possible precisely at odd lengths. The proof reduces the upper bound to four finite cases by inserting two intact triangle columns at a cost of one seed.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{-3.5\baselineskip}
+
+\section{Three deletions}
+Write $m(G)$ for the minimum size of a set that activates $G$ when each vertex becomes permanently active on seeing two active neighbors. Bre\v{s}ar, Hed\v{z}et and Henning \cite[\S4]{bhh} ask for the extrema of $m$ over placements of $k$ deleted vertices on $C_a\square C_b$. One and two holes preserve the intact value for every placement \cite{bhh,two}. Three can increase it: removing the diagonal of $C_3\square C_3$ leaves a six-cycle. At threshold two a cycle needs a vertex cover, so its minimum is three, compared with two on the intact torus.
+
+\begin{theorem}
+For $T_b=C_3\square C_b$ and $b\ge3$,
+\[
+ \min_{|D|=3}m(T_b-D)=\lfloor b/2\rfloor+1,\qquad
+ \max_{|D|=3}m(T_b-D)=\lceil b/2\rceil+1.
+\]
+\end{theorem}
+
+The best placement preserves the intact minimum on every $C_a\square C_b$ with $a,b\ge3$. Each hole has at least two surviving neighbors, so any successful seeds also fill the intact torus. For equality, put all holes on one row. Omit that row and one column. The remaining rectangle fills from $\lceil(a+b-2)/2\rceil$ seeds \cite{two}. Each surviving site of the omitted cross, apart from the intersection, sees two rectangle neighbors. The intersection, if present, then sees both vertical neighbors. This attains the intact bound \cite{flocchini}.
+
+\section{Inserting two triangle columns}
+Each column is a triangle with colors $0,1,2$. Matching edges join equal colors in consecutive columns.
+\begin{lemma}
+Insert two intact triangle columns between consecutive old columns $L,R$, keeping all three holes in the old columns. Any percolating set on the old graph extends to one on the enlarged graph by adding one seed.
+\end{lemma}
+\begin{proof}
+In an old activation order with seeds first, let $x$ be the color of the first active boundary vertex, say in $L$. Insert columns $A,B$ in the order $L,A,B,R$ and seed color $x$ in $B$. The first boundary activation uses no replaced edge. Color $x$ in $A$ then sees its two matching neighbors.
+
+At least three old boundary vertices survive. Until a second color $y$ activates there, every crossing needed uses $x$, now available on both sides. The adjacent new column then activates its $y$ from the boundary $y$ and its own $x$, and fills. The other new column fills from its $x$ and a full neighbor. Replay the remaining old steps.
+\end{proof}
+
+Let $M_b$ be the maximum over placements. For $b\ge7$, at most three columns meet holes, so two consecutive columns are intact. Remove those two columns and join their old neighbors by matching edges. The lemma gives $M_b\le M_{b-2}+1$.
+
+For the base cases, fix one hole at $(0,0)$ by translation. For every pair of other holes the \href{https://jacobbudnitz.com/manuscripts/sources/three_holes_check.py}{checker} tests seed sets by increasing size from the intact bound, adding all vertices with two active neighbors until stable. The table counts placements by the first size that fills the survivors.
+\begin{center}
+\begin{tabular}{c|rrr}
+$b$ & minimum 2 & minimum 3 & minimum 4\\ \hline
+3 & 14 & 14 & 0\\
+4 & 0 & 55 & 0\\
+5 & 0 & 73 & 18\\
+6 & 0 & 0 & 136
+\end{tabular}
+\end{center}
+Thus $M_b\le\lceil b/2\rceil+1$ for all $b$. At even lengths this equals the intact lower bound.
+
+\medskip\noindent\textbf{Odd lengths.}
+For $b=2s+1$, remove colors $0,1$ in column $0$ and color $2$ in column $1$. No matching edge remains between these columns. In the resulting linear sequence of columns $1,2,\ldots,2s,0$, the singleton at one end must be seeded. The two vertices at the other end also need a seed among them: each has only one neighbor outside the pair. Two consecutive empty interior columns cannot acquire a first active vertex, since each of their vertices has at most one neighbor outside the two columns.
+
+Suppose there were at most $s+1$ seeds. After seeding the ends, at most $s-1$ seeds remain for the $2s-1$ interior columns. Avoiding consecutive empty columns forces the unique occupancy pattern empty, singleton, empty, singleton, $\ldots$, empty. Indeed $s-1$ occupied columns separate at most $s$ empty runs of length one, and equality is necessary throughout. The ends are also singletons in the initial set.
+
+Enlarge this set by putting one vertex in each empty column whose two flanking seeds have the same color, using that common color. The resulting set is stable. A still-empty column is flanked by different colors and no vertex sees two active neighbors. In a nonempty column, adjacent columns are empty or agree with its active color, so no second color can activate. This proves $M_{2s+1}\ge s+2$, as required.
+
+The general worst-placement problem remains open. A December 2026 search found no earlier three-hole parity formula. Priority and external review of this AI-assisted note remain open.
+
+\begin{thebibliography}{9}
+\bibitem{bhh} B. Bre\v{s}ar, J. Hed\v{z}et and M. A. Henning, On polluted bootstrap percolation in Cartesian grids, \emph{Australas. J. Combin.} \textbf{96} (2026), 27--37.
+\bibitem{two} \emph{Two blocked vertices on a toroidal grid}, \href{https://jacobbudnitz.com/manuscripts/torus-two-holes.pdf}{online research note}, December 2026.
+\bibitem{flocchini} P. Flocchini, E. Lodi, F. Luccio, L. Pagli and N. Santoro, Dynamic monopolies in tori, \emph{Discrete Appl. Math.} \textbf{137} (2004), 197--212.
+\end{thebibliography}
+\end{document}

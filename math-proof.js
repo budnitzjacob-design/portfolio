@@ -24,12 +24,6 @@ for (const [key, title] of [['manuscripts', 'Manuscripts'], ['progress', 'In pro
   heading.className = 'folder-heading';
   heading.innerHTML = `<span aria-hidden="true" class="pixel ${key === 'manuscripts' ? 'folder-icon' : 'work-icon'}"></span><span>${title}</span><span class="item-count"></span>`;
   folder.append(heading);
-  if (key === 'manuscripts') {
-    const actions = document.createElement('div');
-    actions.className = 'folder-actions';
-    actions.append($('.compact-index .index-filters').cloneNode(true));
-    folder.append(actions);
-  }
   folders[key] = folder;
 }
 for (const original of subjectGroups) {
@@ -47,7 +41,8 @@ for (const original of subjectGroups) {
     folder.append(subject);
   }
 }
-menu.replaceChildren(folders.manuscripts, folders.progress);
+const desktopFilters = $('.compact-index .index-filters').cloneNode(true);
+menu.replaceChildren(desktopFilters, folders.manuscripts, folders.progress);
 function updateIndexCounts() {
   for (const folder of Object.values(folders)) {
     let total = 0;

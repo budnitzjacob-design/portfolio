@@ -8,24 +8,21 @@
 \patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
 \makeatother
 \usepackage{amssymb}
-\usepackage[hidelinks,pdftitle={A counterexample to sharpness in polluted grid bootstrap percolation}]{hyperref}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Shared reading-edition format for future manuscripts.
 \newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
 \theoremstyle{archivecolon}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
-\newcommand{\grid}{P_m\mathbin\square P_n}
-\title[Polluted grid bootstrap percolation]{\LARGE\bfseries A counterexample to sharpness in\\ polluted grid bootstrap percolation}
-\date{December 4, 2026}
-\keywords{Bootstrap percolation, Cartesian grid, percolating set, blocked sites}
-
-% Website reading edition: typography only; mathematical content unchanged.
-\usepackage{fancyhdr}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
 \setcounter{secnumdepth}{0}
 \makeatletter
-\renewcommand\section{\@startsection{section}{1}{\z@}{2\baselineskip}{\baselineskip}{\large\bfseries}}
+% The following paragraph already contributes one baseline of vertical space.
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
 \makeatother
-
-
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{\baselineskip}
 \setlength{\abovedisplayskip}{1.2\baselineskip}
@@ -36,62 +33,72 @@
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0pt}
 \pagestyle{fancy}
+\raggedbottom
 
+\hypersetup{pdftitle={A counterexample to sharpness in polluted grid bootstrap percolation},pdfauthor={Jacob Budnitz}}
+\title[Polluted grid bootstrap percolation]{\LARGE\bfseries A counterexample to sharpness in\\ polluted grid bootstrap percolation}
+\date{Revised December 5, 2026}
+\keywords{Bootstrap percolation, Cartesian grid, percolating set, blocked sites}
+\author{Jacob Budnitz}
 \begin{document}
 \begin{abstract}
-How much can blocking $k$ sites in a rectangular grid increase the minimum size of a percolating set? Bre\v{s}ar, Hed\v{z}et and Henning asked whether their lower bound for the worst placement of the blocked sites is exact. We exhibit a $7\times7$ grid with eight blocked sites for which the proposed formula gives $15$, whereas exactly $16$ seeds are necessary and sufficient. Four forced seeds lie in an isolated star. An edge count gives the other twelve, and a table of activation times certifies attainment. The counterexample is also verified in Lean.
+Bre\v{s}ar, Hed\v{z}et and Henning asked whether their lower bound for the worst placement of blocked sites in a rectangular grid is always exact. For eight blocked sites in a $7\times7$ grid the bound is $15$. We give a placement requiring exactly $16$ seeds. Four leaves force four seeds, and an edge count forces twelve more. A seed set symmetric about both midlines attains the minimum in three rounds.
 \end{abstract}
 \maketitle
 \thispagestyle{fancy}
+\setlength{\abovedisplayskip}{1.2\baselineskip}
+\setlength{\belowdisplayskip}{1.2\baselineskip}
+\setlength{\abovedisplayshortskip}{1.1\baselineskip}
+\setlength{\belowdisplayshortskip}{1.1\baselineskip}
 \vspace{-3.5\baselineskip}
-
 \section{The sharpness question}
-Let $G=\grid$ be the Cartesian product of paths on $m$ and $n$ vertices. Two sites are neighbors if they differ by one in one coordinate and agree in the other. Block a set $A$ of sites by deleting its vertices and incident edges. In the remaining graph $H=G-A$, start with a set of active vertices, called \emph{seeds}. In each round every vertex with at least two active neighbors becomes active, and active vertices stay active. A seed set \emph{percolates} if eventually every vertex of $H$ is active. Write $b(H)$ for the minimum size of such a set.
+Let $G=P_m\square P_n$ be a rectangular grid, with adjacency by a shared side. Delete a set $A$ of blocked sites and start with a set of active sites, called seeds, in $H=G-A$. In each round, every site with at least two neighbors active in the preceding round becomes active. Active sites remain active. Write $b(H)$ for the least number of seeds that eventually activate every site of $H$.
 
-\par\noindent\textbf{Problem.}
-For $2\le n\le m$ and $1\le k\le\lceil(m-2)(n-2)/2\rceil$, Bre\v{s}ar, Hed\v{z}et and Henning~\cite[Theorem~3.7]{bhh} prove that
-\begin{equation}\label{eq:bound}
-  \max_{\substack{A\subseteq V(G)\\ |A|=k}} b(G-A)
-  \;\ge\; \left\lceil\frac{m+n}{2}\right\rceil+k .
-\end{equation}
-They ask whether equality always holds~\cite[\S4, p.~36]{bhh}. Our goal is to decide this sharpness question. Since the left-hand side is a maximum, one placement whose minimum seed count exceeds the right-hand side suffices to disprove equality.
+Bre\v{s}ar, Hed\v{z}et and Henning~\cite[Theorem~3.7]{bhh} proved that for $2\le n\le m$ and $1\le k\le\lceil(m-2)(n-2)/2\rceil$,
+\[
+ \max_{|A|=k} b(G-A)\;\ge\;\left\lceil\frac{m+n}{2}\right\rceil+k .
+\]
+They asked whether equality always holds~\cite[\S4, p.~36]{bhh}. For $m=n=7$ and $k=8$, the right-hand side is $15$, and $8\le\lceil25/2\rceil=13$. Thus a single placement for which every choice of $15$ seeds fails answers their question.
 
-\begin{theorem}\label{thm:main}
-In $P_7\mathbin\square P_7$, let $A$ consist of the eight sites at Manhattan distance two from the center. Then $b(G-A)=16$. In particular, inequality~\eqref{eq:bound} can be strict.
+\begin{theorem}
+In the $7\times7$ grid, block the eight sites at Manhattan distance two from the center. The remaining graph has minimum percolating set size $16$. A set of this size fills the graph in three synchronous rounds.
 \end{theorem}
 
-\section{Counting seeds component by component}
-\begin{lemma}\label{lem:count}
-If a graph with $v$ vertices and $e$ edges percolates from $s$ seeds under the two-neighbor rule, then $2(v-s)\le e$.
-\end{lemma}
+\section{The proof}
 \begin{proof}
-For each nonseed choose two edges joining it to vertices active in strictly earlier rounds. An edge can be chosen only by its later endpoint. The $v-s$ nonseeds therefore choose $2(v-s)$ distinct edges.
-\end{proof}
+\emph{Necessity.}
+The center and its four neighbors form an isolated star: every other neighbor of each leaf is blocked. A leaf can acquire at most one active neighbor, so all four leaves must be seeds.
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
-Use coordinates $0,\ldots,6$ in each direction, so the center is $(3,3)$. The eight sites of $A$ are pairwise nonadjacent interior vertices. Their deletion removes $32$ of the grid's $84$ edges, leaving $41$ vertices and $52$ edges. The center and its four neighbors form a component isomorphic to $K_{1,4}$, since every other neighbor of each leaf lies in $A$. Each leaf has degree one and must be a seed. The subgraph exterior to the star has $36$ vertices and $48$ edges. It receives no activation from the star, so Lemma~\ref{lem:count} requires at least $36-48/2=12$ exterior seeds. Thus $b(G-A)\ge 4+12=16$.
+The full grid has $84$ edges. Each blocked site is an interior vertex of degree four, and no two blocked sites are adjacent. Their deletion therefore removes $32$ distinct edges. Removing the five vertices and four edges of the star leaves an exterior graph with $36$ vertices and $48$ edges.
 
-For the reverse inequality, seed the sixteen sites labeled $0$ in Table~\ref{tab:times}. Each site labeled $t>0$ has at least two orthogonal neighbors with smaller labels. Induction on $t$ shows that each such site is active by round $t$. The largest label is six, so these seeds percolate.
-\begin{table}[h]
-\caption{An activation certificate for the $7\times7$ grid. A cross denotes a blocked site. The sixteen zeros mark the initial seeds.}\label{tab:times}
-\medskip
+If $s$ exterior seeds fill the graph, each of the $36-s$ exterior nonseeds can choose two edges to earlier active neighbors. Only the later endpoint can choose an edge, so $2(36-s)\le48$. We need $s\ge12$ exterior seeds and four leaves, hence at least $16$ seeds in all.
+
+\emph{Attainment.}
+Number the rows from top to bottom and the columns from left to right, starting at $1$. Seed the four leaves and the midpoint of each of the four sides. In the upper-left corner seed $(1,2)$ and $(3,2)$, and reflect this pair across the horizontal and vertical midlines to obtain a pair in each corner. These three groups contribute $4+4+8=16$ distinct seeds.
+
+Reflection preserves the seeds, blocked sites and update rule. On the two midlines only the center needs to activate, and it does so in round one. It remains to check one corner. Figure~\ref{fig:corner} gives the activation times in the upper-left corner.
+
+\begin{figure}[ht]
 \centering
-$\begin{array}{rrrrrrr}
-3&2&1&0&1&2&3\\
-2&1&0&\times&0&1&2\\
-1&0&\times&0&\times&0&1\\
-0&\times&0&1&0&\times&0\\
-5&6&\times&0&\times&2&1\\
-4&3&0&\times&2&1&0\\
-0&2&1&0&1&0&1
-\end{array}$
-\end{table}
+$\begin{array}{c|ccc}
+ &1&2&3\\ \hline
+1&3&0&1\\
+2&2&1&2\\
+3&1&0&\times
+\end{array}
+$
+\caption{Activation rounds in the upper-left corner. Zeros mark seeds and the cross marks a blocked site.}
+\label{fig:corner}
+\end{figure}
 
-Finally, $k=8$ lies in the stated range because $\lceil 25/2\rceil=13$. The right-hand side of~\eqref{eq:bound} is $7+8=15$, while its left-hand side is at least $16$.
+In round one, $(1,3)$ and $(3,1)$ each see a side midpoint and a corner-region seed, while $(2,2)$ sees the two seeds of the pair. In round two, $(2,1)$ and $(2,3)$ each see two sites activated in round one. The corner $(1,1)$ now sees $(1,2)$ and $(2,1)$ and turns on in round three. Reflection gives the same sequence in the other corners, completing the proof.
 \end{proof}
 
-\paragraph{Extent of the result.}
-The value $16$ is exact for the displayed placement. Determining the maximum over all eight-site placements on the same board remains a separate problem. The accompanying Lean declaration \texttt{Polluted.exact\_counterexample} verifies the lower bound, attainment under the synchronous update rule, and the failure of the proposed universal upper bound. Priority for this counterexample remains unresolved.
+\section*{Scope and verification}
+The worst placement requires at least $16$ seeds. Its exact minimum and the fastest filling time for an optimal seed set on the displayed board remain separate questions. Lean verifies the lower bound and the symmetric construction in \texttt{Polluted.three\_round\_witness}. The active counts are $16,29,37,41$. Priority for the counterexample remains unresolved.
+
+\section*{Contributions and use of artificial intelligence}
+Jacob Budnitz directed the project and found the symmetric three-round seed placement. OpenAI Codex assisted with the mathematical argument and the literature check, built the simulator, formalized the symmetric construction in Lean and checked its activation rounds, and drafted and revised the manuscript under Budnitz's direction.
 
 \begin{thebibliography}{9}
 \bibitem{bhh} B. Bre\v{s}ar, J. Hed\v{z}et and M. A. Henning,

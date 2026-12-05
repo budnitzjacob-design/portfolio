@@ -404,7 +404,7 @@ expand.addEventListener('click', () => {
   expand.title = large ? 'Restore workspace size' : 'Maximize workspace';
   expand.setAttribute('aria-label', expand.title);
 });
-const times = ['3210123','210x012','10x0x01','0x010x0','56x0x21','430x210','0210101'];
+const times = ['3010103', '212x212', '10x0x01', '0x010x0', '10x0x01', '212x212', '3010103'];
 let round = 0;
 function drawGrid() {
   const grid = $('#grid');
@@ -425,9 +425,9 @@ function drawGrid() {
   }));
   $('#round').textContent = 'Round ' + round + ' · ' + active + '/41 active';
   grid.setAttribute('aria-label', $('#round').textContent + ', eight blocked sites');
-  $('#step').textContent = round === 6 ? 'Reset grid' : 'Next round';
+  $('#step').textContent = round === 3 ? 'Reset grid' : 'Next round';
 }
-$('#step').addEventListener('click', () => { round = (round + 1) % 7; drawGrid(); });
+$('#step').addEventListener('click', () => { round = (round + 1) % 4; drawGrid(); });
 const endpointVisual = $('#endpoint-visual');
 function updateEndpoints() {
   const left = endpointVisual.querySelector('[data-end="left"][aria-pressed="true"]').dataset.choice;

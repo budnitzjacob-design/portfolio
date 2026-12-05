@@ -276,9 +276,11 @@ footer a { flex: none; }
 /* XP control reference: flat recessed track, outlined pointer, numeric entry. */
 #zoom-slider { width: clamp(110px, 13vw, 170px); height: 24px; }
 #zoom-slider::-webkit-slider-runnable-track { height: 6px; border: 1px solid #50544e; border-radius: 1px; background: #f3f3eb; box-shadow: inset 1px 1px #a2a59c, 0 1px #fff; }
-#zoom-slider::-webkit-slider-thumb { width: 20px; height: 21px; margin-top: -9px; border: 0; border-radius: 0; background: url("../images/xp-slider-thumb.svg") center/20px 21px no-repeat; box-shadow: none; }
+#zoom-slider::-webkit-slider-thumb { width: 12px; height: 20px; margin-top: -9px; border: 1px solid #4f80b5; border-radius: 2px 2px 5px 5px; background: linear-gradient(90deg,#edf8ff 0,#bddbf4 34%,#8dbfed 52%,#c6e6ff 100%); box-shadow: inset 1px 1px #fff, inset -1px -1px #5a94ca; }
 #zoom-slider::-moz-range-track { height: 6px; border: 1px solid #50544e; border-radius: 1px; background: #f3f3eb; box-shadow: inset 1px 1px #a2a59c, 0 1px #fff; }
-#zoom-slider::-moz-range-thumb { width: 20px; height: 21px; border: 0; border-radius: 0; background: url("../images/xp-slider-thumb.svg") center/20px 21px no-repeat; }
+#zoom-slider::-moz-range-thumb { width: 12px; height: 20px; border: 1px solid #4f80b5; border-radius: 2px 2px 5px 5px; background: linear-gradient(90deg,#edf8ff,#8dbfed 52%,#c6e6ff); }
+.novelty-star { flex: none; margin-left: auto; padding-left: 8px; color: #ffd43b; font: bold 22px/1 Georgia,serif; -webkit-text-stroke: 1px #8a5a00; text-shadow: 1px 1px #fff9bd, 2px 2px #715022; }
+.select-menu a[aria-current] .novelty-star { color: #ffe566; -webkit-text-stroke-color: #795000; text-shadow: 1px 1px #ffffff88, 2px 2px #183e78; }
 #zoom-number { width: 48px; height: 23px; padding: 1px 4px; border: 1px solid #7f9db9; border-radius: 0; background: #fff; box-shadow: inset 1px 1px #b6b6af, 1px 1px #fff; color: #171813; font: inherit; font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield; }
 #zoom-number::-webkit-inner-spin-button, #zoom-number::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .zoom-unit { margin-left: -4px; }

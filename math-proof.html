@@ -135,6 +135,7 @@
 </details>
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Mathematical linguistics</span></summary>
+<a href="#bpe-two-slot-cut"><span><span class="proof-title">When do full token merges become hard to optimize?</span><small class="novelty-note">One new spelling admits a linear-time algorithm. With two slots, optimizing full merges is already NP-hard and APX-complete, even on one presegmented unary string. The result holds at every larger fixed cap. The paper credits the earlier cut construction and one-slot algorithm. Priority for the fixed-cap classification is provisional.</small></span></a>
 <a href="#bpe-cap-forest"><span><span class="proof-title">Can the best partial merges be found for a fixed vocabulary budget?</span><small class="novelty-note">This gives an exact way to find the most space that token merges can save when the number of new spellings is fixed. The algorithm can choose which occurrences to merge. It finds the best saving without trying every possible sequence of choices, even when training must stop as soon as the last spelling is added. An earlier algorithm may exist.</small></span></a>
 <a href="#bpe-cap-graph"><span><span class="proof-title">How hard is it to choose new token spellings?</span><small class="novelty-note">Choosing a few new token spellings can already be hard, even when the text uses just one letter. In this example, deciding whether token merges save enough space is as hard as a known graph problem, with the number of new spellings as the budget. Each input row starts with at most three tokens. An earlier hardness proof may exist.</small></span></a>
 <a href="#bpe-vocabulary"><span><span class="proof-title">How many initial token types can make greedy compression fail?</span><small class="novelty-note">Xiaoyu He showed how badly greedy text compression can fall behind the best choice of merges. This paper asks how many starting token spellings it takes to make that happen. With k merges, about k to the three-quarters power suffice. He’s lower bound shows this growth rate is necessary. An earlier construction this economical may exist.</small></span></a>
@@ -422,6 +423,12 @@
 <img src="images/proof-visuals/hk-transfer.png?v=clear-labels" width="600" height="284" loading="lazy" alt="The segment from w_i minus e outside the ball to w_i inside crosses the boundary at u_i. A support line passes through u_i."/>
 <figcaption class="visual-caption">A schematic two-dimensional section shows one segment crossing the radius-r boundary at uᵢ = wᵢ − tᵢe with 0 &lt; tᵢ &lt; 1. The line represents the supporting hyperplane fᵢ(x) = r. Since fᵢ(e) &lt; 0, each uᵢ − ae with a &gt; 0 lies outside the ball.</figcaption>
 </figure>
+<figure class="math-visual proof-visual" data-proof="bpe-two-slot-cut" hidden id="bpe-two-slot-cut-visual">
+<button aria-label="Enlarge diagram" class="window-control visual-expand" data-visual="bpe-two-slot-cut-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>How a crossing edge earns one more merge</h3>
+<img src="images/proof-visuals/bpe-two-slot-cut.png" width="920" height="224" loading="lazy" alt="Two rows list the same pair of vertices in opposite orders. Only the first row puts two copies of the shared spelling next to one another."/>
+<figcaption class="visual-caption">Every vertex chooses where to put the same spelling s. For two vertices on opposite sides of a cut, exactly one of their two rows places the two copies together. The last merge erases that boundary.</figcaption>
+</figure>
 <figure class="math-visual proof-visual" data-proof="bpe-cap-forest" hidden id="bpe-cap-forest-visual">
 <button aria-label="Enlarge diagram" class="window-control visual-expand" data-visual="bpe-cap-forest-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
 <h3>One spelling can have two different splits</h3>
@@ -646,6 +653,7 @@
 <section class="proof" data-pdf="manuscripts/hk-transfer.pdf" data-source="manuscripts/sources/hk-transfer.zip" data-title="One period suffices for the five-agent escape criterion" id="hk-transfer"></section>
 <section class="proof" data-pdf="manuscripts/hk-facets.pdf" data-source="manuscripts/sources/hk-facets.zip" data-title="All periods for a rhombic dodecahedral confidence ball" id="hk-facets"></section>
 <section class="proof" data-pdf="manuscripts/hk-switch.pdf" data-source="manuscripts/sources/hk-switch.zip" data-title="A five-agent opinion cycle with three confidence neighborhoods" id="hk-switch"></section>
+<section class="proof" data-pdf="manuscripts/bpe-two-slot-cut.pdf" data-source="manuscripts/sources/bpe-two-slot-cut.zip" data-title="When do full token merges become hard to optimize?" id="bpe-two-slot-cut"></section>
 <section class="proof" data-pdf="manuscripts/bpe-cap-forest.pdf" data-source="manuscripts/sources/bpe-cap-forest.zip" data-title="Can the best partial merges be found for a fixed vocabulary budget?" id="bpe-cap-forest"></section>
 <section class="proof" data-pdf="manuscripts/bpe-cap-graph.pdf" data-source="manuscripts/sources/bpe-cap-graph.zip" data-title="How hard is it to choose new token spellings?" id="bpe-cap-graph"></section>
 <section class="proof" data-pdf="manuscripts/bpe-vocabulary.pdf" data-source="manuscripts/sources/bpe-vocabulary.zip" data-title="How many initial token types can make greedy compression fail?" id="bpe-vocabulary"></section>

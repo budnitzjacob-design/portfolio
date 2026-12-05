@@ -6,14 +6,14 @@
 <title>Mathematics — Jacob Budnitz</title>
 <meta content="A record of mathematical proofs by Jacob Budnitz, with manuscripts and verification files." name="description"/>
 <link href="https://jacobbudnitz.com/math-proof.html" rel="canonical"/><link href="images/favicon.ico" rel="icon"/>
-<link href="css/math-proof.css?v=layout-4" rel="stylesheet"/>
+<link href="css/math-proof.css?v=layout-5" rel="stylesheet"/>
 </head>
 <body>
 <main class="desktop">
 <div class="window">
 <header class="titlebar">
 <h1><span aria-hidden="true" class="pixel archive-icon"></span>Proof archive</h1>
-<button aria-label="Maximize workspace" aria-pressed="false" hidden="" id="expand" title="Maximize workspace"><span aria-hidden="true"></span></button>
+<button aria-label="Maximize workspace" aria-pressed="false" class="window-control" hidden="" id="expand" title="Maximize workspace"><span aria-hidden="true" class="window-control-icon"></span></button>
 </header>
 <div class="content">
 <div class="panes">
@@ -33,10 +33,10 @@
 </nav></div>
 <fieldset hidden="" id="activation">
 <legend>Activation grid</legend>
-<button aria-label="Enlarge activation grid" class="visual-expand" data-visual="activation" title="Enlarge visual" type="button">□</button>
+<button aria-label="Enlarge activation grid" class="window-control visual-expand" data-visual="activation" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
 <canvas aria-label="Seven by seven percolation grid; click to enlarge" height="98" id="grid" role="img" tabindex="0" width="98"></canvas>
 <div><output id="round"></output><button id="step" type="button">Next round</button></div>
-</fieldset><div aria-label="Interactive example of the two endpoint choices in a three-edge uniform linear hyperpath" class="math-visual" hidden="" id="endpoint-visual"><button aria-label="Enlarge endpoint choices diagram" class="visual-expand" data-visual="endpoint-visual" title="Enlarge visual" type="button">□</button><h3>Endpoint choices</h3><p>For three edges of size 3, choose one vertex from the left free end and one from the right. Each end has two choices, giving four strong independent sets.</p><div aria-label="Three edges: a b c, c d e, and e f g. The selected endpoint vertices are highlighted." class="hyperpath-edges" role="img" tabindex="0"><div class="hyperedge"><strong>E₁</strong><span class="vertex" data-vertex="a">a</span><span class="vertex" data-vertex="b">b</span><span class="vertex shared">c</span></div><div class="hyperedge"><strong>E₂</strong><span class="vertex shared">c</span><span class="vertex">d</span><span class="vertex shared">e</span></div><div class="hyperedge"><strong>E₃</strong><span class="vertex shared">e</span><span class="vertex" data-vertex="f">f</span><span class="vertex" data-vertex="g">g</span></div></div><div class="endpoint-controls"><fieldset><legend>Left choice</legend><button aria-pressed="true" data-choice="a" data-end="left" type="button">a</button><button aria-pressed="false" data-choice="b" data-end="left" type="button">b</button></fieldset><fieldset><legend>Right choice</legend><button aria-pressed="true" data-choice="f" data-end="right" type="button">f</button><button aria-pressed="false" data-choice="g" data-end="right" type="button">g</button></fieldset><output aria-live="polite" id="endpoint-result">Selected set: {a, f} · choice 1 of 4</output></div><p class="visual-caption">The shared vertices c and e join adjacent edges. The highlighted vertices meet each edge at most once.</p></div>
+</fieldset><div aria-label="Interactive example of the two endpoint choices in a three-edge uniform linear hyperpath" class="math-visual" hidden="" id="endpoint-visual"><button aria-label="Enlarge endpoint choices diagram" class="window-control visual-expand" data-visual="endpoint-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button><h3>Endpoint choices</h3><p>For three edges of size 3, choose one vertex from the left free end and one from the right. Each end has two choices, giving four strong independent sets.</p><div aria-label="Three edges: a b c, c d e, and e f g. The selected endpoint vertices are highlighted." class="hyperpath-edges" role="img" tabindex="0"><div class="hyperedge"><strong>E₁</strong><span class="vertex" data-vertex="a">a</span><span class="vertex" data-vertex="b">b</span><span class="vertex shared">c</span></div><div class="hyperedge"><strong>E₂</strong><span class="vertex shared">c</span><span class="vertex">d</span><span class="vertex shared">e</span></div><div class="hyperedge"><strong>E₃</strong><span class="vertex shared">e</span><span class="vertex" data-vertex="f">f</span><span class="vertex" data-vertex="g">g</span></div></div><div class="endpoint-controls"><fieldset><legend>Left choice</legend><button aria-pressed="true" data-choice="a" data-end="left" type="button">a</button><button aria-pressed="false" data-choice="b" data-end="left" type="button">b</button></fieldset><fieldset><legend>Right choice</legend><button aria-pressed="true" data-choice="f" data-end="right" type="button">f</button><button aria-pressed="false" data-choice="g" data-end="right" type="button">g</button></fieldset><output aria-live="polite" id="endpoint-result">Selected set: {a, f} · choice 1 of 4</output></div><p class="visual-caption">The shared vertices c and e join adjacent edges. The highlighted vertices meet each edge at most once.</p></div>
 </aside>
 <div class="workspace">
 <fieldset class="files"><legend>Research record</legend>

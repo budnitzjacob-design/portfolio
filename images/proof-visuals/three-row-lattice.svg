@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6.2in" height="1.8in" viewBox="0 0 620 180" role="img" aria-labelledby="title desc">
+<title id="title">Overlap of two bottom-face caps at width four</title>
+<desc id="desc">The first cap has centers zero through three and covers sites minus three through six. The second has centers four through seven and covers sites one through ten. Their footprints share six sites, one through six.</desc>
+<style>text{font-family:Helvetica,Arial,sans-serif;fill:#17202a} .label{font-size:13px;font-weight:700} .tick{font-size:11px} .small{font-size:11px}</style>
+<rect width="620" height="180" fill="white"/>
+
+<text class="label" x="10" y="36">Left cap</text>
+<line x1="178" x2="286" y1="44" y2="44" stroke="#17659a" stroke-width="3"/>
+<rect x="174.5" y="40.5" width="7" height="7" fill="#17659a"/>
+<rect x="210.5" y="40.5" width="7" height="7" fill="#17659a"/>
+<rect x="246.5" y="40.5" width="7" height="7" fill="#17659a"/>
+<rect x="282.5" y="40.5" width="7" height="7" fill="#17659a"/>
+<text class="small" x="298" y="47" fill="#17659a">centers 0–3</text>
+<rect x="201" y="54" width="206" height="17" rx="8" fill="#efe6f9"/>
+<line x1="60" x2="548" y1="62" y2="62" stroke="#4b5563" stroke-width="1.2"/>
+<line x1="70" x2="70" y1="57" y2="67" stroke="#4b5563" stroke-width="1"/>
+<circle cx="70" cy="62" r="4.2" fill="#17659a"/>
+<text class="tick" x="70" y="82" text-anchor="middle">-3</text>
+<line x1="106" x2="106" y1="57" y2="67" stroke="#4b5563" stroke-width="1"/>
+<circle cx="106" cy="62" r="4.2" fill="#17659a"/>
+<text class="tick" x="106" y="82" text-anchor="middle">-2</text>
+<line x1="142" x2="142" y1="57" y2="67" stroke="#4b5563" stroke-width="1"/>
+<circle cx="142" cy="62" r="4.2" fill="#17659a"/>
+<text class="tick" x="142" y="82" text-anchor="middle">-1</text>
+<line x1="178" x2="178" y1="57" y2="67" stroke="#4b5563" stroke-width="1"/>
+<circle cx="178" cy="62" r="4.2" fill="#17659a"/>
+<text class="tick" x="178" y="82" text-anchor="middle">0</text>
+<line x1="214" x2="214" y1="57" y2="67" stroke="#4b5563" stroke-width="1"/>
+<circle cx="214" cy="62" r="4.2" fill="#17659a"/>
+<text class="tick" x="214" y="82" text-anchor="middle">1</text>
+<line x1="250" x2="250" y1="57" y2="67" stroke="#4b5563" stroke-width="1"/>
+<circle cx="250" cy="62" r="4.2" fill="#17659a"/>
+<text class="tick" x="250" y="82" text-anchor="middle">2</text>
+<line x1="286" x2="286" y1="57" y2="67" stroke="#4b5563" stroke-width="1"/>
+<circle cx="286" cy="62" r="4.2" fill="#17659a"/>
+<text class="tick" x="286" y="82" text-anchor="middle">3</text>
+<line x1="322" x2="322" y1="57" y2="67" stroke="#4b5563" stroke-width="1"/>
+<circle cx="322" cy="62" r="4.2" fill="#17659a"/>
+<text class="tick" x="322" y="82" text-anchor="middle">4</text>
+<line x1="358" x2="358" y1="57" y2="67" stroke="#4b5563" stroke-width="1"/>
+<circle cx="358" cy="62" r="4.2" fill="#17659a"/>
+<text class="tick" x="358" y="82" text-anchor="middle">5</text>
+<line x1="394" x2="394" y1="57" y2="67" stroke="#4b5563" stroke-width="1"/>
+<circle cx="394" cy="62" r="4.2" fill="#17659a"/>
+<text class="tick" x="394" y="82" text-anchor="middle">6</text>
+<line x1="430" x2="430" y1="57" y2="67" stroke="#4b5563" stroke-width="1"/>
+<text class="tick" x="430" y="82" text-anchor="middle">7</text>
+<line x1="466" x2="466" y1="57" y2="67" stroke="#4b5563" stroke-width="1"/>
+<text class="tick" x="466" y="82" text-anchor="middle">8</text>
+<line x1="502" x2="502" y1="57" y2="67" stroke="#4b5563" stroke-width="1"/>
+<text class="tick" x="502" y="82" text-anchor="middle">9</text>
+<line x1="538" x2="538" y1="57" y2="67" stroke="#4b5563" stroke-width="1"/>
+<text class="tick" x="538" y="82" text-anchor="middle">10</text>
+<text class="label" x="10" y="106">Right cap</text>
+<line x1="322" x2="430" y1="114" y2="114" stroke="#ae521b" stroke-width="3"/>
+<rect x="318.5" y="110.5" width="7" height="7" fill="#ae521b"/>
+<rect x="354.5" y="110.5" width="7" height="7" fill="#ae521b"/>
+<rect x="390.5" y="110.5" width="7" height="7" fill="#ae521b"/>
+<rect x="426.5" y="110.5" width="7" height="7" fill="#ae521b"/>
+<text class="small" x="442" y="117" fill="#ae521b">centers 4–7</text>
+<rect x="201" y="124" width="206" height="17" rx="8" fill="#efe6f9"/>
+<line x1="60" x2="548" y1="132" y2="132" stroke="#4b5563" stroke-width="1.2"/>
+<line x1="70" x2="70" y1="127" y2="137" stroke="#4b5563" stroke-width="1"/>
+<text class="tick" x="70" y="152" text-anchor="middle">-3</text>
+<line x1="106" x2="106" y1="127" y2="137" stroke="#4b5563" stroke-width="1"/>
+<text class="tick" x="106" y="152" text-anchor="middle">-2</text>
+<line x1="142" x2="142" y1="127" y2="137" stroke="#4b5563" stroke-width="1"/>
+<text class="tick" x="142" y="152" text-anchor="middle">-1</text>
+<line x1="178" x2="178" y1="127" y2="137" stroke="#4b5563" stroke-width="1"/>
+<text class="tick" x="178" y="152" text-anchor="middle">0</text>
+<line x1="214" x2="214" y1="127" y2="137" stroke="#4b5563" stroke-width="1"/>
+<circle cx="214" cy="132" r="4.2" fill="#ae521b"/>
+<text class="tick" x="214" y="152" text-anchor="middle">1</text>
+<line x1="250" x2="250" y1="127" y2="137" stroke="#4b5563" stroke-width="1"/>
+<circle cx="250" cy="132" r="4.2" fill="#ae521b"/>
+<text class="tick" x="250" y="152" text-anchor="middle">2</text>
+<line x1="286" x2="286" y1="127" y2="137" stroke="#4b5563" stroke-width="1"/>
+<circle cx="286" cy="132" r="4.2" fill="#ae521b"/>
+<text class="tick" x="286" y="152" text-anchor="middle">3</text>
+<line x1="322" x2="322" y1="127" y2="137" stroke="#4b5563" stroke-width="1"/>
+<circle cx="322" cy="132" r="4.2" fill="#ae521b"/>
+<text class="tick" x="322" y="152" text-anchor="middle">4</text>
+<line x1="358" x2="358" y1="127" y2="137" stroke="#4b5563" stroke-width="1"/>
+<circle cx="358" cy="132" r="4.2" fill="#ae521b"/>
+<text class="tick" x="358" y="152" text-anchor="middle">5</text>
+<line x1="394" x2="394" y1="127" y2="137" stroke="#4b5563" stroke-width="1"/>
+<circle cx="394" cy="132" r="4.2" fill="#ae521b"/>
+<text class="tick" x="394" y="152" text-anchor="middle">6</text>
+<line x1="430" x2="430" y1="127" y2="137" stroke="#4b5563" stroke-width="1"/>
+<circle cx="430" cy="132" r="4.2" fill="#ae521b"/>
+<text class="tick" x="430" y="152" text-anchor="middle">7</text>
+<line x1="466" x2="466" y1="127" y2="137" stroke="#4b5563" stroke-width="1"/>
+<circle cx="466" cy="132" r="4.2" fill="#ae521b"/>
+<text class="tick" x="466" y="152" text-anchor="middle">8</text>
+<line x1="502" x2="502" y1="127" y2="137" stroke="#4b5563" stroke-width="1"/>
+<circle cx="502" cy="132" r="4.2" fill="#ae521b"/>
+<text class="tick" x="502" y="152" text-anchor="middle">9</text>
+<line x1="538" x2="538" y1="127" y2="137" stroke="#4b5563" stroke-width="1"/>
+<circle cx="538" cy="132" r="4.2" fill="#ae521b"/>
+<text class="tick" x="538" y="152" text-anchor="middle">10</text>
+<text class="small" x="310" y="177" text-anchor="middle">Shaded sites 1–6 lie in both footprints (6 sites per row).</text>
+</svg>

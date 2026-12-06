@@ -45,11 +45,15 @@ for (const original of subjectGroups) {
     folder.append(subject);
   }
 }
-const filterBadges = {priority: '.priority-badge', novel: '.novelty-star'};
+const indexFilters = {
+  priority: link => Boolean(link.querySelector('.priority-badge')),
+  novel: link => Boolean(link.querySelector('.novelty-star')),
+  lean: link => $(link.hash).dataset.leanStatus === 'Main theorem checked',
+};
 const compactFilters = $('.compact-index .index-filters');
 for (const button of compactFilters.querySelectorAll('.index-filter')) {
   const key = button.dataset.filter;
-  const count = choices.filter(link => link.querySelector(filterBadges[key])).length;
+  const count = choices.filter(indexFilters[key]).length;
   button.append(` (${count})`);
 }
 const desktopFilters = compactFilters.cloneNode(true);
@@ -69,7 +73,7 @@ function updateIndexCounts() {
 function setIndexFilter(filter) {
   activeFilter = filter;
   for (const link of choices) {
-    link.hidden = Boolean(filter) && !link.querySelector(filterBadges[filter]);
+    link.hidden = filter !== null && !indexFilters[filter](link);
   }
   for (const button of document.querySelectorAll('.index-filter')) {
     button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
@@ -82,7 +86,8 @@ updateIndexCounts();
 for (const button of document.querySelectorAll('.index-filter')) button.addEventListener('click', () => {
   setIndexFilter(activeFilter === button.dataset.filter ? null : button.dataset.filter);
   const selected = menu.querySelector('a[aria-current]') ?? defaultChoice;
-  if (selected.hidden) location.hash = choices.find(link => !link.hidden).hash;
+  const firstMatch = choices.find(link => !link.hidden);
+  if (selected.hidden && firstMatch) location.hash = firstMatch.hash;
 });
 let record, loader, pdf, pageNumber = 1, generation = 0, drawing = 0, resizeTimer, frameWidth = 0, frameHeight = 0;
 const fitLabels = {'fit-page': 'Fit page', 'fit-width': 'Fit width'};

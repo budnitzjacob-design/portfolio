@@ -23,7 +23,7 @@
 <nav aria-label="Research index" class="select-menu">
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Discrete geometry</span></summary>
-<a href="#three-row-lattice"><span><span class="proof-title">Three-row enlargements of a radius-three lattice core</span><small class="novelty-note">Mehrdad constructed a group of 388 lattice sites in which every site has enough neighbors. This paper rules out a smaller group for an entire family of hulls. Checking 8,437 individual boundaries gives a lower bound of 394 for three-row enlargements within the width limit. The smallest size over all hulls is still unknown.</small></span></a>
+<a href="#three-row-lattice"><span><span class="proof-title">Three-row enlargements of a radius-three lattice core<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">Mehrdad gave the 388-site core and the boundary calculation for segment enlargements. This paper extends the calculation to three-row polygons of width at most 74 and proves a sharp certificate bound of 394. Priority for the family bound is unresolved. The global minimum remains open.</small></span></a>
 </details>
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Mathematical phylogenetics</span></summary>
@@ -1270,7 +1270,8 @@
 <section class="proof" id="three-row-lattice" data-title="Three-row enlargements of a radius-three lattice core" data-pdf="manuscripts/three-row-lattice.pdf" data-source="manuscripts/sources/three-row-lattice.zip" tabindex="-1">
 <h2>Three-row enlargements of a radius-three lattice core</h2>
 <p>The sharp minimum of the boundary certificate is 394 when the added lattice polygon has positive area, vertical span two, and horizontal span at most 74. Only a 1-by-2 rectangle attains that certificate value. Whether a 394-site core exists in this hull is a separate question.</p>
-<p>Lean verifies the sharp minimum for boundary profiles, the endpoint counts, and the attaining rectangle’s certificate. The manuscript gives the geometric reduction, and two independent integer calculations check the full table. Priority for the family bound remains provisional.</p>
+<p>Lean verifies the sharp minimum for boundary profiles, the endpoint counts, and the attaining rectangle’s certificate. The manuscript gives the geometric reduction, and two independent integer calculations check the full table.</p>
+<p>The likely original contribution is the sharp bound for the full three-row family. Mehrdad’s Proposition 7.2 and Appendix B treat coordinate segments. The inputs for the 1,243 earlier sampled enlargements have yet to be compared, so priority for individual hulls and the full-family result remains unresolved. <a href="https://arxiv.org/html/2611.18633v1#S7.SS1">Mehrdad’s certificate and earlier computations</a>.</p>
 <div class="links"><a class="read-paper" href="manuscripts/three-row-lattice.pdf">Read paper (PDF)</a> · <a href="manuscripts/sources/three-row-lattice.zip">LaTeX, Lean proofs, data, and replay instructions</a></div>
 </section>
 <section class="proof" id="persistent-liminal-cube" tabindex="-1">

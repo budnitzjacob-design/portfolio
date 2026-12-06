@@ -396,14 +396,6 @@ function rebuildPicker() {
 rebuildPicker();
 $('.compact-index').hidden = false;
 picker.addEventListener('change', () => { location.hash = picker.value; });
-const expand = $('#expand');
-expand.hidden = false;
-expand.addEventListener('click', () => {
-  const large = $('.desktop').classList.toggle('maximized');
-  expand.setAttribute('aria-pressed', String(large));
-  expand.title = large ? 'Restore workspace size' : 'Maximize workspace';
-  expand.setAttribute('aria-label', expand.title);
-});
 const times = ['3010103', '212x212', '10x0x01', '0x010x0', '10x0x01', '212x212', '3010103'];
 let round = 0;
 function drawGrid() {

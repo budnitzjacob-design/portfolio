@@ -20,7 +20,7 @@ const next = $('#next');
 const picker = $('#record-picker');
 const subjectGroups = [...menu.querySelectorAll(':scope > details')];
 const folders = {};
-let activeFilter = null;
+const activeFilters = new Set();
 for (const [key, title] of [['manuscripts', 'Manuscripts'], ['progress', 'In progress']]) {
   const folder = document.createElement('details');
   folder.className = 'folder-group';
@@ -71,12 +71,14 @@ function updateIndexCounts() {
   }
 }
 function setIndexFilter(filter) {
-  activeFilter = filter;
+  if (filter === null) activeFilters.clear();
+  else if (activeFilters.has(filter)) activeFilters.delete(filter);
+  else activeFilters.add(filter);
   for (const link of choices) {
-    link.hidden = filter !== null && !indexFilters[filter](link);
+    link.hidden = [...activeFilters].some(key => !indexFilters[key](link));
   }
   for (const button of document.querySelectorAll('.index-filter')) {
-    button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+    button.setAttribute('aria-pressed', String(activeFilters.has(button.dataset.filter)));
   }
   updateIndexCounts();
   folders.progress.hidden = !folders.progress.querySelector('a:not([hidden])');
@@ -84,7 +86,7 @@ function setIndexFilter(filter) {
 }
 updateIndexCounts();
 for (const button of document.querySelectorAll('.index-filter')) button.addEventListener('click', () => {
-  setIndexFilter(activeFilter === button.dataset.filter ? null : button.dataset.filter);
+  setIndexFilter(button.dataset.filter);
   const selected = menu.querySelector('a[aria-current]') ?? defaultChoice;
   const firstMatch = choices.find(link => !link.hidden);
   if (selected.hidden && firstMatch) location.hash = firstMatch.hash;

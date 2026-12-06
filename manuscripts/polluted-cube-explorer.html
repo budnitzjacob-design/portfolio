@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cubic shell | Bootstrap percolation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f2;color:#172927;font:16px system-ui}main{max-width:1120px;margin:auto;padding:clamp(18px,5vw,58px)}h1{font:clamp(30px,5vw,52px) Georgia;margin:0 0 8px}p{line-height:1.55;margin:0 0 20px;color:#435553}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:14px 0}button,select{background:white;color:inherit;border:1px solid #a8b5af;padding:8px 12px;border-radius:4px;font:inherit;cursor:pointer}button.primary{background:#154c45;color:white;border-color:#154c45}label{display:inline-flex;gap:8px;align-items:center}input{accent-color:#154c45;width:clamp(65px,11vw,150px)}svg{display:block;width:100%;height:auto;background:white;border:1px solid #becbc4;touch-action:pan-y}svg .orbit{touch-action:none;cursor:grab}output{font-variant-numeric:tabular-nums}footer{margin-top:12px;color:#435553;font-size:14px}
+</style>
+<main>
+<h1>Two-neighbor activation in a cube</h1>
+<p>An 18-site shell separates six compulsory seeds from the exterior. Explore the activation sequence or export the current view as a vector figure.</p>
+<div class="controls">
+<label>Side <select id="size"></select></label>
+<button id="play" class="primary">Play</button>
+<label>Round <input id="round" type="range" min="0" value="0"><output id="time"></output></label>
+<label>Axis <select id="axis"><option value="0">z</option><option value="1">y</option><option value="2">x</option></select></label>
+<label>Slice <input id="slice" type="range" min="0"><output id="layer"></output></label>
+</div>
+<svg id="plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" role="img" aria-label="Cube, selected slice and activation curve"></svg>
+<div class="controls"><button id="left" aria-label="Rotate left">← Rotate</button><button id="right" aria-label="Rotate right">Rotate →</button><button id="reset">Reset view</button><button id="export">Export figure (SVG)</button></div>
+<footer>Drag the cube to orbit. Click the activation curve to jump to a round. Slice coordinates start at zero.</footer>
+</main>
+<script id="cases" type="application/json">[{"shape": [7, 7, 7], "holes": [[1, 3, 3], [2, 2, 3], [2, 3, 2], [2, 3, 4], [2, 4, 3], [3, 1, 3], [3, 2, 2], [3, 2, 4], [3, 3, 1], [3, 3, 5], [3, 4, 2], [3, 4, 4], [3, 5, 3], [4, 2, 3], [4, 3, 2], [4, 3, 4], [4, 4, 3], [5, 3, 3]], "seeds": [[0, 0, 0], [0, 1, 1], [0, 2, 2], [0, 3, 3], [0, 4, 4], [0, 5, 5], [0, 6, 6], [2, 0, 0], [2, 3, 3], [3, 2, 3], [3, 3, 2], [3, 3, 4], [3, 4, 3], [4, 0, 0], [4, 3, 3], [6, 0, 0]], "seed_count": 16, "rounds": 18}, {"shape": [8, 8, 8], "holes": [[2, 4, 4], [3, 3, 4], [3, 4, 3], [3, 4, 5], [3, 5, 4], [4, 2, 4], [4, 3, 3], [4, 3, 5], [4, 4, 2], [4, 4, 6], [4, 5, 3], [4, 5, 5], [4, 6, 4], [5, 3, 4], [5, 4, 3], [5, 4, 5], [5, 5, 4], [6, 4, 4]], "seeds": [[0, 0, 0], [0, 1, 1], [0, 2, 2], [0, 3, 3], [0, 4, 4], [0, 5, 5], [0, 6, 6], [0, 7, 7], [2, 0, 0], [3, 4, 4], [4, 0, 0], [4, 3, 4], [4, 4, 3], [4, 4, 5], [4, 5, 4], [5, 4, 4], [6, 0, 0], [7, 0, 0]], "seed_count": 18, "rounds": 21}, {"shape": [9, 9, 9], "holes": [[2, 4, 4], [3, 3, 4], [3, 4, 3], [3, 4, 5], [3, 5, 4], [4, 2, 4], [4, 3, 3], [4, 3, 5], [4, 4, 2], [4, 4, 6], [4, 5, 3], [4, 5, 5], [4, 6, 4], [5, 3, 4], [5, 4, 3], [5, 4, 5], [5, 5, 4], [6, 4, 4]], "seeds": [[0, 0, 0], [0, 1, 1], [0, 2, 2], [0, 3, 3], [0, 4, 4], [0, 5, 5], [0, 6, 6], [0, 7, 7], [0, 8, 8], [2, 0, 0], [3, 4, 4], [4, 0, 0], [4, 3, 4], [4, 4, 3], [4, 4, 5], [4, 5, 4], [5, 4, 4], [6, 0, 0], [8, 0, 0]], "seed_count": 19, "rounds": 24}, {"shape": [10, 10, 10], "holes": [[3, 5, 5], [4, 4, 5], [4, 5, 4], [4, 5, 6], [4, 6, 5], [5, 3, 5], [5, 4, 4], [5, 4, 6], [5, 5, 3], [5, 5, 7], [5, 6, 4], [5, 6, 6], [5, 7, 5], [6, 4, 5], [6, 5, 4], [6, 5, 6], [6, 6, 5], [7, 5, 5]], "seeds": [[0, 0, 0], [0, 1, 1], [0, 2, 2], [0, 3, 3], [0, 4, 4], [0, 5, 5], [0, 6, 6], [0, 7, 7], [0, 8, 8], [0, 9, 9], [2, 0, 0], [4, 0, 0], [4, 5, 5], [5, 4, 5], [5, 5, 4], [5, 5, 6], [5, 6, 5], [6, 0, 0], [6, 5, 5], [8, 0, 0], [9, 0, 0]], "seed_count": 21, "rounds": 27}, {"shape": [11, 11, 11], "holes": [[3, 5, 5], [4, 4, 5], [4, 5, 4], [4, 5, 6], [4, 6, 5], [5, 3, 5], [5, 4, 4], [5, 4, 6], [5, 5, 3], [5, 5, 7], [5, 6, 4], [5, 6, 6], [5, 7, 5], [6, 4, 5], [6, 5, 4], [6, 5, 6], [6, 6, 5], [7, 5, 5]], "seeds": [[0, 0, 0], [0, 1, 1], [0, 2, 2], [0, 3, 3], [0, 4, 4], [0, 5, 5], [0, 6, 6], [0, 7, 7], [0, 8, 8], [0, 9, 9], [0, 10, 10], [2, 0, 0], [4, 0, 0], [4, 5, 5], [5, 4, 5], [5, 5, 4], [5, 5, 6], [5, 6, 5], [6, 0, 0], [6, 5, 5], [8, 0, 0], [10, 0, 0]], "seed_count": 22, "rounds": 30}, {"shape": [12, 12, 12], "holes": [[4, 6, 6], [5, 5, 6], [5, 6, 5], [5, 6, 7], [5, 7, 6], [6, 4, 6], [6, 5, 5], [6, 5, 7], [6, 6, 4], [6, 6, 8], [6, 7, 5], [6, 7, 7], [6, 8, 6], [7, 5, 6], [7, 6, 5], [7, 6, 7], [7, 7, 6], [8, 6, 6]], "seeds": [[0, 0, 0], [0, 1, 1], [0, 2, 2], [0, 3, 3], [0, 4, 4], [0, 5, 5], [0, 6, 6], [0, 7, 7], [0, 8, 8], [0, 9, 9], [0, 10, 10], [0, 11, 11], [2, 0, 0], [4, 0, 0], [5, 6, 6], [6, 0, 0], [6, 5, 6], [6, 6, 5], [6, 6, 7], [6, 7, 6], [7, 6, 6], [8, 0, 0], [10, 0, 0], [11, 0, 0]], "seed_count": 24, "rounds": 33}, {"shape": [13, 13, 13], "holes": [[4, 6, 6], [5, 5, 6], [5, 6, 5], [5, 6, 7], [5, 7, 6], [6, 4, 6], [6, 5, 5], [6, 5, 7], [6, 6, 4], [6, 6, 8], [6, 7, 5], [6, 7, 7], [6, 8, 6], [7, 5, 6], [7, 6, 5], [7, 6, 7], [7, 7, 6], [8, 6, 6]], "seeds": [[0, 0, 0], [0, 1, 1], [0, 2, 2], [0, 3, 3], [0, 4, 4], [0, 5, 5], [0, 6, 6], [0, 7, 7], [0, 8, 8], [0, 9, 9], [0, 10, 10], [0, 11, 11], [0, 12, 12], [2, 0, 0], [4, 0, 0], [5, 6, 6], [6, 0, 0], [6, 5, 6], [6, 6, 5], [6, 6, 7], [6, 7, 6], [7, 6, 6], [8, 0, 0], [10, 0, 0], [12, 0, 0]], "seed_count": 25, "rounds": 36}, {"shape": [14, 14, 14], "holes": [[5, 7, 7], [6, 6, 7], [6, 7, 6], [6, 7, 8], [6, 8, 7], [7, 5, 7], [7, 6, 6], [7, 6, 8], [7, 7, 5], [7, 7, 9], [7, 8, 6], [7, 8, 8], [7, 9, 7], [8, 6, 7], [8, 7, 6], [8, 7, 8], [8, 8, 7], [9, 7, 7]], "seeds": [[0, 0, 0], [0, 1, 1], [0, 2, 2], [0, 3, 3], [0, 4, 4], [0, 5, 5], [0, 6, 6], [0, 7, 7], [0, 8, 8], [0, 9, 9], [0, 10, 10], [0, 11, 11], [0, 12, 12], [0, 13, 13], [2, 0, 0], [4, 0, 0], [6, 0, 0], [6, 7, 7], [7, 6, 7], [7, 7, 6], [7, 7, 8], [7, 8, 7], [8, 0, 0], [8, 7, 7], [10, 0, 0], [12, 0, 0], [13, 0, 0]], "seed_count": 27, "rounds": 39}, {"shape": [15, 15, 15], "holes": [[5, 7, 7], [6, 6, 7], [6, 7, 6], [6, 7, 8], [6, 8, 7], [7, 5, 7], [7, 6, 6], [7, 6, 8], [7, 7, 5], [7, 7, 9], [7, 8, 6], [7, 8, 8], [7, 9, 7], [8, 6, 7], [8, 7, 6], [8, 7, 8], [8, 8, 7], [9, 7, 7]], "seeds": [[0, 0, 0], [0, 1, 1], [0, 2, 2], [0, 3, 3], [0, 4, 4], [0, 5, 5], [0, 6, 6], [0, 7, 7], [0, 8, 8], [0, 9, 9], [0, 10, 10], [0, 11, 11], [0, 12, 12], [0, 13, 13], [0, 14, 14], [2, 0, 0], [4, 0, 0], [6, 0, 0], [6, 7, 7], [7, 6, 7], [7, 7, 6], [7, 7, 8], [7, 8, 7], [8, 0, 0], [8, 7, 7], [10, 0, 0], [12, 0, 0], [14, 0, 0]], "seed_count": 28, "rounds": 42}, {"shape": [16, 16, 16], "holes": [[6, 8, 8], [7, 7, 8], [7, 8, 7], [7, 8, 9], [7, 9, 8], [8, 6, 8], [8, 7, 7], [8, 7, 9], [8, 8, 6], [8, 8, 10], [8, 9, 7], [8, 9, 9], [8, 10, 8], [9, 7, 8], [9, 8, 7], [9, 8, 9], [9, 9, 8], [10, 8, 8]], "seeds": [[0, 0, 0], [0, 1, 1], [0, 2, 2], [0, 3, 3], [0, 4, 4], [0, 5, 5], [0, 6, 6], [0, 7, 7], [0, 8, 8], [0, 9, 9], [0, 10, 10], [0, 11, 11], [0, 12, 12], [0, 13, 13], [0, 14, 14], [0, 15, 15], [2, 0, 0], [4, 0, 0], [6, 0, 0], [7, 8, 8], [8, 0, 0], [8, 7, 8], [8, 8, 7], [8, 8, 9], [8, 9, 8], [9, 8, 8], [10, 0, 0], [12, 0, 0], [14, 0, 0], [15, 0, 0]], "seed_count": 30, "rounds": 45}, {"shape": [17, 17, 17], "holes": [[6, 8, 8], [7, 7, 8], [7, 8, 7], [7, 8, 9], [7, 9, 8], [8, 6, 8], [8, 7, 7], [8, 7, 9], [8, 8, 6], [8, 8, 10], [8, 9, 7], [8, 9, 9], [8, 10, 8], [9, 7, 8], [9, 8, 7], [9, 8, 9], [9, 9, 8], [10, 8, 8]], "seeds": [[0, 0, 0], [0, 1, 1], [0, 2, 2], [0, 3, 3], [0, 4, 4], [0, 5, 5], [0, 6, 6], [0, 7, 7], [0, 8, 8], [0, 9, 9], [0, 10, 10], [0, 11, 11], [0, 12, 12], [0, 13, 13], [0, 14, 14], [0, 15, 15], [0, 16, 16], [2, 0, 0], [4, 0, 0], [6, 0, 0], [7, 8, 8], [8, 0, 0], [8, 7, 8], [8, 8, 7], [8, 8, 9], [8, 9, 8], [9, 8, 8], [10, 0, 0], [12, 0, 0], [14, 0, 0], [16, 0, 0]], "seed_count": 31, "rounds": 48}]</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const cases = JSON.parse(el('cases').textContent);
+const palette = {blocked:'#273144', seed:'#c75725', new:'#72c5ad', active:'#156d68', inactive:'#c9d4d0'};
+const axisNames = ['z','y','x'];
+const key = (z,y,x,n) => (z*n+y)*n+x;
+function simulate(record) {
+  const n = record.shape[0], sites = [];
+  const blocked = new Set(record.holes.map(v => key(...v,n)));
+  const current = record.seeds.map(v => key(...v,n));
+  const counts = [current.length];
+  const activation = new Int16Array(n**3).fill(-1);
+  for(const i of current) activation[i]=0;
+  let frontier=current, t=0;
+  function visit(z,y,x,next){
+    if(Math.min(z,y,x)<0 || Math.max(z,y,x)>=n)return;
+    const i=key(z,y,x,n);
+    if(blocked.has(i)||activation[i]>=0)return;
+    let adjacent=0;
+    for(const [a,b,c] of [[z-1,y,x],[z+1,y,x],[z,y-1,x],[z,y+1,x],[z,y,x-1],[z,y,x+1]]){
+      if(Math.min(a,b,c)<0||Math.max(a,b,c)>=n) continue;
+      const round=activation[key(a,b,c,n)];
+      if(round>=0 && round<=t)adjacent++;
+    }
+    if(adjacent>=2){activation[i]=t+1;next.push(i);}
+  }
+  while(frontier.length){
+    const next=[];
+    for(const i of frontier){
+      const z=Math.floor(i/n**2),y=Math.floor(i/n)%n,x=i%n;
+      for(const [a,b,c] of [[z-1,y,x],[z+1,y,x],[z,y-1,x],[z,y+1,x],[z,y,x-1],[z,y,x+1]])visit(a,b,c,next);
+    }
+    if(!next.length)break;
+    counts.push(counts[t]+next.length); t++; frontier=next;
+  }
+  if(t!==record.rounds || counts[t]!==n**3-blocked.size)throw Error('Saved witness mismatch');
+  for(let z=0;z<n;z++)for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const i=key(z,y,x,n);
+    sites.push({v:[z,y,x],time:activation[i],blocked:blocked.has(i)});
+  }
+  return {n,sites,counts,cap:counts[t],rounds:t,seeds:current.length,center:Math.floor(n/2)};
+}
+let data, az=0.66, pitch=0.37, timer, drag;
+const figure=el('plate');
+for(const record of cases)el('size').add(new Option(record.shape[0]+' × '+record.shape[0]+' × '+record.shape[0],record.shape[0]));
+const f = v => Number(v.toFixed(2));
+const line = (x,y,u,v,stroke='#d8e1de',w=1) => '<line x1="'+f(x)+'" y1="'+f(y)+'" x2="'+f(u)+'" y2="'+f(v)+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+const txt = (x,y,s,size=13,weight=400,anchor='start') => '<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="'+weight+'" text-anchor="'+anchor+'" fill="#172927">'+s+'</text>';
+function mark(x,y,r,state,ring=false){
+ const color=palette[state];
+ const shape=state==='blocked'?'<rect x="'+f(x-r)+'" y="'+f(y-r)+'" width="'+f(2*r)+'" height="'+f(2*r)+'" fill="'+color+'"/>':'<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+r+'" fill="'+color+'"'+(state==='new'?' stroke="#174941" stroke-width="0.8"':'')+'/>';
+ return shape+(ring?'<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+f(r+3)+'" fill="none" stroke="'+color+'"/>':'');
+}
+function draw(){
+ const {n,sites,counts,rounds,cap,seeds,center}=data;
+ const t=+el('round').value, a=+el('axis').value, k=+el('slice').value;
+ el('time').value=t+' / '+rounds;el('layer').value=k;
+ const classify=s=>s.blocked?'blocked':s.time===0?'seed':s.time===t?'new':s.time<t&&s.time>=0?'active':'inactive';
+ const project=([z,y,x])=>{
+   const m=(n-1)/2, scale=100/m, h=(x-m)*Math.cos(az)-(y-m)*Math.sin(az), d=(x-m)*Math.sin(az)+(y-m)*Math.cos(az);
+   return [220+scale*h,220+scale*(d*Math.sin(pitch)-(z-m)*Math.cos(pitch)), d*Math.cos(pitch)+(z-m)*Math.sin(pitch)];
+ };
+ let s='<rect width="960" height="510" fill="white"/><g font-family="Arial, sans-serif">';
+ s+=txt(28,36,'a  Cubic lattice',18,700)+txt(440,36,'b  '+axisNames[a]+' = '+k+' cross-section',18,700)+txt(712,36,'c  Activation by round',18,700);
+ s+=line(411,60,411,387)+line(686,60,686,387);
+ const q=n-1;
+ for(const z of [0,q])for(const y of [0,q])for(const x of [0,q]){
+   const p=project([z,y,x]);
+   for(const v of [[q,y,x],[z,q,x],[z,y,q]]){
+     if(v.join()!==[z,y,x].join()){const u=project(v);s+=line(...p.slice(0,2),...u.slice(0,2),'#acbcb7');}
+   }
+ }
+ const ordered=sites.map(v=>({v,p:project(v.v)})).sort((u,v)=>u.p[2]-v.p[2]);
+ for(const {v,p} of ordered){
+   const state=classify(v), r=n>11?1.55:n>8?2.35:3.25;
+   s+=mark(p[0],p[1],state==='inactive'?r*.55:state==='blocked'?r+1:r,state);
+ }
+ const dim=211, x0=450,y0=102, step=dim/(n-1);
+ const axes=[0,1,2].filter(i=>i!==a);
+ for(let i=0;i<n;i++){s+=line(x0+i*step,y0,x0+i*step,y0+dim)+line(x0,y0+i*step,x0+dim,y0+i*step);}
+ for(const site of sites)if(site.v[a]===k){
+   const state=classify(site);
+   s+=mark(x0+step*site.v[axes[1]],y0+dim-step*site.v[axes[0]],Math.min(step*.31,state==='inactive'?3:7),state,
+     k===center&&site.time===0&&site.v.reduce((sum,x)=>sum+Math.abs(x-center),0)===1);
+ }
+ s+=txt(556,343,axisNames[axes[1]]+' →',13,400,'middle')+txt(432,89,axisNames[axes[0]]+' ↑');
+ const X=i=>722+i/rounds*199,Y=i=>313-i/cap*206;
+ for(const ratio of [0,.25,.5,.75,1]){
+   const j=Math.round(ratio*cap);s+=line(722,Y(j),921,Y(j))+txt(716,f(Y(j)+4),j,10,400,'end');
+ }
+ s+=line(722,Y(0),921,Y(0),'#829993')+line(X(t),107,X(t),313,'#839c96');
+ s+='<polyline fill="none" stroke="#156d68" stroke-width="2.4" points="'+counts.map((c,i)=>f(X(i))+','+f(Y(c))).join(' ')+'"/>';
+ s+=mark(X(t),Y(counts[t]),5,'new')+txt(722,333,'0',11)+txt(921,333,rounds,11,400,'end')+txt(821,355,'Round',13,400,'middle');
+ s+=txt(722,78,'Active survivors',12);
+ s+=line(28,396,932,396);
+ let x=41;
+ for(const [state,label] of [['blocked','Blocked'],['seed','Initial seed'],['new','New this round'],['active','Previously active'],['inactive','Inactive']]){
+   s+=mark(x,421,5,state)+txt(x+13,425,label);x+=177;
+ }
+ s+=txt(28,462,n+' × '+n+' × '+n+' cube  ·  18 blocked sites  ·  '+seeds+' seeds  ·  Round '+t+' of '+rounds,15,700);
+ s+=txt(28,486,'Active sites '+counts[t]+' / '+cap+'    |    Each site needs two active neighbors along coordinate axes.',13);
+ s+='<rect class="orbit" data-zone="orbit" x="18" y="55" width="386" height="334" fill="transparent"/><rect data-zone="curve" x="722" y="107" width="199" height="206" fill="transparent" style="cursor:crosshair"/></g>';
+ figure.innerHTML=s;
+}
+function setRound(t){el('round').value=t;draw();}
+function pause(){clearInterval(timer);timer=null;el('play').textContent='Play';}
+function load(){pause();data=simulate(cases.find(v=>v.shape[0]===+el('size').value));el('round').max=data.rounds;el('slice').max=data.n-1;el('slice').value=data.center;setRound(1);}
+el('play').onclick=()=>{
+ if(timer){pause();return;}
+ if(+el('round').value===data.rounds)setRound(0);
+ el('play').textContent='Pause';
+ timer=setInterval(()=>{setRound(+el('round').value+1);if(+el('round').value===data.rounds)pause();},420);
+};
+for(const id of ['axis','slice','round'])el(id).oninput=draw;
+el('size').onchange=load;
+el('reset').onclick=()=>{az=.66;pitch=.37;draw();};
+el('left').onclick=()=>{az-=.24;draw();};el('right').onclick=()=>{az+=.24;draw();};
+figure.onpointerdown=e=>{
+ const zone=e.target.dataset.zone;
+ if(zone==='orbit'){drag=[e.clientX,e.clientY];figure.setPointerCapture(e.pointerId);}
+ if(zone==='curve'){const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(figure.getScreenCTM().inverse());pause();setRound(Math.round(data.rounds*(pt.x-722)/199));}
+};
+figure.onpointermove=e=>{if(!drag)return;az+=(e.clientX-drag[0])*.012;pitch=Math.max(-.7,Math.min(.7,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];draw();};
+figure.onlostpointercapture=()=>{drag=null;};
+function svgSource(){
+ const copy=figure.cloneNode(true); copy.removeAttribute('id');copy.setAttribute('width','960');copy.setAttribute('height','510');
+ copy.querySelectorAll('[data-zone]').forEach(node=>node.remove());return new XMLSerializer().serializeToString(copy);
+}
+el('export').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([svgSource()],{type:'image/svg+xml'}));
+ const link=document.createElement('a');link.href=url;link.download='cube-'+data.n+'-round-'+el('round').value+'.svg';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+load();
+</script></html>

@@ -1,0 +1,108 @@
+"""Check that the public proof register describes the files about to be published."""
+from hashlib import sha256
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import sys
+from urllib.parse import urlsplit
+from zipfile import ZipFile
+
+
+class ProofIndex(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.entries = {}
+        self.current = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'section' and 'proof' in attrs.get('class', '').split():
+            ident = attrs['id']
+            if ident in self.entries:
+                raise ValueError(f'Duplicate proof entry {ident}')
+            self.current = ident
+            self.entries[ident] = (attrs, set())
+        if self.current:
+            links = self.entries[self.current][1]
+            for key in ('data-pdf', 'data-source', 'data-lean-download', 'href'):
+                url = urlsplit(attrs.get(key, '')).path
+                if url.startswith(('manuscripts/', 'lean-verification/')):
+                    links.add(url)
+
+    def handle_endtag(self, tag):
+        if tag == 'section':
+            self.current = None
+
+
+class CoverageTable(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.rows = {}
+        self.current = None
+        self.field = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'tr' and 'id' in attrs:
+            self.current = attrs['id']
+            if self.current in self.rows:
+                raise ValueError(f'Duplicate coverage row {self.current}')
+            self.rows[self.current] = {}
+        if self.current:
+            if tag == 'th':
+                self.field = 'title'
+            elif tag == 'td' and 'status' not in self.rows[self.current]:
+                self.field = 'status'
+            elif tag == 'span' and attrs.get('class') == 'scope':
+                self.field = 'scope'
+
+    def handle_endtag(self, tag):
+        if tag in ('th', 'td', 'span', 'tr'):
+            self.field = None
+        if tag == 'tr':
+            self.current = None
+
+    def handle_data(self, data):
+        if self.current and self.field:
+            row = self.rows[self.current]
+            row[self.field] = row.get(self.field, '') + data
+
+
+def main(root):
+    index = ProofIndex()
+    index.feed((root / 'math-proof.html').read_text())
+    with ZipFile(root / 'lean-verification/replay-record.zip') as archive:
+        evidence = json.loads(archive.read('inventory.json'))
+    rows = {row['id']: row for row in evidence['entries']}
+    if rows.keys() != index.entries.keys() or len(rows) != len(evidence['entries']):
+        raise ValueError(f'Review new, removed or duplicate entries: {rows.keys() ^ index.entries.keys()}')
+    table = CoverageTable()
+    table.feed((root / 'math-proof-lean.html').read_text())
+    if table.rows.keys() != rows.keys():
+        raise ValueError('Coverage table and receipt have different entries')
+    hashes = evidence['file_sha256']
+    for ident, (attrs, links) in index.entries.items():
+        row = rows[ident]
+        if table.rows[ident] != {key: row[key] for key in ('title', 'status', 'scope')}:
+            raise ValueError(f'Public coverage table differs for {ident}')
+        if attrs.get('data-title', row['title']) != row['title']:
+            raise ValueError(f'Title changed for {ident}')
+        if (row['status'], row['scope']) != (attrs.get('data-lean-status'), attrs.get('data-lean-scope')):
+            raise ValueError(f'Coverage statement differs for {ident}')
+        if links != set(row['artifacts']) or any(path not in hashes for path in links):
+            raise ValueError(f'Update the reviewed artifacts for {ident}')
+    suffixes = {'.pdf', '.zip', '.lean'}
+    for path in (root / 'manuscripts').rglob('*'):
+        if path.suffix in suffixes and path.relative_to(root).as_posix() not in hashes:
+            raise ValueError(f'Unreviewed manuscript or proof: {path}')
+    for path, digest in hashes.items():
+        if sha256((root / path).read_bytes()).hexdigest() != digest:
+            raise ValueError(f'New version requires review: {path}')
+    for result in evidence['module_results']:
+        if result['compiler_exit'] or result['audit_exit'] or result['extra_axioms']:
+            raise ValueError(f'Incomplete Lean replay: {result["module"]}')
+    print(f'{len(rows)} archive entries match the reviewed versions of {len(hashes)} files.')
+
+
+if __name__ == '__main__':
+    main(Path(sys.argv[1]).resolve() if len(sys.argv) == 2 else Path(__file__).resolve().parents[1])

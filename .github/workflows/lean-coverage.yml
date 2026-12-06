@@ -1,0 +1,24 @@
+name: Proof archive coverage
+on:
+  push:
+    paths:
+      - 'math-proof*.html'
+      - 'manuscripts/**'
+      - 'lean-verification/**'
+      - '_checks/lean_coverage.py'
+      - '.github/workflows/lean-coverage.yml'
+  pull_request:
+    paths:
+      - 'math-proof*.html'
+      - 'manuscripts/**'
+      - 'lean-verification/**'
+      - '_checks/lean_coverage.py'
+      - '.github/workflows/lean-coverage.yml'
+permissions:
+  contents: read
+jobs:
+  compare-reviewed-files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 _checks/lean_coverage.py

@@ -379,3 +379,12 @@ footer a { flex: none; }
 @media (max-width: 720px) {
   #manuscript-results { width: min(270px, calc(100vw - 36px)); left: 50%; right: auto; transform: translateX(-50%); }
 }
+
+#lean-coverage {
+  flex: none;
+  margin: 0 0 6px;
+  padding: 5px 8px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+#lean-coverage a { font-weight: bold; }

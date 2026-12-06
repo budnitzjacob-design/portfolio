@@ -1,0 +1,130 @@
+POLLUTED GRID ATLAS
+Release 1.2, December 6, 2026
+
+Start here
+Open tables.html to look up a block count, seed bounds and fastest-time endpoints
+for any rule and side in the release. This lookup is a static release snapshot.
+Extract the whole ZIP. Open explore.html in a browser to play a configuration,
+rotate the cube, inspect a slice, change the rule, or export a vector figure.
+Choose “Intact cube · one central seed” and “One face neighbor” to see the six
+axis directions spread one lattice step per round. The two threshold-two rules
+leave a lone seed stationary.
+
+For the numerical search, use Python 3.10 or newer. On macOS double-click
+“Run Grid Atlas.command”, or run the following inside the extracted folder.
+
+    python3 run_atlas.py --seconds 60
+
+The default is one local worker. The 60 seconds budget search across all four
+models. Reading tables, initializing the program and exporting files take
+additional time. Run it again to resume. The program uses no network or model
+API. The current tables include n=0 through 13. To export without any search:
+
+    python3 run_atlas.py --seconds 0
+
+To concentrate on one model or one parameter pair:
+
+    python3 run_atlas.py --models square --seconds 60
+    python3 atlas.py --db my-results/progress.sqlite --model local search 4 3 --turns --seconds 60
+
+Use the runner once to create my-results. A targeted search requires an export
+afterward to refresh the CSVs (python3 run_atlas.py --seconds 0). Add --seeds-only to the runner for seed costs
+alone. With --max-n 17 the runner generates bounds up to 17 and shares the same
+search budget. Difficult middle ranges grow exponentially. Run one instance
+per output folder. Ctrl-C stops a run. Committed checkpoints survive. Send
+my-results/results-to-share.zip to share the four tables and the saved work.
+
+What the entries mean
+The board has open boundaries. Exactly m blocked sites stay blocked forever.
+Seeds are placed after the obstacles are known. A fill activates every
+survivor. Round zero contains just the seeds. Each later round uses only
+sites that were active by the end of the preceding round.
+
+square   Two active side neighbors on an n by n square.
+local    Two active face neighbors on an n by n by n cube.
+flood    One active face neighbor on a cube. Propagation takes one step.
+ray      Visible active sites on two distinct axes of a cube. Obstacles stop
+         line of sight. Each unblocked straight segment is transparent.
+
+A board's seed cost is the fewest initial active sites that fill it. W(n,m)
+is the largest such cost among all placements of m blocks. In the CSVs
+seed_lower and seed_upper enclose W. They meet when the value is determined.
+For each layout attaining W, minimize time among filling sets of exactly W
+seeds. The two timing columns are the minimum and maximum of that fastest
+time over the tied layouts. Blank means unresolved. Timing status is reported
+only when both extrema are known. The empty board has cost and time zero. For a worked example, find n=13,
+blocks=4 in square.csv. Both seed bounds are 17. The empty timing fields
+mean that the fastest-time endpoints for this case are unresolved.
+
+Evidence, scope and methods
+Read lower_source and upper_source alongside each row. “Exact” includes a
+proved equality, an exhaustive calculation, or a written argument explicitly
+marked informal. The three-hole square induction, punctured local cube and
+intact ray-box formula and four-hole flood argument include informal results. A CSV value by itself is
+not a Lean certificate. An open interval shows mathematical bounds and is
+not a statistical confidence interval.
+
+Every square isometry (8) or cube isometry (48) preserves the rules. The solver
+uses a representative of each visited obstacle orbit and includes asymmetric
+boards. It takes certified lower bounds from structured layouts and upper
+bounds from filling constructions. A layout with an upper bound below the
+incumbent cannot affect the answer. A layout tying it can still affect time.
+On a fixed one-neighbor board each component needs one seed, and its best
+seed is a center. The fill time with the fewest seeds is the largest component
+radius. To bound the number of components, choose one representative from
+each. They form an independent set of the cube, of size at most ceil(n³/2)
+by a Hamilton path.
+
+For a lower bound on either threshold-two cube rule, put every hole on one
+parity. Once survivors fill, each deleted site can be restored and activated
+from its surviving face neighbors on distinct axes. Hence the worst layout
+requires at least the clean cube cost throughout the requested block range.
+
+A simple sparse-obstacle upper bound for either threshold-two cubic rule
+starts with a minimum intact configuration, discards blocked seeds and seeds
+all surviving face neighbors of holes. Every intact local activation of an
+unseeded survivor keeps its required immediate witnesses. In ray mode, along
+a direction cut by a hole the last live site before that hole is already
+seeded (or the target itself was seeded). Induction over rounds replays the
+intact schedule. Thus at most six additional seeds per block suffice.
+
+The bundled baseline.sqlite is a 12-second local search snapshot. data/ holds
+earlier exact all-layout seed profiles and the side-11 estimates used at
+initialization. small-times.csv comes from an independent all-subset C++
+census through square side 4 and cube side 2. component-profiles.json includes
+the whole flood profile on the 3-cube. The four top-level CSVs are the
+exported research snapshot. seed-profiles.svg displays side length varied at
+four fixed blocks and block count varied at fixed side thirteen for every rule.
+
+    python3 check_four.py
+    python3 check_flood.py
+    python3 check_atlas.py
+    python3 small.py
+    python3 shift_layers.py 12 --witness
+
+check_four.py independently enumerates all four-hole squares of sides 5–13
+and replays the certificates. It requires C++17. four-certificates.zip
+contains the four hole indices and seed indices per representative, encoded
+as row times side plus column, starting at zero. To rebuild them run
+python3 sparse_squares.py 5 6 7 8 9 10 11 12 13 --out regenerated.
+check_flood.py rechecks the one-hole cubic radius extrema with BFS.
+check_atlas.py uses direct coordinate updates and small extremal controls.
+small.py requires a C++17 compiler and reruns the independent census. The
+last command regenerates the packing and checks its neighborhoods. Only
+optional graph regeneration with plot_atlas.py or plot_square.py requires Matplotlib.
+To rebuild tables.html and square-tables.tex from the four CSVs in this folder,
+run python3 publish_tables.py. To display a later export, first copy the four
+updated CSVs into a separate copy of the extracted program folder.
+
+Jacob Budnitz developed the extremal seed and timing questions and the
+comparison of 3D rules. He suggested using symmetric examples to prune work
+and writing reusable local programs to conserve compute. Codex developed the
+algorithms, software, benchmarks, graphics and checks.
+
+The matching four-hole lower bound and reduction to the exceptional family
+are kernel-checked in verification/AtlasFour.lean. From verification/, with
+the pinned Mathlib installed, use python3 verify_solution.py AtlasFour.lean
+SquarePollution.four_reduction (both arguments on the same command line).
+The exhaustive upper certificates are independently checked by C++ and by
+the executable Lean replay, python3 check_lean_four.py. The latter checks all
+distinct isometric images and both-slope coverage. This is a finite computation.

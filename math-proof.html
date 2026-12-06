@@ -42,7 +42,8 @@
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Discrete geometry</span></summary>
 <a href="#two-point-grip"><span><span class="proof-title">A sharp bound for Peter Brass’s two-point grip problem<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">Brass suggested a straight tripod. The paper gives a curved tripod attaining the bound and proves no connected object does worse. The simplex example without connectedness was already known. Priority for the connected extremum is provisional.</small></span></a>
-<a href="#three-row-lattice"><span><span class="proof-title">Three-row enlargements of a radius-three lattice core<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">Mehrdad gave the 388-site core and the boundary calculation for segment enlargements. This paper extends the calculation to three-row polygons of width at most 74 and proves a sharp certificate bound of 394. Priority for the family bound is unresolved. The global minimum remains open.</small></span></a>
+<a href="#radius-three-facets"><span><span class="proof-title">Boundary chains for the radius-three lattice core<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">Mehrdad found a core of 388 sites. A four-corner count gives a written proof that every other hull needs at least 390. Lean checks the chain identity and the sharp facet bounds. Priority for the global argument is provisional.</small></span></a>
+<a href="#three-row-lattice"><span><span class="proof-title">Three-row enlargements of a radius-three lattice core<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">Mehrdad gave the 388-site core and the boundary calculation for segment enlargements. This paper extends the calculation to three-row polygons of width at most 74 and proves a sharp certificate bound of 394. Priority for the family bound is unresolved. The later boundary-chain paper addresses arbitrary hulls.</small></span></a>
 </details>
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Mathematical phylogenetics</span></summary>
@@ -341,6 +342,12 @@
 <h3>A tripod attaining the bound</h3>
 <img src="images/proof-visuals/two-point-grip.png" width="620" loading="lazy" alt="Three arcs meet at a common vertex. The dashed equatorial triangle locates its centroid, the point used to attain the bound."/>
 <figcaption>Three arcs meet at a common vertex. The dashed equatorial triangle locates its centroid, the point used to attain the bound.</figcaption>
+</figure>
+<figure class="math-visual proof-visual" data-proof="radius-three-facets" hidden id="radius-three-facets-visual">
+<button aria-label="Enlarge the monotone chain diagram" class="window-control visual-expand" data-visual="radius-three-facets-visual" title="Enlarge figure" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>Consecutive squares on a corner</h3>
+<img src="images/proof-visuals/radius-three-facets.svg" width="620" height="214" loading="lazy" alt="The overlap of the first and third squares on a monotone lattice chain lies inside the middle square."/>
+<figcaption>Clipping all three squares to the same hull preserves this inclusion. It allows each new square to be counted using its immediate predecessor.</figcaption>
 </figure>
 <figure class="math-visual proof-visual" data-proof="three-row-lattice" hidden id="three-row-lattice-visual">
 <button aria-label="Enlarge the endpoint diagram" class="window-control visual-expand" data-visual="three-row-lattice-visual" title="Enlarge figure" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
@@ -1551,6 +1558,13 @@
 <p>Lean checks the recurrence-defined polynomial, strict interior coefficient inequalities, and existence of a weak mode for all n (paper states n&gt;=1) and ell&gt;=3. The combinatorial identification relies on the published recurrence and written matching argument. Two adjacent maximum coefficients are possible. Arbitrary uniform linear hypertrees are not covered.</p>
 <p>Qualified all-length uniform result. Galvin–Sharpe’s corrected journal Note 1.9 leaves a mode window; the later weighted theorem is eventual in length for each fixed positive weight pair. The general sector-to-log-concavity implication is due to Bahls, Devitt-Ryder, and Nguyen. Historical priority remains unresolved; no exhaustive clearance or independent peer review is claimed. <a href="https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p093.pdf">Source 1</a> · <a href="https://aixiv.science/abs/aixiv.260910.000002">Source 2</a> · <a href="https://ttn.people.clemson.edu/assets/bahlsdevittrydernguyenv2.pdf">Source 3</a></p>
 <div class="links"><a class="read-paper" href="manuscripts/uniform-hypercomb-modes.pdf">Read paper (PDF)</a> · <a href="manuscripts/sources/uniform-hypercomb-modes.zip">Manuscript source and Lean verification files</a></div>
+</section>
+<section class="proof" id="radius-three-facets" data-title="Boundary chains for the radius-three lattice core" data-pdf="manuscripts/radius-three-facets.pdf" data-source="manuscripts/sources/radius-three-facets.zip" tabindex="-1">
+<h2>Boundary chains for the radius-three lattice core</h2>
+<p>Mehrdad found a core of 388 sites. A four-corner count gives a written proof that every other hull needs at least 390. Lean checks the chain identity and the sharp facet bounds. Priority for the global argument is provisional.</p>
+<p>The minimum 388 is attained on the original hull. The proof of uniqueness on all hulls uses a geometric reduction given in the manuscript. End-to-end Lean verification of that reduction is open. Independent site counts matched the formula on 516 inputs.</p>
+<p><strong>Novelty and priority.</strong> The 388-site example and the unit-segment bound are prior. The radius-three inequality for every added polygon is likely novel. Mehrdad reported 1,243 sampled enlargements, whose individual inputs have not all been compared. <a href="https://arxiv.org/html/2611.18633v1#S7.SS1">Mehrdad’s Conjecture 7.3</a> · <a href="math-proof-priority.html#radius-three-facets">Priority assessment</a></p>
+<div class="links"><a class="read-paper" href="manuscripts/radius-three-facets.pdf">Read paper (PDF)</a> · <a href="manuscripts/sources/radius-three-facets.zip">LaTeX, Lean proofs, and verification data</a></div>
 </section>
 <section class="proof" id="three-row-lattice" data-title="Three-row enlargements of a radius-three lattice core" data-pdf="manuscripts/three-row-lattice.pdf" data-source="manuscripts/sources/three-row-lattice.zip" tabindex="-1">
 <h2>Three-row enlargements of a radius-three lattice core</h2>

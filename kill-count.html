@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kill Count — Jacob Budnitz</title>
+<meta name="description" content="Counterexamples, negative answers and corrections from Jacob Budnitz’s research archive, with links to public proofs where available.">
+<link rel="canonical" href="https://jacobbudnitz.com/kill-count.html">
+<link rel="icon" href="images/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #000;
+    --red: #ff2b20;
+    --red-dark: #7a0a05;
+    --yellow: #ffe14d;
+    --cyan: #35e6ff;
+    --green: #4dff88;
+    --pink: #ff6bf2;
+    --orange: #ff9a3c;
+    --white: #f4f4f4;
+    --dim: #98a0b8;
+    --panel: #05060d;
+    --line: #1b1e33;
+    --pixel: "Press Start 2P", "Courier New", monospace;
+    --term: "VT323", "Courier New", monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: var(--black);
+    color: var(--white);
+  }
+
+  body {
+    font-family: var(--term);
+    font-size: 20px;
+    line-height: 1.15;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: none;
+    font-smooth: never;
+  }
+
+  #stars {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    image-rendering: pixelated;
+  }
+
+  /* CRT scanlines */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.22) 2px 4px);
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    height: 100dvh;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* ---------- HUD ---------- */
+  .hud {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--pixel);
+    font-size: 10px;
+    line-height: 1.7;
+  }
+  .hud div:last-child { text-align: right; }
+  .hud .label { color: var(--red); display: block; }
+  .hud .value { color: var(--white); display: block; }
+
+  /* ---------- Title ---------- */
+  .title { text-align: center; }
+
+  h1 {
+    margin: 4px 0 0;
+    font-family: var(--pixel);
+    font-weight: 400;
+    font-size: clamp(20px, 6.3vw, 68px);
+    line-height: 1.2;
+    color: var(--red);
+    text-shadow: 0.07em 0.07em 0 var(--red-dark);
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  h1 .num { color: var(--red); display: inline-block; min-width: 2ch; text-align: left; }
+
+  .tagline {
+    margin: 12px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    font-family: var(--pixel);
+    font-size: clamp(7px, 1.5vw, 11px);
+    line-height: 1.6;
+    color: var(--cyan);
+  }
+  .sprite { width: 33px; height: 24px; flex: none; image-rendering: pixelated; animation: bob 1s steps(2) infinite; }
+  .sprite:last-child { animation-delay: .5s; }
+  @keyframes bob { 50% { transform: translateY(3px); } }
+
+  /* ---------- Board ---------- */
+  .board {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--panel);
+    border: 4px solid var(--white);
+    box-shadow: 0 0 0 4px var(--black), 0 0 0 8px var(--red);
+    margin: 8px 8px 0;
+  }
+
+  .board-head, .board-foot {
+    font-family: var(--pixel);
+    font-size: 10px;
+    line-height: 1.6;
+    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: 6ch 1fr auto;
+    gap: 14px;
+    align-items: center;
+  }
+  .board-head {
+    color: var(--red);
+    border-bottom: 4px solid var(--white);
+  }
+  .board-head span:last-child { padding-right: 18px; }
+  .board-foot {
+    grid-template-columns: 1fr auto;
+    color: var(--dim);
+    border-top: 4px solid var(--white);
+  }
+  .board-foot .hint { color: var(--yellow); animation: blink 1s steps(2) infinite; }
+  .board-foot .hint.done { animation: none; color: var(--dim); }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 4px solid var(--white);
+    font-family: var(--pixel);
+    font-size: 10px;
+    line-height: 1;
+  }
+  .search label { color: var(--yellow); white-space: nowrap; }
+  .search input {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--term);
+    font-size: 22px;
+    line-height: 1;
+    color: var(--white);
+    background: var(--black);
+    border: 2px solid var(--dim);
+    border-radius: 0;
+    padding: 5px 8px 4px;
+    caret-color: var(--yellow);
+    text-transform: uppercase;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .search input::placeholder { color: #5b6280; opacity: 1; }
+  .search input:focus { outline: none; border-color: var(--yellow); }
+  .search input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+  .search button {
+    font-family: var(--pixel);
+    font-size: 10px;
+    line-height: 1;
+    color: var(--black);
+    background: var(--white);
+    border: 0;
+    border-radius: 0;
+    padding: 9px 10px 8px;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--red-dark);
+  }
+  .search button:hover, .search button:focus-visible { background: var(--yellow); outline: none; }
+  .search button:active { transform: translate(4px, 4px); box-shadow: none; }
+
+  .empty {
+    font-family: var(--pixel);
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--red);
+    text-align: center;
+    padding: 48px 16px;
+  }
+  .list [hidden], .search [hidden] { display: none; }
+
+  .list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: scroll;
+    overscroll-behavior: contain;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Firefox only. Chrome and Safari use the ::-webkit-scrollbar rules below,
+     which keep the bar visible at all times (standard properties would override them). */
+  @supports not selector(::-webkit-scrollbar) {
+    .list { scrollbar-width: auto; scrollbar-color: var(--red) #0d0f1c; }
+  }
+  .list:focus-visible { outline: 4px solid var(--yellow); outline-offset: -4px; }
+  .list::-webkit-scrollbar { width: 16px; }
+  .list::-webkit-scrollbar-track {
+    background: #0d0f1c;
+    border-left: 4px solid var(--white);
+  }
+  .list::-webkit-scrollbar-thumb {
+    background: var(--red);
+    border: 2px solid var(--red-dark);
+    border-left: 6px solid var(--white);
+  }
+
+  .stage {
+    font-family: var(--pixel);
+    font-size: 10px;
+    line-height: 1.6;
+    color: var(--black);
+    background: var(--red);
+    padding: 8px 14px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .stage.assist { background: var(--dim); }
+
+  .row {
+    display: grid;
+    grid-template-columns: 6ch 1fr auto;
+    gap: 14px;
+    align-items: start;
+    padding: 14px 14px 13px;
+    border-bottom: 2px dashed var(--line);
+    position: relative;
+  }
+  .row:hover, .row:focus-within { background: #0d1024; }
+  .row:hover::before, .row:focus-within::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 16px;
+    border: 5px solid transparent;
+    border-left: 8px solid var(--white);
+  }
+
+  .rank {
+    font-family: var(--pixel);
+    font-size: 12px;
+    line-height: 1.5;
+    padding-left: 4px;
+  }
+  .who {
+    font-family: var(--pixel);
+    font-size: 12px;
+    line-height: 1.5;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+  .star {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 8px;
+    vertical-align: -1px;
+    background: var(--yellow);
+    clip-path: polygon(45% 0, 55% 0, 55% 27%, 64% 27%, 64% 36%, 100% 36%, 100% 45%, 82% 45%, 82% 55%, 73% 55%, 73% 73%, 82% 73%, 82% 100%, 64% 100%, 64% 82%, 36% 82%, 36% 100%, 18% 100%, 18% 73%, 27% 73%, 27% 55%, 18% 55%, 18% 45%, 0 45%, 0 36%, 36% 36%, 36% 27%, 45% 27%);
+  }
+  .badge {
+    display: inline-block;
+    font-family: var(--pixel);
+    font-size: 8px;
+    line-height: 1;
+    color: var(--green);
+    border: 2px solid var(--green);
+    padding: 3px 4px 2px;
+    margin-left: 8px;
+    vertical-align: 2px;
+    white-space: nowrap;
+  }
+  .claim { margin-top: 5px; font-size: 22px; color: var(--white); }
+  .kill { margin-top: 2px; font-size: 20px; color: var(--dim); max-width: 84ch; }
+
+  .c0 .rank, .c0 .who { color: var(--yellow); }
+  .c1 .rank, .c1 .who { color: var(--cyan); }
+  .c2 .rank, .c2 .who { color: var(--green); }
+  .c3 .rank, .c3 .who { color: var(--pink); }
+  .c4 .rank, .c4 .who { color: var(--orange); }
+  .row.is-assist .rank, .row.is-assist .who { color: var(--dim); }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+    min-width: 13ch;
+  }
+  .proof {
+    font-family: var(--pixel);
+    font-size: 10px;
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+    color: var(--black);
+    background: var(--yellow);
+    padding: 9px 10px 8px;
+    box-shadow: 4px 4px 0 var(--red-dark);
+    white-space: nowrap;
+  }
+  .proof:hover, .proof:focus-visible {
+    background: var(--white);
+    outline: none;
+    box-shadow: 4px 4px 0 var(--red);
+  }
+  .proof:active { transform: translate(4px, 4px); box-shadow: none; }
+  .proof.none {
+    color: var(--dim);
+    background: transparent;
+    box-shadow: none;
+    border: 2px dashed #3a4060;
+    padding: 7px 8px 6px;
+  }
+
+  /* ---------- Footer ---------- */
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 18px;
+    font-family: var(--pixel);
+    font-size: 9px;
+    line-height: 1.7;
+    color: var(--dim);
+    padding: 8px 8px 0;
+  }
+  .foot nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .foot a { color: var(--cyan); text-decoration: none; }
+  .foot a:hover, .foot a:focus-visible { color: var(--yellow); outline: none; text-decoration: underline; }
+
+  noscript p { font-family: var(--pixel); font-size: 10px; line-height: 1.8; padding: 20px; color: var(--yellow); }
+
+  /* Short viewports: let the page scroll and give the list a fixed window */
+  @media (max-height: 620px) {
+    .wrap { height: auto; }
+    .board { flex: none; }
+    .list { flex: none; height: 440px; }
+  }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 10px 8px 10px; gap: 10px; }
+    .hud { font-size: 8px; }
+    .sprite { display: none; }
+    .board { margin: 8px 8px 0; }
+    .board-head { grid-template-columns: 5ch 1fr; }
+    .board-head span:last-child { display: none; }
+    .board-head, .board-foot, .stage { font-size: 8px; padding: 8px 10px; }
+    .search { font-size: 8px; padding: 8px 10px; gap: 8px; }
+    .search button { font-size: 8px; }
+    .row { grid-template-columns: 5ch 1fr; gap: 10px; padding: 12px 10px; }
+    .rank, .who { font-size: 10px; }
+    .links { grid-column: 2; flex-direction: row; flex-wrap: wrap; min-width: 0; margin-top: 4px; }
+    .foot { font-size: 8px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sprite, .board-foot .hint { animation: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header class="hud">
+    <div><span class="label">PLAYER 1</span><span class="value">J. BUDNITZ</span></div>
+    <div><span class="label">LAST UPDATE</span><span class="value" id="updated">06 DEC 2026</span></div>
+  </header>
+
+  <div class="title">
+    <!-- The number is a fallback. The script overwrites it with the number of counted entries in KILLS. -->
+    <h1 id="kill-title" aria-label="Kill count: 29">KILL COUNT: <span class="num" id="count" aria-hidden="true">29</span></h1>
+    <p class="tagline">
+      <svg class="sprite" viewBox="0 0 11 8" aria-hidden="true"></svg>
+      <span>CONJECTURES, THEOREMS AND OPEN QUESTIONS SHOT DOWN</span>
+      <svg class="sprite" viewBox="0 0 11 8" aria-hidden="true"></svg>
+    </p>
+  </div>
+
+  <main class="board" aria-labelledby="kill-title">
+    <div class="search" role="search">
+      <label for="q">SEARCH</label>
+      <input id="q" type="search" placeholder="Name or topic" autocomplete="off" autocapitalize="off" spellcheck="false" aria-controls="list">
+      <button type="button" id="clear" hidden>CLEAR</button>
+    </div>
+    <div class="board-head" aria-hidden="true">
+      <span>RANK</span><span>TARGET</span><span>PROOF</span>
+    </div>
+    <ol class="list" id="list" tabindex="0" aria-label="Disproved claims. Scrollable list."></ol>
+    <div class="board-foot">
+      <span id="tally" aria-live="polite">29 CONFIRMED - 3 ASSISTS</span>
+      <span class="hint" id="hint">SCROLL FOR MORE</span>
+    </div>
+    <noscript><p>This list needs JavaScript. Public proofs are linked from the <a href="math-proof.html" style="color:#35e6ff">proof archive</a>.</p></noscript>
+  </main>
+
+  <footer class="foot">
+    <span>PRIORITY IS PROVISIONAL UNLESS NOTED IN THE PROOF.</span>
+    <nav aria-label="Site">
+      <a href="math-proof.html">&lt; PROOF ARCHIVE</a>
+      <a href="math-proof-priority.html">PRIORITY REVIEW</a>
+      <a href="index.html">HOME</a>
+    </nav>
+  </footer>
+</div>
+
+<script>
+/* ------------------------------------------------------------------
+   DATA. One object per row. The big number in the title is the count
+   of entries with counted !== false, so adding a row updates it.
+
+   who     author(s) of the claim (shown in the pixel font, uppercased)
+   claim   which conjecture / theorem / question
+   kill    one line on what the counterexample shows
+   links   [{ slug }] for an archive anchor, or [{ href, label }] for an
+           outside link. Leave empty when no public proof page exists.
+   lean    true when Lean checks the counterexample, not necessarily every extension
+   top     true for the four strongest cases named in the handoff
+   counted false for results that someone else refuted first (assists)
+------------------------------------------------------------------- */
+const ARCHIVE_URL = "math-proof.html";
+
+const STAGES = [
+  { id: "s1", label: "STAGE 1 - CONJECTURES AND STATED THEOREMS" },
+  { id: "s2", label: "STAGE 2 - OPEN QUESTIONS ANSWERED NO" },
+  { id: "s3", label: "STAGE 3 - EXTENSIONS AND PROOF STEPS" },
+  { id: "assist", label: "ASSISTS - REFUTED EARLIER, FOLLOW-UP WITNESS", assist: true }
+];
+
+const KILLS = [
+  /* ---- Stage 1: published conjectures and stated theorems ---- */
+  { stage: "s1", who: "Grytczuk-Kordulewski-Pawlik", claim: "Conjecture 11 - squarefree greedy insertion",
+    kill: "A 43-letter ternary seed has three legal internal insertions and gets stuck at length 48 after five prescribed moves. The single-letter case remains open.",
+    links: [{ slug: "nonchalant" }], lean: true, top: true },
+  { stage: "s1", who: "Peca-Medlin", claim: "Conjecture 2 - GreedyComb",
+    kill: "A comb with three 36-vertex teeth burns in ten rounds. Every GreedyComb starting offset needs eleven.",
+    links: [{ slug: "greedy-combs" }], lean: true, top: true },
+  { stage: "s1", who: "Hughes", claim: "Conjecture 3.2.4.1 and Lemma 3.2.4 - monotone cooling",
+    kill: "An 11-vertex lobster cools in six rounds. Every schedule monotone along its diameter stops at five.",
+    links: [{ slug: "nonmonotone-cooling-spines" }], lean: true, top: true },
+  { stage: "s1", who: "Hughes", claim: "Theorem 3.4.1, equation (3.3) - three-legged spiders",
+    kill: "For leg lengths 2, 3, 4 the printed value is six and the optimum is five. The corrected formula covers ties.",
+    links: [{ slug: "cooling-spiders" }], lean: true },
+  { stage: "s1", who: "Hughes", claim: "Theorem 4.2.1 - odd-cycle sunlet formula",
+    kill: "The three-cycle sunlet cools in three rounds. The printed odd-cycle formula gives four there and holds from cycle length four onward.",
+    links: [{ slug: "private-leaf-cooling" }] },
+  { stage: "s1", who: "Narayanan-Sabbagh-Voudouris", claim: "Convergence on spiders",
+    kill: "Every agent returns after twenty improving jumps on a nine-vertex spider with three vacancies. The family extends to every vacancy count of at least three.",
+    links: [{ slug: "spider-jumps" }], lean: true },
+  { stage: "s1", who: "Gawron-Miska-Ulas", claim: "Conjecture 5.10 - three-color clause",
+    kill: "Earlier public data show equality at index 1, contradicting the strict sign. The classification puts the last reversal at index 23.",
+    links: [{ slug: "radix-partitions" }] },
+  { stage: "s1", who: "Aliste-Prieto-de Mier-Zamora", claim: "Conjecture 15 - restricted U-polynomials",
+    kill: "At restriction order 80, two nonisomorphic trees have equal restricted U-polynomials and at most 51,539,738,625 vertices each, using an earlier transfer theorem.",
+    links: [] },
+  { stage: "s1", who: "Knor-Škrekovski-Tepeh", claim: "Edge-Wiener dumbbell conjecture - all-orders wording",
+    kill: "The order-three exception follows from earlier work. At order seven, the complete graph scores 315 and every eligible dumbbell at most 175.",
+    links: [{ slug: "edge-wiener-dumbbells" }] },
+  { stage: "s1", who: "Graf-Mayer", claim: "Conjecture 3 - two class comparisons",
+    kill: "Piecewise-testable and strictly piecewise languages both sit properly inside the input-output tier class.",
+    links: [{ slug: "piecewise-output-tiers" }], lean: true },
+  { stage: "s1", who: "Dai-Futrell", claim: "Monotone predictive memory and efficiency",
+    kill: "In the uniform reset model, both can fall as language support expands, even with alphabet, state count and mean word length matched.",
+    links: [{ slug: "reset-memory-efficiency" }] },
+
+  /* ---- Stage 2: published questions answered negatively ---- */
+  { stage: "s2", who: "Brešar-Hedžet-Henning", claim: "Polluted-grid sharpness",
+    kill: "Eight holes at Manhattan distance two from the center of a 7×7 grid force 16 seeds against a proposed 15. An older packing gives counterexamples on larger boards.",
+    links: [{ slug: "proof-4" }], lean: true, top: true },
+  { stage: "s2", who: "Brešar-Hedžet-Herrman", claim: "Direct-product percolation - Problems 3 and 4",
+    kill: "Factors needing two and four seeds give a product needing ten. A connected factor can need arbitrarily many while its direct square needs two.",
+    links: [{ slug: "product-bounds" }] },
+  { stage: "s2", who: "Narayanan-Sabbagh-Voudouris", claim: "Equilibrium reachability on trees",
+    kill: "A 39-site tree with one vacancy has a closed cycle of placements. No improving sequence from them reaches equilibrium.",
+    links: [{ slug: "tree-reachability" }], lean: true },
+  { stage: "s2", who: "Narayanan-Sabbagh-Voudouris", claim: "Convergence on cubic graphs",
+    kill: "The cube cycles with three vacancies. Connected cubic examples exist for every larger vacancy count.",
+    links: [{ slug: "cubic-cycles" }], lean: true },
+  { stage: "s2", who: "Ferdjallah-Kerdjoudj-Raspaud", claim: "Question 1 - injective edge colorings from lists",
+    kill: "A double star needs two ordinary injective edge colors. The classical list obstruction on K₃,₃ gives two-color lists that admit no coloring.",
+    links: [{ slug: "injective-edge-lists" }] },
+  { stage: "s2", who: "Davies", claim: "Additive simplicial approximation",
+    kill: "No coarsely dense unit-edge graph embedded in the Euclidean plane approximates all distances under inclusion within a fixed additive error.",
+    links: [{ slug: "additive-simplicial-plane" }], lean: true },
+  { stage: "s2", who: "Cai and coauthors", claim: "Squishy Grid - Question 3",
+    kill: "Every i.i.d. nonnegative edge law misses Euclidean expected minimum-hop costs along some integer ray.",
+    links: [{ slug: "minimum-hop-grid" }] },
+  { stage: "s2", who: "Chepoi-Estellon-Naves", claim: "Question 4.3 - square complexes",
+    kill: "Finite two-dimensional CAT(0) square complexes can have packing number one and unbounded equal-radius covering number.",
+    links: [] },
+  { stage: "s2", who: "Graf", claim: "Intersection with a strictly local language",
+    kill: "Zelenskii supplied an earlier example. The archive gives a criterion and an explicit three-letter witness for failure under intersection.",
+    links: [{ slug: "output-tier-closure" }], lean: true },
+  { stage: "s2", who: "Yolyan", claim: "Equivalence of weak determinism definitions",
+    kill: "Yolyan’s bidirectional spreading example satisfies the simultaneous-application definition and violates the printed bimachine definition, even when output origins can change.",
+    links: [{ slug: "weak-determinism-direction" }], lean: true },
+  { stage: "s2", who: "Yi", claim: "Polynomial total length at fixed tier width",
+    kill: "A necessary positive example can be exponentially long at width three. Width two suffices when full-alphabet adjacency rules are allowed.",
+    links: [{ slug: "narrow-tier-sample-length" }, { slug: "two-symbol-tier-length" }], lean: true },
+
+  /* ---- Stage 3: proposed extensions and proof steps ---- */
+  { stage: "s3", who: "Poullot", claim: "Extension to arbitrary seeds",
+    kill: "Constant seeds (1, 1, 1) violate eventual ultra-log-concavity in every dimension from 29 onward.",
+    links: [{ slug: "coherent-paths" }], lean: true },
+  { stage: "s3", who: "Graf-Mayer", claim: "Proposed separator and complement nonclosure",
+    kill: "Their five-letter candidate belongs to the class it was meant to separate, and the class is closed under complement.",
+    links: [{ slug: "alternating-tier" }, { slug: "tier-complement-normal-form" }] },
+  { stage: "s3", who: "Hampe", claim: "Figure 2 - simultaneous insertion rules",
+    kill: "Two simultaneous insertion rules classified as non-star-free have star-free ranges outside strict locality.",
+    links: [{ slug: "epenthesis-star-free" }] },
+  { stage: "s3", who: "Swanson", claim: "Tier independence on trees",
+    kill: "A five-letter tree language needs three tiers for one sibling factor despite a tier-independent grammar.",
+    links: [{ slug: "tree-tier-independence" }] },
+  { stage: "s3", who: "Hung and colleagues", claim: "Information-profile identifiability",
+    kill: "Two binary regular languages share mutual-information profiles at every length and after projection onto any tier. One is strictly 3-local. The other lies outside single-tier strict locality.",
+    links: [{ slug: "information-profile-collision" }] },
+  { stage: "s3", who: "Cameron-Li", claim: "Eulerian fort transfer - Theorem 6.2, version 1",
+    kill: "A bouquet of three triangles breaks the fort-preservation step. The Eulerian lower bound remains open in the project record.",
+    links: [] },
+  { stage: "s3", who: "Quantitative boundaries", claim: "Three benchmarks beaten",
+    kill: "A 16-uniform hypergraph beats 2/k. A connected cubic bipartite graph has 21 marked edges with no six compatible in one color. A width-four election improves the earlier width-five detour.",
+    links: [{ slug: "uniform-threshold" }, { slug: "injective-edge-five" }, { slug: "ejr-short-intervals" }] },
+
+  /* ---- Assists: refuted earlier by others, with a project follow-up. Not counted. ---- */
+  { stage: "assist", counted: false, who: "Graph Brain", claim: "Independence, girth and Lovász theta",
+    kill: "Refuted in 2017 on 41 vertices. The follow-up witness is the 50-vertex Hoffman-Singleton complement.",
+    links: [{ href: "https://github.com/math1um/objects-invariants-properties/issues/194", label: "2017 POST" }] },
+  { stage: "assist", counted: false, who: "Baliga-Xie-Byju", claim: "Greedy BPE with ambiguous spellings",
+    kill: "Xiaoyu He disproved it first. Four greedy merges save 132 tokens, below the guaranteed 135. Four other legal merges save 288.",
+    links: [{ slug: "bpe-ambiguity" }] },
+  { stage: "assist", counted: false, who: "Yee", claim: "Linear threshold for adjacent hook counts",
+    kill: "Ferudun disproved the linear threshold. The follow-up locates the last reversal within a bounded remainder and gives its quadratic growth in two classes.",
+    links: [{ slug: "hook-threshold" }] }
+];
+
+/* ---------- Render ---------- */
+(function () {
+  const list = document.getElementById("list");
+  const ordinal = n => {
+    const s = ["TH", "ST", "ND", "RD"], v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  };
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  };
+
+  let rank = 0;
+  const groups = [];
+  /* Lowercase, strip accents, treat dashes as spaces: "bresar hedzet" finds "Brešar-Hedžet" */
+  const fold = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[-–—]+/g, " ");
+  STAGES.forEach(stage => {
+    const rows = KILLS.filter(k => k.stage === stage.id);
+    if (!rows.length) return;
+
+    const head = el("li", "stage" + (stage.assist ? " assist" : ""));
+    head.append(el("span", null, stage.label), el("span", null, "x" + rows.length));
+    list.append(head);
+    const group = { head, rows: [] };
+    groups.push(group);
+
+    rows.forEach(k => {
+      const counted = k.counted !== false;
+      const row = el("li", "row " + (counted ? "c" + (rank % 5) : "is-assist"));
+      row.append(el("div", "rank", counted ? ordinal(++rank) : "AST"));
+
+      const body = el("div", "body");
+      const who = el("div", "who");
+      if (k.top) {
+        const star = el("span", "star");
+        star.setAttribute("role", "img");
+        star.setAttribute("aria-label", "Top kill");
+        who.append(star);
+      }
+      who.append(document.createTextNode(k.who));
+      if (k.lean) who.append(el("span", "badge", "LEAN OK"));
+      body.append(who, el("div", "claim", k.claim), el("div", "kill", k.kill));
+      row.append(body);
+
+      const links = el("div", "links");
+      if (!k.links || !k.links.length) {
+        links.append(el("span", "proof none", "NO LINK YET"));
+      } else {
+        k.links.forEach((l, i) => {
+          const a = el("a", "proof");
+          a.href = l.href || ARCHIVE_URL + "#" + l.slug;
+          a.textContent = l.label ? l.label + " >" : (k.links.length > 1 ? "PROOF " + (i + 1) + " >" : "PROOF >");
+          a.setAttribute("aria-label", (l.label || "Proof" + (k.links.length > 1 ? " " + (i + 1) : "")) + ": " + k.who + ", " + k.claim);
+          if (l.href) { a.target = "_blank"; a.rel = "noopener"; }
+          links.append(a);
+        });
+      }
+      row.append(links);
+      list.append(row);
+      group.rows.push({ node: row, text: fold([k.who, k.claim, k.kill, stage.label, k.lean ? "lean" : "", k.top ? "top" : ""].join(" ")) });
+    });
+  });
+
+  const empty = el("li", "empty", "NO TARGETS FOUND");
+  empty.hidden = true;
+  list.append(empty);
+
+  /* Title count and tally */
+  const total = KILLS.filter(k => k.counted !== false).length;
+  const assists = KILLS.length - total;
+  const countEl = document.getElementById("count");
+  document.getElementById("kill-title").setAttribute("aria-label", "Kill count: " + total);
+  const tally = document.getElementById("tally");
+  const fullTally = total + " CONFIRMED" + (assists ? " - " + assists + " ASSIST" + (assists > 1 ? "S" : "") : "");
+  tally.textContent = fullTally;
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) {
+    countEl.textContent = total;
+  } else {
+    let n = 0;
+    countEl.textContent = 0;
+    const tick = setInterval(() => {
+      countEl.textContent = ++n;
+      if (n >= total) clearInterval(tick);
+    }, Math.max(20, 900 / total));
+  }
+
+  /* Scroll hint stops blinking once the end has been reached */
+  const hint = document.getElementById("hint");
+  const check = () => {
+    if (list.scrollTop + list.clientHeight >= list.scrollHeight - 8) {
+      hint.textContent = "END OF LIST";
+      hint.classList.add("done");
+    } else if (hint.classList.contains("done")) {
+      hint.textContent = "SCROLL FOR MORE";
+      hint.classList.remove("done");
+    }
+  };
+  list.addEventListener("scroll", check, { passive: true });
+  check();
+
+  /* Search: every typed word must appear in the row. The title count never changes. */
+  const q = document.getElementById("q");
+  const clear = document.getElementById("clear");
+  function filter() {
+    const terms = fold(q.value).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    groups.forEach(g => {
+      let any = false;
+      g.rows.forEach(r => {
+        const hit = terms.every(t => r.text.includes(t));
+        r.node.hidden = !hit;
+        if (hit) { any = true; shown++; }
+      });
+      g.head.hidden = !any;
+    });
+    empty.hidden = shown > 0;
+    clear.hidden = !terms.length;
+    tally.textContent = terms.length ? shown + (shown === 1 ? " MATCH" : " MATCHES") + " OF " + KILLS.length : fullTally;
+    list.scrollTop = 0;
+    check();
+  }
+  q.addEventListener("input", filter);
+  clear.addEventListener("click", () => { q.value = ""; filter(); q.focus(); });
+  addEventListener("keydown", e => {
+    if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+    else if (e.key === "Escape" && document.activeElement === q && q.value) { q.value = ""; filter(); }
+  });
+
+  /* Header sprites: an original 11×8 pixel bug, drawn as SVG rects */
+  const BUG = [
+    "X...X.X...X",
+    "XX..XXX..XX",
+    "XXX.XoX.XXX",
+    ".XXXXXXXXX.",
+    "..XX.X.XX..",
+    "...XXXXX...",
+    "..X.X.X.X..",
+    ".X.......X."
+  ];
+  document.querySelectorAll(".sprite").forEach(svg => {
+    BUG.forEach((line, y) => [...line].forEach((ch, x) => {
+      if (ch === ".") return;
+      const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      r.setAttribute("x", x); r.setAttribute("y", y);
+      r.setAttribute("width", 1); r.setAttribute("height", 1);
+      r.setAttribute("fill", ch === "o" ? "#ffe14d" : "#35e6ff");
+      svg.append(r);
+    }));
+  });
+
+  /* ---------- Starfield ---------- */
+  const canvas = document.getElementById("stars");
+  const ctx = canvas.getContext("2d");
+  const COLORS = ["#f4f4f4", "#ff2b20", "#ffe14d", "#35e6ff", "#4dff88", "#ff6bf2"];
+  const SCALE = 3; /* one canvas pixel covers 3 CSS pixels, so stars stay chunky */
+  let stars = [], w = 0, h = 0;
+
+  function resize() {
+    w = canvas.width = Math.ceil(innerWidth / SCALE);
+    h = canvas.height = Math.ceil(innerHeight / SCALE);
+    const count = Math.round((w * h) / 900);
+    stars = Array.from({ length: count }, () => ({
+      x: Math.floor(Math.random() * w),
+      y: Math.random() * h,
+      v: 0.08 + Math.random() * 0.5,
+      c: COLORS[Math.floor(Math.random() * COLORS.length)],
+      t: Math.random() * 200
+    }));
+    draw(false);
+  }
+  function draw(move) {
+    ctx.clearRect(0, 0, w, h);
+    for (const s of stars) {
+      if (move) {
+        s.y += s.v;
+        s.t += 1;
+        if (s.y > h) { s.y = 0; s.x = Math.floor(Math.random() * w); }
+      }
+      if (Math.floor(s.t / 24) % 4 === 0) continue; /* twinkle off */
+      ctx.fillStyle = s.c;
+      ctx.fillRect(s.x, Math.floor(s.y), 1, 1);
+    }
+  }
+  addEventListener("resize", resize);
+  resize();
+  if (!reduced) {
+    (function loop() {
+      if (!document.hidden) draw(true);
+      requestAnimationFrame(loop);
+    })();
+  }
+})();
+</script>
+</body>
+</html>

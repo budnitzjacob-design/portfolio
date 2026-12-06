@@ -1,5 +1,5 @@
 POLLUTED GRID ATLAS
-Release 1.2, December 6, 2026
+Release 1.3, December 6, 2026
 
 Start here
 Open tables.html to look up a block count, seed bounds and fastest-time endpoints
@@ -18,7 +18,7 @@ For the numerical search, use Python 3.10 or newer. On macOS double-click
 The default is one local worker. The 60 seconds budget search across all four
 models. Reading tables, initializing the program and exporting files take
 additional time. Run it again to resume. The program uses no network or model
-API. The current tables include n=0 through 13. To export without any search:
+API. The current tables include n=0 through 20. To export without any search:
 
     python3 run_atlas.py --seconds 0
 
@@ -29,7 +29,7 @@ To concentrate on one model or one parameter pair:
 
 Use the runner once to create my-results. A targeted search requires an export
 afterward to refresh the CSVs (python3 run_atlas.py --seconds 0). Add --seeds-only to the runner for seed costs
-alone. With --max-n 17 the runner generates bounds up to 17 and shares the same
+alone. With --max-n 20 the runner generates bounds through side 20 and shares the same
 search budget. Difficult middle ranges grow exponentially. Run one instance
 per output folder. Ctrl-C stops a run. Committed checkpoints survive. Send
 my-results/results-to-share.zip to share the four tables and the saved work.
@@ -52,8 +52,8 @@ seed_lower and seed_upper enclose W. They meet when the value is determined.
 For each layout attaining W, minimize time among filling sets of exactly W
 seeds. The two timing columns are the minimum and maximum of that fastest
 time over the tied layouts. Blank means unresolved. Timing status is reported
-only when both extrema are known. The empty board has cost and time zero. For a worked example, find n=13,
-blocks=4 in square.csv. Both seed bounds are 17. The empty timing fields
+only when both extrema are known. The empty board has cost and time zero. For a worked example, find n=20,
+blocks=4 in square.csv. Both seed bounds are 24. The empty timing fields
 mean that the fastest-time endpoints for this case are unresolved.
 
 Evidence, scope and methods
@@ -94,7 +94,7 @@ initialization. small-times.csv comes from an independent all-subset C++
 census through square side 4 and cube side 2. component-profiles.json includes
 the whole flood profile on the 3-cube. The four top-level CSVs are the
 exported research snapshot. seed-profiles.svg displays side length varied at
-four fixed blocks and block count varied at fixed side thirteen for every rule.
+four fixed blocks and block count varied at fixed side twenty for every rule.
 
     python3 check_four.py
     python3 check_flood.py
@@ -102,11 +102,11 @@ four fixed blocks and block count varied at fixed side thirteen for every rule.
     python3 small.py
     python3 shift_layers.py 12 --witness
 
-check_four.py independently enumerates all four-hole squares of sides 5–13
+check_four.py independently enumerates all four-hole squares of sides 5–20
 and replays the certificates. It requires C++17. four-certificates.zip
 contains the four hole indices and seed indices per representative, encoded
 as row times side plus column, starting at zero. To rebuild them run
-python3 sparse_squares.py 5 6 7 8 9 10 11 12 13 --out regenerated.
+python3 sparse_squares.py 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 --out regenerated.
 check_flood.py rechecks the one-hole cubic radius extrema with BFS.
 check_atlas.py uses direct coordinate updates and small extremal controls.
 small.py requires a C++17 compiler and reruns the independent census. The
@@ -126,5 +126,6 @@ are kernel-checked in verification/AtlasFour.lean. From verification/, with
 the pinned Mathlib installed, use python3 verify_solution.py AtlasFour.lean
 SquarePollution.four_reduction (both arguments on the same command line).
 The exhaustive upper certificates are independently checked by C++ and by
-the executable Lean replay, python3 check_lean_four.py. The latter checks all
+the executable Lean replay, python3 check_lean_four.py. The latter uses lean and leanc from the pinned Lean toolchain to build a native
+replay executable, checking one side at a time. It checks all
 distinct isometric images and both-slope coverage. This is a finite computation.

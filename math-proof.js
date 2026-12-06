@@ -268,7 +268,7 @@ function selectProof(revealInIndex = false) {
     else choice.removeAttribute('aria-current');
   }
   const coverage = $('#lean-coverage');
-  coverage.hidden = false;
+  coverage.hidden = record.dataset.hideLeanBanner === 'true';
   const coverageLink = coverage.querySelector('a');
   coverageLink.href = record.dataset.leanStatus ? 'math-proof-lean.html#' + record.id : 'math-proof-lean.html';
   coverageLink.textContent = record.dataset.leanStatus || 'Lean review pending';

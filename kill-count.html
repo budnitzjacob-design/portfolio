@@ -252,7 +252,7 @@
     top: 0;
     z-index: 2;
   }
-  .stage.assist { background: var(--dim); }
+  .stage.novel { background: var(--dim); }
 
   .row {
     display: grid;
@@ -315,7 +315,7 @@
   .c2 .rank, .c2 .who { color: var(--green); }
   .c3 .rank, .c3 .who { color: var(--pink); }
   .c4 .rank, .c4 .who { color: var(--orange); }
-  .row.is-assist .rank, .row.is-assist .who { color: var(--dim); }
+  .row.is-novel .rank, .row.is-novel .who { color: var(--dim); }
 
   .links {
     display: flex;
@@ -407,8 +407,8 @@
   </header>
 
   <div class="title">
-    <!-- The number is a fallback. The script overwrites it with the number of counted entries in KILLS. -->
-    <h1 id="kill-title" aria-label="Kill count: 29">KILL COUNT: <span class="num" id="count" aria-hidden="true">29</span></h1>
+    <!-- When priority changes, update the fallback count here and in the proof archive title bar. -->
+    <h1 id="kill-title" aria-label="Kill count: 4">KILL COUNT: <span class="num" id="count" aria-hidden="true">4</span></h1>
     <p class="tagline">
       <svg class="sprite" viewBox="0 0 11 8" aria-hidden="true"></svg>
       <span>CONJECTURES, THEOREMS AND OPEN QUESTIONS SHOT DOWN</span>
@@ -427,14 +427,14 @@
     </div>
     <ol class="list" id="list" tabindex="0" aria-label="Disproved claims. Scrollable list."></ol>
     <div class="board-foot">
-      <span id="tally" aria-live="polite">29 CONFIRMED - 3 ASSISTS</span>
+      <span id="tally" aria-live="polite">4 LIKELY PRIORITY</span>
       <span class="hint" id="hint">SCROLL FOR MORE</span>
     </div>
     <noscript><p>This list needs JavaScript. Public proofs are linked from the <a href="math-proof.html" style="color:#35e6ff">proof archive</a>.</p></noscript>
   </main>
 
   <footer class="foot">
-    <span>PRIORITY IS PROVISIONAL UNLESS NOTED IN THE PROOF.</span>
+    <span>THE COUNT INCLUDES ONLY LIKELY-PRIORITY REFUTATIONS.</span>
     <nav aria-label="Site">
       <a href="math-proof.html">&lt; PROOF ARCHIVE</a>
       <a href="math-proof-priority.html">PRIORITY REVIEW</a>
@@ -445,8 +445,8 @@
 
 <script>
 /* ------------------------------------------------------------------
-   DATA. One object per row. The big number in the title is the count
-   of entries with counted !== false, so adding a row updates it.
+   DATA. One object per row. Use the claim-level Priority Review to place
+   entries. Only the priority group contributes to the headline count.
 
    who     author(s) of the claim (shown in the pixel font, uppercased)
    claim   which conjecture / theorem / question
@@ -455,121 +455,90 @@
            outside link. Leave empty when no public proof page exists.
    lean    true when Lean checks the counterexample, not necessarily every extension
    top     true for the four strongest cases named in the handoff
-   counted false for results that someone else refuted first (assists)
+   group   priority for likely priority on the refutation, novel for an
+           assessed novel contribution without likely priority on the refutation
 ------------------------------------------------------------------- */
 const ARCHIVE_URL = "math-proof.html";
 
-const STAGES = [
-  { id: "s1", label: "STAGE 1 - CONJECTURES AND STATED THEOREMS" },
-  { id: "s2", label: "STAGE 2 - OPEN QUESTIONS ANSWERED NO" },
-  { id: "s3", label: "STAGE 3 - EXTENSIONS AND PROOF STEPS" },
-  { id: "assist", label: "ASSISTS - REFUTED EARLIER, FOLLOW-UP WITNESS", assist: true }
+const SECTIONS = [
+  { id: "priority", label: "LIKELY PRIORITY" },
+  { id: "novel", label: "NOVEL CONTRIBUTIONS - OUTSIDE THE COUNT" }
 ];
 
 const KILLS = [
-  /* ---- Stage 1: published conjectures and stated theorems ---- */
-  { stage: "s1", who: "Grytczuk-Kordulewski-Pawlik", claim: "Conjecture 11 - squarefree greedy insertion",
+  { group: "priority", who: "Grytczuk-Kordulewski-Pawlik", claim: "Conjecture 11 - squarefree greedy insertion",
     kill: "A 43-letter ternary seed has three legal internal insertions and gets stuck at length 48 after five prescribed moves. The single-letter case remains open.",
     links: [{ slug: "nonchalant" }], lean: true, top: true },
-  { stage: "s1", who: "Peca-Medlin", claim: "Conjecture 2 - GreedyComb",
-    kill: "A comb with three 36-vertex teeth burns in ten rounds. Every GreedyComb starting offset needs eleven.",
-    links: [{ slug: "greedy-combs" }], lean: true, top: true },
-  { stage: "s1", who: "Hughes", claim: "Conjecture 3.2.4.1 and Lemma 3.2.4 - monotone cooling",
-    kill: "An 11-vertex lobster cools in six rounds. Every schedule monotone along its diameter stops at five.",
-    links: [{ slug: "nonmonotone-cooling-spines" }], lean: true, top: true },
-  { stage: "s1", who: "Hughes", claim: "Theorem 3.4.1, equation (3.3) - three-legged spiders",
-    kill: "For leg lengths 2, 3, 4 the printed value is six and the optimum is five. The corrected formula covers ties.",
-    links: [{ slug: "cooling-spiders" }], lean: true },
-  { stage: "s1", who: "Hughes", claim: "Theorem 4.2.1 - odd-cycle sunlet formula",
-    kill: "The three-cycle sunlet cools in three rounds. The printed odd-cycle formula gives four there and holds from cycle length four onward.",
-    links: [{ slug: "private-leaf-cooling" }] },
-  { stage: "s1", who: "Narayanan-Sabbagh-Voudouris", claim: "Convergence on spiders",
-    kill: "Every agent returns after twenty improving jumps on a nine-vertex spider with three vacancies. The family extends to every vacancy count of at least three.",
-    links: [{ slug: "spider-jumps" }], lean: true },
-  { stage: "s1", who: "Gawron-Miska-Ulas", claim: "Conjecture 5.10 - three-color clause",
-    kill: "Earlier public data show equality at index 1, contradicting the strict sign. The classification puts the last reversal at index 23.",
-    links: [{ slug: "radix-partitions" }] },
-  { stage: "s1", who: "Aliste-Prieto-de Mier-Zamora", claim: "Conjecture 15 - restricted U-polynomials",
-    kill: "At restriction order 80, two nonisomorphic trees have equal restricted U-polynomials and at most 51,539,738,625 vertices each, using an earlier transfer theorem.",
-    links: [] },
-  { stage: "s1", who: "Knor-Škrekovski-Tepeh", claim: "Edge-Wiener dumbbell conjecture - all-orders wording",
-    kill: "The order-three exception follows from earlier work. At order seven, the complete graph scores 315 and every eligible dumbbell at most 175.",
-    links: [{ slug: "edge-wiener-dumbbells" }] },
-  { stage: "s1", who: "Graf-Mayer", claim: "Conjecture 3 - two class comparisons",
-    kill: "Piecewise-testable and strictly piecewise languages both sit properly inside the input-output tier class.",
-    links: [{ slug: "piecewise-output-tiers" }], lean: true },
-  { stage: "s1", who: "Dai-Futrell", claim: "Monotone predictive memory and efficiency",
-    kill: "In the uniform reset model, both can fall as language support expands, even with alphabet, state count and mean word length matched.",
-    links: [{ slug: "reset-memory-efficiency" }] },
-
-  /* ---- Stage 2: published questions answered negatively ---- */
-  { stage: "s2", who: "Brešar-Hedžet-Henning", claim: "Polluted-grid sharpness",
-    kill: "Eight holes at Manhattan distance two from the center of a 7×7 grid force 16 seeds against a proposed 15. An older packing gives counterexamples on larger boards.",
-    links: [{ slug: "proof-4" }], lean: true, top: true },
-  { stage: "s2", who: "Brešar-Hedžet-Herrman", claim: "Direct-product percolation - Problems 3 and 4",
-    kill: "Factors needing two and four seeds give a product needing ten. A connected factor can need arbitrarily many while its direct square needs two.",
-    links: [{ slug: "product-bounds" }] },
-  { stage: "s2", who: "Narayanan-Sabbagh-Voudouris", claim: "Equilibrium reachability on trees",
+  { group: "priority", who: "Narayanan-Sabbagh-Voudouris", claim: "Equilibrium reachability on trees",
     kill: "A 39-site tree with one vacancy has a closed cycle of placements. No improving sequence from them reaches equilibrium.",
     links: [{ slug: "tree-reachability" }], lean: true },
-  { stage: "s2", who: "Narayanan-Sabbagh-Voudouris", claim: "Convergence on cubic graphs",
-    kill: "The cube cycles with three vacancies. Connected cubic examples exist for every larger vacancy count.",
-    links: [{ slug: "cubic-cycles" }], lean: true },
-  { stage: "s2", who: "Ferdjallah-Kerdjoudj-Raspaud", claim: "Question 1 - injective edge colorings from lists",
-    kill: "A double star needs two ordinary injective edge colors. The classical list obstruction on K₃,₃ gives two-color lists that admit no coloring.",
-    links: [{ slug: "injective-edge-lists" }] },
-  { stage: "s2", who: "Davies", claim: "Additive simplicial approximation",
-    kill: "No coarsely dense unit-edge graph embedded in the Euclidean plane approximates all distances under inclusion within a fixed additive error.",
-    links: [{ slug: "additive-simplicial-plane" }], lean: true },
-  { stage: "s2", who: "Cai and coauthors", claim: "Squishy Grid - Question 3",
-    kill: "Every i.i.d. nonnegative edge law misses Euclidean expected minimum-hop costs along some integer ray.",
-    links: [{ slug: "minimum-hop-grid" }] },
-  { stage: "s2", who: "Chepoi-Estellon-Naves", claim: "Question 4.3 - square complexes",
-    kill: "Finite two-dimensional CAT(0) square complexes can have packing number one and unbounded equal-radius covering number.",
-    links: [] },
-  { stage: "s2", who: "Graf", claim: "Intersection with a strictly local language",
-    kill: "Zelenskii supplied an earlier example. The archive gives a criterion and an explicit three-letter witness for failure under intersection.",
-    links: [{ slug: "output-tier-closure" }], lean: true },
-  { stage: "s2", who: "Yolyan", claim: "Equivalence of weak determinism definitions",
-    kill: "Yolyan’s bidirectional spreading example satisfies the simultaneous-application definition and violates the printed bimachine definition, even when output origins can change.",
-    links: [{ slug: "weak-determinism-direction" }], lean: true },
-  { stage: "s2", who: "Yi", claim: "Polynomial total length at fixed tier width",
-    kill: "A necessary positive example can be exponentially long at width three. Width two suffices when full-alphabet adjacency rules are allowed.",
-    links: [{ slug: "narrow-tier-sample-length" }, { slug: "two-symbol-tier-length" }], lean: true },
-
-  /* ---- Stage 3: proposed extensions and proof steps ---- */
-  { stage: "s3", who: "Poullot", claim: "Extension to arbitrary seeds",
-    kill: "Constant seeds (1, 1, 1) violate eventual ultra-log-concavity in every dimension from 29 onward.",
-    links: [{ slug: "coherent-paths" }], lean: true },
-  { stage: "s3", who: "Graf-Mayer", claim: "Proposed separator and complement nonclosure",
-    kill: "Their five-letter candidate belongs to the class it was meant to separate, and the class is closed under complement.",
-    links: [{ slug: "alternating-tier" }, { slug: "tier-complement-normal-form" }] },
-  { stage: "s3", who: "Hampe", claim: "Figure 2 - simultaneous insertion rules",
+  { group: "priority", who: "Graf-Mayer", claim: "Proposed five-letter separator",
+    kill: "An explicit input-output tier grammar recognizes the five-letter language proposed as a separator.",
+    links: [{ slug: "alternating-tier" }], lean: true },
+  { group: "priority", who: "Hampe", claim: "Figure 2 - simultaneous insertion rules",
     kill: "Two simultaneous insertion rules classified as non-star-free have star-free ranges outside strict locality.",
     links: [{ slug: "epenthesis-star-free" }] },
-  { stage: "s3", who: "Swanson", claim: "Tier independence on trees",
+
+  { group: "novel", who: "Peca-Medlin", claim: "Conjecture 2 - GreedyComb",
+    kill: "A comb with three 36-vertex teeth burns in ten rounds. Every GreedyComb starting offset needs eleven.",
+    links: [{ slug: "greedy-combs" }], lean: true, top: true },
+  { group: "novel", who: "Hughes", claim: "Conjecture 3.2.4.1 and Lemma 3.2.4 - monotone cooling",
+    kill: "An 11-vertex lobster cools in six rounds. Every schedule monotone along its diameter stops at five.",
+    links: [{ slug: "nonmonotone-cooling-spines" }], lean: true, top: true },
+  { group: "novel", who: "Hughes", claim: "Theorem 3.4.1, equation (3.3) - three-legged spiders",
+    kill: "For leg lengths 2, 3, 4 the printed value is six and the optimum is five. The corrected formula covers ties.",
+    links: [{ slug: "cooling-spiders" }], lean: true },
+  { group: "novel", who: "Hughes", claim: "Theorem 4.2.1 - odd-cycle sunlet formula",
+    kill: "An exact cooling criterion for graphs with private leaves gives three rounds for the triangular sunlet, where the printed formula gives four.",
+    links: [{ slug: "private-leaf-cooling" }] },
+  { group: "novel", who: "Narayanan-Sabbagh-Voudouris", claim: "Convergence on spiders",
+    kill: "Every agent returns after twenty improving jumps on a nine-vertex spider with three vacancies. The family extends to every vacancy count of at least three.",
+    links: [{ slug: "spider-jumps" }], lean: true },
+  { group: "novel", who: "Gawron-Miska-Ulas", claim: "Conjecture 5.10 - three-color clause",
+    kill: "Earlier public data show equality at index 1, contradicting the strict sign. The classification puts the last reversal at index 23.",
+    links: [{ slug: "radix-partitions" }] },
+  { group: "novel", who: "Graf-Mayer", claim: "Conjecture 3 - two class comparisons",
+    kill: "Piecewise-testable and strictly piecewise languages both sit properly inside the input-output tier class.",
+    links: [{ slug: "piecewise-output-tiers" }], lean: true },
+  { group: "novel", who: "Dai-Futrell", claim: "Monotone predictive memory and efficiency",
+    kill: "In the uniform reset model, both can fall as language support expands, even with alphabet, state count and mean word length matched.",
+    links: [{ slug: "reset-memory-efficiency" }] },
+  { group: "novel", who: "Brešar-Hedžet-Henning", claim: "Polluted-grid sharpness",
+    kill: "Eight holes at Manhattan distance two from the center of a 7×7 grid force 16 seeds against a proposed 15. An older packing gives counterexamples on larger boards.",
+    links: [{ slug: "proof-4" }], lean: true, top: true },
+  { group: "novel", who: "Brešar-Hedžet-Herrman", claim: "Direct-product percolation - Problems 3 and 4",
+    kill: "Factors needing two and four seeds give a product needing ten. A connected factor can need arbitrarily many while its direct square needs two.",
+    links: [{ slug: "product-bounds" }] },
+  { group: "novel", who: "Narayanan-Sabbagh-Voudouris", claim: "Convergence on cubic graphs",
+    kill: "The cube cycles with three vacancies. Connected cubic examples exist for every larger vacancy count.",
+    links: [{ slug: "cubic-cycles" }], lean: true },
+  { group: "novel", who: "Davies", claim: "Additive simplicial approximation",
+    kill: "No coarsely dense unit-edge graph embedded in the Euclidean plane approximates all distances under inclusion within a fixed additive error.",
+    links: [{ slug: "additive-simplicial-plane" }], lean: true },
+  { group: "novel", who: "Graf", claim: "Intersection with a strictly local language",
+    kill: "Zelenskii supplied an earlier example. The archive gives a criterion and an explicit three-letter witness for failure under intersection.",
+    links: [{ slug: "output-tier-closure" }], lean: true },
+  { group: "novel", who: "Yolyan", claim: "Equivalence of weak determinism definitions",
+    kill: "Yolyan’s bidirectional spreading example satisfies the simultaneous-application definition and violates the printed bimachine definition, even when output origins can change.",
+    links: [{ slug: "weak-determinism-direction" }], lean: true },
+  { group: "novel", who: "Yi", claim: "Polynomial total length at fixed tier width",
+    kill: "A necessary positive example can be exponentially long at width three. Width two suffices when full-alphabet adjacency rules are allowed.",
+    links: [{ slug: "narrow-tier-sample-length" }, { slug: "two-symbol-tier-length" }], lean: true },
+  { group: "novel", who: "Graf-Mayer", claim: "Proposed nonclosure under complement",
+    kill: "Input-output tier-based strictly local languages are closed under complement over the full alphabet.",
+    links: [{ slug: "tier-complement-normal-form" }], lean: true },
+  { group: "novel", who: "Swanson", claim: "Tier independence on trees",
     kill: "A five-letter tree language needs three tiers for one sibling factor despite a tier-independent grammar.",
     links: [{ slug: "tree-tier-independence" }] },
-  { stage: "s3", who: "Hung and colleagues", claim: "Information-profile identifiability",
+  { group: "novel", who: "Hung and colleagues", claim: "Information-profile identifiability",
     kill: "Two binary regular languages share mutual-information profiles at every length and after projection onto any tier. One is strictly 3-local. The other lies outside single-tier strict locality.",
     links: [{ slug: "information-profile-collision" }] },
-  { stage: "s3", who: "Cameron-Li", claim: "Eulerian fort transfer - Theorem 6.2, version 1",
-    kill: "A bouquet of three triangles breaks the fort-preservation step. The Eulerian lower bound remains open in the project record.",
-    links: [] },
-  { stage: "s3", who: "Quantitative boundaries", claim: "Three benchmarks beaten",
-    kill: "A 16-uniform hypergraph beats 2/k. A connected cubic bipartite graph has 21 marked edges with no six compatible in one color. A width-four election improves the earlier width-five detour.",
-    links: [{ slug: "uniform-threshold" }, { slug: "injective-edge-five" }, { slug: "ejr-short-intervals" }] },
-
-  /* ---- Assists: refuted earlier by others, with a project follow-up. Not counted. ---- */
-  { stage: "assist", counted: false, who: "Graph Brain", claim: "Independence, girth and Lovász theta",
-    kill: "Refuted in 2017 on 41 vertices. The follow-up witness is the 50-vertex Hoffman-Singleton complement.",
-    links: [{ href: "https://github.com/math1um/objects-invariants-properties/issues/194", label: "2017 POST" }] },
-  { stage: "assist", counted: false, who: "Baliga-Xie-Byju", claim: "Greedy BPE with ambiguous spellings",
-    kill: "Xiaoyu He disproved it first. Four greedy merges save 132 tokens, below the guaranteed 135. Four other legal merges save 288.",
-    links: [{ slug: "bpe-ambiguity" }] },
-  { stage: "assist", counted: false, who: "Yee", claim: "Linear threshold for adjacent hook counts",
+  { group: "novel", who: "Quantitative boundaries", claim: "Two benchmarks beaten",
+    kill: "A 16-uniform hypergraph beats 2/k. A width-four election improves the earlier width-five detour.",
+    links: [{ slug: "uniform-threshold" }, { slug: "ejr-short-intervals" }] },
+  { group: "novel", who: "Yee", claim: "Linear threshold for adjacent hook counts",
     kill: "Ferudun disproved the linear threshold. The follow-up locates the last reversal within a bounded remainder and gives its quadratic growth in two classes.",
-    links: [{ slug: "hook-threshold" }] }
+    links: [{ slug: "hook-threshold" }] },
 ];
 
 /* ---------- Render ---------- */
@@ -590,20 +559,20 @@ const KILLS = [
   const groups = [];
   /* Lowercase, strip accents, treat dashes as spaces: "bresar hedzet" finds "Brešar-Hedžet" */
   const fold = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[-–—]+/g, " ");
-  STAGES.forEach(stage => {
-    const rows = KILLS.filter(k => k.stage === stage.id);
+  SECTIONS.forEach(section => {
+    const rows = KILLS.filter(k => k.group === section.id);
+    const counted = section.id === "priority";
     if (!rows.length) return;
 
-    const head = el("li", "stage" + (stage.assist ? " assist" : ""));
-    head.append(el("span", null, stage.label), el("span", null, "x" + rows.length));
+    const head = el("li", "stage " + section.id);
+    head.append(el("span", null, section.label), el("span", null, "x" + rows.length));
     list.append(head);
     const group = { head, rows: [] };
     groups.push(group);
 
     rows.forEach(k => {
-      const counted = k.counted !== false;
-      const row = el("li", "row " + (counted ? "c" + (rank % 5) : "is-assist"));
-      row.append(el("div", "rank", counted ? ordinal(++rank) : "AST"));
+      const row = el("li", "row " + (counted ? "c" + (rank % 5) : "is-novel"));
+      row.append(el("div", "rank", counted ? ordinal(++rank) : ""));
 
       const body = el("div", "body");
       const who = el("div", "who");
@@ -633,7 +602,7 @@ const KILLS = [
       }
       row.append(links);
       list.append(row);
-      group.rows.push({ node: row, text: fold([k.who, k.claim, k.kill, stage.label, k.lean ? "lean" : "", k.top ? "top" : ""].join(" ")) });
+      group.rows.push({ node: row, text: fold([k.who, k.claim, k.kill, section.label, k.lean ? "lean" : "", k.top ? "top" : ""].join(" ")) });
     });
   });
 
@@ -642,16 +611,15 @@ const KILLS = [
   list.append(empty);
 
   /* Title count and tally */
-  const total = KILLS.filter(k => k.counted !== false).length;
-  const assists = KILLS.length - total;
+  const total = rank;
   const countEl = document.getElementById("count");
   document.getElementById("kill-title").setAttribute("aria-label", "Kill count: " + total);
   const tally = document.getElementById("tally");
-  const fullTally = total + " CONFIRMED" + (assists ? " - " + assists + " ASSIST" + (assists > 1 ? "S" : "") : "");
+  const fullTally = total + " LIKELY PRIORITY";
   tally.textContent = fullTally;
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced) {
+  if (reduced || total === 0) {
     countEl.textContent = total;
   } else {
     let n = 0;

@@ -267,16 +267,6 @@ function selectProof(revealInIndex = false) {
     if (active) choice.setAttribute('aria-current', 'location');
     else choice.removeAttribute('aria-current');
   }
-  const coverage = $('#lean-coverage');
-  coverage.hidden = record.dataset.hideLeanBanner === 'true';
-  const coverageLink = coverage.querySelector('a');
-  coverageLink.href = record.dataset.leanStatus ? 'math-proof-lean.html#' + record.id : 'math-proof-lean.html';
-  coverageLink.textContent = record.dataset.leanStatus || 'Lean review pending';
-  const leanDownload = $('#lean-download');
-  leanDownload.hidden = !record.dataset.leanDownload;
-  if (record.dataset.leanDownload) leanDownload.href = record.dataset.leanDownload;
-  else leanDownload.removeAttribute('href');
-  coverage.querySelector('span').textContent = record.dataset.leanScope ? ' · ' + record.dataset.leanScope : '';
   $('#file-status').hidden = false;
   $('#file-status').textContent = record.dataset.title || record.querySelector('h2').textContent;
   $('#activation').hidden = selected.hash !== '#proof-4';

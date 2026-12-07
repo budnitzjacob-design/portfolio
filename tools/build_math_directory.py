@@ -153,7 +153,7 @@ def build(source):
         raise SystemExit('the footer of the source page has no #file-status span')
     stylesheet = re.search(r'<link href="css/math-proof\.css[^"]*" rel="stylesheet"/>', source).group(0)
     cursor = re.search(r'<script defer="" src="math-proof-cursor\.js[^"]*"></script>', source).group(0)
-    footer = footer.replace('<a href="/mathematics">Directory</a>', '')
+    titlebar = titlebar.replace('<a class="directory-control" href="/mathematics">Directory</a>', '')
     head = ('<link href="https://jacobbudnitz.com/mathematics" rel="canonical"/>'
             '<link href="images/favicon.ico" rel="icon"/>\n'
             f'{stylesheet}\n<link href="css/math-directory.css" rel="stylesheet"/>')

@@ -1,4 +1,4 @@
-// Proof directory: title search, badge filters and collapsible subfields.
+// Proof directory: title search and badge filters over a two-column folder tree.
 // The list itself is static HTML, so every title is a plain link without this script.
 // The block keeps these names out of the scope shared with other classic scripts.
 {
@@ -10,6 +10,7 @@ const input = $('#directory-query');
 const toggleAll = $('#directory-toggle');
 const empty = $('#directory-empty');
 const status = $('#file-status');
+const columns = [...list.querySelectorAll('.directory-column')];
 const filterButtons = [...tools.querySelectorAll('.index-filter')];
 const activeFilters = new Set();
 let searching = false;
@@ -104,13 +105,20 @@ function apply() {
   let shown = 0;
   for (const group of groups) {
     group.shown = 0;
+    let last;
     for (const entry of group.entries) {
       const visible = words.every(word => entry.terms.includes(word))
         && [...activeFilters].every(key => entry.item.hasAttribute('data-' + key));
       entry.item.hidden = !visible;
       highlight(entry, visible ? words : []);
-      if (visible) group.shown++;
+      entry.item.removeAttribute('data-last');
+      if (visible) {
+        group.shown++;
+        last = entry;
+      }
     }
+    // The tree line ends at the last file still showing.
+    last?.item.setAttribute('data-last', '');
     group.element.hidden = group.shown === 0;
     group.count.textContent = `(${group.shown})`;
     if (nowSearching) group.element.open = true;
@@ -118,6 +126,11 @@ function apply() {
     shown += group.shown;
   }
   searching = nowSearching;
+  // Keep the two columns of folders even as folders drop out of the list.
+  const showing = visibleGroups();
+  const half = Math.ceil(showing.length / 2);
+  columns[0].append(...showing.slice(0, half).map(group => group.element));
+  columns[1].append(...showing.slice(half).map(group => group.element));
   const narrowed = nowSearching || activeFilters.size > 0;
   empty.hidden = shown > 0;
   list.hidden = shown === 0;

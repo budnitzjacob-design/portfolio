@@ -72,8 +72,10 @@ def slug(name):
     return 'subfield-' + re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
 
 
-def entry_html(entry):
+def entry_html(entry, *, last):
     flags = ''.join(f' data-{key}' for key in ('priority', 'novel', 'lean') if entry[key])
+    if last:
+        flags += ' data-last'
     tooltip = f' title="{html.escape(entry["note"])}"' if entry['note'] else ''
     icon = 'work-icon' if entry['status'] else 'paper-icon'
     marks = ''
@@ -97,14 +99,18 @@ def directory_html(entries):
     groups = []
     for name in sorted(subfields, key=str.casefold):
         members = sorted(subfields[name], key=lambda entry: title_key(entry['title']))
-        rows = '\n'.join(entry_html(entry) for entry in members)
+        rows = '\n'.join(entry_html(entry, last=index == len(members) - 1)
+                         for index, entry in enumerate(members))
         groups.append(
             f'<details class="subfield" id="{slug(name)}">\n'
             f'<summary><span aria-hidden="true" class="pixel folder-icon"></span>'
             f'<span class="subfield-name">{html.escape(name)}</span>'
             f'<span class="item-count">({len(members)})</span></summary>\n'
             f'<ul>\n{rows}\n</ul>\n</details>')
-    return '\n'.join(groups), len(subfields)
+    half = (len(groups) + 1) // 2
+    columns = ('\n'.join(groups[:half]), '\n'.join(groups[half:]))
+    return '\n'.join(f'<div class="directory-column">\n{rows}\n</div>'
+                     for rows in columns), len(subfields)
 
 
 PAGE = '''<!DOCTYPE html>
@@ -156,8 +162,8 @@ def build(source):
     titlebar = titlebar.replace('<a class="directory-control" href="/mathematics">Directory</a>', '')
     head = ('<link href="https://jacobbudnitz.com/mathematics" rel="canonical"/>'
             '<link href="images/favicon.ico" rel="icon"/>\n'
-            f'{stylesheet}\n<link href="css/math-directory.css" rel="stylesheet"/>')
-    scripts = f'<script defer="" src="math-directory.js"></script>\n{cursor}'
+            f'{stylesheet}\n<link href="css/math-directory.css?v=folder-tree" rel="stylesheet"/>')
+    scripts = f'<script defer="" src="math-directory.js?v=folder-tree"></script>\n{cursor}'
     counts = {key: sum(entry[key] for entry in entries) for key in ('priority', 'novel', 'lean')}
     page = PAGE.format(head=head, titlebar=titlebar, footer=footer, directory=directory,
                        scripts=scripts, **counts)

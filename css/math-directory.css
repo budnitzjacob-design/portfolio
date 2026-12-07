@@ -7,7 +7,7 @@
 .directory-view { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 
 /* One recessed frame, like the manuscript reader: a tool strip over the list. */
-#directory { display: flex; flex-direction: column; min-width: 0; min-height: 0; border: 1px solid #919788; background: #fbfaf3; box-shadow: inset 1px 1px white, 1px 1px #fffef5; }
+#directory { display: flex; flex-direction: column; min-width: 0; min-height: 0; border: 1px solid #919788; background: var(--face); box-shadow: inset 1px 1px white, 1px 1px #fffef5; }
 .directory-tools { display: flex; flex: none; align-items: center; flex-wrap: wrap; gap: 7px 12px; padding: 7px 9px; background: linear-gradient(#fffef9, #ebe9dc); border-bottom: 1px solid #adafa4; font-size: 12px; }
 #directory-search { flex: 1 1 260px; max-width: 440px; min-width: 0; }
 #directory-query { width: 100%; min-width: 0; height: 30px; padding: 2px 8px; border: 1px solid #7f9db9; background: white; color: inherit; font: inherit; font-size: 14px; }
@@ -21,26 +21,34 @@
 .directory-button:hover { box-shadow: inset 0 0 0 2px #eeb65a; }
 .directory-button:active { box-shadow: inset 1px 1px 2px #7e8179; }
 
-/* Subfield bars match the subject bars of the archive's index. */
-.directory-list { min-height: 0; }
-.subfield > summary { display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 5px 10px; border-bottom: 1px solid #a9a797; background: linear-gradient(#fbfbf1, #e4e1d2); box-shadow: inset 0 1px white; color: #1c3050; font-size: 13px; font-weight: bold; line-height: 1.25; list-style: none; cursor: pointer; }
-.subfield + .subfield > summary { border-top: 1px solid #827f70; }
+/* The list is a folder tree, as in a file manager: each subfield is a folder
+   with a plus/minus box, and its titles are the files inside it, joined by
+   dotted tree lines. Folders sit in two columns on the window's own tan,
+   with the same hover tint as the archive's index. */
+.directory-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 0 22px; min-height: 0; padding: 8px 12px 14px; background: var(--face); }
+.directory-list[hidden] { display: none; }
+.directory-column { min-width: 0; }
+.subfield > summary { position: relative; display: flex; align-items: center; gap: 6px; min-height: 26px; padding: 3px 6px 3px 4px; font-size: 14px; line-height: 1.3; list-style: none; cursor: pointer; }
 .subfield > summary::-webkit-details-marker { display: none; }
-.subfield > summary::after { content: ""; flex: none; margin-left: auto; width: 0; height: 0; border-block: 4px solid transparent; border-left: 5px solid #244c76; }
-.subfield[open] > summary::after { transform: rotate(90deg); }
-.subfield > summary:focus-visible { outline: 2px dotted currentColor; outline-offset: -3px; }
-.subfield .item-count { color: #53637a; font-size: 11px; font-weight: normal; }
+/* Plus box; the vertical stroke goes when the folder is open. */
+.subfield > summary::before { content: ""; flex: none; box-sizing: border-box; width: 9px; height: 9px; border: 1px solid #808080; background: linear-gradient(#000, #000) center / 5px 1px no-repeat, linear-gradient(#000, #000) center / 1px 5px no-repeat, #fff; }
+.subfield[open] > summary::before { background: linear-gradient(#000, #000) center / 5px 1px no-repeat, #fff; }
+/* Tree line from the box down to the first file. */
+.subfield[open] > summary::after { content: ""; position: absolute; left: 8px; top: calc(50% + 5px); bottom: 0; border-left: 1px dotted #808080; }
+.subfield > summary:hover { background: #f8f6eb; }
+.subfield > summary:focus-visible { outline: 2px dotted currentColor; outline-offset: -2px; }
+.subfield .item-count { color: #53637a; font-size: 11px; }
 .subfield[hidden], .subfield li[hidden] { display: none; }
 
-/* Titles read down each column, then across. */
-.subfield ul { margin: 0; padding: 0; list-style: none; columns: 2 400px; column-gap: 0; column-rule: 1px solid #d6d3c4; }
-.subfield li { break-inside: avoid; }
-/* A lone title spans the full width. */
-.subfield ul:not(:has(li:not([hidden]) ~ li:not([hidden]))) { columns: auto; }
-.subfield a { display: flex; align-items: center; gap: 9px; min-height: 34px; padding: 6px 12px 6px 18px; border-bottom: 1px solid #e3e0d2; color: inherit; font-size: 14px; line-height: 1.32; text-decoration: none; }
-.subfield a:hover { background: #e7eef8; }
+.subfield ul { margin: 0 0 3px 8px; padding: 0; list-style: none; }
+.subfield li { position: relative; padding-left: 21px; }
+.subfield li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1px dotted #808080; }
+.subfield li[data-last]::before { bottom: 50%; }
+.subfield li::after { content: ""; position: absolute; left: 1px; top: 50%; width: 17px; border-top: 1px dotted #808080; }
+.subfield a { display: flex; align-items: center; gap: 7px; min-height: 26px; padding: 3px 6px 3px 2px; color: inherit; font-size: 14px; line-height: 1.3; text-decoration: none; }
+.subfield a:hover { background: #f8f6eb; }
 .subfield a:hover .entry-title { color: #16478e; text-decoration: underline; }
-.subfield a:focus-visible { outline-offset: -3px; }
+.subfield a:focus-visible { outline-offset: -2px; }
 .entry-title { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .entry-title mark { background: #ffe08a; color: inherit; }
 .entry-marks { display: flex; flex: none; align-items: center; gap: 5px; }
@@ -57,14 +65,13 @@
   .directory-view { height: 100%; }
   #directory { flex: 1; }
   .directory-list { flex: 1; overflow: auto; scrollbar-gutter: stable; overscroll-behavior: contain; }
-  .subfield > summary { position: sticky; top: 0; z-index: 1; }
 }
 @media (max-width: 720px) {
   #directory-search { flex-basis: 100%; max-width: none; }
   #directory-query { min-height: 44px; font-size: 16px; }
   .directory-tools .directory-button { height: 44px; }
   #directory-empty .directory-button { min-height: 44px; }
-  .subfield > summary { min-height: 40px; scroll-margin-top: 6px; }
-  .subfield a { min-height: 44px; padding-left: 10px; font-size: 13px; }
+  .directory-list { grid-template-columns: minmax(0, 1fr); padding: 6px 8px 10px; }
+  .subfield > summary, .subfield a { min-height: 44px; }
   #file-status[role="status"] { flex-basis: 100%; border-right: 0; padding-right: 0; white-space: normal; }
 }

@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
 PROOF_PAGE = 'math-proof.html'
-LEAN_VERIFIED = 'Main theorem checked'  # same test as the "Verified in Lean" filter in math-proof.js
+LEAN_VERIFIED = {'Main theorem checked', 'Exact theorem checked by Lean native replay'}
 
 
 def attributes(tag):
@@ -54,7 +54,7 @@ def read_archive(source):
                 'title': text(title),
                 'priority': 'priority-badge' in inner,
                 'novel': 'novelty-star' in inner,
-                'lean': records[identifier].get('data-lean-status') == LEAN_VERIFIED,
+                'lean': records[identifier].get('data-lean-status') in LEAN_VERIFIED,
                 'status': text(status.group(1)) if status else '',
                 'note': text(note.group(1)) if note else '',
             })
@@ -131,7 +131,7 @@ PAGE = '''<!DOCTYPE html>
 <section aria-label="Proof directory" id="directory">
 <div class="directory-tools" hidden>
 <form id="directory-search" role="search"><label class="visually-hidden" for="directory-query">Search titles</label><input autocomplete="off" id="directory-query" placeholder="Search titles" spellcheck="false" type="search"/></form>
-<div aria-label="Filter proofs" class="index-filters" role="group"><button aria-pressed="false" class="index-filter directory-button" data-filter="priority" title="Likely first public result for the claim described in the entry" type="button"><span aria-hidden="true" class="priority-badge">🏆</span> Priority ({priority})</button><button aria-pressed="false" class="index-filter directory-button" data-filter="novel" title="Likely original result, proof or construction described in the entry" type="button"><span aria-hidden="true">★</span> Novel ({novel})</button><button aria-pressed="false" class="index-filter directory-button" data-filter="lean" title="Main theorem checked in Lean" type="button">Lean Verified ({lean})</button></div>
+<div aria-label="Filter proofs" class="index-filters" role="group"><button aria-pressed="false" class="index-filter directory-button" data-filter="priority" title="Likely first public result for the claim described in the entry" type="button"><span aria-hidden="true" class="priority-badge">🏆</span> Priority ({priority})</button><button aria-pressed="false" class="index-filter directory-button" data-filter="novel" title="Likely original result, proof or construction described in the entry" type="button"><span aria-hidden="true">★</span> Novel ({novel})</button><button aria-pressed="false" class="index-filter directory-button" data-filter="lean" title="Main theorem checked in Lean, including native certificate replay" type="button">Lean Verified ({lean})</button></div>
 <button class="directory-button" id="directory-toggle" type="button">Expand all</button>
 </div>
 <nav aria-label="Proofs by subfield" class="directory-list">

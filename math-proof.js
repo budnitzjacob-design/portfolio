@@ -48,7 +48,8 @@ for (const original of subjectGroups) {
 const indexFilters = {
   priority: link => Boolean(link.querySelector('.priority-badge')),
   novel: link => Boolean(link.querySelector('.novelty-star')),
-  lean: link => $(link.hash).dataset.leanStatus === 'Main theorem checked',
+  lean: link => ['Main theorem checked', 'Exact theorem checked by Lean native replay']
+    .includes($(link.hash).dataset.leanStatus),
 };
 const compactFilters = $('.compact-index .index-filters');
 for (const button of compactFilters.querySelectorAll('.index-filter')) {

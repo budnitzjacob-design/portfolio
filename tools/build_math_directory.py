@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Build the Proof Archive directory page from math-proof.html.
+
+The directory lists every proof title under its subfield; subfields start collapsed. Titles, subfields,
+badges and Lean status are read from math-proof.html, so that page remains the
+single source of truth; rerun this script whenever it changes.
+
+    python3 tools/build_math_directory.py path/to/math-proof.html
+
+Writes mathematics/index.html, or checks the generated page with --check.
+"""
+import argparse
+import html
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent.parent
+PROOF_PAGE = 'math-proof.html'
+LEAN_VERIFIED = 'Main theorem checked'  # same test as the "Verified in Lean" filter in math-proof.js
+
+
+def attributes(tag):
+    return {name: html.unescape(value) for name, value in re.findall(r'([\w-]+)="([^"]*)"', tag)}
+
+
+def text(fragment):
+    return html.unescape(re.sub(r'<[^>]+>', '', fragment)).strip()
+
+
+def read_archive(source):
+    """Return the titlebar, footer and the list of entries of math-proof.html."""
+    titlebar = re.search(r'<header class="titlebar">.*?</header>', source, re.S).group(0)
+    footer = re.search(r'<footer>.*?</footer>', source, re.S).group(0)
+    records = {}
+    for match in re.finditer(r'<section\b([^>]*\bclass="proof\b[^>]*)>', source):
+        record = attributes(match.group(1))
+        identifier = record['id']
+        if identifier in records:
+            raise SystemExit(f'Duplicate proof record: {identifier}')
+        records[identifier] = record
+    index = re.search(r'<nav aria-label="Research index".*?</nav>', source, re.S).group(0)
+    entries = []
+    for group in re.finditer(r'<details>(.*?)</details>', index, re.S):
+        subfield = text(re.search(r'class="subfield-name">(.*?)</span>', group.group(1), re.S).group(1))
+        for link in re.finditer(r'<a\b([^>]*)>(.*?)</a>', group.group(1), re.S):
+            identifier = attributes(link.group(1))['href'].lstrip('#')
+            inner = link.group(2)
+            title = re.search(r'<span class="proof-title">(.*?)(?:<span\b|</span>)', inner, re.S).group(1)
+            status = re.search(r'class="record-status"[^>]*>(.*?)</', inner, re.S)
+            note = re.search(r'<small class="novelty-note">(.*?)</small>', inner, re.S)
+            entries.append({
+                'id': identifier,
+                'subfield': subfield,
+                'title': text(title),
+                'priority': 'priority-badge' in inner,
+                'novel': 'novelty-star' in inner,
+                'lean': records[identifier].get('data-lean-status') == LEAN_VERIFIED,
+                'status': text(status.group(1)) if status else '',
+                'note': text(note.group(1)) if note else '',
+            })
+    indexed_ids = {entry['id'] for entry in entries}
+    if len(indexed_ids) != len(entries) or indexed_ids != records.keys():
+        raise SystemExit('The research index must link to every proof record exactly once')
+    return titlebar, footer, entries
+
+
+def title_key(title):
+    return re.sub(r'^(an?|the)\s+', '', title.casefold())
+
+
+def slug(name):
+    return 'subfield-' + re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+
+
+def entry_html(entry):
+    flags = ''.join(f' data-{key}' for key in ('priority', 'novel', 'lean') if entry[key])
+    tooltip = f' title="{html.escape(entry["note"])}"' if entry['note'] else ''
+    icon = 'work-icon' if entry['status'] else 'paper-icon'
+    marks = ''
+    if entry['status']:
+        marks += f'<small class="entry-status">{html.escape(entry["status"])}</small>'
+    if entry['priority']:
+        marks += '<span aria-label="Likely priority" class="priority-badge" role="img" title="Likely priority">🏆</span>'
+    if entry['novel']:
+        marks += '<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span>'
+    if marks:
+        marks = f'<span class="entry-marks">{marks}</span>'
+    return (f'<li{flags}><a href="{PROOF_PAGE}#{entry["id"]}"{tooltip}>'
+            f'<span aria-hidden="true" class="pixel {icon}"></span>'
+            f'<span class="entry-title">{html.escape(entry["title"])}</span>{marks}</a></li>')
+
+
+def directory_html(entries):
+    subfields = {}
+    for entry in entries:
+        subfields.setdefault(entry['subfield'], []).append(entry)
+    groups = []
+    for name in sorted(subfields, key=str.casefold):
+        members = sorted(subfields[name], key=lambda entry: title_key(entry['title']))
+        rows = '\n'.join(entry_html(entry) for entry in members)
+        groups.append(
+            f'<details class="subfield" id="{slug(name)}">\n'
+            f'<summary><span aria-hidden="true" class="pixel folder-icon"></span>'
+            f'<span class="subfield-name">{html.escape(name)}</span>'
+            f'<span class="item-count">({len(members)})</span></summary>\n'
+            f'<ul>\n{rows}\n</ul>\n</details>')
+    return '\n'.join(groups), len(subfields)
+
+
+PAGE = '''<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Mathematics — Jacob Budnitz</title>
+<meta content="A directory of mathematical proofs by Jacob Budnitz, arranged by subfield, with manuscripts and verification files." name="description"/>
+{head}
+</head>
+<body>
+<main class="desktop">
+<div class="window">
+{titlebar}
+<div class="content">
+<div class="directory-view">
+<section aria-label="Proof directory" id="directory">
+<div class="directory-tools" hidden>
+<form id="directory-search" role="search"><label class="visually-hidden" for="directory-query">Search titles</label><input autocomplete="off" id="directory-query" placeholder="Search titles" spellcheck="false" type="search"/></form>
+<div aria-label="Filter proofs" class="index-filters" role="group"><button aria-pressed="false" class="index-filter directory-button" data-filter="priority" title="Likely first public result for the claim described in the entry" type="button"><span aria-hidden="true" class="priority-badge">🏆</span> Priority ({priority})</button><button aria-pressed="false" class="index-filter directory-button" data-filter="novel" title="Likely original result, proof or construction described in the entry" type="button"><span aria-hidden="true">★</span> Novel ({novel})</button><button aria-pressed="false" class="index-filter directory-button" data-filter="lean" title="Main theorem checked in Lean" type="button">Lean Verified ({lean})</button></div>
+<button class="directory-button" id="directory-toggle" type="button">Expand all</button>
+</div>
+<nav aria-label="Proofs by subfield" class="directory-list">
+{directory}
+</nav>
+<p hidden id="directory-empty">No matching titles. <button class="directory-button" id="directory-reset" type="button">Show all titles</button></p>
+</section>
+</div>
+</div>
+{footer}
+</div>
+</main>
+{scripts}
+</body></html>
+'''
+
+
+def build(source):
+    titlebar, footer, entries = read_archive(source)
+    directory, subfield_count = directory_html(entries)
+    summary = f'{len(entries)} titles in {subfield_count} subfields'
+    footer = re.sub(r'<span[^>]*id="file-status"[^>]*></span>',
+                    f'<span id="file-status" role="status">{summary}</span>', footer, count=1)
+    if 'role="status"' not in footer:
+        raise SystemExit('the footer of the source page has no #file-status span')
+    stylesheet = re.search(r'<link href="css/math-proof\.css[^"]*" rel="stylesheet"/>', source).group(0)
+    cursor = re.search(r'<script defer="" src="math-proof-cursor\.js[^"]*"></script>', source).group(0)
+    footer = footer.replace('<a href="/mathematics">Directory</a>', '')
+    head = ('<link href="https://jacobbudnitz.com/mathematics" rel="canonical"/>'
+            '<link href="images/favicon.ico" rel="icon"/>\n'
+            f'{stylesheet}\n<link href="css/math-directory.css" rel="stylesheet"/>')
+    scripts = f'<script defer="" src="math-directory.js"></script>\n{cursor}'
+    counts = {key: sum(entry[key] for entry in entries) for key in ('priority', 'novel', 'lean')}
+    page = PAGE.format(head=head, titlebar=titlebar, footer=footer, directory=directory,
+                       scripts=scripts, **counts)
+    page = re.sub(r'(\b(?:href|src)=")([\w.-]+(?:/|\.html|\.js))', r'\1/\2', page)
+    return '<!-- Generated by tools/build_math_directory.py -->\n' + page, summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('source', type=Path, help='path to math-proof.html')
+    parser.add_argument('--check', action='store_true', help='fail if the published page is stale')
+    arguments = parser.parse_args()
+    source = arguments.source.read_text(encoding='utf-8')
+    page, summary = build(source)
+    output = HERE / 'mathematics/index.html'
+    if arguments.check:
+        if not output.exists() or output.read_text(encoding='utf-8') != page:
+            raise SystemExit('Run python3 tools/build_math_directory.py math-proof.html to refresh the directory')
+    else:
+        output.write_text(page, encoding='utf-8')
+    print(f'{output.relative_to(HERE)}: {summary}')
+
+
+if __name__ == '__main__':
+    main()

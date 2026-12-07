@@ -39,6 +39,7 @@ fi
 
 # ── Stage & commit ────────────────────────────────────
 python3 _checks/lean_coverage.py || exit 1
+python3 tools/build_math_directory.py math-proof.html || exit 1
 
 git add -A
 CHANGED=$(git diff --cached --name-only | wc -l | tr -d ' ')

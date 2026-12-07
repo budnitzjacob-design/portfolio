@@ -5,7 +5,7 @@
   desktop.addEventListener('change', e => { if (!e.matches) location.replace('index.html'); });
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const projects = [
-    ['MATHEMATICS', 'math-proof.html'],
+    ['MATHEMATICS', '/mathematics'],
     ['BIOCOOLER', 'biocooler.html'], ['SYLLABUS', 'https://syllabus.fly.dev/'],
     ['PEPTOCOPIA', 'https://peptocopeia.com'],
     ['ORGANISM LOGGER', 'https://organism-logger.fly.dev'],

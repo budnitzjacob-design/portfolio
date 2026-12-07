@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const projects = [
-    ['MATHEMATICS', 'math-proof.html', 'RESEARCH'],
+    ['MATHEMATICS', '/mathematics', 'RESEARCH'],
     ['BIOCOOLER', 'biocooler.html', 'BIOMEDICAL'],
     ['SYLLABUS', 'https://syllabus.fly.dev/', 'SOFTWARE'],
     ['PEPTOCOPIA', 'https://peptocopeia.com', 'MEDICINE'],

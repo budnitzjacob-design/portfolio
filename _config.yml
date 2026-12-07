@@ -2,4 +2,5 @@ exclude:
   - admin.html
   - server.py
   - deploy.command
+  - tools
   - README.md

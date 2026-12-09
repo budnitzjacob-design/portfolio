@@ -55,6 +55,16 @@
   }
   .paper-link:focus-visible, .close:focus-visible, .download:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
 
+  .home-link {
+    position: fixed; z-index: 1;
+    top: max(10px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left));
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 12px; color: #fff; background: rgba(0,0,0,.82);
+    border-radius: 6px; font-size: 20px; text-decoration: none;
+  }
+  .home-link:hover, .home-link:focus-visible { text-decoration: underline; }
+  .home-link:focus-visible { outline: 1px solid #fff; }
+
   /* ---------- Reader ---------- */
   .reader { position: fixed; inset: 0; background: var(--veil); display: none; }
   .reader.open { display: block; animation: veil .3s ease-out; }
@@ -108,6 +118,7 @@
 <canvas id="stars" aria-hidden="true"></canvas>
 
 <main class="titles" id="titles">
+  <a class="home-link" href="/">Home</a>
   <div class="titles-inner">
     <ul id="paper-list" aria-label="Papers">
       <li><a class="paper-link" data-slug="2014-sn373" href="/space/papers/2014-sn373.pdf">Evidence for temporary libration in Neptune’s 32:5 mean-motion resonance for 2014 SN373</a></li>
@@ -117,6 +128,7 @@
 </main>
 
 <div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="reader-title" hidden>
+  <a class="home-link" href="/">Home</a>
   <h2 id="reader-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></h2>
   <div class="reader-scroll" id="reader-scroll">
     <div class="pages" id="pages"></div>

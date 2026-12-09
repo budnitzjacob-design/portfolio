@@ -307,6 +307,7 @@
     vertical-align: 2px;
     white-space: nowrap;
   }
+  .badge-false { color: #ff625a; border-color: currentColor; }
   .claim { margin-top: 5px; font-size: 22px; color: var(--white); }
   .kill { margin-top: 2px; font-size: 20px; color: var(--dim); max-width: 84ch; }
 
@@ -591,7 +592,9 @@ const KILLS = [
         coverage.setAttribute("aria-label", "Verification scope for " + (link.label || k.claim));
         who.append(coverage);
       }
-      body.append(who, el("div", "claim", k.claim), el("div", "kill", k.kill));
+      const description = el("div", "kill", k.kill);
+      description.append(" ", el("span", "badge badge-false", "FALSE!"));
+      body.append(who, el("div", "claim", k.claim), description);
       row.append(body);
 
       const links = el("div", "links");

@@ -162,7 +162,7 @@ def build(source):
     titlebar = titlebar.replace('<a class="directory-control" href="/mathematics">Directory</a>', '')
     head = ('<link href="https://jacobbudnitz.com/mathematics" rel="canonical"/>'
             '<link href="images/favicon.ico" rel="icon"/>\n'
-            f'{stylesheet}\n<link href="css/math-directory.css?v=folder-tree" rel="stylesheet"/>')
+            f'{stylesheet}\n<link href="css/math-directory.css?v=mobile-toolbar" rel="stylesheet"/>')
     scripts = f'<script defer="" src="math-directory.js?v=folder-tree"></script>\n{cursor}'
     counts = {key: sum(entry[key] for entry in entries) for key in ('priority', 'novel', 'lean')}
     page = PAGE.format(head=head, titlebar=titlebar, footer=footer, directory=directory,

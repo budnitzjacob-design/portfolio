@@ -9,6 +9,7 @@
 /* One recessed frame, like the manuscript reader: a tool strip over the list. */
 #directory { display: flex; flex-direction: column; min-width: 0; min-height: 0; border: 1px solid #919788; background: var(--face); box-shadow: inset 1px 1px white, 1px 1px #fffef5; }
 .directory-tools { display: flex; flex: none; align-items: center; flex-wrap: wrap; gap: 7px 12px; padding: 7px 9px; background: linear-gradient(#fffef9, #ebe9dc); border-bottom: 1px solid #adafa4; font-size: 12px; }
+.directory-tools[hidden] { display: none; }
 #directory-search { flex: 1 1 260px; max-width: 440px; min-width: 0; }
 #directory-query { width: 100%; min-width: 0; height: 30px; padding: 2px 8px; border: 1px solid #7f9db9; background: white; color: inherit; font: inherit; font-size: 14px; }
 #directory-query:focus-visible { outline: 2px solid #316ac5; outline-offset: 0; }
@@ -67,11 +68,30 @@
   .directory-list { flex: 1; overflow: auto; scrollbar-gutter: stable; overscroll-behavior: contain; }
 }
 @media (max-width: 720px) {
+  .directory-tools { --control-height: 44px; }
   #directory-search { flex-basis: 100%; max-width: none; }
-  #directory-query { min-height: 44px; font-size: 16px; }
-  .directory-tools .directory-button { height: 44px; }
+  #directory-query { min-height: var(--control-height); font-size: 16px; }
+  .directory-tools .directory-button { height: var(--control-height); }
   #directory-empty .directory-button { min-height: 44px; }
   .directory-list { grid-template-columns: minmax(0, 1fr); padding: 6px 8px 10px; }
   .subfield > summary, .subfield a { min-height: 44px; }
   #file-status[role="status"] { flex-basis: 100%; border-right: 0; padding-right: 0; white-space: normal; }
+}
+@media (max-width: 540px) {
+  .directory-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto repeat(2, var(--control-height));
+    gap: 6px;
+  }
+  #directory-search { grid-column: 1 / -1; }
+  /* Keep the filters grouped and place the folder toggle in the empty fourth cell. */
+  .directory-tools .index-filters {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 2 / 4;
+    grid-template-columns: inherit;
+    gap: inherit;
+  }
+  #directory-toggle { grid-area: 3 / 2; margin-left: 0; }
 }

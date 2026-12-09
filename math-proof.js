@@ -405,6 +405,14 @@ function rebuildPicker() {
 }
 rebuildPicker();
 $('.compact-index').hidden = false;
+const compactLayout = matchMedia('(max-width: 720px)');
+function placeManuscriptSearch() {
+  searchResults.hidden = true;
+  if (compactLayout.matches) picker.before(searchForm);
+  else $('#original').before(searchForm);
+}
+compactLayout.addEventListener('change', placeManuscriptSearch);
+placeManuscriptSearch();
 picker.addEventListener('change', () => { location.hash = picker.value; });
 const times = ['3010103', '212x212', '10x0x01', '0x010x0', '10x0x01', '212x212', '3010103'];
 let round = 0;

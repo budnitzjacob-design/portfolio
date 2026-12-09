@@ -1,0 +1,12 @@
+'StrideThree.noAllResiduesThree' depends on axioms: [propext, Quot.sound]
+StrideThree.noAllResiduesThree (q : ℕ) :
+  ¬∃ w,
+      StrideThree.SquareFree w ∧
+        (∀ (r : Fin 3), StrideThree.SquareFree fun n => w (3 * n + ↑r)) ∧ StrideThree.SquareFree fun n => w (q * n)
+StrideThree.eightLetterBound (w : ℕ → Fin 3) (base : StrideThree.SquareFreeUpTo 8 w)
+  (distance : ∀ (i : Fin 5), w ↑i ≠ w (↑i + 3)) : False
+StrideThree.sharpSeven :
+  StrideThree.SquareFreeUpTo 7 StrideThree.sevenWord ∧
+    ∀ (i : Fin 4), StrideThree.sevenWord ↑i ≠ StrideThree.sevenWord (↑i + 3)
+'StrideThree.eightLetterBound' depends on axioms: [propext]
+'StrideThree.sharpSeven' depends on axioms: [propext, Quot.sound]

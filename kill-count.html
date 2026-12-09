@@ -584,17 +584,8 @@ const KILLS = [
         who.append(star);
       }
       who.append(document.createTextNode(k.who));
-      for (const [index, link] of (k.links || []).entries()) {
-        if (!link.slug) continue;
-        const label = k.links.length > 1 ? "SCOPE " + (index + 1) : "PROOF SCOPE";
-        const coverage = el("a", "badge", label);
-        coverage.href = "math-proof-lean.html#" + link.slug;
-        coverage.setAttribute("aria-label", "Verification scope for " + (link.label || k.claim));
-        who.append(coverage);
-      }
-      const claim = el("div", "claim", k.claim);
-      claim.append(" ", el("span", "badge badge-disproven", "DISPROVEN"));
-      body.append(who, claim, el("div", "kill", k.kill));
+      who.append(el("span", "badge badge-disproven", "DISPROVEN"));
+      body.append(who, el("div", "claim", k.claim), el("div", "kill", k.kill));
       row.append(body);
 
       const links = el("div", "links");

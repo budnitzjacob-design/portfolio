@@ -4,13 +4,13 @@
   if (!desktop.matches) { location.replace('index.html'); return; }
   desktop.addEventListener('change', e => { if (!e.matches) location.replace('index.html'); });
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const projects = [
-    ['MATHEMATICS', '/mathematics'],
-    ['BIOCOOLER', 'biocooler.html'], ['SYLLABUS', 'https://syllabus.fly.dev/'],
-    ['PEPTOCOPIA', 'https://peptocopeia.com'],
-    ['ORGANISM LOGGER', 'https://organism-logger.fly.dev'],
-    ['ARTWORKS', 'artworks.html'], ['RELAY', 'https://relaycallbell.com'],
-    ['CURRICULUM VITAE', 'research.html'], ['PATENTS', 'projects.html'], ['BIOGRAPHY', 'biography.html']
+  const projectRows = [
+    [['MATHEMATICS', '/mathematics'], ['BIOCOOLER', 'biocooler.html']],
+    [['OUTER SPACE', '/space/'], ['PEPTOCOPIA', 'https://peptocopeia.com']],
+    [['SYLLABUS', 'https://syllabus.fly.dev/'], ['ARTWORKS', 'artworks.html']],
+    [['ORGANISM LOGGER', 'https://organism-logger.fly.dev'], ['CURRICULUM VITAE', 'research.html']],
+    [['RELAY', 'https://relaycallbell.com'], ['BIOGRAPHY', 'biography.html']],
+    [['PATENTS', 'projects.html']]
   ];
   const board = document.querySelector('#departures-board');
   const canvas = document.querySelector('#tiles');
@@ -104,8 +104,10 @@
       links.append(a);
     }
     word('JACOB BUDNITZ',3,Math.floor((cols-13)/2),'index.html?home=classic',true);
-    projects.forEach(([label,href],i)=>word(label,9+Math.floor(i/2)*3,
-      Math.floor(cols*(i%2?.73:.27))-Math.floor(label.length/2),href));
+    projectRows.forEach((projects, row) => projects.forEach(([label, href], column) => {
+      const center = Math.floor(cols * (column === 0 ? .27 : .73));
+      word(label, 9 + row * 3, center - Math.floor(label.length / 2), href);
+    }));
     blankSprite=sprite();
     // Warm up the tiny glyph cache before animation; no text measurement during frames.
     for(const char of alphabet+' ') sprite(char);

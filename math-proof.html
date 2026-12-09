@@ -580,12 +580,6 @@
 <img src="images/proof-visuals/torus-two-holes.png?v=clear-labels" width="600" height="295" loading="lazy" alt="An unwrapped five-by-seven torus has holes in the top row and left column. The other four-by-six cells form a rectangle."/>
 <figcaption class="visual-caption">The grid shows one placement on C₅ □ C₇. Fill the unblocked green rectangle, then fill the surviving sites on the omitted row and column, saving their intersection for last.</figcaption>
 </figure>
-<figure class="math-visual proof-visual" data-proof="torus-best-placement" hidden id="torus-best-placement-visual">
-<button aria-label="Enlarge diagram: A band around the shorter cycle" class="window-control visual-expand" data-visual="torus-best-placement-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
-<h3>A band around the shorter cycle</h3>
-<img src="images/proof-visuals/torus-best-placement.png?v=clear-labels" width="600" height="306" loading="lazy" alt="Four full columns of a five-by-nine toroidal grid are shaded, marking twenty sites."/>
-<figcaption class="visual-caption">With four seeds on C₅ □ C₉, the wrapping green band gives 20 active sites. Keeping the first 19 sites of a legal activation order for the band and blocking the rest yields a placement with 19 surviving sites that four seeds fill.</figcaption>
-</figure>
 <figure class="math-visual proof-visual" data-proof="three-hole-torus" hidden id="three-hole-torus-visual">
 <button aria-label="Enlarge diagram: Three holes can raise the minimum" class="window-control visual-expand" data-visual="three-hole-torus-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
 <h3>Three holes can raise the minimum</h3>
@@ -1727,12 +1721,18 @@
 <div aria-label="Manuscript page" id="pages" role="region" tabindex="0"></div>
 <p id="reader-message" role="status"></p>
 </section>
+<figure class="math-visual proof-visual" data-proof="torus-best-placement" hidden id="torus-best-placement-visual">
+<button aria-label="Enlarge diagram: A band around the shorter cycle" class="window-control visual-expand" data-visual="torus-best-placement-visual" title="Enlarge visual" type="button"><span aria-hidden="true" class="window-control-icon"></span></button>
+<h3>A band around the shorter cycle</h3>
+<img src="images/proof-visuals/torus-best-placement.png?v=clear-labels" width="600" height="306" loading="lazy" alt="Four full columns of a five-by-nine toroidal grid are shaded, marking twenty sites."/>
+<figcaption class="visual-caption">With four seeds on C₅ □ C₉, the wrapping green band gives 20 active sites. Keeping the first 19 sites of a legal activation order for the band and blocking the rest yields a placement with 19 surviving sites that four seeds fill.</figcaption>
+</figure>
 </div></div>
 </div>
 <footer><span hidden="" id="file-status"></span><a href="index.html">Home</a><a href="math-proof-priority.html">Priority review</a><a href="manuscripts/sources/reading-editions-2026-12-07.zip">Reading-edition sources</a><a href="math-proof-lean.html">Lean coverage</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/tree/main/public-archive">Verification archive</a></footer>
 </div>
 </main>
 <dialog aria-label="Enlarged mathematical visual" id="visual-dialog"><div class="visual-dialog-title"><strong id="visual-dialog-title">Visual</strong><button aria-label="Close enlarged visual" id="visual-close" type="button">✕</button></div><div id="visual-dialog-body"></div></dialog>
-<script defer="" src="math-proof.js?v=native-lean-count"></script>
+<script defer="" src="math-proof.js?v=torus-reader-layout"></script>
 <script defer="" src="math-proof-cursor.js?v=cursor-3"></script>
 </body></html>

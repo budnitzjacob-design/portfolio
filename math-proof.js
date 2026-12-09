@@ -260,7 +260,9 @@ function selectProof(revealInIndex = false) {
   record = selectedRecord;
   picker.value = selected.hash;
   const compactNote = $('#compact-novelty');
-  compactNote.textContent = selected.querySelector('.novelty-note')?.textContent || '';
+  compactNote.textContent = record.id === 'torus-best-placement'
+    ? ''
+    : selected.querySelector('.novelty-note')?.textContent || '';
   compactNote.hidden = !compactNote.textContent;
   for (const choice of choices) {
     const active = choice === selected;

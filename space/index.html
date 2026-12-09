@@ -134,6 +134,7 @@
   <a class="home-link" href="/">Home</a>
   <div class="titles-inner">
     <ul id="paper-list" aria-label="Papers">
+      <li><a class="paper-link" data-slug="decam-tracklet-recovery" data-archive="/space/papers/decam-tracklet-recovery-data.zip" href="/space/papers/decam-tracklet-recovery.pdf">Five archival DECam positions linking three isolated asteroid tracklets</a></li>
       <li><a class="paper-link" data-slug="2014-sn373" href="/space/papers/2014-sn373.pdf">Evidence for temporary libration in Neptune’s 32:5 mean-motion resonance for 2014 SN373</a></li>
       <li><a class="paper-link" data-slug="2025-ne203" href="/space/papers/2025-ne203.pdf">Five candidate archival positions for the trailing Neptune Trojan 2025 NE203</a></li>
     </ul>
@@ -230,6 +231,7 @@ const papers = Array.from(document.querySelectorAll('.paper-link'), (link) => ({
   slug: link.dataset.slug,
   title: link.textContent,
   pdf: link.href,
+  archive: link.dataset.archive,
   link,
 }));
 for (const paper of papers) {
@@ -284,6 +286,14 @@ async function openPaper(paper) {
     const dl = document.createElement('a');
     dl.className = 'download'; dl.href = paper.pdf; dl.download = ''; dl.textContent = 'Download PDF';
     pagesEl.append(dl);
+    if (paper.archive) {
+      const dataLink = document.createElement('a');
+      dataLink.className = 'download';
+      dataLink.href = paper.archive;
+      dataLink.download = '';
+      dataLink.textContent = 'Download data and code';
+      pagesEl.append(dataLink);
+    }
 
     // Render pages as they come near the screen (page 1 immediately).
     observer = new IntersectionObserver((entries) => {

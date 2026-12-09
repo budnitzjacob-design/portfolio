@@ -37,11 +37,6 @@
   .titles-inner {
     margin: auto 0; /* centres vertically, scrolls when the list is long */
     display: flex; flex-direction: column; align-items: center;
-    gap: clamp(24px, 5dvh, 52px);
-  }
-  .titles h1 {
-    margin: 0; font-size: 14px; font-weight: 400;
-    letter-spacing: 0.32em; text-transform: uppercase; color: #bdbdbd; text-align: center;
   }
   .titles ul {
     list-style: none; margin: 0; padding: 0; max-width: 880px;
@@ -54,7 +49,10 @@
     opacity: 0.86; transition: opacity .25s ease, text-shadow .25s ease;
     -webkit-tap-highlight-color: transparent;
   }
-  .paper-link:hover, .paper-link:focus-visible { opacity: 1; text-shadow: 0 0 22px rgba(255,255,255,.55); }
+  .paper-link:hover, .paper-link:focus-visible {
+    opacity: 1; text-shadow: 0 0 22px rgba(255,255,255,.55);
+    text-decoration: underline; text-underline-offset: 0.15em;
+  }
   .paper-link:focus-visible, .close:focus-visible, .download:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
 
   /* ---------- Reader ---------- */
@@ -111,7 +109,6 @@
 
 <main class="titles" id="titles">
   <div class="titles-inner">
-    <h1>Outer Space</h1>
     <ul id="paper-list" aria-label="Papers">
       <li><a class="paper-link" data-slug="2025-ne203" href="/space/papers/2025-ne203.pdf">Five candidate archival positions for the trailing Neptune Trojan 2025 NE203</a></li>
     </ul>

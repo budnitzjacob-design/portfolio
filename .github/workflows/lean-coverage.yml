@@ -6,8 +6,9 @@ on:
       - 'manuscripts/**'
       - 'lean-verification/**'
       - '_checks/lean_coverage.py'
-      - 'mathematics/index.html'
+      - 'mathematics/**'
       - 'tools/build_math_directory.py'
+      - 'tools/math_publication_dates.json'
       - '.github/workflows/lean-coverage.yml'
   pull_request:
     paths:
@@ -15,8 +16,9 @@ on:
       - 'manuscripts/**'
       - 'lean-verification/**'
       - '_checks/lean_coverage.py'
-      - 'mathematics/index.html'
+      - 'mathematics/**'
       - 'tools/build_math_directory.py'
+      - 'tools/math_publication_dates.json'
       - '.github/workflows/lean-coverage.yml'
 permissions:
   contents: read

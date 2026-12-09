@@ -95,3 +95,14 @@
   }
   #directory-toggle { grid-area: 3 / 2; margin-left: 0; }
 }
+
+.directory-footer-status { display: flex; flex: 1; align-items: center; gap: 12px; min-width: 0; }
+.directory-footer-status #file-status { flex: 0 1 auto; }
+.subfield ol { margin: 0 0 3px 8px; padding-left: 32px; }
+.subfield ol li { padding-left: 0; }
+.subfield ol li::before, .subfield ol li::after { content: none; }
+
+@media (max-width: 720px) {
+  .directory-footer-status { flex-basis: 100%; }
+  .directory-footer-status #file-status { flex-basis: auto; }
+}

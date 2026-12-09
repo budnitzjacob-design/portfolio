@@ -134,10 +134,10 @@ function apply() {
   const narrowed = nowSearching || activeFilters.size > 0;
   empty.hidden = shown > 0;
   list.hidden = shown === 0;
-  const subfields = plural(visibleGroups().length, 'subfield');
+  const grouping = plural(visibleGroups().length, list.dataset.groupLabel || 'subfield');
   status.textContent = !shown ? 'No matching titles'
-    : narrowed ? `${plural(shown, 'matching title')} of ${total} in ${subfields}`
-    : `${plural(total, 'title')} in ${subfields}`;
+    : narrowed ? `${plural(shown, 'matching title')} of ${total} in ${grouping}`
+    : `${plural(total, 'title')} in ${grouping}`;
   for (const button of filterButtons) button.setAttribute('aria-pressed', String(activeFilters.has(button.dataset.filter)));
   updateToggleLabel();
   syncAddress();

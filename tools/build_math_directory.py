@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Proof Archive directory page from math-proof.html.
+"""Build the Proof Archive directories from math-proof.html.
 
 The directory lists every proof title under its subfield; subfields start collapsed. Titles, subfields,
 badges and Lean status are read from math-proof.html, so that page remains the
@@ -7,15 +7,20 @@ single source of truth; rerun this script whenever it changes.
 
     python3 tools/build_math_directory.py path/to/math-proof.html
 
-Writes mathematics/index.html, or checks the generated page with --check.
+Writes the subfield and daily directories, or checks both with --check.
+New entries receive the Eastern date of the build that registers them.
 """
 import argparse
 import html
+import json
 import re
+from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).resolve().parent.parent
 PROOF_PAGE = 'math-proof.html'
+PUBLICATION_DATES = HERE / 'tools/math_publication_dates.json'
 LEAN_VERIFIED = {'Main theorem checked', 'Exact theorem checked by Lean native replay'}
 
 
@@ -92,25 +97,33 @@ def entry_html(entry, *, last):
             f'<span class="entry-title">{html.escape(entry["title"])}</span>{marks}</a></li>')
 
 
-def directory_html(entries):
-    subfields = {}
+def directory_html(entries, publication_dates=None):
+    daily = publication_dates is not None
+    grouped = {}
     for entry in entries:
-        subfields.setdefault(entry['subfield'], []).append(entry)
+        key = publication_dates[entry['id']] if daily else entry['subfield']
+        grouped.setdefault(key, []).append(entry)
     groups = []
-    for name in sorted(subfields, key=str.casefold):
-        members = sorted(subfields[name], key=lambda entry: title_key(entry['title']))
+    list_tag = 'ol' if daily else 'ul'
+    for key in sorted(grouped, key=str.casefold, reverse=daily):
+        name, identifier = key, slug(key)
+        if daily:
+            day = date.fromisoformat(key)
+            name = f'{day:%B} {day.day}, {day.year}'
+            identifier = f'day-{key}'
+        members = sorted(grouped[key], key=lambda entry: title_key(entry['title']))
         rows = '\n'.join(entry_html(entry, last=index == len(members) - 1)
                          for index, entry in enumerate(members))
         groups.append(
-            f'<details class="subfield" id="{slug(name)}">\n'
+            f'<details class="subfield" id="{identifier}">\n'
             f'<summary><span aria-hidden="true" class="pixel folder-icon"></span>'
             f'<span class="subfield-name">{html.escape(name)}</span>'
             f'<span class="item-count">({len(members)})</span></summary>\n'
-            f'<ul>\n{rows}\n</ul>\n</details>')
+            f'<{list_tag}>\n{rows}\n</{list_tag}>\n</details>')
     half = (len(groups) + 1) // 2
     columns = ('\n'.join(groups[:half]), '\n'.join(groups[half:]))
     return '\n'.join(f'<div class="directory-column">\n{rows}\n</div>'
-                     for rows in columns), len(subfields)
+                     for rows in columns), len(grouped)
 
 
 PAGE = '''<!DOCTYPE html>
@@ -118,8 +131,8 @@ PAGE = '''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Mathematics — Jacob Budnitz</title>
-<meta content="A directory of mathematical proofs by Jacob Budnitz, arranged by subfield, with manuscripts and verification files." name="description"/>
+<title>{page_title} — Jacob Budnitz</title>
+<meta content="A directory of mathematical proofs by Jacob Budnitz, arranged by {group_label}, with manuscripts and verification files." name="description"/>
 {head}
 </head>
 <body>
@@ -134,7 +147,7 @@ PAGE = '''<!DOCTYPE html>
 <div aria-label="Filter proofs" class="index-filters" role="group"><button aria-pressed="false" class="index-filter directory-button" data-filter="priority" title="Likely first public result for the claim described in the entry" type="button"><span aria-hidden="true" class="priority-badge">🏆</span> Priority ({priority})</button><button aria-pressed="false" class="index-filter directory-button" data-filter="novel" title="Likely original result, proof or construction described in the entry" type="button"><span aria-hidden="true">★</span> Novel ({novel})</button><button aria-pressed="false" class="index-filter directory-button" data-filter="lean" title="Main theorem checked in Lean, including native certificate replay" type="button">Lean Verified ({lean})</button></div>
 <button class="directory-button" id="directory-toggle" type="button">Expand all</button>
 </div>
-<nav aria-label="Proofs by subfield" class="directory-list">
+<nav aria-label="Proofs by {group_label}" class="directory-list" data-group-label="{group_label}">
 {directory}
 </nav>
 <p hidden id="directory-empty">No matching titles. <button class="directory-button" id="directory-reset" type="button">Show all titles</button></p>
@@ -149,24 +162,34 @@ PAGE = '''<!DOCTYPE html>
 '''
 
 
-def build(source):
-    titlebar, footer, entries = read_archive(source)
-    directory, subfield_count = directory_html(entries)
-    summary = f'{len(entries)} titles in {subfield_count} subfields'
-    footer = re.sub(r'<span[^>]*id="file-status"[^>]*></span>',
-                    f'<span id="file-status" role="status">{summary}</span>', footer, count=1)
-    if 'role="status"' not in footer:
+def build(source, archive, publication_dates=None):
+    titlebar, footer, entries = archive
+    daily = publication_dates is not None
+    group_label = 'day' if daily else 'subfield'
+    page_title = 'Daily Progress' if daily else 'Mathematics'
+    path = '/mathematics/daily-progress/' if daily else '/mathematics'
+    directory, group_count = directory_html(entries, publication_dates)
+    summary = f'{len(entries)} titles in {group_count} {group_label}s'
+    view_link = ('<a href="/mathematics">By subfield</a>' if daily else
+                 '<a href="/mathematics/daily-progress/">Daily Progress</a>')
+    footer, replaced = re.subn(r'<span[^>]*id="file-status"[^>]*></span>',
+                              f'<div class="directory-footer-status">'
+                              f'<span id="file-status" role="status">{summary}</span>'
+                              f'{view_link}</div>', footer, count=1)
+    if not replaced:
         raise SystemExit('the footer of the source page has no #file-status span')
     stylesheet = re.search(r'<link href="css/math-proof\.css[^"]*" rel="stylesheet"/>', source).group(0)
     cursor = re.search(r'<script defer="" src="math-proof-cursor\.js[^"]*"></script>', source).group(0)
     titlebar = titlebar.replace('<a class="directory-control" href="/mathematics">Directory</a>', '')
-    head = ('<link href="https://jacobbudnitz.com/mathematics" rel="canonical"/>'
+    if daily:
+        titlebar = titlebar.replace('Proof Archive</h1>', 'Daily Progress</h1>')
+    head = (f'<link href="https://jacobbudnitz.com{path}" rel="canonical"/>'
             '<link href="images/favicon.ico" rel="icon"/>\n'
-            f'{stylesheet}\n<link href="css/math-directory.css?v=mobile-toolbar" rel="stylesheet"/>')
-    scripts = f'<script defer="" src="math-directory.js?v=folder-tree"></script>\n{cursor}'
+            f'{stylesheet}\n<link href="css/math-directory.css?v=daily-progress" rel="stylesheet"/>')
+    scripts = f'<script defer="" src="math-directory.js?v=daily-progress"></script>\n{cursor}'
     counts = {key: sum(entry[key] for entry in entries) for key in ('priority', 'novel', 'lean')}
     page = PAGE.format(head=head, titlebar=titlebar, footer=footer, directory=directory,
-                       scripts=scripts, **counts)
+                       scripts=scripts, page_title=page_title, group_label=group_label, **counts)
     page = re.sub(r'(\b(?:href|src)=")([\w.-]+(?:/|\.html|\.js))', r'\1/\2', page)
     return '<!-- Generated by tools/build_math_directory.py -->\n' + page, summary
 
@@ -177,14 +200,32 @@ def main():
     parser.add_argument('--check', action='store_true', help='fail if the published page is stale')
     arguments = parser.parse_args()
     source = arguments.source.read_text(encoding='utf-8')
-    page, summary = build(source)
-    output = HERE / 'mathematics/index.html'
-    if arguments.check:
-        if not output.exists() or output.read_text(encoding='utf-8') != page:
-            raise SystemExit('Run python3 tools/build_math_directory.py math-proof.html to refresh the directory')
-    else:
-        output.write_text(page, encoding='utf-8')
-    print(f'{output.relative_to(HERE)}: {summary}')
+    archive = read_archive(source)
+    dates = json.loads(PUBLICATION_DATES.read_text(encoding='utf-8'))
+    new_ids = {entry['id'] for entry in archive[2]} - dates.keys()
+    if new_ids:
+        if arguments.check:
+            raise SystemExit('Build the directories to register publication dates for: ' +
+                             ', '.join(sorted(new_ids)))
+        today = datetime.now(ZoneInfo('America/New_York')).date().isoformat()
+        dates.update(dict.fromkeys(new_ids, today))
+
+    for relative_path, grouping in (
+        ('mathematics/index.html', None),
+        ('mathematics/daily-progress/index.html', dates),
+    ):
+        page, summary = build(source, archive, grouping)
+        output = HERE / relative_path
+        if arguments.check:
+            if not output.exists() or output.read_text(encoding='utf-8') != page:
+                raise SystemExit(f'{relative_path} is stale. Run python3 tools/build_math_directory.py math-proof.html')
+        else:
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_text(page, encoding='utf-8')
+        print(f'{relative_path}: {summary}')
+    if new_ids:
+        PUBLICATION_DATES.write_text(json.dumps(dates, indent=2, sort_keys=True) + '\n',
+                                     encoding='utf-8')
 
 
 if __name__ == '__main__':

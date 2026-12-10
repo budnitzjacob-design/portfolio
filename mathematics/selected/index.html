@@ -4,14 +4,14 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Selected Results — Mathematics — Jacob Budnitz</title>
-<meta name="description" content="Selected flagship theorems, sharp thresholds, refutations, and record constructions from Jacob Budnitz’s mathematical proof archive."/>
+<meta name="description" content="Selected theorems, sharp thresholds, refutations, and record constructions from Jacob Budnitz’s mathematical proof archive."/>
 <link rel="canonical" href="https://jacobbudnitz.com/mathematics/selected/"/>
 <meta property="og:title" content="Selected Results — Mathematics — Jacob Budnitz"/>
-<meta property="og:description" content="Selected flagship theorems, sharp thresholds, refutations, and record constructions from Jacob Budnitz’s mathematical proof archive."/>
+<meta property="og:description" content="Selected theorems, sharp thresholds, refutations, and record constructions from Jacob Budnitz’s mathematical proof archive."/>
 <meta property="og:url" content="https://jacobbudnitz.com/mathematics/selected/"/>
 <meta property="og:type" content="website"/>
 <link rel="icon" href="/images/favicon.ico"/>
-<link rel="stylesheet" href="/css/math-selected.css?v=selected-1"/>
+<link rel="stylesheet" href="/css/math-selected.css?v=selected-2"/>
 </head>
 <body>
 <main class="desktop" id="desktop">
@@ -19,13 +19,11 @@
     <header class="titlebar">
       <h1>
         <span aria-hidden="true" class="pixel archive-icon"></span>
-        <span>Selected Results — Proof Archive</span>
+        <span>Selected Results</span>
       </h1>
-      <div class="titlebar-center">
-        <a class="directory-control" href="/mathematics/">FULL ARCHIVE (155)</a>
-        <a class="kill-count-link" href="/kill-count.html">KILL COUNT: 4</a>
-      </div>
+      <a class="kill-count-link" href="/kill-count.html">KILL COUNT: 4</a>
       <div class="titlebar-controls">
+        <a class="directory-control" href="/mathematics/">Directory</a>
         <button aria-label="Maximize window" aria-pressed="false" class="window-control" id="expand" title="Maximize" type="button">
           <span aria-hidden="true" class="window-control-icon"></span>
         </button>
@@ -46,112 +44,148 @@
       </div>
     </header>
 
-    <div class="content">
-      <section aria-label="Overview" class="intro-strip">
-        <div class="intro-copy">
-          <h2>Curated Highlights from the Proof Archive</h2>
-          <p>
-            A curated subset of the strongest general theorems, sharp complexity and combinatorial thresholds,
-            disproofs of published claims, and concrete record constructions from the 155-entry
-            <a href="/mathematics/">Proof Archive</a>.
-            Use the <strong>Flagship</strong> tab for the tightest top-tier shortlist, or browse all selected results
-            by theme. Epistemic labels (<span aria-hidden="true" class="priority-badge"></span> Likely priority,
-            <span aria-hidden="true" class="novelty-star"></span> Likely novel, and Lean verification) follow the archive’s
-            strict <a href="/math-proof-priority.html">Priority review</a> and
-            <a href="/math-proof-lean.html">Lean coverage</a> criteria.
-          </p>
+    <div class="explorer-chrome">
+      <div class="xp-toolbar" role="toolbar" aria-label="Explorer toolbar">
+        <a class="xp-tool-btn" href="/mathematics/" title="Return to full 155-entry Proof Archive">
+          <span aria-hidden="true" class="pixel folder-icon"></span>
+          <span>All 155 Proofs</span>
+        </a>
+        <span aria-hidden="true" class="toolbar-sep"></span>
+        <button aria-pressed="true" class="xp-tool-btn" data-view="tiles" type="button">Tiles</button>
+        <button aria-pressed="false" class="xp-tool-btn" data-view="details" type="button">Details</button>
+        <span aria-hidden="true" class="toolbar-sep"></span>
+        <button class="xp-tool-btn" id="toolbar-reset" hidden type="button">Reset filters</button>
+        <form class="xp-search-wrap" id="search-form" role="search" onsubmit="return false">
+          <label for="search-input">Search:</label>
+          <input autocomplete="off" id="search-input" placeholder="Title, author, subfield..." spellcheck="false" type="search"/>
+        </form>
+      </div>
+
+      <div class="xp-addressbar">
+        <span class="xp-address-label">Address</span>
+        <div class="xp-address-box" aria-live="polite">
+          <span aria-hidden="true" class="pixel folder-icon"></span>
+          <span class="xp-address-path" id="address-path">C:\Mathematics\Selected\All Selected</span>
         </div>
-        <div class="intro-stats" aria-label="Selection counts">
-          <div class="stat-box">
-            <span class="stat-num" id="stat-selected">52</span>
-            <span class="stat-label">Selected / 155</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-num" id="stat-flagship">17</span>
-            <span class="stat-label">Flagship</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-num" id="stat-priority">25</span>
-            <span class="stat-label">Likely Priority</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-num" id="stat-lean">31</span>
-            <span class="stat-label">Lean Verified</span>
-          </div>
-        </div>
-      </section>
-
-      <div class="selected-workspace">
-        <div aria-label="Result categories" class="views" role="tablist" id="category-tabs">
-          <button aria-selected="true" data-tab="all" role="tab" type="button">
-            All Selected <span class="tab-count" data-count-for="all"></span>
-          </button>
-          <button aria-selected="false" data-tab="flagship" role="tab" type="button">
-            Flagship <span class="tab-count" data-count-for="flagship"></span>
-          </button>
-          <button aria-selected="false" data-tab="structural" role="tab" type="button">
-            Structural &amp; General <span class="tab-count" data-count-for="structural"></span>
-          </button>
-          <button aria-selected="false" data-tab="thresholds" role="tab" type="button">
-            Thresholds &amp; Complexity <span class="tab-count" data-count-for="thresholds"></span>
-          </button>
-          <button aria-selected="false" data-tab="refutations" role="tab" type="button">
-            Disproofs &amp; Corrections <span class="tab-count" data-count-for="refutations"></span>
-          </button>
-          <button aria-selected="false" data-tab="constructions" role="tab" type="button">
-            Constructions &amp; Records <span class="tab-count" data-count-for="constructions"></span>
-          </button>
-        </div>
-
-        <section aria-label="Selected proofs" id="selected-panel">
-          <div class="directory-tools">
-            <form id="search-form" role="search" onsubmit="return false">
-              <label class="visually-hidden" for="search-input">Search selected results</label>
-              <input autocomplete="off" id="search-input" placeholder="Search titles, authors, subfields, claims..." spellcheck="false" type="search"/>
-            </form>
-
-            <div aria-label="Filter results" class="index-filters" role="group">
-              <button aria-pressed="false" class="index-filter" data-filter="flagship" title="Show only flagship crown-jewel results" type="button">
-                Flagship
-              </button>
-              <button aria-pressed="false" class="index-filter" data-filter="priority" title="Likely first public result for the stated claim" type="button">
-                <span aria-hidden="true" class="priority-badge"></span> Priority
-              </button>
-              <button aria-pressed="false" class="index-filter" data-filter="lean" title="Main theorem checked in Lean" type="button">
-                Lean Verified
-              </button>
-              <button aria-pressed="false" class="index-filter" data-filter="kill" title="Disproofs, counterexamples, and published corrections" type="button">
-                Kill Count
-              </button>
-            </div>
-
-            <div class="toolbar-right">
-              <button aria-pressed="false" class="directory-button" id="compact-toggle" title="Toggle compact list view" type="button">
-                Compact view
-              </button>
-              <button class="directory-button" id="reset-filters" hidden type="button">
-                Reset
-              </button>
-            </div>
-          </div>
-
-          <div class="results-scroll" id="results-container" tabindex="0">
-            <noscript>
-              <p style="padding:16px">JavaScript is required to browse the interactive Selected Results view. Visit the full <a href="/mathematics/">Proof Archive</a> directly.</p>
-            </noscript>
-          </div>
-        </section>
       </div>
     </div>
 
+    <div class="explorer-body">
+      <aside class="xp-taskpane" aria-label="Common tasks">
+        <details class="xp-task-box xp-task-box--primary" open>
+          <summary>Selected Views</summary>
+          <div class="xp-task-body" id="view-nav" role="navigation" aria-label="Selected views">
+            <button aria-current="true" class="xp-task-item" data-tab="all" type="button">
+              <span aria-hidden="true" class="xp-task-bullet">▸</span>
+              <span>All Selected</span>
+              <span class="task-count" data-count-for="all"></span>
+            </button>
+            <button aria-current="false" class="xp-task-item" data-tab="flagship" type="button">
+              <span aria-hidden="true" class="xp-task-bullet"></span>
+              <span>Flagship Only</span>
+              <span class="task-count" data-count-for="flagship"></span>
+            </button>
+            <button aria-current="false" class="xp-task-item" data-tab="structural" type="button">
+              <span aria-hidden="true" class="xp-task-bullet"></span>
+              <span>Structural &amp; General</span>
+              <span class="task-count" data-count-for="structural"></span>
+            </button>
+            <button aria-current="false" class="xp-task-item" data-tab="thresholds" type="button">
+              <span aria-hidden="true" class="xp-task-bullet"></span>
+              <span>Thresholds &amp; Complexity</span>
+              <span class="task-count" data-count-for="thresholds"></span>
+            </button>
+            <button aria-current="false" class="xp-task-item" data-tab="refutations" type="button">
+              <span aria-hidden="true" class="xp-task-bullet"></span>
+              <span>Disproofs &amp; Corrections</span>
+              <span class="task-count" data-count-for="refutations"></span>
+            </button>
+            <button aria-current="false" class="xp-task-item" data-tab="constructions" type="button">
+              <span aria-hidden="true" class="xp-task-bullet"></span>
+              <span>Constructions &amp; Records</span>
+              <span class="task-count" data-count-for="constructions"></span>
+            </button>
+          </div>
+        </details>
+
+        <details class="xp-task-box" open>
+          <summary>Filter Proofs</summary>
+          <div class="xp-task-body" role="group" aria-label="Filter proofs">
+            <button aria-pressed="false" class="xp-check-btn" data-filter="flagship" type="button">
+              <span aria-hidden="true" class="xp-check-box"></span>
+              <span>Flagship</span>
+              <span class="task-count" data-filter-count="flagship"></span>
+            </button>
+            <button aria-pressed="false" class="xp-check-btn" data-filter="priority" type="button">
+              <span aria-hidden="true" class="xp-check-box"></span>
+              <span aria-hidden="true" class="priority-badge"></span>
+              <span>Likely priority</span>
+              <span class="task-count" data-filter-count="priority"></span>
+            </button>
+            <button aria-pressed="false" class="xp-check-btn" data-filter="lean" type="button">
+              <span aria-hidden="true" class="xp-check-box"></span>
+              <span>Lean verified</span>
+              <span class="task-count" data-filter-count="lean"></span>
+            </button>
+            <button aria-pressed="false" class="xp-check-btn" data-filter="kill" type="button">
+              <span aria-hidden="true" class="xp-check-box"></span>
+              <span>Kill count</span>
+              <span class="task-count" data-filter-count="kill"></span>
+            </button>
+            <div class="xp-task-reset" id="sidebar-reset-wrap" hidden>
+              <button class="xp-task-item" id="sidebar-reset" type="button">
+                <span aria-hidden="true" class="xp-task-bullet">×</span>
+                <span>Clear all filters</span>
+              </button>
+            </div>
+          </div>
+        </details>
+
+        <details class="xp-task-box" open>
+          <summary>Other Places</summary>
+          <div class="xp-task-body">
+            <a class="xp-task-item" href="/mathematics/">
+              <span aria-hidden="true" class="pixel folder-icon"></span>
+              <span>Proof Archive (155)</span>
+            </a>
+            <a class="xp-task-item" href="/mathematics/daily-progress/">
+              <span aria-hidden="true" class="pixel folder-icon"></span>
+              <span>Daily Progress</span>
+            </a>
+            <a class="xp-task-item" href="/math-proof-priority.html">
+              <span aria-hidden="true" class="priority-badge"></span>
+              <span>Priority Review</span>
+            </a>
+            <a class="xp-task-item" href="/math-proof-lean.html">
+              <span aria-hidden="true" class="pixel paper-icon"></span>
+              <span>Lean Coverage</span>
+            </a>
+            <a class="xp-task-item" href="/kill-count.html">
+              <span aria-hidden="true" class="pixel work-icon"></span>
+              <span>Kill Count (4)</span>
+            </a>
+            <a class="xp-task-item" href="https://github.com/budnitzjacob-design/math-proofs-record/tree/main/public-archive">
+              <span aria-hidden="true" class="pixel archive-icon"></span>
+              <span>Verification Archive</span>
+            </a>
+          </div>
+        </details>
+      </aside>
+
+      <section aria-label="Selected proofs" class="explorer-pane" id="results-container" tabindex="0">
+        <noscript>
+          <p class="xp-empty">JavaScript is required to browse Selected Results. Open the full <a href="/mathematics/">Proof Archive</a>.</p>
+        </noscript>
+      </section>
+    </div>
+
     <footer>
-      <span id="file-status" role="status">52 selected results from 155 archive entries</span>
+      <span id="file-status" role="status">52 objects (from 155 in archive)</span>
       <a href="/mathematics/">Full Archive (155)</a>
       <a href="/mathematics/daily-progress/">Daily Progress</a>
       <a href="/math-proof-priority.html">Priority review</a>
       <a href="/math-proof-lean.html">Lean coverage</a>
       <a href="/kill-count.html">Kill count</a>
-      <a href="https://github.com/budnitzjacob-design/math-proofs-record/tree/main/public-archive">Verification archive</a>
       <a href="/index.html">Home</a>
     </footer>
   </div>
@@ -161,28 +195,30 @@
 (function () {
   "use strict";
 
-  const BASE = "";
-
   const CATEGORIES = [
     {
       id: "structural",
       label: "Structural & General Theorems",
-      description: "All-parameter structural classifications, general resolutions of open conjectures, and exact formulas extending finite or special-case results."
+      shortLabel: "Structural & General",
+      description: "All-parameter structural classifications and general conjecture resolutions"
     },
     {
       id: "thresholds",
-      label: "Sharp Thresholds, Exact Bounds & Complexity Cutoffs",
-      description: "Tight asymptotic jumps, exact phase transitions in computational or query complexity, and sharp combinatorial extrema."
+      label: "Sharp Thresholds & Complexity Cutoffs",
+      shortLabel: "Thresholds & Complexity",
+      description: "Tight asymptotic jumps, exact complexity phase transitions, and sharp extrema"
     },
     {
       id: "refutations",
       label: "Disproofs, Refutations & Published Corrections",
-      description: "Counterexamples and structural disproofs resolving open conjectures negatively or correcting published theorems and classifications."
+      shortLabel: "Disproofs & Corrections",
+      description: "Counterexamples and structural disproofs of published claims and conjectures"
     },
     {
       id: "constructions",
-      label: "Concrete Constructions, Obstructions & Record Improvements",
-      description: "Explicit algebraic, combinatorial, and Ramsey constructions resolving open finite cases or improving standing literature records."
+      label: "Concrete Constructions & Record Improvements",
+      shortLabel: "Constructions & Records",
+      description: "Explicit algebraic, combinatorial, and Ramsey constructions and benchmarks"
     }
   ];
 
@@ -253,7 +289,7 @@
       priority: true,
       novel: true,
       lean: true,
-      kill: "Novel Kill Count",
+      kill: "Kill Count (Novel)",
       summary: "Completely classifies log-concavity for colored partitions into powers of two: proves the finite list of 3-color exceptions is complete (with last reversal at index 23) and that strict log-concavity holds universally for four or more colors."
     },
     {
@@ -520,7 +556,7 @@
       priority: false,
       novel: true,
       lean: false,
-      kill: "Novel Kill Count",
+      kill: "Kill Count (Novel)",
       summary: "Following Ferudun’s disproof of Yee’s linear threshold, locates the last reversal of adjacent hook counts in two partition classes within a bounded remainder (quadratic growth; estimates 5,647.60 vs. observed 5,646 at hook length 126)."
     },
     {
@@ -615,7 +651,7 @@
       priority: false,
       novel: true,
       lean: false,
-      kill: "Novel Kill Count",
+      kill: "Kill Count (Novel)",
       summary: "Negatively settles Davies’s bounded-genus question by proving that the additive-distance hypothesis itself forces Benjamini’s planar-order obstruction (core argument checked in Lean)."
     },
     {
@@ -651,7 +687,7 @@
       priority: false,
       novel: true,
       lean: true,
-      kill: "Novel Kill Count",
+      kill: "Kill Count (Novel)",
       summary: "Corrects Hughes’s printed Theorem 3.4.1 / eq. (3.3) (which predicts 6 rounds for legs 2, 3, 4 where 5 is optimal) and proves the exact corrected formula for every triple of leg lengths."
     },
     {
@@ -675,7 +711,7 @@
       priority: false,
       novel: true,
       lean: true,
-      kill: "Novel Kill Count",
+      kill: "Kill Count (Novel)",
       summary: "Refutes Graf–Mayer’s proposed nonclosure under complement for input-output tier-based strictly local languages via a single normal-form scan recognizing both a language and its complement."
     },
     {
@@ -687,7 +723,7 @@
       priority: false,
       novel: true,
       lean: true,
-      kill: "Novel Kill Count",
+      kill: "Kill Count (Novel)",
       summary: "Settles two comparisons in Graf and Mayer’s Conjecture 3, proving both piecewise-testable and strictly piecewise languages sit properly inside the input-output tier class."
     },
     {
@@ -699,7 +735,7 @@
       priority: false,
       novel: true,
       lean: true,
-      kill: "Novel Kill Count",
+      kill: "Kill Count (Novel)",
       summary: "Establishes the sharp vacancy cutoff for cubic networks: improving moves always terminate with two vacancies, whereas five agents on the 3-cube cycle with three vacancies (extending to every larger vacancy count)."
     },
 
@@ -783,26 +819,28 @@
     }
   ];
 
-  /* ---------- State ---------- */
+  const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+
   const state = {
     tab: "all",
+    view: "tiles",
     query: "",
-    filters: { flagship: false, priority: false, lean: false, kill: false },
-    compact: false
+    filters: { flagship: false, priority: false, lean: false, kill: false }
   };
 
-  /* ---------- DOM References ---------- */
   const container = document.getElementById("results-container");
-  const tabs = Array.from(document.querySelectorAll('#category-tabs [role="tab"]'));
-  const filterButtons = Array.from(document.querySelectorAll(".index-filter"));
+  const navButtons = Array.from(document.querySelectorAll("#view-nav [data-tab]"));
+  const filterButtons = Array.from(document.querySelectorAll("[data-filter]"));
+  const viewButtons = Array.from(document.querySelectorAll("[data-view]"));
   const searchInput = document.getElementById("search-input");
-  const compactToggle = document.getElementById("compact-toggle");
-  const resetBtn = document.getElementById("reset-filters");
+  const addressPath = document.getElementById("address-path");
   const statusEl = document.getElementById("file-status");
+  const toolbarReset = document.getElementById("toolbar-reset");
+  const sidebarResetWrap = document.getElementById("sidebar-reset-wrap");
+  const sidebarReset = document.getElementById("sidebar-reset");
   const expandBtn = document.getElementById("expand");
   const desktopEl = document.getElementById("desktop");
 
-  /* ---------- Utilities ---------- */
   function escapeHtml(str) {
     return str.replace(/[&<>"']/g, ch => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -834,74 +872,123 @@
   }
 
   function updateStaticCounts() {
-    document.getElementById("stat-selected").textContent = RESULTS.length;
-    document.getElementById("stat-flagship").textContent = RESULTS.filter(r => r.flagship).length;
-    document.getElementById("stat-priority").textContent = RESULTS.filter(r => r.priority).length;
-    document.getElementById("stat-lean").textContent = RESULTS.filter(r => r.lean).length;
-
-    const counts = {
+    const viewCounts = {
       all: RESULTS.length,
       flagship: RESULTS.filter(r => r.flagship).length
     };
     CATEGORIES.forEach(c => {
-      counts[c.id] = RESULTS.filter(r => r.category === c.id).length;
+      viewCounts[c.id] = RESULTS.filter(r => r.category === c.id).length;
     });
     document.querySelectorAll("[data-count-for]").forEach(el => {
-      const key = el.getAttribute("data-count-for");
-      el.textContent = "(" + counts[key] + ")";
+      el.textContent = "(" + viewCounts[el.getAttribute("data-count-for")] + ")";
+    });
+
+    const filterCounts = {
+      flagship: RESULTS.filter(r => r.flagship).length,
+      priority: RESULTS.filter(r => r.priority).length,
+      lean: RESULTS.filter(r => r.lean).length,
+      kill: RESULTS.filter(r => Boolean(r.kill)).length
+    };
+    document.querySelectorAll("[data-filter-count]").forEach(el => {
+      el.textContent = "(" + filterCounts[el.getAttribute("data-filter-count")] + ")";
     });
   }
 
-  function renderCard(item, terms) {
-    const proofUrl = BASE + "/mathematics/" + item.slug;
-    const priorityUrl = BASE + "/math-proof-priority.html#" + item.slug;
-    const leanUrl = BASE + "/math-proof-lean.html#" + item.slug;
+  function updateAddressBar() {
+    const labels = {
+      all: "All Selected",
+      flagship: "Flagship",
+      structural: "Structural & General",
+      thresholds: "Thresholds & Complexity",
+      refutations: "Disproofs & Corrections",
+      constructions: "Constructions & Records"
+    };
+    let path = "C:\\Mathematics\\Selected\\" + labels[state.tab];
+    const active = [];
+    if (state.filters.flagship) active.push("Flagship");
+    if (state.filters.priority) active.push("Priority");
+    if (state.filters.lean) active.push("Lean");
+    if (state.filters.kill) active.push("Kill Count");
+    if (active.length) path += " [" + active.join(", ") + "]";
+    if (state.query.trim()) path += ' — Search: "' + state.query.trim() + '"';
+    addressPath.textContent = path;
+  }
 
-    const marks = [];
+  function renderMarks(item) {
+    let out = "";
     if (item.priority) {
-      marks.push('<span aria-label="Likely priority" class="priority-badge" role="img" title="Likely priority">🏆</span>');
+      out += '<span aria-label="Likely priority" class="priority-badge" role="img" title="Likely priority">🏆</span>';
     }
     if (item.novel) {
-      marks.push('<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span>');
+      out += '<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span>';
     }
+    return out;
+  }
 
-    const pills = ['<span class="pill">' + escapeHtml(item.subfield) + "</span>"];
-    if (item.flagship) pills.push('<span class="pill pill-flagship">Flagship</span>');
-    if (item.priority) pills.push('<span class="pill pill-priority">Likely Priority</span>');
-    if (item.lean) pills.push('<span class="pill pill-lean">Lean Verified</span>');
-    if (item.kill) pills.push('<span class="pill pill-kill">' + escapeHtml(item.kill) + "</span>");
+  function renderTile(item, terms) {
+    const proofUrl = "/mathematics/" + item.slug;
+    const metaParts = [escapeHtml(item.subfield)];
+    if (item.flagship) metaParts.push('<span class="xp-tag-flagship">Flagship</span>');
+    if (item.lean) metaParts.push('<span class="xp-tag-lean">Lean verified</span>');
+    if (item.kill) metaParts.push('<span class="xp-tag-kill">' + escapeHtml(item.kill) + "</span>");
 
-    const companionHtml = item.companion
-      ? ' <span class="companion-note">(See also <a href="' + BASE + "/mathematics/" + item.companion.slug + '">' + escapeHtml(item.companion.label) + "</a>.)</span>"
-      : "";
-
-    const auxLinks = [];
-    if (item.lean) {
-      auxLinks.push('<a class="card-aux-link" href="' + leanUrl + '">Lean scope</a>');
-    }
-    if (item.priority) {
-      auxLinks.push('<a class="card-aux-link" href="' + priorityUrl + '">Priority note</a>');
-    }
-    if (item.kill) {
-      auxLinks.push('<a class="card-aux-link" href="' + BASE + '/kill-count.html">Kill count</a>');
+    const links = [];
+    if (item.lean) links.push('<a href="/math-proof-lean.html#' + item.slug + '">Lean scope</a>');
+    if (item.priority) links.push('<a href="/math-proof-priority.html#' + item.slug + '">Priority review</a>');
+    if (item.kill) links.push('<a href="/kill-count.html">Kill count</a>');
+    if (item.companion) {
+      links.push('<a href="/mathematics/' + item.companion.slug + '">' + escapeHtml(item.companion.label) + "</a>");
     }
 
     return (
-      '<article class="result-card' + (item.flagship ? " is-flagship" : "") + '">' +
-        '<div class="card-header">' +
-          '<div class="card-title-wrap">' +
-            '<span aria-hidden="true" class="pixel paper-icon"></span>' +
-            '<a class="card-title" href="' + proofUrl + '">' + highlight(item.title, terms) + "</a>" +
+      '<article class="xp-item' + (item.flagship ? " is-flagship" : "") + '">' +
+        '<div class="xp-item-icon"><span aria-hidden="true" class="pixel paper-icon"></span></div>' +
+        '<div class="xp-item-body">' +
+          '<div class="xp-item-head">' +
+            '<a class="xp-item-title" href="' + proofUrl + '">' + highlight(item.title, terms) + "</a>" +
+            '<span class="xp-item-marks">' + renderMarks(item) + "</span>" +
           "</div>" +
-          '<div class="card-marks">' + marks.join("") + "</div>" +
-        "</div>" +
-        '<div class="card-meta">' + pills.join("") + "</div>" +
-        '<p class="card-summary">' + highlight(item.summary, terms) + companionHtml + "</p>" +
-        '<div class="card-actions">' +
-          '<a class="xp-action-btn" href="' + proofUrl + '">Open proof &rarr;</a>' +
-          auxLinks.join("") +
+          '<div class="xp-item-meta">' + metaParts.join('<span aria-hidden="true" class="xp-meta-sep">·</span>') + "</div>" +
+          '<p class="xp-item-summary">' + highlight(item.summary, terms) + "</p>" +
+          (links.length ? '<div class="xp-item-links">' + links.join("") + "</div>" : "") +
         "</div>" +
       "</article>"
+    );
+  }
+
+  function renderDetailsTable(visible, terms) {
+    const rows = visible.map(item => {
+      const proofUrl = "/mathematics/" + item.slug;
+      const statusBits = [];
+      if (item.flagship) statusBits.push('<span class="xp-tag-flagship">Flagship</span>');
+      if (item.lean) statusBits.push('<span class="xp-tag-lean">Lean</span>');
+      if (item.kill) statusBits.push('<span class="xp-tag-kill">' + escapeHtml(item.kill) + "</span>");
+      return (
+        "<tr>" +
+          '<td><div class="xp-details-titlecell">' +
+            '<span aria-hidden="true" class="pixel paper-icon"></span>' +
+            '<a href="' + proofUrl + '">' + highlight(item.title, terms) + "</a>" +
+            '<span class="xp-item-marks">' + renderMarks(item) + "</span>" +
+          "</div></td>" +
+          '<td class="xp-details-sub">' + highlight(item.subfield, terms) + "</td>" +
+          '<td class="xp-details-sub">' + escapeHtml(CATEGORY_MAP[item.category].shortLabel) + "</td>" +
+          '<td class="xp-details-sub">' + (statusBits.join(" · ") || "Novel") + "</td>" +
+        "</tr>"
+      );
+    }).join("");
+
+    return (
+      '<div class="xp-details-wrap">' +
+        '<table class="xp-details-table">' +
+          "<thead><tr>" +
+            '<th scope="col">Title</th>' +
+            '<th scope="col">Subfield</th>' +
+            '<th scope="col">Category</th>' +
+            '<th scope="col">Status</th>' +
+          "</tr></thead>" +
+          "<tbody>" + rows + "</tbody>" +
+        "</table>" +
+      "</div>"
     );
   }
 
@@ -909,50 +996,51 @@
     const terms = state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const visible = RESULTS.filter(item => matches(item, terms));
 
-    const hasActiveControls =
+    const hasFilters =
       state.tab !== "all" ||
       terms.length > 0 ||
       Object.values(state.filters).some(Boolean);
-    resetBtn.hidden = !hasActiveControls;
+    toolbarReset.hidden = !hasFilters;
+    sidebarResetWrap.hidden = !hasFilters;
 
-    container.classList.toggle("is-compact", state.compact);
+    updateAddressBar();
 
     if (!visible.length) {
       container.innerHTML =
-        '<div id="empty-state">No selected results match the current filter.' +
-        '<button class="directory-button" id="empty-reset" type="button">Show all selected</button></div>';
+        '<div class="xp-empty">No selected proofs match the current filter.' +
+        '<button id="empty-reset" type="button">Show all selected</button></div>';
       document.getElementById("empty-reset").addEventListener("click", resetAll);
-      statusEl.textContent = "0 of " + RESULTS.length + " selected results shown";
+      statusEl.textContent = "0 of " + RESULTS.length + " objects";
       return;
     }
 
-    const htmlParts = [];
-    CATEGORIES.forEach(cat => {
-      const groupItems = visible.filter(item => item.category === cat.id);
-      if (!groupItems.length) return;
-      htmlParts.push(
-        '<fieldset class="category-group" id="group-' + cat.id + '">' +
-          "<legend>" +
-            '<span aria-hidden="true" class="pixel folder-icon"></span>' +
-            "<span>" + escapeHtml(cat.label) + "</span>" +
-            '<span class="legend-count">(' + groupItems.length + ")</span>" +
-          "</legend>" +
-          '<p class="category-desc">' + escapeHtml(cat.description) + "</p>" +
-          '<div class="cards-grid">' +
-            groupItems.map(item => renderCard(item, terms)).join("") +
-          "</div>" +
-        "</fieldset>"
-      );
-    });
-
-    container.innerHTML = htmlParts.join("");
+    if (state.view === "details") {
+      container.innerHTML = renderDetailsTable(visible, terms);
+    } else {
+      const parts = [];
+      CATEGORIES.forEach(cat => {
+        const items = visible.filter(item => item.category === cat.id);
+        if (!items.length) return;
+        parts.push(
+          '<section class="xp-group" id="group-' + cat.id + '">' +
+            '<div class="xp-group-header">' +
+              "<h2>" + escapeHtml(cat.label) + "</h2>" +
+              '<span class="xp-group-count">(' + items.length + ")</span>" +
+              '<span class="xp-group-sub">' + escapeHtml(cat.description) + "</span>" +
+            "</div>" +
+            '<div class="xp-tiles">' + items.map(item => renderTile(item, terms)).join("") + "</div>" +
+          "</section>"
+        );
+      });
+      container.innerHTML = parts.join("");
+    }
 
     const shownPriority = visible.filter(r => r.priority).length;
     const shownLean = visible.filter(r => r.lean).length;
     statusEl.textContent =
-      "Showing " + visible.length + " of " + RESULTS.length +
-      " selected results (from 155 in archive) · " +
-      shownPriority + " priority · " + shownLean + " Lean verified";
+      visible.length + " object" + (visible.length === 1 ? "" : "s") +
+      " (from 155 in archive) · " +
+      shownPriority + " likely priority · " + shownLean + " Lean verified";
   }
 
   function resetAll() {
@@ -960,16 +1048,23 @@
     state.query = "";
     state.filters = { flagship: false, priority: false, lean: false, kill: false };
     searchInput.value = "";
-    tabs.forEach(t => t.setAttribute("aria-selected", t.dataset.tab === "all" ? "true" : "false"));
-    filterButtons.forEach(b => b.setAttribute("aria-pressed", "false"));
+    navButtons.forEach(btn => {
+      const active = btn.dataset.tab === "all";
+      btn.setAttribute("aria-current", active ? "true" : "false");
+      btn.querySelector(".xp-task-bullet").textContent = active ? "▸" : "";
+    });
+    filterButtons.forEach(btn => btn.setAttribute("aria-pressed", "false"));
     render();
   }
 
-  /* ---------- Event Listeners ---------- */
-  tabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-      state.tab = tab.dataset.tab;
-      tabs.forEach(t => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
+  navButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.tab = btn.dataset.tab;
+      navButtons.forEach(b => {
+        const active = b === btn;
+        b.setAttribute("aria-current", active ? "true" : "false");
+        b.querySelector(".xp-task-bullet").textContent = active ? "▸" : "";
+      });
       container.scrollTop = 0;
       render();
     });
@@ -984,19 +1079,22 @@
     });
   });
 
+  viewButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.view = btn.dataset.view;
+      viewButtons.forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      container.scrollTop = 0;
+      render();
+    });
+  });
+
   searchInput.addEventListener("input", () => {
     state.query = searchInput.value;
     render();
   });
 
-  compactToggle.addEventListener("click", () => {
-    state.compact = !state.compact;
-    compactToggle.setAttribute("aria-pressed", state.compact ? "true" : "false");
-    compactToggle.textContent = state.compact ? "Detailed view" : "Compact view";
-    render();
-  });
-
-  resetBtn.addEventListener("click", resetAll);
+  toolbarReset.addEventListener("click", resetAll);
+  sidebarReset.addEventListener("click", resetAll);
 
   expandBtn.addEventListener("click", () => {
     const isMax = desktopEl.classList.toggle("maximized");

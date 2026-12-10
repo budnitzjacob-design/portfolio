@@ -46,9 +46,9 @@
 
     <div class="explorer-chrome">
       <div class="xp-toolbar" role="toolbar" aria-label="Explorer toolbar">
-        <a class="xp-tool-btn" href="/mathematics/" title="Return to full 155-entry Proof Archive">
+        <a class="xp-tool-btn" href="/mathematics/" title="Return to full 156-entry Proof Archive">
           <span aria-hidden="true" class="pixel folder-icon"></span>
-          <span>All 155 Proofs</span>
+          <span>All 156 Proofs</span>
         </a>
         <span aria-hidden="true" class="toolbar-sep"></span>
         <button aria-pressed="false" class="xp-tool-btn" data-view="tiles" type="button">Tiles</button>
@@ -146,7 +146,7 @@
           <div class="xp-task-body">
             <a class="xp-task-item" href="/mathematics/">
               <span aria-hidden="true" class="pixel folder-icon"></span>
-              <span>Proof Archive (155)</span>
+              <span>Proof Archive (156)</span>
             </a>
             <a class="xp-task-item" href="/mathematics/daily-progress/">
               <span aria-hidden="true" class="pixel folder-icon"></span>
@@ -180,8 +180,8 @@
     </div>
 
     <footer>
-      <span id="file-status" role="status">52 objects (from 155 in archive)</span>
-      <a href="/mathematics/">Full Archive (155)</a>
+      <span id="file-status" role="status">53 objects (from 156 in archive)</span>
+      <a href="/mathematics/">Full Archive (156)</a>
       <a href="/mathematics/daily-progress/">Daily Progress</a>
       <a href="/math-proof-priority.html">Priority review</a>
       <a href="/math-proof-lean.html">Lean coverage</a>
@@ -224,6 +224,17 @@
 
   const RESULTS = [
     /* ---------- STRUCTURAL & GENERAL THEOREMS ---------- */
+    {
+      slug: "partial-cube-planar-mh",
+      title: "Arbitrary torsion in the magnitude homology of partial cubes and complete classification of degree-three planar geodesic magnitude homology",
+      subfield: "Topological graph theory",
+      category: "structural",
+      flagship: true,
+      priority: true,
+      novel: true,
+      lean: false,
+      summary: "Directly answers the partial-cube and planar boundaries following Koizumi (July 2026) and Caputi–Collari (BLMS 2024). Proves every finitely generated abelian group arises as a direct summand of geodesic MH_{k,d} = EMH_{k,d} in both a finite partial cube and an antipodal partial cube (via a Distance-2 Avoidance Lemma, 3-duplication/antipodal tagging, and Alexander duality), establishes geodesic torsion-freeness for d ≤ 5, and pins 6 ≤ d_min ≤ 12 via kernel-checked witnesses in Q₁₂ (Z/2Z, 4,083 vertices), Q₁₄ (antipodal (Z/2Z)²), and Q₁₉ (Z/3Z). Simultaneously classifies MH_{3,d}(G; x, y) ∈ {0, Z} for every finite planar graph at every distance d ≥ 1 via a Monotone Face Theorem on S². Combinatorial core and witness torsion certificates verified in Lean 4 (43 theorems, zero sorry, standard axioms)."
+    },
     {
       slug: "hadwiger-holes",
       title: "Bilinear hole relations across fields: characteristic trichotomy, low-dimensional obstructions, and unbounded coefficient dimension",
@@ -1094,7 +1105,7 @@
     const shownLean = visible.filter(r => r.lean).length;
     statusEl.textContent =
       visible.length + " object" + (visible.length === 1 ? "" : "s") +
-      " (from 155 in archive) · " +
+      " (from 156 in archive) · " +
       shownPriority + " likely priority · " + shownLean + " Lean verified";
   }
 

@@ -172,15 +172,17 @@ def build(source, archive, publication_dates=None):
     summary = f'{len(entries)} titles in {group_count} {group_label}s'
     view_link = ('<a href="/mathematics">By subfield</a>' if daily else
                  '<a href="/mathematics/daily-progress/">Daily Progress</a>')
+    selected_link = '<a href="/mathematics/selected/">Selected Results</a>'
     footer, replaced = re.subn(r'<span[^>]*id="file-status"[^>]*></span>',
                               f'<div class="directory-footer-status">'
                               f'<span id="file-status" role="status">{summary}</span>'
-                              f'{view_link}</div>', footer, count=1)
+                              f'{selected_link}{view_link}</div>', footer, count=1)
     if not replaced:
         raise SystemExit('the footer of the source page has no #file-status span')
     stylesheet = re.search(r'<link href="css/math-proof\.css[^"]*" rel="stylesheet"/>', source).group(0)
     cursor = re.search(r'<script defer="" src="math-proof-cursor\.js[^"]*"></script>', source).group(0)
-    titlebar = titlebar.replace('<a class="directory-control" href="/mathematics">Directory</a>', '')
+    titlebar = titlebar.replace('<a class="directory-control" href="/mathematics">Directory</a>',
+                                '<a class="directory-control" href="/mathematics/selected/">Selected</a>')
     if daily:
         titlebar = titlebar.replace('Proof Archive</h1>', 'Daily Progress</h1>')
     head = (f'<link href="https://jacobbudnitz.com{path}" rel="canonical"/>'
@@ -264,7 +266,7 @@ def main():
         print(f'{relative_path}: {summary}')
 
     entries = archive[2]
-    expected_subdirs = {'daily-progress'} | {entry['id'] for entry in entries}
+    expected_subdirs = {'daily-progress', 'selected'} | {entry['id'] for entry in entries}
     math_dir = HERE / 'mathematics'
     if math_dir.exists():
         stale_subdirs = {child.name for child in math_dir.iterdir() if child.is_dir()} - expected_subdirs

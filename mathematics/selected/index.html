@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Selected Results — Mathematics — Jacob Budnitz</title>
+<meta name="description" content="Selected flagship theorems, sharp thresholds, refutations, and record constructions from Jacob Budnitz’s mathematical proof archive."/>
+<link rel="canonical" href="https://jacobbudnitz.com/mathematics/selected/"/>
+<meta property="og:title" content="Selected Results — Mathematics — Jacob Budnitz"/>
+<meta property="og:description" content="Selected flagship theorems, sharp thresholds, refutations, and record constructions from Jacob Budnitz’s mathematical proof archive."/>
+<meta property="og:url" content="https://jacobbudnitz.com/mathematics/selected/"/>
+<meta property="og:type" content="website"/>
+<link rel="icon" href="/images/favicon.ico"/>
+<link rel="stylesheet" href="/css/math-selected.css?v=selected-1"/>
+</head>
+<body>
+<main class="desktop" id="desktop">
+  <div class="window">
+    <header class="titlebar">
+      <h1>
+        <span aria-hidden="true" class="pixel archive-icon"></span>
+        <span>Selected Results — Proof Archive</span>
+      </h1>
+      <div class="titlebar-center">
+        <a class="directory-control" href="/mathematics/">FULL ARCHIVE (155)</a>
+        <a class="kill-count-link" href="/kill-count.html">KILL COUNT: 4</a>
+      </div>
+      <div class="titlebar-controls">
+        <button aria-label="Maximize window" aria-pressed="false" class="window-control" id="expand" title="Maximize" type="button">
+          <span aria-hidden="true" class="window-control-icon"></span>
+        </button>
+        <a aria-label="Home" class="window-control home-control" href="https://jacobbudnitz.com/" title="Home">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" shape-rendering="crispEdges">
+            <path fill="#65351d" d="M12 2h3v6h-3z"/>
+            <path fill="#723b21" d="M1 8 9 1l8 7v2h-2v7H3v-7H1z"/>
+            <path fill="#ed7836" d="m2 8 7-6 7 6v1H2z"/>
+            <path fill="#ffbc68" d="m4 7 5-4 5 4H4z"/>
+            <path fill="#fff1ba" d="M4 9h10v7H4z"/>
+            <path fill="#bcd7ec" d="M5 10h3v3H5z"/>
+            <path fill="#396d9a" d="M5 13h3v1H5z"/>
+            <path fill="#8c542c" d="M10 11h3v6h-3z"/>
+            <path fill="#e7b967" d="M10 11h1v5h-1z"/>
+            <path fill="#fff" d="M5 10h1v2H5z"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <div class="content">
+      <section aria-label="Overview" class="intro-strip">
+        <div class="intro-copy">
+          <h2>Curated Highlights from the Proof Archive</h2>
+          <p>
+            A curated subset of the strongest general theorems, sharp complexity and combinatorial thresholds,
+            disproofs of published claims, and concrete record constructions from the 155-entry
+            <a href="/mathematics/">Proof Archive</a>.
+            Use the <strong>Flagship</strong> tab for the tightest top-tier shortlist, or browse all selected results
+            by theme. Epistemic labels (<span aria-hidden="true" class="priority-badge"></span> Likely priority,
+            <span aria-hidden="true" class="novelty-star"></span> Likely novel, and Lean verification) follow the archive’s
+            strict <a href="/math-proof-priority.html">Priority review</a> and
+            <a href="/math-proof-lean.html">Lean coverage</a> criteria.
+          </p>
+        </div>
+        <div class="intro-stats" aria-label="Selection counts">
+          <div class="stat-box">
+            <span class="stat-num" id="stat-selected">52</span>
+            <span class="stat-label">Selected / 155</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="stat-flagship">17</span>
+            <span class="stat-label">Flagship</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="stat-priority">25</span>
+            <span class="stat-label">Likely Priority</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="stat-lean">31</span>
+            <span class="stat-label">Lean Verified</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="selected-workspace">
+        <div aria-label="Result categories" class="views" role="tablist" id="category-tabs">
+          <button aria-selected="true" data-tab="all" role="tab" type="button">
+            All Selected <span class="tab-count" data-count-for="all"></span>
+          </button>
+          <button aria-selected="false" data-tab="flagship" role="tab" type="button">
+            Flagship <span class="tab-count" data-count-for="flagship"></span>
+          </button>
+          <button aria-selected="false" data-tab="structural" role="tab" type="button">
+            Structural &amp; General <span class="tab-count" data-count-for="structural"></span>
+          </button>
+          <button aria-selected="false" data-tab="thresholds" role="tab" type="button">
+            Thresholds &amp; Complexity <span class="tab-count" data-count-for="thresholds"></span>
+          </button>
+          <button aria-selected="false" data-tab="refutations" role="tab" type="button">
+            Disproofs &amp; Corrections <span class="tab-count" data-count-for="refutations"></span>
+          </button>
+          <button aria-selected="false" data-tab="constructions" role="tab" type="button">
+            Constructions &amp; Records <span class="tab-count" data-count-for="constructions"></span>
+          </button>
+        </div>
+
+        <section aria-label="Selected proofs" id="selected-panel">
+          <div class="directory-tools">
+            <form id="search-form" role="search" onsubmit="return false">
+              <label class="visually-hidden" for="search-input">Search selected results</label>
+              <input autocomplete="off" id="search-input" placeholder="Search titles, authors, subfields, claims..." spellcheck="false" type="search"/>
+            </form>
+
+            <div aria-label="Filter results" class="index-filters" role="group">
+              <button aria-pressed="false" class="index-filter" data-filter="flagship" title="Show only flagship crown-jewel results" type="button">
+                Flagship
+              </button>
+              <button aria-pressed="false" class="index-filter" data-filter="priority" title="Likely first public result for the stated claim" type="button">
+                <span aria-hidden="true" class="priority-badge"></span> Priority
+              </button>
+              <button aria-pressed="false" class="index-filter" data-filter="lean" title="Main theorem checked in Lean" type="button">
+                Lean Verified
+              </button>
+              <button aria-pressed="false" class="index-filter" data-filter="kill" title="Disproofs, counterexamples, and published corrections" type="button">
+                Kill Count
+              </button>
+            </div>
+
+            <div class="toolbar-right">
+              <button aria-pressed="false" class="directory-button" id="compact-toggle" title="Toggle compact list view" type="button">
+                Compact view
+              </button>
+              <button class="directory-button" id="reset-filters" hidden type="button">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="results-scroll" id="results-container" tabindex="0">
+            <noscript>
+              <p style="padding:16px">JavaScript is required to browse the interactive Selected Results view. Visit the full <a href="/mathematics/">Proof Archive</a> directly.</p>
+            </noscript>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer>
+      <span id="file-status" role="status">52 selected results from 155 archive entries</span>
+      <a href="/mathematics/">Full Archive (155)</a>
+      <a href="/mathematics/daily-progress/">Daily Progress</a>
+      <a href="/math-proof-priority.html">Priority review</a>
+      <a href="/math-proof-lean.html">Lean coverage</a>
+      <a href="/kill-count.html">Kill count</a>
+      <a href="https://github.com/budnitzjacob-design/math-proofs-record/tree/main/public-archive">Verification archive</a>
+      <a href="/index.html">Home</a>
+    </footer>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const BASE = "";
+
+  const CATEGORIES = [
+    {
+      id: "structural",
+      label: "Structural & General Theorems",
+      description: "All-parameter structural classifications, general resolutions of open conjectures, and exact formulas extending finite or special-case results."
+    },
+    {
+      id: "thresholds",
+      label: "Sharp Thresholds, Exact Bounds & Complexity Cutoffs",
+      description: "Tight asymptotic jumps, exact phase transitions in computational or query complexity, and sharp combinatorial extrema."
+    },
+    {
+      id: "refutations",
+      label: "Disproofs, Refutations & Published Corrections",
+      description: "Counterexamples and structural disproofs resolving open conjectures negatively or correcting published theorems and classifications."
+    },
+    {
+      id: "constructions",
+      label: "Concrete Constructions, Obstructions & Record Improvements",
+      description: "Explicit algebraic, combinatorial, and Ramsey constructions resolving open finite cases or improving standing literature records."
+    }
+  ];
+
+  const RESULTS = [
+    /* ---------- STRUCTURAL & GENERAL THEOREMS ---------- */
+    {
+      slug: "hadwiger-holes",
+      title: "Bilinear hole relations across fields: characteristic trichotomy, low-dimensional obstructions, and unbounded coefficient dimension",
+      subfield: "Algebraic combinatorics",
+      category: "structural",
+      flagship: true,
+      priority: true,
+      novel: true,
+      lean: false,
+      summary: "Directly follows up on OpenAI’s September 2026 disproof of Hadwiger’s conjecture (which certified α(G) = 2 via a binary bilinear hole relation in dimension > 10¹⁸). Establishes the first structural and dimension theory across fields: for char(F) ≠ 3, realizable graphs are precisely all triangle-free graphs (even at negative rank 1 and self-orthogonal, with dim X = D + 1 from any proper D-edge-coloring); for char(F) = 3, they are precisely cyclic-triangle-orientable graphs (K₄-free and odd-wheel-free). Over F₂, dim X = 2 is sharp, odd-cycle Mycielskians M(C_{2ℓ+1}) force dim X ≥ 3 via an F₂-coboundary obstruction (exact and edge-critical for Grötzsch M(C₅)), and Nešetřil–Rödl yields unbounded dim_{F_q} X over every finite field."
+    },
+    {
+      slug: "arbor-cap",
+      title: "Cap fans realize the F-triangle of a unary-binary arbor",
+      subfield: "Representation theory",
+      category: "structural",
+      flagship: true,
+      priority: true,
+      novel: true,
+      lean: true,
+      summary: "Chapoton verified his geometric face-counting conjecture for unary-binary arbors only through trees with eight vertices. Identifies the exact face realization producing the predicted F-triangle counts for every unary-binary arbor of arbitrary size, checked in Lean."
+    },
+    {
+      slug: "arbor-tilting",
+      title: "Counting support τ-tilting objects of unary-binary arbor algebras",
+      subfield: "Representation theory",
+      category: "structural",
+      flagship: true,
+      priority: true,
+      novel: true,
+      lean: true,
+      summary: "Proves Chapoton’s general counting conjecture equating support τ-tilting objects of unary-binary arbor algebras with allowed integer assignments on the tree via an explicit bijection, verified in Lean."
+    },
+    {
+      slug: "hoch-facets",
+      title: "The four distinguished facets of the dual Hochschild polytope",
+      subfield: "Algebraic combinatorics",
+      category: "structural",
+      flagship: true,
+      priority: true,
+      novel: true,
+      lean: false,
+      summary: "Chapoton found four distinguished facets with a special counting property in dimensions up to nine, and Liu–Tang derived the target facet counts. Proves that a matching facet exists in every positive dimension and that exactly four match in every dimension from three upward."
+    },
+    {
+      slug: "strong-product-thresholds",
+      title: "Minimum percolating sets in strong products of graphs",
+      subfield: "Bootstrap percolation",
+      category: "structural",
+      flagship: true,
+      priority: true,
+      novel: true,
+      lean: true,
+      summary: "Settles minimum percolating set sizes for strong products of an arbitrary number of connected graphs (generalizing prior few-factor theorems), proving that throughout the range in question the minimum seed count equals the activation threshold. Subsumes the 4-factor improvement reducing 23 seeds to the exact minimum of 15.",
+      companion: { slug: "strong-four-factors", label: "4-factor case (15 seeds)" }
+    },
+    {
+      slug: "radix-partitions",
+      title: "Local inequalities for colored partitions into powers of two",
+      subfield: "Partition theory",
+      category: "structural",
+      flagship: true,
+      priority: true,
+      novel: true,
+      lean: true,
+      kill: "Novel Kill Count",
+      summary: "Completely classifies log-concavity for colored partitions into powers of two: proves the finite list of 3-color exceptions is complete (with last reversal at index 23) and that strict log-concavity holds universally for four or more colors."
+    },
+    {
+      slug: "finite-litt",
+      title: "Who wins Litt’s game at a fixed horizon?",
+      subfield: "Partition theory",
+      category: "structural",
+      flagship: true,
+      priority: true,
+      novel: true,
+      lean: false,
+      summary: "Earlier papers proved fairness for equal self-overlap and identified the eventual asymptotic favorite for unequal self-overlap in Litt’s pattern-matching game. Proves that the eventual favorite already leads from the very first finite horizon with unequal winning probabilities."
+    },
+    {
+      slug: "torus-best-placement",
+      title: "Best placement of blocked sites on a toroidal grid",
+      subfield: "Bootstrap percolation",
+      category: "structural",
+      flagship: false,
+      priority: true,
+      novel: true,
+      lean: true,
+      summary: "Gives an exact closed formula for the best placement of any number of blocked sites on any toroidal grid, determining the fewest starting seeds needed to activate all remaining sites."
+    },
+    {
+      slug: "regular-jumps",
+      title: "Do improving moves always end when two sites are vacant?",
+      subfield: "Mathematical sociology",
+      category: "structural",
+      flagship: false,
+      priority: true,
+      novel: true,
+      lean: true,
+      summary: "Answers an open question posed for 4-regular graphs with two vacant sites in diversity-seeking jump games, proving convergence of improving moves on every k-regular graph with two vacancies."
+    },
+    {
+      slug: "dependency-variance",
+      title: "How much does dependency length vary when a sentence is shuffled?",
+      subfield: "Mathematical sociology",
+      category: "structural",
+      flagship: false,
+      priority: true,
+      novel: true,
+      lean: true,
+      summary: "Derives the first exact variance formulas for total dependency length under both studied grammatical sentence-shuffling models, computable in linear time in the number of words."
+    },
+    {
+      slug: "coherent-paths",
+      title: "Eventual ultra-log-concavity of coherent path lengths on the second hypersimplex",
+      subfield: "Algebraic combinatorics",
+      category: "structural",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: false,
+      summary: "Proves Poullot’s prediction that coherent path-length counts on the second hypersimplex satisfy ultra-log-concavity in all sufficiently large dimensions."
+    },
+    {
+      slug: "preorder-gamma",
+      title: "The Γ-triangle of a preorder counts matroid activities",
+      subfield: "Matroid theory",
+      category: "structural",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: false,
+      summary: "Explains Chapoton’s nonnegativity prediction for the Γ-triangle of a preorder by showing each entry counts matched pairs of sets separated by matroid activities."
+    },
+    {
+      slug: "epenthesis-trigger-borders",
+      title: "Word borders classify one-sided epenthesis",
+      subfield: "Mathematical linguistics",
+      category: "structural",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: true,
+      summary: "Gives a complete border-theoretic classification of one-sided epenthesis for arbitrary trigger words omitting the inserted letter: a fixed reading window recognizes all possible outputs if and only if the trigger is borderless."
+    },
+    {
+      slug: "tier-independence",
+      title: "Tier-element independence implies constraint uniqueness for strings",
+      subfield: "Mathematical linguistics",
+      category: "structural",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: true,
+      summary: "Answers Swanson’s question for strings: under tier-element independence, every ordered pair of symbols admits at most one valid tier choice, verified in Lean for every string language."
+    },
+    {
+      slug: "additive-discretization",
+      title: "Additive discretization of proper geodesic spaces",
+      subfield: "Metric geometry",
+      category: "structural",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: true,
+      summary: "Answers the unbounded-degree version of Kozma’s question by constructing a progressively refined discretization of any proper geodesic space with uniform constant additive distance error."
+    },
+
+    /* ---------- THRESHOLDS & COMPLEXITY ---------- */
+    {
+      slug: "plactic-cutoff",
+      title: "The sharp stabilization threshold for plactic centralizers",
+      subfield: "Semigroup theory",
+      category: "thresholds",
+      flagship: true,
+      priority: true,
+      novel: true,
+      lean: false,
+      summary: "Davis proved eventual stabilization with a quadratic cutoff and Sagan–Zhao showed three copies can be needed at four letters. Establishes the exact sharp uniform threshold: r − 1 copies suffice for r distinct letters, attained by ascending words for every r ≥ 2."
+    },
+    {
+      slug: "diversity-jump",
+      title: "How much welfare can stability cost?",
+      subfield: "Mathematical sociology",
+      category: "thresholds",
+      flagship: true,
+      priority: true,
+      novel: true,
+      lean: true,
+      summary: "Earlier work showed the best stable arrangement in diversity-seeking jump games could lose a factor of 65/62 in welfare. Proves the Price of Stability grows linearly with the number of players—matching the known upper bound—even with just two players in the minority."
+    },
+    {
+      slug: "bpe-two-slot-cut",
+      title: "When do full token merges become hard to optimize?",
+      subfield: "Mathematical linguistics",
+      category: "thresholds",
+      flagship: true,
+      priority: true,
+      novel: true,
+      lean: false,
+      summary: "Xiaoyu He solved optimal Byte-Pair Encoding compression for one new token spelling. Proves that optimizing full token merges is already computationally hard with just two new spellings, even on a single-letter alphabet with given word boundaries."
+    },
+    {
+      slug: "ejr-counting",
+      title: "Counting EJR+ committees with few approvers",
+      subfield: "Computational social choice",
+      category: "thresholds",
+      flagship: true,
+      priority: true,
+      novel: true,
+      lean: true,
+      summary: "Establishes an exact counting complexity phase transition for EJR+ fair committees: one supporter per candidate permits polynomial-time counting, while allowing two already makes exact counting #P-hard (as hard as #SAT)."
+    },
+    {
+      slug: "plank-switch",
+      title: "A sharp relative-width bound for planks on a triangle",
+      subfield: "Discrete geometry",
+      category: "thresholds",
+      flagship: false,
+      priority: true,
+      novel: true,
+      lean: true,
+      summary: "Establishes a direction-and-width criterion giving the sharp relative-width bound for every plank placement covering a triangle."
+    },
+    {
+      slug: "three-hole-torus",
+      title: "Three holes in a triangular torus",
+      subfield: "Bootstrap percolation",
+      category: "thresholds",
+      flagship: false,
+      priority: true,
+      novel: true,
+      lean: true,
+      summary: "Determines the exact worst-case seed count for three blocked squares on a width-3 toroidal grid: the hardest placement costs one more seed than the easiest at odd lengths, and the same at even lengths."
+    },
+    {
+      slug: "three-hole-extrema",
+      title: "The hardest placement of three holes on a torus",
+      subfield: "Bootstrap percolation",
+      category: "thresholds",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: true,
+      summary: "Determines the worst-case three-hole percolation seed cost on every toroidal grid of size at least 3 × 3: ⌊(m + n)/2⌋ seeds always suffice and are forced by an extremal placement."
+    },
+    {
+      slug: "binomial-smoothing",
+      title: "How many coin tosses make every bounded integer distribution unimodal?",
+      subfield: "Discrete probability",
+      category: "thresholds",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: true,
+      summary: "Pins down the exact number of fair coin tosses that guarantees unimodality for every bounded integer distribution from its support width alone (e.g., on {0,…,4}, 12 tosses can remain bimodal while 13 always suffice)."
+    },
+    {
+      slug: "two-point-grip",
+      title: "A sharp bound for Peter Brass’s two-point grip problem",
+      subfield: "Discrete geometry",
+      category: "thresholds",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: false,
+      summary: "Replaces Brass’s suggested straight tripod with a curved tripod attaining the extremal bound and proves no connected object does worse."
+    },
+    {
+      slug: "radius-three-facets",
+      title: "Boundary chains for the radius-three lattice core",
+      subfield: "Discrete geometry",
+      category: "thresholds",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: false,
+      summary: "Proves via a global four-corner boundary-chain argument (with Lean-checked chain identity and sharp facet bounds) that Mehrdad’s 388-site radius-3 lattice core is uniquely optimal, with every other hull requiring at least 390 sites."
+    },
+    {
+      slug: "ejr-voters",
+      title: "Counting EJR+ committees by voter count",
+      subfield: "Computational social choice",
+      category: "thresholds",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: true,
+      summary: "Answers the open parameterized counting question for EJR+: for a fixed number of voters, exact counting runs in polynomial time in the number of candidates with an exponent independent of voter count."
+    },
+    {
+      slug: "clique-probes",
+      title: "Recovering a Young diagram from unweighted clique energies",
+      subfield: "Quantum information",
+      category: "thresholds",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: true,
+      summary: "Establishes exact query complexity bounds for recovering a quantum system’s Young diagram using equal-weight clique probes: Θ(n) non-adaptive readings versus Θ(√n) adaptive readings."
+    },
+    {
+      slug: "isolation-packing",
+      title: "A packing bound for total isolation at minimum degree four",
+      subfield: "Graph domination and isolation",
+      category: "thresholds",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: true,
+      summary: "Proves the two-thirds conjecture for the total isolation game across all graphs of minimum degree at least 4 (and bounds a companion game)."
+    },
+    {
+      slug: "spider-thresholds",
+      title: "When do diversity-seeking jumps converge on a spider?",
+      subfield: "Mathematical sociology",
+      category: "thresholds",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: true,
+      summary: "Establishes the exact minimal threshold for improving-move cycles on spider networks: six players and four arms are both necessary and jointly attained."
+    },
+    {
+      slug: "hook-threshold",
+      title: "The last reversal of adjacent hook counts in two partition classes",
+      subfield: "Partition theory",
+      category: "thresholds",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: false,
+      kill: "Novel Kill Count",
+      summary: "Following Ferudun’s disproof of Yee’s linear threshold, locates the last reversal of adjacent hook counts in two partition classes within a bounded remainder (quadratic growth; estimates 5,647.60 vs. observed 5,646 at hook length 126)."
+    },
+    {
+      slug: "shared-subtrees",
+      title: "A sharp parsimony bound for trees with shared subtrees",
+      subfield: "Mathematical phylogenetics",
+      category: "thresholds",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: false,
+      summary: "Gives a size criterion guaranteeing that the reference tree beats every rival rearrangement of shared subtrees under parsimony, shown to be tight to within 1 against a published example."
+    },
+
+    /* ---------- DISPROOFS, REFUTATIONS & CORRECTIONS ---------- */
+    {
+      slug: "pscl-strong-incompleteness",
+      title: "Failure of strong completeness for positive syntactic concept lattice models",
+      subfield: "Mathematical linguistics",
+      category: "refutations",
+      flagship: true,
+      priority: true,
+      novel: true,
+      lean: false,
+      summary: "Disproves strong completeness of standard PSCL-models for the multiplicative-additive Lambek calculus and positive infinitary action logic (left open by Wurm and Kuznetsov): adding the single hypothesis ⊤, ⊤ → ⊥ collapses every standard PSCL-model to at most two elements (forcing distributivity), separated by the pentagon lattice N₅ with zero product."
+    },
+    {
+      slug: "weak-determinism-tosl",
+      title: "Weakly deterministic maps exceed simultaneous tier-based output strictly local maps",
+      subfield: "Mathematical linguistics",
+      category: "refutations",
+      flagship: true,
+      priority: true,
+      novel: true,
+      lean: false,
+      summary: "Disproves Yolyan’s simultaneous TOSL characterization of length-preserving weakly deterministic maps via a two-state hidden-parity map over {a, b} that resists expression as any left k-TOSL map combined with any right subsequential map in either priority order."
+    },
+    {
+      slug: "nonchalant",
+      title: "A terminating seed for squarefree greedy insertion",
+      subfield: "Combinatorics on words",
+      category: "refutations",
+      flagship: true,
+      priority: true,
+      novel: true,
+      lean: false,
+      kill: "Kill Count #1",
+      summary: "Refutes Conjecture 11 of Grytczuk–Kordulewski–Pawlik: constructs a 43-letter ternary seed with three legal internal insertions that halts at length 48 after five prescribed greedy moves (counterexample checked in Lean; single-letter start remains open)."
+    },
+    {
+      slug: "tree-reachability",
+      title: "Can a tree have an equilibrium that improving moves cannot reach?",
+      subfield: "Mathematical sociology",
+      category: "refutations",
+      flagship: true,
+      priority: true,
+      novel: true,
+      lean: true,
+      kill: "Kill Count #2",
+      summary: "Refutes equilibrium reachability on trees (Narayanan–Sabbagh–Voudouris): exhibits a 39-vertex tree with one vacancy where every improving move sequence from the starting placement stays trapped in a closed cycle."
+    },
+    {
+      slug: "alternating-tier",
+      title: "A tier for Graf and Mayer’s proposed separator",
+      subfield: "Mathematical linguistics",
+      category: "refutations",
+      flagship: false,
+      priority: true,
+      novel: true,
+      lean: false,
+      kill: "Kill Count #3",
+      summary: "Refutes Graf and Mayer’s proposed five-letter separator between subregular language classes by giving an explicit input-output tier grammar recognizing it (counterexample checked in Lean; general separation remains open)."
+    },
+    {
+      slug: "epenthesis-star-free",
+      title: "Repeated-trigger epenthesis and star-free output",
+      subfield: "Mathematical linguistics",
+      category: "refutations",
+      flagship: false,
+      priority: true,
+      novel: true,
+      lean: true,
+      kill: "Kill Count #4",
+      summary: "Corrects two entries in Hampe’s Figure 2 classification of simultaneous insertion rules, proving both yield star-free output ranges outside strict locality and extending the result to longer repeated runs."
+    },
+    {
+      slug: "additive-simplicial-plane",
+      title: "No additive simplicial approximation of the Euclidean plane by inclusion",
+      subfield: "Metric geometry",
+      category: "refutations",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: false,
+      kill: "Novel Kill Count",
+      summary: "Negatively settles Davies’s bounded-genus question by proving that the additive-distance hypothesis itself forces Benjamini’s planar-order obstruction (core argument checked in Lean)."
+    },
+    {
+      slug: "greedy-combs",
+      title: "Trying every greedy starting tooth can cost a burning round",
+      subfield: "Graph burning and cooling",
+      category: "refutations",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: false,
+      kill: "Top Novel Kill",
+      summary: "Refutes Peca–Medlin Conjecture 2 (GreedyComb): constructs a comb with three 36-vertex teeth that burns in 10 rounds while every GreedyComb starting offset takes 11 (counterexample checked in Lean)."
+    },
+    {
+      slug: "nonmonotone-cooling-spines",
+      title: "Optimal cooling can reverse direction along the unique diameter of a tree",
+      subfield: "Graph burning and cooling",
+      category: "refutations",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: false,
+      kill: "Top Novel Kill",
+      summary: "Refutes Hughes’s monotone cooling Conjecture 3.2.4.1 and Lemma 3.2.4: an 11-vertex lobster cools in 6 rounds whereas every monotone schedule along its unique diameter stops at 5 (counterexample checked in Lean)."
+    },
+    {
+      slug: "cooling-spiders",
+      title: "Optimal cooling on three-legged spiders",
+      subfield: "Graph burning and cooling",
+      category: "refutations",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: true,
+      kill: "Novel Kill Count",
+      summary: "Corrects Hughes’s printed Theorem 3.4.1 / eq. (3.3) (which predicts 6 rounds for legs 2, 3, 4 where 5 is optimal) and proves the exact corrected formula for every triple of leg lengths."
+    },
+    {
+      slug: "proof-4",
+      title: "A counterexample to sharpness in polluted grid bootstrap percolation",
+      subfield: "Bootstrap percolation",
+      category: "refutations",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: false,
+      kill: "Top Novel Kill",
+      summary: "Refutes sharpness of the Brešar–Hedžet–Henning bound: eight holes in a Manhattan-distance-2 ring on a 7 × 7 grid force 16 seeds against the published lower bound of 15 (counterexample checked in Lean)."
+    },
+    {
+      slug: "tier-complement-normal-form",
+      title: "Complement closure for context-sensitive tier projection",
+      subfield: "Mathematical linguistics",
+      category: "refutations",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: true,
+      kill: "Novel Kill Count",
+      summary: "Refutes Graf–Mayer’s proposed nonclosure under complement for input-output tier-based strictly local languages via a single normal-form scan recognizing both a language and its complement."
+    },
+    {
+      slug: "piecewise-output-tiers",
+      title: "Piecewise testability on an output-local tier",
+      subfield: "Mathematical linguistics",
+      category: "refutations",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: true,
+      kill: "Novel Kill Count",
+      summary: "Settles two comparisons in Graf and Mayer’s Conjecture 3, proving both piecewise-testable and strictly piecewise languages sit properly inside the input-output tier class."
+    },
+    {
+      slug: "cubic-cycles",
+      title: "When can improving moves cycle on a cubic network?",
+      subfield: "Mathematical sociology",
+      category: "refutations",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: true,
+      kill: "Novel Kill Count",
+      summary: "Establishes the sharp vacancy cutoff for cubic networks: improving moves always terminate with two vacancies, whereas five agents on the 3-cube cycle with three vacancies (extending to every larger vacancy count)."
+    },
+
+    /* ---------- CONSTRUCTIONS, OBSTRUCTIONS & RECORDS ---------- */
+    {
+      slug: "quasigroup-orders",
+      title: "Multiples of maximally nonassociative quasigroup orders",
+      subfield: "Algebraic combinatorics",
+      category: "constructions",
+      flagship: true,
+      priority: true,
+      novel: true,
+      lean: true,
+      summary: "Resolves an open order left by Drápal and Wanless with the first public, Lean-verified maximally nonassociative quasigroup of order 90: among all 729,000 triples, (ab)c = a(bc) holds only when a = b = c."
+    },
+    {
+      slug: "ramsey-44",
+      title: "A 44-vertex doubly saturated Ramsey graph",
+      subfield: "Ramsey theory",
+      category: "constructions",
+      flagship: true,
+      priority: false,
+      novel: true,
+      lean: true,
+      summary: "Improves Exoo’s 1998 record of 51 vertices down to a Lean-verified 44-vertex doubly saturated Ramsey graph, cutting seven vertices off the standing benchmark."
+    },
+    {
+      slug: "stride-triple",
+      title: "An obstruction at strides 3, 11, and 13",
+      subfield: "Combinatorics on words",
+      category: "constructions",
+      flagship: false,
+      priority: true,
+      novel: true,
+      lean: false,
+      summary: "While every pair among strides {3, 11, 13} admits infinite square-free words, proves all three simultaneously are impossible in an infinite word and determines the exact maximum finite word length of 177."
+    },
+    {
+      slug: "hk-switch",
+      title: "A five-agent opinion cycle with three confidence neighborhoods",
+      subfield: "Mathematical sociology",
+      category: "constructions",
+      flagship: false,
+      priority: true,
+      novel: true,
+      lean: false,
+      summary: "Constructs the first five-agent Hegselmann–Krause period-4 opinion cycle exhibiting a four-anchor switching pattern across three distinct confidence neighborhoods rather than two."
+    },
+    {
+      slug: "square-free-five-eight",
+      title: "No ternary square-free word at strides 1, 5 and 8",
+      subfield: "Combinatorics on words",
+      category: "constructions",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: true,
+      summary: "Resolves Delépine, Ochem, and Rosenfeld’s open nonexistence conjecture for strides (1, 5, 8)—where prior backtracking stalled near length 1200—via a Lean-checked obstruction at length 4096."
+    },
+    {
+      slug: "finite-delicate",
+      title: "Finite Thue–Morse blocks resistant to bit changes",
+      subfield: "Combinatorics on words",
+      category: "constructions",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: true,
+      summary: "Answers Przybocki’s question for arbitrary numbers of bit changes: constructs binary blocks of lengths 8, 16, 32, … where flipping any nonzero number of bits up to 1/8 of the block forces a forbidden repetition."
+    },
+    {
+      slug: "uniform-threshold",
+      title: "Five moves in a uniform hypergraph",
+      subfield: "Graph domination and isolation",
+      category: "constructions",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: true,
+      summary: "Lowers the uniformity needed to force a long domination game from 51 vertices per hyperedge down to 16 (and every uniformity ≥ 16), for either starting player."
+    }
+  ];
+
+  /* ---------- State ---------- */
+  const state = {
+    tab: "all",
+    query: "",
+    filters: { flagship: false, priority: false, lean: false, kill: false },
+    compact: false
+  };
+
+  /* ---------- DOM References ---------- */
+  const container = document.getElementById("results-container");
+  const tabs = Array.from(document.querySelectorAll('#category-tabs [role="tab"]'));
+  const filterButtons = Array.from(document.querySelectorAll(".index-filter"));
+  const searchInput = document.getElementById("search-input");
+  const compactToggle = document.getElementById("compact-toggle");
+  const resetBtn = document.getElementById("reset-filters");
+  const statusEl = document.getElementById("file-status");
+  const expandBtn = document.getElementById("expand");
+  const desktopEl = document.getElementById("desktop");
+
+  /* ---------- Utilities ---------- */
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, ch => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[ch]));
+  }
+
+  function highlight(text, terms) {
+    let safe = escapeHtml(text);
+    if (!terms.length) return safe;
+    const pattern = terms
+      .map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+      .sort((a, b) => b.length - a.length)
+      .join("|");
+    return safe.replace(new RegExp("(" + pattern + ")", "gi"), "<mark>$1</mark>");
+  }
+
+  function matches(item, terms) {
+    if (state.tab === "flagship" && !item.flagship) return false;
+    if (state.tab !== "all" && state.tab !== "flagship" && item.category !== state.tab) return false;
+    if (state.filters.flagship && !item.flagship) return false;
+    if (state.filters.priority && !item.priority) return false;
+    if (state.filters.lean && !item.lean) return false;
+    if (state.filters.kill && !item.kill) return false;
+    if (terms.length) {
+      const hay = (item.title + " " + item.subfield + " " + item.summary + " " + (item.kill || "")).toLowerCase();
+      if (!terms.every(t => hay.includes(t))) return false;
+    }
+    return true;
+  }
+
+  function updateStaticCounts() {
+    document.getElementById("stat-selected").textContent = RESULTS.length;
+    document.getElementById("stat-flagship").textContent = RESULTS.filter(r => r.flagship).length;
+    document.getElementById("stat-priority").textContent = RESULTS.filter(r => r.priority).length;
+    document.getElementById("stat-lean").textContent = RESULTS.filter(r => r.lean).length;
+
+    const counts = {
+      all: RESULTS.length,
+      flagship: RESULTS.filter(r => r.flagship).length
+    };
+    CATEGORIES.forEach(c => {
+      counts[c.id] = RESULTS.filter(r => r.category === c.id).length;
+    });
+    document.querySelectorAll("[data-count-for]").forEach(el => {
+      const key = el.getAttribute("data-count-for");
+      el.textContent = "(" + counts[key] + ")";
+    });
+  }
+
+  function renderCard(item, terms) {
+    const proofUrl = BASE + "/mathematics/" + item.slug;
+    const priorityUrl = BASE + "/math-proof-priority.html#" + item.slug;
+    const leanUrl = BASE + "/math-proof-lean.html#" + item.slug;
+
+    const marks = [];
+    if (item.priority) {
+      marks.push('<span aria-label="Likely priority" class="priority-badge" role="img" title="Likely priority">🏆</span>');
+    }
+    if (item.novel) {
+      marks.push('<span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span>');
+    }
+
+    const pills = ['<span class="pill">' + escapeHtml(item.subfield) + "</span>"];
+    if (item.flagship) pills.push('<span class="pill pill-flagship">Flagship</span>');
+    if (item.priority) pills.push('<span class="pill pill-priority">Likely Priority</span>');
+    if (item.lean) pills.push('<span class="pill pill-lean">Lean Verified</span>');
+    if (item.kill) pills.push('<span class="pill pill-kill">' + escapeHtml(item.kill) + "</span>");
+
+    const companionHtml = item.companion
+      ? ' <span class="companion-note">(See also <a href="' + BASE + "/mathematics/" + item.companion.slug + '">' + escapeHtml(item.companion.label) + "</a>.)</span>"
+      : "";
+
+    const auxLinks = [];
+    if (item.lean) {
+      auxLinks.push('<a class="card-aux-link" href="' + leanUrl + '">Lean scope</a>');
+    }
+    if (item.priority) {
+      auxLinks.push('<a class="card-aux-link" href="' + priorityUrl + '">Priority note</a>');
+    }
+    if (item.kill) {
+      auxLinks.push('<a class="card-aux-link" href="' + BASE + '/kill-count.html">Kill count</a>');
+    }
+
+    return (
+      '<article class="result-card' + (item.flagship ? " is-flagship" : "") + '">' +
+        '<div class="card-header">' +
+          '<div class="card-title-wrap">' +
+            '<span aria-hidden="true" class="pixel paper-icon"></span>' +
+            '<a class="card-title" href="' + proofUrl + '">' + highlight(item.title, terms) + "</a>" +
+          "</div>" +
+          '<div class="card-marks">' + marks.join("") + "</div>" +
+        "</div>" +
+        '<div class="card-meta">' + pills.join("") + "</div>" +
+        '<p class="card-summary">' + highlight(item.summary, terms) + companionHtml + "</p>" +
+        '<div class="card-actions">' +
+          '<a class="xp-action-btn" href="' + proofUrl + '">Open proof &rarr;</a>' +
+          auxLinks.join("") +
+        "</div>" +
+      "</article>"
+    );
+  }
+
+  function render() {
+    const terms = state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const visible = RESULTS.filter(item => matches(item, terms));
+
+    const hasActiveControls =
+      state.tab !== "all" ||
+      terms.length > 0 ||
+      Object.values(state.filters).some(Boolean);
+    resetBtn.hidden = !hasActiveControls;
+
+    container.classList.toggle("is-compact", state.compact);
+
+    if (!visible.length) {
+      container.innerHTML =
+        '<div id="empty-state">No selected results match the current filter.' +
+        '<button class="directory-button" id="empty-reset" type="button">Show all selected</button></div>';
+      document.getElementById("empty-reset").addEventListener("click", resetAll);
+      statusEl.textContent = "0 of " + RESULTS.length + " selected results shown";
+      return;
+    }
+
+    const htmlParts = [];
+    CATEGORIES.forEach(cat => {
+      const groupItems = visible.filter(item => item.category === cat.id);
+      if (!groupItems.length) return;
+      htmlParts.push(
+        '<fieldset class="category-group" id="group-' + cat.id + '">' +
+          "<legend>" +
+            '<span aria-hidden="true" class="pixel folder-icon"></span>' +
+            "<span>" + escapeHtml(cat.label) + "</span>" +
+            '<span class="legend-count">(' + groupItems.length + ")</span>" +
+          "</legend>" +
+          '<p class="category-desc">' + escapeHtml(cat.description) + "</p>" +
+          '<div class="cards-grid">' +
+            groupItems.map(item => renderCard(item, terms)).join("") +
+          "</div>" +
+        "</fieldset>"
+      );
+    });
+
+    container.innerHTML = htmlParts.join("");
+
+    const shownPriority = visible.filter(r => r.priority).length;
+    const shownLean = visible.filter(r => r.lean).length;
+    statusEl.textContent =
+      "Showing " + visible.length + " of " + RESULTS.length +
+      " selected results (from 155 in archive) · " +
+      shownPriority + " priority · " + shownLean + " Lean verified";
+  }
+
+  function resetAll() {
+    state.tab = "all";
+    state.query = "";
+    state.filters = { flagship: false, priority: false, lean: false, kill: false };
+    searchInput.value = "";
+    tabs.forEach(t => t.setAttribute("aria-selected", t.dataset.tab === "all" ? "true" : "false"));
+    filterButtons.forEach(b => b.setAttribute("aria-pressed", "false"));
+    render();
+  }
+
+  /* ---------- Event Listeners ---------- */
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      state.tab = tab.dataset.tab;
+      tabs.forEach(t => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
+      container.scrollTop = 0;
+      render();
+    });
+  });
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.filter;
+      state.filters[key] = !state.filters[key];
+      btn.setAttribute("aria-pressed", state.filters[key] ? "true" : "false");
+      render();
+    });
+  });
+
+  searchInput.addEventListener("input", () => {
+    state.query = searchInput.value;
+    render();
+  });
+
+  compactToggle.addEventListener("click", () => {
+    state.compact = !state.compact;
+    compactToggle.setAttribute("aria-pressed", state.compact ? "true" : "false");
+    compactToggle.textContent = state.compact ? "Detailed view" : "Compact view";
+    render();
+  });
+
+  resetBtn.addEventListener("click", resetAll);
+
+  expandBtn.addEventListener("click", () => {
+    const isMax = desktopEl.classList.toggle("maximized");
+    expandBtn.setAttribute("aria-pressed", isMax ? "true" : "false");
+    expandBtn.setAttribute("aria-label", isMax ? "Restore window" : "Maximize window");
+    expandBtn.title = isMax ? "Restore" : "Maximize";
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "/" && document.activeElement !== searchInput) {
+      e.preventDefault();
+      searchInput.focus();
+    } else if (e.key === "Escape" && document.activeElement === searchInput && searchInput.value) {
+      searchInput.value = "";
+      state.query = "";
+      render();
+    }
+  });
+
+  updateStaticCounts();
+  render();
+})();
+</script>
+<script defer="" src="/math-proof-cursor.js?v=cursor-3"></script>
+</body>
+</html>

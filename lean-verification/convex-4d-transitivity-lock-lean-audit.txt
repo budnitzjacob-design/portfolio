@@ -1,0 +1,60 @@
+@FourDimLock.infinitesimal_involution_rigidity : ∀ {n : Nat} (A : Fin n → Fin n → Int),
+  (∀ (i j : Fin n), -1 * A i j + A i j * -1 = 0) → ∀ (i j : Fin n), A i j = 0
+@FourDimLock.abstract_mcmullen_propagation : ∀ {V : Type} {m : Nat} (E : V → V → Prop) (τ : V → V)
+  (step : V × V → V × V → Prop) (dv : V → Fin m → Int) (v0 : V),
+  (∀ (e1 e2 : V × V), step e1 e2 → ∀ (c : Fin m), dv e2.snd c - dv e2.fst c = dv e1.snd c - dv e1.fst c) →
+    (∀ (u v : V), E u v → FourDimLock.OppEdgeChain step (u, v) (τ v, τ u)) →
+      (∀ (v : V), FourDimLock.Reachable E v0 v) → ∀ (v : V) (c : Fin m), dv v c + dv (τ v) c = dv v0 c + dv (τ v0) c
+@FourDimLock.global_cs_implies_auto_trans : ∀ {V : Type} {m : Nat} (τ : V → V) (p dv : V → Fin m → Int)
+  (c2 : Fin m → Int),
+  (∀ (v : V) (c : Fin m), p (τ v) c = -p v c) →
+    (∀ (v : V) (c : Fin m), dv v c + dv (τ v) c = c2 c) →
+      ∀ (u v : V) (c : Fin m),
+        (p v c - p u c) * (dv v c - dv u c) - (p (τ v) c - p (τ u) c) * (dv (τ v) c - dv (τ u) c) = 0
+FourDimLock.hex_prism_3d_c2z_escape : FourDimLock.checkHex3DSubspace = true ∧
+  FourDimLock.checkHex3DPlanarity = true ∧
+    FourDimLock.checkHex3DCong true = true ∧ FourDimLock.checkHex3DCong false = false
+FourDimLock.checkerboard_4d_hyperprism_obstruction : ∀ (a b L_pp L_pm L_mp L_mm : Int),
+  L_pp = a → L_pm = b → L_mp = b → L_mm = a → L_pp - L_pm - (L_mp - L_mm) = 0 → a = b
+FourDimLock.cauchy_subgroup_hits_rep : ∀ (N id : Nat) (mul : Nat → Nat → Nat) (inv : Nat → Nat) (reps : List Nat)
+  (certs : List (Nat × Nat × Nat)),
+  FourDimLock.checkCauchyList N id mul inv reps certs = true →
+    (∀ (a : Nat), mul id a = a) →
+      ∀ (H : Nat → Prop),
+        (∀ (a b : Nat), H a → H b → H (mul a b)) →
+          (∃ g, g < N ∧ g ≠ id ∧ H g) → ∃ g0 h s, H g0 ∧ h < N ∧ s ∈ reps ∧ mul (mul h g0) (inv h) = s
+FourDimLock.verifyCertIntD_sound_of_bool : ∀ (cDepth rDepth : Nat) (rows targets : List FourDimLock.SRow)
+  (certs : List (Int × List (Nat × Int))),
+  FourDimLock.allColBoundD cDepth rows = true →
+    FourDimLock.allColBoundD cDepth targets = true →
+      FourDimLock.verifyCertIntD cDepth rDepth rows targets certs = true →
+        ∀ (dv : Nat → Int),
+          (∀ (r : FourDimLock.SRow), r ∈ rows → FourDimLock.evalSRow r dv = 0) →
+            ∀ (t : FourDimLock.SRow), t ∈ targets → FourDimLock.evalSRow t dv = 0
+FourDimLock.autoTrans_of_basis_factor : ∀ (baseRows congRows basisRows targetRows : List FourDimLock.SRow),
+  (∀ (dv : Nat → Int),
+      (∀ (r : FourDimLock.SRow), r ∈ baseRows ++ basisRows → FourDimLock.evalSRow r dv = 0) →
+        ∀ (t : FourDimLock.SRow), t ∈ targetRows → FourDimLock.evalSRow t dv = 0) →
+    (∀ (dv : Nat → Int),
+        (∀ (r : FourDimLock.SRow), r ∈ baseRows ++ congRows → FourDimLock.evalSRow r dv = 0) →
+          ∀ (b : FourDimLock.SRow), b ∈ basisRows → FourDimLock.evalSRow b dv = 0) →
+      ∀ (dv : Nat → Int),
+        (∀ (r : FourDimLock.SRow), r ∈ baseRows ++ congRows → FourDimLock.evalSRow r dv = 0) →
+          ∀ (t : FourDimLock.SRow), t ∈ targetRows → FourDimLock.evalSRow t dv = 0
+FourDimLock.universal_nine_4d_parallelohedra_subgroup_lock : FourDimLock.Z4_Tesseract_Locked ∧
+  FourDimLock.D4_24Cell_Locked ∧
+    FourDimLock.A4_Voronoi20_Locked ∧
+      FourDimLock.A4star_Permutohedron_Locked ∧
+        FourDimLock.A2xA2_HexDuoprism_Locked ∧
+          FourDimLock.A2xZ2_HexSquare_Locked ∧
+            FourDimLock.A3xZ_FCCPrism_Locked ∧
+              FourDimLock.A3starxZ_BCCPrism_Locked ∧ FourDimLock.BCTxZ_ElongDodecPrism_Locked
+'FourDimLock.infinitesimal_involution_rigidity' depends on axioms: [propext, Quot.sound]
+'FourDimLock.abstract_mcmullen_propagation' depends on axioms: [propext, Quot.sound]
+'FourDimLock.global_cs_implies_auto_trans' depends on axioms: [propext, Quot.sound]
+'FourDimLock.hex_prism_3d_c2z_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourDimLock.checkerboard_4d_hyperprism_obstruction' depends on axioms: [propext, Quot.sound]
+'FourDimLock.cauchy_subgroup_hits_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourDimLock.verifyCertIntD_sound_of_bool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourDimLock.autoTrans_of_basis_factor' depends on axioms: [propext]
+'FourDimLock.universal_nine_4d_parallelohedra_subgroup_lock' depends on axioms: [propext, Classical.choice, Quot.sound]

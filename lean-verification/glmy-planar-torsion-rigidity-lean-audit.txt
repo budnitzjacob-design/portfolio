@@ -1,0 +1,33 @@
+Lean 4 Verification Audit: glmy-planar-torsion-rigidity
+Date: 2026-12-10
+Compiler: warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Module: GLMYPathHomologyTorsion (pure Lean 4 core; zero external dependencies; zero sorry; zero native_decide)
+
+Source SHA-256:
+  lean/GLMYPathHomologyTorsion.lean: 8d50d449029ddedc58cedaad1591d4f6217648849e7c353558428d401c3d68ed
+  lean/Audit.lean:                   cbaf27629d737b4b31666d11789f866104eb9cca288e5a6fcc0cff127268015b
+
+Compiler exit code: 0
+Audit exit code:    0
+Extra axioms:       none (only standard Lean core axioms: propext, Classical.choice, Quot.sound)
+
+--- Output of `LEAN_PATH=lean lean lean/Audit.lean` ---
+warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+'GLMYPathHomology.InImD2_isCycle1' depends on axioms: [propext, Quot.sound]
+'GLMYPathHomology.rooted_decomposition_semicomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GLMYPathHomology.pairwise_back_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GLMYPathHomology.semicomplete_H1_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GLMYPathHomology.semicomplete_H1_torsion_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GLMYPathHomology.tournament_H1_torsion_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GLMYPathHomology.tournament_H1_rank_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GLMYPathHomology.graphic_subgroup_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GLMYPathHomology.bipartite_face_relations_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GLMYPathHomology.dual_tree_sphere_quotient_Zm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GLMYPathHomology.modCocycle_vanishes_on_InImD2' depends on axioms: [propext, Quot.sound]
+'GLMYPathHomology.modCocycle_prevents_InImD2' depends on axioms: [propext, Quot.sound]
+'GLMYPathHomology.W7_planar_and_order2_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GLMYPathHomology.G3_planar_and_order3_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GLMYPathHomology.G5_planar_and_order5_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GLMYPathHomology.W7sum_planar_and_rank2_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GLMYPathHomology.D10_dag_and_order2_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]

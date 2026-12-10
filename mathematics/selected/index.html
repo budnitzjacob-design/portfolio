@@ -46,9 +46,9 @@
 
     <div class="explorer-chrome">
       <div class="xp-toolbar" role="toolbar" aria-label="Explorer toolbar">
-        <a class="xp-tool-btn" href="/mathematics/" title="Return to full 156-entry Proof Archive">
+        <a class="xp-tool-btn" href="/mathematics/" title="Return to full 159-entry Proof Archive">
           <span aria-hidden="true" class="pixel folder-icon"></span>
-          <span>All 156 Proofs</span>
+          <span>All 159 Proofs</span>
         </a>
         <span aria-hidden="true" class="toolbar-sep"></span>
         <button aria-pressed="false" class="xp-tool-btn" data-view="tiles" type="button">Tiles</button>
@@ -146,7 +146,7 @@
           <div class="xp-task-body">
             <a class="xp-task-item" href="/mathematics/">
               <span aria-hidden="true" class="pixel folder-icon"></span>
-              <span>Proof Archive (156)</span>
+              <span>Proof Archive (159)</span>
             </a>
             <a class="xp-task-item" href="/mathematics/daily-progress/">
               <span aria-hidden="true" class="pixel folder-icon"></span>
@@ -180,7 +180,7 @@
     </div>
 
     <footer>
-      <span id="file-status" role="status">53 objects (from 156 in archive)</span>
+      <span id="file-status" role="status">55 objects (from 159 in archive)</span>
       <a aria-current="page" href="/mathematics/selected/">Selected Results</a>
       <a href="/mathematics/daily-progress/">Daily Progress</a>
       <a href="/mathematics">Proof Archive</a>
@@ -235,6 +235,17 @@
       novel: true,
       lean: true,
       summary: "Directly follows up on OpenAI’s September 2026 disproof of Hadwiger’s conjecture (which certified α(G) = 2 via a binary bilinear hole relation in dimension > 10¹⁸). Establishes the first structural and dimension theory across fields: for char(F) ≠ 3, realizable graphs are precisely all triangle-free graphs (even at negative rank 1 and self-orthogonal, with dim X = D + 1 from any proper D-edge-coloring); for char(F) = 3, they are precisely cyclic-triangle-orientable graphs (K₄-free and odd-wheel-free). Over F₂, dim X = 2 is sharp, odd-cycle Mycielskians M(C_{2ℓ+1}) force dim X ≥ 3 via an F₂-coboundary obstruction (exact and edge-critical for Grötzsch M(C₅)), and Nešetřil–Rödl yields unbounded dim_{F_q} X over every finite field."
+    },
+    {
+      slug: "glmy-planar-torsion-rigidity",
+      title: "Universal planar torsion, semicomplete rigidity, and outerplanar torsion-freeness in integral GLMY path homology",
+      subfield: "Topological graph theory",
+      category: "structural",
+      flagship: true,
+      priority: true,
+      novel: true,
+      lean: false,
+      summary: "Establishes a sharp structural dichotomy for integral first GLMY path homology H₁^path(G; ℤ) with universal theorems and witnesses formally verified in pure Lean 4. Proves every finitely generated abelian group arises as H₁^path(G; ℤ) of a 3-connected maximal planar oriented triangulation (explicit dual-tree family G_m on 6m+1 vertices plus safe 3-clique sums) and pins the exact minimum planar oriented vertex count to n_min = 7 (witness W_7 with ℤ/2ℤ torsion and exhaustive check over all 2 × 3¹² 6-vertex planar oriented subgraphs, also exhibiting E₁-to-E₂ torsion creation in the Asao–Hepworth–Roff spectral sequence). Proves every outerplanar digraph is H₁-torsion-free via its bipartite weak dual forest, classifies H₁^path(G; ℤ) ∈ {0, ℤ} for every finite semicomplete digraph and tournament (100% universally proved in Lean 4), and constructs a 10-vertex strictly acyclic DAG D₁₀ with ℤ/2ℤ torsion."
     },
     {
       slug: "partial-cube-planar-mh",
@@ -1106,7 +1117,7 @@
     const shownLean = visible.filter(r => r.lean).length;
     statusEl.textContent =
       visible.length + " object" + (visible.length === 1 ? "" : "s") +
-      " (from 156 in archive) · " +
+      " (from 159 in archive) · " +
       shownPriority + " likely priority · " + shownLean + " Lean verified";
   }
 

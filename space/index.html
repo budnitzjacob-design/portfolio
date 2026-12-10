@@ -164,6 +164,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const star = {
   canvas: document.getElementById('stars'),
   stars: [], v: 0, target: 1,
+  mouseSample: null, mouseSpeed: 0,
   steer: { x: 0, y: 0, tx: 0, ty: 0 }, lastPointer: -1e9, last: performance.now(), raf: 0,
 };
 const ctx = star.canvas.getContext('2d');
@@ -187,8 +188,11 @@ function frame(now) {
   while (star.stars.length < n) star.stars.push(newStar(true));
   if (star.stars.length > n) star.stars.length = n;
 
-  const base = reducedMotion ? 0 : star.target;
-  star.v += (base - star.v) * Math.min(1, dt*2.5);
+  // Mouse speed is in CSS pixels per millisecond. Ease back to cruise when the mouse stops.
+  const age = Math.max(0, now - star.lastPointer);
+  const boost = star.mouseSpeed * Math.exp(-age / 160);
+  const base = reducedMotion ? 0 : star.target * (1 + boost);
+  star.v += (base - star.v) * (1 - Math.exp(-dt * (boost > 0.05 ? 8 : 2.5)));
 
   // Steering: follow the mouse; idle or touch → slow autopilot drift.
   const s = star.steer, t = now/1000;
@@ -216,12 +220,28 @@ function frame(now) {
 }
 star.raf = requestAnimationFrame(frame);
 
+function resetMouseSpeed() {
+  star.mouseSample = null;
+  star.mouseSpeed = 0;
+}
+addEventListener('blur', resetMouseSpeed);
+document.documentElement.addEventListener('pointerleave', resetMouseSpeed);
 document.addEventListener('visibilitychange', () => {
+  resetMouseSpeed();
   if (document.hidden) cancelAnimationFrame(star.raf);
   else { star.last = performance.now(); star.raf = requestAnimationFrame(frame); }
 });
 addEventListener('pointermove', (e) => {
   if (e.pointerType !== 'mouse') return;
+  const previous = star.mouseSample;
+  const elapsed = previous ? e.timeStamp - previous.time : Infinity;
+  if (elapsed > 0 && elapsed < 160) {
+    const rate = Math.hypot(e.clientX - previous.x, e.clientY - previous.y) / elapsed;
+    star.mouseSpeed += (Math.min(3, rate) - star.mouseSpeed) * (1 - Math.exp(-elapsed / 35));
+  } else if (elapsed >= 160) {
+    star.mouseSpeed = 0;
+  }
+  star.mouseSample = { x: e.clientX, y: e.clientY, time: e.timeStamp };
   star.steer.tx = (e.clientX/innerWidth - 0.5)*2;
   star.steer.ty = (e.clientY/innerHeight - 0.5)*2;
   star.lastPointer = performance.now();

@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://jacobbudnitz.com/mathematics/selected/"/>
 <meta property="og:type" content="website"/>
 <link rel="icon" href="/images/favicon.ico"/>
-<link rel="stylesheet" href="/css/math-selected.css?v=selected-3"/>
+<link rel="stylesheet" href="/css/math-selected.css?v=selected-4"/>
 </head>
 <body>
 <main class="desktop" id="desktop">
@@ -825,6 +825,8 @@
     tab: "flagship",
     view: "details",
     query: "",
+    sortKey: null,
+    sortDir: "asc",
     filters: { flagship: false, priority: false, lean: false, kill: false }
   };
 
@@ -962,8 +964,61 @@
     );
   }
 
+  function titleSortKey(title) {
+    return title.replace(/^(an?|the)\s+/i, "").toLowerCase();
+  }
+
+  function statusSortKey(item) {
+    return (
+      (item.flagship ? 8 : 0) +
+      (item.kill ? 4 : 0) +
+      (item.lean ? 2 : 0) +
+      (item.priority ? 1 : 0)
+    );
+  }
+
+  function sortItems(items) {
+    if (!state.sortKey) return items;
+    const dir = state.sortDir === "asc" ? 1 : -1;
+    return items.slice().sort((a, b) => {
+      let cmp = 0;
+      if (state.sortKey === "title") {
+        cmp = titleSortKey(a.title).localeCompare(titleSortKey(b.title));
+      } else if (state.sortKey === "subfield") {
+        cmp = a.subfield.localeCompare(b.subfield);
+      } else if (state.sortKey === "category") {
+        cmp = CATEGORY_MAP[a.category].shortLabel.localeCompare(CATEGORY_MAP[b.category].shortLabel);
+      } else if (state.sortKey === "status") {
+        cmp = statusSortKey(a) - statusSortKey(b);
+      }
+      if (cmp === 0) cmp = titleSortKey(a.title).localeCompare(titleSortKey(b.title));
+      return cmp * dir;
+    });
+  }
+
   function renderDetailsTable(visible, terms) {
-    const rows = visible.map(item => {
+    const sorted = sortItems(visible);
+    const cols = [
+      { key: "title", label: "Title" },
+      { key: "subfield", label: "Subfield" },
+      { key: "category", label: "Category" },
+      { key: "status", label: "Status" }
+    ];
+
+    const headers = cols.map(col => {
+      const isSorted = state.sortKey === col.key;
+      const ariaSort = isSorted ? (state.sortDir === "asc" ? "ascending" : "descending") : "none";
+      return (
+        '<th scope="col" aria-sort="' + ariaSort + '">' +
+          '<button class="xp-sort-btn" data-sort="' + col.key + '" type="button">' +
+            '<span>' + col.label + "</span>" +
+            (isSorted ? '<span aria-hidden="true" class="xp-sort-arrow"></span>' : "") +
+          "</button>" +
+        "</th>"
+      );
+    }).join("");
+
+    const rows = sorted.map(item => {
       const proofUrl = "/mathematics/" + item.slug;
       const statusBits = [];
       if (item.flagship) statusBits.push('<span class="xp-tag-flagship">Flagship</span>');
@@ -971,14 +1026,14 @@
       if (item.kill) statusBits.push(renderKillLink(item));
       return (
         "<tr>" +
-          '<td><div class="xp-details-titlecell">' +
+          '<td' + (state.sortKey === "title" ? ' class="is-sorted"' : "") + '><div class="xp-details-titlecell">' +
             '<span aria-hidden="true" class="pixel paper-icon"></span>' +
             '<a href="' + proofUrl + '">' + highlight(item.title, terms) + "</a>" +
             '<span class="xp-item-marks">' + renderMarks(item) + "</span>" +
           "</div></td>" +
-          '<td class="xp-details-sub">' + highlight(item.subfield, terms) + "</td>" +
-          '<td class="xp-details-sub">' + escapeHtml(CATEGORY_MAP[item.category].shortLabel) + "</td>" +
-          '<td class="xp-details-sub">' + (statusBits.join(" · ") || "Novel") + "</td>" +
+          '<td class="xp-details-sub' + (state.sortKey === "subfield" ? " is-sorted" : "") + '">' + highlight(item.subfield, terms) + "</td>" +
+          '<td class="xp-details-sub' + (state.sortKey === "category" ? " is-sorted" : "") + '">' + escapeHtml(CATEGORY_MAP[item.category].shortLabel) + "</td>" +
+          '<td class="xp-details-sub' + (state.sortKey === "status" ? " is-sorted" : "") + '">' + (statusBits.join(" · ") || "Novel") + "</td>" +
         "</tr>"
       );
     }).join("");
@@ -986,12 +1041,7 @@
     return (
       '<div class="xp-details-wrap">' +
         '<table class="xp-details-table">' +
-          "<thead><tr>" +
-            '<th scope="col">Title</th>' +
-            '<th scope="col">Subfield</th>' +
-            '<th scope="col">Category</th>' +
-            '<th scope="col">Status</th>' +
-          "</tr></thead>" +
+          "<thead><tr>" + headers + "</tr></thead>" +
           "<tbody>" + rows + "</tbody>" +
         "</table>" +
       "</div>"
@@ -1098,6 +1148,21 @@
   searchInput.addEventListener("input", () => {
     state.query = searchInput.value;
     render();
+  });
+
+  container.addEventListener("click", e => {
+    const btn = e.target.closest(".xp-sort-btn");
+    if (!btn) return;
+    const key = btn.dataset.sort;
+    if (state.sortKey === key) {
+      state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+    } else {
+      state.sortKey = key;
+      state.sortDir = key === "status" ? "desc" : "asc";
+    }
+    render();
+    const updated = container.querySelector('.xp-sort-btn[data-sort="' + key + '"]');
+    if (updated) updated.focus();
   });
 
   toolbarReset.addEventListener("click", resetAll);

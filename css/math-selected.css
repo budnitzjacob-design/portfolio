@@ -654,7 +654,7 @@ a.xp-tag-kill:hover {
   position: sticky;
   top: 0;
   z-index: 2;
-  padding: 5px 10px;
+  padding: 0;
   text-align: left;
   font-weight: normal;
   color: #171813;
@@ -667,15 +667,62 @@ a.xp-tag-kill:hover {
 .xp-details-table thead th:hover {
   box-shadow: inset 0 -2px #f5ab48;
 }
+.xp-sort-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 5px 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.xp-sort-btn:active {
+  background: linear-gradient(#e4e1d2, #ece9dc);
+  box-shadow: inset 1px 1px #b8b5a6;
+}
+.xp-sort-btn:focus-visible {
+  outline: 1px dotted #171813;
+  outline-offset: -2px;
+}
+.xp-sort-arrow {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  flex: none;
+  border-inline: 4px solid transparent;
+}
+th[aria-sort="ascending"] .xp-sort-arrow {
+  border-bottom: 5px solid #8a887a;
+}
+th[aria-sort="descending"] .xp-sort-arrow {
+  border-top: 5px solid #8a887a;
+}
+th[aria-sort="ascending"],
+th[aria-sort="descending"] {
+  background: linear-gradient(#fffef9 0%, #f4f2e6 70%, #e6e3d4 100%);
+}
 .xp-details-table tbody tr {
   border-bottom: 1px solid #f0f2f5;
 }
 .xp-details-table tbody tr:nth-child(even) {
   background: #f9fbfe;
 }
+.xp-details-table td.is-sorted {
+  background: #f6f6f2;
+}
+.xp-details-table tbody tr:nth-child(even) td.is-sorted {
+  background: #f0f3f8;
+}
 .xp-details-table tbody tr:hover {
   background: var(--selection);
   color: #ffffff;
+}
+.xp-details-table tbody tr:hover td.is-sorted {
+  background: transparent;
 }
 .xp-details-table tbody tr:hover a,
 .xp-details-table tbody tr:hover .xp-tag-flagship,

@@ -225,17 +225,6 @@
   const RESULTS = [
     /* ---------- STRUCTURAL & GENERAL THEOREMS ---------- */
     {
-      slug: "partial-cube-planar-mh",
-      title: "Arbitrary torsion in the magnitude homology of partial cubes and complete classification of degree-three planar geodesic magnitude homology",
-      subfield: "Topological graph theory",
-      category: "structural",
-      flagship: true,
-      priority: true,
-      novel: true,
-      lean: false,
-      summary: "Directly answers the partial-cube and planar boundaries following Koizumi (July 2026) and Caputi–Collari (BLMS 2024). Proves every finitely generated abelian group arises as a direct summand of geodesic MH_{k,d} = EMH_{k,d} in both a finite partial cube and an antipodal partial cube (via a Distance-2 Avoidance Lemma, 3-duplication/antipodal tagging, and Alexander duality), establishes geodesic torsion-freeness for d ≤ 5, and pins 6 ≤ d_min ≤ 12 via kernel-checked witnesses in Q₁₂ (Z/2Z, 4,083 vertices), Q₁₄ (antipodal (Z/2Z)²), and Q₁₉ (Z/3Z). Simultaneously classifies MH_{3,d}(G; x, y) ∈ {0, Z} for every finite planar graph at every distance d ≥ 1 via a Monotone Face Theorem on S². Combinatorial core and witness torsion certificates verified in Lean 4 (43 theorems, zero sorry, standard axioms)."
-    },
-    {
       slug: "hadwiger-holes",
       title: "Bilinear hole relations across fields: characteristic trichotomy, low-dimensional obstructions, and unbounded coefficient dimension",
       subfield: "Algebraic combinatorics",
@@ -245,6 +234,17 @@
       novel: true,
       lean: true,
       summary: "Directly follows up on OpenAI’s September 2026 disproof of Hadwiger’s conjecture (which certified α(G) = 2 via a binary bilinear hole relation in dimension > 10¹⁸). Establishes the first structural and dimension theory across fields: for char(F) ≠ 3, realizable graphs are precisely all triangle-free graphs (even at negative rank 1 and self-orthogonal, with dim X = D + 1 from any proper D-edge-coloring); for char(F) = 3, they are precisely cyclic-triangle-orientable graphs (K₄-free and odd-wheel-free). Over F₂, dim X = 2 is sharp, odd-cycle Mycielskians M(C_{2ℓ+1}) force dim X ≥ 3 via an F₂-coboundary obstruction (exact and edge-critical for Grötzsch M(C₅)), and Nešetřil–Rödl yields unbounded dim_{F_q} X over every finite field."
+    },
+    {
+      slug: "partial-cube-planar-mh",
+      title: "Arbitrary torsion in the magnitude homology of partial cubes and complete classification of degree-three planar geodesic magnitude homology",
+      subfield: "Topological graph theory",
+      category: "structural",
+      flagship: true,
+      priority: true,
+      novel: true,
+      lean: false,
+      summary: "Directly answers the partial-cube and planar boundaries following Koizumi (July 2026) and Caputi–Collari (BLMS 2024). Proves every finitely generated abelian group occurs as a direct summand of geodesic magnitude homology MH(k, d) = EMH(k, d) in both a finite partial cube and an antipodal partial cube (via a Distance-2 Avoidance Lemma, 3-duplication/antipodal tagging, and Alexander duality), proves geodesic torsion-freeness for all partial cubes at distance d ≤ 5, and pins 6 ≤ d_min ≤ 12 via kernel-checked witnesses in Q₁₂ (ℤ/2ℤ, 4,083 vertices), Q₁₄ (antipodal (ℤ/2ℤ)²), and Q₁₉ (ℤ/3ℤ). Simultaneously proves MH(3, d)(G; x, y) ∈ {0, ℤ} for every finite planar graph at every distance d ≥ 1 via a Monotone Face Theorem on S². Combinatorial core and witness torsion certificates verified in Lean 4 (43 theorems, zero sorry, standard axioms)."
     },
     {
       slug: "arbor-cap",

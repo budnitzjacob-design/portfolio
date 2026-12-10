@@ -1,0 +1,93 @@
+@zeroForcing_le2_implies_algebraicallyCyclic : ∀ {n : Nat} (G : SimpleGraph n),
+  HasZeroForcingLe2 G → G.AlgebraicallyCyclic
+'ArithmeticalStructures.zeroForcing_le2_implies_algebraicallyCyclic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@zeroForcing_le2_implies_universallyCyclic : ∀ {n : Nat} (G : SimpleGraph n), HasZeroForcingLe2 G → G.UniversallyCyclic
+'ArithmeticalStructures.zeroForcing_le2_implies_universallyCyclic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@wedgeSum_preserves_noncyclic : ∀ {n m p : Nat} (G : SimpleGraph n) (H : SimpleGraph (m + 1)) (u₀ : Fin n),
+  (∀ (j : Fin m), 0 < H.deg j.castSucc) →
+    ∀ {d r : Fin n → Nat},
+      G.IsArithmetical d r →
+        G.HasRankDrop3Mod (fun i => ↑(d i)) p →
+          ∃ d' r', (wedgeSum G H u₀).IsArithmetical d' r' ∧ (wedgeSum G H u₀).HasRankDrop3Mod (fun i => ↑(d' i)) p
+'ArithmeticalStructures.wedgeSum_preserves_noncyclic' depends on axioms: [propext, Quot.sound]
+@subdiv_preserves_noncyclic : ∀ {n p : Nat} (G : SimpleGraph n) (a b : Fin n),
+  G.adj a b = true →
+    ∀ {d r : Fin n → Nat},
+      G.IsArithmetical d r →
+        G.HasRankDrop3Mod (fun i => ↑(d i)) p →
+          ∃ d' r', (subdiv G a b).IsArithmetical d' r' ∧ (subdiv G a b).HasRankDrop3Mod (fun i => ↑(d' i)) p
+'ArithmeticalStructures.subdiv_preserves_noncyclic' depends on axioms: [propext, Quot.sound]
+@leafAttach_preserves_noncyclic : ∀ {n p : Nat} (G : SimpleGraph n) (u₀ : Fin n) {d r : Fin n → Nat},
+  G.IsArithmetical d r →
+    G.HasRankDrop3Mod (fun i => ↑(d i)) p →
+      ∃ d' r', (leafAttach G u₀).IsArithmetical d' r' ∧ (leafAttach G u₀).HasRankDrop3Mod (fun i => ↑(d' i)) p
+'ArithmeticalStructures.leafAttach_preserves_noncyclic' depends on axioms: [propext, Quot.sound]
+genSunlet5_algebraicallyCyclic : ∀ (l : Fin 5 → Nat), (genSunlet5 l).AlgebraicallyCyclic
+'ArithmeticalStructures.genSunlet5_algebraicallyCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+genSunlet5_universallyCyclic : ∀ (l : Fin 5 → Nat), (genSunlet5 l).UniversallyCyclic
+'ArithmeticalStructures.genSunlet5_universallyCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+sunlet5_not_zeroForcing_le2 : ¬HasZeroForcingLe2 (genSunlet5 fun x => 1)
+'ArithmeticalStructures.sunlet5_not_zeroForcing_le2' depends on axioms: [propext, Classical.choice, Quot.sound]
+K14_not_universallyCyclic : ¬G_K14.UniversallyCyclic
+'ArithmeticalStructures.K14_not_universallyCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+T7_not_universallyCyclic : ¬G_T7.UniversallyCyclic
+'ArithmeticalStructures.T7_not_universallyCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+U1_not_universallyCyclic : ¬G_U1.UniversallyCyclic
+'ArithmeticalStructures.U1_not_universallyCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+U2_not_universallyCyclic : ¬G_U2.UniversallyCyclic
+'ArithmeticalStructures.U2_not_universallyCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+U3_not_universallyCyclic : ¬G_U3.UniversallyCyclic
+'ArithmeticalStructures.U3_not_universallyCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+U4_not_universallyCyclic : ¬G_U4.UniversallyCyclic
+'ArithmeticalStructures.U4_not_universallyCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+U6_not_universallyCyclic : ¬G_U6.UniversallyCyclic
+'ArithmeticalStructures.U6_not_universallyCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bowtie_not_universallyCyclic : ¬G_Bowtie.UniversallyCyclic
+'ArithmeticalStructures.Bowtie_not_universallyCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+S3_not_universallyCyclic : ¬G_S3.UniversallyCyclic
+'ArithmeticalStructures.S3_not_universallyCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+K4_not_universallyCyclic : ¬G_K4.UniversallyCyclic
+'ArithmeticalStructures.K4_not_universallyCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+stripTriangulation_hasZeroForcingLe2 : ∀ (W : TriWing), W.isStrip → HasZeroForcingLe2 (wingGraph W)
+'ArithmeticalStructures.stripTriangulation_hasZeroForcingLe2' depends on axioms: [propext, Quot.sound]
+stripTriangulation_algebraicallyCyclic : ∀ (W : TriWing), W.isStrip → (wingGraph W).AlgebraicallyCyclic
+'ArithmeticalStructures.stripTriangulation_algebraicallyCyclic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+stripTriangulation_universallyCyclic : ∀ (W : TriWing), W.isStrip → (wingGraph W).UniversallyCyclic
+'ArithmeticalStructures.stripTriangulation_universallyCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+wing_states_theorem : ∀ (W : TriWing), WingStateInv W
+'ArithmeticalStructures.wing_states_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+wing_has_K_or_E : ∀ (W : TriWing), W ≠ TriWing.empty → HasStateK W ∨ HasStateE W
+'ArithmeticalStructures.wing_has_K_or_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+internalTriGraph_hasRankDrop3Mod2 : ∀ (W₁ W₂ W₃ : TriWing),
+  W₁ ≠ TriWing.empty →
+    W₂ ≠ TriWing.empty →
+      W₃ ≠ TriWing.empty →
+        ∃ d r,
+          (internalTriGraph W₁ W₂ W₃).IsArithmetical d r ∧
+            (internalTriGraph W₁ W₂ W₃).HasRankDrop3Mod (fun k => ↑(d k)) 2
+'ArithmeticalStructures.internalTriGraph_hasRankDrop3Mod2' depends on axioms: [propext, Classical.choice, Quot.sound]
+internalTriGraph_not_universallyCyclic : ∀ (W₁ W₂ W₃ : TriWing),
+  W₁ ≠ TriWing.empty → W₂ ≠ TriWing.empty → W₃ ≠ TriWing.empty → ¬(internalTriGraph W₁ W₂ W₃).UniversallyCyclic
+'ArithmeticalStructures.internalTriGraph_not_universallyCyclic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+K5_minus_P3_contains_K4 : ∀ (u v : Fin 4), G_K5_minus_P3.adj ⟨↑u, ⋯⟩ ⟨↑v, ⋯⟩ = G_K4.adj u v
+'ArithmeticalStructures.K5_minus_P3_contains_K4' depends on axioms: [propext, Classical.choice, Quot.sound]
+K5_minus_P3_algebraicallyCyclic : G_K5_minus_P3.AlgebraicallyCyclic
+'ArithmeticalStructures.K5_minus_P3_algebraicallyCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+K5_minus_P3_universallyCyclic : G_K5_minus_P3.UniversallyCyclic
+'ArithmeticalStructures.K5_minus_P3_universallyCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+K5_minus_P3_not_zeroForcing_le2 : ¬HasZeroForcingLe2 G_K5_minus_P3
+'ArithmeticalStructures.K5_minus_P3_not_zeroForcing_le2' depends on axioms: [propext, Classical.choice, Quot.sound]
+SP6_algebraicallyCyclic : G_SP6.AlgebraicallyCyclic
+'ArithmeticalStructures.SP6_algebraicallyCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+SP6_universallyCyclic : G_SP6.UniversallyCyclic
+'ArithmeticalStructures.SP6_universallyCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+SP6_not_zeroForcing_le2 : ¬HasZeroForcingLe2 G_SP6
+'ArithmeticalStructures.SP6_not_zeroForcing_le2' depends on axioms: [propext, Classical.choice, Quot.sound]

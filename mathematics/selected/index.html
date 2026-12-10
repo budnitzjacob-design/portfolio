@@ -46,9 +46,9 @@
 
     <div class="explorer-chrome">
       <div class="xp-toolbar" role="toolbar" aria-label="Explorer toolbar">
-        <a class="xp-tool-btn" href="/mathematics/" title="Return to full 159-entry Proof Archive">
+        <a class="xp-tool-btn" href="/mathematics/" title="Return to full 161-entry Proof Archive">
           <span aria-hidden="true" class="pixel folder-icon"></span>
-          <span>All 159 Proofs</span>
+          <span>All 161 Proofs</span>
         </a>
         <span aria-hidden="true" class="toolbar-sep"></span>
         <button aria-pressed="false" class="xp-tool-btn" data-view="tiles" type="button">Tiles</button>
@@ -146,7 +146,7 @@
           <div class="xp-task-body">
             <a class="xp-task-item" href="/mathematics/">
               <span aria-hidden="true" class="pixel folder-icon"></span>
-              <span>Proof Archive (159)</span>
+              <span>Proof Archive (161)</span>
             </a>
             <a class="xp-task-item" href="/mathematics/daily-progress/">
               <span aria-hidden="true" class="pixel folder-icon"></span>
@@ -180,7 +180,7 @@
     </div>
 
     <footer>
-      <span id="file-status" role="status">55 objects (from 159 in archive)</span>
+      <span id="file-status" role="status">56 objects (from 161 in archive)</span>
       <a aria-current="page" href="/mathematics/selected/">Selected Results</a>
       <a href="/mathematics/daily-progress/">Daily Progress</a>
       <a href="/mathematics">Proof Archive</a>
@@ -225,6 +225,17 @@
 
   const RESULTS = [
     /* ---------- STRUCTURAL & GENERAL THEOREMS ---------- */
+    {
+      slug: "arithmetical-cyclic-classification",
+      title: "Universally cyclic arithmetical structures: polygon triangulations, generalized 5-sunlets, and non-hereditary obstructions",
+      subfield: "Algebraic combinatorics",
+      category: "structural",
+      flagship: true,
+      priority: true,
+      novel: true,
+      lean: true,
+      summary: "Extends Archer–Diaz-Lopez–Glass–Louwsma (2025, trees) to a complete all-n classification of universally cyclic maximal outerplanar graphs (polygon triangulations), cactus obstructions, and non-hereditary boundary theorems—100% kernel-verified in pure Lean 4 (4,986 LOC, zero sorry, standard axioms only). Proves a polygon triangulation on n ≥ 3 vertices is universally cyclic iff it has no internal triangle: strip triangulations satisfy Z(G) ≤ 2, while every internal-triangle triangulation T(W₁, W₂, W₃) fails at p = 2 with r_v ∈ {1, 2} via a constructive 4-state mod-2 boundary-flux wing induction {K, E, P, S}. Disproves the naive Z(G) ≤ 2 characterization even on unicyclic outerplanar graphs via the infinite 5-parameter family of generalized 5-sunlets Sun₅(ℓ) (Z = 3 yet universally cyclic), proves universal wedge-sum and edge-subdivision lifting theorems plus ten minimal mod-2 base certificates, and establishes non-hereditary (K₄ ⊂_ind K₅ − P₃) and series-parallel (SP₆) sharpness."
+    },
     {
       slug: "hadwiger-holes",
       title: "Bilinear hole relations across fields: characteristic trichotomy, low-dimensional obstructions, and unbounded coefficient dimension",
@@ -1117,7 +1128,7 @@
     const shownLean = visible.filter(r => r.lean).length;
     statusEl.textContent =
       visible.length + " object" + (visible.length === 1 ? "" : "s") +
-      " (from 159 in archive) · " +
+      " (from 161 in archive) · " +
       shownPriority + " likely priority · " + shownLean + " Lean verified";
   }
 

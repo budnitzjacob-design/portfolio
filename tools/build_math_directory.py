@@ -187,7 +187,7 @@ def build(source, archive, publication_dates=None):
         titlebar = titlebar.replace('Proof Archive</h1>', 'Daily Progress</h1>')
     head = (f'<link href="https://jacobbudnitz.com{path}" rel="canonical"/>'
             '<link href="images/favicon.ico" rel="icon"/>\n'
-            f'{stylesheet}\n<link href="css/math-directory.css?v=daily-progress-2" rel="stylesheet"/>')
+            f'{stylesheet}\n<link href="css/math-directory.css?v=daily-progress-3" rel="stylesheet"/>')
     scripts = f'<script defer="" src="math-directory.js?v=daily-progress"></script>\n{cursor}'
     counts = {key: sum(entry[key] for entry in entries) for key in ('priority', 'novel', 'lean')}
     page = PAGE.format(head=head, titlebar=titlebar, footer=footer, directory=directory,

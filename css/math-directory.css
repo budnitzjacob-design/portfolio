@@ -99,9 +99,8 @@
 .directory-footer-status { display: flex; flex: 1; align-items: center; gap: 12px; min-width: 0; }
 .directory-footer-status #file-status { flex: 0 1 auto; }
 .subfield ol { margin: 0 0 3px 8px; padding: 0; list-style: none; counter-reset: daily-item; }
-.subfield ol li { padding-left: 0; counter-increment: daily-item; }
-.subfield ol li::before, .subfield ol li::after { content: none; }
-.subfield ol a::before { content: counter(daily-item) "."; flex: none; min-width: 30px; text-align: right; color: #53637a; font-size: 12px; font-variant-numeric: tabular-nums; }
+.subfield ol li { counter-increment: daily-item; }
+.subfield ol a::before { content: counter(daily-item) "."; flex: none; color: inherit; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 720px) {
   .directory-footer-status { flex-basis: 100%; }

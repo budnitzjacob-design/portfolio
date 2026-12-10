@@ -46,9 +46,9 @@
 
     <div class="explorer-chrome">
       <div class="xp-toolbar" role="toolbar" aria-label="Explorer toolbar">
-        <a class="xp-tool-btn" href="/mathematics/" title="Return to full 161-entry Proof Archive">
+        <a class="xp-tool-btn" href="/mathematics/" title="Return to full 163-entry Proof Archive">
           <span aria-hidden="true" class="pixel folder-icon"></span>
-          <span>All 161 Proofs</span>
+          <span>All 163 Proofs</span>
         </a>
         <span aria-hidden="true" class="toolbar-sep"></span>
         <button aria-pressed="false" class="xp-tool-btn" data-view="tiles" type="button">Tiles</button>
@@ -146,7 +146,7 @@
           <div class="xp-task-body">
             <a class="xp-task-item" href="/mathematics/">
               <span aria-hidden="true" class="pixel folder-icon"></span>
-              <span>Proof Archive (161)</span>
+              <span>Proof Archive (163)</span>
             </a>
             <a class="xp-task-item" href="/mathematics/daily-progress/">
               <span aria-hidden="true" class="pixel folder-icon"></span>
@@ -180,7 +180,7 @@
     </div>
 
     <footer>
-      <span id="file-status" role="status">56 objects (from 161 in archive)</span>
+      <span id="file-status" role="status">57 objects (from 163 in archive)</span>
       <a aria-current="page" href="/mathematics/selected/">Selected Results</a>
       <a href="/mathematics/daily-progress/">Daily Progress</a>
       <a href="/mathematics">Proof Archive</a>
@@ -225,6 +225,17 @@
 
   const RESULTS = [
     /* ---------- STRUCTURAL & GENERAL THEOREMS ---------- */
+    {
+      slug: "com-planar-mh-rigidity",
+      title: "Geodesic magnitude homology of complexes of oriented matroids, all-degree pairwise sphericality, planar MH(4, d) and MH(5, d) torsion-freeness, and sharp isometric hypercube complements",
+      subfield: "Topological graph theory",
+      category: "structural",
+      flagship: true,
+      priority: true,
+      novel: true,
+      lean: false,
+      summary: "Completely classifies geodesic magnitude homology MH(k, d)(G; x, y) = EMH(k, d)(G; x, y) for every finite complex of oriented matroids (COM), realizable or non-realizable, via a self-contained axiomatic proof (S^(r-2) for rank-r OM face antipodes, Z-acyclic otherwise), locating the exact boundary for partial-cube geodesic torsion strictly between COMs and general partial cubes. For planar graphs, proves a Circular Arc Theorem with E² spectral-sequence collapse, a 2-Minimal-Element Lemma giving all-degree pairwise sphericality Δ(U_{a,b}) ≃ pt or S^k, universal torsion-freeness of both MH(4, d) (with exact rank formula) and MH(5, d) (via Kreweras prefix-sum duality and signed-incidence cokernel torsion-freeness), all-degree torsion-freeness for d ≤ 6, disconnected/st vanishing, and unbounded-rank cylinders MH(4, m+2) ≅ ℤ^(m-1). Proves the exact local isometry criterion for Q_d \\ U and breaks all three partial-cube records: ℤ/2ℤ in Q₁₁ (2,034v, 6 ≤ d_min ≤ 11), antipodal (ℤ/2ℤ)² in Q₁₃, and ℤ/3ℤ in Q₁₃ (34 theorems formally verified in pure Lean 4)."
+    },
     {
       slug: "arithmetical-cyclic-classification",
       title: "Universally cyclic arithmetical structures: polygon triangulations, generalized 5-sunlets, and non-hereditary obstructions",
@@ -1128,7 +1139,7 @@
     const shownLean = visible.filter(r => r.lean).length;
     statusEl.textContent =
       visible.length + " object" + (visible.length === 1 ? "" : "s") +
-      " (from 161 in archive) · " +
+      " (from 163 in archive) · " +
       shownPriority + " likely priority · " + shownLean + " Lean verified";
   }
 

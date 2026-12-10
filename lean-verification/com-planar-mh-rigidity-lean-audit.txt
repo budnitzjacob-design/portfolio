@@ -1,0 +1,43 @@
+# Lean 4.36.0 Formal Verification Audit — com-planar-mh-rigidity
+# Module: lean/COMPlanarMH2.lean (34 theorems, zero sorry, zero native_decide)
+# Commands:
+#   lean -o COMPlanarMH2.olean COMPlanarMH2.lean
+#   LEAN_PATH=. lean Audit.lean
+
+=== Compiler exit: 0 ===
+
+=== Axiom Audit (Audit.lean, exit: 0) ===
+'COMPlanarMH2.negS_negS' does not depend on any axioms
+'COMPlanarMH2.compS_neg_compS_neg' does not depend on any axioms
+'COMPlanarMH2.compS_zero_left' does not depend on any axioms
+'COMPlanarMH2.covLeS_refl' depends on axioms: [propext]
+'COMPlanarMH2.covLeS_trans' depends on axioms: [propext]
+'COMPlanarMH2.covLeS_comp_left' depends on axioms: [propext]
+'COMPlanarMH2.com_comp_closed' depends on axioms: [Quot.sound]
+'COMPlanarMH2.com_zero_implies_om_sym' depends on axioms: [Quot.sound]
+'COMPlanarMH2.com_face_closed' depends on axioms: [propext]
+'COMPlanarMH2.com_contraction_closed' depends on axioms: [propext]
+'COMPlanarMH2.com_interval_closure' depends on axioms: [propext]
+'COMPlanarMH2.tauPlus_neg_iff' depends on axioms: [propext]
+'COMPlanarMH2.com_tauPlus_well_defined_and_monotone' depends on axioms: [propext, Quot.sound]
+'COMPlanarMH2.com_no_zero_mixed_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COMPlanarMH2.countBelow_congr' does not depend on any axioms
+'COMPlanarMH2.countBelow_false' depends on axioms: [propext]
+'COMPlanarMH2.countBelow_eq_zero_iff' depends on axioms: [propext, Quot.sound]
+'COMPlanarMH2.countBelow_update_true_to_false' depends on axioms: [propext, Quot.sound]
+'COMPlanarMH2.hamDist_eq_zero_iff' depends on axioms: [propext, Quot.sound]
+'COMPlanarMH2.hamDist_flip_towards' depends on axioms: [propext, Quot.sound]
+'COMPlanarMH2.hamDist_flip_self' depends on axioms: [propext, Quot.sound]
+'COMPlanarMH2.hamDist_flip_pair' depends on axioms: [propext, Quot.sound]
+'COMPlanarMH2.isometric_complement_iff_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COMPlanarMH2.dist2_avoidance_implies_localIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COMPlanarMH2.properSubArcs_cone_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COMPlanarMH2.U11_isometric_valid' depends on axioms: [propext]
+'COMPlanarMH2.U13_antipodal_valid' depends on axioms: [propext]
+'COMPlanarMH2.U13_Z3_valid' depends on axioms: [propext]
+'COMPlanarMH2.U11_exact_order2_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COMPlanarMH2.U13_Z3_exact_order3_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COMPlanarMH2.incidence_coker_torsion_free' depends on axioms: [propext, Quot.sound]
+'COMPlanarMH2.diffListSum_telescope' depends on axioms: [propext, Quot.sound]
+'COMPlanarMH2.kreweras_block_sum_zero' depends on axioms: [propext, Quot.sound]
+'COMPlanarMH2.twoMin_disjoint_and_closure' does not depend on any axioms

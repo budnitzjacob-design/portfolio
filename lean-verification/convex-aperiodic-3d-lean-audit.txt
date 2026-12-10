@@ -1,0 +1,149 @@
+ConvexAperiodic3D.pigeonhole_fin (m : Nat) (w : Nat → Fin m) : 0 < m → ∃ i j, i < j ∧ j ≤ m ∧ w i = w j
+'ConvexAperiodic3D.pigeonhole_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexAperiodic3D.generalized_slab_obstruction {m : Nat} (hm : 0 < m) (w : Nat → Fin m) :
+  ∃ w' p, 0 < p ∧ (∀ (k : Nat), w' (k + p) = w' k) ∧ ∀ (k : Nat), ∃ n, w' k = w n ∧ w' (k + 1) = w (n + 1)
+'ConvexAperiodic3D.generalized_slab_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexAperiodic3D.unique_face_matching_rigidity {G T F : Type} (grp : ConvexAperiodic3D.GroupData G) (pos : T → G)
+  (step : T → F → T) (h : F → G) (hdet : ∀ (t : T) (f : F), pos (step t f) = grp.mul (pos t) (h f))
+  (hconn : ∀ (t0 t : T), ∃ π, ConvexAperiodic3D.faceWalk step t0 π = t) (t0 t1 : T) :
+  have γ := grp.mul (pos t1) (grp.inv (pos t0));
+  ∀ (t : T), ∃ t', grp.mul γ (pos t) = pos t'
+'ConvexAperiodic3D.unique_face_matching_rigidity' does not depend on any axioms
+ConvexAperiodic3D.continuous_slide_screw_fixed_point (c s d tx ty : Int) (hunit : c * c + s * s = d * d) :
+  have denom := 2 * (d - c);
+  have px := (d - c) * tx - s * ty;
+  have py := s * tx + (d - c) * ty;
+  c * px - s * py + d * denom * tx = d * px ∧ s * px + c * py + d * denom * ty = d * py
+'ConvexAperiodic3D.continuous_slide_screw_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexAperiodic3D.scd_matrix_certificates :
+  ConvexAperiodic3D.mmul ConvexAperiodic3D.Rz5 ConvexAperiodic3D.Rzm5 = ConvexAperiodic3D.I25 ∧
+    ConvexAperiodic3D.mdet ConvexAperiodic3D.Rz5 = 125 ∧
+      ConvexAperiodic3D.mmul ConvexAperiodic3D.Scomb5 ConvexAperiodic3D.Scomb5 = ConvexAperiodic3D.I25 ∧
+        ConvexAperiodic3D.mdet ConvexAperiodic3D.Scomb5 = -125 ∧
+          ConvexAperiodic3D.mmul ConvexAperiodic3D.Scomb5 ConvexAperiodic3D.Rz5 =
+              ConvexAperiodic3D.mmul ConvexAperiodic3D.Rzm5 ConvexAperiodic3D.Scomb5 ∧
+            ConvexAperiodic3D.mtrace
+                (ConvexAperiodic3D.mmul (ConvexAperiodic3D.mmul ConvexAperiodic3D.Rx5 ConvexAperiodic3D.Rz5)
+                  (ConvexAperiodic3D.mmul ConvexAperiodic3D.Rxm5 ConvexAperiodic3D.Rzm5)) =
+              1491
+'ConvexAperiodic3D.scd_matrix_certificates' does not depend on any axioms
+ConvexAperiodic3D.scd_exact_planarity_and_volume :
+  ConvexAperiodic3D.det3 (ConvexAperiodic3D.vsub (ConvexAperiodic3D.scdV 1) (ConvexAperiodic3D.scdV 0))
+        (ConvexAperiodic3D.vsub (ConvexAperiodic3D.scdV 5) (ConvexAperiodic3D.scdV 0))
+        (ConvexAperiodic3D.vsub (ConvexAperiodic3D.scdV 4) (ConvexAperiodic3D.scdV 0)) =
+      0 ∧
+    ConvexAperiodic3D.det3 (ConvexAperiodic3D.vsub (ConvexAperiodic3D.scdV 3) (ConvexAperiodic3D.scdV 2))
+          (ConvexAperiodic3D.vsub (ConvexAperiodic3D.scdV 5) (ConvexAperiodic3D.scdV 2))
+          (ConvexAperiodic3D.vsub (ConvexAperiodic3D.scdV 4) (ConvexAperiodic3D.scdV 2)) =
+        0 ∧
+      ConvexAperiodic3D.det3 (ConvexAperiodic3D.vsub (ConvexAperiodic3D.scdV 6) (ConvexAperiodic3D.scdV 0))
+            (ConvexAperiodic3D.vsub (ConvexAperiodic3D.scdV 7) (ConvexAperiodic3D.scdV 0))
+            (ConvexAperiodic3D.vsub (ConvexAperiodic3D.scdV 2) (ConvexAperiodic3D.scdV 0)) =
+          0 ∧
+        ConvexAperiodic3D.det3 (ConvexAperiodic3D.vsub (ConvexAperiodic3D.scdV 3) (ConvexAperiodic3D.scdV 1))
+              (ConvexAperiodic3D.vsub (ConvexAperiodic3D.scdV 7) (ConvexAperiodic3D.scdV 1))
+              (ConvexAperiodic3D.vsub (ConvexAperiodic3D.scdV 6) (ConvexAperiodic3D.scdV 1)) =
+            0 ∧
+          ConvexAperiodic3D.polySignedVol6 ConvexAperiodic3D.scdV ConvexAperiodic3D.scdTris = 300000
+'ConvexAperiodic3D.scd_exact_planarity_and_volume' depends on axioms: [propext]
+ConvexAperiodic3D.skew_waist_planar_volume_and_dihedral_split :
+  ConvexAperiodic3D.det3 (ConvexAperiodic3D.vsub (ConvexAperiodic3D.skewV 1) (ConvexAperiodic3D.skewV 0))
+        (ConvexAperiodic3D.vsub (ConvexAperiodic3D.skewV 5) (ConvexAperiodic3D.skewV 0))
+        (ConvexAperiodic3D.vsub (ConvexAperiodic3D.skewV 4) (ConvexAperiodic3D.skewV 0)) =
+      0 ∧
+    ConvexAperiodic3D.det3 (ConvexAperiodic3D.vsub (ConvexAperiodic3D.skewV 3) (ConvexAperiodic3D.skewV 2))
+          (ConvexAperiodic3D.vsub (ConvexAperiodic3D.skewV 5) (ConvexAperiodic3D.skewV 2))
+          (ConvexAperiodic3D.vsub (ConvexAperiodic3D.skewV 4) (ConvexAperiodic3D.skewV 2)) =
+        0 ∧
+      ConvexAperiodic3D.det3 (ConvexAperiodic3D.vsub (ConvexAperiodic3D.skewV 6) (ConvexAperiodic3D.skewV 0))
+            (ConvexAperiodic3D.vsub (ConvexAperiodic3D.skewV 7) (ConvexAperiodic3D.skewV 0))
+            (ConvexAperiodic3D.vsub (ConvexAperiodic3D.skewV 3) (ConvexAperiodic3D.skewV 0)) =
+          0 ∧
+        ConvexAperiodic3D.det3 (ConvexAperiodic3D.vsub (ConvexAperiodic3D.skewV 2) (ConvexAperiodic3D.skewV 1))
+              (ConvexAperiodic3D.vsub (ConvexAperiodic3D.skewV 7) (ConvexAperiodic3D.skewV 1))
+              (ConvexAperiodic3D.vsub (ConvexAperiodic3D.skewV 6) (ConvexAperiodic3D.skewV 1)) =
+            0 ∧
+          ConvexAperiodic3D.polySignedVol6 ConvexAperiodic3D.skewV ConvexAperiodic3D.skewTris = 2960 ∧
+            have nQ1 :=
+              ConvexAperiodic3D.vcross (ConvexAperiodic3D.vsub (ConvexAperiodic3D.skewV 5) (ConvexAperiodic3D.skewV 1))
+                (ConvexAperiodic3D.vsub (ConvexAperiodic3D.skewV 4) (ConvexAperiodic3D.skewV 1));
+            have nQ2 :=
+              ConvexAperiodic3D.vcross (ConvexAperiodic3D.vsub (ConvexAperiodic3D.skewV 2) (ConvexAperiodic3D.skewV 5))
+                (ConvexAperiodic3D.vsub (ConvexAperiodic3D.skewV 3) (ConvexAperiodic3D.skewV 5));
+            have nE :=
+              ConvexAperiodic3D.vcross (ConvexAperiodic3D.vsub (ConvexAperiodic3D.skewV 0) (ConvexAperiodic3D.skewV 3))
+                (ConvexAperiodic3D.vsub (ConvexAperiodic3D.skewV 4) (ConvexAperiodic3D.skewV 3));
+            ConvexAperiodic3D.vdot nQ1 nE = -576 ∧ ConvexAperiodic3D.vdot nQ2 nE = 384
+'ConvexAperiodic3D.skew_waist_planar_volume_and_dihedral_split' depends on axioms: [propext]
+ConvexAperiodic3D.convex_dissections_and_concave_seam :
+  ConvexAperiodic3D.polySignedVol6 ConvexAperiodic3D.w6V ConvexAperiodic3D.w6Tris = 7 ∧
+    ConvexAperiodic3D.polySignedVol6 ConvexAperiodic3D.p3V ConvexAperiodic3D.p3Tris = 8 ∧
+      ConvexAperiodic3D.polySignedVol6 ConvexAperiodic3D.w6SeamV ConvexAperiodic3D.w6Tris = 5751 ∧
+        ConvexAperiodic3D.det3 (ConvexAperiodic3D.vsub (ConvexAperiodic3D.w6SeamV 2) (ConvexAperiodic3D.w6SeamV 1))
+              (ConvexAperiodic3D.vsub (ConvexAperiodic3D.w6SeamV 5) (ConvexAperiodic3D.w6SeamV 1))
+              (ConvexAperiodic3D.vsub (ConvexAperiodic3D.w6SeamV 4) (ConvexAperiodic3D.w6SeamV 1)) =
+            0 ∧
+          ConvexAperiodic3D.det3 (ConvexAperiodic3D.vsub (ConvexAperiodic3D.w6SeamV 3) (ConvexAperiodic3D.w6SeamV 0))
+                (ConvexAperiodic3D.vsub (ConvexAperiodic3D.w6SeamV 5) (ConvexAperiodic3D.w6SeamV 0))
+                (ConvexAperiodic3D.vsub (ConvexAperiodic3D.w6SeamV 2) (ConvexAperiodic3D.w6SeamV 0)) =
+              0 ∧
+            ConvexAperiodic3D.det3 (ConvexAperiodic3D.vsub (ConvexAperiodic3D.w6SeamV 1) (ConvexAperiodic3D.w6SeamV 0))
+                  (ConvexAperiodic3D.vsub (ConvexAperiodic3D.w6SeamV 4) (ConvexAperiodic3D.w6SeamV 0))
+                  (ConvexAperiodic3D.vsub (ConvexAperiodic3D.w6SeamV 3) (ConvexAperiodic3D.w6SeamV 0)) =
+                0 ∧
+              (∀ (i : Fin 6),
+                  match ConvexAperiodic3D.w6SeamV i with
+                  | (x, y, z) => z ≤ 9 ∧ x ≤ 18 ∧ y - x ≤ 0 ∧ z - y ≤ 0 ∧ y - x - 10 * z ≤ 0) ∧
+                match (-2, 18, -2) with
+                | (rx, ry, rz) => ry - rx - 10 * rz = 40
+'ConvexAperiodic3D.convex_dissections_and_concave_seam' depends on axioms: [propext]
+ConvexAperiodic3D.flat_seam_obstruction (a b : Int) (h_match_10 : a * 1 + b * 0 = 0) (h_refl_10 : b * 1 + a * 0 = 0) :
+  a = 0 ∧ b = 0
+'ConvexAperiodic3D.flat_seam_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+FedorovLockCertificates.cube_lock_C3 :
+  FedorovLockCertificates.AutoTransInt FedorovLockCertificates.cube_verts FedorovLockCertificates.cube_dirs
+    FedorovLockCertificates.cube_fverts FedorovLockCertificates.SO3 3 [15, 19]
+'FedorovLockCertificates.cube_lock_C3' depends on axioms: [propext, Classical.choice, Quot.sound]
+FedorovLockCertificates.cube_lock_S4 :
+  FedorovLockCertificates.AutoTransInt FedorovLockCertificates.cube_verts FedorovLockCertificates.cube_dirs
+    FedorovLockCertificates.cube_fverts FedorovLockCertificates.SO3 3
+    [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+'FedorovLockCertificates.cube_lock_S4' depends on axioms: [propext, Classical.choice, Quot.sound]
+FedorovLockCertificates.hex_lock_C3 :
+  FedorovLockCertificates.AutoTransZS3 FedorovLockCertificates.hex_verts FedorovLockCertificates.hex_dirs
+    FedorovLockCertificates.hex_fverts FedorovLockCertificates.D6_2 0 [2, 4]
+'FedorovLockCertificates.hex_lock_C3' depends on axioms: [propext, Classical.choice, Quot.sound]
+FedorovLockCertificates.hex_lock_D6 :
+  FedorovLockCertificates.AutoTransZS3 FedorovLockCertificates.hex_verts FedorovLockCertificates.hex_dirs
+    FedorovLockCertificates.hex_fverts FedorovLockCertificates.D6_2 0 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+'FedorovLockCertificates.hex_lock_D6' depends on axioms: [propext, Classical.choice, Quot.sound]
+FedorovLockCertificates.fcc_lock_C3 :
+  FedorovLockCertificates.AutoTransInt FedorovLockCertificates.fcc_verts FedorovLockCertificates.fcc_dirs
+    FedorovLockCertificates.fcc_fverts FedorovLockCertificates.SO3 3 [15, 19]
+'FedorovLockCertificates.fcc_lock_C3' depends on axioms: [propext, Classical.choice, Quot.sound]
+FedorovLockCertificates.fcc_lock_S4 :
+  FedorovLockCertificates.AutoTransInt FedorovLockCertificates.fcc_verts FedorovLockCertificates.fcc_dirs
+    FedorovLockCertificates.fcc_fverts FedorovLockCertificates.SO3 3
+    [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+'FedorovLockCertificates.fcc_lock_S4' depends on axioms: [propext, Classical.choice, Quot.sound]
+FedorovLockCertificates.bct_lock_C4 :
+  FedorovLockCertificates.AutoTransInt FedorovLockCertificates.bct_verts FedorovLockCertificates.bct_dirs
+    FedorovLockCertificates.bct_fverts FedorovLockCertificates.D4 0 [1, 2, 3]
+'FedorovLockCertificates.bct_lock_C4' depends on axioms: [propext, Classical.choice, Quot.sound]
+FedorovLockCertificates.bct_lock_D4 :
+  FedorovLockCertificates.AutoTransInt FedorovLockCertificates.bct_verts FedorovLockCertificates.bct_dirs
+    FedorovLockCertificates.bct_fverts FedorovLockCertificates.D4 0 [1, 2, 3, 4, 5, 6, 7]
+'FedorovLockCertificates.bct_lock_D4' depends on axioms: [propext, Classical.choice, Quot.sound]
+FedorovLockCertificates.bcc_lock_C3 :
+  FedorovLockCertificates.AutoTransInt FedorovLockCertificates.bcc_verts FedorovLockCertificates.bcc_dirs
+    FedorovLockCertificates.bcc_fverts FedorovLockCertificates.SO3 3 [15, 19]
+'FedorovLockCertificates.bcc_lock_C3' depends on axioms: [propext, Classical.choice, Quot.sound]
+FedorovLockCertificates.bcc_lock_S4 :
+  FedorovLockCertificates.AutoTransInt FedorovLockCertificates.bcc_verts FedorovLockCertificates.bcc_dirs
+    FedorovLockCertificates.bcc_fverts FedorovLockCertificates.SO3 3
+    [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+'FedorovLockCertificates.bcc_lock_S4' depends on axioms: [propext, Classical.choice, Quot.sound]
+FedorovLockCertificates.universal_five_parallelohedra_subgroup_lock : True
+'FedorovLockCertificates.universal_five_parallelohedra_subgroup_lock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

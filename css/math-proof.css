@@ -187,9 +187,10 @@ button.arrow:active:enabled, #step:active, .window-control:active { box-shadow: 
 .paper-page canvas { width: 100%; height: 100%; display: block; }
 #reader-message:empty { display: none; }
 #reader-message { position: absolute; inset: auto 0 0; padding: 4px 10px; background: #fbfaf3; font-size: 12px; }
-footer { gap: 14px; justify-content: end; align-items: center; min-height: 26px; padding: 3px 10px; }
+footer { gap: 6px 14px; flex-wrap: wrap; justify-content: end; align-items: center; min-height: 26px; padding: 3px 10px; }
 footer a { flex: none; }
-#file-status { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-right: 1px solid #c7c5b2; padding-right: 12px; color: #434839; }
+footer a[aria-current="page"] { color: inherit; font-weight: bold; text-decoration: none; }
+#file-status { flex: 1 1 180px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-right: 1px solid #c7c5b2; padding-right: 12px; color: #434839; }
 #activation { margin: 0; background: #fff; border: 1px solid #a5a393; padding: 10px; display: flex; gap: 12px; align-items: center; box-shadow: 1px 1px white; }
 #activation legend { color: #0046ad; font-size: 13px; font-weight: bold; padding: 0 4px; }
 #grid { width: 84px; height: 84px; image-rendering: pixelated; background: #b7b6aa; border: 1px solid #666c67; }

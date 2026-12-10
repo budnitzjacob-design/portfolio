@@ -782,7 +782,7 @@ footer {
   background: var(--face);
 }
 #file-status {
-  flex: 1 1 240px;
+  flex: 1 1 180px;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -792,6 +792,7 @@ footer {
   color: #434839;
 }
 footer a { flex: none; }
+footer a[aria-current="page"] { color: inherit; font-weight: bold; text-decoration: none; }
 
 /* Custom archive cursor support */
 @media (any-pointer: fine) {

@@ -175,15 +175,13 @@ def build(source, archive, publication_dates=None):
     path = '/mathematics/daily-progress/' if daily else '/mathematics'
     directory, group_count = directory_html(entries, publication_dates)
     summary = f'{len(entries)} titles in {group_count} {group_label}s'
-    view_link = ('<a href="/mathematics">By subfield</a>' if daily else
-                 '<a href="/mathematics/daily-progress/">Daily Progress</a>')
-    selected_link = '<a href="/mathematics/selected/">Selected Results</a>'
     footer, replaced = re.subn(r'<span[^>]*id="file-status"[^>]*></span>',
-                              f'<div class="directory-footer-status">'
-                              f'<span id="file-status" role="status">{summary}</span>'
-                              f'{selected_link}{view_link}</div>', footer, count=1)
+                              f'<span id="file-status" role="status">{summary}</span>',
+                              footer, count=1)
     if not replaced:
         raise SystemExit('the footer of the source page has no #file-status span')
+    current_href = '/mathematics/daily-progress/' if daily else '/mathematics'
+    footer = footer.replace(f'<a href="{current_href}">', f'<a aria-current="page" href="{current_href}">', 1)
     stylesheet = re.search(r'<link href="css/math-proof\.css[^"]*" rel="stylesheet"/>', source).group(0)
     cursor = re.search(r'<script defer="" src="math-proof-cursor\.js[^"]*"></script>', source).group(0)
     titlebar = titlebar.replace('<a class="directory-control" href="/mathematics">Directory</a>',
@@ -192,7 +190,7 @@ def build(source, archive, publication_dates=None):
         titlebar = titlebar.replace('Proof Archive</h1>', 'Daily Progress</h1>')
     head = (f'<link href="https://jacobbudnitz.com{path}" rel="canonical"/>'
             '<link href="images/favicon.ico" rel="icon"/>\n'
-            f'{stylesheet}\n<link href="css/math-directory.css?v=daily-progress-3" rel="stylesheet"/>')
+            f'{stylesheet}\n<link href="css/math-directory.css?v=daily-progress-4" rel="stylesheet"/>')
     scripts = f'<script defer="" src="math-directory.js?v=daily-progress"></script>\n{cursor}'
     counts = {key: sum(entry[key] for entry in entries) for key in ('priority', 'novel', 'lean')}
     page = PAGE.format(head=head, titlebar=titlebar, footer=footer, directory=directory,

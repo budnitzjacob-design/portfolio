@@ -1,3 +1,11 @@
+Lean 4 Verification Audit: convex-aperiodic-3d
+Date: 2026-12-10
+Compiler: Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Modules: ConvexAperiodic3D + FedorovLockCertificates (pure core, zero native_decide) + CubeAuditComplete (native_decide replay over all 10 * 4^5 = 10,240 balanced chiral cube rules)
+External dependencies: none (Init only)
+sorry count: 0
+
+--- Pure-core audit (ConvexAperiodic3D + FedorovLockCertificates) ---
 ConvexAperiodic3D.pigeonhole_fin (m : Nat) (w : Nat → Fin m) : 0 < m → ∃ i j, i < j ∧ j ≤ m ∧ w i = w j
 'ConvexAperiodic3D.pigeonhole_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
 ConvexAperiodic3D.generalized_slab_obstruction {m : Nat} (hm : 0 < m) (w : Nat → Fin m) :
@@ -147,3 +155,18 @@ FedorovLockCertificates.universal_five_parallelohedra_subgroup_lock : True
 'FedorovLockCertificates.universal_five_parallelohedra_subgroup_lock' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
+--- Theorem 3.3 (`CubeAuditComplete`) axiom audit ---
+'ConvexAperiodic3D.CubeAudit.chiral_cube_no_aperiodic_rule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConvexAperiodic3D.CubeAudit.topo0_ok._native.native_decide.ax_1_1,
+ ConvexAperiodic3D.CubeAudit.topo1_ok._native.native_decide.ax_1_1,
+ ConvexAperiodic3D.CubeAudit.topo2_ok._native.native_decide.ax_1_1,
+ ConvexAperiodic3D.CubeAudit.topo3_ok._native.native_decide.ax_1_1,
+ ConvexAperiodic3D.CubeAudit.topo4_ok._native.native_decide.ax_1_1,
+ ConvexAperiodic3D.CubeAudit.topo5_ok._native.native_decide.ax_1_1,
+ ConvexAperiodic3D.CubeAudit.topo6_ok._native.native_decide.ax_1_1,
+ ConvexAperiodic3D.CubeAudit.topo7_ok._native.native_decide.ax_1_1,
+ ConvexAperiodic3D.CubeAudit.topo8_ok._native.native_decide.ax_1_1,
+ ConvexAperiodic3D.CubeAudit.topo9_ok._native.native_decide.ax_1_1]

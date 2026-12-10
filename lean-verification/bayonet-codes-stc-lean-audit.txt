@@ -1,0 +1,31 @@
+Lean 4 Verification Audit: bayonet-codes-stc
+Date: 2026-12-10
+Compiler: Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Modules: STCUniversal (pure core, zero native_decide) + STC_Z36 (7-tier soundness + 8-chunk native_decide replay over all 131,072 symmetric cuts of Z/36Z)
+External dependencies: none (Init only)
+sorry count: 0
+
+--- Output of `lake env lean -c /dev/null` axiom audit ---
+'BayonetSTC.max_clique_convolution_identity' depends on axioms: [propext, Quot.sound]
+'BayonetSTC.stc_triangle_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BayonetSTC.stc_of_periodic_profile' depends on axioms: [propext, Quot.sound]
+'BayonetSTC.stc_of_period_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BayonetSTC.stc_of_omega_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BayonetSTC.farkas_dual_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BayonetSTC.exact_mod_period_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BayonetSTC.stc_all_36_cbcs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ BayonetSTC.checkOmegaInv_ok._native.native_decide.ax_1_1,
+ BayonetSTC.checkOmegaMul_ok._native.native_decide.ax_1_1,
+ BayonetSTC.checkOmegaOrthog_ok._native.native_decide.ax_1_1,
+ BayonetSTC.checkOmegaSumZero_ok._native.native_decide.ax_1_1,
+ BayonetSTC.chunk0_ok._native.native_decide.ax_1_1,
+ BayonetSTC.chunk1_ok._native.native_decide.ax_1_1,
+ BayonetSTC.chunk2_ok._native.native_decide.ax_1_1,
+ BayonetSTC.chunk3_ok._native.native_decide.ax_1_1,
+ BayonetSTC.chunk4_ok._native.native_decide.ax_1_1,
+ BayonetSTC.chunk5_ok._native.native_decide.ax_1_1,
+ BayonetSTC.chunk6_ok._native.native_decide.ax_1_1,
+ BayonetSTC.chunk7_ok._native.native_decide.ax_1_1,
+ BayonetSTC.omegaTable36._native.native_decide.ax_1]

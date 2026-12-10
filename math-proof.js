@@ -55,8 +55,12 @@ for (const original of subjectGroups) {
 const indexFilters = {
   priority: link => Boolean(link.querySelector('.priority-badge')),
   novel: link => Boolean(link.querySelector('.novelty-star')),
-  lean: link => ['Main theorem checked', 'Exact theorem checked by Lean native replay']
-    .includes(document.getElementById(link.dataset.proofId).dataset.leanStatus),
+  lean: link => [
+    'All stated results checked',
+    'Main theorem checked',
+    'Exact theorem checked by Lean native replay',
+    'Exact infinite result checked by Lean native replay',
+  ].includes(document.getElementById(link.dataset.proofId).dataset.leanStatus),
 };
 const compactFilters = $('.compact-index .index-filters');
 for (const button of compactFilters.querySelectorAll('.index-filter')) {

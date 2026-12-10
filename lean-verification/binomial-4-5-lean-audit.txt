@@ -1,0 +1,38 @@
+'Binomial45.binom4_eq_binom5_iff_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binomial45.solutions_from_z_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binomial45.positive_solutions_from_z_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binomial45.known_solutions_valid' does not depend on any axioms
+'Binomial45.kummer_quartic_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binomial45.five_divides_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binomial45.stage2_sieve_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binomial45.final_contradiction_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Binomial45.odd_sq_sub_five : ∀ (x : Int), (2 * x - 3) ^ 2 - 5 = 4 * (x ^ 2 - 3 * x + 1)
+Binomial45.binom4_eq_binom5_iff_curve : ∀ (x y : Int),
+  Binomial45.BinomEq x y ↔
+    Binomial45.CurveEq (y - 2) (x ^ 2 - 3 * x + 1) ∧ 4 * (x ^ 2 - 3 * x + 1) + 5 = (2 * x - 3) ^ 2
+Binomial45.solutions_from_z_list : ∀ (x y : Int),
+  Binomial45.BinomEq x y →
+    y - 2 = -2 ∨ y - 2 = -1 ∨ y - 2 = 0 ∨ y - 2 = 1 ∨ y - 2 = 2 ∨ y - 2 = 3 ∨ y - 2 = 7 →
+      (x = 0 ∨ x = 1 ∨ x = 2 ∨ x = 3) ∧ (y = 0 ∨ y = 1 ∨ y = 2 ∨ y = 3 ∨ y = 4) ∨
+        x = -1 ∧ y = 5 ∨ x = 4 ∧ y = 5 ∨ x = -6 ∧ y = 9 ∨ x = 9 ∧ y = 9
+Binomial45.positive_solutions_from_z_list : ∀ (x y : Int),
+  4 ≤ x →
+    5 ≤ y →
+      Binomial45.BinomEq x y →
+        y - 2 = -2 ∨ y - 2 = -1 ∨ y - 2 = 0 ∨ y - 2 = 1 ∨ y - 2 = 2 ∨ y - 2 = 3 ∨ y - 2 = 7 →
+          x = 4 ∧ y = 5 ∨ x = 9 ∧ y = 9
+Binomial45.known_solutions_valid : Binomial45.BinomEq 4 5 ∧
+  Binomial45.BinomEq 9 9 ∧ Binomial45.BinomEq (-1) 5 ∧ Binomial45.BinomEq (-6) 9
+Binomial45.kummer_quartic_identity : ∀ (s p v0 v1 : Int),
+  2 * v0 * v1 = 5 * s ^ 4 - (15 * p + 25) * s ^ 2 + 5 * p ^ 2 + 25 * p + 20 - s * v1 ^ 2 →
+    v0 ^ 2 = -5 * p * s ^ 3 + (10 * p ^ 2 + 25 * p) * s + 25 + p * v1 ^ 2 →
+      Binomial45.kummerQuartic 1 s p (5 * p * s - 5 * s ^ 3 + 25 * s + v1 ^ 2) = 0
+Binomial45.five_divides_f : ∀ (z : Int), 5 ∣ z ^ 5 - 5 * z ^ 3 + 4 * z + 5
+Binomial45.stage2_sieve_soundness : ∀ (A H : Binomial45.AbGrp) (phi : Binomial45.AbHom A H) (N B M K : Nat),
+  (∀ (h : H.G), H.smul N h = H.zero) →
+    M * K = N →
+      (∃ q, B = q * M) →
+        ∀ (W : A.G → Prop) (S : H.G → Prop),
+          (∀ (w : A.G), W w → ∀ (P : H.G), S P → H.smul K P = H.smul K (phi.f w) → P = phi.f w) →
+            ∀ (w l' : A.G), W w → S (phi.f (A.add w (A.smul B l'))) → phi.f (A.smul B l') = H.zero
+Binomial45.final_contradiction_ineq : (398 * 10 ^ 305 - 2) ^ 2 - 6 > 10 ^ 518

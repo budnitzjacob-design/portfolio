@@ -305,6 +305,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   overflow: hidden;
   box-shadow: 0 1px 2px #263c7c55;
 }
+.xp-task-box:not([open]) {
+  border-radius: 4px;
+}
 
 .xp-task-box > summary {
   display: flex;
@@ -322,6 +325,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   border-bottom: 0;
   border-radius: 4px 4px 0 0;
   user-select: none;
+}
+.xp-task-box:not([open]) > summary {
+  border-radius: 4px;
+  border-bottom: 1px solid #ffffff;
 }
 .xp-task-box > summary::-webkit-details-marker { display: none; }
 .xp-task-box > summary:hover { color: var(--xp-task-hover); }
@@ -351,6 +358,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   background: linear-gradient(90deg, #215dc6 0%, #2a6de0 75%, #4a88ee 100%);
   border-color: #6b9ef5;
   text-shadow: 1px 1px #143f91;
+}
+.xp-task-box--primary:not([open]) > summary {
+  border-bottom-color: #6b9ef5;
 }
 .xp-task-box--primary > summary:hover { color: #e2eeff; }
 .xp-task-box--primary > summary::after {
@@ -595,10 +605,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .xp-tag-lean {
   color: #1e6b34;
   font-weight: bold;
+  text-decoration: none;
 }
 .xp-tag-kill {
   color: #9c1f1a;
   font-weight: bold;
+  text-decoration: none;
+}
+a.xp-tag-lean:hover,
+a.xp-tag-kill:hover {
+  text-decoration: underline;
 }
 
 .xp-item-summary {

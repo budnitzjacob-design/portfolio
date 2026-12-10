@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://jacobbudnitz.com/mathematics/selected/"/>
 <meta property="og:type" content="website"/>
 <link rel="icon" href="/images/favicon.ico"/>
-<link rel="stylesheet" href="/css/math-selected.css?v=selected-2"/>
+<link rel="stylesheet" href="/css/math-selected.css?v=selected-3"/>
 </head>
 <body>
 <main class="desktop" id="desktop">
@@ -51,8 +51,8 @@
           <span>All 155 Proofs</span>
         </a>
         <span aria-hidden="true" class="toolbar-sep"></span>
-        <button aria-pressed="true" class="xp-tool-btn" data-view="tiles" type="button">Tiles</button>
-        <button aria-pressed="false" class="xp-tool-btn" data-view="details" type="button">Details</button>
+        <button aria-pressed="false" class="xp-tool-btn" data-view="tiles" type="button">Tiles</button>
+        <button aria-pressed="true" class="xp-tool-btn" data-view="details" type="button">Details</button>
         <span aria-hidden="true" class="toolbar-sep"></span>
         <button class="xp-tool-btn" id="toolbar-reset" hidden type="button">Reset filters</button>
         <form class="xp-search-wrap" id="search-form" role="search" onsubmit="return false">
@@ -65,7 +65,7 @@
         <span class="xp-address-label">Address</span>
         <div class="xp-address-box" aria-live="polite">
           <span aria-hidden="true" class="pixel folder-icon"></span>
-          <span class="xp-address-path" id="address-path">C:\Mathematics\Selected\All Selected</span>
+          <span class="xp-address-path" id="address-path">C:\Mathematics\Selected\Flagship</span>
         </div>
       </div>
     </div>
@@ -75,13 +75,13 @@
         <details class="xp-task-box xp-task-box--primary" open>
           <summary>Selected Views</summary>
           <div class="xp-task-body" id="view-nav" role="navigation" aria-label="Selected views">
-            <button aria-current="true" class="xp-task-item" data-tab="all" type="button">
-              <span aria-hidden="true" class="xp-task-bullet">▸</span>
+            <button aria-current="false" class="xp-task-item" data-tab="all" type="button">
+              <span aria-hidden="true" class="xp-task-bullet"></span>
               <span>All Selected</span>
               <span class="task-count" data-count-for="all"></span>
             </button>
-            <button aria-current="false" class="xp-task-item" data-tab="flagship" type="button">
-              <span aria-hidden="true" class="xp-task-bullet"></span>
+            <button aria-current="true" class="xp-task-item" data-tab="flagship" type="button">
+              <span aria-hidden="true" class="xp-task-bullet">▸</span>
               <span>Flagship Only</span>
               <span class="task-count" data-count-for="flagship"></span>
             </button>
@@ -129,7 +129,7 @@
             </button>
             <button aria-pressed="false" class="xp-check-btn" data-filter="kill" type="button">
               <span aria-hidden="true" class="xp-check-box"></span>
-              <span>Kill count</span>
+              <span>Kill</span>
               <span class="task-count" data-filter-count="kill"></span>
             </button>
             <div class="xp-task-reset" id="sidebar-reset-wrap" hidden>
@@ -822,8 +822,8 @@
   const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 
   const state = {
-    tab: "all",
-    view: "tiles",
+    tab: "flagship",
+    view: "details",
     query: "",
     filters: { flagship: false, priority: false, lean: false, kill: false }
   };
@@ -908,7 +908,7 @@
     if (state.filters.flagship) active.push("Flagship");
     if (state.filters.priority) active.push("Priority");
     if (state.filters.lean) active.push("Lean");
-    if (state.filters.kill) active.push("Kill Count");
+    if (state.filters.kill) active.push("Kill");
     if (active.length) path += " [" + active.join(", ") + "]";
     if (state.query.trim()) path += ' — Search: "' + state.query.trim() + '"';
     addressPath.textContent = path;
@@ -925,17 +925,23 @@
     return out;
   }
 
+  function renderLeanLink(item) {
+    return '<a class="xp-tag-lean" href="/math-proof-lean.html#' + item.slug + '" title="View Lean verification coverage">Lean</a>';
+  }
+
+  function renderKillLink(item) {
+    return '<a class="xp-tag-kill" href="/kill-count.html" title="' + escapeHtml(item.kill) + ' — view Kill Count documentation">Kill</a>';
+  }
+
   function renderTile(item, terms) {
     const proofUrl = "/mathematics/" + item.slug;
     const metaParts = [escapeHtml(item.subfield)];
     if (item.flagship) metaParts.push('<span class="xp-tag-flagship">Flagship</span>');
-    if (item.lean) metaParts.push('<span class="xp-tag-lean">Lean verified</span>');
-    if (item.kill) metaParts.push('<span class="xp-tag-kill">' + escapeHtml(item.kill) + "</span>");
+    if (item.lean) metaParts.push(renderLeanLink(item));
+    if (item.kill) metaParts.push(renderKillLink(item));
 
     const links = [];
-    if (item.lean) links.push('<a href="/math-proof-lean.html#' + item.slug + '">Lean scope</a>');
     if (item.priority) links.push('<a href="/math-proof-priority.html#' + item.slug + '">Priority review</a>');
-    if (item.kill) links.push('<a href="/kill-count.html">Kill count</a>');
     if (item.companion) {
       links.push('<a href="/mathematics/' + item.companion.slug + '">' + escapeHtml(item.companion.label) + "</a>");
     }
@@ -961,8 +967,8 @@
       const proofUrl = "/mathematics/" + item.slug;
       const statusBits = [];
       if (item.flagship) statusBits.push('<span class="xp-tag-flagship">Flagship</span>');
-      if (item.lean) statusBits.push('<span class="xp-tag-lean">Lean</span>');
-      if (item.kill) statusBits.push('<span class="xp-tag-kill">' + escapeHtml(item.kill) + "</span>");
+      if (item.lean) statusBits.push(renderLeanLink(item));
+      if (item.kill) statusBits.push(renderKillLink(item));
       return (
         "<tr>" +
           '<td><div class="xp-details-titlecell">' +
@@ -997,7 +1003,6 @@
     const visible = RESULTS.filter(item => matches(item, terms));
 
     const hasFilters =
-      state.tab !== "all" ||
       terms.length > 0 ||
       Object.values(state.filters).some(Boolean);
     toolbarReset.hidden = !hasFilters;
@@ -1009,7 +1014,7 @@
       container.innerHTML =
         '<div class="xp-empty">No selected proofs match the current filter.' +
         '<button id="empty-reset" type="button">Show all selected</button></div>';
-      document.getElementById("empty-reset").addEventListener("click", resetAll);
+      document.getElementById("empty-reset").addEventListener("click", () => resetAll("all"));
       statusEl.textContent = "0 of " + RESULTS.length + " objects";
       return;
     }
@@ -1043,16 +1048,18 @@
       shownPriority + " likely priority · " + shownLean + " Lean verified";
   }
 
-  function resetAll() {
-    state.tab = "all";
+  function resetAll(targetTab) {
+    if (typeof targetTab === "string") {
+      state.tab = targetTab;
+      navButtons.forEach(btn => {
+        const active = btn.dataset.tab === targetTab;
+        btn.setAttribute("aria-current", active ? "true" : "false");
+        btn.querySelector(".xp-task-bullet").textContent = active ? "▸" : "";
+      });
+    }
     state.query = "";
     state.filters = { flagship: false, priority: false, lean: false, kill: false };
     searchInput.value = "";
-    navButtons.forEach(btn => {
-      const active = btn.dataset.tab === "all";
-      btn.setAttribute("aria-current", active ? "true" : "false");
-      btn.querySelector(".xp-task-bullet").textContent = active ? "▸" : "";
-    });
     filterButtons.forEach(btn => btn.setAttribute("aria-pressed", "false"));
     render();
   }

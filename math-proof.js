@@ -1,6 +1,13 @@
 const $ = selector => document.querySelector(selector);
 const menu = $('.select-menu');
 const choices = [...menu.querySelectorAll('a')];
+const choiceById = new Map();
+for (const link of choices) {
+  const id = link.getAttribute('href').replace(/^#/, '');
+  link.dataset.proofId = id;
+  link.href = `/mathematics/${id}`;
+  choiceById.set(id, link);
+}
 const defaultChoice = menu.querySelector('a[data-default-proof]') ?? choices[0];
 const reader = $('#reader');
 const pages = $('#pages');
@@ -49,7 +56,7 @@ const indexFilters = {
   priority: link => Boolean(link.querySelector('.priority-badge')),
   novel: link => Boolean(link.querySelector('.novelty-star')),
   lean: link => ['Main theorem checked', 'Exact theorem checked by Lean native replay']
-    .includes($(link.hash).dataset.leanStatus),
+    .includes(document.getElementById(link.dataset.proofId).dataset.leanStatus),
 };
 const compactFilters = $('.compact-index .index-filters');
 for (const button of compactFilters.querySelectorAll('.index-filter')) {
@@ -90,12 +97,12 @@ for (const button of document.querySelectorAll('.index-filter')) button.addEvent
   setIndexFilter(button.dataset.filter);
   const selected = menu.querySelector('a[aria-current]') ?? defaultChoice;
   const firstMatch = choices.find(link => !link.hidden);
-  if (selected.hidden && firstMatch) location.hash = firstMatch.hash;
+  if (selected.hidden && firstMatch) navigateToProof(firstMatch.dataset.proofId);
 });
 let record, loader, pdf, pageNumber = 1, generation = 0, drawing = 0, resizeTimer, frameWidth = 0, frameHeight = 0;
 const fitLabels = {'fit-page': 'Fit page', 'fit-width': 'Fit width'};
 let zoomMode = 'fit-page', zoomTimer;
-const pdfModule = () => import('./vendor/pdfjs-5.4.624/pdf.js');
+const pdfModule = () => import('/vendor/pdfjs-5.4.624/pdf.js');
 
 function pageControls() {
   previous.disabled = !pdf || pageNumber === 1;
@@ -118,10 +125,11 @@ function normalizeTitle(text) {
   return text.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 const manuscriptTitles = choices.flatMap(link => {
-  const entry = $(link.hash);
+  const id = link.dataset.proofId;
+  const entry = document.getElementById(id);
   if (!entry.dataset.pdf) return [];
   const title = link.querySelector('.proof-title').firstChild.textContent.trim();
-  return [{hash: link.hash, title, terms: normalizeTitle(title + ' ' + (entry.dataset.title || ''))}];
+  return [{id, href: `/mathematics/${id}`, title, terms: normalizeTitle(title + ' ' + (entry.dataset.title || ''))}];
 });
 function showTitleMatches() {
   const query = normalizeTitle(searchInput.value);
@@ -133,7 +141,8 @@ function showTitleMatches() {
     if (!words.every(word => manuscript.terms.includes(word))) continue;
     const result = document.createElement('li');
     const link = document.createElement('a');
-    link.href = manuscript.hash;
+    link.href = manuscript.href;
+    link.dataset.proofId = manuscript.id;
     link.textContent = manuscript.title;
     result.append(link);
     searchMatches.append(result);
@@ -148,10 +157,13 @@ searchForm.addEventListener('submit', event => {
   if (!searchResults.hidden) searchMatches.querySelector('a')?.click();
 });
 searchMatches.addEventListener('click', event => {
-  if (!event.target.closest('a') || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest('a');
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
   searchInput.value = '';
   searchResults.hidden = true;
   searchInput.blur();
+  navigateToProof(link.dataset.proofId, {revealInIndex: true});
 });
 searchForm.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !searchResults.hidden) {
@@ -236,7 +248,7 @@ async function openFile(url) {
   try {
     const {getDocument, GlobalWorkerOptions} = await pdfModule();
     if (ticket !== generation) return;
-    GlobalWorkerOptions.workerSrc = './vendor/pdfjs-5.4.624/pdf.worker.js';
+    GlobalWorkerOptions.workerSrc = '/vendor/pdfjs-5.4.624/pdf.worker.js';
     loader = getDocument({url, isEvalSupported: false});
     const loaded = await loader.promise;
     if (ticket !== generation) return;
@@ -246,37 +258,66 @@ async function openFile(url) {
     if (ticket === generation) message.textContent = 'This manuscript could not be displayed. Download the PDF to read it.';
   }
 }
-function selectProof(revealInIndex = false) {
-  const hash = location.hash === '#in-progress' ? '#dissonant-canon' : location.hash;
-  const selected = choices.find(link => link.hash === hash) ?? defaultChoice;
+function proofIdFromLocation() {
+  const match = location.pathname.match(/^\/mathematics\/([^/]+)\/?$/);
+  if (match && match[1] !== 'daily-progress') {
+    const id = decodeURIComponent(match[1]);
+    if (choiceById.has(id)) return id;
+  }
+  const rawHash = location.hash === '#in-progress' ? 'dissonant-canon' : location.hash.replace(/^#/, '');
+  if (rawHash && choiceById.has(rawHash)) return rawHash;
+  return defaultChoice.dataset.proofId;
+}
+function updateRouteMetadata(id, title) {
+  document.title = `${title} — Mathematics — Jacob Budnitz`;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical && canonical.href) {
+    canonical.href = new URL(`/mathematics/${id}`, canonical.href).href;
+  }
+}
+function navigateToProof(id, {replace = false, revealInIndex = false} = {}) {
+  const selected = choiceById.get(id) ?? defaultChoice;
+  const targetId = selected.dataset.proofId;
+  const targetPath = `/mathematics/${targetId}`;
+  if (location.protocol !== 'file:' && (location.pathname !== targetPath || location.hash)) {
+    history[replace ? 'replaceState' : 'pushState']({proofId: targetId}, '', targetPath);
+  }
+  selectProof(targetId, revealInIndex);
+}
+function selectProof(proofId = proofIdFromLocation(), revealInIndex = false) {
+  const selected = choiceById.get(proofId) ?? defaultChoice;
+  const selectedId = selected.dataset.proofId;
   if (selected.hidden) setIndexFilter(null);
   if (revealInIndex) {
     selected.closest('.subject-group').open = true;
     selected.closest('.folder-group').open = true;
   }
-  const selectedRecord = $(selected.hash);
+  const selectedRecord = document.getElementById(selectedId);
   if (selectedRecord === record) return;
   requestAnimationFrame(() => window.scrollTo({top: 0, behavior: 'instant'}));
   record = selectedRecord;
-  picker.value = selected.hash;
+  picker.value = selectedId;
   for (const choice of choices) {
     const active = choice === selected;
-    $(choice.hash).hidden = !active;
+    document.getElementById(choice.dataset.proofId).hidden = !active;
     if (active) choice.setAttribute('aria-current', 'location');
     else choice.removeAttribute('aria-current');
   }
+  const displayTitle = record.dataset.title || record.querySelector('h2').textContent;
   $('#file-status').hidden = false;
-  $('#file-status').textContent = record.dataset.title || record.querySelector('h2').textContent;
-  $('#activation').hidden = selected.hash !== '#proof-4';
-  $('#endpoint-visual').hidden = selected.hash !== '#proof-3';
+  $('#file-status').textContent = displayTitle;
+  updateRouteMetadata(selectedId, displayTitle);
+  $('#activation').hidden = selectedId !== 'proof-4';
+  $('#endpoint-visual').hidden = selectedId !== 'proof-3';
   for (const visual of document.querySelectorAll('.proof-visual')) {
     visual.hidden = visual.dataset.proof !== record.id;
   }
   round = 0;
   if (!$('#activation').hidden) drawGrid();
+  const baseOrigin = location.protocol === 'file:' ? location.href : location.origin + '/';
   const source = $('#word-source');
   source.hidden = !record.dataset.source;
-  if (record.dataset.source) source.href = record.dataset.source;
+  if (record.dataset.source) source.href = new URL(record.dataset.source, baseOrigin).href;
   else source.removeAttribute('href');
   const paper = record.dataset.pdf;
   readerFiles.hidden = !paper;
@@ -286,7 +327,7 @@ function selectProof(revealInIndex = false) {
   if (paper && readerFiles.parentElement !== readerTools) readerTools.append(readerFiles);
   if (!paper) reader.before(readerFiles);
   if (paper) {
-    const versionedPaper = new URL(paper, location.href);
+    const versionedPaper = new URL(paper, baseOrigin);
     versionedPaper.searchParams.set('v', 'clear-labels');
     $('#original').href = versionedPaper.href;
     openFile(versionedPaper.href);
@@ -391,12 +432,12 @@ function rebuildPicker() {
       const badges = [...link.querySelectorAll('.proof-title [role="img"]')].map(badge => badge.textContent);
       const status = link.querySelector('.record-status')?.textContent;
       const label = [title, ...badges].join(' ');
-      group.append(new Option(status ? `${label} (${status})` : label, link.hash));
+      group.append(new Option(status ? `${label} (${status})` : label, link.dataset.proofId));
     }
     picker.append(group);
   }
   const selected = menu.querySelector('a[aria-current]:not([hidden])');
-  if (selected) picker.value = selected.hash;
+  if (selected) picker.value = selected.dataset.proofId;
 }
 rebuildPicker();
 $('.compact-index').hidden = false;
@@ -408,7 +449,7 @@ function placeManuscriptSearch() {
 }
 compactLayout.addEventListener('change', placeManuscriptSearch);
 placeManuscriptSearch();
-picker.addEventListener('change', () => { location.hash = picker.value; });
+picker.addEventListener('change', () => { navigateToProof(picker.value, {revealInIndex: true}); });
 const times = ['3010103', '212x212', '10x0x01', '0x010x0', '10x0x01', '212x212', '3010103'];
 let round = 0;
 function drawGrid() {
@@ -487,6 +528,21 @@ visualDialog.addEventListener('close', () => {
   visualHome = undefined;
   expand?.focus();
 });
-window.addEventListener('hashchange', () => selectProof(true));
+menu.addEventListener('click', event => {
+  const link = event.target.closest('a[data-proof-id]');
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  navigateToProof(link.dataset.proofId);
+});
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const id = link.getAttribute('href').slice(1);
+  if (!choiceById.has(id)) return;
+  event.preventDefault();
+  navigateToProof(id, {revealInIndex: true});
+});
+window.addEventListener('popstate', () => selectProof(proofIdFromLocation(), true));
+window.addEventListener('hashchange', () => navigateToProof(proofIdFromLocation(), {replace: true, revealInIndex: true}));
 if (matchMedia('(min-width: 1500px)').matches) setZoom('118', false);
-selectProof();
+navigateToProof(proofIdFromLocation(), {replace: true, revealInIndex: true});

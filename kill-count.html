@@ -458,7 +458,7 @@
    group   priority for likely priority on the refutation, novel for an
            assessed novel contribution without likely priority on the refutation
 ------------------------------------------------------------------- */
-const ARCHIVE_URL = "math-proof.html";
+const ARCHIVE_URL = "/mathematics/";
 
 const SECTIONS = [
   { id: "priority", label: "LIKELY PRIORITY" },
@@ -600,7 +600,7 @@ const KILLS = [
       } else {
         k.links.forEach((l, i) => {
           const a = el("a", "proof");
-          a.href = l.href || ARCHIVE_URL + "#" + l.slug;
+          a.href = l.href || ARCHIVE_URL + l.slug;
           a.textContent = l.label ? l.label + " >" : (k.links.length > 1 ? "PROOF " + (i + 1) + " >" : "PROOF >");
           a.setAttribute("aria-label", (l.label || "Proof" + (k.links.length > 1 ? " " + (i + 1) : "")) + ": " + k.who + ", " + k.claim);
           if (l.href) { a.target = "_blank"; a.rel = "noopener"; }

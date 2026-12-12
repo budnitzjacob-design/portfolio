@@ -1,0 +1,70 @@
+The exact spectral gap of random transpositions on Dyck paths
+Lean 4.36.0 / Mathlib 4.36.0
+Lean 4.36.0 checks Theorem 1 for every n ≥ 2, including the Dyck prefix condition, the unit-weight exchange Laplacian, the sharp inequality and a nonconstant equality case. The discrete-time formula follows in the text by scaling.
+
+3bb37e963a23ede497b908f54526aa4ac2ed40671d68a5f998c9aecf06b159d1  paper.tex
+be81142ed7d2f1ae3e4ea7f00342f9f921195ece35b22d41838a9d9a2fffcb81  verify.py
+b5438727223ea2426baaf6792ea811706ff2fcae96925d37244779c92cbecf45  Solved/NajmiasTetaliDyckSpectralGap.lean
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+04b13948accb37e7c334ac7b9e4e8dc2a69174d53e2485e2329ab9413c5fc448  lakefile.toml
+9679d2228944e3bfc1549ecc1b385f67f7cf76ac7024283d671c1ca9ca32998d  lake-manifest.json
+255d362a974a8770a9772f0dcef824cc6acdcf3a6e58d0502c7369232168ba2d  Solved.lean
+16b0d1c1d9451db53da017d037aa9f983740f6f8b05712f8be9ec1e830093c6e  Check.lean
+d1b59416dede8aef885e73cf6a0a2771e50f7b193731c72624546c1b198a2d63  README.md
+0fa90b89b4a53bb6f49d03e890baab84ae0337866bf9b4bbd1c3a095f13eb5ca  audit.txt
+bc2c77a8812b8ff79c2d52b7776f5049daf32fa38a4d9de567aa304e41f641da  manuscripts/dyck-transpositions.pdf
+cc2ce8fcc2690b562dd1d918e222e6a143a6cb0c9b8e1aab42973396c5fc7efc  manuscripts/sources/dyck-transpositions-verification.zip
+
+theorem Solved.NajmiasTetaliDyckSpectralGap.main_theorem : ∀ (n : ℕ),
+  2 ≤ n → Solved.NajmiasTetaliDyckSpectralGap.HasGap n ↑n :=
+fun n hn =>
+  id
+    (Eq.mpr
+      (id
+        (congr
+          (congrArg And
+            (forall_congr fun f =>
+              congr (congrArg LE.le (congrArg (HMul.hMul ↑n) (Solved.NajmiasTetaliDyckSpectralGap.centered_eq n f)))
+                (Solved.NajmiasTetaliDyckSpectralGap.dirichlet_eq n f)))
+          (congrArg Exists
+            (funext fun f =>
+              congr (congrArg And (congrArg (LT.lt 0) (Solved.NajmiasTetaliDyckSpectralGap.centered_eq n f)))
+                (congr (congrArg Eq (Solved.NajmiasTetaliDyckSpectralGap.dirichlet_eq n f))
+                  (congrArg (HMul.hMul ↑n) (Solved.NajmiasTetaliDyckSpectralGap.centered_eq n f)))))))
+      ⟨fun f =>
+        have h :=
+          Solved.NajmiasTetaliDyckSpectralGap.lower n n 0 f le_rfl
+            (Or.inl
+              (Decidable.byContradiction fun a => Solved.NajmiasTetaliDyckSpectralGap.main_theorem._proof_1_1 n a));
+        Eq.mp (congrArg (fun _a => _a) (propext sub_nonneg))
+          (Eq.mp
+            (congrArg (fun _a => 0 ≤ _a)
+              (Solved.NajmiasTetaliDyckSpectralGap.F_small n n
+                (Decidable.byContradiction fun a => Solved.NajmiasTetaliDyckSpectralGap.main_theorem._proof_1_1 n a) 0
+                f))
+            h),
+        Solved.NajmiasTetaliDyckSpectralGap.sharp n hn⟩)
+'Solved.NajmiasTetaliDyckSpectralGap.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Solved.NajmiasTetaliDyckSpectralGap.HasGap : ℕ → ℝ → Prop :=
+fun n g =>
+  (∀ (f : Solved.NajmiasTetaliDyckSpectralGap.Obs),
+      g * Solved.NajmiasTetaliDyckSpectralGap.centeredNormSq n f ≤ Solved.NajmiasTetaliDyckSpectralGap.dirichlet n f) ∧
+    ∃ f,
+      0 < Solved.NajmiasTetaliDyckSpectralGap.centeredNormSq n f ∧
+        Solved.NajmiasTetaliDyckSpectralGap.dirichlet n f = g * Solved.NajmiasTetaliDyckSpectralGap.centeredNormSq n f
+def Solved.NajmiasTetaliDyckSpectralGap.laplacian : ℕ →
+  Solved.NajmiasTetaliDyckSpectralGap.Obs → Solved.NajmiasTetaliDyckSpectralGap.Word → ℝ :=
+fun n f w =>
+  ∑ z ∈ Solved.NajmiasTetaliDyckSpectralGap.paths n n,
+    if Solved.NajmiasTetaliDyckSpectralGap.exchange w z ∨ Solved.NajmiasTetaliDyckSpectralGap.exchange z w then
+      f w - f z
+    else 0
+def Solved.NajmiasTetaliDyckSpectralGap.exchange : Solved.NajmiasTetaliDyckSpectralGap.Word →
+  Solved.NajmiasTetaliDyckSpectralGap.Word → Prop :=
+fun w z => ∃ a b c, w = a ++ false :: (b ++ true :: c) ∧ z = a ++ true :: (b ++ false :: c)
+Solved.NajmiasTetaliDyckSpectralGap.mem_dyck (n : ℕ) (w : Solved.NajmiasTetaliDyckSpectralGap.Word) :
+  w ∈ Solved.NajmiasTetaliDyckSpectralGap.paths n n ↔
+    List.count false w = n ∧
+      List.count true w = n ∧
+        ∀ (v : Solved.NajmiasTetaliDyckSpectralGap.Word), v <+: w → List.count false v ≤ List.count true v
+'Solved.NajmiasTetaliDyckSpectralGap.mem_dyck' depends on axioms: [propext, Classical.choice, Quot.sound]

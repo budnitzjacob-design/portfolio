@@ -1,0 +1,59 @@
+'Conway99.srg99_spectral_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99.z3_case1_admissible_t3' depends on axioms: [propext, Quot.sound]
+'Conway99.z3_case2_admissible_t3' depends on axioms: [propext, Quot.sound]
+'Conway99.z3_triangle_orbit_congruence' depends on axioms: [propext, Quot.sound]
+'Conway99.z3_case2_t16_pigeonhole_kill' depends on axioms: [propext, Quot.sound]
+'Conway99.z3_case3_rook_kill' does not depend on any axioms
+'Conway99.z3_case1_t27_cauchy_schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99.z2_involution_unique_fixed_vertex_unions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99.z2_involution_c6_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99.s3_B1_parity_kill' depends on axioms: [propext, Quot.sound]
+'Conway99.z9_cube_not_three_cycle' depends on axioms: [propext, Quot.sound]
+'Conway99.z9_case1_unique_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99.z3xz3_burnside_filter' depends on axioms: [propext, Quot.sound]
+'Conway99.dotInt_mono_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conway99.certified_integer_ceilings' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conway99.srg99_spectral_parameters : 1 + 54 + 44 = 99 ∧
+  14 + 3 * 54 + -4 * 44 = 0 ∧ 99 * 7 / 3 = 231 ∧ 99 * 7 * 6 / 3 = 1386
+Conway99.z3_case1_admissible_t3 : ∀ (m3 mm4 t3 : Nat),
+  m3 + mm4 = 33 → ↑t3 = 4 * ↑mm4 - 3 * ↑m3 → t3 ≤ 33 → t3 = 6 ∨ t3 = 13 ∨ t3 = 20 ∨ t3 = 27
+Conway99.z3_case2_admissible_t3 : ∀ (m3 mm4 t3 : Nat),
+  m3 + mm4 = 32 → ↑t3 = 4 * ↑mm4 - 3 * ↑m3 → t3 ≤ 20 → t3 = 2 ∨ t3 = 9 ∨ t3 = 16
+Conway99.z3_triangle_orbit_congruence : (∀ (t3 : Nat),
+    t3 = 6 ∨ t3 = 13 ∨ t3 = 20 ∨ t3 = 27 → (0 + t3) % 3 = 0 → t3 = 6 ∨ t3 = 27) ∧
+  ∀ (t3 : Nat), t3 = 2 ∨ t3 = 9 ∨ t3 = 16 → (1 + t3) % 3 = 0 → t3 = 2 ∨ t3 = 16
+Conway99.z3_case2_t16_pigeonhole_kill : ∀ (t3 : Nat), t3 = 16 → ¬12 ≤ 2 * (20 - t3)
+Conway99.z3_case3_rook_kill : 10 % 3 ≠ 0
+Conway99.z3_case1_t27_cauchy_schwarz : ∀ (S ST SE k1 : Nat),
+  S + 2 * k1 = 60 →
+    6 * ST ≥ S * S → 27 * SE ≥ S * S → ↑ST + ↑SE = 29 * ↑S - 972 → (S = 54 ∨ S = 56 ∨ S = 58 ∨ S = 60) ∧ k1 ≤ 3
+Conway99.z2_involution_unique_fixed_vertex_unions : ∀ (c1 c3 c9 f2 n2 e2 m3 mm4 q2 : Nat),
+  f2 = c1 + 3 * c3 + 9 * c9 →
+    f2 % 2 = 1 →
+      f2 < 50 →
+        2 * n2 + f2 = 99 →
+          m3 + mm4 = n2 →
+            m3 ≤ 54 →
+              mm4 ≤ 44 →
+                ↑e2 = 4 * ↑mm4 - 3 * ↑m3 →
+                  e2 ≤ n2 →
+                    3 * ↑c3 + 54 * ↑c9 = ↑f2 * (↑f2 - 8) + ↑e2 →
+                      2 * q2 + (3 * c3 + 18 * c9) + e2 = 7 * f2 →
+                        e2 + q2 ≤ n2 → c1 = 1 ∧ c3 = 0 ∧ c9 = 0 ∧ f2 = 1 ∧ e2 = 7 ∧ m3 = 27 ∧ mm4 = 22
+Conway99.z2_involution_c6_lower_bound : ∀ (na nb nc t1 t2 c6 : Nat),
+  na + nb + nc = 21 →
+    t2 = nb + 2 * nc →
+      t1 + t2 = 70 → 6 * ↑t1 - 6 * ↑c6 = 20 * 3 ^ 3 + 15 * (-4) ^ 3 → ↑c6 - ↑t1 = 70 ∧ t1 ≥ 28 ∧ c6 ≥ 98
+Conway99.s3_B1_parity_kill : ∀ (k : Nat), 1 + 2 * k ≠ 6
+Conway99.z9_cube_not_three_cycle : ∀ (pi : Fin 3 → Fin 3),
+  ¬(pi (pi (pi 0)) = 1 ∧ pi (pi (pi 1)) = 2 ∧ pi (pi (pi 2)) = 0)
+Conway99.z9_case1_unique_parameters : ∀ (m3 c9 f11 g11 : Nat),
+  7 * m3 + 3 * c9 = 48 →
+    f11 + 2 * m3 = 18 →
+      g11 + 2 * (11 - m3) = 14 →
+        1 + f11 + g11 = 11 → m3 = 6 ∧ c9 = 2 ∧ f11 = 6 ∧ g11 = 4 ∧ 14 + 3 * ↑f11 - 4 * ↑g11 = 16
+Conway99.z3xz3_burnside_filter : ∀ (s : Nat), s ≤ 4 → (99 + 6 * s) % 9 = 0 → s = 0 ∨ s = 3
+Conway99.dotInt_mono_nonneg : ∀ (x u v : List Int),
+  (∀ (a : Int), a ∈ x → 0 ≤ a) → Conway99.PairwiseLe u v → Conway99.dotInt x u ≤ Conway99.dotInt x v
+Conway99.certified_integer_ceilings : ∀ (n_rook n_prism : Nat),
+  ↑n_rook * 10 ^ 9 ≤ 126001915511 → ↑n_prism * 10 ^ 9 ≤ 852925283899 → n_rook ≤ 126 ∧ n_prism ≤ 852

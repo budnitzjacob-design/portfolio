@@ -319,7 +319,7 @@ function selectProof(proofId = proofIdFromLocation(), revealInIndex = false) {
       const image = visual.querySelector('img');
       const button = visual.querySelector('button');
       if (image && button) {
-        const still = '/images/proof-visuals/dyck-transpositions.png';
+        const still = '/images/proof-visuals/dyck-transpositions.png?v=bootstrap';
         const animation = visual.querySelector('a').href;
         const show = playing => {
           image.src = playing ? animation : still;

@@ -316,11 +316,17 @@ function selectProof(proofId = proofIdFromLocation(), revealInIndex = false) {
   for (const visual of document.querySelectorAll('.proof-visual')) {
     visual.hidden = visual.dataset.proof !== record.id;
     if (visual.id === 'dyck-transpositions-visual') {
-      const film = visual.querySelector('video');
-      if (film && visual.hidden) film.pause();
-      else if (film && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        film.muted = true;
-        film.play().catch(() => {}); // Native controls remain available.
+      const image = visual.querySelector('img');
+      const button = visual.querySelector('button');
+      if (image && button) {
+        const still = '/images/proof-visuals/dyck-transpositions.png';
+        const animation = visual.querySelector('a').href;
+        const show = playing => {
+          image.src = playing ? animation : still;
+          button.textContent = playing ? 'Stop' : 'Play';
+        };
+        button.onclick = () => show(image.src !== animation);
+        show(!visual.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches);
       }
     }
   }

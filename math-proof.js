@@ -315,6 +315,14 @@ function selectProof(proofId = proofIdFromLocation(), revealInIndex = false) {
   $('#endpoint-visual').hidden = selectedId !== 'proof-3';
   for (const visual of document.querySelectorAll('.proof-visual')) {
     visual.hidden = visual.dataset.proof !== record.id;
+    if (visual.id === 'dyck-transpositions-visual') {
+      const film = visual.querySelector('video');
+      if (film && visual.hidden) film.pause();
+      else if (film && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        film.muted = true;
+        film.play().catch(() => {}); // Native controls remain available.
+      }
+    }
   }
   round = 0;
   if (!$('#activation').hidden) drawGrid();

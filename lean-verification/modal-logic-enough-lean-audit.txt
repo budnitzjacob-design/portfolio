@@ -1,0 +1,115 @@
+The modal logic of enough
+
+Lean 4.36.0 checks sound_and_complete_UMP for uniform frames on Type, finite threshold completeness, equivalence of validities, the four-world counterexample and separation of each bounded fragment from the full calculus. The adjacent-level inference is explained in prose. Other finite rule bases are outside the claim.
+
+Unzip in a clean folder with elan installed. Run
+shasum -a 256 -c SHA256SUMS
+lake build
+lake env lean Audit.lean
+tectonic modal-logic-enough.tex
+Compare types and axiom dependencies with replay.txt. The root module imports nine files. FarkasCert records weighted rows, which give a dual vector by collecting coefficients.
+
+ModalLogicEnough.fact12_refuted_at_counterModel :
+  ¬ModalLogicEnough.eval ModalLogicEnough.counterModel ⟨0, ⋯⟩ ModalLogicEnough.fact12Formula
+'ModalLogicEnough.fact12_refuted_at_counterModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.fact12_not_validThreshold : ¬ModalLogicEnough.ValidThreshold ModalLogicEnough.fact12Formula
+'ModalLogicEnough.fact12_not_validThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.fact12_not_validUMP : ¬ModalLogicEnough.ValidUMP ModalLogicEnough.fact12Formula
+'ModalLogicEnough.fact12_not_validUMP' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.soundness_threshold {φ : ModalLogicEnough.Form} (h : ModalLogicEnough.Prov φ) :
+  ModalLogicEnough.ValidThreshold φ
+'ModalLogicEnough.soundness_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.farkas_strict_nat {m : Nat} (rows : List (Fin m → Int)) :
+  (∃ x, ∀ (r : Fin m → Int), r ∈ rows → 0 < ModalLogicEnough.dotIntNat r x) ∨
+    Nonempty (ModalLogicEnough.FarkasCert rows)
+'ModalLogicEnough.farkas_strict_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.reduceDepth1 (φ : ModalLogicEnough.Form) :
+  ∃ ψ, ModalLogicEnough.isDepth1 ψ = true ∧ ModalLogicEnough.Prov (φ.iff ψ)
+'ModalLogicEnough.reduceDepth1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.sound_and_complete_threshold (φ : ModalLogicEnough.Form) :
+  ModalLogicEnough.Prov φ ↔ ModalLogicEnough.ValidThreshold φ
+'ModalLogicEnough.sound_and_complete_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.soundness_UMP {φ : ModalLogicEnough.Form} (h : ModalLogicEnough.Prov φ) : ModalLogicEnough.ValidUMP φ
+'ModalLogicEnough.soundness_UMP' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.sound_and_complete_UMP (φ : ModalLogicEnough.Form) :
+  ModalLogicEnough.Prov φ ↔ ModalLogicEnough.ValidUMP φ
+'ModalLogicEnough.sound_and_complete_UMP' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.finite_model_property (φ : ModalLogicEnough.Form) :
+  ModalLogicEnough.ValidUMP φ ↔ ModalLogicEnough.ValidThreshold φ
+'ModalLogicEnough.finite_model_property' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.magicWeight_pos (q : Nat) (w : Fin q × Fin q) : 0 < ModalLogicEnough.magicWeight q w
+'ModalLogicEnough.magicWeight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.subsetWeight_row {q : Nat} (hq : 2 ≤ q) (r0 : Fin q) :
+  (ModalLogicEnough.subsetWeight q fun w => w.fst = r0) = ↑q * ModalLogicEnough.magicC0 q
+'ModalLogicEnough.subsetWeight_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.subsetWeight_col {q : Nat} (hq : 2 ≤ q) (c0 : Fin q) :
+  (ModalLogicEnough.subsetWeight q fun w => w.snd = c0) = ↑q * ModalLogicEnough.magicC0 q
+'ModalLogicEnough.subsetWeight_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.strongly_rigid_magic_square {q : Nat} (hq : 2 ≤ q) (A : Fin q × Fin q → Prop)
+  (heq : ModalLogicEnough.subsetWeight q A = ↑q * ModalLogicEnough.magicC0 q) :
+  (∃ r, ∀ (w : Fin q × Fin q), A w ↔ w.fst = r) ∨ ∃ c, ∀ (w : Fin q × Fin q), A w ↔ w.snd = c
+'ModalLogicEnough.strongly_rigid_magic_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.magicFrame_mono {q : Nat} (hq : 2 ≤ q) : ModalLogicEnough.IsMonotone (ModalLogicEnough.magicFrame q)
+'ModalLogicEnough.magicFrame_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.soundness_ruleS_magicFrame {q : Nat} (hq : 2 ≤ q) (V : Nat → Fin q × Fin q → Prop)
+  (αs βs : List ModalLogicEnough.Form) (hlen : αs.length = βs.length) (hne : 0 < αs.length) (hltq : αs.length < q)
+  (hpt :
+    ∀ (w : Fin q × Fin q),
+      ModalLogicEnough.countTrue { frame := ModalLogicEnough.magicFrame q, val := V } w αs ≤
+        ModalLogicEnough.countTrue { frame := ModalLogicEnough.magicFrame q, val := V } w βs)
+  (hαQ :
+    ∀ (α : ModalLogicEnough.Form),
+      α ∈ αs →
+        (ModalLogicEnough.magicFrame q).Q fun w =>
+          ModalLogicEnough.eval { frame := ModalLogicEnough.magicFrame q, val := V } w α) :
+  ∃ β,
+    β ∈ βs ∧
+      (ModalLogicEnough.magicFrame q).Q fun w =>
+        ModalLogicEnough.eval { frame := ModalLogicEnough.magicFrame q, val := V } w β
+'ModalLogicEnough.soundness_ruleS_magicFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.soundness_ProvBounded_magicFrame {q : Nat} (hq : 2 ≤ q) {φ : ModalLogicEnough.Form}
+  (h : ModalLogicEnough.ProvBounded (q - 1) φ) : ModalLogicEnough.ValidOnFrame (ModalLogicEnough.magicFrame q) φ
+'ModalLogicEnough.soundness_ProvBounded_magicFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.prov_separationFormula {q : Nat} (hq : 2 ≤ q) :
+  ModalLogicEnough.Prov (ModalLogicEnough.separationFormula q)
+'ModalLogicEnough.prov_separationFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.not_valid_separationFormula {q : Nat} (hq : 2 ≤ q) :
+  ¬ModalLogicEnough.ValidOnFrame (ModalLogicEnough.magicFrame q) (ModalLogicEnough.separationFormula q)
+'ModalLogicEnough.not_valid_separationFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.strict_hierarchy (k : Nat) (hk : 1 ≤ k) :
+  ∃ φ, ModalLogicEnough.Prov φ ∧ ¬ModalLogicEnough.ProvBounded k φ
+'ModalLogicEnough.strict_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.alpha_beta_incompatible {W : Type} (M : ModalLogicEnough.UniformModel W) (w : W) :
+  ¬ModalLogicEnough.eval M w (ModalLogicEnough.α✝.and ModalLogicEnough.β✝)
+'ModalLogicEnough.alpha_beta_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.phi_psi_incompatible {W : Type} (M : ModalLogicEnough.UniformModel W) (w : W) :
+  ¬ModalLogicEnough.eval M w (ModalLogicEnough.φ✝.and ModalLogicEnough.ψ✝)
+'ModalLogicEnough.phi_psi_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalLogicEnough.soundness_ruleS_UMP {W : Type} {F : ModalLogicEnough.UniformFrame W}
+  (hmono : ModalLogicEnough.IsMonotone F) (hperm : ModalLogicEnough.IsPermInvariant F) (V : Nat → W → Prop)
+  (αs βs : List ModalLogicEnough.Form) (hlen : αs.length = βs.length) (hne : 0 < αs.length)
+  (hpt :
+    ∀ (w : W),
+      ModalLogicEnough.countTrue { frame := F, val := V } w αs ≤
+        ModalLogicEnough.countTrue { frame := F, val := V } w βs)
+  (hαQ : ∀ (α : ModalLogicEnough.Form), α ∈ αs → F.Q fun u => ModalLogicEnough.eval { frame := F, val := V } u α) :
+  ∃ β, β ∈ βs ∧ F.Q fun u => ModalLogicEnough.eval { frame := F, val := V } u β
+'ModalLogicEnough.soundness_ruleS_UMP' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+a875612e2f8f89e9209598bc2b76e44dfce8283668b58ff0e5c03d650014288b  ModalLogicEnough.lean
+a895ddb18875581cc0af179198ebbc3b0e01833d49226c58e9f70f82735a29ef  modal-logic-enough.tex
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+68222f9e8fc76344d0b94d05b36de919fbf44dde41eec33a3f53d1b07b365da6  lakefile.toml
+36735fbbc8c8bb69f0bf98f8cb5a10bf8a66702de153db61b2db76510992af88  lake-manifest.json
+f5e3b75a5df5d0ca455e6df5be533e44e4c6748ee6c8d57b52b9ab6fc41fa45a  Audit.lean
+4efd99e4ac01aa43d84bb9db74ef1b9c8d4b3f0dd78a6d09d709ece37629f62a  ModalLogicEnough/Completeness.lean
+6d0a5ee6d8f66181dd437d4131ae3ea04daef561d9b0bdb5493fb82be0ba205b  ModalLogicEnough/DepthReduction.lean
+a9f4ff0a8b444bb5d8b642e46b5dd93ff87e9b9d481d9390459657546e7b1750  ModalLogicEnough/Fact12Counterexample.lean
+c7f2161a7c65b7ed2b278ca625d8b8bd28a23655f18fa121bcaf8193a720cb6f  ModalLogicEnough/Farkas.lean
+c2d37143b57174bc520d64f990f3de3a0f6f776d39dfc915319705b37e034445  ModalLogicEnough/InfiniteSoundness.lean
+05f5b9fb11f146e3aca2aefe469c04054c937d8825f4b962c24496caa4d0c8f3  ModalLogicEnough/NonFiniteAxiom.lean
+ef619fb113492438492e23587632bf906bf761880cc493802437bdb1478a79fe  ModalLogicEnough/ProofSystem.lean
+97fbe936c77aa24f307cbd600f27f879265ed38a34bf24f5c2584522498fd791  ModalLogicEnough/PropHelpers.lean
+83a212faeea93f03aa7381d044fcde9bc8c5e810c5f3e0a275a752537513c289  ModalLogicEnough/Syntax.lean
+befd90affbfec22e607187450eaef46e017d02fa1b8242d2c0ebbff91b1034df  modal-logic-enough.pdf
+32f8cf0c1375c6322b9b82041c8abe3b2a6697e5b7696397d7b17afe0120b1ab  modal-logic-enough-verification.zip

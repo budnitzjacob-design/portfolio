@@ -1,0 +1,414 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\newcommand{\llbracket}{[\![}
+\newcommand{\rrbracket}{]\!]}
+\title{\LARGE\bfseries The modal logic of enough}
+\author{Jacob Budnitz}
+\date{December 13, 2026}
+\DeclareMathSizes{10.95}{10.95}{8}{7}
+\DeclareMathSizes{10}{10}{7}{7}
+\DeclareMathSizes{9}{9}{7}{7}
+\DeclareMathSizes{8}{8}{7}{7}
+\emergencystretch=3em
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Which formulas hold for every threshold on every finite set? We give a complete calculus. Its rules compare two lists of formulas by counting how many entries hold at each world. The same calculus characterizes uniform frames whose neighborhoods are upward closed and invariant under permutations, even on infinite domains. We give a counterexample to Fact~12 of the van Benthem--Westerst\aa hl preprint and show that bounding the list lengths weakens the calculus.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+\section{Background and problem statement}
+In generalized quantifier theory and natural-language semantics, a monadic Type~\(\langle 1 \rangle\) quantifier \(Q_M \subseteq \mathcal{P}(M)\) is \emph{upward monotone} if \(A \in Q_M\) and \(A \subseteq B \subseteq M\) imply \(B \in Q_M\), and \emph{permutation-invariant} (topic-neutral) if \(A \in Q_M \iff \pi[A] \in Q_M\) for every bijection \(\pi : M \to M\). Every upward-monotone permutation-invariant (UMP) quantifier on a finite domain \(M\) of size \(n\) is a \emph{threshold quantifier} \(Q_{n, t} = \{A \subseteq M : |A| \ge t\}\) for some \(0 \le t \le n + 1\). On infinite domains permutations preserve the sizes of both a set and its complement. The cofinite family on the natural numbers is UMP but distinguishes the whole domain from the even numbers.
+
+In \cite{vbw2021}, Johan van Benthem and Dag Westerst\aa hl bridge generalized quantifier theory with modal neighborhood semantics by viewing a quantifier \(Q\) on a set of worlds \(W\) as a \emph{uniform} neighborhood frame \((W, Q)\)---a neighborhood frame in which every world \(w \in W\) shares the same neighborhood collection \(N(w) = Q \subseteq \mathcal{P}(W)\). Evaluating \(\Box \varphi\) uniformly as \(M, w \models \Box \varphi \iff \{u \in W : M, u \models \varphi\} \in Q\) captures the modal logic of a single unary quantifier. Van Benthem and Westerst\aa hl axiomatize the base logic \(\mathsf{U}_2\) of all uniform neighborhood frames using four reductions (R1)--(R4) in their Fact~8, then focus on the modal logic of ``enough''---the logic of all UMP uniform neighborhood frames (and, on finite domains, all threshold frames).
+
+In Section~4.2 of \cite{vbw2021}, van Benthem and Westerst\aa hl observe that upward monotonicity and permutation invariance yield higher-order cross-comparisons between Boolean combinations, state a 2-by-2 redistribution principle (Fact~12 in the 2019 preprint). They assert that whenever \(\alpha\) is incompatible with \(\beta\) and \(\phi\) is incompatible with \(\psi\),
+\[
+  (\Box(\alpha \lor \beta) \land \Box(\phi \lor \psi)) \to (\Box(\alpha \lor \phi) \lor \Box(\beta \lor \psi))
+\]
+is valid for uniform monotone permutation-invariant frames. We take their subsequent question in this permutation-invariant sense.
+
+\begin{question}[Preprint, p.~15, paraphrased]
+What is the complete modal logic of ``enough''---that is, the set of modal formulas valid on all upward-monotone permutation-invariant uniform neighborhood frames (and on all finite threshold frames)?
+\end{question}
+
+We use preprint numbering throughout. The depth reduction and combinatorial separation method have precedents in Fact~8 and in Taylor and Zwicker's games, respectively. Priority for the exact calculus, counterexample and infinite-domain result remains unresolved.
+
+\section{Refutation of Fact 12}
+Fact~12 of \cite{vbw2021} asserts that whenever \(\alpha \land \beta \equiv \bot\) and \(\phi \land \psi \equiv \bot\), the formula
+\[
+  (\Box(\alpha \lor \beta) \land \Box(\phi \lor \psi)) \to (\Box(\alpha \lor \phi) \lor \Box(\beta \lor \psi))
+\]
+is valid on all UMP uniform neighborhood frames. The intended counting argument---adding \(|\llbracket \alpha \lor \beta \rrbracket| + |\llbracket \phi \lor \psi \rrbracket| = |\llbracket \alpha \rrbracket| + |\llbracket \beta \rrbracket| + |\llbracket \phi \rrbracket| + |\llbracket \psi \rrbracket|\) and comparing against \(|\llbracket \alpha \lor \phi \rrbracket| + |\llbracket \beta \lor \psi \rrbracket|\)---fails whenever \(\alpha\) and \(\phi\) (or \(\beta\) and \(\psi\)) overlap, because the right-hand disjunctions collapse shared worlds that were counted twice on the left-hand side.
+
+\begin{theorem}[Refutation of Fact 12]\label{thm:fact12}
+Let \(p = p_0\) and \(q = p_1\), and define
+\[
+  \alpha = p \land q, \qquad \beta = p \land \neg q, \qquad \phi = p \land q, \qquad \psi = \neg p \land \neg q.
+\]
+Then \(\neg(\alpha \land \beta)\) and \(\neg(\phi \land \psi)\) hold at every world of every model. Yet on the 4-world finite threshold model \(M = (\mathrm{Fin}\, 4, Q_{4, 3}, V)\) with threshold \(t = 3\) and valuation \(V(p) = \{0, 1, 2\}\), \(V(q) = \{0, 1\}\), we have:
+\begin{enumerate}[label=(\roman*)]
+  \item \(\llbracket \alpha \lor \beta \rrbracket = \{0, 1, 2\}\) has cardinality \(3 \ge 3\), so \(M, 0 \models \Box(\alpha \lor \beta)\);
+  \item \(\llbracket \phi \lor \psi \rrbracket = \{0, 1, 3\}\) has cardinality \(3 \ge 3\), so \(M, 0 \models \Box(\phi \lor \psi)\);
+  \item \(\llbracket \alpha \lor \phi \rrbracket = \{0, 1\}\) has cardinality \(2 < 3\), so \(M, 0 \not\models \Box(\alpha \lor \phi)\);
+  \item \(\llbracket \beta \lor \psi \rrbracket = \{2, 3\}\) has cardinality \(2 < 3\), so \(M, 0 \not\models \Box(\beta \lor \psi)\).
+\end{enumerate}
+Hence \(M, 0 \not\models (\Box(\alpha \lor \beta) \land \Box(\phi \lor \psi)) \to (\Box(\alpha \lor \phi) \lor \Box(\beta \lor \psi))\), so Fact~12 is invalid on finite threshold frames and on arbitrary UMP frames.
+\end{theorem}
+
+\begin{remark}
+It suffices to forbid overlap within each output pair. Then the two output indicators sum to the total number of true inputs, which dominates the sum of the input union indicators. This gives an instance of \(S_2\). Here worlds 0 and 1 each contribute twice on the left but only once on the right.
+\[
+\begin{array}{c|cc|cc}
+ w & \alpha\lor\beta & \phi\lor\psi & \alpha\lor\phi & \beta\lor\psi\\\hline
+0,1 &1&1&1&0\\
+2&1&0&0&1\\
+3&0&1&0&1\\\hline
+\text{Total}&3&3&2&2
+\end{array}
+\]
+\end{remark}
+
+\section{The proof system \(\mathrm{E}_{\mathrm{enough}}\) and depth-1 reduction}
+Fix a countably infinite set of propositional atoms \(\{p_0, p_1, \dots\}\). Modal formulas \(\varphi \in \mathrm{Form}\) are generated by
+\[
+  \varphi ::= p_i \mid \bot \mid \varphi \to \psi \mid \Box \varphi,
+\]
+with standard Boolean abbreviations \(\top, \neg, \land, \lor, \leftrightarrow\), finite conjunction \(\bigwedge\), and finite disjunction \(\bigvee\). For a nonempty list of formulas \(\vec{\alpha} = (\alpha_1, \dots, \alpha_k)\) and an integer \(1 \le m \le k\), let \(\mathrm{atLeast}_m(\vec{\alpha})\) denote the Boolean threshold formula expressing that at least \(m\) entries of \(\vec{\alpha}\) hold:
+\[
+  \mathrm{atLeast}_m(\vec{\alpha}) = \bigvee_{\substack{I \subseteq \{1, \dots, k\} \\ |I| = m}} \bigwedge_{i \in I} \alpha_i.
+\]
+At any world \(w\) of any model \(M\), \(M, w \models \mathrm{atLeast}_m(\vec{\alpha}) \iff \#\{i : M, w \models \alpha_i\} \ge m\).
+
+\begin{definition}[The proof system \(\mathrm{E}_{\mathrm{enough}}\)]
+The Hilbert-style proof system \(\mathrm{E}_{\mathrm{enough}}\) (\texttt{Prov} in Lean) is defined inductively by:
+\begin{enumerate}[label=(\roman*)]
+  \item Classical propositional axioms (K, S, double negation elimination) and modus ponens (MP);
+  \item The van Benthem--Westerst\aa hl uniformity reduction axioms:
+  \begin{align*}
+    (R1) &\quad \Box(\varphi \land \Box \psi) \leftrightarrow ((\Box \psi \land \Box \varphi) \lor (\neg \Box \psi \land \Box \bot)), \\
+    (R2) &\quad \Box(\varphi \lor \Box \psi) \leftrightarrow ((\Box \psi \land \Box \top) \lor (\neg \Box \psi \land \Box \varphi));
+  \end{align*}
+  \item For every integer \(k \ge 1\), the \emph{trade-invalidation rule} \((S_k)\): for any lists \(\vec{\alpha} = (\alpha_1, \dots, \alpha_k)\) and \(\vec{\beta} = (\beta_1, \dots, \beta_k)\) of equal length \(k \ge 1\),
+  \[
+    \frac{\vdash \mathrm{atLeast}_m(\vec{\alpha}) \to \mathrm{atLeast}_m(\vec{\beta}) \quad\text{for all } 1 \le m \le k}
+         {\vdash \bigwedge_{i=1}^k \Box \alpha_i \to \bigvee_{j=1}^k \Box \beta_j}.
+  \]
+\end{enumerate}
+\end{definition}
+
+Here \(\mathsf{U}_2\) denotes the propositional base with (R1) and (R2). Observe that \((S_1)\) is upward monotonicity (\(\mathrm{RM}\)): from \(\vdash \alpha \to \beta\), infer \(\vdash \Box \alpha \to \Box \beta\), which immediately yields congruence (\(\mathrm{RE}\)). The other two reductions follow by writing \(\Diamond\psi=\neg\Box\neg\psi\) and applying the case split below.
+
+Because the truth value of \(\Box \psi\) in a uniform neighborhood model is independent of the evaluation world \(w\), nested modalities can be eliminated provably in \(\mathrm{E}_{\mathrm{enough}}\) (indeed, in \(\mathsf{U}_2 + S_1\)).
+
+\begin{theorem}[Depth-1 reduction]\label{thm:depth1}
+Every modal formula \(\varphi\) is provably equivalent in \(\mathrm{E}_{\mathrm{enough}}\) to a formula \(\varphi^\flat\) of modal depth at most \(1\):
+\[
+  \forall \varphi \in \mathrm{Form},\quad \exists \varphi^\flat \in \mathrm{Form},\quad \mathrm{depth}(\varphi^\flat) \le 1 \;\land\; \vdash_{\mathrm{E}_{\mathrm{enough}}} \varphi \leftrightarrow \varphi^\flat.
+\]
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+By structural induction on \(\varphi\). Boolean connectives preserve depth~\(\le 1\). For \(\Box \psi\), the induction hypothesis gives \(\psi'\) of depth~\(\le 1\) with \(\vdash \psi \leftrightarrow \psi'\), hence \(\vdash \Box \psi \leftrightarrow \Box \psi'\) by \((S_1)\). Pulling each top-level modal subformula \(\Box \chi\) of \(\psi'\) out of the outer \(\Box\) by iterated case-splitting using \((R1)\) and \((R2)\),
+\[
+  \vdash \Box \Phi(\Box \chi) \leftrightarrow ((\Box \chi \land \Box \Phi(\top)) \lor (\neg \Box \chi \land \Box \Phi(\bot))),
+\]
+yields a Boolean combination of \(\Box\)-formulas over purely propositional arguments, which has modal depth~\(\le 1\).
+\end{proof}
+
+\section{Soundness and completeness over finite threshold models}
+A \emph{finite threshold model} of size \(n \ge 1\) and threshold \(t \in \mathbb{N}\) is a uniform neighborhood model \(M = (\mathrm{Fin}\, n, Q_{n, t}, V)\) where \(Q_{n, t}(A) \iff \#\{w \in \mathrm{Fin}\, n : A(w)\} \ge t\). Write \(\models_{\mathrm{thresh}} \varphi\) if \(\varphi\) holds at every world of every finite threshold model.
+
+\begin{lemma}[Soundness over finite threshold models]\label{lem:sound-thresh}
+If \(\vdash_{\mathrm{E}_{\mathrm{enough}}} \varphi\), then \(\models_{\mathrm{thresh}} \varphi\).
+\end{lemma}
+
+\begin{proof}
+Propositional axioms, modus ponens, \((R1)\), and \((R2)\) are valid on every uniform neighborhood frame. For \((S_k)\), suppose the premises hold on a finite threshold model \(M = (\mathrm{Fin}\, n, Q_{n, t}, V)\). At every world \(w \in \mathrm{Fin}\, n\), letting \(c_\alpha(w) = \#\{i : M, w \models \alpha_i\}\) and \(c_\beta(w) = \#\{j : M, w \models \beta_j\}\), the premise for \(m = c_\alpha(w)>0\) (or nonnegativity for zero) gives \(c_\alpha(w) \le c_\beta(w)\). Summing over \(w \in \mathrm{Fin}\, n\) by double counting gives
+\[
+  \sum_{i=1}^k |\llbracket \alpha_i \rrbracket| = \sum_{w} c_\alpha(w) \le \sum_{w} c_\beta(w) = \sum_{j=1}^k |\llbracket \beta_j \rrbracket|.
+\]
+If \(M \models \bigwedge_{i=1}^k \Box \alpha_i\), then \(|\llbracket \alpha_i \rrbracket| \ge t\) for all \(i\), so \(\sum_{j=1}^k |\llbracket \beta_j \rrbracket| \ge k t\). Since \(k \ge 1\), at least one \(j\) satisfies \(|\llbracket \beta_j \rrbracket| \ge t\), i.e., \(M \models \Box \beta_j\).
+\end{proof}
+
+To prove completeness, we use a self-contained integer version of Farkas's Lemma proved directly by Fourier--Motzkin elimination with integer coefficients (\texttt{ModalLogicEnough/Farkas.lean}).
+
+\begin{lemma}[Strict integer Farkas alternative]\label{lem:farkas}
+Let \(A \in \mathbb{Z}^{r \times d}\) be an integer matrix. Then at least one of the following holds:
+\begin{enumerate}[label=(\roman*)]
+  \item There exists a nonnegative integer vector \(x \in \mathbb{N}^d\) such that \((A x)_i > 0\) for all \(1 \le i \le r\);
+  \item There exists a nonzero nonnegative integer dual vector \(y \in \mathbb{N}^r\) such that \((y^\top A)_s \le 0\) for all \(1 \le s \le d\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Induct on the number of columns. With no columns an empty row list is feasible, and otherwise any row certifies failure. To eliminate the last variable, keep rows with zero last coefficient and the truncations of rows with negative last coefficient. Also combine each positive row with each negative row using the opposite absolute coefficients to cancel the variable. A dual certificate for this smaller system expands to one for the original, since all retained last coefficients are nonpositive and each combination has positive total weight. Repeated rows may have their weights assigned to any one matching occurrence.
+
+For a strict solution of the smaller system, negative rows give strictly positive upper bounds on the last variable. Each exceeds every lower bound from a positive row by the paired inequalities. Choose a nonnegative rational strictly between these bounds, taking a sufficiently large value if no upper bound exists. Clearing denominators in the entire vector preserves strictness.
+\end{proof}
+
+\begin{theorem}[Soundness and completeness for finite threshold models]\label{thm:complete-thresh}
+For every modal formula \(\varphi \in \mathrm{Form}\),
+\[
+  \vdash_{\mathrm{E}_{\mathrm{enough}}} \varphi \iff \models_{\mathrm{thresh}} \varphi.
+\]
+\end{theorem}
+
+\begin{proof}
+Soundness is Lemma~\ref{lem:sound-thresh}. For completeness, suppose \(\not\vdash_{\mathrm{E}_{\mathrm{enough}}} \varphi\); we construct a finite threshold countermodel falsifying \(\varphi\). By Theorem~\ref{thm:depth1}, replace \(\varphi\) by a provably equivalent depth-\(\le 1\) formula \(\varphi^\flat\) with \(\not\vdash \varphi^\flat\). Let \(p_0, \dots, p_{N-1}\) cover all atoms appearing in \(\varphi^\flat\), and let \(\Box \gamma_1, \dots, \Box \gamma_M\) be all modal subformulas of \(\varphi^\flat\) (each \(\gamma_j\) purely propositional over \(p_0, \dots, p_{N-1}\)).
+
+Consider the finite set \(\Sigma = \{0, 1\}^N\) of \(2^N\) propositional state types and all truth assignments \(\tau : \{1, \dots, M\} \to \{0, 1\}\) to the modal subformulas \(\Box \gamma_j\). Since \(\varphi^\flat\) is not provable, there exists a truth assignment \((s_0, \tau) \in \Sigma \times \{0, 1\}^M\) falsifying \(\varphi^\flat\) such that
+\[
+  \Delta_\tau = \bigwedge_{\tau(j)=1} \Box \gamma_j \;\land\; \bigwedge_{\tau(j)=0} \neg \Box \gamma_j
+\]
+is \(\mathrm{E}_{\mathrm{enough}}\)-consistent (otherwise propositional reasoning would yield \(\vdash \varphi^\flat\)). Let \(P = \{j : \tau(j) = 1\}\) and \(N^- = \{j : \tau(j) = 0\}\).
+
+We seek nonnegative integer multiplicities \(x_s \in \mathbb{N}\) for \(s \in \Sigma\), with \(x_{s_0} \ge 1\), and an integer threshold \(t \in \mathbb{N}\) such that
+\[
+  \sum_{s \in \Sigma} x_s \cdot \mathbf{1}_{\gamma_j(s)} \ge t \quad (\forall j \in P),
+  \qquad
+  \sum_{s \in \Sigma} x_s \cdot \mathbf{1}_{\gamma_k(s)} \le t - 1 \quad (\forall k \in N^-).
+\]
+If \(P = \varnothing\), set \(x_{s_0} = 1\), all other \(x_s = 0\), and \(t = 2\); if \(N^- = \varnothing\), set \(x_{s_0} = 1\), all other \(x_s = 0\), and \(t = 0\). Otherwise both \(P\) and \(N^-\) are nonempty. After eliminating \(t\) via the strict inequalities \(\sum_s x_s (\mathbf{1}_{\gamma_j(s)} - \mathbf{1}_{\gamma_k(s)}) > 0\) for all \((j, k) \in P \times N^-\) (setting \(t = \min_{j \in P} \sum_s x_s \mathbf{1}_{\gamma_j(s)}\)), scaling any strict solution \(x\) by \(2\) and incrementing \(x_{s_0}\) by \(1\) preserves all strict inequalities while guaranteeing \(x_{s_0} \ge 1\).
+
+By Lemma~\ref{lem:farkas}, if no strict solution \(x \in \mathbb{N}^\Sigma\) exists, there exist nonnegative integers \(y_{j, k} \in \mathbb{N}\) (not all zero) such that for every state \(s \in \Sigma\),
+\[
+  \sum_{(j, k) \in P \times N^-} y_{j, k} \cdot \mathbf{1}_{\gamma_j(s)}
+  \;\le\;
+  \sum_{(j, k) \in P \times N^-} y_{j, k} \cdot \mathbf{1}_{\gamma_k(s)}.
+\]
+Expanding each \(y_{j, k}\) into \(y_{j, k}\) copies of \(\gamma_j\) in \(\vec{\alpha}\) and \(y_{j, k}\) copies of \(\gamma_k\) in \(\vec{\beta}\) produces equal-length nonempty lists \(\vec{\alpha}, \vec{\beta}\) of length \(K = \sum y_{j, k} \ge 1\) such that for every \(1 \le m \le K\), the propositional formula \(\mathrm{atLeast}_m(\vec{\alpha}) \to \mathrm{atLeast}_m(\vec{\beta})\) is a classical tautology, hence provable in \(\mathrm{E}_{\mathrm{enough}}\). Applying rule \((S_K)\) yields
+\[
+  \vdash_{\mathrm{E}_{\mathrm{enough}}} \bigwedge_{i=1}^K \Box \alpha_i \to \bigvee_{i=1}^K \Box \beta_i,
+\]
+contradicting the \(\mathrm{E}_{\mathrm{enough}}\)-consistency of \(\Delta_\tau\). Therefore a solution \(x \in \mathbb{N}^\Sigma\) exists, defining a finite threshold model \(M\) of cardinality \(\sum_s x_s \ge 1\) whose designated world \(w_0\) of type \(s_0\) falsifies \(\varphi^\flat\) and hence \(\varphi\).
+\end{proof}
+
+\section{Arbitrary-cardinality soundness and the finite model property}
+A uniform neighborhood frame \((W, Q)\) over an arbitrary (possibly infinite) type \(W\) is \emph{UMP} (upward-monotone and permutation-invariant) if:
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Upward monotonicity}: if \(A \in Q\) and \(A \subseteq B \subseteq W\), then \(B \in Q\);
+  \item \emph{Permutation invariance}: if \(A \in Q\) and \(f : W \to W\) is a bijection, then \(f[A] \in Q\).
+\end{enumerate}
+Write \(\models_{\mathrm{UMP}} \varphi\) if \(\varphi\) holds at every world of every UMP uniform neighborhood model over every type \(W\). Since every finite threshold frame is UMP, \(\models_{\mathrm{UMP}} \varphi \implies \models_{\mathrm{thresh}} \varphi\). The converse requires proving that \((S_k)\) remains sound on infinite domains without relying on finite summation.
+
+\begin{theorem}[Arbitrary-cardinality soundness of \((S_k)\)]\label{thm:inf-sound}
+Every rule \((S_k)\) is sound on every UMP uniform neighborhood frame \((W, Q)\) of arbitrary cardinality. Consequently, \(\vdash_{\mathrm{E}_{\mathrm{enough}}} \varphi \implies \models_{\mathrm{UMP}} \varphi\).
+\end{theorem}
+
+\begin{proof}
+Suppose \((W, Q)\) is UMP, \(V\) is a valuation on \(W\), \(\vec{\alpha} = (\alpha_1, \dots, \alpha_k)\) and \(\vec{\beta} = (\beta_1, \dots, \beta_k)\) satisfy \(c_\alpha(w) \le c_\beta(w)\) for every \(w \in W\), and \(A_i = \llbracket \alpha_i \rrbracket \in Q\) for all \(1 \le i \le k\). Let \(B_j = \llbracket \beta_j \rrbracket\). By permutation invariance and upward monotonicity, it suffices to exhibit indices \(i, j\) and a global bijection \(\pi : W \to W\) such that \(\pi[A_i] \subseteq B_j\).
+
+If \(A_i\setminus B_j\) injects into \(B_j\setminus A_i\), swap each source point with its image and fix the remaining points. This involution has the required property.
+
+Partition \(W\) by membership in the \(2k\) sets. Discard regions where all membership bits agree, since these contribute to no difference. On each remaining region some \(A_i\) is absent and some \(B_j\) is present. Either failure would force unanimity by the count inequality.
+
+If a remaining region is infinite, choose one of largest cardinality and take the indices just described there. Then \(B_j\setminus A_i\) contains this region. The reverse difference lies in the union of the remaining regions, which has the same cardinality as the chosen region by finite addition of infinite cardinals with choice. This gives the injection.
+
+Otherwise the union \(D\) of remaining regions is finite. Summing over it gives
+\[
+\sum_i |A_i\cap D|\le\sum_j |B_j\cap D|.
+\]
+Choose a smallest left term and a largest right term. Subtract their common intersection inside \(D\). Both differences lie in \(D\), so this again gives the injection, even when \(D\) is empty.
+
+In every case, the resulting global bijection \(\pi : W \to W\) satisfies \(\pi[A_i] \subseteq B_j\), so \(A_i \in Q \implies \pi[A_i] \in Q \implies B_j \in Q\).
+\end{proof}
+
+Combining Theorems~\ref{thm:complete-thresh} and \ref{thm:inf-sound} yields our main completeness and finite model property theorem.
+
+\begin{corollary}[Soundness, completeness, and finite model property for ``enough'']\label{cor:main-ump}
+For every modal formula \(\varphi \in \mathrm{Form}\), the following are equivalent:
+\[
+  \vdash_{\mathrm{E}_{\mathrm{enough}}} \varphi
+  \;\iff\;
+  \models_{\mathrm{UMP}} \varphi
+  \;\iff\;
+  \models_{\mathrm{thresh}} \varphi.
+\]
+In particular, the modal logic of ``enough'' has the finite model property and is decidable.
+\end{corollary}
+
+\section{Separation by rule length}
+A natural question following Corollary~\ref{cor:main-ump} is whether the infinite schema \(\{S_m : m \ge 1\}\) can be replaced by a finite subset---for example, whether \(\mathsf{U}_2 + \{S_1, \dots, S_k\}\) is already complete for some fixed \(k\). In the theory of simple games and weighted majority voting, Taylor and Zwicker~\cite{tz1992,tz1995} (see also Gvozdeva and Slinko~\cite{gs2011}) proved that \(k\)-trade robustness forms a strict hierarchy by constructing \emph{magic squares} whose row and column sums equal a common threshold. We adapt this construction to uniform neighborhood modal logic via an explicit, self-contained \emph{strongly rigid} \(q \times q\) magic square for every \(q \ge 2\) using balanced base-5 weights.
+
+\begin{definition}[Balanced base-5 magic square]
+Fix an integer \(q \ge 2\), and index the \(q^2\) cells of the grid \(W_q = \mathrm{Fin}\, q \times \mathrm{Fin}\, q\) by pairs \((r, c)\). For \(0 \le a, b < q - 1\), define the elementary \(2 \times 2\) alternating-sign matrix \(E_{a, b} : W_q \to \{-1, 0, +1\}\) by
+\[
+  E_{a, b}(r, c) = \mathbf{1}_{(r, c) = (a, b)} - \mathbf{1}_{(r, c) = (a, q-1)} - \mathbf{1}_{(r, c) = (q-1, b)} + \mathbf{1}_{(r, c) = (q-1, q-1)}.
+\]
+Ordering the \((q-1)^2\) pairs \((a, b)\) by \(t = a(q - 1) + b \in \{0, \dots, (q - 1)^2 - 1\}\), set \(C_0 = 5^{(q - 1)^2}\) and define the weight of cell \((r, c)\) by
+\[
+  M_q(r, c) = C_0 + \sum_{t=0}^{(q-1)^2 - 1} 5^t \, E_{\lfloor t/(q-1) \rfloor,\, t \bmod (q-1)}(r, c).
+\]
+For any subset \(A \subseteq W_q\), define its total weight \(w_q(A) = \sum_{(r, c) \in A} M_q(r, c)\).
+\end{definition}
+
+\begin{lemma}[Positivity and strong rigidity of \(M_q\)]\label{lem:rigid}
+For every \(q \ge 2\):
+\begin{enumerate}[label=(\roman*)]
+  \item \(M_q(r, c) > 0\) for every \((r, c) \in W_q\).
+  \item Every row \(R_r = \{r\} \times \mathrm{Fin}\, q\) and every column \(C_c = \mathrm{Fin}\, q \times \{c\}\) has weight \(w_q(R_r) = w_q(C_c) = q C_0\).
+  \item \emph{(Strong rigidity)} If \(A \subseteq W_q\) satisfies \(w_q(A) = q C_0\), then \(A\) is either a single row \(R_r\) or a single column \(C_c\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since \(|E_{a, b}(r, c)| \le 1\), the geometric series identity \(4 \sum_{t=0}^{(q-1)^2 - 1} 5^t + 1 = 5^{(q-1)^2} = C_0\) implies \(|M_q(r, c) - C_0| \le \frac{1}{4}(C_0 - 1) < C_0\), so \(M_q(r, c) > 0\).
+
+(ii) Every perturbation has zero sum along each row and column, leaving \(w_q(R_r) = w_q(C_c) = q C_0\).
+
+(iii) Write \(w_q(A) = |A| C_0 + \sum_{t=0}^{(q-1)^2 - 1} 5^t d_t(A)\), where for \(t = a(q - 1) + b\),
+\[
+  d_t(A) = \mathbf{1}_A(a, b) - \mathbf{1}_A(a, q-1) - \mathbf{1}_A(q-1, b) + \mathbf{1}_A(q-1, q-1) \in \{-2, -1, 0, 1, 2\}.
+\]
+Since \(|d_t(A)| \le 2\), we have
+\[
+  \left|\sum_{t=0}^{(q-1)^2 - 1} 5^t d_t(A)\right| \le 2 \sum_{t=0}^{(q-1)^2 - 1} 5^t = \frac{C_0 - 1}{2} < C_0.
+\]
+Hence \(w_q(A) = q C_0\) forces \(|A| = q\) and \(\sum_{t=0}^{(q-1)^2 - 1} 5^t d_t(A) = 0\). By uniqueness of balanced base-5 representations (digits in \(\{-2, -1, 0, 1, 2\}\)), \(d_t(A) = 0\) for all \(t\). That is,
+\[
+  \mathbf{1}_A(r, c) + \mathbf{1}_A(q-1, q-1) = \mathbf{1}_A(r, q-1) + \mathbf{1}_A(q-1, c) \quad\text{for all } r, c \in \mathrm{Fin}\, q.
+\]
+A direct case split on \(\mathbf{1}_A(q-1, q-1) \in \{0, 1\}\) shows that either every row of \(\mathbf{1}_A\) is constant or every column of \(\mathbf{1}_A\) is constant; combined with \(|A| = q\), \(A\) must be either a single row \(R_r\) or a single column \(C_c\).
+\end{proof}
+
+Now define the uniform neighborhood frame \(\mathcal{F}_q = (W_q, Q_q)\) by
+\[
+  Q_q(A) \iff w_q(A) > q C_0 \;\lor\; \exists r \in \mathrm{Fin}\, q,\; A = R_r.
+\]
+Since \(M_q(r, c) > 0\) everywhere, adding any world to \(A\) strictly increases \(w_q(A)\), so \(\mathcal{F}_q\) is upward-monotone (\texttt{magicFrame\_mono}). Let \(\mathrm{E}_{\mathrm{enough}}^{(k)} = \mathsf{U}_2 + \{S_m : 1 \le m \le k\}\) denote the bounded proof system (\texttt{ProvBounded k}) restricting rule \((S_m)\) to lists of length \(m \le k\).
+
+\begin{theorem}[Separation by rule length]\label{thm:hierarchy}
+For every integer \(k \ge 1\), let \(q = k + 1 \ge 2\).
+\begin{enumerate}[label=(\roman*)]
+  \item Every theorem of \(\mathrm{E}_{\mathrm{enough}}^{(k)}\) is valid on \(\mathcal{F}_q\).
+  \item Consider the \(q^2\) mutually exclusive cell formulas \(\gamma_{r, c} = p_{r q + c} \land \bigwedge_{(r', c') \neq (r, c)} \neg p_{r' q + c'}\), the row disjunctions \(\rho_r = \bigvee_{c=0}^{q-1} \gamma_{r, c}\), the column disjunctions \(\kappa_c = \bigvee_{r=0}^{q-1} \gamma_{r, c}\), and the separation formula
+  \[
+    \Phi_q = \left(\bigwedge_{r=0}^{q-1} \Box \rho_r\right) \to \left(\bigvee_{c=0}^{q-1} \Box \kappa_c\right).
+  \]
+  Then \(\vdash_{\mathrm{E}_{\mathrm{enough}}} \Phi_q\), yet \(\mathcal{F}_q \not\models \Phi_q\).
+\end{enumerate}
+Consequently, for every \(k \ge 1\), \(\vdash_{\mathrm{E}_{\mathrm{enough}}} \Phi_{k+1}\) and \(\not\vdash_{\mathrm{E}_{\mathrm{enough}}^{(k)}} \Phi_{k+1}\).
+\end{theorem}
+
+\begin{proof}
+(i) Axioms \((R1)\) and \((R2)\) hold on every uniform frame. To verify soundness of \((S_m)\) for \(1 \le m < q\) on \(\mathcal{F}_q\), suppose \(c_\alpha(w) \le c_\beta(w)\) for all \(w \in W_q\), \(\llbracket \alpha_i \rrbracket \in Q_q\) for all \(1 \le i \le m\), and suppose for contradiction that \(\llbracket \beta_j \rrbracket \notin Q_q\) for all \(1 \le j \le m\). Then \(w_q(\llbracket \alpha_i \rrbracket) \ge q C_0\) for all \(i\) and \(w_q(\llbracket \beta_j \rrbracket) \le q C_0\) for all \(j\). Weighted double counting gives
+\[
+  m q C_0 \le \sum_{i=1}^m w_q(\llbracket \alpha_i \rrbracket)
+  = \sum_{w \in W_q} c_\alpha(w) M_q(w)
+  \le \sum_{w \in W_q} c_\beta(w) M_q(w)
+  = \sum_{j=1}^m w_q(\llbracket \beta_j \rrbracket)
+  \le m q C_0.
+\]
+Hence every inequality is an equality: \(w_q(\llbracket \alpha_i \rrbracket) = q C_0\) (so each \(\llbracket \alpha_i \rrbracket\) is a row \(R_{r_i}\)), \(w_q(\llbracket \beta_j \rrbracket) = q C_0\) (so by Lemma~\ref{lem:rigid}(iii) and \(\llbracket \beta_j \rrbracket \notin Q_q\), each \(\llbracket \beta_j \rrbracket\) is a column \(C_{c_j}\)), and \(c_\alpha(w) = c_\beta(w)\) for every \(w \in W_q\) (since \(M_q(w) > 0\)). Since \(m < q\), by the pigeonhole principle some row \(r^* \in \mathrm{Fin}\, q\) does not appear among \(r_1, \dots, r_m\). At the cell \((r^*, c_1)\), every \(\alpha_i\) is false while \(\beta_1\) is true, so \(0 = c_\alpha(r^*, c_1) = c_\beta(r^*, c_1) \ge 1\), a contradiction.
+
+(ii) Under any Boolean valuation, at most one \(\gamma_{r, c}\) is true, so \(\mathrm{count}(\rho_0, \dots, \rho_{q-1}) \in \{0, 1\}\) and whenever \(\rho_r\) holds (via \(\gamma_{r, c}\)), \(\kappa_c\) also holds. Thus all premises of \((S_q)\) are classical tautologies, giving \(\vdash_{\mathrm{E}_{\mathrm{enough}}} \Phi_q\). On \(\mathcal{F}_q\) with the diagonal valuation \(V(p_{r q + c}) = \{(r, c)\}\), we have \(\llbracket \rho_r \rrbracket = R_r \in Q_q\) for every \(r\), whereas \(\llbracket \kappa_c \rrbracket = C_c \notin Q_q\) for every \(c\) (since \(w_q(C_c) = q C_0\) and a column cannot equal a row for \(q \ge 2\)). Thus \(\mathcal{F}_q, V \not\models \Phi_q\).
+\end{proof}
+
+\section{Lean 4 formalization and axiom audit}
+The Lean~4.36.0 project checks the countermodel and incompatibilities, depth reduction, integer alternative, both completeness equivalences and separation by rule length. The declaration \texttt{sound\_and\_complete\_UMP} quantifies over carriers in Lean's \texttt{Type}. The theorem \texttt{finite\_model\_property} identifies validity there with finite threshold validity. The proof above uses ordinary cardinal arithmetic. The formal development builds the needed injections directly.
+
+The conclusion of \texttt{strict\_hierarchy} compares each bounded system with the unrestricted system. The written proof uses only \(S_q\) beyond the propositional base to derive the separator. This does not rule out a different finite rule basis. The supplement lists theorem types and their axiom dependencies.
+
+\section{Contributions and use of artificial intelligence}
+This work was produced through human-directed AI-assisted mathematical research. Jacob Budnitz formulated the research direction, selected the open problem from van Benthem and Westerst\aa hl~\cite{vbw2021}, enforced novelty/priority verification and formal-verification standards, and reviewed the mathematical arguments and manuscript. Gemini assisted with literature verification, counterexample discovery, proof construction (including the integer Farkas elimination, Zorn-involution infinite soundness argument, and balanced base-5 strongly rigid magic square), complete Lean~4.36.0 formalization, and manuscript drafting. OpenAI Codex checked the preprint and replayed the Lean development, corrected the discussion of permutation invariance, rewrote the infinite-domain proof and revised the presentation and scope of the claims.
+
+\begin{thebibliography}{9}
+
+\bibitem{vbw2021}
+J.~van Benthem and D.~Westerst\aa hl,
+\emph{Generalized quantifiers meet modal neighborhood semantics},
+in: H.~Andr\'eka and I.~N\'emeti on Unity of Science,
+Outstanding Contributions to Logic, vol.~19, Springer, 2021, pp.~187--207.
+(Preprint dated April~20, 2019; DOI: \texttt{10.1007/978-3-030-64187-0\_8}.)
+
+\bibitem{gs2011}
+T.~Gvozdeva and A.~Slinko,
+\emph{Weighted and roughly weighted simple games},
+Mathematical Social Sciences \textbf{61} (2011), 20--30.
+
+\bibitem{tz1992}
+A.~D.~Taylor and W.~S.~Zwicker,
+\emph{A characterization of weighted voting},
+Proceedings of the American Mathematical Society \textbf{115} (1992), no.~4, 1089--1094.
+
+\bibitem{tz1995}
+A.~D.~Taylor and W.~S.~Zwicker,
+\emph{Simple games and magic squares},
+Journal of Combinatorial Theory, Series~A \textbf{71} (1995), 67--88.
+
+\end{thebibliography}
+
+\end{document}

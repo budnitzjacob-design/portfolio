@@ -1,0 +1,230 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\Large\bfseries Totient fibers at \(2^s q\) for odd primes \(q\)}
+\author{Jacob Budnitz}
+\date{December 13, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+We describe every positive integer with totient \(2^s q\), where \(q\) is an odd prime and \(s\ge1\). Separating the two ways that \(q\) enters Euler's product gives disjoint families and rules out singleton fibers. For a fixed exponent, a congruence can leave just one candidate prime. For all exponents \(s\ge3\) together, a bound of two forces every fiber to be empty. This distinguishes the two questions implicit in He's Open Problem~16.
+% For an applied proof, name the decision, calculation, or check the result enables.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+\section{The question}
+Write \(X_k=\{n\ge1:\varphi(n)=k\}\) for the positive integers with Euler totient \(k\). He \cite[Open Problem~16]{he2026} asks for a classification when \(k=2^s q\), \(q\) is an odd prime and \(s\ge3\). Can a congruence on \(q\) force the size to be zero or two for all such exponents? Can the size ever be one?
+
+Vassilev-Missana \cite[Theorems 1 and 2]{vm} already gives a reduced residue class of primes with empty fibers for every exponent and the exact test for emptiness. Our aim is to list the preimages when the test permits solutions. We make no priority claim for the test or for the general method of inverting Euler's product. Priority for the explicit disjoint formula remains uncertain.
+
+To evaluate the residual fibers \(X_{2^t}\), list products of a power \(2^a\), \(a\ge0\), and distinct primes \(1+2^j\) with \(j\ge1\), taking precisely those with \(\max(a-1,0)+\sum j=t\). Indeed an odd prime repeated in a preimage would divide its totient, and each remaining factor contributes the indicated power of two.
+
+\section{Complete characterization of \(X_{2^s q}\)}
+For every integer \(s \ge 1\), odd prime \(q\), and \(1 \le r \le s\), define the \(r\)-th \emph{Branch~1} component
+\[
+B_1(s, q, r) =
+\begin{cases}
+\{m(2^r q + 1) : m \in X_{2^{s-r}}\} & \text{if } 2^r q + 1 \text{ is prime},\\
+\varnothing & \text{otherwise},
+\end{cases}
+\]
+and define the \emph{Branch~2} component
+\[
+B_2(s, q) =
+\begin{cases}
+\{q^2 m : m \in X_{2^{s-u}},\ q \nmid m\} & \text{if } q = 2^u + 1 \text{ for some } 1 \le u \le s,\\
+\varnothing & \text{otherwise}.
+\end{cases}
+\]
+
+\begin{lemma}[Divisibility of \(p\)-adic totient factors]
+\label{lem:prime-dvd-tot}
+Let \(n \ge 1\) and let \(q\) be a prime with \(q \mid \varphi(n)\). Then there exists a prime \(p \mid n\) such that either \(q \mid (p - 1)\), or \(p = q\) and \(q^2 \mid n\). Moreover, if \(m \in X_{2^t}\) for some \(t \ge 0\) and \(q\) is an odd prime, then:
+\begin{enumerate}[label=(\alph*)]
+\item \(p \nmid m\) for every prime \(p\) with \(q \mid (p - 1)\);
+\item \(q^2 \nmid m\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write \(n = \prod_{i} p_i^{e_i}\) with distinct primes \(p_i\) and \(e_i \ge 1\), so \(\varphi(n) = \prod_i p_i^{e_i - 1}(p_i - 1)\). Since \(q\) is prime and \(q \mid \varphi(n)\), some factor \(p_i^{e_i - 1}(p_i - 1)\) is divisible by \(q\). If \(q \mid (p_i - 1)\) we are done; otherwise \(q \mid p_i^{e_i - 1}\), forcing \(p_i = q\) and \(e_i - 1 \ge 1\), i.e., \(q^2 \mid n\). For \(m \in X_{2^t}\), if \(p \mid m\) with \(q \mid (p - 1)\) then \(q \mid (p - 1) \mid \varphi(m) = 2^t\), contradicting \(q \neq 2\); similarly if \(q^2 \mid m\) then \(q \mid \varphi(m) = 2^t\), again impossible.
+\end{proof}
+
+\begin{theorem}[Complete disjoint decomposition of \(X_{2^s q}\)]
+\label{thm:decomp}
+For every integer \(s \ge 1\) and every odd prime \(q\),
+\[
+X_{2^s q} = \left(\bigsqcup_{r=1}^{s} B_1(s, q, r)\right) \sqcup B_2(s, q).
+\]
+In particular, the components \(B_1(s, q, 1), \dots, B_1(s, q, s)\) and \(B_2(s, q)\) are pairwise disjoint.
+\end{theorem}
+
+\begin{proof}
+\emph{Forward inclusion.} Let \(n \in X_{2^s q}\). Since \(q \mid 2^s q = \varphi(n)\), Lemma~\ref{lem:prime-dvd-tot} yields a prime \(p \mid n\) with either \(q \mid (p - 1)\) or \(p = q\) and \(q^2 \mid n\).
+
+\emph{Case 1: \(q \mid (p - 1)\).} Clearly \(p \neq q\) and \(p \neq 2\). Write \(e = v_p(n) \ge 1\) and \(n = p^e m\) with \(p \nmid m\). Then \(p^{e-1}(p - 1) \mid \varphi(n) = 2^s q\). Since \(p \notin \{2, q\}\), we must have \(e = 1\), so \(n = m p\) with \(\gcd(m, p) = 1\) and \(\varphi(m)(p - 1) = 2^s q\). Writing \(p - 1 = k q\) gives \(k \mid 2^s\), so \(k = 2^r\) for some \(0 \le r \le s\). If \(r = 0\) then \(p = q + 1\) is even and \(> 2\), impossible; thus \(1 \le r \le s\) and \(p = 2^r q + 1\). Dividing \(\varphi(m) \cdot 2^r q = 2^s q\) by \(2^r q\) gives \(\varphi(m) = 2^{s-r}\), so \(n \in B_1(s, q, r)\).
+
+\emph{Case 2: \(q^2 \mid n\).} Write \(e = v_q(n) \ge 2\) and \(n = q^e m\) with \(q \nmid m\). Then \(q^{e-1}(q - 1) \mid 2^s q\). If \(e \ge 3\) then \(q^2 \mid 2^s q\), forcing \(q \mid 2^s\), contradicting \(q \neq 2\). Thus \(e = 2\), \(n = q^2 m\), and \(q(q - 1)\varphi(m) = 2^s q\), so \((q - 1)\varphi(m) = 2^s\). Hence \(q - 1 = 2^u\) with \(0 \le u \le s\); since \(q > 2\), \(u \ge 1\), so \(q = 2^u + 1\) is a Fermat prime and \(\varphi(m) = 2^{s-u}\). Thus \(n \in B_2(s, q)\).
+
+\emph{Reverse inclusion.} If \(n = m(2^r q + 1) \in B_1(s, q, r)\) with \(P = 2^r q + 1\) prime and \(m \in X_{2^{s-r}}\), then \(q \mid (P - 1)\) implies \(P \nmid m\) by Lemma~\ref{lem:prime-dvd-tot}(a), so \(\varphi(n) = \varphi(m)\varphi(P) = 2^{s-r} \cdot 2^r q = 2^s q\). If \(n = q^2 m \in B_2(s, q)\) with \(q = 2^u + 1\), \(q \nmid m\), and \(m \in X_{2^{s-u}}\), then \(\gcd(q^2, m) = 1\) and \(\varphi(n) = q(q - 1)\varphi(m) = q \cdot 2^u \cdot 2^{s-u} = 2^s q\).
+
+\emph{Pairwise disjointness.} Suppose \(n \in B_1(s, q, r_1) \cap B_1(s, q, r_2)\) with \(r_1 \neq r_2\). Write \(n = m_1 P_1 = m_2 P_2\) with \(P_i = 2^{r_i} q + 1\) distinct primes and \(m_i \in X_{2^{s-r_i}}\). Since \(P_1 \mid m_2 P_2\) and \(P_1 \neq P_2\), we get \(P_1 \mid m_2\), contradicting Lemma~\ref{lem:prime-dvd-tot}(a). Finally, suppose \(n \in B_1(s, q, r) \cap B_2(s, q)\), so \(n = m_1 P = q^2 m_2\) with \(P = 2^r q + 1\) prime and \(m_1 \in X_{2^{s-r}}\). Since \(\gcd(q^2, P) = 1\), we obtain \(q^2 \mid m_1\), contradicting Lemma~\ref{lem:prime-dvd-tot}(b).
+\end{proof}
+
+\section{Unconditional resolution of Open Problem 16(b)}
+
+\begin{theorem}[No singleton fibers]
+\label{thm:no-singleton}
+For every integer \(s \ge 1\) and every odd prime \(q\), we have \(|X_{2^s q}| \neq 1\). Equivalently, whenever \(X_{2^s q}\) is nonempty, it contains at least two distinct elements.
+\end{theorem}
+
+\begin{proof}
+Observe that for every \(t \ge 0\), the fiber \(X_{2^t}\) contains two distinct elements \(a_t \neq b_t\) that are not divisible by any prime \(q \ge 5\):
+\begin{itemize}
+\item for \(t = 0\), take \(a_0 = 1\) and \(b_0 = 2\);
+\item for \(t \ge 1\), take \(a_t = 2^{t+1}\) and \(b_t = 3 \cdot 2^t\), both having \(\varphi(2^{t+1}) = \varphi(3 \cdot 2^t) = 2^t\).
+\end{itemize}
+Now let \(n \in X_{2^s q}\). By Theorem~\ref{thm:decomp}, either \(n \in B_1(s, q, r)\) for some \(1 \le r \le s\) with \(P = 2^r q + 1\) prime, or \(n \in B_2(s, q)\).
+\begin{itemize}
+\item If \(n \in B_1(s, q, r)\), then \(B_1(s, q, r)\) contains the two distinct elements \(a_{s-r} P\) and \(b_{s-r} P\), so \(|X_{2^s q}| \ge 2\).
+\item If \(n \in B_2(s, q)\) with \(q = 2^u + 1\) (\(1 \le u \le s\)):
+  \begin{itemize}
+  \item when \(q = 3\), the prime \(2^1 \cdot 3 + 1 = 7\) activates \(B_1(s, 3, 1)\), which contains \(a_{s-1} \cdot 7\) and is disjoint from \(B_2(s, 3)\) by Theorem~\ref{thm:decomp}, giving \(a_{s-1} \cdot 7 \neq n\);
+  \item when \(q \ge 5\), neither \(a_{s-u}\) nor \(b_{s-u}\) is divisible by \(q\), so \(q^2 a_{s-u}\) and \(q^2 b_{s-u}\) are two distinct elements of \(B_2(s, q) \subseteq X_{2^s q}\).
+  \end{itemize}
+\end{itemize}
+In every case \(X_{2^s q}\) contains an element distinct from \(n\), so \(|X_{2^s q}| \neq 1\).
+\end{proof}
+
+\section{Fixed and varying exponents}
+\begin{theorem}[Fixed-\(s\) congruence dichotomy, explicit at \(s = 3\)]
+\label{thm:fixed-s}
+For every fixed \(s \ge 2\), there exists a residue class containing infinitely many primes \(q\) (with \(q > 2^s + 1\)) such that for all sufficiently large primes in the class \(|X_{2^s q}| \in \{0, 2\}\). Explicitly, at \(s = 3\), for every prime \(q > 17\) satisfying \(q \equiv 17 \pmod{30}\),
+\[
+X_{8q} =
+\begin{cases}
+\{8q + 1,\ 2(8q + 1)\} & \text{if } 8q + 1 \text{ is prime},\\
+\varnothing & \text{if } 8q + 1 \text{ is composite}.
+\end{cases}
+\]
+Both outcomes occur: \(q = 47\) yields \(X_{376} = \varnothing\) (since \(8 \cdot 47 + 1 = 377 = 13 \cdot 29\)), while \(q = 107\) yields \(X_{856} = \{857, 1714\}\) (since \(8 \cdot 107 + 1 = 857\) is prime).
+\end{theorem}
+
+\begin{proof}
+For general fixed \(s \ge 2\), choose distinct odd primes \(p_1, \dots, p_{s-1}\) and solve the Chinese Remainder Theorem system \(2^r q \equiv -1 \pmod{p_r}\) for \(1 \le r \le s - 1\). The resulting residue is coprime to the modulus, so Dirichlet’s theorem gives infinitely many primes in it. For every prime \(q > \max(2^s + 1, p_1, \dots, p_{s-1})\) in this residue class, \(B_2(s, q) = \varnothing\) (as \(q > 2^s + 1\)) and \(p_r \mid (2^r q + 1)\) with \(2^r q + 1 > p_r\), so \(B_1(s, q, r) = \varnothing\) for all \(1 \le r \le s - 1\). By Theorem~\ref{thm:decomp}, \(X_{2^s q} = B_1(s, q, s)\), which is either \(\varnothing\) or \(\{m(2^s q + 1) : m \in X_1\} = \{2^s q + 1, 2(2^s q + 1)\}\) since \(X_1 = \{1, 2\}\).
+
+At \(s = 3\), taking \(p_1 = 5\) and \(p_2 = 3\) gives \(2q \equiv -1 \pmod{5} \iff q \equiv 2 \pmod{5}\) and \(4q \equiv -1 \pmod{3} \iff q \equiv 2 \pmod{3}\), which together with \(q \equiv 1 \pmod{2}\) is precisely \(q \equiv 17 \pmod{30}\). For \(q > 17\), \(q > 2^3 + 1 = 9\) eliminates \(B_2(3, q)\), \(5 \mid (2q + 1)\) with \(2q + 1 > 5\) eliminates \(B_1(3, q, 1)\), and \(3 \mid (4q + 1)\) with \(4q + 1 > 3\) eliminates \(B_1(3, q, 2)\). Thus \(X_{8q} = B_1(3, q, 3)\), and checking \(q = 47\) and \(q = 107\) confirms that both cardinalities \(0\) and \(2\) are realized.
+\end{proof}
+
+\begin{theorem}[Uniform obstruction across all \(s \ge 1\)]
+\label{thm:uniform}
+Let \(q\) be an odd prime that is not a Fermat prime (i.e., \(q \neq 2^u + 1\) for all \(u \ge 1\)). Then
+\[
+|X_{2^s q}| \le 2 \quad \text{for all } s \ge 1
+\qquad \Longleftrightarrow \qquad
+2^r q + 1 \text{ is composite for all } r \ge 1,
+\]
+i.e., \(q\) is a Sierpi\'nski prime. In that case \(X_{2^s q} = \varnothing\) for all \(s \ge 1\); in particular, no non-Fermat odd prime satisfies a nontrivial uniform \(\{0, 2\}\) dichotomy across all \(s \ge 1\).
+\end{theorem}
+
+\begin{proof}
+If \(2^r q + 1\) is prime for some \(r \ge 1\), set \(P = 2^r q + 1\) and consider \(s = r + 1\). Because \(X_2 = \{3, 4, 6\}\), Theorem~\ref{thm:decomp} gives \(\{3P, 4P, 6P\} \subseteq B_1(r + 1, q, r) \subseteq X_{2^{r+1} q}\), so \(|X_{2^{r+1} q}| \ge 3\). Conversely, if \(2^r q + 1\) is composite for all \(r \ge 1\), then \(B_1(s, q, r) = \varnothing\) for all \(1 \le r \le s\), and \(B_2(s, q) = \varnothing\) because \(q\) is not a Fermat prime; hence \(X_{2^s q} = \varnothing\) for every \(s \ge 1\).
+\end{proof}
+
+For \(q=2^u+1\ge5\) prime, \(B_2(u+1,q)\) contains \(3q^2,4q^2,6q^2\). For \(q=3\) take \(P=7\) in the proof above.
+
+\section{The range in Open Problem 16}
+Suppose we require the bound for \(s\ge3\). For a prime \(P=2^r q+1\) with \(r\ge2\), the preceding proof still applies. If \(r=1\), take \(s=3\) and multiply \(P\) by \(5,8,10\), all of totient four. This also handles \(q=3\). For any other Fermat prime the preceding argument uses \(u+1\ge3\). Thus the only uniform possibility is emptiness. Conversely the progression in \cite[Theorem 1]{vm} realizes it.
+
+For example, a second way to see existence uses the classical covering for \(78557\). Require \(q\equiv7\pmod8\) and \(q\equiv78557\) modulo each prime in the first row below. Each column gives a divisor of \(2^r q+1\) when the second row holds.
+\[
+\begin{array}{c|ccccccc}
+p&3&5&7&13&19&37&73\\
+r\bmod d&0&1&1&11&15&27&3\\
+d&2&4&3&12&18&36&9
+\end{array}
+\]
+Indeed \(2^d\equiv1\pmod p\) in each column and substitution verifies the indicated residue. These classes cover all residues modulo 36. The simultaneous class is reduced and excludes Fermat primes, so Dirichlet's theorem gives infinitely many primes \(q>73\) for which every divisor displayed is proper.
+
+\section{Verification}
+Lean checks the disjoint decomposition, the absence of singleton fibers, the explicit case \(s=3\) with both examples and the uniform equivalence for non-Fermat primes starting at one. The general Chinese remainder argument, the Fermat case, the adjustment to the range starting at three and the covering argument are written proofs.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz directed problem selection and set the verification and editorial standards. Google Gemini developed the decomposition and multiplicity arguments, wrote the Lean proofs and drafted the paper. OpenAI Codex checked the prior emptiness criterion, added the argument for the exact exponent range and the covering example, revised the exposition and replayed Lean.
+
+\begin{thebibliography}{9}
+\bibitem{he2026} T.-X. He, \emph{The family \(X_{qp^s}\) for distinct primes \(q, p\) in connection with Carmichael's totient conjecture}, preprint \texttt{arXiv:2610.34808v1}, October 26, 2026.
+\bibitem{vm} M. Vassilev-Missana, \emph{Note on the equation \(\varphi(x)=2^l q\)}, Notes on Number Theory and Discrete Mathematics 2 (1996), no.~3, 45--46.
+\end{thebibliography}
+\end{document}

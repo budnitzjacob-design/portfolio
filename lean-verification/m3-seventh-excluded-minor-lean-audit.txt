@@ -1,0 +1,52 @@
+An excluded minor for M₃ from K₁,₂,₂,₂
+
+Lean 4.36.0 checks the dual obstruction for everywhere-nonzero profiles, the two edge orbits and four chains. Python checks graph identifications and cycle bases. Profile constancy for the published nonzero-somewhere condition and passage to all proper minors use written arguments.
+
+Unpack in an empty folder. With elan installed, run
+
+lake exe cache get
+lake env lean M3SeventhExcludedMinor.lean
+python3 bridge.py
+tectonic m3-seventh-excluded-minor.tex
+
+Check the eight axiom reports and types against replay.txt. Use Python without optimization.
+
+'M3SeventhExcludedMinor.k1222_not_in_M3Tilde' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3SeventhExcludedMinor.k1222_not_in_M3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3SeventhExcludedMinor.k1222_edges_two_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3SeventhExcludedMinor.con_apex_in_M3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3SeventhExcludedMinor.con_oct_in_M3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3SeventhExcludedMinor.del_oct_in_M3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3SeventhExcludedMinor.del_apex_in_M3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3SeventhExcludedMinor.k1222_seventh_excluded_minor_of_M3' depends on axioms: [propext, Classical.choice, Quot.sound]
+M3SeventhExcludedMinor.k1222_not_in_M3Tilde : ¬M3SeventhExcludedMinor.InM3Tilde M3SeventhExcludedMinor.G_K1222
+M3SeventhExcludedMinor.k1222_not_in_M3 : ¬M3SeventhExcludedMinor.InM3 M3SeventhExcludedMinor.G_K1222
+M3SeventhExcludedMinor.k1222_edges_two_orbits (u v : Fin 7) :
+  M3SeventhExcludedMinor.k1222Adj u v = true →
+    ∃ σ, M3SeventhExcludedMinor.IsK1222Aut σ ∧ ({σ u, σ v} = {0, 1} ∨ {σ u, σ v} = {1, 3})
+M3SeventhExcludedMinor.con_apex_in_M3 : M3SeventhExcludedMinor.InM3 M3SeventhExcludedMinor.G_con_apex
+M3SeventhExcludedMinor.con_oct_in_M3 : M3SeventhExcludedMinor.InM3 M3SeventhExcludedMinor.G_con_oct
+M3SeventhExcludedMinor.del_oct_in_M3 : M3SeventhExcludedMinor.InM3 M3SeventhExcludedMinor.G_del_oct
+M3SeventhExcludedMinor.del_apex_in_M3 : M3SeventhExcludedMinor.InM3 M3SeventhExcludedMinor.G_del_apex
+M3SeventhExcludedMinor.k1222_seventh_excluded_minor_of_M3 :
+  ¬M3SeventhExcludedMinor.InM3Tilde M3SeventhExcludedMinor.G_K1222 ∧
+    ¬M3SeventhExcludedMinor.InM3 M3SeventhExcludedMinor.G_K1222 ∧
+      M3SeventhExcludedMinor.InM3 M3SeventhExcludedMinor.G_con_apex ∧
+        M3SeventhExcludedMinor.InM3 M3SeventhExcludedMinor.G_con_oct ∧
+          M3SeventhExcludedMinor.InM3 M3SeventhExcludedMinor.G_del_oct ∧
+            M3SeventhExcludedMinor.InM3 M3SeventhExcludedMinor.G_del_apex
+
+K1222 [0, 1, 2, 3, 4, 5, 6] 12
+con_apex [0, 0, 1, 2, 3, 4, 5] 12
+con_oct [0, 1, 2, 1, 3, 4, 5] 12
+del_oct [0, 1, 2, 3, 4, 5, 6] 11
+del_apex [0, 1, 2, 3, 4, 5, 6] 11
+
+6c37076872173dc6ecf77b0dee56c2a700d3a8366586bc6d3586ffaae090c799  M3SeventhExcludedMinor.lean
+f984cbdf115385a463ec99cd2f05beb3335a528c2d2ed11d15c6798cd96a4820  m3-seventh-excluded-minor.tex
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+8d9987b7ce875059cb8e9e8a66bc871cb29777f2a3435c98ef7069cee49400db  lakefile.toml
+5433c5627170bc9b607b6849bcbdffa3f1ece5e27de06be5c2b4d8fd1083bb99  lake-manifest.json
+3b0c75aa85b9239ce91c1441c62b838e221daf5dcf2ad0d874e79b1e1cba1178  bridge.py
+15f7d8623dfcf75072c57500cfd0cc29d421e2212906b01aedcccb56986db428  m3-seventh-excluded-minor.pdf
+f756fc7350eb0953f4886731f1a7c87eb53c346df9949053fcd8621cf717aa20  m3-seventh-excluded-minor-verification.zip

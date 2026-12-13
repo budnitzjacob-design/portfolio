@@ -1,0 +1,52 @@
+Totient fibers at a power of two times an odd prime
+
+Lean 4.36.0 checks the disjoint formula, nonsingleton theorem, s = 3 progression and examples, and the non-Fermat equivalence starting at one. The general congruence construction, Fermat cases, range starting at three and covering argument are written proofs.
+
+Unpack in an empty folder. With elan installed, run
+
+lake exe cache get
+lake env lean HeOpenProblem16.lean
+tectonic he-open-problem-16.tex
+
+Check the eight axiom reports and types against replay.txt. Use Python without optimization.
+
+'HeOpenProblem16.totient_fiber_two_pow_mul_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeOpenProblem16.branch1_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeOpenProblem16.branch1_disjoint_branch2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeOpenProblem16.totient_fiber_no_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeOpenProblem16.totient_fiber_ncard_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeOpenProblem16.open_problem_16a_s3_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeOpenProblem16.open_problem_16a_s3_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeOpenProblem16.open_problem_16a_uniform_sierpinski' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeOpenProblem16.totient_fiber_two_pow_mul_prime {s q : ℕ} (_hs : 1 ≤ s) (hq : Nat.Prime q) (hq2 : q ≠ 2) :
+  HeOpenProblem16.totientFiber (2 ^ s * q) =
+    (⋃ r ∈ Finset.Icc 1 s, HeOpenProblem16.branch1 s q r) ∪ HeOpenProblem16.branch2 s q
+HeOpenProblem16.branch1_disjoint {s q r₁ r₂ : ℕ} (hq : Nat.Prime q) (hq2 : q ≠ 2) (hne : r₁ ≠ r₂) :
+  Disjoint (HeOpenProblem16.branch1 s q r₁) (HeOpenProblem16.branch1 s q r₂)
+HeOpenProblem16.branch1_disjoint_branch2 {s q r : ℕ} (hq : Nat.Prime q) (hq2 : q ≠ 2) (_hr : 1 ≤ r) :
+  Disjoint (HeOpenProblem16.branch1 s q r) (HeOpenProblem16.branch2 s q)
+HeOpenProblem16.totient_fiber_no_singleton {s q : ℕ} (hs : 1 ≤ s) (hq : Nat.Prime q) (hq2 : q ≠ 2) (n : ℕ) :
+  n ∈ HeOpenProblem16.totientFiber (2 ^ s * q) → ∃ n' ∈ HeOpenProblem16.totientFiber (2 ^ s * q), n' ≠ n
+HeOpenProblem16.totient_fiber_ncard_ne_one {s q : ℕ} (hs : 1 ≤ s) (hq : Nat.Prime q) (hq2 : q ≠ 2) :
+  (HeOpenProblem16.totientFiber (2 ^ s * q)).ncard ≠ 1
+HeOpenProblem16.open_problem_16a_s3_explicit {q : ℕ} (hq : Nat.Prime q) (hq17 : 17 < q) (hmod : q % 30 = 17) :
+  HeOpenProblem16.totientFiber (2 ^ 3 * q) = ∅ ∧ ¬Nat.Prime (8 * q + 1) ∨
+    HeOpenProblem16.totientFiber (2 ^ 3 * q) = {8 * q + 1, 2 * (8 * q + 1)} ∧ Nat.Prime (8 * q + 1)
+HeOpenProblem16.open_problem_16a_s3_witnesses :
+  HeOpenProblem16.totientFiber (2 ^ 3 * 47) = ∅ ∧ HeOpenProblem16.totientFiber (2 ^ 3 * 107) = {857, 1714}
+HeOpenProblem16.open_problem_16a_uniform_sierpinski {q : ℕ} (hq : Nat.Prime q) (hq2 : q ≠ 2)
+  (hnotFermat : ∀ (u : ℕ), q ≠ 2 ^ u + 1) :
+  (∀ s ≥ 1,
+      ∀ (a b c : ℕ),
+        a ∈ HeOpenProblem16.totientFiber (2 ^ s * q) →
+          b ∈ HeOpenProblem16.totientFiber (2 ^ s * q) →
+            c ∈ HeOpenProblem16.totientFiber (2 ^ s * q) → a = b ∨ a = c ∨ b = c) ↔
+    ∀ r ≥ 1, ¬Nat.Prime (2 ^ r * q + 1)
+
+6cd2abec66c3507618b9d2c5c2aa7ab66466783eca402c0c84382f88607b6bdf  HeOpenProblem16.lean
+9b1b2a7087565dd2ff1dbee0b31d8459d409e3bbe400e6e6e8d1e8fc5a0595a1  he-open-problem-16.tex
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+8d9987b7ce875059cb8e9e8a66bc871cb29777f2a3435c98ef7069cee49400db  lakefile.toml
+5433c5627170bc9b607b6849bcbdffa3f1ece5e27de06be5c2b4d8fd1083bb99  lake-manifest.json
+950ccedc8feecc1b16b82ba6450beaa3dcbcead12aec38b721272d5ad909d7ff  he-open-problem-16.pdf
+7eaa3ce399411a18d2b68c6fda22b9dab556e8fbce2e7886f20a52d6ad8a9eb9  he-open-problem-16-verification.zip

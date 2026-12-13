@@ -1,0 +1,163 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\Large\bfseries An excluded minor for \(\mathcal M_3\) from \(K_{1,2,2,2}\)}
+\author{Jacob Budnitz}
+\date{December 13, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Booker Smith proved that the cycle matroid of \(K_{1,2,2,2}\) lies outside \(\mathcal M_3\) and asked whether it is minimal. We certify membership for every proper minor. Two edge orbits reduce the verification to four sparse chains, the largest with 3,182 entries. A cubic dual witness also gives a short check of nonmembership.
+% For an applied proof, name the decision, calculation, or check the result enables.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+\section{Background and problem statement}
+In \cite{egfs2025} (Definitions~5.8 and~8.3), Engel, de Gaay Fortman, and Schreieder define for each prime~\(p\) a minor-closed class \(\mathcal{M}_p\) of regular matroids arising from the Albanese graph \(\operatorname{Alb}_p(R)\) of a regular matroid~\(R\), and ask in Problem~8.8 for the excluded minors of \(\mathcal{M}_p\). For \(p = 3\), Booker Smith \cite{smith2026} certifies six excluded minors of \(\mathcal{M}_3\) and identifies \(M(K_{1,2,2,2})\)—the graphic matroid of the complete \(4\)-partite graph \(K_{1,2,2,2}\) obtained by deleting a \(3\)-edge matching from \(K_7\)—as a candidate seventh excluded minor, noting explicitly that while a dual obstruction places \(M(K_{1,2,2,2}) \notin \mathcal{M}_3\), its \(36\) single-element minors had not yet received primal certificates.
+
+Let \(G = (V, E)\) be a connected loopless multigraph on \(n = |V|\) vertices with \(m = |E|\) oriented edges \(e = (u_e \to v_e)\) and corank \(c = m - (n - 1)\). Fix a basis of the \(\mathbb{F}_3\)-cycle space \(Z_1(G, \mathbb{F}_3)\), giving Albanese step vectors \(b_e \in \mathbb{F}_3^c\) (\(e \in E\)) satisfying the vertex cut equations \(\sum_{e \in E} c_G(v, e) b_e = 0\) for every \(v \in V\), where \(c_G(v, e) = +1\) if \(u_e = v\), \(-1\) if \(v_e = v\), and \(0\) otherwise.
+
+\begin{definition}[Classes \(\mathcal{M}_3\) and \(\tilde{\mathcal{M}}_3\) for graphic matroids \cite{egfs2025,smith2026}]
+A \emph{primal \(1\)-chain} for \(M(G)\) with color profile \(\lambda : E \to \mathbb{F}_3\) is a family of functions \(f_e : \mathbb{F}_3^c \to \mathbb{F}_3\) (\(e \in E\)) satisfying:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{(Color profile)} \(\sum_{x \in \mathbb{F}_3^c} f_e(x) = \lambda_e\) for every \(e \in E\);
+\item \emph{(Cut closedness)} \(\sum_{e \in E} c_G(v, e)\bigl(f_e(x - b_e) - f_e(x)\bigr) = 0\) for every \(v \in V\) and every \(x \in \mathbb{F}_3^c\).
+\end{enumerate}
+We have \(M(G) \in \mathcal{M}_3\) if \(M(G)\) admits a primal \(1\)-chain with constant color profile \(\lambda_e = 1\) for all \(e \in E\), and \(M(G) \in \tilde{\mathcal{M}}_3\) if it admits a primal \(1\)-chain with \(\lambda_e \neq 0\) for some \(e \in E\) \cite[Remark~8.5]{egfs2025}.
+\end{definition}
+
+In particular, \(M(G) \in \mathcal{M}_3\) implies \(M(G) \in \tilde{\mathcal{M}}_3\). Our main result certifies \(M(K_{1,2,2,2})\) as an excluded minor of \(\mathcal{M}_3\).
+
+\begin{theorem}[Excluded minor of \(\mathcal{M}_3\)]
+\label{thm:main}
+The graphic regular matroid \(M(K_{1,2,2,2})\) satisfies \(M(K_{1,2,2,2}) \notin \tilde{\mathcal{M}}_3\) (in particular, \(M(K_{1,2,2,2}) \notin \mathcal{M}_3\)), while every proper minor of \(M(K_{1,2,2,2})\) belongs to \(\mathcal{M}_3\). Hence \(M(K_{1,2,2,2})\) is an excluded minor of \(\mathcal{M}_3\).
+\end{theorem}
+
+\section{Dual obstruction for \(M(K_{1,2,2,2}) \notin \tilde{\mathcal{M}}_3\)}
+
+\begin{lemma}[Universal dual obstruction]
+\label{lem:dual}
+Let \(G = (V, E)\) have Albanese step vectors \((b_e)_{e \in E}\) in \(\mathbb{F}_3^c\). Suppose there exist vertex potentials \(h_v : \mathbb{F}_3^c \to \mathbb{F}_3\) (\(v \in V\)) and a distinguished edge \(e_0 \in E\) such that for every \(e = (u_e \to v_e) \in E\) and every \(x \in \mathbb{F}_3^c\),
+\[
+\bigl(h_{u_e}(x + b_e) - h_{v_e}(x + b_e)\bigr) - \bigl(h_{u_e}(x) - h_{v_e}(x)\bigr) = \delta_{e, e_0}.
+\]
+Then every primal chain has \(\lambda_{e_0}=0\). In particular \(M(G)\notin\mathcal M_3\).
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that \((f_e)_{e \in E}\) is a primal \(1\)-chain with color profile \((\lambda_e)\). Assume \(\lambda_{e_0}\ne0\). Consider the double sum
+\[
+S = \sum_{x \in \mathbb{F}_3^c} \sum_{v \in V} h_v(x) \sum_{e \in E} c_G(v, e)\bigl(f_e(x - b_e) - f_e(x)\bigr).
+\]
+By cut closedness, the inner sum vanishes for every \((x, v)\), so \(S = 0\). On the other hand, interchanging sums and using \(\sum_{v \in V} h_v(x) c_G(v, e) = h_{u_e}(x) - h_{v_e}(x)\) together with the change of variable \(y = x - b_e\) on the shifted term gives
+\[
+S = \sum_{e \in E} \sum_{y \in \mathbb{F}_3^c} \Bigl[\bigl(h_{u_e}(y + b_e) - h_{v_e}(y + b_e)\bigr) - \bigl(h_{u_e}(y) - h_{v_e}(y)\bigr)\Bigr] f_e(y)
+\]\[= \sum_{e \in E} \delta_{e, e_0} \sum_{y \in \mathbb{F}_3^c} f_e(y) = \lambda_{e_0} \neq 0,
+\]
+a contradiction.
+\end{proof}
+
+Label the vertices of \(K_{1,2,2,2}\) by \(\{0, 1, \dots, 6\}\) with apex~\(0\) and missing matching \(\{1, 2\}, \{3, 4\}, \{5, 6\}\). Using the spanning star at~\(0\) (edges \(e_0, \dots, e_5\)) and the \(c = 12\) octahedron edges (\(e_6, \dots, e_{17}\)), Gaussian elimination over \(\mathbb{F}_3\) on degree-\(\le 3\) polynomials in \(\mathbb{F}_3[x_0, \dots, x_{11}]\) yields an explicit dual witness \((h_0, \dots, h_6)\) with \(h_6 = 0\) and only \(139\) nonzero monomial terms in total (counts \(43, 22, 22, 24, 20, 8, 0\) across vertices \(0, \dots, 6\)), giving the right side \(\delta_{e,5}\) in the lemma (on edge \(e_5 = (0, 6)\)). Direct expansion verifies the identities. Since every monomial has degree at most~\(3\) with each variable exponent at most~\(2\), this calculation needs no enumeration of the \(3^{12} = 531{,}441\) vertices of \(\operatorname{Alb}_3\).
+
+For completeness, the profile is constant here, as in the biconnected case discussed by Smith \cite[Section~2]{smith2026}. Multiply the cut equation by \(x_j\) and sum over \(x\). Translation gives \(\sum_e c_G(v,e)b_{e,j}\lambda_e=0\). Thus multiplying coordinates by \(\lambda_e\) preserves the cycle space. On any oriented triangle the resulting flow has equal weights on its three edges. Every outer edge forms a triangle with two apex edges, and the outer graph is connected. Hence all weights equal \(\lambda_5=0\), proving exclusion from \(\tilde{\mathcal M}_3\).
+
+\section{Orbit reduction and primal certificates for all \(36\) single-element minors}
+Since \(\mathcal{M}_3\) is minor-closed, to show every proper minor of \(M(K_{1,2,2,2})\) lies in \(\mathcal{M}_3\) it suffices to verify all \(36\) single-element deletions and contractions. The automorphism group \(\operatorname{Aut}(K_{1,2,2,2})\) has order \(48\) (the hyperoctahedral group \(B_3\) acting on the three antipodal pairs \(\{1, 2\}, \{3, 4\}, \{5, 6\}\) while fixing the apex~\(0\)) and acts transitively on the \(6\) apex edges and transitively on the \(12\) octahedron edges. Thus all \(36\) single-element minors fall into four isomorphism classes, represented by contracting or deleting the apex edge \((0, 1)\) or the octahedron edge \((1, 3)\).
+
+The following table identifies the literal data in the Lean file. A vertex map lists the images of vertices zero through six. In a contraction we discard only the contracted edge.
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+Operation & Vertex map & Cycle dimension & Chain entries\\
+\midrule
+Contract \((0,1)\)&0012345&12&460\\
+Contract \((1,3)\)&0121345&12&256\\
+Delete \((1,3)\)&0123456&11&376\\
+Delete \((0,1)\)&0123456&11&3182\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each row and the original graph, \texttt{bridge.py} compares unordered endpoint multisets and checks the cut equations for each column of the step matrix. Its rows contain every standard unit vector. The columns therefore give \(m-n+1\) independent cycles, a basis by connectivity. This identifies the coordinate systems with the Albanese systems of \cite[Section~3]{smith2026}. Changing cycle basis simply relabels the points by an invertible linear map. Reversing an edge replaces its step by its negative and its coefficient function by \(x\mapsto f_e(x-b_e)\), preserving the profile and cut equations.
+
+\section{Verification and scope}
+Lean checks the dual identities, exclusion of an everywhere-nonzero profile, the edge reduction and all four chains. It sums each color and accumulates signed boundary contributions by vertex and point in a ternary trie. A zero boundary checks all points, including those outside the listed support. The graph identifications use the separate finite check above. Profile constancy and passage to all proper minors by minor closure \cite[Proposition~7.2]{egfs2025} are written arguments. This certifies Smith's candidate and leaves the full list in Problem~8.8 open. Priority for minimality remains subject to further comparisons.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz directed problem selection and set the verification and editorial standards. Google Gemini constructed the dual and primal certificates, formalized the finite checks and drafted the paper. OpenAI Codex compared the definitions with the sources, added the profile argument and graph checks, revised the paper and replayed Lean.
+
+\begin{thebibliography}{9}
+\bibitem{egfs2025} P. Engel, O. de Gaay Fortman, and S. Schreieder, \emph{Matroids and the integral Hodge conjecture for abelian varieties}, preprint \texttt{arXiv:2507.15704}, July 2025.
+\bibitem{smith2026} B. Smith, \emph{New excluded minors for the class \(\mathcal{M}_3\) of regular matroids}, preprint \texttt{arXiv:2607.20954v1}, July 23, 2026.
+\end{thebibliography}
+\end{document}

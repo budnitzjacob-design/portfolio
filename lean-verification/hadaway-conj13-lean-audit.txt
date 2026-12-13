@@ -1,0 +1,27 @@
+# Lucky spots in parking functions, December 13, 2026
+
+Unpack into a clean directory. With elan installed run
+    shasum -a 256 -c SHA256SUMS
+    lake exe cache get
+    lake env lean HadawayConj13.lean
+Use the included manifest without updating it. Tectonic builds hadaway-conj13.tex.
+
+Theorem 1 in namespace HadawayConj13
+(a) fPoly_natDegree, fPoly_leadingCoeff, rCoeff_pos for j ≥ 2.
+(b) hadaway_conj13_exact for 2 ≤ j ≤ n. IsParkingFunction checks all final spots below n, and luckySpotCount tests preferred and actual spot j−1 on the zero-based street.
+(c) hadaway_conj13_asymptotic for fixed j ≥ 2 with denominator pfCount n. pfCount_eq identifies it with (n+1)^(n−1) for positive n after cancellation.
+The explanatory examples, attribution and prose are outside these checks. Lean 4.36.0 replay succeeded with linter warnings and only the standard three axioms. The earlier solution and Lean proof are at https://github.com/aliromman/math/tree/7f6a005afe96173301f80cf6b50539aa1502550c/conjectures/LuckySpots . No novelty or priority is claimed.
+'HadawayConj13.hadaway_conj13_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadawayConj13.fPoly_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadawayConj13.fPoly_leadingCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadawayConj13.rCoeff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadawayConj13.hadaway_conj13_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+abb0a0918129aa2e7fe68197d30a3b08996309ebcdc59c47ae09f9218776a43a  HadawayConj13.lean
+0000472fdd90b7c21b9961c080bc3b934a628188874eaa435932e52abed0fb74  README.md
+647ac0e31e7d431fb5855d53f2b4b74a3f661e57af451eb27b2bd727d41bf031  axioms.txt
+e372a15db97ccbf2e741b5467679d31ce85cec162aae9334deb452eccb85a2e9  hadaway-conj13.pdf
+b0e9974568a7f5e913c278f9b9a48c52fd3115ee0da4e21f51eb613512b69505  hadaway-conj13.tex
+5433c5627170bc9b607b6849bcbdffa3f1ece5e27de06be5c2b4d8fd1083bb99  lake-manifest.json
+7bcab3671aa44440d69456069d0a6c74ac169cf1b284f48a302cecde58be1e95  lakefile.toml
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+4841c9662df761b3d79b12d8cc366cdd2bf53b031ea3bd8b1b3c178eef08d4e6  hadaway-conj13-verification.zip

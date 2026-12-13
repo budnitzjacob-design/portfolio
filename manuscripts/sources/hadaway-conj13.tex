@@ -1,0 +1,177 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Lucky spots in parking functions}
+\author{Jacob Budnitz}
+\date{December 13, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+A spot is lucky if its occupant asked for it. We give a Lean verification of the formula for the number of parking functions in which a specified spot is lucky. The key cancellation comes from counting the last letter of the parking alphabet across words with two or more empty spots. Ali Romman previously gave the same formula, argument and a Lean proof.
+\end{abstract}
+\maketitle
+
+Cars arrive in order with preferences in $\{1,\ldots,n\}$. Each takes the first vacant spot at or beyond its preference. A word of length $n$ is a parking function if all cars park within these $n$ spots. Let $L(n,j)$ count such words in which the occupant of spot $j$ preferred $j$. For example, $(2,2,1)$ makes spots 1 and 2 lucky. The second car takes spot 3.
+
+Butler, Hadaway, Lenius, Martens and Moats conjectured the polynomial form and limit below \cite[Conjecture 13]{hadaway2026}. Romman's public solution \cite{romman} gives both formulas and a Lean formalization. We present the argument in terms of a weighted binomial sum and document a further Lean check. We claim no priority for the theorem, proof or formalization.
+
+\begin{theorem}[Lucky-spot formula]\label{thm:main}
+For every integer \(j \ge 2\), define the polynomial \(f_j \in \mathbb{Q}[x]\) by
+\[
+f_j(x) \;=\; \frac{1}{2j} \sum_{m=0}^{j-2} \binom{x}{m} j^m (x - j + 1)^{j-2-m},
+\]
+where \(\binom{x}{m} = \frac{x(x-1)\cdots(x-m+1)}{m!}\). The following hold.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \(\deg f_j = j - 2\), with strictly positive leading coefficient
+\[
+r_j \;=\; \frac{1}{2j} \sum_{m=0}^{j-2} \frac{j^m}{m!} \;>\; 0.
+\]
+\item For every integer \(n \ge j\),
+\[
+L(n,j) \;=\; \frac{j+1}{2j}(n+1)^{n-1} \;-\; f_j(n)(n-j+1)^{n-j+1}.
+\]
+\item For every fixed \(j \ge 2\), the proportion of parking functions of length \(n\) in which spot \(j\) is lucky satisfies
+\[
+\lim_{n \to \infty} \frac{L(n,j)}{(n+1)^{n-1}} \;=\; \frac{j+1}{2j} \;-\; r_j e^{-j}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\section{Two counts by rotation}
+Write $F_i$ for the number of parking functions of length $i$, with $F_0=1$. For $0\le q<b$, place $q$ cars on a circle of $b$ spots, continuing around the circle whenever necessary. Each word leaves $b-q$ vacancies. Rotating preferences rotates the vacancies, so exactly $(b-q)b^q/b$ words leave spot $b$ empty. These are precisely the words that park on a line of length $b-1$, since a vacant final spot was never reached. Taking $b=i+1$ and $q=i$ gives $F_i=(i+1)^{i-1}$.
+
+Now allow cars to drive past the end of a line of $c$ spots and leave. For a uniformly random word of length $m\ge c$ on these spots, the probability that spot $c$ is lucky is
+\[
+ K_c=\frac{c+1}{2c}.
+\]
+Indeed, run the first $c$ cars on a circle. Up to and including the arrival filling $c$, the line and circle agree, since a wrap requires $c$ to be occupied already. Later arrivals cannot change its luck. At arrival $s$ the preferred spot is uniform and $c-s+1$ spots are free. The expected number of lucky spots is therefore $\sum_{s=1}^c(c-s+1)/c=(c+1)/2$. Rotation gives the same probability at each spot.
+
+\section{Separating the street}
+Fix $2\le j\le n$ and put $B=n+1-j$. Among words of length $m\ge j$ on the first $j$ spots, let $A(m)$ count those filling all $j$ spots with $j$ lucky, allowing overflow. Define for every $m\ge0$
+\[
+ E(m)=K_j j^m-\sum_{i=0}^{\min(m,j-2)}
+ \binom mi F_i K_{j-1-i}(j-1-i)^{m-i}.
+\]
+Then $A(m)=E(m)$ for $m\ge j$. Indeed, among words making $j$ lucky, discard those with first vacancy $i+1<j$. No car reaches that vacancy. Exactly $i$ letters lie to its left and form a parking function there. Choose their positions and their word. The remaining letters act on the $j-1-i$ spots to its right, where the preceding rotation argument applies.
+
+Choose the $m$ positions of the preferences at most $j$ in a word of length $n$. These cars alone must fill the first $j$ spots. Exactly $m-j$ of them then enter the upper block at its first spot. To check success there, process these arrivals last. This reordering preserves success because swapping adjacent preferences preserves the occupied set on an unbounded line. If their first free choices differ, each takes its own choice in either order. If they coincide, the two cars take that spot and the next free one. Success on a finite line means that the final set stays within the line.
+
+Thus the $n-m$ upper preferences need only park on $B-1$ spots, since the overflow cars can take any remaining vacancies. The first rotation count gives
+\[
+ B L(n,j)=\sum_{m=j}^n \binom nm B^{n-m}(m-j+1)E(m).
+\]
+
+\section{Completing the sum}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First extend the sum to all $0\le m\le n$. For $N>0$ and $a>0$, the binomial theorem and its derivative give
+\[
+ \sum_{u=0}^N\binom Nu a^u B^{N-u}(u-d)
+ =[Na-d(a+B)](a+B)^{N-1}.
+\]
+For the $K_j$ term take $(N,a,d)=(n,j,j-1)$, giving $B(n+1)^{n-1}$ before multiplication by $K_j$. For the term indexed by $i$, use $\binom nm\binom mi=\binom ni\binom{n-i}{m-i}$ and set $u=m-i$. Now $N=n-i$ and $a=d=j-1-i$, so $a+B=N$ and the sum vanishes.
+
+It remains to subtract the terms with $m<j-1$, since the weight at $j-1$ is zero. Each such word has at least two vacancies. Its first vacancy $i+1$ lies strictly before $j$. With $c_i=j-1-i$ and $t_i=\binom mi F_i c_i^{m-i}$, count all words and then all occurrences of the letter $j$:
+\[
+ \sum_{i=0}^m t_i=j^m,\qquad
+ \sum_{i=0}^m t_i\frac{m-i}{c_i}=m j^m/j.
+\]
+The second equality holds because each of the $m-i$ right-hand letters is uniform on $c_i$ choices. Substituting $m-i=c_i+(m-j+1)$ gives
+\[
+ (m-j+1)\sum_i t_i/c_i=(m/j-1)j^m.
+\]
+Since $2E(m)=j^m/j-\sum_i t_i/c_i$, we obtain $(m-j+1)E(m)=j^m/(2j)$. Subtracting this contribution and dividing by $B$ gives
+\[
+ L(n,j)=K_j(n+1)^{n-1}-\frac1{2j}\sum_{m=0}^{j-2}\binom nm j^m B^{n-1-m}.
+\]
+Factoring out $B^{n-j+1}$ gives (b). Each term in $f_j$ has degree $j-2$ with leading coefficient $j^m/(2j\,m!)$, proving (a). After division by $F_n$, the correction becomes
+\[
+ \frac{f_j(n)}{(n+1)^{j-2}}\left(1-\frac{j}{n+1}\right)^{n+1-j}
+ \longrightarrow r_j e^{-j}
+\]
+for fixed $j$, by the leading term and the exponential limit. This proves (c).
+\end{proof}
+
+For instance, $f_2=1/4$, so $L(3,2)=12-1=11$ out of 16. The limiting proportion for spot 2 is $(3-e^{-2})/4$.
+
+\newpage
+\section{Formal verification}
+\raggedright
+The module \texttt{HadawayConj13.lean} uses zero-based spots internally. Its count tests spot $j-1$ and requires all cars to park within the street. In namespace \texttt{HadawayConj13}, the declarations \texttt{fPoly\_natDegree}, \texttt{fPoly\_leadingCoeff} and \texttt{rCoeff\_pos} give (a). The declarations \texttt{hadaway\_conj13\_exact} and \texttt{hadaway\_conj13\_asymptotic} give (b) and (c), the latter using the parking-function count evaluated by \texttt{pfCount\_eq}. The replay with Lean and Mathlib 4.36.0 reports only propositional extensionality, classical choice and quotient soundness for the five declarations. The examples and the presentation of the proof are explanatory.
+
+\section{Author contributions and use of AI}
+Jacob Budnitz directed the verification and publication process and set the manuscript standards. Google Gemini prepared the original derivation, Lean formalization and draft. OpenAI Codex identified Romman's earlier solution, compared the statements, replayed the Lean file and rewrote the exposition using Romman's argument.
+
+\begin{thebibliography}{9}
+\bibitem{hadaway2026} S. Butler, K. Hadaway, V. Lenius, P. Martens and M. Moats, \href{https://cs.uwaterloo.ca/journals/JIS/VOL29/Hadaway/had3.pdf}{Lucky cars and lucky spots in parking functions}, J. Integer Seq. \textbf{29} (2026), Article 26.1.1.
+\bibitem{romman} A. Romman, \href{https://github.com/aliromman/math/tree/7f6a005afe96173301f80cf6b50539aa1502550c/conjectures/LuckySpots}{Proof of Butler, Hadaway, Lenius, Martens and Moats's Conjecture 13 on lucky spots in parking functions}, GitHub, \texttt{aliromman/math}, LuckySpots, revision 7f6a005, November 27, 2026.
+\end{thebibliography}
+\end{document}

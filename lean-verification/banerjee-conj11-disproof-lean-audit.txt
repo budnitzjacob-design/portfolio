@@ -1,0 +1,38 @@
+A three-state counterexample to two Schur stability bounds
+December 13, 2026
+
+Lean checks the matrix conditions, Rayleigh quotient, inverse and determinant roots above one. The spectral bounds from the quotient, the common determinant argument and the interpretation as eigenvalues are written steps.
+Evidence Press already showed that both iterations can fail in three states, even with positive entries in B. This different rational example uses one determinant sign to check both failures. No size or priority claim.
+Evidence Press, Theorem 5 https://doi.org/10.5281/zenodo.23690125
+
+With elan installed, extract into an empty directory and run lake exe cache get then lake env lean BanerjeeConj11.lean. Compare the axiom reports and types in BanerjeeConj11.lean.log. Its final 0 records the exit code. Compile with tectonic banerjee-conj11-disproof.tex.
+Run python3 check.py with SymPy installed and compare with exact.log for minors, row sums, stationary weights and characteristic polynomials.
+
+637e5b89d0b444f4cc3c6633ca7d47bce457e299f365ad846faf5a65b5827481  BanerjeeConj11.lean
+3a4d7a33d27bba79e58875baed6521b9063c91cfc480d56601c4f0d5bb44be91  manuscripts/banerjee-conj11-disproof.pdf
+a39fbae0942547d061bbab3acc41c25e6df0c058b748a81288e52446e91c5ea3  manuscripts/sources/banerjee-conj11-disproof-verification.zip
+
+'BanerjeeConj11.banerjee_conj11_disproved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BanerjeeConj11.P_not_schur_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BanerjeeConj11.R_not_schur_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+BanerjeeConj11.banerjee_conj11_disproved :
+  (∀ (i j : Fin 3), 0 < BanerjeeConj11.W i j) ∧
+    (∀ (i : Fin 3), BanerjeeConj11.W.mulVec BanerjeeConj11.onesVec i = 1) ∧
+      (∀ (i : Fin 3), 0 < BanerjeeConj11.piVec i) ∧
+        (∀ (j : Fin 3), BanerjeeConj11.W.transpose.mulVec BanerjeeConj11.piVec j = BanerjeeConj11.piVec j) ∧
+          BanerjeeConj11.B.transpose = BanerjeeConj11.B ∧
+            (∀ (x : Fin 3 → ℝ), x ≠ 0 → 0 < x ⬝ᵥ BanerjeeConj11.B.mulVec x) ∧
+              (∀ (i : Fin 3), BanerjeeConj11.B.mulVec BanerjeeConj11.onesVec i ≤ 493 / 500) ∧
+                0 < BanerjeeConj11.piVec ⬝ᵥ BanerjeeConj11.B.mulVec BanerjeeConj11.onesVec ∧
+                  (∀ (lam : ℝ) (x : Fin 3 → ℝ), x ≠ 0 → BanerjeeConj11.B.mulVec x = lam • x → 0 < lam ∧ lam < 1) ∧
+                    (BanerjeeConj11.invIplusB * (1 + BanerjeeConj11.t₀ • BanerjeeConj11.B) = 1 ∧
+                        (1 + BanerjeeConj11.t₀ • BanerjeeConj11.B) * BanerjeeConj11.invIplusB = 1) ∧
+                      (∃ lam, 1 < lam ∧ (lam • 1 - BanerjeeConj11.P_mat BanerjeeConj11.t₀).det = 0) ∧
+                        ∃ μ, 1 < μ ∧ (μ • 1 - BanerjeeConj11.R_mat).det = 0
+BanerjeeConj11.P_not_schur_stable : ∃ lam, 1 < lam ∧ (lam • 1 - BanerjeeConj11.P_mat BanerjeeConj11.t₀).det = 0
+BanerjeeConj11.R_not_schur_stable : ∃ μ, 1 < μ ∧ (μ • 1 - BanerjeeConj11.R_mat).det = 0
+BanerjeeConj11.B_rayleigh_lower :
+  have v := ![-1, 2, 0];
+  v ⬝ᵥ BanerjeeConj11.B.mulVec v = 493 / 500 * v ⬝ᵥ v ∧ v ≠ 0
+'BanerjeeConj11.B_rayleigh_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+0

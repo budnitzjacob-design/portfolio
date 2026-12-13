@@ -1,0 +1,49 @@
+The Hermite coupling spectrum by finite orthogonality
+December 13, 2026
+
+Given distinct real roots, Lean checks heat scaling, orthogonality, mode ratios and the factored matrix spectrum. The paper proves root existence, identifies the root derivative and extracts the singular values.
+Hashemi and Hyun proved the result for unequal scales. This equal-scale proof uses a finite polynomial identity in place of Gaussian quadrature. Priority for this approach is uncertain.
+Hashemi and Hyun, Theorem A.1 https://arxiv.org/abs/2609.10367
+
+With elan installed, extract into an empty directory and run lake exe cache get then lake env lean HashemiConj41.lean. Compare the axiom reports and types in HashemiConj41.lean.log. Its final 0 records the exit code. Compile with tectonic hashemi-conj41-proof.tex.
+
+2a7bc74fe4413f12b5dc606485345d3f7e678c0f40c8958f0b5432d0f02b6750  HashemiConj41.lean
+045df43c2f5a2c28af3af5b6c9331e12a6639174f5446ce661e781cc4396d59f  manuscripts/hashemi-conj41-proof.pdf
+f092698580fb04dba1e5615e457c6e0571c15aafa59616ed3510328d22883d0d  manuscripts/sources/hashemi-conj41-proof-verification.zip
+
+'HashemiConj41.hashemi_conj_4_1_and_remark_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashemiConj41.hashemi_remark_4_2_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashemiConj41.heatFlow_He_eval_sqrt2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashemiConj41.discrete_hermite_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]
+HashemiConj41.hashemi_conj_4_1_and_remark_4_2 {n : ℕ} (hn : 2 ≤ n) (h : Fin n → ℝ)
+  (hroots : ∀ (i : Fin n), Polynomial.eval (h i) (HashemiConj41.He n) = 0) (hinj : Function.Injective h) :
+  (HashemiConj41.E_mat h).transpose = HashemiConj41.E_mat h ∧
+    (((HashemiConj41.E_mat h).mulVec fun x => 1) = fun x => 1) ∧
+      (HashemiConj41.E_mat h).transpose * HashemiConj41.E_mat h =
+          ((HashemiConj41.Q_mat h).transpose * Matrix.diagonal fun m => (2 ^ (n - 1 - ↑m))⁻¹) * HashemiConj41.Q_mat h ∧
+        (∀ (m l : Fin n), HashemiConj41.normMode h m ⬝ᵥ HashemiConj41.normMode h l = if m = l then 1 else 0) ∧
+          (∀ (m : Fin n), ↑m < n - 1 → (HashemiConj41.normMode h m ⬝ᵥ fun x => 1) = 0) ∧
+            (∀ (m : Fin n),
+                (HashemiConj41.E_mat h).mulVec (HashemiConj41.normMode h m) =
+                    HashemiConj41.eigVal n m • HashemiConj41.normMode h m ∧
+                  0 < HashemiConj41.eigVal n m) ∧
+              ∀ (m : Fin n), HashemiConj41.eigVal n m ^ 2 = (2 ^ (n - 1 - ↑m))⁻¹
+HashemiConj41.hashemi_remark_4_2_symmetric {n : ℕ} (h : Fin n → ℝ) :
+  (HashemiConj41.E_mat h).transpose = HashemiConj41.E_mat h
+HashemiConj41.heatFlow_He_eval_sqrt2 (m : ℕ) (x : ℝ) :
+  Polynomial.eval (√2 * x) (HashemiConj41.heatFlow (HashemiConj41.He m)) =
+    √2 ^ m * Polynomial.eval x (HashemiConj41.He m)
+HashemiConj41.discrete_hermite_orthogonality {n : ℕ} (hn : 1 ≤ n) (h : Fin n → ℝ)
+  (hroots : ∀ (i : Fin n), Polynomial.eval (h i) (HashemiConj41.He n) = 0) (hinj : Function.Injective h) (m l : Fin n) :
+  ∑ i,
+      Polynomial.eval (h i) (HashemiConj41.He ↑m) / Polynomial.eval (h i) (Polynomial.derivative (HashemiConj41.He n)) *
+        (Polynomial.eval (h i) (HashemiConj41.He ↑l) /
+          Polynomial.eval (h i) (Polynomial.derivative (HashemiConj41.He n))) =
+    if m = l then ↑(↑m).factorial / ↑n.factorial else 0
+HashemiConj41.E_mat_matches_heatFlow_jacobian {n : ℕ} (hn : 1 ≤ n) (h : Fin n → ℝ)
+  (hroots : ∀ (i : Fin n), Polynomial.eval (h i) (HashemiConj41.He n) = 0) (hinj : Function.Injective h) (m i : Fin n) :
+  (HashemiConj41.E_mat h).mulVec (HashemiConj41.hermiteMode h m) i =
+    Polynomial.eval (√2 * h i) (HashemiConj41.heatFlow (HashemiConj41.He ↑m)) /
+      (√2 ^ (n - 1) * Polynomial.eval (h i) (Polynomial.derivative (HashemiConj41.He n)))
+'HashemiConj41.E_mat_matches_heatFlow_jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]
+0

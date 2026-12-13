@@ -1,0 +1,41 @@
+Three test profiles for fair draft menus
+December 13, 2026
+
+Lean 4.36.0 checks both four-agent menu bounds, the three-profile certificate and the five-cycle exclusion. The five-word upper bound on the cycle is cited from Theorem 6.8. C++ reproduces the survivor counts and checks two representative cycle count patterns. Python checks the earlier profiles and their relabelings.
+Both answers were already known. After a unanimous test, the earlier four-agent proof used five ranking profiles. Relabeling its data gives four. This certificate uses three. Whether fewer suffice is unsettled here.
+trureturing, panel and result https://github.com/the-omega-institute/trureturing/blob/131bffa85f7409708215064b652bafc68b95fcdb/D5/S3/Combinatorics/FairDivision/AnholcerMenuRefutation.lean
+
+With elan installed, extract into an empty directory and run lean FairDraftMenus.lean. Compare the axiom reports and types in lean.log. Its final 0 records the exit code. Compile with tectonic fair_draft_menus.tex.
+Run c++ -O3 -std=c++17 verify_fair_draft_menus.cpp -o verify && ./verify and compare with cpp.log. The 50000 random three-word trials are supplementary. Run python3 panel.py and compare with panel.log. This checks the two displayed lists and the four-row comparison. The Lean source requires only the pinned toolchain. See the PDF for the mapping of declarations to statements.
+
+926c9191045259d5d1092dfb255cf4ebea476dacb7b859d4c22eac8748609ad2  FairDraftMenus.lean
+dcf7cc5fb848b56e8f94d7a5b11af22db56d716c766ec0b89d6664f7ca7cec2b  manuscripts/fair-draft-menus.pdf
+75a3116b5623dff617a5175916e1c5e36dd46cd7bed57cdc31ba65fc613b6ab4  manuscripts/sources/fair-draft-menus-verification.zip
+
+'FairDraftMenus.no_two_word_menu_K4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FairDraftMenus.three_word_menu_K4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FairDraftMenus.no_universal_word_C5_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+FairDraftMenus.canonical_words_fail_witnesses :
+  FairDraftMenus.isEFXCompleteBool FairDraftMenus.W_123443 FairDraftMenus.P1 = false ∧
+    FairDraftMenus.isEFXCompleteBool FairDraftMenus.W_123443 FairDraftMenus.P2 = false ∧
+      FairDraftMenus.isEFXCompleteBool FairDraftMenus.W_123443 FairDraftMenus.P3 = false ∧
+        FairDraftMenus.isEFXCompleteBool FairDraftMenus.W_123434 FairDraftMenus.P1 = false ∧
+          FairDraftMenus.isEFXCompleteBool FairDraftMenus.W_123434 FairDraftMenus.P2 = false ∧
+            FairDraftMenus.isEFXCompleteBool FairDraftMenus.W_123434 FairDraftMenus.P3 = false
+'FairDraftMenus.canonical_words_fail_witnesses' depends on axioms: [propext, Quot.sound]
+FairDraftMenus.no_word_survives_three_witnesses (w : FairDraftMenus.Word 4 6) :
+  ¬FairDraftMenus.IsEFX (FairDraftMenus.completeGraph 4) w FairDraftMenus.P1 ∨
+    ¬FairDraftMenus.IsEFX (FairDraftMenus.completeGraph 4) w FairDraftMenus.P2 ∨
+      ¬FairDraftMenus.IsEFX (FairDraftMenus.completeGraph 4) w FairDraftMenus.P3
+'FairDraftMenus.no_word_survives_three_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+FairDraftMenus.no_two_word_menu_K4_6 (w1 w2 : FairDraftMenus.Word 4 6) :
+  ¬FairDraftMenus.IsTwoWordMenu (FairDraftMenus.completeGraph 4) w1 w2
+'FairDraftMenus.no_two_word_menu_K4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+FairDraftMenus.three_word_menu_K4_6 :
+  FairDraftMenus.IsThreeWordMenu (FairDraftMenus.completeGraph 4) FairDraftMenus.W_123443 FairDraftMenus.W_124334
+    FairDraftMenus.W_312442
+'FairDraftMenus.three_word_menu_K4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+FairDraftMenus.no_universal_word_C5_13 (w : FairDraftMenus.Word 5 13) :
+  ¬FairDraftMenus.IsUniversal FairDraftMenus.cycle5 w
+'FairDraftMenus.no_universal_word_C5_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+0

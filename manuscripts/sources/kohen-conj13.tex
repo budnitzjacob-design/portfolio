@@ -1,0 +1,244 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\usepackage{booktabs}
+\newcommand{\ct}{\operatorname{ct}}
+\hypersetup{pdftitle={Two counterexamples to Kohen's first-zero bound},pdfauthor={Jacob Budnitz}}
+\title[Two counterexamples to Kohen's first-zero bound]{\LARGE\bfseries Two counterexamples to Kohen's first-zero bound}
+\author{Jacob Budnitz}
+\date{December 13, 2026}
+\makeatletter
+\def\@setdate{\@date}
+\makeatother
+\begin{document}
+\setlength{\footskip}{30pt}
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Kohen asked whether the first $p^d$ powers of a Laurent polynomial of degree
+$d$ suffice to detect a constant term divisible by a prime $p$. We verify two
+known counterexamples. The first zero occurs at index $15$ modulo $2$ and
+at index $23$ modulo $3$, beyond the proposed cutoffs $8$ and $9$.
+We explain the delay in the binary example by a binomial sum and determine
+the smallest positive degree at which the bound can fail, both overall and
+at the prime $2$. Lean checks both first zeros.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
+
+\section{The proposed test}
+Let $P\in\mathbb Z[x,x^{-1}]$ and let $\ct(P)=[x^0]P$. Write $d$ for the
+largest absolute exponent with nonzero coefficient, taking $d=0$ for the
+zero polynomial. For a prime $p$, put $A_n=\ct(P^n)\bmod p$ for $n\ge0$.
+Thus $A_0=1$. Write $z_p(P)$ for the least $n$ with $A_n=0$, when one exists.
+
+Kohen \cite[Proposition~12]{kohen} proved that a finite prefix suffices
+to decide whether a zero occurs. For one variable, Conjecture~13 proposes
+the test $z_p(P)<p^d$ whenever $z_p(P)$ exists. This is Conjecture~1 of
+the original preprint \cite{preprint}. A constant $P=p$ already gives
+$z_p(P)=1=p^0$. We focus on positive degree, where the test still fails.
+
+\begin{theorem}
+For the two polynomials below, the first zero and proposed cutoff are
+as follows.
+\[
+\begin{array}{@{}clccc@{}}
+\toprule
+p & P(x) & d & p^d & z_p(P)\\
+\midrule
+2 & P_2=x^{-2}+1+x^3 & 3 & 8 & 15\\
+3 & P_3=2x^{-2}+x^{-1}+1+x+x^2 & 2 & 9 & 23\\
+\bottomrule
+\end{array}
+\]
+Consequently, even the positive-degree restriction of Conjecture~13 is false.
+\end{theorem}
+
+The diagram starts at $n=0$ in each row. Squares mark the indices
+tested by the conjecture. Dots mark further nonzero residues, and a
+ring marks the first zero.
+\[
+\newcommand{\four}{\square\,\square\,\square\,\square}
+\newcommand{\dotsfour}{\bullet\,\bullet\,\bullet\,\bullet}
+\begin{array}{r@{\quad}l}
+p=2 & \four\,\four\;\vert\;\dotsfour\,\bullet\,\bullet\,\bullet\,\bigcirc\\[4pt]
+p=3 & \four\,\four\,\square\;\vert\;\dotsfour\,\dotsfour\,\dotsfour\,\bullet\,\bullet\,\bigcirc
+\end{array}
+\]
+\section{Earlier counterexamples}
+Offutt \cite[\S4.2]{offutt} listed precisely $P_3$ as the third example
+in April 2025, before the journal version of Kohen's paper appeared.
+Google DeepMind \cite{deepmind} formally proved that its first zero is $23$.
+The TrureTuring project \cite{trure} used $P_2$ and checked the odd terms
+at indices $0$ through $7$ and the even term at $15$. The proof below
+also accounts for the intervening indices $8$ through $14$.
+We claim no priority for the disproof or either example.
+
+\newpage
+\section{Proof of the theorem}
+\begin{proof}
+For $P_2$, a product with $a$ factors $x^{-2}$ and $b$ factors $x^3$ has
+exponent zero exactly when $a=3t$ and $b=2t$ for some $t\ge0$. Choose
+the $5t$ nonconstant factors and then the $2t$ positive powers. This gives
+\[
+ \ct(P_2^n)=\sum_{0\le t\le n/5}\binom{n}{5t}\binom{5t}{2t}.
+\]
+For $t=0,1,2,3$ the second factors are $1,10,210,5005$. Only $t=0$
+contributes modulo $2$ before index $15$. At $15$ the new summand is
+odd, so the constant term is even. Its exact value is $665\,666$.
+
+For $P_3$ let $Q=x^2P_3=2+x+x^2+x^3+x^4$. Set $b_{n,j}=[x^j]Q^n$
+in $\mathbb F_3$, starting with $b_{0,0}=1$ and $b_{0,j}=0$ for $j\ne0$.
+Multiplication by $Q$ gives
+\[
+ b_{n+1,j}=2b_{n,j}+\sum_{i=1}^{4}b_{n,j-i},
+ \qquad A_n=b_{n,2n}.
+\]
+Taking entries outside $0\le j\le4n$ to be zero, the successive rows give
+the following residues, read from left to right.
+\[
+\begin{array}{c|cccccccc}
+n & 0&1&2&3&4&5&6&7\\
+A_n&1&1&1&1&1&1&1&1\\ \midrule
+n&8&9&10&11&12&13&14&15\\
+A_n&2&1&1&1&1&1&2&1\\ \midrule
+n&16&17&18&19&20&21&22&23\\
+A_n&1&1&1&1&1&1&1&0
+\end{array}
+\]
+The first zero is at $23$, where the integer constant term is
+$24\,488\,878\,266\,083\,700$. The outer exponents give the stated degrees.
+\end{proof}
+
+\section{The delay for other trinomials}
+For $T_d=x^{1-d}+1+x^d$ with $d\ge2$, put $m=2d-1$. Since $d$ and
+$d-1$ are coprime, the same count gives the summands
+$\binom n{mt}\binom{mt}{dt}$. If $t_*$ is the least positive $t$ for
+which $\binom{mt}{dt}$ is odd, then $z_2(T_d)=mt_*$. Indeed, every
+positive-$t$ summand is even before that index, and the first odd one
+then has multiplier $\binom{mt_*}{mt_*}=1$. If no such $t$ exists, every
+constant term is odd.
+
+For $d=3,5,6,7$ the respective values of $t_*$ are $3,7,45,19$, giving
+first zeros $15,63,495,247$. These are finite comparisons. The largest
+delay here, $495$ against $64$, occurs at degree six.
+
+\newpage
+\section{Small positive degrees}
+In degree one write $n=pu+v$ with $0\le v<p$. Modulo $p$ we have
+$P(x)^n=P(x^p)^uP(x)^v$. The only possible multiple of $p$ among the
+exponents of the second factor is zero, so $A_n=A_u A_v$. Iterating over the digits shows that
+any zero forces one at an index below $p$. Thus $P_3$ has the least
+possible positive degree for a counterexample.
+
+For degree two modulo $2$, an even constant coefficient gives a zero
+at $1$. Otherwise reduce $P$ to $ax^{-2}+bx^{-1}+1+cx+ex^2$.
+Write $(r,s,t)$ for the coefficients of $P^n$ at $0,1,-1$ over
+$\mathbb F_2$. Squaring and then, for an odd index, multiplying by $P$
+gives the triples
+\[
+ 2n:\ (r,0,0),\qquad
+ 2n+1:\ (r+as+et,\;cr+bs,\;br+ct).
+\]
+At $3$ the constant term is $1+ac+eb$. If $ac\ne eb$, this is the
+first zero since $A_0=A_1=A_2=1$. If $ac=eb=0$, the relations
+$as=et=0$ persist from $(1,0,0)$ under both maps. If $ac=eb=1$, all
+four coefficients are $1$ and $s=t$ persists. In either equality case
+$r$ remains $1$. This proves that $P_2$ has the least positive degree
+at the prime $2$.
+
+\section{Verification}
+In \texttt{KohenConj13.lean}, the lemmas \texttt{witness\_p2\_d3} and
+\texttt{witness\_p3\_d2} verify the degrees, divisibility at the first zero
+and nondivisibility throughout the preceding prefix. The main result in the file,
+\texttt{not\_kohen\_conjecture\_13}, refutes the proposed test.
+The theorem \texttt{not\_positive\_degree\_cutoff} restricts the claim to
+positive degree and refutes that version as well.
+
+The small-degree and trinomial arguments are written proofs.
+The companion \texttt{check.py} independently computes the coefficients
+and checks the finite comparisons. We make no priority claim for the supplementary comparisons.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz directed the verification and publication review and set the
+standards for formal verification, presentation and attribution. Google
+Gemini supplied the examples, the binomial argument, the initial Lean
+proof and the draft. OpenAI Codex traced the prior examples, checked the
+computations, added the positive-degree formulation in Lean, supplied
+the small-degree argument and revised the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{deepmind} Google DeepMind, \href{https://github.com/google-deepmind/formal-papers-2025/blob/dbf4993261a477ad5c76c1189d1617b5ef27e5e4/arxiv/2504.19031/Papers/arxiv_2504_19031/Counterexamples.lean\#L957}{\emph{Formal Papers 2025}, arXiv:2504.19031}, \texttt{Counterexamples.lean},
+\texttt{leastZero\_additionalPoly3}, December 5, 2026.
+\bibitem{kohen} N. Kohen, \href{https://cs.uwaterloo.ca/journals/JIS/VOL29/Kohen/kohen9.pdf}{A linear representation for constant term sequences mod $p^a$ with applications to uniform recurrence}, J. Integer Seq. \textbf{29} (2026), Art.~26.4.2, \S1.1 and p.~9.
+\bibitem{preprint} N. Kohen, Preprint of \cite{kohen}, \href{https://arxiv.org/abs/2503.21988v1}{arXiv:2503.21988v1} (2025), Proposition~6 and Conjecture~1.
+\bibitem{offutt} J. Offutt, \href{https://arxiv.org/abs/2504.19031v1}{Automatic bounds on constant term sequences modulo primes}, arXiv:2504.19031v1 (2025), \S4.2, p.~7.
+\bibitem{trure} TrureTuring, \href{https://github.com/the-omega-institute/trureturing/issues/43309}{Research Kohen's constant-term cutoff conjecture}, issue 43309 and \href{https://github.com/the-omega-institute/trureturing/pull/43330}{pull request 43330}, December 11, 2026.
+\end{thebibliography}
+\end{document}

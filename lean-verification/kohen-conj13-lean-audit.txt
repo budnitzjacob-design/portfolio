@@ -1,0 +1,58 @@
+Two counterexamples to Kohen’s first-zero bound
+December 13, 2026
+
+
+Lean 4.36.0 checks Theorem 1 using integer Laurent polynomials and a proved reduction to ordinary polynomials over ZMod. The two witness lemmas check primality, degree, divisibility at the first zero and nondivisibility at all earlier natural indices. The two separate refutations imply the failure of the universal bound. The positive-degree version uses the binary witness. See lean-output.txt for definitions, types and transitive axioms.
+
+The integer constant terms, nonzero residue values, other trinomial examples and small-degree arguments are outside those Lean declarations. check.py computes exact integer prefixes and verifies residues, compares the four binary trinomials by convolution and binomial parity, and exhausts the two digit transitions for each of the 16 binary degree-at-most-two inputs with constant term one. The other 16 have zero at index one. Compare its output to arithmetic.json. The paper supplies the proofs of the digit recurrences, degree-one argument and general trinomial observation.
+
+SHA-256
+406caf9e0b360607b6c4e0cd3e1a56f6c264308c85202f877317e6e03817d2a9  README.md
+5c3505dd1fe11a5cba287b1715e2eca8116842113b984d7900c5a8485554edfa  KohenConj13.lean
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+8d9987b7ce875059cb8e9e8a66bc871cb29777f2a3435c98ef7069cee49400db  lakefile.toml
+5433c5627170bc9b607b6849bcbdffa3f1ece5e27de06be5c2b4d8fd1083bb99  lake-manifest.json
+18563515df0946fdc0bdfa0d1359d850f7b9d250fa9cf7ce253ec6242cf13c5f  check.py
+70685c17b556095b56c2689808cb1b56211148b6809fa5606c201f1cb7365579  arithmetic.json
+83db4dee69fc295076de2675d1c9e80be5084873e051edeb72a22906fda6f38a  lean-output.txt
+3642ab894f35399becae1ebbf7a963c4fbcd413b55581baff888b0d431e40883  kohen-conj13.tex
+bd6245cfc398142d48f5ad4e3c54daf080aeae1b9f73dea62908aad91fe9acc0  kohen-conj13.pdf
+5cdcdf0d5d844f346303e55743fd8a75037dc51a6366a7ebbb3f11d0627df8ce  kohen-conj13-verification.zip
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lake env lean -DwarningAsError=true KohenConj13.lean (exit 0)
+
+'KohenConj13.not_kohen_conjecture_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KohenConj13.witness_p2_d3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KohenConj13.witness_p3_d2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KohenConj13.kohen_conj13_disproved_p2_d3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KohenConj13.kohen_conj13_disproved_p3_d2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KohenConj13.not_positive_degree_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+def KohenConj13.laurentDeg : ℤ[T;T⁻¹] → ℕ :=
+fun P => P.coeff.support.sup Int.natAbs
+def KohenConj13.KohenConjecture13 : Prop :=
+∀ (p : ℕ),
+  Nat.Prime p →
+    ∀ (P : ℤ[T;T⁻¹]), (∃ n, ↑p ∣ (P ^ n).coeff 0) → ∃ n₀ < p ^ KohenConj13.laurentDeg P, ↑p ∣ (P ^ n₀).coeff 0
+def KohenConj13.PositiveDegreeCutoff : Prop :=
+∀ (p : ℕ),
+  Nat.Prime p →
+    ∀ (P : ℤ[T;T⁻¹]),
+      0 < KohenConj13.laurentDeg P →
+        (∃ n, ↑p ∣ (P ^ n).coeff 0) → ∃ n₀ < p ^ KohenConj13.laurentDeg P, ↑p ∣ (P ^ n₀).coeff 0
+def KohenConj13.P2 : ℤ[T;T⁻¹] :=
+T (-2) + 1 + T 3
+def KohenConj13.P3 : ℤ[T;T⁻¹] :=
+2 * T (-2) + T (-1) + 1 + T 1 + T 2
+KohenConj13.witness_p2_d3 :
+  Nat.Prime 2 ∧
+    KohenConj13.laurentDeg KohenConj13.P2 = 3 ∧
+      2 ∣ (KohenConj13.P2 ^ 15).coeff 0 ∧ ∀ n < 15, ¬2 ∣ (KohenConj13.P2 ^ n).coeff 0
+KohenConj13.witness_p3_d2 :
+  Nat.Prime 3 ∧
+    KohenConj13.laurentDeg KohenConj13.P3 = 2 ∧
+      3 ∣ (KohenConj13.P3 ^ 23).coeff 0 ∧ ∀ n < 23, ¬3 ∣ (KohenConj13.P3 ^ n).coeff 0
+KohenConj13.kohen_conj13_disproved_p2_d3 : ¬KohenConj13.KohenConjecture13
+KohenConj13.kohen_conj13_disproved_p3_d2 : ¬KohenConj13.KohenConjecture13
+KohenConj13.not_kohen_conjecture_13 : ¬KohenConj13.KohenConjecture13
+KohenConj13.not_positive_degree_cutoff : ¬KohenConj13.PositiveDegreeCutoff

@@ -1,0 +1,97 @@
+Balance certificates for syllogistic logic with most
+
+Lean 4.36.0 checks the mixed integer alternative, literal and Boolean completeness for finite premise lists over finite domains, including more and at least as many, and unbounded support for single certificates. The size calculation for the deletion models and passage to nonempty domains are written arguments. The lower bound does not cover arbitrary multistep rules.
+
+Unzip in a clean folder with elan installed. Run
+shasum -a 256 -c SHA256SUMS
+lake build
+lake env lean Audit.lean
+tectonic syllogistic-most-neg.tex
+Compare types and axiom dependencies with replay.txt. The root module imports six files. See boolean_sound_and_complete for the combined language and sound_and_complete for the eight sentence forms. MixedFarkasCert records weighted rows, which give a dual vector by collecting coefficients.
+
+SyllogisticMostNeg.evalSent_neg (M : SyllogisticMostNeg.FinModel) (φ : SyllogisticMostNeg.Sent) :
+  SyllogisticMostNeg.evalSent M φ.neg ↔ ¬SyllogisticMostNeg.evalSent M φ
+'SyllogisticMostNeg.evalSent_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+SyllogisticMostNeg.semConseq_iff_unsat (Γ : List SyllogisticMostNeg.Sent) (φ : SyllogisticMostNeg.Sent) :
+  SyllogisticMostNeg.SemConseq Γ φ ↔ SyllogisticMostNeg.Unsat (φ.neg :: Γ)
+'SyllogisticMostNeg.semConseq_iff_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+SyllogisticMostNeg.mixed_farkas_nat {m : Nat} (rows : List (SyllogisticMostNeg.Row m)) :
+  (∃ x, ∀ (r : SyllogisticMostNeg.Row m), r ∈ rows → r.sat x) ∨ Nonempty (SyllogisticMostNeg.MixedFarkasCert rows)
+'SyllogisticMostNeg.mixed_farkas_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+SyllogisticMostNeg.soundness_bot {Γ : List SyllogisticMostNeg.Sent} (h : SyllogisticMostNeg.SylBot Γ) :
+  SyllogisticMostNeg.Unsat Γ
+'SyllogisticMostNeg.soundness_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+SyllogisticMostNeg.soundness {Γ : List SyllogisticMostNeg.Sent} {φ : SyllogisticMostNeg.Sent}
+  (h : SyllogisticMostNeg.SylProv Γ φ) : SyllogisticMostNeg.SemConseq Γ φ
+'SyllogisticMostNeg.soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+SyllogisticMostNeg.syl_barbara (x y z : Nat) :
+  SyllogisticMostNeg.SylProv [SyllogisticMostNeg.Sent.all x y, SyllogisticMostNeg.Sent.all y z]
+    (SyllogisticMostNeg.Sent.all x z)
+'SyllogisticMostNeg.syl_barbara' depends on axioms: [propext, Classical.choice, Quot.sound]
+SyllogisticMostNeg.syl_most_inter (x y z : Nat) :
+  SyllogisticMostNeg.SylProv [SyllogisticMostNeg.Sent.most x y, SyllogisticMostNeg.Sent.most x z]
+    (SyllogisticMostNeg.Sent.some y z)
+'SyllogisticMostNeg.syl_most_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+SyllogisticMostNeg.syl_endrullis_moss_ex (x y z : Nat) :
+  SyllogisticMostNeg.SylProv
+    [SyllogisticMostNeg.Sent.all y x, SyllogisticMostNeg.Sent.all x z, SyllogisticMostNeg.Sent.most z y]
+    (SyllogisticMostNeg.Sent.most x y)
+'SyllogisticMostNeg.syl_endrullis_moss_ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+SyllogisticMostNeg.completeness_bot {Γ : List SyllogisticMostNeg.Sent} (hunsat : SyllogisticMostNeg.Unsat Γ) :
+  SyllogisticMostNeg.SylBot Γ
+'SyllogisticMostNeg.completeness_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+SyllogisticMostNeg.sound_and_complete_bot (Γ : List SyllogisticMostNeg.Sent) :
+  SyllogisticMostNeg.SylBot Γ ↔ SyllogisticMostNeg.Unsat Γ
+'SyllogisticMostNeg.sound_and_complete_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+SyllogisticMostNeg.sound_and_complete (Γ : List SyllogisticMostNeg.Sent) (φ : SyllogisticMostNeg.Sent) :
+  SyllogisticMostNeg.SylProv Γ φ ↔ SyllogisticMostNeg.SemConseq Γ φ
+'SyllogisticMostNeg.sound_and_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+SyllogisticMostNeg.sylBot_cyclePremises {n : Nat} (hn : 2 ≤ n) :
+  SyllogisticMostNeg.SylBot (SyllogisticMostNeg.cyclePremises n)
+'SyllogisticMostNeg.sylBot_cyclePremises' depends on axioms: [propext, Classical.choice, Quot.sound]
+SyllogisticMostNeg.evalSent_cycleDropModel {n i0 : Nat} (hn : 2 ≤ n) (hi0 : i0 < n) :
+  (∀ (z : SyllogisticMostNeg.Sent),
+      z ∈ SyllogisticMostNeg.cycleZeros n → SyllogisticMostNeg.evalSent (SyllogisticMostNeg.cycleDropModel n i0) z) ∧
+    ∀ (i : Nat),
+      i < n →
+        i ≠ i0 →
+          SyllogisticMostNeg.evalSent (SyllogisticMostNeg.cycleDropModel n i0)
+            (SyllogisticMostNeg.Sent.most (n + i) (SyllogisticMostNeg.nextMod n i))
+'SyllogisticMostNeg.evalSent_cycleDropModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+SyllogisticMostNeg.not_sylBotBounded_cyclePremises {n : Nat} (hn : 2 ≤ n) :
+  ¬SyllogisticMostNeg.SylBotBounded (n - 1) (SyllogisticMostNeg.cyclePremises n)
+'SyllogisticMostNeg.not_sylBotBounded_cyclePremises' depends on axioms: [propext, Classical.choice, Quot.sound]
+SyllogisticMostNeg.strict_hierarchy_bot (k : Nat) (hk : 1 ≤ k) :
+  ∃ Γ, SyllogisticMostNeg.SylBot Γ ∧ ¬SyllogisticMostNeg.SylBotBounded k Γ
+'SyllogisticMostNeg.strict_hierarchy_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+SyllogisticMostNeg.strict_hierarchy_prov (k : Nat) (hk : 1 ≤ k) :
+  ∃ Γ φ, SyllogisticMostNeg.SylProv Γ φ ∧ ¬SyllogisticMostNeg.SylProvBounded k Γ φ
+'SyllogisticMostNeg.strict_hierarchy_prov' depends on axioms: [propext, Classical.choice, Quot.sound]
+SyllogisticMostNeg.branches_iff (M : SyllogisticMostNeg.FinModel) (p : SyllogisticMostNeg.Formula) (b : Bool) :
+  SyllogisticMostNeg.realized M (SyllogisticMostNeg.branches p b) ↔
+    if b = true then SyllogisticMostNeg.holds M p else ¬SyllogisticMostNeg.holds M p
+'SyllogisticMostNeg.branches_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SyllogisticMostNeg.premises_iff (M : SyllogisticMostNeg.FinModel) (ps : List SyllogisticMostNeg.Formula) :
+  SyllogisticMostNeg.realized M (SyllogisticMostNeg.premises ps) ↔
+    ∀ (p : SyllogisticMostNeg.Formula), p ∈ ps → SyllogisticMostNeg.holds M p
+'SyllogisticMostNeg.premises_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SyllogisticMostNeg.boolean_sound_and_complete (ps : List SyllogisticMostNeg.Formula) (q : SyllogisticMostNeg.Formula) :
+  SyllogisticMostNeg.BooleanProv ps q ↔
+    ∀ (M : SyllogisticMostNeg.FinModel),
+      (∀ (p : SyllogisticMostNeg.Formula), p ∈ ps → SyllogisticMostNeg.holds M p) → SyllogisticMostNeg.holds M q
+'SyllogisticMostNeg.boolean_sound_and_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+3dfbb77cfe2e9b35b2f9fc732344cb0429e50bbca88579ec3623d1c5a6173384  SyllogisticMostNeg.lean
+74e4cba7804ae1fc5631c4fa117199154044ae820c9ea8736d0443d63346c187  syllogistic-most-neg.tex
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+e1c88cd9cbbfbc4ec1917893a4c59bb3df015d57afa1dff1aa33bc1b9150b2f7  lakefile.toml
+454211892607391444ee506e42a349255124dad90aba9268bfa01a8c75b5028c  lake-manifest.json
+fc0e35b0d4ffdfabc87cdc5efa5d665932285eda2dc7df534b451f98b2671c96  Audit.lean
+f3666962fdeebb5632a55259d2320af37fc909970decb09c7d1542b32b64bce1  SyllogisticMostNeg/Boolean.lean
+a17d7b8b2355a2917422cc720c11b735ac43c2e78ef678171e4782ba03e89404  SyllogisticMostNeg/Completeness.lean
+6d781459df2e71d4713a1a2cf2626482b413b00d77b6dbd11964970ffbc418c9  SyllogisticMostNeg/MixedFarkas.lean
+71d673e1a9bf6783f59d0d01f1005a80b1e83459407f9b473d8e589ffff00e22  SyllogisticMostNeg/NonFiniteAxiom.lean
+f29dd98fbefa340da69d4b2c7357e385ac44669c444dd98768f518769c40511f  SyllogisticMostNeg/ProofSystem.lean
+d44561998031c3ea67464aec5f5b3ee2497d94f03c7f4d8b46478ec38612e8e3  SyllogisticMostNeg/Syntax.lean
+ea3e8899307dad99b41103023ecdb8c11a7f21e22852125f657d0d7af185d6f5  syllogistic-most-neg.pdf
+ed9ce64f9efc936501842da7e661c206f6128a84446c3ffd92a68c70b48d360d  syllogistic-most-neg-verification.zip

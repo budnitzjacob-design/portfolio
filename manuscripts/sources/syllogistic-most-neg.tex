@@ -1,0 +1,370 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\newcommand{\llbracket}{[\![}
+\newcommand{\rrbracket}{]\!]}
+\DeclareMathSizes{10.95}{10.95}{8}{7}
+\DeclareMathSizes{10}{10}{7}{7}
+\DeclareMathSizes{9}{9}{7}{7}
+\DeclareMathSizes{8}{8}{7}{7}
+\emergencystretch=3em
+\title{\LARGE\bfseries Balance certificates for syllogistic logic with most}
+\author{Jacob Budnitz}
+\date{December 13, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+We give a sound and complete refutation calculus for finite sets of Boolean combinations of syllogisms with all, some, most and comparisons of noun cardinalities. A certificate assigns integer multiplicities to sentences so that every allowed membership pattern contributes a nonpositive sum, although a model would force a positive total. Mixed strict and weak inequalities account for the difference between a strict majority and a tie. A cycle of length \(n\) forces a single certificate to use all \(n\) majority premises. The proofs include a Lean formalization.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+\section{The question}
+
+Suppose all \(Y\) are \(X\), all \(X\) are \(Z\), and most \(Z\) are \(Y\). Must most \(X\) be \(Y\)? Yes. Passing from \(Z\) to \(X\) keeps every member of \(Y\) and can only remove members outside \(Y\). This inference opens the discussion in Endrullis and Moss~\cite{em2019}. The same comparison must handle equality when a majority claim is denied.
+
+Endrullis and Moss proved completeness for positive sentences with all, some and most (Theorem~3). Lai, Endrullis and Moss~\cite{lem2016} proved completeness for Boolean combinations of majority sentences alone (Theorem~4.1). The 2019 paper asks how to combine the results on p.~764, discusses adding no in Section~2 and proposes Boolean sentence connectives in its conclusion. Moss and Raty~\cite{raty} ask in Open Question~2.5 how to combine their Theorems~2.2 and~2.3, which also brings in comparisons of noun cardinalities. We include these comparisons.
+
+As Remark~2.4 of~\cite{raty} anticipates, decidability already follows from set constraints with cardinalities. For example, most \(X\) are \(Y\) is \(2|X\cap Y|>|X|\), and inclusion is \(|X\setminus Y|=0\). The use of integer variables for Venn regions also predates this work~\cite{bapa}.
+
+We treat the combined language by splitting Boolean formulas into lists of literals. Each list has a single arithmetic rule with a finite side condition on noun memberships. This gives a different proof format from the sentence trees of the positive calculus. We keep nouns atomic and make no claim to its polynomial running time. The contribution is the certificate system for this language and its formal verification. The linear alternative and Boolean decomposition are standard. Priority for the exact combination remains open.
+
+\section{Syntax, semantics, and balance classification}
+Fix a countably infinite set of noun variables indexed by \(\mathbb{N}\). We use six categorical forms, displayed below, and two comparisons \(x>_c y\) and \(x\ge_c y\) of noun cardinalities. The operation \(s.\mathrm{neg}\) exchanges all with not all, some with no, and most with not most. For comparisons it exchanges the two symbols and reverses the arguments.
+
+A \emph{finite model} \(M = (n, I)\) consists of a finite domain \(\mathrm{Fin}\, n\) (\(n \in \mathbb{N}\)) and an interpretation \(I : \mathbb{N} \to \mathrm{Fin}\, n \to \mathrm{Bool}\). Writing \(|P| = \#\{w \in \mathrm{Fin}\, n : P(w)\}\), we define satisfaction as follows.
+\begin{align*}
+  M \models \mathrm{All}\, x\, y &\iff \forall w,\; I(x, w) \implies I(y, w), \\
+  M \models \neg\mathrm{All}\, x\, y &\iff \exists w,\; I(x, w) \land \neg I(y, w), \\
+  M \models \mathrm{Some}\, x\, y &\iff \exists w,\; I(x, w) \land I(y, w), \\
+  M \models \mathrm{No}\, x\, y &\iff \forall w,\; \neg(I(x, w) \land I(y, w)), \\
+  M \models \mathrm{Most}\, x\, y &\iff |I(x) \land I(y)| > |I(x) \land \neg I(y)|, \\
+  M \models \neg\mathrm{Most}\, x\, y &\iff |I(x) \land I(y)| \le |I(x) \land \neg I(y)|, \\
+  M \models x>_c y &\iff |I(x)|>|I(y)|, \\
+  M \models x\ge_c y &\iff |I(x)|\ge |I(y)|.
+\end{align*}
+Note that \(M \models \mathrm{Most}\, x\, y\) requires \(|I(x) \land I(y)| > |I(x) \land \neg I(y)| \ge 0\), so \(\mathrm{Most}\, x\, y\) entails \(\mathrm{Some}\, x\, y\) and is false when \(\llbracket x \rrbracket = \varnothing\); dually, \(\neg\mathrm{Most}\, x\, y\) holds whenever \(\llbracket x \rrbracket = \varnothing\). A straightforward verification (\texttt{evalSent\_neg}) confirms \(M \models \varphi.\mathrm{neg} \iff M \not\models \varphi\) for every finite model \(M\) and sentence \(\varphi\).
+
+For a finite list of premises \(\Gamma\) and a sentence \(\varphi\), write \(\Gamma \models \varphi\) (\texttt{SemConseq}) if every finite model satisfying all \(\psi \in \Gamma\) also satisfies \(\varphi\), and \(\mathrm{Unsat}(\Gamma)\) if no finite model satisfies all \(\psi \in \Gamma\). By negation closure (\texttt{semConseq\_iff\_unsat}),
+\[
+  \Gamma \models \varphi \;\iff\; \mathrm{Unsat}(\varphi.\mathrm{neg} :: \Gamma).
+\]
+
+Each of the six categorical forms falls into exactly one of three linear-inequality classes with respect to a noun-type valuation \(v : \mathbb{N} \to \mathrm{Bool}\) (representing a single Venn-diagram region):
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Zero constraints} (\(\mathrm{All}\, x\, y\), \(\mathrm{No}\, x\, y\)): define \(\mathrm{zeroOk}(v, \mathrm{All}\, x\, y) \iff (v(x) \implies v(y))\) and \(\mathrm{zeroOk}(v, \mathrm{No}\, x\, y) \iff \neg(v(x) \land v(y))\). A finite model satisfies a zero sentence \(z\) if and only if every world \(w\) has \(\mathrm{zeroOk}(I(\cdot, w), z) = \mathrm{true}\).
+  \item \emph{Strict balance constraints} (\(\mathrm{Some}\, x\, y\), \(\neg\mathrm{All}\, x\, y\), \(\mathrm{Most}\, x\, y\)): define the integer balance \(\mathrm{balance}_v(\psi) \in \{-1, 0, +1\}\) by
+  \begin{align*}
+    \mathrm{balance}_v(\mathrm{Some}\, x\, y) &= \mathbf{1}_{v(x) \land v(y)}, \\
+    \mathrm{balance}_v(\neg\mathrm{All}\, x\, y) &= \mathbf{1}_{v(x) \land \neg v(y)}, \\
+    \mathrm{balance}_v(\mathrm{Most}\, x\, y) &= \mathbf{1}_{v(x) \land v(y)} - \mathbf{1}_{v(x) \land \neg v(y)}.
+  \end{align*}
+  A finite model \(M\) satisfies a strict sentence \(s\) if and only if \(\sum_{w \in \mathrm{Fin}\, n} \mathrm{balance}_{I(\cdot, w)}(s) > 0\).
+  \item \emph{Non-strict balance constraints} (\(\neg\mathrm{Most}\, x\, y\)): define
+  \[
+    \mathrm{balance}_v(\neg\mathrm{Most}\, x\, y) = \mathbf{1}_{v(x) \land \neg v(y)} - \mathbf{1}_{v(x) \land v(y)}.
+  \]
+  A finite model \(M\) satisfies \(a = \neg\mathrm{Most}\, x\, y\) if and only if \(\sum_{w \in \mathrm{Fin}\, n} \mathrm{balance}_{I(\cdot, w)}(a) \ge 0\).
+\end{enumerate}
+
+For both cardinality comparisons the balance is \(\mathbf{1}_{v(x)}-\mathbf{1}_{v(y)}\). Its sum is \(|I(x)|-|I(y)|\), even when the nouns overlap. Thus \(x>_c y\) belongs to the strict class and \(x\ge_c y\) to the non-strict class.
+
+\section{The syllogistic proof system \(\mathrm{SylBot}\) / \(\mathrm{SylProv}\)}
+The three-way balance classification yields a single, variable-free refutation rule that completely captures finite-model unsatisfiability and entailment in this language.
+
+\begin{definition}[The proof system \(\mathrm{SylBot}\) and \(\mathrm{SylProv}\)]
+For a finite list of sentences \(\Gamma\), the refutation predicate \(\mathrm{SylBot}(\Gamma)\) holds if there exist lists \(\mathrm{zeros}\), \(\mathrm{stricts}\), and \(\mathrm{nonStricts}\) of sentences drawn from \(\Gamma\) (with repetitions allowed, representing positive integer weights) such that:
+\begin{enumerate}[label=(\roman*)]
+  \item every \(z \in \mathrm{zeros}\) is a zero sentence, every \(s \in \mathrm{stricts}\) is a strict sentence, every \(a \in \mathrm{nonStricts}\) is a non-strict sentence, and \(\mathrm{stricts}\) is nonempty;
+  \item for every Boolean valuation \(v : \mathbb{N} \to \mathrm{Bool}\) satisfying \(\mathrm{zeroOk}(v, z)\) for all \(z \in \mathrm{zeros}\),
+  \[
+    \sum_{s \in \mathrm{stricts}} \mathrm{balance}_v(s)
+    \;+\;
+    \sum_{a \in \mathrm{nonStricts}} \mathrm{balance}_v(a)
+    \;\le\; 0.
+  \]
+\end{enumerate}
+Provability is defined by refutation of the negated conclusion:
+\[
+  \mathrm{SylProv}(\Gamma, \varphi) \;\;:\Longleftrightarrow\;\; \mathrm{SylBot}(\varphi.\mathrm{neg} :: \Gamma).
+\]
+\end{definition}
+
+Note that condition (ii) is a purely finite propositional check over the finitely many nouns occurring in \(\mathrm{zeros}, \mathrm{stricts}, \mathrm{nonStricts}\)---it involves no individual variables, no domain sizes, and no cardinality quantifiers.
+
+\begin{proposition}[Soundness]\label{prop:sound}
+For every finite list \(\Gamma\) and sentence \(\varphi\),
+\[
+  \mathrm{SylBot}(\Gamma) \implies \mathrm{Unsat}(\Gamma)
+  \qquad\text{and}\qquad
+  \mathrm{SylProv}(\Gamma, \varphi) \implies \Gamma \models \varphi.
+\]
+\end{proposition}
+
+\begin{proof}
+Suppose \(\mathrm{SylBot}(\Gamma)\) is witnessed by \((\mathrm{zeros}, \mathrm{stricts}, \mathrm{nonStricts})\) and suppose for contradiction that a finite model \(M = (n, I)\) satisfies all sentences in \(\Gamma\). Every world \(w \in \mathrm{Fin}\, n\) satisfies \(\mathrm{zeroOk}(I(\cdot, w), z)\) for all \(z \in \mathrm{zeros}\), so summing the pointwise balance inequality over \(w \in \mathrm{Fin}\, n\) gives
+\[
+  \sum_{s \in \mathrm{stricts}} \sum_{w} \mathrm{balance}_{I(\cdot, w)}(s)
+  + \sum_{a \in \mathrm{nonStricts}} \sum_{w} \mathrm{balance}_{I(\cdot, w)}(a)
+  \le 0.
+\]
+Yet each \(s \in \mathrm{stricts}\) has world-sum \(> 0\) (and \(\mathrm{stricts}\) is nonempty), while each \(a \in \mathrm{nonStricts}\) has world-sum \(\ge 0\), so the total sum is strictly positive, a contradiction. Soundness of \(\mathrm{SylProv}\) follows immediately via \(\Gamma \models \varphi \iff \mathrm{Unsat}(\varphi.\mathrm{neg} :: \Gamma)\).
+\end{proof}
+
+For the opening inference, add the denial of the conclusion. On a permitted type the balance of \(\mathrm{Most}\,Z\,Y\) plus that of \(\neg\mathrm{Most}\,X\,Y\) is given by the last column.
+\[
+\begin{array}{ccc|rr|r}
+Y&X&Z&\mathrm{Most}\,Z\,Y&\neg\mathrm{Most}\,X\,Y&\text{Sum}\\\hline
+0&0&0&0&0&0\\
+0&0&1&-1&0&-1\\
+0&1&1&-1&1&0\\
+1&1&1&1&-1&0
+\end{array}
+\]
+Thus both sentences together would require a positive sum when no type can contribute positively. The Lean development also checks Barbara and the inference from two majorities of the same subject to a nonempty intersection of their predicates.
+
+\section{Mixed integer Farkas theorem and completeness}
+To prove completeness, we need a Farkas--Motzkin alternative over the natural numbers \(\mathbb{N}\) that simultaneously handles strict and non-strict homogeneous linear inequalities. We prove this theorem from scratch over \(\mathbb{Z}\) and \(\mathbb{N}\) with zero external dependencies (\texttt{MixedFarkas.lean}).
+
+\begin{theorem}[Mixed strict and non-strict integer Farkas alternative]\label{thm:farkas}
+Let \(A \in \mathbb{Z}^{p \times d}\) and \(B \in \mathbb{Z}^{q \times d}\) be integer matrices. Then at least one of the following holds:
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{(Primal feasibility)} There exists a nonnegative integer vector \(x \in \mathbb{N}^d\) such that
+  \[
+    (A x)_i > 0 \quad (\forall 1 \le i \le p)
+    \qquad\text{and}\qquad
+    (B x)_j \ge 0 \quad (\forall 1 \le j \le q).
+  \]
+  \item \emph{(Dual certificate)} There exist nonnegative integer vectors \(y \in \mathbb{N}^p\) and \(z \in \mathbb{N}^q\), with \(y \neq 0\) (i.e., \(\sum_{i=1}^p y_i > 0\)), such that
+  \[
+    (y^\top A + z^\top B)_s \le 0 \qquad (\forall 1 \le s \le d).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+By induction on the number of variables \(d\). For \(d = 0\), if \(p = 0\) then the empty vector satisfies (i), while if \(p \ge 1\) then \(y = (1, 0, \dots, 0)\) and \(z = 0\) satisfy (ii). For the inductive step \(d + 1\), consider the last column coefficients \(a_i = A_{i, d}\) and \(b_j = B_{j, d}\). Partition all rows into negative (\(c < 0\)), zero (\(c = 0\)), and positive (\(c > 0\)) last-column coefficients, and form the Fourier--Motzkin projection over the remaining \(d\) variables by pairing every positive-coefficient row with every negative-coefficient row using positive integer cross-multipliers (marking a combined row as strict whenever at least one of its parent rows is strict), together with the zero-coefficient rows and the extra nonnegativity constraint \(x_d \ge 0\) (which pairs every negative-coefficient row against \(x_d \ge 0\)).
+
+Applying the induction hypothesis to the projected \(d\)-variable system:
+\begin{itemize}
+  \item If the projected system admits a dual certificate, expanding each projected multiplier back into the positive integer cross-multipliers of its parent rows produces a dual certificate \((y, z)\) for the original \((d + 1)\)-variable system whose last-column combination vanishes or is nonpositive and whose strict multiplier sum remains positive.
+  \item If the projected system admits a primal solution \(x' \in \mathbb{N}^d\), then every lower bound on \(x_d\) (from positive-coefficient rows and \(0 \le x_d\)) lies below every upper bound on \(x_d\) (from negative-coefficient rows), with strict separation whenever a strict row is involved. If the largest lower bound equals the smallest upper bound, every bound attained there is weak. Choose the common value. For a gap choose its rational midpoint, and when there is no upper bound choose one more than the largest lower bound. Clearing denominators in the whole vector preserves the homogeneous inequalities.
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Soundness and completeness of \(\mathrm{SylBot}\) and \(\mathrm{SylProv}\)]\label{thm:complete}
+For every finite list of sentences \(\Gamma\) and every sentence \(\varphi\) in this language,
+\[
+  \mathrm{SylBot}(\Gamma) \;\iff\; \mathrm{Unsat}(\Gamma)
+  \qquad\text{and}\qquad
+  \mathrm{SylProv}(\Gamma, \varphi) \;\iff\; \Gamma \models \varphi.
+\]
+\end{theorem}
+
+\begin{proof}
+Soundness is Proposition~\ref{prop:sound}. For completeness of \(\mathrm{SylBot}\), assume \(\mathrm{Unsat}(\Gamma)\). Let \(N \in \mathbb{N}\) strictly exceed all noun indices appearing in \(\Gamma\), and partition \(\Gamma\) into its lists of zero sentences \(Z\), strict sentences \(S\) (of length \(p\)), and non-strict sentences \(NS\) (of length \(q\)). Let \(\mathcal{V}_{\mathrm{ok}}\) be the finite list of all Boolean vectors \(v \in \{0, 1\}^N\) (extended by \(\mathrm{false}\) above \(N\)) that satisfy \(\mathrm{zeroOk}(v, z)\) for every \(z \in Z\), and let \(d = |\mathcal{V}_{\mathrm{ok}}|\).
+
+Form the integer matrices \(A \in \mathbb{Z}^{p \times d}\) and \(B \in \mathbb{Z}^{q \times d}\) with entries \(A_{i, s} = \mathrm{balance}_{v_s}(S_i)\) and \(B_{j, s} = \mathrm{balance}_{v_s}(NS_j)\). Apply Theorem~\ref{thm:farkas} to \((A, B)\):
+\begin{itemize}
+  \item If (i) holds, there exists \(x \in \mathbb{N}^d\) with \((Ax)_i > 0\) and \((Bx)_j \ge 0\). Constructing the finite model \(M_x\) consisting of \(x_s\) copies of a world with noun-type \(v_s\) for each \(s \in \{1, \dots, d\}\) (so \(|M_x| = \sum_s x_s\)) satisfies every \(z \in Z\) (since every \(v_s \in \mathcal{V}_{\mathrm{ok}}\)), every \(s_i \in S\) (since its world-sum is \((Ax)_i > 0\)), and every \(a_j \in NS\) (since its world-sum is \((Bx)_j \ge 0\)). This contradicts \(\mathrm{Unsat}(\Gamma)\).
+  \item Therefore (ii) must hold: there exist \(y \in \mathbb{N}^p\) (nonzero) and \(z \in \mathbb{N}^q\) such that \(\sum_i y_i \mathrm{balance}_{v_s}(S_i) + \sum_j z_j \mathrm{balance}_{v_s}(NS_j) \le 0\) for every \(v_s \in \mathcal{V}_{\mathrm{ok}}\). Replicating each \(S_i\) exactly \(y_i\) times into \(\mathrm{stricts}\) (nonempty since \(y \neq 0\)) and each \(NS_j\) exactly \(z_j\) times into \(\mathrm{nonStricts}\) satisfies all hypotheses of \(\mathrm{SylBot}(\Gamma)\), because for any valuation \(v : \mathbb{N} \to \mathrm{Bool}\) satisfying \(\mathrm{zeroOk}(v, z)\) for all \(z \in Z\), its restriction to \(\{0, \dots, N-1\}\) belongs to \(\mathcal{V}_{\mathrm{ok}}\) and agrees with \(v\) on all sentences in \(\Gamma\).
+\end{itemize}
+Completeness of \(\mathrm{SylProv}\) follows immediately from \(\Gamma \models \varphi \iff \mathrm{Unsat}(\varphi.\mathrm{neg} :: \Gamma)\).
+\end{proof}
+
+\section{Boolean combinations}
+
+Build formulas from the eight sentence forms using negation and conjunction, with the other Boolean operations as abbreviations. A branch is a list of sentences interpreted conjunctively. A family of branches is interpreted disjunctively. Write \(P(F)\) and \(N(F)\) for the families for truth and falsity of \(F\). Let \(C\otimes D\) concatenate each branch of \(C\) with each branch of \(D\), keeping all resulting lists.
+\[
+\begin{array}{c|cc}
+ F & P(F)&N(F)\\\hline
+ s & [[s]] & [[s.\mathrm{neg}]]\\
+ \neg G & N(G)&P(G)\\
+ G\land H & P(G)\otimes P(H)& N(G)\cup N(H)
+\end{array}
+\]
+For a finite premise list \(\Delta\) and conclusion \(F\), start with \(N(F)\) and multiply by \(P(G)\) for each premise \(G\). Write \(\Delta\vdash_B F\) when every resulting branch has a \(\mathrm{SylBot}\) certificate.
+
+\begin{theorem}[Boolean completeness]
+For every finite list \(\Delta\) of formulas and formula \(F\), \(\Delta\vdash_B F\) if and only if every finite model satisfying \(\Delta\) satisfies \(F\).
+\end{theorem}
+
+\begin{proof}
+A model realizes a product exactly when it realizes a branch from each factor. It realizes a union exactly when it realizes a branch from either family. Induction on the table, using sentence negation in the first row, proves that the two columns characterize truth and falsity. Consequently a countermodel realizes at least one resulting branch, and any model of a resulting branch is a countermodel. Theorem~\ref{thm:complete} characterizes the absence of a model on each such branch.
+\end{proof}
+
+\section{How many sentences must one certificate use?}
+
+We count the distinct strict and weak sentences in one refutation, including the negated conclusion when applicable. Zero constraints are free. We define the \(k\)-bounded refutation system \(\mathrm{SylBotBounded}(k, \Gamma)\) identically to \(\mathrm{SylBot}(\Gamma)\) except that all sentences in \(\mathrm{stricts}\) and \(\mathrm{nonStricts}\) must be drawn from a support list \(\mathrm{supp}\) of at most \(k\) distinct non-zero sentences (while still permitting arbitrary positive multiplicities on those \(\le k\) sentences and arbitrarily many zero premises). Set \(\mathrm{SylProvBounded}(k, \Gamma, \varphi) \iff \mathrm{SylBotBounded}(k, \varphi.\mathrm{neg} :: \Gamma)\).
+
+\begin{definition}[The majority \(n\)-cycle \(\Gamma_n\)]
+For every integer \(n \ge 2\), use \(2n\) distinct nouns \(X_0, \dots, X_{n-1}\) (indexed by \(0, \dots, n-1\)) and \(U_0, \dots, U_{n-1}\) (indexed by \(n, \dots, 2n-1\)), with index arithmetic modulo \(n\). Define \(\Gamma_n = Z_n \cup M_n\) (\texttt{cyclePremises n}), where:
+\begin{align*}
+  Z_n &= \bigcup_{i=0}^{n-1} \{\,\mathrm{All}\, X_i\, U_i,\;\; \mathrm{All}\, X_{i+1}\, U_i,\;\; \mathrm{No}\, X_i\, X_{i+1}\,\}, \\
+  M_n &= \{\,\mathrm{Most}\, U_i\, X_{i+1} \;:\; 0 \le i < n\,\}.
+\end{align*}
+\end{definition}
+
+Intuitively, each block of \(\Gamma_n\) forces \(X_i\) and \(X_{i+1}\) to be disjoint subsets of \(U_i\), and \(\mathrm{Most}\, U_i\, X_{i+1}\) then forces \(|X_{i+1}| > |U_i \setminus X_{i+1}| \ge |X_i|\). Going around the cycle gives the impossible chain \(|X_0| < |X_1| < \dots < |X_{n-1}| < |X_0|\), whereas dropping any single \(\mathrm{Most}\, U_{i_0}\, X_{i_0+1}\) breaks the cycle into a linear chain of length \(n\) realized by disjoint sets of sizes \(1, 2, \dots, n\).
+
+\begin{lemma}[Deleting one majority premise from \(\Gamma_n\)]\label{lem:cycle}
+For every integer \(n \ge 2\) the following hold.
+\begin{enumerate}[label=(\roman*)]
+  \item \(\mathrm{SylBot}(\Gamma_n)\) holds (\textup{\texttt{sylBot\_cyclePremises}}).
+  \item For every \(0 \le i_0 < n\), there exists an explicit finite model \(M_{n, i_0}\) (\textup{\texttt{cycleDropModel n i0}}) of cardinality \(n(n+1)/2\) satisfying every sentence of \(Z_n\) and every \(\mathrm{Most}\, U_i\, X_{i+1}\) with \(i \neq i_0\) (\textup{\texttt{evalSent\_cycleDropModel}}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Take \(\mathrm{zeros} = Z_n\), \(\mathrm{stricts} = M_n\), and \(\mathrm{nonStricts} = \varnothing\). For any valuation \(v : \mathbb{N} \to \mathrm{Bool}\) satisfying \(\mathrm{zeroOk}(v, z)\) for all \(z \in Z_n\), fix \(0 \le i < n\). A direct 8-case Boolean check on \((v(X_i), v(X_{i+1}), v(U_i))\) shows that whenever \(v(X_i) \implies v(U_i)\), \(v(X_{i+1}) \implies v(U_i)\), and \(\neg(v(X_i) \land v(X_{i+1}))\), we have
+\[
+  \mathrm{balance}_v(\mathrm{Most}\, U_i\, X_{i+1}) \;\le\; \mathbf{1}_{v(X_{i+1})} - \mathbf{1}_{v(X_i)}.
+\]
+Summing over \(i = 0, \dots, n-1\) telescopes modulo \(n\) to \(0\), verifying \(\mathrm{SylBot}(\Gamma_n)\).
+
+(ii) For \(0 \le j < n\), define the cyclic rank starting after \(i_0\) by
+\[
+  r_{n, i_0}(j) = (j + n - ((i_0 + 1) \bmod n)) \bmod n \;\in\; \{0, 1, \dots, n-1\}.
+\]
+Construct \(M_{n, i_0}\) by creating \(r_{n, i_0}(j) + 1\) worlds labeled \(j\) for each \(0 \le j < n\), setting \(\llbracket X_j \rrbracket\) to the worlds labeled \(j\) and \(\llbracket U_i \rrbracket = \llbracket X_i \rrbracket \cup \llbracket X_{i+1} \rrbracket\). Clearly \(M_{n, i_0}\) satisfies every sentence of \(Z_n\) (since \(n \ge 2\) implies \(i + 1 \not\equiv i \pmod n\), so \(\llbracket X_i \rrbracket \cap \llbracket X_{i+1} \rrbracket = \varnothing\)). Moreover, for every \(i \neq i_0\), we have \(r_{n, i_0}(i) < r_{n, i_0}((i+1) \bmod n)\), hence
+\[
+  |X_{i+1}|=r_{n,i_0}((i+1)\bmod n)+1
+  >r_{n,i_0}(i)+1=|X_i|.
+\]
+Since \(U_i\) is the disjoint union of those two sets, \(M_{n, i_0} \models \mathrm{Most}\, U_i\, X_{i+1}\).
+\end{proof}
+
+\begin{theorem}[Unbounded certificate support]\label{thm:hierarchy}
+For every integer \(k \ge 1\):
+\begin{enumerate}[label=(\roman*)]
+  \item \(\mathrm{SylBot}(\Gamma_{k+1})\) holds, yet \(\neg \mathrm{SylBotBounded}(k, \Gamma_{k+1})\) (\textup{\texttt{strict\_hierarchy\_bot}}).
+  \item Taking \(\Gamma = Z_{k+1} \cup \{\mathrm{Most}\, U_i\, X_{i+1} : 1 \le i \le k\}\) and \(\varphi = \neg\mathrm{Most}\, U_0\, X_1\), we have \(\mathrm{SylProv}(\Gamma, \varphi)\) (hence \(\Gamma \models \varphi\)), yet \(\neg \mathrm{SylProvBounded}(k, \Gamma, \varphi)\) (\textup{\texttt{strict\_hierarchy\_prov}}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Let \(n = k + 1 \ge 2\). By Lemma~\ref{lem:cycle}(i), \(\mathrm{SylBot}(\Gamma_n)\) holds. Suppose for contradiction that \(\mathrm{SylBotBounded}(k, \Gamma_n)\) holds with lists \((\mathrm{zeros}, \mathrm{stricts}, \mathrm{nonStricts})\) and support list \(\mathrm{supp}\) of length at most \(k = n - 1\). Since \(M_n\) contains \(n\) pairwise distinct sentences, the pigeonhole principle yields an index \(0 \le i_0 < n\) such that \(\mathrm{Most}\, U_{i_0}\, X_{i_0+1} \notin \mathrm{supp}\). Every sentence in \(\mathrm{zeros}\) lies in \(Z_n\), every sentence in \(\mathrm{stricts}\) lies in \(M_n \setminus \{\mathrm{Most}\, U_{i_0}\, X_{i_0+1}\}\), and \(\mathrm{nonStricts}\) is empty (since \(\Gamma_n\) contains no non-strict sentences). By Lemma~\ref{lem:cycle}(ii), the model \(M_{n, i_0}\) satisfies all sentences in \(\mathrm{zeros} \cup \mathrm{stricts} \cup \mathrm{nonStricts}\), contradicting Proposition~\ref{prop:sound}.
+
+(ii) Since \(\varphi.\mathrm{neg} = \mathrm{Most}\, U_0\, X_1\), the premise list \(\varphi.\mathrm{neg} :: \Gamma\) contains the exact same set of sentences as \(\Gamma_{k+1}\). Thus \(\mathrm{SylProv}(\Gamma, \varphi)\) follows from \(\mathrm{Unsat}(\Gamma_{k+1})\) via Theorem~\ref{thm:complete}, while \(\mathrm{SylProvBounded}(k, \Gamma, \varphi)\) would immediately yield \(\mathrm{SylBotBounded}(k, \Gamma_{k+1})\), contradicting (i).
+\end{proof}
+
+\begin{remark}
+All \(n\) majority sentences are necessary with the zero constraints fixed. The certificate in the lemma uses exactly \(n\). No minimality of the zero constraints is asserted. A derivation with intermediate conclusions can use many premises across several steps. Thus this argument does not extend the nonexistence of a finite rule set in Theorem~23 of~\cite{em2019} to the richer language.
+\end{remark}
+
+
+\section{Formal verification}
+
+The file \texttt{Audit.lean} prints the statements and dependencies of nineteen declarations. From the extracted project directory, run \texttt{lake build} and then \texttt{lake env lean Audit.lean}. The following correspondences identify the definitions to inspect when comparing the theorem statements with the calculus.
+\[
+\begin{array}{ll}
+\text{Mathematical object}&\text{Lean name}\\\hline
+x>_c y,\ x\ge_c y & \texttt{Sent.more},\ \texttt{Sent.atLeast}\\
+\text{Admissibility and contribution} & \texttt{Sent.zeroOk},\ \texttt{Sent.balance}\\
+P(F),\ N(F)&\texttt{branches F true},\ \texttt{branches F false}\\
+\text{All branches refuted} & \texttt{BooleanProv}\\
+\text{Bound on one certificate} & \texttt{SylBotBounded}
+\end{array}
+\]
+
+
+The Lean~4.36.0 supplement checks the mixed alternative with tagged rows. Repeated occurrences of a row in a certificate are collected by adding their weights, assigning the sum to one matching index. The literal equivalences are \texttt{sound\_and\_complete\_bot} and \texttt{sound\_and\_complete}. The Boolean theorem is \texttt{boolean\_sound\_and\_complete}. The two hierarchy declarations compare each support bound with unrestricted certificates. The displayed model size follows in prose by summing the ranks, which run once through \(0,\ldots,n-1\). Finite domains may be empty. Adding a point belonging to no noun preserves every sentence, so the same consequences hold if a nonempty domain is required.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz selected the problem, directed the research and reviewed the arguments and manuscript. He set the requirements for formal verification and literature review. Gemini assisted with the balance calculus, integer elimination, cycle construction, their Lean proofs and the initial manuscript. OpenAI Codex compared the sources, corrected the proof of the weak-bound case, narrowed the hierarchy claim, extended the calculus and Lean development to cardinality comparisons and Boolean formulas, revised the exposition and replayed the proofs.
+
+\begin{thebibliography}{9}
+
+\bibitem{em2019}
+J.~Endrullis and L.~S.~Moss,
+\emph{Syllogistic logic with ``most''},
+Mathematical Structures in Computer Science \textbf{29} (2019), no.~6, 763--782.
+(DOI: \texttt{10.1017/S0960129518000312}; extended version of WoLLIC~2015.)
+
+\bibitem{lem2016}
+T.~Lai, J.~Endrullis, and L.~S.~Moss,
+\emph{Majority digraphs},
+Proceedings of the American Mathematical Society \textbf{144} (2016), 3701--3715.
+
+\bibitem{bapa}
+B.~Marnette, V.~Kuncak and M.~Rinard,
+\emph{On algorithms and complexity for sets with cardinality constraints},
+MIT-CSAIL-TR-2005-050, 2005.
+
+\bibitem{raty}
+L.~S.~Moss and C.~Raty,
+\emph{Reasoning about the sizes of sets: progress, problems, and prospects},
+CEUR Workshop Proceedings \textbf{2261} (2018), paper~6.
+
+\end{thebibliography}
+\end{document}

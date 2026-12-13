@@ -1,0 +1,120 @@
+The biased clique game of Erdős
+December 13, 2026
+Lean 4.36.0 verifies Theorem 1 for every n ≥ 4. Bob takes two edges after each Alice move, or the last remaining edge, and forces a strictly larger clique. The formal proof uses different strategies in some ranges. The written reductions and finite calculations are documented separately.
+
+Theorem 1. Biased778.allOrders and Biased778.strictVictory give the winning strategy. Biased778.Encode.simulate translates rounds into individual turns. Erdos778.erdos_778.parts.ii rules out an Alice strategy for a tie or better. The five game definitions and proposition match Formal Conjectures blob 8be5ede879be4c0f5d9a6ccb109b498b36b80e4f.
+
+Lemmas 2–4 (defensive weights, local four-clique strategy and attack recurrence), Proposition 5 (orders at least 201) and Lemma 6 (weight transfer) are proved in the text. The finite checks and the scope of the auxiliary Lean inequalities are listed in Biased778/VERIFICATION.md. The formal proof establishes the main theorem independently of the written decomposition. The K4 illustration follows by the two replies in the introduction.
+
+The Lean source bundle contains the clean build records for the 250 local modules and final translation, the pinned dependencies and source audit. The release replay compared all 254 sources, checked both manifests, ran reproduce.py, and rebuilt AllOrders, FormalGame, SymPlay and PartII over existing compiled dependencies. Independent review remains open.
+
+SHA-256
+71386a5a1889b3e2b2fcd2f99b99bd8eee59984df64e2c626255372b317bafda  manuscripts/erdos-778-ii.pdf
+3bb4e31715158613ffaa16d76e31aef8889236ecbc4ebe7f72d53c2346ef754a  manuscripts/sources/erdos-778-ii-verification.zip
+f0140de50f44fb6732a996b48f923f9164ebe42eb5af849f65978642a6c3f0d0  lean-verification/erdos-778-ii-lean.zip
+
+'Biased778.thirtyThroughFiftyEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Biased778.allOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Biased778.strictVictory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Biased778.Encode.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos778.erdos_778.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Biased778.allOrders : Biased778.secondQuestion :=
+Biased778.remaining30to58.mpr Biased778.thirtyThroughFiftyEight
+Erdos778.erdos_778.parts.ii (n : ℕ) : n > 3 → ¬Erdos778.AliceWinsBiasedClique 2 n
+'Erdos778.erdos_778.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+{
+  "summary": "Orders 4-9 strategy replay, 10-13 census and cutoff, local and weighted checks through 58, and both marked budgets passed. See manuscript for mathematical reductions and unbounded argument.",
+  "orders": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "tables": [
+    [
+      19,
+      54,
+      11697295836
+    ],
+    [
+      20,
+      64,
+      17085858240
+    ],
+    [
+      21,
+      76,
+      27069587148
+    ],
+    [
+      22,
+      90,
+      28044244260
+    ],
+    [
+      23,
+      132,
+      28094017572
+    ],
+    [
+      24,
+      379,
+      28144124676
+    ],
+    [
+      25,
+      1498,
+      28194566820
+    ],
+    [
+      26,
+      5381,
+      28245345252
+    ],
+    [
+      27,
+      16164,
+      28296461220
+    ],
+    [
+      28,
+      19149,
+      28573682424
+    ],
+    [
+      29,
+      22285,
+      29510271816
+    ],
+    [
+      30,
+      63333,
+      28039630920
+    ]
+  ],
+  "budgets": [
+    [
+      9,
+      59,
+      88,
+      118657123155729162,
+      28050259185058872,
+      662240294115984,
+      147369622634904018,
+      150094635296999121
+    ],
+    [
+      10,
+      89,
+      200,
+      660604960808228805147,
+      1039754481278558117325,
+      13322600941694065362,
+      1713682043028480987834,
+      2954312706550833698643
+    ]
+  ]
+}

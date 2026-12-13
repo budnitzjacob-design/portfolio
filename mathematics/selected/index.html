@@ -46,9 +46,9 @@
 
     <div class="explorer-chrome">
       <div class="xp-toolbar" role="toolbar" aria-label="Explorer toolbar">
-        <a class="xp-tool-btn" href="/mathematics/" title="Return to full 163-entry Proof Archive">
+        <a class="xp-tool-btn" href="/mathematics/" title="Return to full 168-entry Proof Archive">
           <span aria-hidden="true" class="pixel folder-icon"></span>
-          <span>All 163 Proofs</span>
+          <span>All 168 Proofs</span>
         </a>
         <span aria-hidden="true" class="toolbar-sep"></span>
         <button aria-pressed="false" class="xp-tool-btn" data-view="tiles" type="button">Tiles</button>
@@ -146,7 +146,7 @@
           <div class="xp-task-body">
             <a class="xp-task-item" href="/mathematics/">
               <span aria-hidden="true" class="pixel folder-icon"></span>
-              <span>Proof Archive (163)</span>
+              <span>Proof Archive (168)</span>
             </a>
             <a class="xp-task-item" href="/mathematics/daily-progress/">
               <span aria-hidden="true" class="pixel folder-icon"></span>
@@ -180,7 +180,7 @@
     </div>
 
     <footer>
-      <span id="file-status" role="status">57 objects (from 163 in archive)</span>
+      <span id="file-status" role="status">58 objects (from 168 in archive)</span>
       <a aria-current="page" href="/mathematics/selected/">Selected Results</a>
       <a href="/mathematics/daily-progress/">Daily Progress</a>
       <a href="/mathematics">Proof Archive</a>
@@ -225,6 +225,17 @@
 
   const RESULTS = [
     /* ---------- STRUCTURAL & GENERAL THEOREMS ---------- */
+    {
+      "slug": "erdos-778-ii",
+      "title": "The biased clique game of Erdős",
+      "subfield": "Combinatorial games",
+      "category": "structural",
+      "flagship": true,
+      "priority": false,
+      "novel": true,
+      "lean": true,
+      "summary": "Alice takes one edge of a complete graph and Bob takes two, or the last edge if only one remains. Alice wins ties. Bob can force a strictly larger clique on every board with at least four vertices, answering Erdős problem 778(ii)."
+    },
     {
       slug: "com-planar-mh-rigidity",
       title: "Geodesic magnitude homology of complexes of oriented matroids, all-degree pairwise sphericality, planar MH(4, d) and MH(5, d) torsion-freeness, and sharp isometric hypercube complements",
@@ -1139,7 +1150,7 @@
     const shownLean = visible.filter(r => r.lean).length;
     statusEl.textContent =
       visible.length + " object" + (visible.length === 1 ? "" : "s") +
-      " (from 163 in archive) · " +
+      " (from 168 in archive) · " +
       shownPriority + " likely priority · " + shownLean + " Lean verified";
   }
 

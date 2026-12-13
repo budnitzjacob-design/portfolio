@@ -74,6 +74,50 @@ def read_archive(source):
     return titlebar, footer, entries
 
 
+def check_review(entries, review, selected):
+    """Require archive and Selected badges to match the reviewed rows by proof ID."""
+    labels = {'priority': (True, True), 'novel': (False, True), 'unmarked': (False, False)}
+    reviewed = {}
+    for group, flags in labels.items():
+        section = re.search(rf'<section aria-labelledby="{group}">(.*?)</section>', review, re.S)
+        if not section:
+            raise SystemExit(f'Missing review section: {group}')
+        ids = re.findall(r'<tr\b[^>]*\bid="([^"]+)"', section[1])
+        for identifier in ids:
+            if identifier in reviewed:
+                raise SystemExit(f'Duplicate review: {identifier}')
+            reviewed[identifier] = flags
+        for tag, attr in [('a', 'href="#'), ('h2', 'id="')]:
+            heading = re.search(rf'<{tag} {attr}{group}">(.*?)</{tag}>', review, re.S)
+            if not heading or not text(heading[1]).endswith(f'({len(ids)})'):
+                raise SystemExit(f'Expected {len(ids)} in the review {group} {tag}')
+
+    stars = sum(novel for _, novel in reviewed.values())
+    trophies = sum(priority for priority, _ in reviewed.values())
+    summary = (f'Of the {len(reviewed)} archive entries reviewed, {stars} carry a star '
+               f'and {trophies} of those also carry a trophy')
+    if summary not in text(review):
+        raise SystemExit(f'Stale review summary. Expected: {summary}')
+
+    archive = {e['id']: (e['priority'], e['novel']) for e in entries}
+    mismatches = [key for key in reviewed.keys() | archive.keys()
+                  if reviewed.get(key) != archive.get(key)]
+    if mismatches:
+        raise SystemExit('Reconcile math-proof.html with math-proof-priority.html for: ' +
+                         ', '.join(sorted(mismatches)))
+
+    # Selected Results has a curated subset with its own embedded badge flags.
+    results = selected.split('const RESULTS = [', 1)[-1].split('];', 1)[0]
+    items = re.split(r'^\s*"?slug"?:\s*"([^"]+)"', results, flags=re.M)
+    if len(items) == 1:
+        raise SystemExit('Cannot read Selected Results badges')
+    for identifier, item in zip(items[1::2], items[2::2]):
+        flags = re.findall(r'^\s*"?(priority|novel)"?:\s*(true|false)', item, re.M)
+        badges = {key: value == 'true' for key, value in flags}
+        if identifier not in reviewed or (badges.get('priority'), badges.get('novel')) != reviewed[identifier]:
+            raise SystemExit(f'Reconcile Selected Results badges with the review for: {identifier}')
+
+
 def title_key(title):
     return re.sub(r'^(an?|the)\s+', '', title.casefold())
 
@@ -245,6 +289,8 @@ def main():
     arguments = parser.parse_args()
     source = arguments.source.read_text(encoding='utf-8')
     archive = read_archive(source)
+    check_review(archive[2], (HERE / 'math-proof-priority.html').read_text(encoding='utf-8'),
+                 (HERE / 'mathematics/selected/index.html').read_text(encoding='utf-8'))
     dates = json.loads(PUBLICATION_DATES.read_text(encoding='utf-8'))
     new_ids = {entry['id'] for entry in archive[2]} - dates.keys()
     if new_ids:

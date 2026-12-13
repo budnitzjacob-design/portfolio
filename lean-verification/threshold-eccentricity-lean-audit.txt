@@ -1,0 +1,272 @@
+Integral max-eccentricity spectra of four-block threshold graphs | December 13, 2026
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Fresh ZIP extraction, all source hashes verified, Lean compilation and type/axiom audit exited 0.
+Partial Lean proof. See README.md in the archive for claim-by-claim coverage.
+The real spectral decomposition, dimensions and interpretation of the polynomial and graph orders use the paper.
+C++ and Python examples reproduced, including nine exact characteristic polynomials.
+SHA-256
+35526c52cfd716f682da89353f50a87b9c3149097ec5d9ab4d64a3479ee60ed2  release/threshold-eccentricity.pdf
+ce52f28cc0f49b4649b1bbd58d2640e7afa84b71c5e4d7748d8ca9310ebd6439  threshold-eccentricity-verification.zip
+a81fa905fce522de97f135d7bea6cb8437cde14ed28b54d13d0d3878c83b7b44  Audit.lean
+55c9ff74a17d98625cd0e036d77453aacd0df7c61683b734ad7eeb989c21b3ce  ThresholdEccentricityIntegrality.lean
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+540c46241cff52a2519992be11743d82e7097a16192a697d1f0a0621a08b066c  threshold-eccentricity.tex
+00bb60bbb282a03c95c61c74d50ab41254b1191759deada9f55a6f8394415386  verify_threshold_ecc_integrality.cpp
+db75bd6763e33230e752a4239dee4ebbd9ad6202a7ab9c45691de4dccd4b644a  independent.py
+cff64f52f8a2f93beefc09fdb832af10bfb0857d26660ed7dfaa61167af07f76  examples.txt
+7620a154d69ac92c6d4af9d4090384d509f33cdddc30f46f22bb1554f837b0ea  exact.txt
+61d6f16f2a555bc11dfc08e521bb015441d5a91a00e482048c14a1101e32e7e0  README.md
+06fd53794155602ce33bcc8f4097e2bac68d381ad0b41e1bfd8f9620b570870e  types.txt
+
+ThresholdEccentricity.finSum_eq_of_eq {n : Nat} {f g : Fin n → Int} (h : ∀ (i : Fin n), f i = g i) :
+  ThresholdEccentricity.finSum n f = ThresholdEccentricity.finSum n g
+'ThresholdEccentricity.finSum_eq_of_eq' does not depend on any axioms
+ThresholdEccentricity.finSum_const (n : Nat) (c : Int) : (ThresholdEccentricity.finSum n fun x => c) = ↑n * c
+'ThresholdEccentricity.finSum_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.finSum_zero (n : Nat) : (ThresholdEccentricity.finSum n fun x => 0) = 0
+'ThresholdEccentricity.finSum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.finSum_add (n : Nat) (f g : Fin n → Int) :
+  (ThresholdEccentricity.finSum n fun i => f i + g i) =
+    ThresholdEccentricity.finSum n f + ThresholdEccentricity.finSum n g
+'ThresholdEccentricity.finSum_add' depends on axioms: [propext, Quot.sound]
+ThresholdEccentricity.finSum_sub (n : Nat) (f g : Fin n → Int) :
+  (ThresholdEccentricity.finSum n fun i => f i - g i) =
+    ThresholdEccentricity.finSum n f - ThresholdEccentricity.finSum n g
+'ThresholdEccentricity.finSum_sub' depends on axioms: [propext, Quot.sound]
+ThresholdEccentricity.finSum_mul_left (n : Nat) (c : Int) (f : Fin n → Int) :
+  (ThresholdEccentricity.finSum n fun i => c * f i) = c * ThresholdEccentricity.finSum n f
+'ThresholdEccentricity.finSum_mul_left' depends on axioms: [propext]
+ThresholdEccentricity.finSum_ite_eq (n : Nat) (j : Fin n) (c : Int) :
+  (ThresholdEccentricity.finSum n fun i => if i = j then c else 0) = c
+'ThresholdEccentricity.finSum_ite_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.finSum_ite_ne (n : Nat) (j : Fin n) (c : Int) :
+  (ThresholdEccentricity.finSum n fun i => if i = j then 0 else c) = (↑n - 1) * c
+'ThresholdEccentricity.finSum_ite_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.finSum_diff_const (n : Nat) (k j : Fin n) (c : Int) :
+  (ThresholdEccentricity.finSum n fun r => c * ((if r = k then 1 else 0) - if r = j then 1 else 0)) = 0
+'ThresholdEccentricity.finSum_diff_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.finSum_diff_ite_ne (n : Nat) (i k j : Fin n) (c : Int) :
+  (ThresholdEccentricity.finSum n fun r =>
+      (if i = r then 0 else c) * ((if r = k then 1 else 0) - if r = j then 1 else 0)) =
+    -c * ((if i = k then 1 else 0) - if i = j then 1 else 0)
+'ThresholdEccentricity.finSum_diff_ite_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.adj_irrefl {s1 t1 s2 t2 : Nat} (u : ThresholdEccentricity.V s1 t1 s2 t2) :
+  ThresholdEccentricity.adj u u = false
+'ThresholdEccentricity.adj_irrefl' depends on axioms: [propext]
+ThresholdEccentricity.adj_symm {s1 t1 s2 t2 : Nat} (u v : ThresholdEccentricity.V s1 t1 s2 t2) :
+  ThresholdEccentricity.adj u v = ThresholdEccentricity.adj v u
+'ThresholdEccentricity.adj_symm' depends on axioms: [propext]
+ThresholdEccentricity.dist_eq_two_has_common_neighbor {s1 t1 s2 t2 : Nat} (ht2 : 0 < t2)
+  (u v : ThresholdEccentricity.V s1 t1 s2 t2) (hne : u ≠ v) (hnadj : ThresholdEccentricity.adj u v = false) :
+  ∃ w, ThresholdEccentricity.adj u w = true ∧ ThresholdEccentricity.adj w v = true
+'ThresholdEccentricity.dist_eq_two_has_common_neighbor' depends on axioms: [propext]
+ThresholdEccentricity.dist_le_ecc {s1 t1 s2 t2 : Nat} (u v : ThresholdEccentricity.V s1 t1 s2 t2) :
+  ThresholdEccentricity.dist u v ≤ ThresholdEccentricity.ecc u
+'ThresholdEccentricity.dist_le_ecc' depends on axioms: [propext, Quot.sound]
+ThresholdEccentricity.ecc_attained {s1 t1 s2 t2 : Nat} (hs1 : 0 < s1) (hs2 : 0 < s2)
+  (u : ThresholdEccentricity.V s1 t1 s2 t2) : ∃ v, ThresholdEccentricity.dist u v = ThresholdEccentricity.ecc u
+'ThresholdEccentricity.ecc_attained' depends on axioms: [propext]
+ThresholdEccentricity.eccMat_symm {s1 t1 s2 t2 : Nat} (u v : ThresholdEccentricity.V s1 t1 s2 t2) :
+  ThresholdEccentricity.eccMat u v = ThresholdEccentricity.eccMat v u
+'ThresholdEccentricity.eccMat_symm' depends on axioms: [propext]
+ThresholdEccentricity.eccMat_t2_t2 {s1 t1 s2 t2 : Nat} (i j : Fin t2) :
+  ThresholdEccentricity.eccMat (ThresholdEccentricity.V.t2 i) (ThresholdEccentricity.V.t2 j) = if i = j then 0 else 1
+'ThresholdEccentricity.eccMat_t2_t2' depends on axioms: [propext, Quot.sound]
+ThresholdEccentricity.eccMat_t2_non_t2 {s1 t1 s2 t2 : Nat} (i : Fin t2) :
+  (∀ (j : Fin s1), ThresholdEccentricity.eccMat (ThresholdEccentricity.V.t2 i) (ThresholdEccentricity.V.s1 j) = 0) ∧
+    (∀ (j : Fin t1), ThresholdEccentricity.eccMat (ThresholdEccentricity.V.t2 i) (ThresholdEccentricity.V.t1 j) = 0) ∧
+      ∀ (j : Fin s2), ThresholdEccentricity.eccMat (ThresholdEccentricity.V.t2 i) (ThresholdEccentricity.V.s2 j) = 0
+'ThresholdEccentricity.eccMat_t2_non_t2' depends on axioms: [propext]
+ThresholdEccentricity.eccMat_s1_entries {s1 t1 s2 t2 : Nat} (i : Fin s1) :
+  (∀ (j : Fin s1),
+      ThresholdEccentricity.eccMat (ThresholdEccentricity.V.s1 i) (ThresholdEccentricity.V.s1 j) =
+        if i = j then 0 else 2) ∧
+    (∀ (j : Fin t1), ThresholdEccentricity.eccMat (ThresholdEccentricity.V.s1 i) (ThresholdEccentricity.V.t1 j) = 0) ∧
+      (∀ (j : Fin s2), ThresholdEccentricity.eccMat (ThresholdEccentricity.V.s1 i) (ThresholdEccentricity.V.s2 j) = 2) ∧
+        ∀ (j : Fin t2), ThresholdEccentricity.eccMat (ThresholdEccentricity.V.s1 i) (ThresholdEccentricity.V.t2 j) = 0
+'ThresholdEccentricity.eccMat_s1_entries' depends on axioms: [propext, Quot.sound]
+ThresholdEccentricity.eccMat_t1_entries {s1 t1 s2 t2 : Nat} (i : Fin t1) :
+  (∀ (j : Fin s1), ThresholdEccentricity.eccMat (ThresholdEccentricity.V.t1 i) (ThresholdEccentricity.V.s1 j) = 0) ∧
+    (∀ (j : Fin t1), ThresholdEccentricity.eccMat (ThresholdEccentricity.V.t1 i) (ThresholdEccentricity.V.t1 j) = 0) ∧
+      (∀ (j : Fin s2), ThresholdEccentricity.eccMat (ThresholdEccentricity.V.t1 i) (ThresholdEccentricity.V.s2 j) = 2) ∧
+        ∀ (j : Fin t2), ThresholdEccentricity.eccMat (ThresholdEccentricity.V.t1 i) (ThresholdEccentricity.V.t2 j) = 0
+'ThresholdEccentricity.eccMat_t1_entries' depends on axioms: [propext, Quot.sound]
+ThresholdEccentricity.eccMat_s2_entries {s1 t1 s2 t2 : Nat} (i : Fin s2) :
+  (∀ (j : Fin s1), ThresholdEccentricity.eccMat (ThresholdEccentricity.V.s2 i) (ThresholdEccentricity.V.s1 j) = 2) ∧
+    (∀ (j : Fin t1), ThresholdEccentricity.eccMat (ThresholdEccentricity.V.s2 i) (ThresholdEccentricity.V.t1 j) = 2) ∧
+      (∀ (j : Fin s2),
+          ThresholdEccentricity.eccMat (ThresholdEccentricity.V.s2 i) (ThresholdEccentricity.V.s2 j) =
+            if i = j then 0 else 2) ∧
+        ∀ (j : Fin t2), ThresholdEccentricity.eccMat (ThresholdEccentricity.V.s2 i) (ThresholdEccentricity.V.t2 j) = 0
+'ThresholdEccentricity.eccMat_s2_entries' depends on axioms: [propext, Quot.sound]
+ThresholdEccentricity.matVec_eccMat_blockConst {s1 t1 s2 t2 : Nat} (c1 c2 c3 c4 : Int) :
+  (∀ (i : Fin s1),
+      ThresholdEccentricity.matVec ThresholdEccentricity.eccMat (ThresholdEccentricity.blockConst c1 c2 c3 c4)
+          (ThresholdEccentricity.V.s1 i) =
+        2 * ((↑s1 - 1) * c1 + ↑s2 * c3)) ∧
+    (∀ (i : Fin t1),
+        ThresholdEccentricity.matVec ThresholdEccentricity.eccMat (ThresholdEccentricity.blockConst c1 c2 c3 c4)
+            (ThresholdEccentricity.V.t1 i) =
+          2 * (↑s2 * c3)) ∧
+      (∀ (i : Fin s2),
+          ThresholdEccentricity.matVec ThresholdEccentricity.eccMat (ThresholdEccentricity.blockConst c1 c2 c3 c4)
+              (ThresholdEccentricity.V.s2 i) =
+            2 * (↑s1 * c1 + ↑t1 * c2 + (↑s2 - 1) * c3)) ∧
+        ∀ (i : Fin t2),
+          ThresholdEccentricity.matVec ThresholdEccentricity.eccMat (ThresholdEccentricity.blockConst c1 c2 c3 c4)
+              (ThresholdEccentricity.V.t2 i) =
+            (↑t2 - 1) * c4
+'ThresholdEccentricity.matVec_eccMat_blockConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.eigvec_localS1 {s1 t1 s2 t2 : Nat} (k j : Fin s1) (u : ThresholdEccentricity.V s1 t1 s2 t2) :
+  ThresholdEccentricity.matVec ThresholdEccentricity.eccMat (ThresholdEccentricity.localS1 k j) u =
+    -2 * ThresholdEccentricity.localS1 k j u
+'ThresholdEccentricity.eigvec_localS1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.eigvec_localS2 {s1 t1 s2 t2 : Nat} (k j : Fin s2) (u : ThresholdEccentricity.V s1 t1 s2 t2) :
+  ThresholdEccentricity.matVec ThresholdEccentricity.eccMat (ThresholdEccentricity.localS2 k j) u =
+    -2 * ThresholdEccentricity.localS2 k j u
+'ThresholdEccentricity.eigvec_localS2' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.eigvec_localT1 {s1 t1 s2 t2 : Nat} (k j : Fin t1) (u : ThresholdEccentricity.V s1 t1 s2 t2) :
+  ThresholdEccentricity.matVec ThresholdEccentricity.eccMat (ThresholdEccentricity.localT1 k j) u =
+    0 * ThresholdEccentricity.localT1 k j u
+'ThresholdEccentricity.eigvec_localT1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.eigvec_localT2 {s1 t1 s2 t2 : Nat} (k j : Fin t2) (u : ThresholdEccentricity.V s1 t1 s2 t2) :
+  ThresholdEccentricity.matVec ThresholdEccentricity.eccMat (ThresholdEccentricity.localT2 k j) u =
+    -1 * ThresholdEccentricity.localT2 k j u
+'ThresholdEccentricity.eigvec_localT2' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.eigvec_T2_const {s1 t1 s2 t2 : Nat} (u : ThresholdEccentricity.V s1 t1 s2 t2) :
+  ThresholdEccentricity.matVec ThresholdEccentricity.eccMat (ThresholdEccentricity.blockConst 0 0 0 1) u =
+    (↑t2 - 1) * ThresholdEccentricity.blockConst 0 0 0 1 u
+'ThresholdEccentricity.eigvec_T2_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.det_M_eq_chiM (s1 t1 s2 x : Int) :
+  (x - (s1 - 1)) * (x * (x - (s2 - 1)) - -s2 * -t1) + -s2 * (0 * -t1 - x * -s1) = ThresholdEccentricity.chiM s1 t1 s2 x
+'ThresholdEccentricity.det_M_eq_chiM' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.det_2M_eq_chi2M (s1 t1 s2 y : Int) :
+  (y - 2 * (s1 - 1)) * (y * (y - 2 * (s2 - 1)) - -2 * s2 * (-2 * t1)) + -2 * s2 * (0 * (-2 * t1) - y * (-2 * s1)) =
+    ThresholdEccentricity.chi2M s1 t1 s2 y
+'ThresholdEccentricity.det_2M_eq_chi2M' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.even_of_chi2M_root (s1 t1 s2 y : Int) (h : ThresholdEccentricity.chi2M s1 t1 s2 y = 0) :
+  y % 2 = 0 ∧ ThresholdEccentricity.chiM s1 t1 s2 (y / 2) = 0
+'ThresholdEccentricity.even_of_chi2M_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.quotVec_eigvec {s1 t1 s2 t2 : Nat} (lam : Int)
+  (hroot : ThresholdEccentricity.chiM (↑s1) (↑t1) (↑s2) lam = 0) (u : ThresholdEccentricity.V s1 t1 s2 t2) :
+  ThresholdEccentricity.matVec ThresholdEccentricity.eccMat (ThresholdEccentricity.quotVec lam) u =
+    2 * lam * ThresholdEccentricity.quotVec lam u
+'ThresholdEccentricity.quotVec_eigvec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.quotVec_nonzero {s1 t1 s2 t2 : Nat} (hs1 : 0 < s1) (hs2 : 0 < s2) (lam : Int) (hlam : lam ≠ 0) :
+  ThresholdEccentricity.quotVec lam (ThresholdEccentricity.V.s1 ⟨0, hs1⟩) ≠ 0
+'ThresholdEccentricity.quotVec_nonzero' depends on axioms: [propext, Quot.sound]
+ThresholdEccentricity.quotVec_linear_independent {s1 t1 s2 t2 : Nat} (hs1 : 0 < s1) (hs2 : 0 < s2) (l1 l2 l3 : Int)
+  (h1 : ThresholdEccentricity.chiM (↑s1) (↑t1) (↑s2) l1 = 0) (h2 : ThresholdEccentricity.chiM (↑s1) (↑t1) (↑s2) l2 = 0)
+  (h3 : ThresholdEccentricity.chiM (↑s1) (↑t1) (↑s2) l3 = 0) (hl1 : l1 ≠ 0) (hl2 : l2 ≠ 0) (hl3 : l3 ≠ 0)
+  (h12 : l1 ≠ l2) (h13 : l1 ≠ l3) (h23 : l2 ≠ l3) (a1 a2 a3 : Int)
+  (hlin :
+    ∀ (u : ThresholdEccentricity.V s1 t1 s2 t2),
+      a1 * ThresholdEccentricity.quotVec l1 u + a2 * ThresholdEccentricity.quotVec l2 u +
+          a3 * ThresholdEccentricity.quotVec l3 u =
+        0) :
+  a1 = 0 ∧ a2 = 0 ∧ a3 = 0
+'ThresholdEccentricity.quotVec_linear_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.chiM_root_ordering (s1 t1 s2 r1 r2 r3 : Int) (hs1 : 2 ≤ s1) (ht1 : 1 ≤ t1) (hs2 : 1 ≤ s2)
+  (hord : r1 ≤ r2 ∧ r2 ≤ r3)
+  (hfac : ∀ (x : Int), ThresholdEccentricity.chiM s1 t1 s2 x = (x - r1) * (x - r2) * (x - r3)) :
+  r1 < 0 ∧ 0 < r2 ∧ r2 < s1 - 1 ∧ s1 - 1 < r3
+'ThresholdEccentricity.chiM_root_ordering' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.vieta_forward (s1 t1 s2 a b c : Int) (_hs1 : 2 ≤ s1) (ht1 : 1 ≤ t1) (hs2 : 1 ≤ s2)
+  (hfac : ∀ (x : Int), ThresholdEccentricity.chiM s1 t1 s2 x = (x - a) * (x - b) * (x + c)) :
+  have D := c * (a + b + 1) - (a + 1) * (b + 1);
+  D = t1 * s2 ∧ 0 < D ∧ D * (s1 - 1) = a * b * c ∧ s2 = a + b - c + 1 - (s1 - 1)
+'ThresholdEccentricity.vieta_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.vieta_reverse (a b c s1 t1 s2 : Int) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+  (hD :
+    have D := c * (a + b + 1) - (a + 1) * (b + 1);
+    0 < D ∧ D * (s1 - 1) = a * b * c ∧ s2 = a + b - c + 1 - (s1 - 1) ∧ 1 ≤ s2 ∧ s2 * t1 = D) :
+  2 ≤ s1 ∧ 1 ≤ t1 ∧ 1 ≤ s2 ∧ ∀ (x : Int), ThresholdEccentricity.chiM s1 t1 s2 x = (x - a) * (x - b) * (x + c)
+'ThresholdEccentricity.vieta_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.survey_example_8_5_6 (x : Int) : ThresholdEccentricity.chiM 8 5 6 x = (x - 3) * (x - 14) * (x + 5)
+'ThresholdEccentricity.survey_example_8_5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.survey_example_full_eigenvectors (t2 : Nat) :
+  (∀ (u : ThresholdEccentricity.V 8 5 6 t2),
+      ThresholdEccentricity.matVec ThresholdEccentricity.eccMat (ThresholdEccentricity.quotVec 3) u =
+        6 * ThresholdEccentricity.quotVec 3 u) ∧
+    (∀ (u : ThresholdEccentricity.V 8 5 6 t2),
+        ThresholdEccentricity.matVec ThresholdEccentricity.eccMat (ThresholdEccentricity.quotVec 14) u =
+          28 * ThresholdEccentricity.quotVec 14 u) ∧
+      ∀ (u : ThresholdEccentricity.V 8 5 6 t2),
+        ThresholdEccentricity.matVec ThresholdEccentricity.eccMat (ThresholdEccentricity.quotVec (-5)) u =
+          -10 * ThresholdEccentricity.quotVec (-5) u
+'ThresholdEccentricity.survey_example_full_eigenvectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.pell_invariants (k : Nat) :
+  ThresholdEccentricity.pellX k * ThresholdEccentricity.pellX k =
+      8 * ThresholdEccentricity.pellM k * ThresholdEccentricity.pellM k + 1 ∧
+    ThresholdEccentricity.pellX k % 2 = 1 ∧ 17 ≤ ThresholdEccentricity.pellX k ∧ 6 ≤ ThresholdEccentricity.pellM k
+'ThresholdEccentricity.pell_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.pellB_strictMono (k : Nat) : ThresholdEccentricity.pellB k < ThresholdEccentricity.pellB (k + 1)
+'ThresholdEccentricity.pellB_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.pellB_strictMono_all {j k : Nat} (hjk : j < k) :
+  ThresholdEccentricity.pellB j < ThresholdEccentricity.pellB k
+'ThresholdEccentricity.pellB_strictMono_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.famS1_strictMono {j k : Nat} (hjk : j < k) :
+  ThresholdEccentricity.famS1 j < ThresholdEccentricity.famS1 k
+'ThresholdEccentricity.famS1_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.pellB_rel (k : Nat) :
+  ↑(ThresholdEccentricity.pellB k) * (↑(ThresholdEccentricity.pellB k) - 1) =
+    2 * ↑(ThresholdEccentricity.pellM k) * ↑(ThresholdEccentricity.pellM k)
+'ThresholdEccentricity.pellB_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.famT1_two_mul (k : Nat) :
+  2 * ↑(ThresholdEccentricity.famT1 k) = ↑(ThresholdEccentricity.pellB k) * (↑(ThresholdEccentricity.pellB k) + 1)
+'ThresholdEccentricity.famT1_two_mul' depends on axioms: [propext, Quot.sound]
+ThresholdEccentricity.pell_chiM_factorization (k : Nat) (x : Int) :
+  ThresholdEccentricity.chiM (↑(ThresholdEccentricity.famS1 k)) (↑(ThresholdEccentricity.famT1 k)) 1 x =
+    (x - ↑(ThresholdEccentricity.pellB k)) * (x - (↑(ThresholdEccentricity.pellM k) - 1)) *
+      (x + (↑(ThresholdEccentricity.pellM k) + 1))
+'ThresholdEccentricity.pell_chiM_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.pell_eigenvectors (k t2 : Nat) (_ht2 : 1 ≤ t2) :
+  8 ≤ ThresholdEccentricity.famS1 k ∧
+    45 ≤ ThresholdEccentricity.famT1 k ∧
+      (∀ (j : Nat), k < j → ThresholdEccentricity.famS1 k < ThresholdEccentricity.famS1 j) ∧
+        (∀ (x : Int),
+            ThresholdEccentricity.chiM (↑(ThresholdEccentricity.famS1 k)) (↑(ThresholdEccentricity.famT1 k)) 1 x =
+              (x - ↑(ThresholdEccentricity.pellB k)) * (x - (↑(ThresholdEccentricity.pellM k) - 1)) *
+                (x + (↑(ThresholdEccentricity.pellM k) + 1))) ∧
+          have l1 := ↑(ThresholdEccentricity.pellB k);
+          have l2 := ↑(ThresholdEccentricity.pellM k) - 1;
+          have l3 := -(↑(ThresholdEccentricity.pellM k) + 1);
+          (l1 ≠ l2 ∧ l1 ≠ l3 ∧ l2 ≠ l3) ∧
+            (∀ (u : ThresholdEccentricity.V (ThresholdEccentricity.famS1 k) (ThresholdEccentricity.famT1 k) 1 t2),
+                ThresholdEccentricity.matVec ThresholdEccentricity.eccMat (ThresholdEccentricity.quotVec l1) u =
+                  2 * l1 * ThresholdEccentricity.quotVec l1 u) ∧
+              (∀ (u : ThresholdEccentricity.V (ThresholdEccentricity.famS1 k) (ThresholdEccentricity.famT1 k) 1 t2),
+                  ThresholdEccentricity.matVec ThresholdEccentricity.eccMat (ThresholdEccentricity.quotVec l2) u =
+                    2 * l2 * ThresholdEccentricity.quotVec l2 u) ∧
+                (∀ (u : ThresholdEccentricity.V (ThresholdEccentricity.famS1 k) (ThresholdEccentricity.famT1 k) 1 t2),
+                    ThresholdEccentricity.matVec ThresholdEccentricity.eccMat (ThresholdEccentricity.quotVec l3) u =
+                      2 * l3 * ThresholdEccentricity.quotVec l3 u) ∧
+                  ∀ (a1 a2 a3 : Int),
+                    (∀
+                        (u :
+                          ThresholdEccentricity.V (ThresholdEccentricity.famS1 k) (ThresholdEccentricity.famT1 k) 1 t2),
+                        a1 * ThresholdEccentricity.quotVec l1 u + a2 * ThresholdEccentricity.quotVec l2 u +
+                            a3 * ThresholdEccentricity.quotVec l3 u =
+                          0) →
+                      a1 = 0 ∧ a2 = 0 ∧ a3 = 0
+'ThresholdEccentricity.pell_eigenvectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.recover_blocks (s t u a b c : Int) (ha : 0 < a) (hab : a < b) (hc : 0 < c) :
+  have D := c * (a + b + 1) - (a + 1) * (b + 1);
+  have r := a * b * c / D;
+  have v := a + b - c + 1 - r;
+  (2 ≤ s ∧ 1 ≤ t ∧ 1 ≤ u ∧ ∀ (x : Int), ThresholdEccentricity.chiM s t u x = (x - a) * (x - b) * (x + c)) ↔
+    0 < D ∧ D ∣ a * b * c ∧ 1 ≤ v ∧ v ∣ D ∧ s = 1 + r ∧ t = D / v ∧ u = v
+'ThresholdEccentricity.recover_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.triangular_factor (b t x : Int) (ht : 2 * t = b * (b + 1)) :
+  2 * ThresholdEccentricity.chiM (b - 1) t 1 x = (x - b) * (2 * (x + 1) * (x + 1) - b * (b - 1))
+'ThresholdEccentricity.triangular_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.triangular_test (b t : Int) (hb : 3 ≤ b) (ht : 2 * t = b * (b + 1)) :
+  (∃ x, x ≠ b ∧ ThresholdEccentricity.chiM (b - 1) t 1 x = 0) ↔ ∃ m, b * (b - 1) = 2 * m * m
+'ThresholdEccentricity.triangular_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.printed_example_excluded (i j k : Int) (ho : i ≤ j ∧ j ≤ k)
+  (hf : ∀ (x : Int), ThresholdEccentricity.chiM 7 5 6 x = (x - i) * (x - j) * (x - k)) : False
+'ThresholdEccentricity.printed_example_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdEccentricity.pell_orders {j k : Nat} (h : j < k) (d : Nat) :
+  ThresholdEccentricity.famS1 j + ThresholdEccentricity.famT1 j + 1 + d <
+    ThresholdEccentricity.famS1 k + ThresholdEccentricity.famT1 k + 1 + d
+'ThresholdEccentricity.pell_orders' depends on axioms: [propext, Classical.choice, Quot.sound]

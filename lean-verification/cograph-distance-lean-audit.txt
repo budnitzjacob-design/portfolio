@@ -1,0 +1,160 @@
+Paired distance eigenvalues of connected cographs | December 13, 2026
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Fresh unpack, SHA256SUMS verified. Compiler and import audit both exited 0.
+Theorem 1 uses paired_endpoints and the structural lemmas below. The real-field interpretation, vertex counts, identification with shortest paths and error estimate are in the paper.
+Numerical illustration only. C++ table reproduced and Python shortest-path comparison passed all six inputs.
+SHA-256
+9be78cbe11ab954046a6add88c0e47c928bf15a5fa1485bc85412e2dab032270  release/cograph-distance.pdf
+df014efe49bb263cf2f69a9146c631a2dccd323b42ee3644ec17cf07d8fe1f08  cograph-distance-verification.zip
+36c5ce31f3c990f590956d04960b8588658d76eb7085e441c338626330ead1e3  Audit.lean
+995acdc845059127e98ca2792cc489957ea52110ac88fa806b788af73f6eb169  CographDistanceSharpness.lean
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+bb4cace8c867b3880e8925d72d41c653db883fffac222242ce8a27b419ca10c6  cograph-distance.tex
+8535d3d8cdd636c9c0ea0a38166ab31880439d711994fe53ae5c4abc0493d1cb  verify_cograph_distance_sharpness.cpp
+845da5f9116b9c15791b824e8d75b7c07a7679f4461f5dfccb1c0991b16e3424  independent.py
+485299dce2c15f5a019ed181beb47a4522b5a36fb36e22b634de872348dea486  examples.tsv
+7b048014216d413e5bb9f70caf39e8fcb375056d377c44a3801fb3aeca3cc109  README.md
+3344321852a6cc527e1cddc0713137a22eef192b3307f66ba370b527eac9617d  types.txt
+
+'CographDistanceSharpness.COF.open_problem_14_2_i_resolved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CographDistanceSharpness.COF.right_endpoint_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+class CographDistanceSharpness.CompleteOrderedField (R : Type) : Type
+number of parameters: 1
+fields:
+  CographDistanceSharpness.CompleteOrderedField.zero : R
+  CographDistanceSharpness.CompleteOrderedField.one : R
+  CographDistanceSharpness.CompleteOrderedField.add : R → R → R
+  CographDistanceSharpness.CompleteOrderedField.neg : R → R
+  CographDistanceSharpness.CompleteOrderedField.mul : R → R → R
+  CographDistanceSharpness.CompleteOrderedField.inv : R → R
+  CographDistanceSharpness.CompleteOrderedField.lt : R → R → Prop
+  CographDistanceSharpness.CompleteOrderedField.le : R → R → Prop
+  CographDistanceSharpness.CompleteOrderedField.add_assoc : ∀ (a b c : R), a +ᵣ b +ᵣ c = a +ᵣ (b +ᵣ c)
+  CographDistanceSharpness.CompleteOrderedField.add_comm : ∀ (a b : R), a +ᵣ b = b +ᵣ a
+  CographDistanceSharpness.CompleteOrderedField.zero_add : ∀ (a : R), CompleteOrderedField.zero +ᵣ a = a
+  CographDistanceSharpness.CompleteOrderedField.add_left_neg : ∀ (a : R), -ᵣa +ᵣ a = CompleteOrderedField.zero
+  CographDistanceSharpness.CompleteOrderedField.mul_assoc : ∀ (a b c : R), a *ᵣ b *ᵣ c = a *ᵣ (b *ᵣ c)
+  CographDistanceSharpness.CompleteOrderedField.mul_comm : ∀ (a b : R), a *ᵣ b = b *ᵣ a
+  CographDistanceSharpness.CompleteOrderedField.one_mul : ∀ (a : R), CompleteOrderedField.one *ᵣ a = a
+  CographDistanceSharpness.CompleteOrderedField.left_distrib : ∀ (a b c : R), a *ᵣ (b +ᵣ c) = a *ᵣ b +ᵣ a *ᵣ c
+  CographDistanceSharpness.CompleteOrderedField.zero_ne_one : CompleteOrderedField.zero ≠ CompleteOrderedField.one
+  CographDistanceSharpness.CompleteOrderedField.mul_inv_cancel : ∀ (a : R),
+      a ≠ CompleteOrderedField.zero → a *ᵣ CompleteOrderedField.inv a = CompleteOrderedField.one
+  CographDistanceSharpness.CompleteOrderedField.le_refl : ∀ (a : R), a ≤ᵣ a
+  CographDistanceSharpness.CompleteOrderedField.le_trans : ∀ (a b c : R), a ≤ᵣ b → b ≤ᵣ c → a ≤ᵣ c
+  CographDistanceSharpness.CompleteOrderedField.le_antisymm : ∀ (a b : R), a ≤ᵣ b → b ≤ᵣ a → a = b
+  CographDistanceSharpness.CompleteOrderedField.le_total : ∀ (a b : R), a ≤ᵣ b ∨ b ≤ᵣ a
+  CographDistanceSharpness.CompleteOrderedField.lt_iff_le_not_le : ∀ (a b : R), a <ᵣ b ↔ a ≤ᵣ b ∧ ¬b ≤ᵣ a
+  CographDistanceSharpness.CompleteOrderedField.add_le_add_left : ∀ (a b c : R), a ≤ᵣ b → c +ᵣ a ≤ᵣ c +ᵣ b
+  CographDistanceSharpness.CompleteOrderedField.mul_nonneg : ∀ (a b : R),
+      CompleteOrderedField.zero ≤ᵣ a → CompleteOrderedField.zero ≤ᵣ b → CompleteOrderedField.zero ≤ᵣ a *ᵣ b
+  CographDistanceSharpness.CompleteOrderedField.archimedean : ∀ (x : R),
+      ∃ n, x <ᵣ Nat.rec CompleteOrderedField.zero (fun x acc => acc +ᵣ CompleteOrderedField.one) n
+  CographDistanceSharpness.CompleteOrderedField.exists_sup : ∀ (S : R → Prop),
+      (∃ x, S x) →
+        (∃ u, ∀ (x : R), S x → x ≤ᵣ u) → ∃ s, (∀ (x : R), S x → x ≤ᵣ s) ∧ ∀ (u : R), (∀ (x : R), S x → x ≤ᵣ u) → s ≤ᵣ u
+constructor:
+  CographDistanceSharpness.CompleteOrderedField.mk {R : Type} (zero one : R) (add : R → R → R) (neg : R → R)
+    (mul : R → R → R) (inv : R → R) (lt le : R → R → Prop)
+    (add_assoc : ∀ (a b c : R), add (add a b) c = add a (add b c)) (add_comm : ∀ (a b : R), add a b = add b a)
+    (zero_add : ∀ (a : R), add zero a = a) (add_left_neg : ∀ (a : R), add (neg a) a = zero)
+    (mul_assoc : ∀ (a b c : R), mul (mul a b) c = mul a (mul b c)) (mul_comm : ∀ (a b : R), mul a b = mul b a)
+    (one_mul : ∀ (a : R), mul one a = a) (left_distrib : ∀ (a b c : R), mul a (add b c) = add (mul a b) (mul a c))
+    (zero_ne_one : zero ≠ one) (mul_inv_cancel : ∀ (a : R), a ≠ zero → mul a (inv a) = one)
+    (le_refl : ∀ (a : R), le a a) (le_trans : ∀ (a b c : R), le a b → le b c → le a c)
+    (le_antisymm : ∀ (a b : R), le a b → le b a → a = b) (le_total : ∀ (a b : R), le a b ∨ le b a)
+    (lt_iff_le_not_le : ∀ (a b : R), lt a b ↔ le a b ∧ ¬le b a)
+    (add_le_add_left : ∀ (a b c : R), le a b → le (add c a) (add c b))
+    (mul_nonneg : ∀ (a b : R), le zero a → le zero b → le zero (mul a b))
+    (archimedean : ∀ (x : R), ∃ n, lt x (Nat.rec zero (fun x acc => add acc one) n))
+    (exists_sup :
+      ∀ (S : R → Prop),
+        (∃ x, S x) →
+          (∃ u, ∀ (x : R), S x → le x u) →
+            ∃ s, (∀ (x : R), S x → le x s) ∧ ∀ (u : R), (∀ (x : R), S x → le x u) → le s u) :
+    CompleteOrderedField R
+CographDistanceSharpness.adjG_irrefl {r : Nat} (u : GVert r) : adjG u u = false
+'CographDistanceSharpness.adjG_irrefl' depends on axioms: [propext]
+CographDistanceSharpness.adjG_symm {r : Nat} (u v : GVert r) : adjG u v = adjG v u
+'CographDistanceSharpness.adjG_symm' depends on axioms: [propext]
+CographDistanceSharpness.adjH_irrefl {r : Nat} (u : HVert r) : adjH u u = false
+'CographDistanceSharpness.adjH_irrefl' depends on axioms: [propext]
+CographDistanceSharpness.adjH_symm {r : Nat} (u v : HVert r) : adjH u v = adjH v u
+'CographDistanceSharpness.adjH_symm' depends on axioms: [propext]
+CographDistanceSharpness.adjN_irrefl {r : Nat} (u : NVert r) : adjN u u = false
+'CographDistanceSharpness.adjN_irrefl' depends on axioms: [propext]
+CographDistanceSharpness.adjN_symm {r : Nat} (u v : NVert r) : adjN u v = adjN v u
+'CographDistanceSharpness.adjN_symm' depends on axioms: [propext]
+CographDistanceSharpness.G_P4_free {r : Nat} (a b c d : GVert r) : ¬IsInducedP4 adjG a b c d
+'CographDistanceSharpness.G_P4_free' depends on axioms: [propext]
+CographDistanceSharpness.G_C4_free {r : Nat} (a b c d : GVert r) : ¬IsInducedC4 adjG a b c d
+'CographDistanceSharpness.G_C4_free' depends on axioms: [propext]
+CographDistanceSharpness.H_P4_free {r : Nat} (a b c d : HVert r) : ¬IsInducedP4 adjH a b c d
+'CographDistanceSharpness.H_P4_free' depends on axioms: [propext]
+CographDistanceSharpness.H_C4_free {r : Nat} (a b c d : HVert r) : ¬IsInducedC4 adjH a b c d
+'CographDistanceSharpness.H_C4_free' depends on axioms: [propext]
+CographDistanceSharpness.N_P4_free {r : Nat} (a b c d : NVert r) : ¬IsInducedP4 adjN a b c d
+'CographDistanceSharpness.N_P4_free' depends on axioms: [propext]
+CographDistanceSharpness.H_diam_le_2 {r : Nat} (u v : HVert r) (hne : u ≠ v) (hnadj : adjH u v = false) :
+  adjH u HVert.root = true ∧ adjH HVert.root v = true
+'CographDistanceSharpness.H_diam_le_2' depends on axioms: [propext]
+CographDistanceSharpness.N_diam_le_2 {r : Nat} (u v : NVert r) (hne : u ≠ v) (hnadj : adjN u v = false) :
+  adjN u NVert.top = true ∧ adjN NVert.top v = true
+'CographDistanceSharpness.N_diam_le_2' depends on axioms: [propext]
+CographDistanceSharpness.COF.exists_root_polyP {R : Type} [F : CompleteOrderedField R] {r : Nat} (hr : 1 ≤ r) :
+  ∃ lam,
+    CompleteOrderedField.zero <ᵣ lam ∧
+      lam <ᵣ CompleteOrderedField.inv (COF.ofNat (2 * r)) ∧ COF.polyP r lam = CompleteOrderedField.zero
+'CographDistanceSharpness.COF.exists_root_polyP' depends on axioms: [propext, Classical.choice, Quot.sound]
+CographDistanceSharpness.COF.sumH_vecH {R : Type} [F : CompleteOrderedField R] {r : Nat} (lam : R) :
+  COF.sumH (COF.vecH lam) = CompleteOrderedField.zero
+'CographDistanceSharpness.COF.sumH_vecH' depends on axioms: [propext]
+CographDistanceSharpness.COF.sumN_vecN {R : Type} [F : CompleteOrderedField R] {r : Nat} (lam : R) :
+  COF.sumN (COF.vecN lam) = CompleteOrderedField.zero
+'CographDistanceSharpness.COF.sumN_vecN' depends on axioms: [propext]
+CographDistanceSharpness.COF.matVecAG_vecG {R : Type} [F : CompleteOrderedField R] {r : Nat} (lam : R)
+  (hroot : COF.polyP r lam = CompleteOrderedField.zero) (u : GVert r) :
+  (COF.sumG fun v => if adjG u v = true then COF.vecG lam v else CompleteOrderedField.zero) = lam *ᵣ COF.vecG lam u
+'CographDistanceSharpness.COF.matVecAG_vecG' depends on axioms: [propext, Quot.sound]
+CographDistanceSharpness.COF.matVecAH_vecH {R : Type} [F : CompleteOrderedField R] {r : Nat} (lam : R)
+  (hroot : COF.polyP r lam = CompleteOrderedField.zero) (u : HVert r) :
+  COF.matVecAH (COF.vecH lam) u = lam *ᵣ COF.vecH lam u
+'CographDistanceSharpness.COF.matVecAH_vecH' depends on axioms: [propext, Quot.sound]
+CographDistanceSharpness.COF.matVecDH_vecH {R : Type} [F : CompleteOrderedField R] {r : Nat} (lam : R)
+  (hroot : COF.polyP r lam = CompleteOrderedField.zero) (u : HVert r) :
+  COF.matVecDH (COF.vecH lam) u = (-ᵣCOF.ofNat 2 -ᵣ lam) *ᵣ COF.vecH lam u
+'CographDistanceSharpness.COF.matVecDH_vecH' depends on axioms: [propext, Quot.sound]
+CographDistanceSharpness.COF.matVecDN_vecN {R : Type} [F : CompleteOrderedField R] {r : Nat} (lam : R)
+  (hroot : COF.polyP r lam = CompleteOrderedField.zero) (u : NVert r) :
+  COF.matVecDN (COF.vecN lam) u = (-ᵣCompleteOrderedField.one +ᵣ lam) *ᵣ COF.vecN lam u
+'CographDistanceSharpness.COF.matVecDN_vecN' depends on axioms: [propext, Quot.sound]
+CographDistanceSharpness.COF.paired_endpoints {R : Type} [F : CompleteOrderedField R] {r : Nat} (hr : 1 ≤ r) :
+  ∃ lam,
+    CompleteOrderedField.zero <ᵣ lam ∧
+      lam <ᵣ CompleteOrderedField.inv (COF.ofNat (2 * r + 1)) ∧
+        COF.polyP r lam = CompleteOrderedField.zero ∧
+          (∃ v, COF.vecH lam v ≠ CompleteOrderedField.zero) ∧
+            (∀ (v : HVert r), COF.matVecDH (COF.vecH lam) v = (-ᵣCOF.ofNat 2 -ᵣ lam) *ᵣ COF.vecH lam v) ∧
+              (∃ v, COF.vecN lam v ≠ CompleteOrderedField.zero) ∧
+                ∀ (v : NVert r), COF.matVecDN (COF.vecN lam) v = (-ᵣCompleteOrderedField.one +ᵣ lam) *ᵣ COF.vecN lam v
+'CographDistanceSharpness.COF.paired_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+CographDistanceSharpness.COF.open_problem_14_2_i_resolved {R : Type} [F : CompleteOrderedField R] (eps : R)
+  (heps : CompleteOrderedField.zero <ᵣ eps) :
+  ∃ r mu y,
+    1 ≤ r ∧
+      (∀ (a b c d : HVert r), ¬IsInducedP4 adjH a b c d) ∧
+        (∀ (a b c d : HVert r), ¬IsInducedC4 adjH a b c d) ∧
+          (∀ (u v : HVert r), u ≠ v → adjH u v = false → adjH u HVert.root = true ∧ adjH HVert.root v = true) ∧
+            (∃ u, y u ≠ CompleteOrderedField.zero) ∧
+              (∀ (u : HVert r), COF.matVecDH y u = mu *ᵣ y u) ∧ -ᵣCOF.ofNat 2 -ᵣ eps <ᵣ mu ∧ mu <ᵣ -ᵣCOF.ofNat 2
+'CographDistanceSharpness.COF.open_problem_14_2_i_resolved' depends on axioms: [propext, Classical.choice, Quot.sound]
+CographDistanceSharpness.COF.right_endpoint_sharpness {R : Type} [F : CompleteOrderedField R] (eps : R)
+  (heps : CompleteOrderedField.zero <ᵣ eps) :
+  ∃ r mu z,
+    1 ≤ r ∧
+      (∀ (a b c d : NVert r), ¬IsInducedP4 adjN a b c d) ∧
+        (∀ (u v : NVert r), u ≠ v → adjN u v = false → adjN u NVert.top = true ∧ adjN NVert.top v = true) ∧
+          (∃ u, z u ≠ CompleteOrderedField.zero) ∧
+            (∀ (u : NVert r), COF.matVecDN z u = mu *ᵣ z u) ∧
+              -ᵣCompleteOrderedField.one <ᵣ mu ∧ mu <ᵣ -ᵣCompleteOrderedField.one +ᵣ eps
+'CographDistanceSharpness.COF.right_endpoint_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]

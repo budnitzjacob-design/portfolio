@@ -1,0 +1,60 @@
+Bridge and torch crossing times for capacities four and five
+Public priority review, December 13, 2026
+
+Likely first public statement and proof located for each of the following
+results with crossing times 1 through n and at most c people per trip.
+
+c = 4    floor((n^2 + 13n - 43)/8) from n = 15
+         T4(n) = T4(n-8) + 2n + 5 from n = 23
+c = 5    floor((n^2 + 14n - 58)/10) from n = 20
+         T5(n) = T5(n-10) + 2n + 4 from n = 30
+
+The recurrence and formula in each case give equivalent information
+once the starting values are supplied. No claim of four independent
+discoveries, earliest possible cutoffs, first general algorithm, first
+weight method or first individual numerical values is intended.
+
+Primary comparisons
+
+Ern and Sayson, JIS 29 (2026), Theorem 20 and Example 23
+https://cs.uwaterloo.ca/journals/JIS/VOL29/Ern/ern6.pdf
+The theorem treats capacity three. Example 23 gives T4 through n=20.
+At 15 through 20 the shared values are 47, 52, 58, 64, 70 and 77.
+The paragraph after the example asks for short formulas or bounded-order
+recurrences and suggests local weights. It supplies neither family here.
+
+Google DeepMind, formalization of arXiv 2608.05190 v1
+https://github.com/google-deepmind/formal-papers-2026/blob/main/arxiv/2608.05190/Papers/arxiv_2608_05190/CapacityFourExample.lean
+The declarations pot4_step and pot4_schedule require n <= 20.
+The conclusion of example_c4_table is finite. The general stride
+inequality alone supplies neither the matching schedules nor the
+claimed evaluation beyond that range.
+
+Backhouse, corrected Theorem 3 and ensuing algorithm
+https://people.cs.nott.ac.uk/psarb2/MPC/mpcGeneralTorchProblem.pdf
+Backhouse and Truong, Theorems 49 and 88, Sections 4.4 and following
+https://people.cs.nott.ac.uk/psarb2/MPC/TorchProblem.pdf
+These reduce optimization to structured trips, integer programming
+or shortest paths. Setting t(i)=i and C=4 or 5 still leaves the
+minimization. The recurrence in this review uses only one smaller
+population, with a specified increment and no choice of trip to optimize.
+The earlier state recursions do not by substitution give these identities.
+
+Search scope and limits
+
+Searched the title, authors, capacity-C torch problem, bridge and
+flashlight variants, consecutive times, capacity four/five, bounded order,
+quadratic coefficients and runs of values. Checked open web results,
+including searches targeting GitHub, Zenodo, OEIS and mathematics forums.
+zbMATH returned three records and arXiv one for bridge and torch problem.
+Crossref's broad ranked search was sampled (first ten). OpenAlex citation
+checks returned zero for W7201848801 and five for W3257096, including
+Ern and Sayson. Jianu et al. (2020, abstract) and Steinegger (2016, p. 1)
+limit crossing groups to two. A search of the December 13 OEIS stripped
+data for six consecutive matching terms anywhere in the stated ranges
+through n=100 found six sequences for capacity four and eight for five.
+All describe other quantities. This test misses short or transformed data.
+
+This assessment uses the public record located by the review. Indexing
+delays, missing repositories and unindexed equivalent results remain
+possible. The original PDF retains the uncertainty stated at release.

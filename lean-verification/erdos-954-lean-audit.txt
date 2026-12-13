@@ -1,0 +1,106 @@
+Rosen’s sequence and two criteria for Erdős Problem #954
+December 13, 2026 · In progress
+
+Lean 4.36.0 checks Theorems 2, 3, 5 and 6, Lemma 4 and both conditional disproof criteria. The finite counts were checked separately in Python. Neither growth hypothesis has been established. Problem #954 remains open.
+
+SHA-256
+a972daa953aa5f40c0bc2f34ab0c42648f3308107ed4264f5f850e9cabb65263  manuscripts/sources/erdos-954-verification.zip
+8524c887935462f7043780a3b6347a96e320aef6e0984505ffc5afef2f4d02bc  README.md
+04126966336b42de473647fc75931432d2969b18464b7d55abf42640f75aa462  erdos-954.pdf
+e483031a09243eedfd6fd94d074044f6ec284989c94d26daaf37fb8b2cb6f62b  erdos-954.tex
+495bb35c701121cdbe30c29820893d6d98353c70e3435a9af92b8dcfdc7f755c  Erdos954Mesoscopic.lean
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+8d9987b7ce875059cb8e9e8a66bc871cb29777f2a3435c98ef7069cee49400db  lakefile.toml
+5433c5627170bc9b607b6849bcbdffa3f1ece5e27de06be5c2b4d8fd1083bb99  lake-manifest.json
+b74b09c0384632a272d93f684b9e0b3fba569fe1455c205b7977390141ca86c7  numbers.py
+713537f51d9cdb0bb02de547284954cb5d802414b6a9fc2c7cad9892c2fd7f32  counts.json
+af748d831362216481b7a85c6be6e1c4dd77330f812b2249bfe1a249ad7f5cfd  audit.py
+d2dd5f9dde29a74170479d6a71ce71e8dccb0fdff1dd5df4be71afcd7a766763  compiler.txt
+50cc00066584b5bbcab4b9ead9b0972eb94b5564d52bf8bace943b13452d57c8  types.txt
+
+Imported theorem types and transitive axioms
+
+Erdos954Mesoscopic.generating_identity {a : ℕ → ℕ} (ha : StrictMono a) (ha0 : a 0 = 0) {z : ℂ} (hz : ‖z‖ < 1) :
+  (1 - z) * ∑' (t : ℕ), ↑(Erdos954Mesoscopic.excess a t) * z ^ t =
+    (Erdos954Mesoscopic.F a z ^ 2 + Erdos954Mesoscopic.F a (z ^ 2)) / 2 + Erdos954Mesoscopic.F a z - z / (1 - z)
+'Erdos954Mesoscopic.generating_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos954Mesoscopic.erdos954_mesoscopic_bound {a : ℕ → ℕ} (ha : StrictMono a) (ha0 : a 0 = 0) {C ε : ℝ} (hC : 1 ≤ C)
+  (hε0 : 0 < ε) (hε1 : ε ≤ 1 / 4) (hE : ∀ (t : ℕ), |Erdos954Mesoscopic.excess a t| ≤ C * (↑t + 1) ^ (1 / 4 + ε)) :
+  ∃ K > 0,
+    ∀ (X : ℝ),
+      16 ≤ X →
+        ∫ (θ : ℝ) in 1 / √X..3 / √X,
+            ‖Erdos954Mesoscopic.F a (↑(Real.exp (-1 / X)) * Complex.exp (Complex.I * ↑θ))‖ ^ 2 ≤
+          K * X ^ ε
+'Erdos954Mesoscopic.erdos954_mesoscopic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos954Mesoscopic.erdos954_disproof_criterion {a : ℕ → ℕ} (ha : StrictMono a) (ha0 : a 0 = 0)
+  (hgrow :
+    ∃ δ,
+      0 < δ ∧
+        ∀ (K : ℝ),
+          0 < K →
+            ∃ X,
+              16 ≤ X ∧
+                K * X ^ δ <
+                  ∫ (θ : ℝ) in 1 / √X..3 / √X,
+                    ‖Erdos954Mesoscopic.F a (↑(Real.exp (-1 / X)) * Complex.exp (Complex.I * ↑θ))‖ ^ 2) :
+  ¬∀ (ε : ℝ), 0 < ε → ∃ C, 0 < C ∧ ∀ (t : ℕ), |Erdos954Mesoscopic.excess a t| ≤ C * (↑t + 1) ^ (1 / 4 + ε)
+'Erdos954Mesoscopic.erdos954_disproof_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos954Mesoscopic.rosen_disproof_criterion
+  (hgrow :
+    ∃ δ,
+      0 < δ ∧
+        ∀ (K : ℝ),
+          0 < K →
+            ∃ X,
+              16 ≤ X ∧
+                K * X ^ δ <
+                  ∫ (θ : ℝ) in 1 / √X..3 / √X,
+                    ‖Erdos954Mesoscopic.F Erdos954Mesoscopic.rosenSeq
+                          (↑(Real.exp (-1 / X)) * Complex.exp (Complex.I * ↑θ))‖ ^
+                      2) :
+  ¬∀ (ε : ℝ),
+      0 < ε →
+        ∃ C, 0 < C ∧ ∀ (t : ℕ), |Erdos954Mesoscopic.excess Erdos954Mesoscopic.rosenSeq t| ≤ C * (↑t + 1) ^ (1 / 4 + ε)
+'Erdos954Mesoscopic.rosen_disproof_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos954Mesoscopic.rosenSeq_excess_nonneg (n : ℕ) : n ≤ Erdos954Mesoscopic.pairCount Erdos954Mesoscopic.rosenSeq n
+'Erdos954Mesoscopic.rosenSeq_excess_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos954Mesoscopic.rosenSeq_contact_zero (k : ℕ) (hk : 1 ≤ k) :
+  Erdos954Mesoscopic.pairCount Erdos954Mesoscopic.rosenSeq (Erdos954Mesoscopic.rosenSeq k) =
+    Erdos954Mesoscopic.rosenSeq k
+'Erdos954Mesoscopic.rosenSeq_contact_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos954Mesoscopic.rosenSeq_contact_pred_zero (k : ℕ) (hk : 1 ≤ k) :
+  Erdos954Mesoscopic.pairCount Erdos954Mesoscopic.rosenSeq (Erdos954Mesoscopic.rosenSeq k - 1) =
+    Erdos954Mesoscopic.rosenSeq k - 1
+'Erdos954Mesoscopic.rosenSeq_contact_pred_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos954Mesoscopic.rosenSeq_sumFree {i j k : ℕ} (hi : 1 ≤ i) (hj : 1 ≤ j) :
+  Erdos954Mesoscopic.rosenSeq i + Erdos954Mesoscopic.rosenSeq j ≠ Erdos954Mesoscopic.rosenSeq k
+'Erdos954Mesoscopic.rosenSeq_sumFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos954Mesoscopic.rosenSeq_unique_obstacle {b : ℕ → ℕ} (hb : StrictMono b) (hb0 : b 0 = 0)
+  (hge : ∀ (n : ℕ), n ≤ Erdos954Mesoscopic.pairCount b n)
+  (hcontact : ∀ (k : ℕ), 1 ≤ k → Erdos954Mesoscopic.pairCount b (b k) = b k) : b = Erdos954Mesoscopic.rosenSeq
+'Erdos954Mesoscopic.rosenSeq_unique_obstacle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos954Mesoscopic.rosenSeq_cubic_fourier_zero {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
+  ∫ (θ : ℝ) in 0..2 * Real.pi,
+      ‖Erdos954Mesoscopic.F Erdos954Mesoscopic.rosenSeq (↑r * Complex.exp (Complex.I * ↑θ))‖ ^ 2 *
+        (Erdos954Mesoscopic.F Erdos954Mesoscopic.rosenSeq (↑r * Complex.exp (Complex.I * ↑θ))).re =
+    0
+'Erdos954Mesoscopic.rosenSeq_cubic_fourier_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos954Mesoscopic.erdos954_fejer_clumping_bound {a : ℕ → ℕ} (ha : StrictMono a) (ha0 : a 0 = 0) {C ε : ℝ} (hC : 1 ≤ C)
+  (hε0 : 0 < ε) (hε1 : ε ≤ 1 / 4) (hE : ∀ (t : ℕ), |Erdos954Mesoscopic.excess a t| ≤ C * (↑t + 1) ^ (1 / 4 + ε)) :
+  ∃ K > 0, ∀ (X : ℕ), 16 ≤ X → ↑(Erdos954Mesoscopic.closePairCount a X (X.sqrt / 2)) ≤ K * ↑X ^ (1 / 2 + 2 * ε)
+'Erdos954Mesoscopic.erdos954_fejer_clumping_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos954Mesoscopic.rosen_fejer_clumping_criterion
+  (hgrow :
+    ∃ δ,
+      0 < δ ∧
+        ∀ (K : ℝ),
+          0 < K →
+            ∃ X,
+              16 ≤ X ∧
+                K * ↑X ^ (1 / 2 + δ) <
+                  ↑(Erdos954Mesoscopic.closePairCount Erdos954Mesoscopic.rosenSeq X (X.sqrt / 2))) :
+  ¬∀ (ε : ℝ),
+      0 < ε →
+        ∃ C, 0 < C ∧ ∀ (t : ℕ), |Erdos954Mesoscopic.excess Erdos954Mesoscopic.rosenSeq t| ≤ C * (↑t + 1) ^ (1 / 4 + ε)
+'Erdos954Mesoscopic.rosen_fejer_clumping_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -237,10 +237,24 @@ async function drawPages(resetScroll = false) {
     message.textContent = '';
     visiblePage();
   } catch {
-    if (ticket === drawing) message.textContent = 'This manuscript could not be displayed. Download the PDF to read it.';
+    if (ticket === drawing) useBrowserReader();
   }
 }
-async function openFile(url) {
+function useBrowserReader() {
+  drawing++;
+  loader?.destroy();
+  loader = pdf = undefined;
+  pageControls();
+  zoomPreset.disabled = zoomSlider.disabled = true;
+  const frame = document.createElement('iframe');
+  frame.title = 'Manuscript PDF';
+  frame.src = $('#original').href;
+  frame.style.cssText = 'display:block;width:100%;height:100%;border:0';
+  pages.replaceChildren(frame);
+  message.textContent = 'Using the browser PDF viewer. If it stays blank, choose Download PDF.';
+}
+async function openFile(url, retry = true) {
+  zoomPreset.disabled = zoomSlider.disabled = false;
   const ticket = ++generation;
   drawing++;
   message.textContent = 'Opening manuscript…';
@@ -259,7 +273,15 @@ async function openFile(url) {
     pdf = loaded;
     await drawPages(true);
   } catch {
-    if (ticket === generation) message.textContent = 'This manuscript could not be displayed. Download the PDF to read it.';
+    if (ticket !== generation) return;
+    if (retry) {
+      // Bypass a cached error response and retain the working URL for downloads.
+      const fresh = new URL(url);
+      fresh.searchParams.set('retry', Date.now());
+      $('#original').href = fresh.href;
+      return openFile(fresh.href, false);
+    }
+    useBrowserReader();
   }
 }
 function proofIdFromLocation() {

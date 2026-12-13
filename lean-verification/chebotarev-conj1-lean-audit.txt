@@ -1,0 +1,61 @@
+A cotangent proof of Chebotarev’s Fourier pair inequality
+December 13, 2026
+
+Lean 4.36.0 checks ChebotarevConj1.chebotarev_conj1 for the full index range and closed interval, using the original complex coefficients. The text checks denominator nonvanishing and combines two formal cases with a minimum. Strict negativity above the threshold belongs to the cited prior work.
+Li, Ji, Liu and Zhou already proved the inequality and strict negativity above the threshold. This note gives a cotangent calculation and a Lean proof of the nonpositive bound. Priority for the method or formalization remains uncertain.
+Li, Ji, Liu and Zhou, Theorem 1 https://doi.org/10.5281/zenodo.24385638
+
+With elan installed, extract into an empty directory and run lake exe cache get followed by lake env lean ChebotarevConj1.lean. Compare the axiom reports and types in lean.log. Its final 0 records the exit code. Compile with tectonic chebotarev-conj1-proof.tex.
+Run python3 algebra.py with SymPy installed to check the cleared numerator, the quadratic identity, the endpoint ratios and Taylor polynomials. Compare with algebra.log. This algebra check supplements the formal replay. See Verification and scope in the manuscript.
+
+1e57cca09571929fd0b8fedc8e045347ac38152813e0a9dc6f9a1db3aa4ae930  ChebotarevConj1.lean
+1a35424e34c432aaad6cd38ad3c514231df4bae56b256b03fbdc960a09747b99  manuscripts/chebotarev-conj1.pdf
+7fb0bdae4bc1554c56eee2c64075f3bd10ece3a090891788e1918011d5606102  manuscripts/sources/chebotarev-conj1-verification.zip
+
+'ChebotarevConj1.chebotarev_conj1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChebotarevConj1.cot_sq_ge {t : ℝ} (ht0 : 0 < t) (ht1 : t ≤ Real.pi / 2) :
+  1 / t ^ 2 - 2 / 3 + t ^ 2 / 16 ≤ (Real.cos t / Real.sin t) ^ 2
+'ChebotarevConj1.cot_sq_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChebotarevConj1.cot_sq_le {t : ℝ} (ht0 : 0 < t) (ht1 : t ≤ Real.pi / 4) :
+  (Real.cos t / Real.sin t) ^ 2 ≤ 1 / t ^ 2 - 2 / 3 + t ^ 2 / 10
+'ChebotarevConj1.cot_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChebotarevConj1.lemma_A (n p j : ℕ) (hn : 5 ≤ n) (hp2 : 2 ≤ p) (hp_lt : 2 * p < n) (hj2 : 2 ≤ j) (hj_le : 2 * j ≤ n) :
+  have θ := Real.pi / ↑n;
+  have c := Real.cos θ / Real.sin θ;
+  have a := Real.cos (↑p * θ) / Real.sin (↑p * θ);
+  have s := Real.cos (↑j * θ) / Real.sin (↑j * θ);
+  have u := Real.cos (↑(p * j) * θ) / Real.sin (↑(p * j) * θ);
+  0 ≤ c ^ 2 * u ^ 2 + (c ^ 2 - a ^ 2) ^ 2 * (c ^ 2 - s ^ 2) / (c ^ 2 + 1) ^ 2 - a ^ 2 * s ^ 2
+'ChebotarevConj1.lemma_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChebotarevConj1.single_term_im_formula (n m j : ℕ) (τ σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (hn : 5 ≤ n)
+  (hp_lt : 2 * (m + 1) < n) (hj2 : 2 ≤ j) (hj_le : 2 * j ≤ n)
+  (hsin_pj : Real.sin (↑((m + 1) * j) * (Real.pi / ↑n)) ≠ 0) :
+  have p := m + 1;
+  have θ := Real.pi / ↑n;
+  have c := Real.cos θ / Real.sin θ;
+  have a := Real.cos (↑p * θ) / Real.sin (↑p * θ);
+  have s := Real.cos (↑j * θ) / Real.sin (↑j * θ);
+  have u := Real.cos (↑(p * j) * θ) / Real.sin (↑(p * j) * θ);
+  have Δ := 2 * c * (τ - ChebotarevConj1.tau_star n m);
+  have R := (c ^ 2 - a ^ 2 + a * Δ) / (2 * c);
+  have K := u * c - a * s;
+  have M := ((c ^ 2 + 1) * K + s * Δ) / c;
+  have k := if σ = 1 then j + 1 else n - j + 1;
+  ((1 - ChebotarevConj1.mu n ^ (p * k)) /
+        (ChebotarevConj1.F_sum n m k - ChebotarevConj1.F_sum n m 1 +
+          ↑τ * (ChebotarevConj1.mu n ^ (p * k) - ChebotarevConj1.mu n ^ p))).im =
+    -2 * (u + σ * a) * (c + σ * s) * (M + σ * Δ) / (4 * (c + σ * s) ^ 2 * R ^ 2 + (M + σ * Δ) ^ 2)
+'ChebotarevConj1.single_term_im_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChebotarevConj1.main_numerator_nonneg {c a s u Δ R K M : ℝ} (hc : 136 / 100 < c) (ha0 : 0 < a)
+  (ha1 : 2 * c * a ≤ c ^ 2 - 1) (hs0 : 0 ≤ s) (hs1 : 2 * c * s ≤ c ^ 2 - 1) (hΔ0 : 0 ≤ Δ) (hΔ1 : Δ ≤ c + a)
+  (hR : R = (c ^ 2 - a ^ 2 + a * Δ) / (2 * c)) (hK : K = u * c - a * s) (hM_eq : M = ((c ^ 2 + 1) * K + s * Δ) / c)
+  (hLemmaA : 0 ≤ c ^ 2 * u ^ 2 + (c ^ 2 - a ^ 2) ^ 2 * (c ^ 2 - s ^ 2) / (c ^ 2 + 1) ^ 2 - a ^ 2 * s ^ 2) :
+  0 ≤
+    (M ^ 2 - Δ ^ 2) * ((c ^ 2 + 1) * (c ^ 2 * u ^ 2 - a ^ 2 * s ^ 2) - a * (c ^ 2 - s ^ 2) * Δ) +
+      4 * R ^ 2 * (c ^ 2 - s ^ 2) * ((c ^ 2 + 1) * K ^ 2 + a * (c ^ 2 - s ^ 2) * Δ)
+'ChebotarevConj1.main_numerator_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChebotarevConj1.chebotarev_conj1 (n m j : ℕ) (τ : ℝ) (hn : 5 ≤ n) (hm : 1 ≤ m) (hp_lt : 2 * (m + 1) < n) (hj2 : 2 ≤ j)
+  (hj_le : 2 * j ≤ n) (hτ_lo : ChebotarevConj1.tau_star n m ≤ τ) (hτ_hi : τ ≤ 1) :
+  ChebotarevConj1.c_coeff n m j τ + ChebotarevConj1.c_coeff n m (n - j) τ ≤ 0
+'ChebotarevConj1.chebotarev_conj1' depends on axioms: [propext, Classical.choice, Quot.sound]
+0

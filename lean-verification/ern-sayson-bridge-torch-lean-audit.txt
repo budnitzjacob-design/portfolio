@@ -1,0 +1,51 @@
+Bridge and torch crossing times for capacities four and five
+Jacob Budnitz, December 13, 2026
+
+With elan installed, run in this directory
+lake exe cache get
+lake env lean ErnSaysonBridgeTorch.lean
+lake env lean Audit.lean
+tectonic bridge.tex
+
+Audit.lean appends type and axiom queries to the proof. Compare replay.log.
+Theorem 1 uses T4_exact (n >= 15), T5_exact (n >= 20), T4_recurrence
+(n >= 23), T5_recurrence (n >= 30) in ErnSaysonBridgeTorch. The two
+isOptimal declarations prove both existence and a bound on every valid
+schedule. Crossing labels are 1 through n and every nonempty group of
+size at most c may cross with the torch, in either direction. Prose,
+table typography and historical judgments are outside Lean's scope.
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Lean 4.36.0.
+'ErnSaysonBridgeTorch.T4_isOptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErnSaysonBridgeTorch.T4_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErnSaysonBridgeTorch.T4_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErnSaysonBridgeTorch.T5_isOptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErnSaysonBridgeTorch.T5_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErnSaysonBridgeTorch.T5_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+ErnSaysonBridgeTorch.T4_exact (n : ℕ) (hn : 15 ≤ n) : ErnSaysonBridgeTorch.T 4 n = (n ^ 2 + 13 * n - 43) / 8
+'ErnSaysonBridgeTorch.T4_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ErnSaysonBridgeTorch.T4_recurrence (n : ℕ) (hn : 23 ≤ n) :
+  ErnSaysonBridgeTorch.T 4 n = ErnSaysonBridgeTorch.T 4 (n - 8) + 2 * n + 5
+'ErnSaysonBridgeTorch.T4_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+ErnSaysonBridgeTorch.T4_isOptimal (n : ℕ) (hn : 15 ≤ n) : ErnSaysonBridgeTorch.IsOptimal 4 n ((n ^ 2 + 13 * n - 43) / 8)
+'ErnSaysonBridgeTorch.T4_isOptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ErnSaysonBridgeTorch.T5_exact (n : ℕ) (hn : 20 ≤ n) : ErnSaysonBridgeTorch.T 5 n = (n ^ 2 + 14 * n - 58) / 10
+'ErnSaysonBridgeTorch.T5_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ErnSaysonBridgeTorch.T5_recurrence (n : ℕ) (hn : 30 ≤ n) :
+  ErnSaysonBridgeTorch.T 5 n = ErnSaysonBridgeTorch.T 5 (n - 10) + 2 * n + 4
+'ErnSaysonBridgeTorch.T5_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+ErnSaysonBridgeTorch.T5_isOptimal (n : ℕ) (hn : 20 ≤ n) :
+  ErnSaysonBridgeTorch.IsOptimal 5 n ((n ^ 2 + 14 * n - 58) / 10)
+'ErnSaysonBridgeTorch.T5_isOptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SHA-256
+547fef0373b20e72caf9a34906e4167da86bac22fbfdd9389f587431f29338a1  bridge.tex
+2c692f2ec5df03108e435b6c4796aac98ccd2d88120a1f2f5d016947899a38de  ErnSaysonBridgeTorch.lean
+cbfd456e9a9727428e7a6adac64f1f1610150a9eee6bb6472c7a7b206048c8d2  Audit.lean
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+5433c5627170bc9b607b6849bcbdffa3f1ece5e27de06be5c2b4d8fd1083bb99  lake-manifest.json
+bb3190588784e31b269a5fbe18432642b207e7ec6fc42b5a2bbd6e83d87107de  lakefile.toml
+aa5bf7367a8d397586e16a5ac951984a92abd15e3192dbf3af3239f10d432093  README.txt
+7ecb26f9773426ddee0d8f307c9ba47bd6752bb8c4930a1d417d4b3310e7e52b  replay.log
+a4895fbbf017f31833d6e145c1c6101aa5658106f3518a716eecdd3bf076c820  compiler.log
+2c3463202f53f0706806b23e97d22041ce90756e7dd9f22bd654abcfebe01897  manuscripts/ern-sayson-bridge-torch.pdf
+9041c7a9ca84884bdea62461b50c0479b85fe04dc39c1ce7fe3b32179dbf0a9d  manuscripts/sources/ern-sayson-bridge-torch-verification.zip

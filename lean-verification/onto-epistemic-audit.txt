@@ -1,0 +1,58 @@
+Lean 4.36.0
+0e1a040f86d96797770e4cd4e8026fbc2285dca08b770e8429965e2b55184913  manuscripts/onto-epistemic.pdf
+3a6c1c8ded4d1d7b0979e21cebc0a32a97c722d997eb41e9ce0a627b3328e341  manuscripts/sources/onto-epistemic.tex
+92fbd83c06a26f4e062165548c5d135e482491378bec619da72d4f6e30c53fd3  manuscripts/sources/onto-epistemic-verification.zip
+OntoEpistemic.soundness_completeness_4 (A B : OntoEpistemic.Formula) :
+  OntoEpistemic.Derives4 A B ↔ OntoEpistemic.Entails4 A B
+OntoEpistemic.soundness_completeness_F2 (A B : OntoEpistemic.Formula) :
+  OntoEpistemic.Derives4 A B ↔ OntoEpistemic.EntailsOnFrame OntoEpistemic.F2 A B
+OntoEpistemic.soundness_completeness_9 (A B : OntoEpistemic.Formula) :
+  OntoEpistemic.Derives9 A B ↔ OntoEpistemic.Entails9 A B
+OntoEpistemic.soundness_completeness_F3 (A B : OntoEpistemic.Formula) :
+  OntoEpistemic.Derives9 A B ↔ OntoEpistemic.EntailsOnFrame OntoEpistemic.F3 A B
+OntoEpistemic.strict_hierarchy_and_independence :
+  (∀ (A B : OntoEpistemic.Formula), OntoEpistemic.DerivesN A B → OntoEpistemic.DerivesD A B) ∧
+    (∃ A B, OntoEpistemic.DerivesD A B ∧ ¬OntoEpistemic.DerivesN A B) ∧
+      (∀ (A B : OntoEpistemic.Formula), OntoEpistemic.DerivesD A B → OntoEpistemic.Derives9 A B) ∧
+        (∃ A B, OntoEpistemic.Derives9 A B ∧ ¬OntoEpistemic.DerivesD A B) ∧
+          (∀ (A B : OntoEpistemic.Formula), OntoEpistemic.Derives9 A B → OntoEpistemic.Derives4 A B) ∧
+            (∃ A B, OntoEpistemic.Derives4 A B ∧ ¬OntoEpistemic.Derives9 A B) ∧
+              ∃ A B, OntoEpistemic.DerivesD A B ∧ ¬OntoEpistemic.DerivesE A B
+OntoEpistemic.subconj_preservation_and_transparency {F : OntoEpistemic.NDstFrame} (M : OntoEpistemic.SubConjModel F)
+  (A : OntoEpistemic.Formula) :
+  F.SubConj_t (OntoEpistemic.PtOf M.V A) (OntoEpistemic.PfOf M.V A) ∧
+    F.SubConj_1 (OntoEpistemic.P1Of M.V A) (OntoEpistemic.P0Of M.V A) ∧
+      OntoEpistemic.PtOf M.V A.neg1 = OntoEpistemic.PtOf M.V A ∧
+        OntoEpistemic.PfOf M.V A.neg1 = OntoEpistemic.PfOf M.V A ∧
+          OntoEpistemic.P1Of M.V A.negt = OntoEpistemic.P1Of M.V A ∧
+            OntoEpistemic.P0Of M.V A.negt = OntoEpistemic.P0Of M.V A
+OntoEpistemic.subconj_strict_separation :
+  have p := OntoEpistemic.Formula.var 0;
+  (OntoEpistemic.SubEntailsT_fwd p (p.and p) ∧ ¬OntoEpistemic.SubEntailsT_bwd p (p.and p)) ∧
+    (OntoEpistemic.SubEntailsT_bwd (p.or p) p ∧ ¬OntoEpistemic.SubEntailsT_fwd (p.or p) p) ∧
+      (OntoEpistemic.SubEntails1_fwd p (p.and p) ∧ ¬OntoEpistemic.SubEntails1_bwd p (p.and p)) ∧
+        OntoEpistemic.SubEntails1_bwd (p.or p) p ∧ ¬OntoEpistemic.SubEntails1_fwd (p.or p) p
+OntoEpistemic.rightconj_preservation_transparency_and_strict_inclusion :
+  (∀ (F : OntoEpistemic.NDstFrame) (M : OntoEpistemic.RightConjModel F) (A : OntoEpistemic.Formula),
+      F.RightConj_t (OntoEpistemic.PtOf M.V A) (OntoEpistemic.PfOf M.V A) ∧
+        F.RightConj_1 (OntoEpistemic.P1Of M.V A) (OntoEpistemic.P0Of M.V A) ∧
+          (∀ (x : F.X), ¬(OntoEpistemic.PtOf M.V A x ∧ OntoEpistemic.PfOf M.V A x)) ∧
+            (∀ (x : F.X), ¬(OntoEpistemic.P1Of M.V A x ∧ OntoEpistemic.P0Of M.V A x)) ∧
+              OntoEpistemic.PtOf M.V A.neg1 = OntoEpistemic.PtOf M.V A ∧
+                OntoEpistemic.PfOf M.V A.neg1 = OntoEpistemic.PfOf M.V A ∧
+                  OntoEpistemic.P1Of M.V A.negt = OntoEpistemic.P1Of M.V A ∧
+                    OntoEpistemic.P0Of M.V A.negt = OntoEpistemic.P0Of M.V A) ∧
+    (∀ (A B : OntoEpistemic.Formula), OntoEpistemic.RCEntailsT_fwd A B → OntoEpistemic.RCEntailsT_bwd A B) ∧
+      (∃ A B, OntoEpistemic.RCEntailsT_bwd A B ∧ ¬OntoEpistemic.RCEntailsT_fwd A B) ∧
+        (∀ (A B : OntoEpistemic.Formula), OntoEpistemic.RCEntails1_fwd A B → OntoEpistemic.RCEntails1_bwd A B) ∧
+          ∃ A B, OntoEpistemic.RCEntails1_bwd A B ∧ ¬OntoEpistemic.RCEntails1_fwd A B
+'OntoEpistemic.soundness_completeness_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OntoEpistemic.soundness_completeness_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OntoEpistemic.soundness_completeness_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OntoEpistemic.soundness_completeness_F3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OntoEpistemic.strict_hierarchy_and_independence' depends on axioms: [propext]
+'OntoEpistemic.subconj_preservation_and_transparency' depends on axioms: [propext, Quot.sound]
+'OntoEpistemic.subconj_strict_separation' depends on axioms: [propext, Quot.sound]
+'OntoEpistemic.rightconj_preservation_transparency_and_strict_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

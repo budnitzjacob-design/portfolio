@@ -1,0 +1,120 @@
+Lean 4.36.0
+18a740f45719d5fd43678641faef28debfaeeca9fcd9489c83e150e9fd24057b  manuscripts/density-nonnormal.pdf
+00ed368e61b91f0695cec051acebeed6df484539b0526974b39fae6d7156d4f3  manuscripts/sources/density-nonnormal.tex
+d865fe3c48cf7b9adaa5baa1e765bb72bdad2e9df53459b87980fc1ad9ec762a  manuscripts/sources/density-nonnormal-verification.zip
+DensityNonNormal.classical_modal_logic_rules (K : DensityNonNormal.NFrame → Prop) :
+  (∀ (φ ψ : DensityNonNormal.Formula),
+      DensityNonNormal.ValidInClass K φ →
+        DensityNonNormal.ValidInClass K (φ.imp ψ) → DensityNonNormal.ValidInClass K ψ) ∧
+    (∀ (φ : DensityNonNormal.Formula) (σ : Nat → DensityNonNormal.Formula),
+        DensityNonNormal.ValidInClass K φ → DensityNonNormal.ValidInClass K (DensityNonNormal.Formula.subst σ φ)) ∧
+      ∀ (φ ψ : DensityNonNormal.Formula),
+        DensityNonNormal.ValidInClass K (φ.iff ψ) → DensityNonNormal.ValidInClass K (φ.box.iff ψ.box)
+DensityNonNormal.pin_sat_iff (M : DensityNonNormal.NModel) (τ : Nat → Prop) (π : Nat → Bool) (w : M.F.W)
+  (φ : DensityNonNormal.Formula) :
+  DensityNonNormal.sat (DensityNonNormal.pinModel M τ π) w φ ↔
+    DensityNonNormal.sat M w (DensityNonNormal.pinFormula τ π φ)
+DensityNonNormal.flip_sat_iff (M : DensityNonNormal.NModel) (v : Nat → Prop) (w : M.F.W)
+  (φ : DensityNonNormal.Formula) :
+  DensityNonNormal.sat (DensityNonNormal.flipModel M v) w φ ↔
+    DensityNonNormal.sat M w (DensityNonNormal.flipFormula v φ)
+DensityNonNormal.normality_free_unif_lifting (K : DensityNonNormal.NFrame → Prop) (σs τ ρ : Nat → Prop)
+  (hfin_σ : DensityNonNormal.FiniteSig σs) (hfin_τ : DensityNonNormal.FiniteSig τ)
+  (hfin_ρ : DensityNonNormal.FiniteSig ρ) (hdisj_στ : ∀ (x : Nat), σs x → ¬τ x) (φ φ_lift : DensityNonNormal.Formula)
+  (hφ_sig : φ.inSig fun x => σs x ∨ ρ x) (h_ent : DensityNonNormal.Entails K φ_lift φ)
+  (h_pin :
+    ∀ (M : DensityNonNormal.NModel),
+      K M.F →
+        ∀ (w : M.F.W),
+          DensityNonNormal.sat M w φ → DensityNonNormal.sat (DensityNonNormal.pinModel M τ fun x => true) w φ_lift)
+  (h_no : ¬∃ θ, DensityNonNormal.IsUnifInterp K σs ρ φ θ) :
+  ¬∃ θ, DensityNonNormal.IsUnifInterp K (fun x => σs x ∨ τ x) ρ φ_lift θ
+DensityNonNormal.normality_free_craig_lifting (K : DensityNonNormal.NFrame → Prop) (σs τ : Nat → Prop)
+  (φ₁ φ₂ φ₁_lift φ₂_lift : DensityNonNormal.Formula) (h_ent1 : DensityNonNormal.Entails K φ₁_lift φ₁)
+  (h_ent2 : DensityNonNormal.Entails K φ₂_lift φ₂)
+  (h_pin1 :
+    ∀ (M : DensityNonNormal.NModel),
+      K M.F →
+        ∀ (w : M.F.W),
+          DensityNonNormal.sat M w φ₁ → DensityNonNormal.sat (DensityNonNormal.pinModel M τ fun x => true) w φ₁_lift)
+  (h_pin2 :
+    ∀ (M : DensityNonNormal.NModel),
+      K M.F →
+        ∀ (w : M.F.W),
+          DensityNonNormal.sat M w φ₂ → DensityNonNormal.sat (DensityNonNormal.pinModel M τ fun x => true) w φ₂_lift)
+  (h_incons : DensityNonNormal.Entails K (φ₁.and φ₂) DensityNonNormal.Formula.bot)
+  (h_no : ¬∃ θ, DensityNonNormal.IsCraigInterp K σs φ₁ φ₂ θ) :
+  DensityNonNormal.Entails K (φ₁_lift.and φ₂_lift) DensityNonNormal.Formula.bot ∧
+    ¬∃ θ, DensityNonNormal.IsCraigInterp K (fun x => σs x ∨ τ x) φ₁_lift φ₂_lift θ
+DensityNonNormal.L_BOTH_fails_UIP_and_CIP :
+  DensityNonNormal.Entails DensityNonNormal.K_BOTH (DensityNonNormal.phi_BOTH.and DensityNonNormal.psi_BOTH)
+      DensityNonNormal.Formula.bot ∧
+    (¬∃ θ,
+          DensityNonNormal.IsCraigInterp DensityNonNormal.K_BOTH (fun x => False) DensityNonNormal.phi_BOTH
+            DensityNonNormal.psi_BOTH θ) ∧
+      ¬∃ θ,
+          DensityNonNormal.IsUnifInterp DensityNonNormal.K_BOTH (fun x => False) (fun x => x = 0)
+            DensityNonNormal.phi_BOTH θ
+DensityNonNormal.L_S_fails_UIP_and_CIP :
+  DensityNonNormal.Entails DensityNonNormal.K_S (DensityNonNormal.phi_S.and DensityNonNormal.psi_S)
+      DensityNonNormal.Formula.bot ∧
+    (¬∃ θ,
+          DensityNonNormal.IsCraigInterp DensityNonNormal.K_S (fun x => False) DensityNonNormal.phi_S
+            DensityNonNormal.psi_S θ) ∧
+      ¬∃ θ,
+          DensityNonNormal.IsUnifInterp DensityNonNormal.K_S (fun x => False) (fun x => x = 0) DensityNonNormal.phi_S θ
+DensityNonNormal.L_toy_fails_UIP_and_CIP :
+  DensityNonNormal.Entails DensityNonNormal.K_toy (DensityNonNormal.phi_S.and DensityNonNormal.psi_S)
+      DensityNonNormal.Formula.bot ∧
+    (¬∃ θ,
+          DensityNonNormal.IsCraigInterp DensityNonNormal.K_toy (fun x => False) DensityNonNormal.phi_S
+            DensityNonNormal.psi_S θ) ∧
+      ¬∃ θ,
+          DensityNonNormal.IsUnifInterp DensityNonNormal.K_toy (fun x => False) (fun x => x = 0) DensityNonNormal.phi_S
+            θ
+DensityNonNormal.amalgamation_BOTH (M : DensityNonNormal.NModel) (n m : Nat) (w₀ : M.F.W)
+  (a : DensityNonNormal.Depth1Atom n m) (hsame : DensityNonNormal.SameSigmaCell M n m w₀ a)
+  (htype :
+    DensityNonNormal.IsBOTH_Type1 M.F ∧ DensityNonNormal.AtomBOTH_Type1 a ∨
+      DensityNonNormal.IsBOTH_Type2 M.F ∧ DensityNonNormal.AtomBOTH_Type2 a)
+  (χ : DensityNonNormal.Formula) (hχ : ∀ (x : Nat), χ.usesVar x → ¬DensityNonNormal.isRho n m x)
+  (hMχ : DensityNonNormal.sat M w₀ χ) :
+  DensityNonNormal.K_BOTH (DensityNonNormal.amalgModel M n m w₀ a).F ∧
+    DensityNonNormal.sat (DensityNonNormal.amalgModel M n m w₀ a) (Sum.inl (w₀, a.r0)) χ ∧
+      DensityNonNormal.RealizesAtom (DensityNonNormal.amalgModel M n m w₀ a) n m (Sum.inl (w₀, a.r0)) a
+DensityNonNormal.amalgamation_S (M : DensityNonNormal.NModel) (n m : Nat) (w₀ : M.F.W)
+  (a : DensityNonNormal.Depth1Atom n m) (hsame : DensityNonNormal.SameSigmaCell M n m w₀ a)
+  (htype :
+    DensityNonNormal.IsS_Type1 M.F ∧ DensityNonNormal.AtomS_Type1 a ∨
+      DensityNonNormal.IsS_Type2 M.F ∧ DensityNonNormal.AtomS_Type2 a)
+  (χ : DensityNonNormal.Formula) (hχ : ∀ (x : Nat), χ.usesVar x → ¬DensityNonNormal.isRho n m x)
+  (hMχ : DensityNonNormal.sat M w₀ χ) :
+  DensityNonNormal.K_S (DensityNonNormal.amalgModel M n m w₀ a).F ∧
+    DensityNonNormal.sat (DensityNonNormal.amalgModel M n m w₀ a) (Sum.inl (w₀, a.r0)) χ ∧
+      DensityNonNormal.RealizesAtom (DensityNonNormal.amalgModel M n m w₀ a) n m (Sum.inl (w₀, a.r0)) a
+DensityNonNormal.L_BOTH_asymptotics :
+  (DensityNonNormal.UnifInt_BOTH 0 1).eq { num := 125, den := 128, den_pos := ⋯ } ∧
+    (DensityNonNormal.DCraig_BOTH 0 1).eq { num := 511, den := 529, den_pos := ⋯ } ∧
+      (∀ (m : Nat), 1 ≤ m → DensityNonNormal.PosRat.TendsToOne fun n => DensityNonNormal.UnifInt_BOTH n m) ∧
+        ∀ (m : Nat), 1 ≤ m → DensityNonNormal.PosRat.TendsToOne fun n => DensityNonNormal.DCraig_BOTH n m
+DensityNonNormal.L_S_asymptotic_separation (m : Nat) (hm : 1 ≤ m) :
+  (DensityNonNormal.PosRat.TendsToOne fun n => DensityNonNormal.UnifInt_S n m) ∧
+    DensityNonNormal.PosRat.TendsToZero fun n => DensityNonNormal.DCraig_S n m
+DensityNonNormal.L_toy_and_bounded_cell_zero_convergence :
+  DensityNonNormal.PosRat.TendsToZero DensityNonNormal.UnifInt_toy ∧
+    DensityNonNormal.PosRat.TendsToZero DensityNonNormal.DCraig_toy ∧
+      (∀ (B : Nat), DensityNonNormal.PosRat.TendsToZero (DensityNonNormal.BoundedCell_Unif B)) ∧
+        ∀ (B : Nat), DensityNonNormal.PosRat.TendsToZero (DensityNonNormal.BoundedCell_Craig B)
+'DensityNonNormal.classical_modal_logic_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensityNonNormal.pin_sat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensityNonNormal.flip_sat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensityNonNormal.normality_free_unif_lifting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensityNonNormal.normality_free_craig_lifting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensityNonNormal.L_BOTH_fails_UIP_and_CIP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensityNonNormal.L_S_fails_UIP_and_CIP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensityNonNormal.L_toy_fails_UIP_and_CIP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensityNonNormal.amalgamation_BOTH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensityNonNormal.amalgamation_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensityNonNormal.L_BOTH_asymptotics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensityNonNormal.L_S_asymptotic_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensityNonNormal.L_toy_and_bounded_cell_zero_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]

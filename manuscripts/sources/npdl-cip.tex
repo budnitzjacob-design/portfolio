@@ -1,0 +1,362 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,graphicx,array,float,xcolor}
+\usepackage[draft,hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+
+\newcommand{\NPDL}{\mathbb{N}\mathtt{PDL}}
+\newcommand{\PDL}{\mathtt{PDL}}
+\newcommand{\Ninf}{\mathbb{N}^{\infty}}
+\newcommand{\Prop}{\mathsf{Prop}}
+\newcommand{\Prog}{\mathsf{Prog}}
+\newcommand{\Tle}{\mathcal{T}^{\le}}
+\newcommand{\Fle}{\mathcal{F}^{\le}}
+\title[Craig interpolation for programs with costs]{\LARGE\bfseries Craig interpolation for programs with costs}
+\author{Jacob Budnitz}
+\date{December 14, 2026}
+\begin{document}\emergencystretch=3em
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}\emergencystretch=3em: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+If one statement about a program implies another, can a statement using only their common vocabulary connect them? For propositional dynamic logic with natural-number costs and tests the answer is yes. The largest cost index needed is at most the smaller of the two input maxima. We translate through ordinary dynamic logic and record accumulated costs on a finite set of levels. This also gives local Beth definability. Without tests interpolation fails.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace*{-31pt}
+
+\section{The interpolation question}
+Manoorkar and Poiger \cite[Sections 5 and 6]{ManoorkarPoiger2026} translate program costs into ordinary dynamic logic and ask whether the cost language admits Craig interpolation. Their Definition 5.3 records exact costs. An interpolant in the larger language needs a translation back, including programs with iteration. We use cumulative cost labels and a finite set of levels that tracks how much cost has been spent. The input formulas determine how many levels are needed.
+
+We use logical constants with empty vocabulary, including when the two sides have no propositional variable in common. The vocabulary includes all atomic programs and variables in tests. The maximum cost index of a formula without modalities is zero.
+\begin{theorem}[Craig Interpolation for $\NPDL$ with Cost Bound]\label{thm:cip}
+Full $\NPDL$ (with tests) has the Craig Interpolation Property. More precisely, if $\models_{\NPDL} \varphi \to \psi$, then there exists an $\NPDL$ formula $\theta$ such that:
+\begin{enumerate}
+  \item $\models_{\NPDL} \varphi \to \theta$ and $\models_{\NPDL} \theta \to \psi$;
+  \item $\Prop(\theta) \subseteq \Prop(\varphi) \cap \Prop(\psi)$ and $\Prog(\theta) \subseteq \Prog(\varphi) \cap \Prog(\psi)$;
+  \item $N(\theta) \le \min(N(\varphi), N(\psi))$, where $N(\chi)$ is the maximum modal cost index occurring in $\chi$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Local Beth Definability for $\NPDL$]\label{cor:beth}
+$\NPDL$ has the Local Beth Definability Property: whenever an $\NPDL$ formula $\varphi(p)$ implicitly defines a propositional variable $p$ (i.e.\ $\models_{\NPDL} (\varphi(p) \land \varphi(p')) \to (p \leftrightarrow p')$ for a fresh variable $p'$), there exists an $\NPDL$ formula $\delta$ with $\Prop(\delta) \subseteq \Prop(\varphi) \setminus \{p\}$ and $\Prog(\delta) \subseteq \Prog(\varphi)$ such that $\models_{\NPDL} \varphi(p) \to (p \leftrightarrow \delta)$.
+\end{corollary}
+
+\begin{theorem}[Failure of CIP for Test-Free $\NPDL$]\label{thm:testfree}
+If test-free $\NPDL$ had the Craig Interpolation Property, then test-free $\PDL$ would have the Craig Interpolation Property. Consequently, by Gattinger~\cite[Theorem 19]{Gattinger2026}, test-free $\NPDL$ does \emph{not} have the Craig Interpolation Property.
+\end{theorem}
+
+\section{Syntax, Semantics, and Cumulative Forward Translation}
+
+Fix countable sets of propositional variables $\Phi_0 = \mathbb{N}$ and atomic programs $\Pi_0 = \mathbb{N}$. Formulas $\varphi$ and programs $\pi$ of $\NPDL$ are generated by mutual recursion:
+\[
+  \varphi ::= p \mid \bot \mid \neg\varphi \mid \varphi_1 \land \varphi_2 \mid \langle\pi\rangle^m \varphi, \qquad
+  \pi ::= a \mid \pi_1 \cup \pi_2 \mid \pi_1 ; \pi_2 \mid \pi^* \mid \varphi?,
+\]
+with $p \in \Phi_0$, $a \in \Pi_0$, and $m \in \mathbb{N}$; $\varphi_1 \lor \varphi_2$, $\varphi_1 \to \varphi_2$, and $\top$ are standard abbreviations. Standard $\PDL(\Sigma)$ over an arbitrary atomic program alphabet $\Sigma$ has the same connectives with unindexed modalities $\langle\alpha\rangle\varphi$. We write $\Prop(\varphi)$, $\Prog(\varphi)$ for the sets of propositional variables and atomic programs occurring in $\varphi$, and $N(\varphi)$ for the maximum cost index $m$ appearing in any subformula $\langle\pi\rangle^m \chi$ of $\varphi$ (with $N(\varphi) = 0$ if $\varphi$ is modality-free).
+
+An $\NPDL$ model $\mathfrak{M} = (W, V, \{R_a\}_{a \in \Pi_0})$ consists of a domain $W$, valuation $V : \Phi_0 \to \mathcal{P}(W)$, and cost functions $R_a : W \times W \to \Ninf = \mathbb{N} \cup \{\infty\}$. The threshold relation $R_\pi(x,y) \le m$ is defined by mutual recursion:
+\begin{align*}
+  R_a(x,y) \le m &\iff \exists n \le m,\, R_a(x,y) = n, \\
+  R_{\pi_1 \cup \pi_2}(x,y) \le m &\iff R_{\pi_1}(x,y) \le m \lor R_{\pi_2}(x,y) \le m, \\
+  R_{\pi_1 ; \pi_2}(x,y) \le m &\iff \exists v \in W,\, \exists i, j \in \mathbb{N},\, i + j \le m \land R_{\pi_1}(x,v) \le i \land R_{\pi_2}(v,y) \le j, \\
+  R_{\pi^*}(x,y) \le m &\iff \mathsf{StarLe}(R_\pi, x, y, m), \\
+  R_{\psi?}(x,y) \le m &\iff x = y \land \mathfrak{M}, x \Vdash \psi,
+\end{align*}
+where $\mathsf{StarLe}(R, x, y, m)$ is the least reflexive-transitive additive-cost closure of $R$. Satisfaction is $\mathfrak{M}, x \Vdash \langle\pi\rangle^m \varphi \iff \exists y \in W,\, R_\pi(x,y) \le m \land \mathfrak{M}, y \Vdash \varphi$.
+
+Let $\Pi_0^{\le\mathbb{N}} := \Pi_0 \times \mathbb{N}$, writing $a^{\le m}$ for $(a, m)$. We define the \emph{cumulative forward translation} $\tilde{\tau} : \NPDL \to \PDL(\Pi_0^{\le\mathbb{N}})$ and $\tilde{\tau}^{\le m} : \NPDL\text{-}\mathrm{Prog} \to \PDL(\Pi_0^{\le\mathbb{N}})\text{-}\mathrm{Prog}$ by mutual recursion:
+\begin{align*}
+  \tilde{\tau}(p) &= p, \qquad \tilde{\tau}(\bot) = \bot, \qquad \tilde{\tau}(\neg\varphi) = \neg\tilde{\tau}(\varphi), \\
+  \tilde{\tau}(\varphi_1 \land \varphi_2) &= \tilde{\tau}(\varphi_1) \land \tilde{\tau}(\varphi_2), \qquad \tilde{\tau}(\langle\pi\rangle^m \varphi) = \langle \tilde{\tau}^{\le m}(\pi) \rangle \tilde{\tau}(\varphi),
+\end{align*}
+and for programs:
+\begin{align*}
+  \tilde{\tau}^{\le m}(a) &= \bigcup_{i=0}^{m} a^{\le i}, \qquad \tilde{\tau}^{\le m}(\psi?) = \tilde{\tau}(\psi)?, \\
+  \tilde{\tau}^{\le m}(\pi_1 \cup \pi_2) &= \tilde{\tau}^{\le m}(\pi_1) \cup \tilde{\tau}^{\le m}(\pi_2), \\
+  \tilde{\tau}^{\le m}(\pi_1 ; \pi_2) &= \bigcup_{i=0}^{m} \bigl(\tilde{\tau}^{\le i}(\pi_1) ; \tilde{\tau}^{\le m - i}(\pi_2)\bigr), \\
+  \tilde{\tau}^{\le 0}(\pi^*) &= \bigl(\tilde{\tau}^{\le 0}(\pi)\bigr)^*, \\
+  \tilde{\tau}^{\le m+1}(\pi^*) &= \bigl(\tilde{\tau}^{\le 0}(\pi)\bigr)^* \cup \bigcup_{i=1}^{m+1} \Bigl(\bigl(\tilde{\tau}^{\le 0}(\pi)\bigr)^* ; \tilde{\tau}^{\le i}(\pi) ; \tilde{\tau}^{\le m+1-i}(\pi^*)\Bigr).
+\end{align*}
+Notice that in $\tilde{\tau}(\varphi)$, every propositional variable occurs in $\Prop(\varphi)$ and every atomic program $a^{\le k}$ satisfies $a \in \Prog(\varphi)$ and $k \le N(\varphi)$.
+
+To relate $\NPDL$ models and $\PDL(\Pi_0^{\le\mathbb{N}})$ models:
+\begin{itemize}
+  \item Given an $\NPDL$ model $\mathfrak{M} = (W, V, \{R_a\})$, define the $\PDL(\Pi_0^{\le\mathbb{N}})$ model $\Tle(\mathfrak{M}) = (W, V, \{R^{\Tle}_{a^{\le m}}\})$ by
+  \[
+    x \, R^{\Tle}_{a^{\le m}} \, y \iff R_a(x,y) \le m.
+  \]
+  \item Conversely, given \emph{any} $\PDL(\Pi_0^{\le\mathbb{N}})$ model $\mathfrak{N} = (W, V, \{S_{a^{\le m}}\})$ (without assuming monotonicity in $m$), define the $\NPDL$ model $\Fle(\mathfrak{N}) = (W, V, \{R^{\Fle}_a\})$ by taking infima via the well-ordering of $\mathbb{N}$:
+  \[
+    R^{\Fle}_a(x,y) =
+    \begin{cases}
+      \min \{k \in \mathbb{N} \mid x \, S_{a^{\le k}} \, y\} & \text{if } \exists k,\, x \, S_{a^{\le k}} \, y, \\
+      \infty & \text{otherwise.}
+    \end{cases}
+  \]
+\end{itemize}
+Because $\tilde{\tau}^{\le m}(a) = \bigcup_{i=0}^{m} a^{\le i}$, we immediately obtain the exact equivalence
+\[
+  R^{\Fle}_a(x,y) \le m \iff \exists i \le m,\, x \, S_{a^{\le i}} \, y \iff x \, S_{\tilde{\tau}^{\le m}(a)} \, y
+\]
+on \emph{every} $\PDL(\Pi_0^{\le\mathbb{N}})$ model $\mathfrak{N}$, with no side conditions on $\mathfrak{N}$.
+
+\begin{theorem}[Faithfulness of Cumulative Forward Translation]\label{thm:tau}
+For every $\NPDL$ formula $\varphi$, every $\NPDL$ model $\mathfrak{M}$, every $\PDL(\Pi_0^{\le\mathbb{N}})$ model $\mathfrak{N}$, and every world $x$:
+\begin{enumerate}
+  \item $\mathfrak{M}, x \Vdash_{\NPDL} \varphi \iff \Tle(\mathfrak{M}), x \Vdash_{\PDL} \tilde{\tau}(\varphi)$;
+  \item $\Fle(\mathfrak{N}), x \Vdash_{\NPDL} \varphi \iff \mathfrak{N}, x \Vdash_{\PDL} \tilde{\tau}(\varphi)$;
+  \item $\models_{\NPDL} \varphi \iff \models_{\PDL} \tilde{\tau}(\varphi)$, and in particular $\models_{\NPDL} \varphi \to \psi \iff \models_{\PDL} \tilde{\tau}(\varphi) \to \tilde{\tau}(\psi)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Both (1) and (2) follow by simultaneous structural induction on $\varphi$ and $\pi$ (with strong induction on $m$ for $\pi^*$): in the Kleene star case $\tilde{\tau}^{\le m+1}(\pi^*)$, any additive-cost path of total cost $\le m+1$ either uses only $0$-cost steps or has a first strictly positive-cost step of cost $i \in \{1, \dots, m+1\}$, leaving a tail of cost at most $m+1-i$. Part (3) follows directly from (1) and (2).
+\end{proof}
+
+\section{Cost-Horizon Unraveling}
+
+We next define the \emph{cost horizon} $H(\varphi) \in \mathbb{N}$ of an $\NPDL$ formula and $H_{\mathrm{prog}}(\pi) \in \mathbb{N}$ of an $\NPDL$ program:
+\begin{align*}
+  H(p) = H(\bot) = 0, \qquad H(\neg\varphi) &= H(\varphi), \qquad H(\varphi_1 \land \varphi_2) = \max(H(\varphi_1), H(\varphi_2)), \\
+  H(\langle\pi\rangle^m \varphi) &= m + \max(H(\varphi), H_{\mathrm{prog}}(\pi)), \\
+  H_{\mathrm{prog}}(a) = 0, \qquad H_{\mathrm{prog}}(\pi^*) &= H_{\mathrm{prog}}(\pi), \qquad H_{\mathrm{prog}}(\psi?) = H(\psi), \\
+  H_{\mathrm{prog}}(\pi_1 \cup \pi_2) = H_{\mathrm{prog}}(\pi_1 ; \pi_2) &= \max(H_{\mathrm{prog}}(\pi_1), H_{\mathrm{prog}}(\pi_2)).
+\end{align*}
+Intuitively, evaluating $\varphi$ at a world $x$ only ever traverses cumulative cost at most $H(\varphi)$ along any chain of nested modalities and tests.
+
+\begin{definition}[Cost-Horizon Unraveling $\mathfrak{M}^{\le(H)}$]\label{def:unravel}
+Given an $\NPDL$ model $\mathfrak{M} = (W, V, \{R_a\})$ and a horizon $H \in \mathbb{N}$, define the $\NPDL$ model $\mathfrak{M}^{\le(H)} = (W \times \{0, \dots, H\}, V^{\le(H)}, \{R^{\le(H)}_a\})$ by
+\[
+  V^{\le(H)}(p) = \{(x, c) \mid x \in V(p)\},
+\]
+and
+\[
+  R^{\le(H)}_a\bigl((x, c), (y, c')\bigr) =
+  \begin{cases}
+    c' - c & \text{if } c \le c' \text{ and } R_a(x, y) \le c' - c, \\
+    \infty & \text{otherwise.}
+  \end{cases}
+\]
+\end{definition}
+
+Note two crucial properties of $\mathfrak{M}^{\le(H)}$:
+\begin{enumerate}
+  \item Every finite transition $(x, c) \to (y, c')$ is \emph{level-monotone} ($c \le c' \le H$) and its weight is \emph{exactly} the level jump $c' - c$.
+  \item For every atomic program $a$ and $m \in \mathbb{N}$,
+  \[
+    R^{\le(H)}_a\bigl((x,c), (y,c')\bigr) \le m \iff c \le c' \;\land\; c' - c \le m \;\land\; R_a(x,y) \le c' - c.
+  \]
+\end{enumerate}
+
+\begin{theorem}[Unraveling Invariance]\label{thm:unravel}
+For every $\NPDL$ model $\mathfrak{M}$, horizon $H \in \mathbb{N}$, formula $\varphi$, world $x \in W$, and level $c \in \{0, \dots, H\}$ with $c + H(\varphi) \le H$:
+\[
+  \mathfrak{M}^{\le(H)}, (x, c) \Vdash_{\NPDL} \varphi \iff \mathfrak{M}, x \Vdash_{\NPDL} \varphi.
+\]
+In particular, whenever $H(\varphi) \le H$, we have $\mathfrak{M}^{\le(H)}, (x, 0) \Vdash_{\NPDL} \varphi \iff \mathfrak{M}, x \Vdash_{\NPDL} \varphi$.
+\end{theorem}
+
+\begin{proof}
+We prove the formula equivalence simultaneously with two program lemmas for every program $\pi$, budget $m$, and level $c$ with $c + m + H_{\mathrm{prog}}(\pi) \le H$:
+\begin{itemize}
+  \item \emph{(Soundness)} If $R^{\le(H)}_\pi((x, c), (y, c')) \le m$, then $c \le c'$, $c' - c \le m$, and $R_\pi(x, y) \le c' - c$.
+  \item \emph{(Completeness)} If $R_\pi(x, y) \le m$, then there exists $c' \in \{0, \dots, H\}$ with $c \le c'$, $c' - c \le m$, and $R^{\le(H)}_\pi((x, c), (y, c')) \le c' - c$.
+\end{itemize}
+Both follow by mutual structural induction on $\varphi$ and $\pi$ (with induction on $\mathsf{StarLe}$ for $\pi^*$). In the base case $\pi = a$, completeness chooses $c' = c + n \le c + m \le H$ where $R_a(x,y) = n \le m$.
+\end{proof}
+
+\section{Cost-Stratified Backward Translation and Bounded-Cost CIP}
+
+Now let $\theta_{\PDL}$ be any $\PDL(\Pi_0^{\le\mathbb{N}})$ formula and fix a horizon $H \in \mathbb{N}$. We want an $\NPDL$ formula $\rho_c(\theta_{\PDL})$ (for each $c \in \{0, \dots, H\}$) that simulates $\theta_{\PDL}$ at level $c$ in $\Tle(\mathfrak{M}^{\le(H)})$ directly inside $\mathfrak{M}$:
+\[
+  \mathfrak{M}, x \Vdash_{\NPDL} \rho_c(\theta_{\PDL}) \iff \Tle(\mathfrak{M}^{\le(H)}), (x, c) \Vdash_{\PDL} \theta_{\PDL}.
+\]
+Because every atomic transition in $\Tle(\mathfrak{M}^{\le(H)})$ satisfies $c \le c' \le H$, every compound $\PDL$ program $\alpha$ is also level-non-decreasing on $\Tle(\mathfrak{M}^{\le(H)})$. This enables three mutually recursive syntactic operators:
+\begin{enumerate}
+  \item $\rho_c(\theta) \in \NPDL$ (for formulas $\theta$ and $c \le H$):
+  \[
+    \rho_c(p) = p, \quad \rho_c(\bot) = \bot, \quad \rho_c(\neg\theta) = \neg\rho_c(\theta), \quad \rho_c(\theta_1 \land \theta_2) = \rho_c(\theta_1) \land \rho_c(\theta_2),
+  \]
+  \[
+    \rho_c(\langle\alpha\rangle\theta) = \bigvee_{c' = c}^{H} \mathsf{trProg}_H\bigl(\alpha, c, c', \rho_{c'}(\theta)\bigr).
+  \]
+  \item $\rho^{\mathrm{same}}_c(\alpha) \in \NPDL\text{-}\mathrm{Prog}$ (simulating same-level transitions $(x,c) \xrightarrow{\alpha} (y,c)$ at $0$-cost in $\mathfrak{M}$):
+  \begin{align*}
+    \rho^{\mathrm{same}}_c(a^{\le m}) &= a, &
+    \rho^{\mathrm{same}}_c(\alpha_1 \cup \alpha_2) &= \rho^{\mathrm{same}}_c(\alpha_1) \cup \rho^{\mathrm{same}}_c(\alpha_2), \\
+    \rho^{\mathrm{same}}_c(\alpha_1 ; \alpha_2) &= \rho^{\mathrm{same}}_c(\alpha_1) ; \rho^{\mathrm{same}}_c(\alpha_2), &
+    \rho^{\mathrm{same}}_c(\alpha^*) &= \bigl(\rho^{\mathrm{same}}_c(\alpha)\bigr)^*, \\
+    \rho^{\mathrm{same}}_c(\gamma?) &= \rho_c(\gamma)?.
+  \end{align*}
+  Observe that $R^{\le(H)}_a((x,c),(y,c)) \le m \iff R_a(x,y) \le 0$ for every $m \in \mathbb{N}$, so $\rho^{\mathrm{same}}_c(\alpha)$ introduces no positive cost index of its own. Tests inherit the indices of their translated formulas.
+  \item $\mathsf{trProg}_H(\alpha, c, c', \chi) \in \NPDL$ (simulating $\exists y,\, (x, c) \xrightarrow{\alpha} (y, c') \land \mathfrak{M}, y \Vdash \chi$ for $c \le c'$):
+  \begin{align*}
+    \mathsf{trProg}_H(a^{\le m}, c, c', \chi) &=
+      \begin{cases}
+        \langle a \rangle^{c' - c} \chi & \text{if } c \le c' \text{ and } c' - c \le m, \\
+        \bot & \text{otherwise,}
+      \end{cases} \\
+    \mathsf{trProg}_H(\alpha_1 \cup \alpha_2, c, c', \chi) &= \mathsf{trProg}_H(\alpha_1, c, c', \chi) \lor \mathsf{trProg}_H(\alpha_2, c, c', \chi), \\
+    \mathsf{trProg}_H(\alpha_1 ; \alpha_2, c, c', \chi) &= \bigvee_{c_m = c}^{c'} \mathsf{trProg}_H\bigl(\alpha_1, c, c_m, \mathsf{trProg}_H(\alpha_2, c_m, c', \chi)\bigr), \\
+    \mathsf{trProg}_H(\gamma?, c, c', \chi) &=
+      \begin{cases}
+        \rho_c(\gamma) \land \chi & \text{if } c = c', \\
+        \bot & \text{otherwise,}
+      \end{cases} \\
+    \mathsf{trProg}_H(\beta^*, c, c', \chi) &= \mathsf{trStarLoop}_H(\beta, c' - c, c, \chi),
+  \end{align*}
+  where $\mathsf{trStarLoop}_H(\beta, d, c, \chi)$ is defined by strong recursion on the level difference $d = c' - c$:
+  \begin{align*}
+    \mathsf{trStarLoop}_H(\beta, 0, c, \chi) &= \bigl\langle (\rho^{\mathrm{same}}_c(\beta))^* \bigr\rangle^0 \chi, \\
+    \mathsf{trStarLoop}_H(\beta, d+1, c, \chi) &= \bigvee_{j=1}^{d+1} \bigl\langle (\rho^{\mathrm{same}}_c(\beta))^* \bigr\rangle^0 \mathsf{trProg}_H\bigl(\beta, c, c+j, \mathsf{trStarLoop}_H(\beta, d+1-j, c+j, \chi)\bigr).
+  \end{align*}
+\end{enumerate}
+
+The Kleene star clause is the crux of the proof: any $\beta^*$-path from $(x, c)$ to $(y, c')$ with $c < c'$ must take zero or more same-level $\beta$-steps at level $c$ (captured by $\langle (\rho^{\mathrm{same}}_c(\beta))^* \rangle^0$), followed by a \emph{first} strictly level-increasing $\beta$-step from level $c$ to some $c + j$ ($1 \le j \le c' - c$), followed by a $\beta^*$-path from level $c + j$ to $c'$ with strictly smaller height difference $(c' - c) - j < c' - c$.
+
+\begin{theorem}[Cost-Stratified Backward Translation]\label{thm:rho}
+For every horizon $H \in \mathbb{N}$, $\PDL(\Pi_0^{\le\mathbb{N}})$ formula $\theta$, $\NPDL$ model $\mathfrak{M}$, world $x \in W$, and level $c \in \{0, \dots, H\}$:
+\begin{enumerate}
+  \item \emph{(Semantic Equivalence)} $\mathfrak{M}, x \Vdash_{\NPDL} \rho_c(\theta) \iff \Tle(\mathfrak{M}^{\le(H)}), (x, c) \Vdash_{\PDL} \theta$.
+  \item \emph{(Vocabulary Preservation)} $\Prop(\rho_c(\theta)) \subseteq \Prop(\theta)$, and every atomic program $a \in \Prog(\rho_c(\theta))$ satisfies $(a, m) \in \Prog(\theta)$ for some $m \in \mathbb{N}$.
+  \item \emph{(Cost-Index Bound)} If every atomic program $a^{\le m} \in \Prog(\theta)$ satisfies $m \le B$, then $N(\rho_c(\theta)) \le B$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (1) is proved by simultaneous structural induction on $\theta$ and $\alpha$ (with strong induction on $d = c' - c$ for $\mathsf{trStarLoop}_H$). Part (2) is immediate by structural induction. For Part (3), the only place a nonzero cost index is created in $\rho_c$, $\rho^{\mathrm{same}}_c$, or $\mathsf{trProg}_H$ is the atomic clause $\mathsf{trProg}_H(a^{\le m}, c, c', \chi) = \langle a \rangle^{c' - c} \chi$, which is guarded by $c' - c \le m \le B$; all Kleene star loops in $\mathsf{trStarLoop}_H$ carry cost index~$0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cip} and Corollary~\ref{cor:beth}]
+Suppose $\models_{\NPDL} \varphi \to \psi$. By Theorem~\ref{thm:tau}(3), $\models_{\PDL} \tilde{\tau}(\varphi) \to \tilde{\tau}(\psi)$ in $\PDL(\Pi_0^{\le\mathbb{N}})$. Since $\Pi_0^{\le\mathbb{N}} = \Pi_0 \times \mathbb{N}$ is countable and full $\PDL$ has CIP~\cite[Theorem 7.3]{BorzechowskiEtAl2026}, there exists a $\PDL(\Pi_0^{\le\mathbb{N}})$ formula $\theta_{\PDL}$ such that:
+\begin{itemize}
+  \item $\models_{\PDL} \tilde{\tau}(\varphi) \to \theta_{\PDL}$ and $\models_{\PDL} \theta_{\PDL} \to \tilde{\tau}(\psi)$;
+  \item $\Prop(\theta_{\PDL}) \subseteq \Prop(\tilde{\tau}(\varphi)) \cap \Prop(\tilde{\tau}(\psi)) \subseteq \Prop(\varphi) \cap \Prop(\psi)$;
+  \item every $a^{\le m} \in \Prog(\theta_{\PDL})$ lies in $\Prog(\tilde{\tau}(\varphi)) \cap \Prog(\tilde{\tau}(\psi))$, hence $a \in \Prog(\varphi) \cap \Prog(\psi)$ and $m \le \min(N(\varphi), N(\psi))$.
+\end{itemize}
+Set $H := \max(H(\varphi), H(\psi))$ and define $\theta := \rho_0(\theta_{\PDL}) \in \NPDL$. For any $\NPDL$ model $\mathfrak{M}$ and world $x$:
+\begin{align*}
+  \mathfrak{M}, x \Vdash \varphi
+  &\iff \mathfrak{M}^{\le(H)}, (x, 0) \Vdash \varphi && \text{(Theorem~\ref{thm:unravel}, since $H(\varphi) \le H$)} \\
+  &\iff \Tle(\mathfrak{M}^{\le(H)}), (x, 0) \Vdash \tilde{\tau}(\varphi) && \text{(Theorem~\ref{thm:tau}(1))} \\
+  &\implies \Tle(\mathfrak{M}^{\le(H)}), (x, 0) \Vdash \theta_{\PDL} && \text{(since $\models_{\PDL} \tilde{\tau}(\varphi) \to \theta_{\PDL}$)} \\
+  &\iff \mathfrak{M}, x \Vdash \rho_0(\theta_{\PDL}) = \theta && \text{(Theorem~\ref{thm:rho}(1))}.
+\end{align*}
+The symmetric chain establishes $\models_{\NPDL} \theta \to \psi$. By Theorem~\ref{thm:rho}(2)--(3), $\Prop(\theta) \subseteq \Prop(\varphi) \cap \Prop(\psi)$, $\Prog(\theta) \subseteq \Prog(\varphi) \cap \Prog(\psi)$, and $N(\theta) \le \min(N(\varphi), N(\psi))$.
+
+For Corollary~\ref{cor:beth}, suppose $\models_{\NPDL} (\varphi(p) \land \varphi(p')) \to (p \leftrightarrow p')$ for a fresh $p' \notin \Prop(\varphi) \cup \{p\}$. Then $\models_{\NPDL} (\varphi(p) \land p) \to (\varphi(p') \to p')$. Applying Theorem~\ref{thm:cip} yields $\delta$ with $\Prop(\delta) \subseteq \Prop(\varphi) \setminus \{p\}$, $\Prog(\delta) \subseteq \Prog(\varphi)$, $\models_{\NPDL} (\varphi(p) \land p) \to \delta$, and $\models_{\NPDL} \delta \to (\varphi(p') \to p')$. Evaluating the latter on any model $\mathfrak{M}$ with $V(p') := V(p)$ (which agrees with $\mathfrak{M}$ on $\delta$ since $p' \notin \Prop(\delta)$ and makes $\varphi(p')$ equivalent to $\varphi(p)$) gives $\models_{\NPDL} \varphi(p) \to (\delta \to p)$, hence $\models_{\NPDL} \varphi(p) \to (p \leftrightarrow \delta)$.
+\end{proof}
+
+\begin{remark}[Independence of the Proof Architecture]
+Our Lean~4 formalization proves the conditional theorem $\mathsf{PdlHasCIP}(\Pi_0^{\le\mathbb{N}}) \implies \mathsf{NPdlHasBoundedCostCIP}$ (Theorem~\ref{thm:cip}) and $\mathsf{NPdlHasCIP} \implies \mathsf{NPdlHasLocalBeth}$ (Corollary~\ref{cor:beth}) in Lean. The unconditional conclusion for full $\NPDL$ then follows directly by instantiating $\mathsf{PdlHasCIP}(\Pi_0^{\le\mathbb{N}})$ with the published theorem of Borzechowski et al.~\cite[Theorem 7.3]{BorzechowskiEtAl2026}.
+\end{remark}
+
+\section{Failure of Craig Interpolation for Test-Free \texorpdfstring{$\NPDL$}{NPDL}}
+
+Let $\NPDL_0$ and $\PDL_0$ denote the test-free fragments of $\NPDL$ and $\PDL(\Pi_0)$, respectively (omitting $\psi?$). Define two test-free syntactic translations:
+\begin{itemize}
+  \item The $0$-cost embedding $\sigma : \PDL_0 \to \NPDL_0$ (Manoorkar and Poiger~\cite{ManoorkarPoiger2026}, Section~5.1), which replaces each $\langle\alpha\rangle\varphi$ by $\langle\sigma(\alpha)\rangle^0 \sigma(\varphi)$ and commutes with all other connectives.
+  \item The cost-erasure map $\mathsf{erase} : \NPDL_0 \to \PDL_0$, which forgets every cost index by mapping $\langle\pi\rangle^m \varphi \mapsto \langle\mathsf{erase}(\pi)\rangle \mathsf{erase}(\varphi)$.
+\end{itemize}
+Both $\sigma$ and $\mathsf{erase}$ preserve test-freeness, propositional variables, and atomic programs. On models:
+\begin{itemize}
+  \item Given an $\NPDL$ model $\mathfrak{M}$, let $\mathfrak{M}_0$ be the $\PDL(\Pi_0)$ model with $x R^{\mathfrak{M}_0}_a y \iff R_a(x,y) \le 0$. Then $\mathfrak{M}, x \Vdash_{\NPDL} \sigma(\varphi) \iff \mathfrak{M}_0, x \Vdash_{\PDL} \varphi$.
+  \item Given a $\PDL(\Pi_0)$ model $\mathfrak{N} = (W, V, \{S_a\})$, let $\mathfrak{N}^0$ be the $\NPDL$ model with $R^{\mathfrak{N}^0}_a(x,y) = 0$ if $x S_a y$ and $\infty$ otherwise. Then $\mathfrak{N}^0, x \Vdash_{\NPDL} \theta \iff \mathfrak{N}, x \Vdash_{\PDL} \mathsf{erase}(\theta)$ for every $\theta \in \NPDL$.
+\end{itemize}
+Moreover, $(\mathfrak{N}^0)_0 = \mathfrak{N}$ and $\mathsf{erase}(\sigma(\varphi)) = \varphi$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:testfree}]
+Suppose $\NPDL_0$ had CIP, and let $\varphi, \psi \in \PDL_0$ satisfy $\models_{\PDL} \varphi \to \psi$. Then for every $\NPDL$ model $\mathfrak{M}$, evaluating $\varphi \to \psi$ in $\mathfrak{M}_0$ gives $\models_{\NPDL} \sigma(\varphi) \to \sigma(\psi)$. By CIP for $\NPDL_0$, there exists a test-free $\theta \in \NPDL_0$ with $\models_{\NPDL} \sigma(\varphi) \to \theta$, $\models_{\NPDL} \theta \to \sigma(\psi)$, $\Prop(\theta) \subseteq \Prop(\varphi) \cap \Prop(\psi)$, and $\Prog(\theta) \subseteq \Prog(\varphi) \cap \Prog(\psi)$. Evaluating these two validities on $\mathfrak{N}^0$ for every $\PDL(\Pi_0)$ model $\mathfrak{N}$ yields $\models_{\PDL} \varphi \to \mathsf{erase}(\theta)$ and $\models_{\PDL} \mathsf{erase}(\theta) \to \psi$, so $\mathsf{erase}(\theta)$ is a test-free $\PDL$ interpolant for $\varphi \to \psi$. This contradicts Gattinger's theorem~\cite[Theorem 19]{Gattinger2026} that test-free $\PDL$ fails CIP.
+\end{proof}
+
+
+\section{Verification and priority}
+Lean checks the translations, finite cost levels, the bounded-index implication from ordinary PDL interpolation, local Beth from interpolation and the test-free reduction. The two ordinary PDL results are external inputs. The cost-language result appears new. The ordinary interpolation theorem and the test-free counterexample are prior results. The accompanying archive lists the checked declarations and their assumptions.
+
+\section{Author contributions and use of AI}
+The project record credits Jacob Budnitz with developing the mathematical argument and manuscript with assistance from Google Gemini on the proofs, Lean formalization and drafting. Budnitz directed the revision and priority review. OpenAI Codex compared the primary sources, revised the exposition and verification claims, and replayed the Lean proofs.
+\begin{thebibliography}{9}
+
+\bibitem{ManoorkarPoiger2026}
+K.~Manoorkar and W.~Poiger,
+\emph{Propositional Dynamic Logic with Program Costs},
+preprint, \texttt{arXiv:2611.02971v1} [cs.LO], November 2026.
+
+\bibitem{BorzechowskiEtAl2026}
+M.~Borzechowski, M.~Gattinger, H.~H.~Hansen, R.~Ramanayake, V.~Trucco~Dalmas, and Y.~Venema,
+\emph{Propositional Dynamic Logic has Craig Interpolation: a tableau-based proof},
+Logical Methods in Computer Science \textbf{22} (2026), no.~4, paper~23,
+Preprint arXiv:2503.13276, Theorem 7.3.
+
+\bibitem{Gattinger2026}
+M.~Gattinger,
+\emph{Propositional Dynamic Logic without tests does not have Craig Interpolation},
+preprint, \texttt{arXiv:2611.16759v1} [cs.LO], November 2026.
+\end{thebibliography}
+\end{document}

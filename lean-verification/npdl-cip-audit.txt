@@ -1,0 +1,36 @@
+Lean 4.36.0
+4b77e6efb435aef3b3a1edc0115fad4d10d60ec41abb4d9d697e46cf76bf5409  manuscripts/npdl-cip.pdf
+c4e30ee6535ecb0d5cdab03cbee263ad4aa18f7d095b7092cd3b2b3bc54a5bc0  manuscripts/sources/npdl-cip.tex
+f8579dc09a8b8e568ab0262c14f6b10ac065dd91c1b2f9e986e50a4f9f553f7b  manuscripts/sources/npdl-cip-verification.zip
+NPdlCip.tau_toPdlModel_iff {W : Type} (M : NPdlCip.NModel W) (φ : NPdlCip.NForm) (x : W) :
+  NPdlCip.pdlSat (NPdlCip.toPdlModel M) x (NPdlCip.tauF φ) ↔ NPdlCip.nSat M x φ
+NPdlCip.tau_fromPdlModel_iff {W : Type} (N : NPdlCip.PdlModel (Nat × Nat) W) (φ : NPdlCip.NForm) (x : W) :
+  NPdlCip.pdlSat N x (NPdlCip.tauF φ) ↔ NPdlCip.nSat (NPdlCip.fromPdlModel N) x φ
+NPdlCip.tau_valid_iff (φ : NPdlCip.NForm) : NPdlCip.nValid φ ↔ NPdlCip.pdlValid (NPdlCip.tauF φ)
+NPdlCip.tau_imp_valid_iff (φ ψ : NPdlCip.NForm) :
+  NPdlCip.nValid (φ.imp ψ) ↔ NPdlCip.pdlValid ((NPdlCip.tauF φ).imp (NPdlCip.tauF ψ))
+NPdlCip.unravel_sat_iff {W : Type} (H : Nat) (M : NPdlCip.NModel W) (φ : NPdlCip.NForm) (x : W) (c : Fin (H + 1))
+  (hc : ↑c + NPdlCip.horizonF φ ≤ H) : NPdlCip.nSat (NPdlCip.unravelModel H M) (x, c) φ ↔ NPdlCip.nSat M x φ
+NPdlCip.rhoF_unravel_iff {W : Type} (H : Nat) (M : NPdlCip.NModel W) (θ : NPdlCip.PdlForm (Nat × Nat)) (c : Fin (H + 1))
+  (x : W) :
+  NPdlCip.nSat M x (NPdlCip.rhoF H (↑c) θ) ↔ NPdlCip.pdlSat (NPdlCip.toPdlModel (NPdlCip.unravelModel H M)) (x, c) θ
+NPdlCip.npdl_cip_bounded_cost (hPdlCip : NPdlCip.PdlHasCIP (Nat × Nat)) (φ ψ : NPdlCip.NForm) :
+  NPdlCip.nValid (φ.imp ψ) →
+    ∃ θ,
+      (∀ (p : Nat), NPdlCip.nUsesPropF θ p → NPdlCip.nUsesPropF φ p ∧ NPdlCip.nUsesPropF ψ p) ∧
+        (∀ (a : Nat), NPdlCip.nUsesProgF θ a → NPdlCip.nUsesProgF φ a ∧ NPdlCip.nUsesProgF ψ a) ∧
+          NPdlCip.nMaxCostF θ ≤ min (NPdlCip.nMaxCostF φ) (NPdlCip.nMaxCostF ψ) ∧
+            NPdlCip.nValid (φ.imp θ) ∧ NPdlCip.nValid (θ.imp ψ)
+NPdlCip.npdl_cip_from_pdl_cip (hPdlCip : NPdlCip.PdlHasCIP (Nat × Nat)) : NPdlCip.NPdlHasCIP
+NPdlCip.npdl_local_beth_from_cip (hCip : NPdlCip.NPdlHasCIP) : NPdlCip.NPdlHasLocalBeth
+NPdlCip.npdl_testfree_cip_implies_pdl_testfree_cip : NPdlCip.NPdlTestFreeHasCIP → NPdlCip.PdlTestFreeHasCIP Nat
+'NPdlCip.tau_toPdlModel_iff' depends on axioms: [propext, Quot.sound]
+'NPdlCip.tau_fromPdlModel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NPdlCip.tau_valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NPdlCip.tau_imp_valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NPdlCip.unravel_sat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NPdlCip.rhoF_unravel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NPdlCip.npdl_cip_bounded_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NPdlCip.npdl_cip_from_pdl_cip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NPdlCip.npdl_local_beth_from_cip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NPdlCip.npdl_testfree_cip_implies_pdl_testfree_cip' depends on axioms: [propext, Classical.choice, Quot.sound]

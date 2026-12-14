@@ -1,0 +1,340 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,graphicx,array,float,xcolor}
+\usepackage[draft,hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+
+\newcommand{\Loe}{\mathcal{L}_{oe}}
+\newcommand{\NDst}{\mathit{NDst}_{oe}}
+\newcommand{\Ftwo}{\mathfrak{F}_2}
+\newcommand{\Fthree}{\mathfrak{F}_3}
+\newcommand{\Four}{\mathbf{4}_{oe}}
+\newcommand{\Nine}{\mathbf{9}_{u}}
+\newcommand{\DMfour}{\mathbf{DM}_4}
+\newcommand{\Osix}{\mathbf{O}_6}
+\newcommand{\nt}{\neg_t}
+\newcommand{\no}{\neg_1}
+\newcommand{\entFour}{\models_{oe}}
+\newcommand{\entNine}{\models^{u}_{oe}}
+\title[Two finite calculi for onto-epistemic logic]{\LARGE\bfseries Two finite calculi for onto-epistemic logic}
+\author{Jacob Budnitz}
+\date{December 14, 2026}
+\begin{document}\emergencystretch=3em
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}\emergencystretch=3em: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+A logic with two semi-negations distinguishes truth from information. We give two finite extensions of the joint calculus that capture the four- and nine-valued entailments. Both add distributivity. One adds explosion and the other a Kleene inequality. We also give two ways to weaken the connection between truth and falsity while keeping each semi-negation transparent in the other component. One makes the preservation relations incomparable and the other gives strict inclusion.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace*{-31pt}
+
+\section{Two questions about the joint calculus}
+Grigoriev \cite[Corollary 36 and Section 7]{Grigoriev2026} identified the four- and nine-valued entailments on two finite frames. He asked which extra postulates capture them and how to separate truth and falsity preservation while retaining transparency. We use single-premise entailment throughout. The algebraic step uses the classical Boolean and Kleene separation principles (see also \cite{Kalman1958}). The application here is to the two coordinate quotients of the joint calculus.
+\begin{theorem}[Main Results]\label{thm:main}
+Let $\NDst$ denote Grigoriev's joint calculus~\cite[Table~2, (50)]{Grigoriev2026}, and consider the three single-premise consequence postulates:
+\begin{align*}
+  (D) &\quad A \land (B \lor C) \vdash (A \land B) \lor (A \land C), \\
+  (E) &\quad \nt A \land \no A \vdash B, \\
+  (K) &\quad \nt A \land \no A \vdash \nt B \lor \no B.
+\end{align*}
+\begin{enumerate}
+  \item \emph{(Four-Valued and $\Ftwo$ Completeness)} For all $A, B \in \Loe$,
+  \[
+    \NDst + (D) + (E) \vdash A \vdash B \iff A \entFour B \iff A \models_{\Ftwo} B.
+  \]
+  \item \emph{(Nine-Valued and $\Fthree$ Completeness)} For all $A, B \in \Loe$,
+  \[
+    \NDst + (D) + (K) \vdash A \vdash B \iff A \entNine B \iff A \models_{\Fthree} B.
+  \]
+  \item \emph{(Strict Hierarchy and Independence)} The extensions form a strict chain
+  \[
+    \NDst \subsetneq \NDst+(D) \subsetneq \NDst+(D)+(K) \subsetneq \NDst+(D)+(E),
+  \]
+  and $(D)$ is independent of $(E)$ over $\NDst$ (i.e.\ $\NDst + (E) \not\vdash (D)$).
+  \item \emph{(Weakened Conjugacy: Stability, Transparency, and Separation)} Keeping $\NDst$-frames and Definition~22 satisfaction clauses verbatim unchanged:
+  \begin{enumerate}
+    \item \emph{Stable $i$-sub-conjugacy} ($Y$ $\ell_i$-stable, $Z$ $r_i$-stable, $Y \cap Z = \emptyset$) is preserved by all connectives of Definition~22, preserves disjointness and semi-negation transparency, and renders forward truth-preservation and backward falsity-preservation strictly incomparable within each component $i \in \{t, 1\}$ (witnessed on $\Ftwo$).
+    \item \emph{Right $i$-conjugacy} ($Y$ $\lhd_i$-increasing and $r_i(Y) = Z$) is preserved by all connectives of Definition~22, preserves disjointness and semi-negation transparency, and yields strict inclusion $\models^{\mathrm{rc}, \to i} \subsetneq \models^{\mathrm{rc}, \leftarrow \bar{i}}$ within each component $i \in \{t, 1\}$ (witnessed on $\Fthree$).
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\section{Preliminaries: Syntax, Matrices, Frames, and the Joint Calculus}
+
+Fix a countable set of propositional variables $\mathrm{Var} = \{p_n : n \in \mathbb{N}\}$. The formulas of $\Loe$ are generated by
+\[
+  A ::= p_n \mid A \land B \mid A \lor B \mid \nt A \mid \no A.
+\]
+On the two-element Boolean chain $\mathbf{2} = \{f < t\}$ with $-f = t, -t = f$ and the three-element Kleene chain $\mathbf{3} = \{f < u < t\}$ with $-f = t, -u = u, -t = f$, we define the product matrices $\Four = \mathbf{2} \times \mathbf{2}$ and $\Nine = \mathbf{3} \times \mathbf{3}$ with coordinatewise meet, join, and partial order $\le$, and semi-negations
+\[
+  \sim_t \langle s, w \rangle = \langle -s, w \rangle, \qquad \sim_1 \langle s, w \rangle = \langle s, -w \rangle.
+\]
+The four- and nine-valued entailments are $A \entFour B \iff \forall v : \mathrm{Var} \to \Four,\, v(A) \le v(B)$ and $A \entNine B \iff \forall v : \mathrm{Var} \to \Nine,\, v(A) \le v(B)$.
+
+An $\NDst$-frame~\cite[Definition~18]{Grigoriev2026} is a structure $\mathfrak{F} = \langle X, \lhd_t, \blacktriangleleft_t, \lhd_1, \blacktriangleleft_1, N_t, N_1 \rangle$ where $\lhd_i, \blacktriangleleft_i$ ($i \in \{t, 1\}$) are quasi-orders on $X$, $N_i : X \to X$ are commuting involutions ($N_i N_i x = x$, $N_t N_1 x = N_1 N_t x$), and $x \lhd_i y \iff N_i x \blacktriangleleft_i N_i y$. For each $i \in \{t, 1\}$ and $Y \subseteq X$, the Galois polarity operators~\cite[Definition~10]{Grigoriev2026} are
+\[
+  \ell_i(Y) = \{x \in X \mid \forall y \in X\,(x \lhd_i y \Rightarrow y \notin Y)\}, \qquad
+  r_i(Y) = \{x \in X \mid \forall y \in X\,(x \blacktriangleleft_i y \Rightarrow y \notin Y)\}.
+\]
+A pair $(Y, Z)$ of subsets of $X$ is \emph{$i$-conjugate}~\cite[Definition~16]{Grigoriev2026} if $r_i(Y) = Z$ and $\ell_i(Z) = Y$. Given a raw valuation $V = (V_t, V_f, V_1, V_0)$ assigning four subsets of $X$ to each variable, Definition~22 of~\cite{Grigoriev2026} extends $V$ recursively to all formulas $A \in \Loe$ by:
+\begin{align*}
+  P_t^{A \land B} &= P_t^A \cap P_t^B, & P_f^{A \land B} &= r_t(P_t^A \cap P_t^B), \\
+  P_f^{A \lor B} &= P_f^A \cap P_f^B, & P_t^{A \lor B} &= \ell_t(P_f^A \cap P_f^B), \\
+  P_t^{\nt A} &= N_t(P_f^A), & P_f^{\nt A} &= r_t(N_t(P_f^A)), \\
+  P_t^{\no A} &= P_t^A, & P_f^{\no A} &= P_f^A,
+\end{align*}
+together with the symmetric epistemic clauses for $(P_1, P_0)$ using $\ell_1, r_1, N_1$ (with $P_1^{\nt A} = P_1^A$ and $P_0^{\nt A} = P_0^A$). A \emph{conjugate model} on $\mathfrak{F}$ requires $(V_t(p), V_f(p))$ to be $t$-conjugate and $(V_1(p), V_0(p))$ to be $1$-conjugate for all $p$; joint entailment $A \models_{\mathfrak{F}} B$ holds iff $P_t^A \subseteq P_t^B$ and $P_1^A \subseteq P_1^B$ in every conjugate model on $\mathfrak{F}$. The two canonical frames of Definition~33 are:
+\begin{itemize}
+  \item $\Ftwo$: $X_2 = \{c\}$, all four orders are equality, $N_t = N_1 = \mathrm{id}$.
+  \item $\Fthree$: $X_3 = \{a, b, c\}$, $c \lhd_i b \lhd_i a$, $c \blacktriangleleft_i a \blacktriangleleft_i b$, $N_i(a)=b, N_i(b)=a, N_i(c)=c$ ($i \in \{t, 1\}$).
+\end{itemize}
+
+The joint calculus $\NDst$~\cite[Table~2, (50)]{Grigoriev2026} derives binary entailments $A \vdash B$ from axioms $(N1)$--$(N10)$ (lattice meet/join projections, double semi-negation laws $\no\no A \dashv\vdash A$ and $\nt\nt A \dashv\vdash A$, $\nt A \land B \vdash \nt(A \land B)$, $\no A \land B \vdash \no(A \land B)$, $\nt(A \land B) \vdash \nt A \lor \nt B$, $\no(A \land B) \vdash \no A \lor \no B$) and rules $(NR1)$--$(NR9)$ (meet introduction, join elimination, transitivity, mixed contraposition $\nt\nt A \vdash \no\no B \Rightarrow \nt\no B \vdash \no\nt A$ and its dual, equivalence congruence for $\nt, \no$, and the four congruence rules for $A \vdash B$ paired with $\nt A \vdash \nt B$ or $\no A \vdash \no B$). Given any set of extra postulates $\mathcal{E}$, we write $\NDst + \mathcal{E}$ for the calculus obtained by adding $\mathcal{E}$ as axiom schemata.
+
+\section{Subdirect Decomposition and Countable Prime Filter Separation}
+
+A key structural insight is that Grigoriev's Section~5 algebraic decomposition requires \emph{no} changes when arbitrary extra postulates $\mathcal{E}$ are added to $\NDst$.
+
+Let $L(\mathcal{E}) = \Loe / {\dashv\vdash_{\mathcal{E}}}$ be the Lindenbaum lattice of $\NDst + \mathcal{E}$, with order $\le$, meet $\land$, join $\lor$, and commuting involutions $\nt, \no$. Define the combined antitone involution $k(a) := \nt\no a$, and define the two compatibility preorders
+\[
+  P_t(a, b) \iff a \le b \land \no a \le \no b, \qquad P_1(a, b) \iff a \le b \land \nt a \le \nt b,
+\]
+along with the two equivalence relations $\theta_t(a, b) \iff \exists c\,(P_t(a, c) \land P_t(b, c))$ and $\theta_1(a, b) \iff \exists c\,(P_1(a, c) \land P_1(b, c))$.
+
+\begin{lemma}[Subdirect Decomposition for Extensions of $\NDst$]\label{lem:subdirect}
+For every axiomatic extension $\NDst + \mathcal{E}$:
+\begin{enumerate}
+  \item $\theta_t$ and $\theta_1$ are lattice congruences on $L(\mathcal{E})$ respecting $\nt$ and $\no$, with the following tests. We have $\theta_t(a, b) \iff \nt(a \land b) \le \nt(a \lor b)$ and $\theta_1(a, b) \iff \no(a \land b) \le \no(a \lor b)$.
+  \item On the quotient $L_t := L(\mathcal{E})/\theta_t$, $\no$ is the identity ($\no u = u$) and $\nt$ is an antitone involution ($\nt\nt u = u$, $u \le v \Rightarrow \nt v \le \nt u$, $\nt(u \land v) = \nt u \lor \nt v$). Symmetrically, on $L_1 := L(\mathcal{E})/\theta_1$, $\nt$ is the identity and $\no$ is an antitone involution.
+  \item The canonical projections $q_t : L(\mathcal{E}) \to L_t$ and $q_1 : L(\mathcal{E}) \to L_1$ jointly reflect the partial order:
+  \[
+    q_t(a) \le_t q_t(b) \;\land\; q_1(a) \le_1 q_1(b) \implies a \le b.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each step uses only axioms $(N1)$--$(N10)$ and rules $(NR1)$--$(NR9)$ of $\NDst$ (exactly as in~\cite[Lemmas~57--61]{Grigoriev2026}), which remain valid in every extension $\NDst + \mathcal{E}$. In particular, $(N7)$--$(N10)$ yield $\theta_t(a, \no a)$ and $\theta_1(a, \nt a)$, and $P_t(a \land b, a) \land P_1(a \land b, a)$ gives $\theta_t(a, b) \land \theta_1(a, b) \Rightarrow a = b$, from which joint order-reflection follows via $a \le b \iff a \land b = a$.
+\end{proof}
+
+Notice what happens to our three postulates under the projections $q_t$ and $q_1$:
+\begin{itemize}
+  \item Postulate $(D)$ makes both $L_t$ and $L_1$ \emph{distributive} involutive (De~Morgan) lattices.
+  \item Since $\no u = u$ on $L_t$, postulate $(E)\ \nt A \land \no A \vdash B$ projects on $L_t$ to $\nt u \land u \le v$ for all $u, v \in L_t$ (so $L_t$ is a \emph{Boolean} lattice), and symmetrically on $L_1$ to $u \land \no u \le v$ (so $L_1$ is Boolean).
+  \item Postulate $(K)\ \nt A \land \no A \vdash \nt B \lor \no B$ projects on $L_t$ to $\nt u \land u \le \nt v \lor v$ for all $u, v \in L_t$ (so $L_t$ is a \emph{Kleene} lattice), and symmetrically on $L_1$ to $u \land \no u \le v \lor \no v$ (so $L_1$ is Kleene).
+\end{itemize}
+
+Because $\Loe$ is countable, we avoid Zorn's Lemma entirely via an explicit 2-adic surjection $\mathbb{N} \twoheadrightarrow \Loe$.
+
+\begin{lemma}[Countable Prime Filter Separation]\label{lem:pft}
+Let $D$ be a countable distributive lattice with enumeration $(e_n)_{n \in \mathbb{N}}$, and let $a, b \in D$ satisfy $a \not\le b$. Define filters $F_0 = \{z \mid a \le z\}$ and
+\[
+  F_{n+1} =
+  \begin{cases}
+    \{z \mid \exists u \in F_n,\, u \land e_n \le z\} & \text{if } \forall u \in F_n,\, u \land e_n \not\le b, \\
+    F_n & \text{otherwise.}
+  \end{cases}
+\]
+Then $F := \bigcup_{n \in \mathbb{N}} F_n$ is a prime filter on $D$ with $a \in F$ and $b \notin F$.
+\end{lemma}
+
+\begin{proof}
+By induction on $n$, each $F_n$ is a filter not containing $b$, so $F = \bigcup_n F_n$ is a filter with $a \in F$ and $b \notin F$. Suppose $x \lor y \in F$ with $x \notin F$ and $y \notin F$, and let $e_m = x$, $e_k = y$. Since $x \notin F_{m+1}$ and $y \notin F_{k+1}$, there exist $u \in F_m$ with $u \land x \le b$ and $v \in F_k$ with $v \land y \le b$. Picking $N \ge \max(m, k, r)$ where $x \lor y \in F_r$, we have $w := (u \land v) \land (x \lor y) \in F_N$. By distributivity,
+\[
+  w \le ((u \land v) \land x) \lor ((u \land v) \land y) \le (u \land x) \lor (v \land y) \le b,
+\]
+contradicting $b \notin F_N$.
+\end{proof}
+
+\section{Completeness for $\Four/\Ftwo$ and $\Nine/\Fthree$, Hierarchy, and Independence}
+
+Soundness of $\NDst$ in any involutive lattice $(L, \le, \land, \lor, \neg)$ under both interpretations $\mathrm{eval}_t$ ($\nt \mapsto \neg$, $\no \mapsto \mathrm{id}$) and $\mathrm{eval}_1$ ($\nt \mapsto \mathrm{id}$, $\no \mapsto \neg$) is immediate by induction on derivations. Applying this to $\mathbf{2}$ and $\mathbf{3}$ (verifying $(D), (E)$ on $\mathbf{2}$ and $(D), (K)$ on $\mathbf{3}$) gives soundness of $\NDst+(D)+(E)$ for $\entFour$ and of $\NDst+(D)+(K)$ for $\entNine$.
+
+\begin{theorem}[Completeness for $\Four$ and $\Ftwo$]\label{thm:comp4}
+For all $A, B \in \Loe$, $\NDst + (D) + (E) \vdash A \vdash B \iff A \entFour B \iff A \models_{\Ftwo} B$.
+\end{theorem}
+
+\begin{proof}
+For completeness, suppose $\NDst + (D) + (E) \not\vdash A \vdash B$. By Lemma~\ref{lem:subdirect}(3), either $q_t([A]) \not\le_t q_t([B])$ in $L_t$ or $q_1([A]) \not\le_1 q_1([B])$ in $L_1$. In the former case, Lemma~\ref{lem:pft} yields a prime filter $F \subseteq L_t$ with $q_t([A]) \in F$ and $q_t([B]) \notin F$. For any $u \in L_t$, if both $u \in F$ and $\nt u \in F$, then $\nt u \land u \in F$ and $(E)$ gives $\nt u \land u \le_t q_t([B])$, contradicting $q_t([B]) \notin F$. Conversely, if $u \notin F$, applying $\nt$ to $\nt u \land u \le_t \nt q_t([A])$ yields $q_t([A]) \le_t u \lor \nt u \in F$, so primeness forces $\nt u \in F$. Hence $\nt u \in F \iff u \notin F$. Setting $v(p) = \langle \mathbf{1}_F(q_t([p])), f \rangle \in \Four$ gives $v(X)_1 = \mathbf{1}_F(q_t([X]))$ for all $X \in \Loe$, refuting $v(A) \le v(B)$. The $L_1$ case is symmetric. Equivalence with $\models_{\Ftwo}$ follows by the explicit bijection between conjugate valuations on $\Ftwo$ and $\Four$-valuations (also formalised directly in Lean).
+\end{proof}
+
+\begin{theorem}[Completeness for $\Nine$ and $\Fthree$]\label{thm:comp9}
+For all $A, B \in \Loe$, $\NDst + (D) + (K) \vdash A \vdash B \iff A \entNine B \iff A \models_{\Fthree} B$.
+\end{theorem}
+
+\begin{proof}
+Suppose $\NDst + (D) + (K) \not\vdash A \vdash B$. By Lemma~\ref{lem:subdirect}(3), assume without loss of generality that $q_t([A]) \not\le_t q_t([B])$ in the countable Kleene lattice $L_t$. Lemma~\ref{lem:pft} produces a prime filter $F \subseteq L_t$ with $q_t([A]) \in F$ and $q_t([B]) \notin F$. Define the dual prime filter $G := \{u \in L_t \mid \nt u \notin F\}$; since $\nt$ is a De~Morgan involution, $G$ is also a prime filter on $L_t$.
+
+We claim that $F$ and $G$ are comparable under inclusion: either $F \subseteq G$ or $G \subseteq F$ (Kalman's comparability lemma). Indeed, if there existed $x \in F \setminus G$ (so $x, \nt x \in F$) and $y \in G \setminus F$ (so $y, \nt y \notin F$), then $\nt x \land x \in F$, whence $(K)$ gives $\nt y \lor y \in F$, contradicting primeness of $F$.
+\begin{itemize}
+  \item If $F \subseteq G$, define $h : L_t \to \mathbf{3}$ by $h(u) = t$ if $u \in F$, $h(u) = u$ if $u \in G \setminus F$, and $h(u) = f$ if $u \notin G$. Then $h$ is a Kleene homomorphism with $h(q_t([A])) = t$ and $h(q_t([B])) \in \{f, u\}$, so $h(q_t([A])) \not\le h(q_t([B]))$.
+  \item If $G \subseteq F$, define $h : L_t \to \mathbf{3}$ by $h(u) = t$ if $u \in G$, $h(u) = u$ if $u \in F \setminus G$, and $h(u) = f$ if $u \notin F$. Then $h$ is a Kleene homomorphism with $h(q_t([A])) \in \{u, t\}$ and $h(q_t([B])) = f$, so again $h(q_t([A])) \not\le h(q_t([B]))$.
+\end{itemize}
+Setting $v(p) = \langle h(q_t([p])), f \rangle \in \Nine$ refutes $A \entNine B$. The $L_1$ case is symmetric. Equivalence with $\models_{\Fthree}$ follows by classifying the three $i$-conjugate pairs on $\Fthree$: $(\emptyset, X_3)$, $(\{a\}, \{b\})$, and $(X_3, \emptyset)$.
+\end{proof}
+
+\begin{theorem}[Strict Hierarchy and Independence]\label{thm:hierarchy}
+The four calculi satisfy
+\[
+  \NDst \subsetneq \NDst+(D) \subsetneq \NDst+(D)+(K) \subsetneq \NDst+(D)+(E),
+\]
+and $(D)$ is not derivable in $\NDst+(E)$.
+\end{theorem}
+
+\begin{proof}
+Monotonicity of derivability gives all three inclusions. For strictness and independence:
+\begin{enumerate}
+  \item \emph{$(D) \notin \NDst+(E)$ (and hence $(D) \notin \NDst$):} Consider the six-element benzene ortholattice $\Osix = \{0, a, b, a', b', 1\}$ with $0 < a < b' < 1$, $0 < b < a' < 1$, and orthocomplementation $0 \leftrightarrow 1$, $a \leftrightarrow a'$, $b \leftrightarrow b'$. Then $\Osix$ is an involutive lattice satisfying $\neg x \land x = 0 \le y$, so $\NDst+(E)$ is sound in $\Osix$ under $\mathrm{eval}_t$. Yet for $v(p) = b'$, $v(q) = b$, $v(r) = a$, we have $v(p \land (q \lor r)) = b' \land 1 = b'$ whereas $v((p \land q) \lor (p \land r)) = 0 \lor a = a < b'$.
+  \item \emph{$(K) \notin \NDst+(D)$:} In the four-element De~Morgan diamond $\DMfour = \{0, a, b, 1\}$ with $\neg 0 = 1$, $\neg 1 = 0$, $\neg a = a$, $\neg b = b$, distributivity $(D)$ holds, so $\NDst+(D)$ is sound in $\DMfour$ under $\mathrm{eval}_t$. Yet for $v(p) = a$, $v(q) = b$, we have $v(\nt p \land \no p) = a \not\le b = v(\nt q \lor \no q)$.
+  \item \emph{$(E) \notin \NDst+(D)+(K)$:} In $\Nine$, setting $v(p) = (u, u)$ and $v(q) = (f, f)$ gives $v(\nt p \land \no p) = (u, u) \not\le (f, f) = v(q)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Weakened Conjugacy, Transparency, and Strict Separation}
+
+In Grigoriev's full relational semantics, $i$-conjugacy ($r_i(Y) = Z$ and $\ell_i(Z) = Y$) forces $P_t^A \subseteq P_t^B \iff P_f^B \subseteq P_f^A$ and $P_1^A \subseteq P_1^B \iff P_0^B \subseteq P_0^A$ by antitonicity of $r_i$ and $\ell_i$. Thus forward truth-preservation and backward falsity-preservation collapse into a single entailment within each component.
+
+To separate them while keeping $\NDst$-frames (Definition~18) and the satisfaction clauses (Definition~22) verbatim unchanged—which guarantees semi-negation transparency $P_t^{\no A} = P_t^A$, $P_f^{\no A} = P_f^A$, $P_1^{\nt A} = P_1^A$, $P_0^{\nt A} = P_0^A$ by definition—we weaken Definition~16 in two natural ways. Recall that $Y \subseteq X$ is \emph{$\ell_i$-stable} if $\ell_i(r_i(Y)) = Y$, \emph{$r_i$-stable} if $r_i(\ell_i(Y)) = Y$, and \emph{$\lhd_i$-increasing} if $x \in Y \land x \lhd_i y \Rightarrow y \in Y$.
+
+\begin{definition}[Weakened Conjugacy Conditions]\label{def:weakconj}
+Let $\mathfrak{F}$ be an $\NDst$-frame, $i \in \{t, 1\}$, and $Y, Z \subseteq X$.
+\begin{enumerate}
+  \item $(Y, Z)$ is \emph{stably $i$-sub-conjugate} if $Y$ is $\ell_i$-stable, $Z$ is $r_i$-stable, and $Y \cap Z = \emptyset$.
+  \item $(Y, Z)$ is \emph{right $i$-conjugate} if $Y$ is $\lhd_i$-increasing and $r_i(Y) = Z$.
+\end{enumerate}
+A \emph{sub-conjugate model} (resp.\ \emph{right-conjugate model}) on $\mathfrak{F}$ is a raw valuation $V$ whose atomic pairs $(V_t(p), V_f(p))$ and $(V_1(p), V_0(p))$ satisfy condition~(1) (resp.~(2)) for $i=t$ and $i=1$.
+\end{definition}
+
+Every full $i$-conjugate pair is both stably $i$-sub-conjugate and right $i$-conjugate. For each model class $\mathcal{C} \in \{\mathrm{sub}, \mathrm{rc}\}$, define the four directional entailments over all $\NDst$-frames and $\mathcal{C}$-models:
+\begin{align*}
+  A \models^{\mathcal{C}, \to t} B &\iff \forall \mathfrak{F}, \mathfrak{M} \in \mathcal{C}(\mathfrak{F}),\, P_t^A \subseteq P_t^B, &
+  A \models^{\mathcal{C}, \leftarrow f} B &\iff \forall \mathfrak{F}, \mathfrak{M} \in \mathcal{C}(\mathfrak{F}),\, P_f^B \subseteq P_f^A, \\
+  A \models^{\mathcal{C}, \to 1} B &\iff \forall \mathfrak{F}, \mathfrak{M} \in \mathcal{C}(\mathfrak{F}),\, P_1^A \subseteq P_1^B, &
+  A \models^{\mathcal{C}, \leftarrow 0} B &\iff \forall \mathfrak{F}, \mathfrak{M} \in \mathcal{C}(\mathfrak{F}),\, P_0^B \subseteq P_0^A.
+\end{align*}
+
+\begin{theorem}[Stable Sub-Conjugacy: Preservation, Transparency, and Strict Incomparability]\label{thm:subconj}
+Under Definition~22:
+\begin{enumerate}
+  \item In every sub-conjugate model $\mathfrak{M}$ on every $\NDst$-frame $\mathfrak{F}$, for every $A \in \Loe$, the pairs $(P_t^A, P_f^A)$ and $(P_1^A, P_0^A)$ remain stably $t$- and $1$-sub-conjugate (in particular disjoint), and semi-negation transparency holds verbatim: $P_t^{\no A} = P_t^A$, $P_f^{\no A} = P_f^A$, $P_1^{\nt A} = P_1^A$, $P_0^{\nt A} = P_0^A$.
+  \item Within each component, forward truth-preservation and backward falsity-preservation are strictly incomparable: for any variable $p$,
+  \begin{align*}
+    p &\models^{\mathrm{sub}, \to t} p \land p \quad\text{and}\quad p \not\models^{\mathrm{sub}, \leftarrow f} p \land p, &
+    p \lor p &\models^{\mathrm{sub}, \leftarrow f} p \quad\text{and}\quad p \lor p \not\models^{\mathrm{sub}, \to t} p, \\
+    p &\models^{\mathrm{sub}, \to 1} p \land p \quad\text{and}\quad p \not\models^{\mathrm{sub}, \leftarrow 0} p \land p, &
+    p \lor p &\models^{\mathrm{sub}, \leftarrow 0} p \quad\text{and}\quad p \lor p \not\models^{\mathrm{sub}, \to 1} p.
+  \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By structural induction on $A$: intersections of $\ell_i$-stable (resp.\ $r_i$-stable) sets are $\ell_i$-stable (resp.\ $r_i$-stable), and for any $r_i$-stable $Z$, $N_i(Z)$ is $\ell_i$-stable because $r_i(N_i(Z)) = N_i(\ell_i(Z))$ and $\ell_i(N_i(W)) = N_i(r_i(W))$. Hence every compound formula actually becomes fully $i$-conjugate in its active component, which implies stable $i$-sub-conjugacy, while the inactive component inherits the induction hypothesis directly.
+
+(2) Forward $p \models^{\mathrm{sub}, \to t} p \land p$ holds because $P_t^{p \land p} = P_t^p \cap P_t^p = P_t^p$, and backward $p \lor p \models^{\mathrm{sub}, \leftarrow f} p$ holds because $P_f^{p \lor p} = P_f^p \cap P_f^p = P_f^p$. To refute both converse directions simultaneously, take the empty valuation $V_t(p) = V_f(p) = V_1(p) = V_0(p) = \emptyset$ on $\Ftwo$: $(\emptyset, \emptyset)$ is stably sub-conjugate on $\Ftwo$ since $\ell_i(r_i(\emptyset)) = \ell_i(X_2) = \emptyset = r_i(\ell_i(\emptyset))$. Yet $P_f^{p \land p} = r_t(\emptyset) = \{c\} \not\subseteq \emptyset = P_f^p$ and $P_t^{p \lor p} = \ell_t(\emptyset) = \{c\} \not\subseteq \emptyset = P_t^p$, and symmetrically for $(P_1, P_0)$.
+\end{proof}
+
+\begin{theorem}[Right Conjugacy: Preservation, Transparency, and Strict Inclusion]\label{thm:rightconj}
+Under Definition~22:
+\begin{enumerate}
+  \item In every right-conjugate model $\mathfrak{M}$ on every $\NDst$-frame $\mathfrak{F}$, for every $A \in \Loe$, $(P_t^A, P_f^A)$ and $(P_1^A, P_0^A)$ remain right $t$- and $1$-conjugate (hence disjoint), and semi-negation transparency holds verbatim.
+  \item Forward preservation implies backward preservation strictly in each component.
+  \[
+    \models^{\mathrm{rc}, \to t} \;\subsetneq\; \models^{\mathrm{rc}, \leftarrow f}
+    \qquad\text{and}\qquad
+    \models^{\mathrm{rc}, \to 1} \;\subsetneq\; \models^{\mathrm{rc}, \leftarrow 0}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By structural induction on $A$: for conjunction, the intersection of $\lhd_i$-increasing sets is $\lhd_i$-increasing and $P_f^{A \land B} = r_t(P_t^{A \land B})$ by definition; for disjunction, since $P_f^A = r_t(P_t^A)$ with $P_t^A$ $\lhd_t$-increasing, Galois closure gives $r_t(\ell_t(P_f^A)) = P_f^A$, so $P_f^A \cap P_f^B$ is $r_t$-stable and $r_t(\ell_t(P_f^A \cap P_f^B)) = P_f^A \cap P_f^B$, while $\ell_t(\cdot)$ is always $\lhd_t$-increasing; for $\nt A$, $P_f^A = r_t(P_t^A)$ is $\blacktriangleleft_t$-increasing, so $N_t(P_f^A)$ is $\lhd_t$-increasing by $x \lhd_t y \iff N_t x \blacktriangleleft_t N_t y$, and $P_f^{\nt A} = r_t(P_t^{\nt A})$ by definition. Disjointness follows from reflexivity of $\blacktriangleleft_i$ and $P_f^A = r_t(P_t^A)$.
+
+(2) Inclusion: if $P_t^A \subseteq P_t^B$, antitonicity of $r_t$ gives $P_f^B = r_t(P_t^B) \subseteq r_t(P_t^A) = P_f^A$ (and symmetrically for $i=1$). For strictness, $p \lor p \models^{\mathrm{rc}, \leftarrow f} p$ holds since $P_f^{p \lor p} = P_f^p$, whereas on $\Fthree$ the pair $Y = \{a, b\}$, $Z = \emptyset$ is right $i$-conjugate ($Y$ is $\lhd_i$-increasing since $\{a,b\}$ is the upper segment starting at $b$ in $c\lhd_i b\lhd_i a$, and $r_i(\{a, b\}) = \emptyset$), yet $c \in \ell_i(\emptyset) = P_i^{p \lor p}$ while $c \notin \{a, b\} = P_i^p$.
+\end{proof}
+
+
+\section{Verification and priority}
+Lean checks both matrix and frame completeness equivalences for single-premise entailment, strictness and independence, preservation, transparency and the separation examples for the two specified valuation classes. The finite extensions appear new for this calculus. Priority for the two valuation conditions remains open. The accompanying archive lists the checked declarations and their assumptions.
+
+\section{Author contributions and use of AI}
+The project record credits Jacob Budnitz with developing the mathematical argument and manuscript with assistance from Google Gemini on the proofs, Lean formalization and drafting. Budnitz directed the revision and priority review. OpenAI Codex compared the primary sources, revised the exposition and verification claims, and replayed the Lean proofs.
+\begin{thebibliography}{9}
+
+\bibitem{Grigoriev2026}
+O.~Grigoriev,
+\emph{Relational Semantics and Completeness for Onto-Epistemic Logic},
+preprint, \texttt{arXiv:2611.18977v1} [math.LO], November 2026.
+
+\bibitem{Kalman1958}
+J.~A.~Kalman,
+\emph{Lattices with involution},
+Transactions of the American Mathematical Society \textbf{87} (1958), no.~2, 485--491.
+\end{thebibliography}
+\end{document}

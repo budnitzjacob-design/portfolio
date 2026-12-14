@@ -1,0 +1,62 @@
+Lean 4.36.0
+8e89d3829a09adbbfcb8b520a9873d3c000aebac27446f06b816ff82ff76f173  manuscripts/chu-mll-fc.pdf
+08a4d5ce0d6ffd2c6f5da4fc9567638fd03e0474e0a2baf3e45961ac0ad6156e  manuscripts/sources/chu-mll-fc.tex
+6b285e9bd572700fef8be31be18d71a3a83de267b949e72c841e20ba2c520b8b  manuscripts/sources/chu-mll-fc-verification.zip
+ChuMllFC.pointwise_joint_cancellation_fails :
+  ∃ B C D u v,
+    ¬ChuMllFC.Chu.RowEq u v ∧
+      ChuMllFC.Chu.RowEq ((ChuMllFC.d1 B C D).fwd u) ((ChuMllFC.d1 B C D).fwd v) ∧
+        ChuMllFC.Chu.RowEq ((ChuMllFC.d2 B C D).fwd u) ((ChuMllFC.d2 B C D).fwd v)
+ChuMllFC.pointed_d1_reflects_row_eq {B C D : ChuMllFC.Chu} (pB : B.Pointed) (pD : D.Pointed) :
+  ChuMllFC.ReflectsRowEq (ChuMllFC.d1 B C D)
+ChuMllFC.one_pointed_d1_reflects_row_eq {B C D : ChuMllFC.Chu} (pB : B.OnePointed) (pD : D.OnePointed) :
+  ChuMllFC.ReflectsRowEq (ChuMllFC.d1 B C D)
+ChuMllFC.pointed_contextual_d1_reflects_row_eq (H : ChuMllFC.Context) (B C D : ChuMllFC.Formula)
+  {env : Nat → ChuMllFC.Chu} (hp : (i : Nat) → (env i).Pointed) :
+  ChuMllFC.ReflectsRowEq
+    (ChuMllFC.Context.map env H
+      (ChuMllFC.d1 (ChuMllFC.Formula.eval env B) (ChuMllFC.Formula.eval env C) (ChuMllFC.Formula.eval env D)))
+ChuMllFC.one_pointed_contextual_d1_reflects_row_eq (H : ChuMllFC.Context) (B C D : ChuMllFC.Formula)
+  {env : Nat → ChuMllFC.Chu} (hp : (i : Nat) → (env i).OnePointed) :
+  ChuMllFC.ReflectsRowEq
+    (ChuMllFC.Context.map env H
+      (ChuMllFC.d1 (ChuMllFC.Formula.eval env B) (ChuMllFC.Formula.eval env C) (ChuMllFC.Formula.eval env D)))
+ChuMllFC.pointed_level_induction_full_completeness
+  (ObsEq : {F : ChuMllFC.Formula} → ChuMllFC.GlobalElem F → ChuMllFC.GlobalElem F → Prop)
+  (hBase :
+    ∀ {F : ChuMllFC.Formula} (η θ : ChuMllFC.GlobalElem F),
+      F.isSemisimple →
+        ObsEq η θ → ∀ (env : Nat → ChuMllFC.Chu) (a : (i : Nat) → (env i).Pointed), ChuMllFC.Chu.RowEq (η env) (θ env))
+  (hStep :
+    ∀ {F F' : ChuMllFC.Formula} (step : ChuMllFC.RedexStep F F') (η θ : ChuMllFC.GlobalElem F),
+      ObsEq η θ → ObsEq (step.postComp η) (step.postComp θ))
+  {F : ChuMllFC.Formula} (η θ : ChuMllFC.GlobalElem F) :
+  ObsEq η θ → ∀ (env : Nat → ChuMllFC.Chu) (a✝ : (i : Nat) → (env i).Pointed), ChuMllFC.Chu.RowEq (η env) (θ env)
+ChuMllFC.one_pointed_level_induction_full_completeness
+  (ObsEq : {F : ChuMllFC.Formula} → ChuMllFC.GlobalElem F → ChuMllFC.GlobalElem F → Prop)
+  (hBase :
+    ∀ {F : ChuMllFC.Formula} (η θ : ChuMllFC.GlobalElem F),
+      F.isSemisimple →
+        ObsEq η θ →
+          ∀ (env : Nat → ChuMllFC.Chu) (a : (i : Nat) → (env i).OnePointed), ChuMllFC.Chu.RowEq (η env) (θ env))
+  (hStep :
+    ∀ {F F' : ChuMllFC.Formula} (step : ChuMllFC.RedexStep F F') (η θ : ChuMllFC.GlobalElem F),
+      ObsEq η θ → ObsEq (step.postComp η) (step.postComp θ))
+  {F : ChuMllFC.Formula} (η θ : ChuMllFC.GlobalElem F) :
+  ObsEq η θ → ∀ (env : Nat → ChuMllFC.Chu) (a✝ : (i : Nat) → (env i).OnePointed), ChuMllFC.Chu.RowEq (η env) (θ env)
+ChuMllFC.top_tensor_reduction {G H : ChuMllFC.Formula} (η θ : ChuMllFC.GlobalElem (G.tensor H)) :
+  (ChuMllFC.IsLogical η ↔ (ChuMllFC.IsLogical fun env => (η env).fst) ∧ ChuMllFC.IsLogical fun env => (η env).snd) ∧
+    ∀ (env : Nat → ChuMllFC.Chu),
+      ChuMllFC.Chu.RowEq (η env).fst (θ env).fst →
+        ChuMllFC.Chu.RowEq (η env).snd (θ env).snd → ChuMllFC.Chu.RowEq (η env) (θ env)
+ChuMllFC.add_zero_state_lifting_fails :
+  ∃ B C D s, ¬∃ s₀, ∀ (d : D.Pt), s₀.toA (some d) = (some (s.toA d).fst, some (s.toA d).snd)
+'ChuMllFC.pointwise_joint_cancellation_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChuMllFC.pointed_d1_reflects_row_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChuMllFC.one_pointed_d1_reflects_row_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChuMllFC.pointed_contextual_d1_reflects_row_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChuMllFC.one_pointed_contextual_d1_reflects_row_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChuMllFC.pointed_level_induction_full_completeness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChuMllFC.one_pointed_level_induction_full_completeness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChuMllFC.top_tensor_reduction' does not depend on any axioms
+'ChuMllFC.add_zero_state_lifting_fails' depends on axioms: [propext, Quot.sound]

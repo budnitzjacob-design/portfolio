@@ -1,0 +1,315 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,graphicx,array,float,xcolor}
+\usepackage[draft,hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+
+\newcommand{\parr}{\mathbin{\rotatebox[origin=c]{180}{$\&$}}}
+\newcommand{\Chu}{\mathrm{Chu}}
+\newcommand{\Chupt}{\mathrm{Chu}_{\mathrm{pt}}}
+\newcommand{\Chuone}{\mathrm{Chu}_{1\text{-}\mathrm{pt}}}
+\newcommand{\Coh}{\mathrm{Coh}}
+\newcommand{\LS}{\mathrm{LS}}
+\newcommand{\MLL}{\mathrm{MLL}}
+\newcommand{\llbracket}{[\![}
+\newcommand{\rrbracket}{]\!]}
+\title[Cancellation in pointed Chu spaces]{\LARGE\bfseries Cancellation in pointed Chu spaces}
+\author{Jacob Budnitz}
+\date{December 14, 2026}
+\begin{document}\emergencystretch=3em
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}\emergencystretch=3em: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+A Chu space is a binary matrix. We ask when linear distributivity can erase a difference between two rows. Both distributivity maps can erase the same difference on individual points. In contrast, a single map reflects row equality in every positive context when the input matrices all have a zero row and column, or all have a one row and column. This yields agreement with the extracted proof on those tuples. Unrestricted cancellation for logical elements remains open.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace*{-31pt}
+
+\section{Introduction}
+
+In~\cite{DHPP2026} (revisiting and correcting the 1999 conference announcement~\cite{DHPP1999}), Devarajan, Hughes, Plotkin, and Pratt prove \emph{observational full completeness} (Theorem~10.9) for unit-free Multiplicative Linear Logic without mix ($\MLL$) in the $*$-autonomous category $\Chu = \Chu(\mathrm{Set}, 2)$ of Chu spaces over $2 = \{0,1\}$. Specifically, every logical element $\eta : \mathbf{1} \to F$ (a global family of points $\eta_{\boldsymbol{\mathcal{A}}} \in F(\boldsymbol{\mathcal{A}})^+$ preserving all Chu relations) determines a unique cut-free proof net $\pi_\eta$ of $F$ such that $\eta \equiv_{\Coh} \llbracket \pi_\eta \rrbracket^{\Chu}$, where $\equiv_{\Coh}$ denotes agreement on the coherence-space subcategory $\LS(\Coh)^n$. For semisimple formulas---those with no $\parr$ occurring beneath a $\otimes$---they further prove full completeness \emph{without} the observational quotient (Theorem~9.25 and Corollary~9.26): observational equality $\eta \equiv_{\Coh} \theta$ already implies row equality (standing separability) $\eta_{\boldsymbol{\mathcal{A}}} \sim \theta_{\boldsymbol{\mathcal{A}}}$ in $F(\boldsymbol{\mathcal{A}})$ for every Chu tuple $\boldsymbol{\mathcal{A}} \in \Chu^n$.
+
+Section~10 of~\cite{DHPP2026} isolates the remaining gap as Open Problem~10.10: whether $\eta \equiv_{\Coh} \theta$ implies $\eta_{\boldsymbol{\mathcal{A}}} \sim \theta_{\boldsymbol{\mathcal{A}}}$ at arbitrary non-semisimple formulas $F$ for all $\boldsymbol{\mathcal{A}} \in \Chu^n$. Proposition~10.11 of~\cite{DHPP2026} provides two sufficient routes to an affirmative answer:
+\begin{itemize}
+  \item \emph{State lifting} (Proposition~10.11(ii)): lifting every state $s \in F(\boldsymbol{\mathcal{A}})^-$ along a tuple of Chu relations from some $\boldsymbol{\mathcal{B}} \in \LS(\Coh)^n$;
+  \item \emph{Joint contextual linear-distributivity cancellation} (Proposition~10.11(iii)): showing that the two contextual linear-distributivity maps
+  \[
+    H[d_1] : H[(B \parr C) \otimes D] \longrightarrow H[(B \otimes D) \parr C], \qquad
+    H[d_2] : H[(B \parr C) \otimes D] \longrightarrow H[B \parr (D \otimes C)]
+  \]
+  jointly reflect row equality on logical elements, so that the level induction of Lemma~10.7 transports Corollary~9.26 from semisimple formulas to all $\MLL$ formulas.
+\end{itemize}
+
+We distinguish agreement at two points of one interpretation from agreement of logical families at every interpretation. Only the latter would answer the unrestricted question. Our positive result applies when all inputs have a constant zero row and column, or all have a constant one row and column. The counterexample concerns individual points.
+Let $\Chu = \Chu(\mathrm{Set}, 2)$, let $\Chupt \subset \Chu$ denote the full subcategory of pointed Chu spaces (having a zero point and a zero state), and let $\Chuone \subset \Chu$ denote the full subcategory of $1$-pointed Chu spaces (having a $1$-point and a $1$-state).
+\section{Preliminaries on \texorpdfstring{$\Chu(\mathrm{Set}, 2)$}{Chu(Set, 2)} and Linear Distributivity}
+
+A Chu space $\mathcal{A} = (A^+, A^-, r_{\mathcal{A}})$ over $2 = \{0,1\}$ consists of a set of points $A^+$, a set of states $A^-$, and an evaluation map $r_{\mathcal{A}} : A^+ \times A^- \to \{0,1\}$, written $a \cdot x := r_{\mathcal{A}}(a, x)$. Two points $a_1, a_2 \in A^+$ are \emph{row-equal} (written $a_1 \sim a_2$, the standing separability identification of~\cite{DHPP2026}) if $a_1 \cdot x = a_2 \cdot x$ for all $x \in A^-$. We write $\mathrm{ZeroRow}(a)$ if $a \cdot x = 0$ for all $x \in A^-$, and $\mathrm{OneRow}(a)$ if $a \cdot x = 1$ for all $x \in A^-$.
+
+The $*$-autonomous operations on $\Chu$ are:
+\begin{itemize}
+  \item \emph{Negation:} $\mathcal{A}^\bot = (A^-, A^+, r^\bot)$ with $x \cdot^\bot a = a \cdot x$.
+  \item \emph{Tensor:} $\mathcal{A} \otimes \mathcal{B}$ has points $A^+ \times B^+$ and states consisting of adjoint pairs $s = (s_{\to B}, s_{\to A})$ with $s_{\to B} : A^+ \to B^-$, $s_{\to A} : B^+ \to A^-$, and $b \cdot s_{\to B}(a) = a \cdot s_{\to A}(b)$ for all $a \in A^+, b \in B^+$; evaluation is $(a, b) \cdot s := a \cdot s_{\to A}(b) = b \cdot s_{\to B}(a)$.
+  \item \emph{Par:} $\mathcal{A} \parr \mathcal{B} := (\mathcal{A}^\bot \otimes \mathcal{B}^\bot)^\bot$, whose points are adjoint pairs $p = (p_{\to B}, p_{\to A})$ with $p_{\to B} : A^- \to B^+$, $p_{\to A} : B^- \to A^+$, and $p_{\to A}(y) \cdot x = p_{\to B}(x) \cdot y$, and whose states are pairs $(x, y) \in A^- \times B^-$ with $p \cdot (x, y) = p_{\to A}(y) \cdot x = p_{\to B}(x) \cdot y$.
+\end{itemize}
+A Chu morphism $f = (f^+, f^-) : \mathcal{A} \to \mathcal{B}$ satisfies $f^+(a) \cdot y = a \cdot f^-(y)$ for all $a \in A^+, y \in B^-$. We say that $f$ \emph{reflects row equality} if $f^+(a_1) \sim f^+(a_2) \implies a_1 \sim a_2$ for all $a_1, a_2 \in A^+$.
+
+For any three Chu spaces $B, C, D$, the two linear-distributivity morphisms
+\[
+  d_1 : (B \parr C) \otimes D \longrightarrow (B \otimes D) \parr C, \qquad
+  d_2 : (B \parr C) \otimes D \longrightarrow B \parr (D \otimes C)
+\]
+act on points $(p, d) \in (B \parr C)^+ \times D^+$ by
+\begin{align*}
+  d_1^+(p, d) &= \bigl(t \mapsto p_{\to C}(t_{\to B}(d)),\; y \mapsto (p_{\to B}(y), d)\bigr), \\
+  d_2^+(p, d) &= \bigl(x \mapsto (d, p_{\to C}(x)),\; t \mapsto p_{\to B}(t_{\to C}(d))\bigr),
+\end{align*}
+with adjoints
+\[d_1^-(t, y) = (p \mapsto t_{\to D}(p_{\to B}(y)),\; d \mapsto (t_{\to B}(d), y)),\]
+\[d_2^-(x, t) = (p \mapsto t_{\to D}(p_{\to C}(x)),\; d \mapsto (x, t_{\to C}(d))).\]
+
+\begin{lemma}[Tensor and par]\label{lem:basic}
+\begin{enumerate}
+  \item For arbitrary $\mathcal{A}, \mathcal{B} \in \Chu$, if $a_1 \sim a_2$ in $\mathcal{A}$ and $b_1 \sim b_2$ in $\mathcal{B}$, then $(a_1, b_1) \sim (a_2, b_2)$ in $\mathcal{A} \otimes \mathcal{B}$.
+  \item For arbitrary $\mathcal{X}, \mathcal{Y}, \mathcal{E} \in \Chu$ and any morphism $f : \mathcal{X} \to \mathcal{Y}$ that reflects row equality, both $f \parr \mathrm{id}_{\mathcal{E}}$ and $\mathrm{id}_{\mathcal{E}} \parr f$ reflect row equality.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), given any state $s$ of $\mathcal{A} \otimes \mathcal{B}$,
+\[
+  (a_1, b_1) \cdot s = a_1 \cdot s_{\to A}(b_1) = a_2 \cdot s_{\to A}(b_1) = b_1 \cdot s_{\to B}(a_2) = b_2 \cdot s_{\to B}(a_2) = a_2 \cdot s_{\to A}(b_2) = (a_2, b_2) \cdot s.
+\]
+For (2), if $(f \parr \mathrm{id}_{\mathcal{E}})^+(p_1) \sim (f \parr \mathrm{id}_{\mathcal{E}})^+(p_2)$, then for every $z \in E^-$ and $y \in Y^-$ we have $f^+(p_{1,\to X}(z)) \cdot y = f^+(p_{2,\to X}(z)) \cdot y$. Hence $f^+(p_{1,\to X}(z)) \sim f^+(p_{2,\to X}(z))$, so $p_{1,\to X}(z) \sim p_{2,\to X}(z)$ by reflection of $f$, giving $p_1 \cdot (x, z) = p_{1,\to X}(z) \cdot x = p_{2,\to X}(z) \cdot x = p_2 \cdot (x, z)$ for all $(x, z)$. The right-hand case $\mathrm{id}_{\mathcal{E}} \parr f$ is symmetric.
+\end{proof}
+
+\section{Failure of Pointwise Joint Cancellation}
+
+We first show that, unlike Example~10.12 of~\cite{DHPP2026} where $d_1$ still separated the two points collapsed by $d_2$, \emph{both} $d_1$ and $d_2$ can fail simultaneously on the same pair of row-distinct points.
+
+\begin{theorem}[Failure of Pointwise Joint Cancellation]\label{thm:ce}
+Define finite Chu spaces $B$ ($3 \times 2$), $C$ ($3 \times 2$), and $D$ ($2 \times 3$) by the binary matrices
+\[
+  B = \begin{pmatrix} 0 & 0 \\ 1 & 1 \\ 1 & 0 \end{pmatrix}, \qquad
+  C = \begin{pmatrix} 1 & 0 \\ 0 & 0 \\ 0 & 1 \end{pmatrix}, \qquad
+  D = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \end{pmatrix}.
+\]
+Define two points $u = (p_u, 0)$ and $v = (p_v, 1)$ of $(B \parr C) \otimes D$ by
+\[
+  p_{u,\to C} = (0, 1),\quad p_{u,\to B} = (2, 0), \qquad
+  p_{v,\to C} = (2, 1),\quad p_{v,\to B} = (0, 2).
+\]
+Then $u \not\sim v$ in $(B \parr C) \otimes D$, yet $d_1^+(u) \sim d_1^+(v)$ in $(B \otimes D) \parr C$ and $d_2^+(u) \sim d_2^+(v)$ in $B \parr (D \otimes C)$.
+\end{theorem}
+
+\begin{proof}
+Direct check on $(x, y) \in \{0,1\}^2$ verifies adjointness for $p_u$ and $p_v$.
+
+\emph{Step 1 ($u \not\sim v$).} No point $p \in (B \parr C)^+$ can satisfy both $p \cdot (0,0) = 1$ and $p \cdot (1,1) = 1$: indeed, $B_{a, 1} = 1$ forces $a = 1$, so $p_{\to B}(1) = 1$, whence $C_{p_{\to C}(0), 1} = B_{1, 0} = 1$, forcing $p_{\to C}(0) = 2$, and therefore $p \cdot (0,0) = C_{2,0} = 0$. Consequently, the pair $s_{\to D}(p) := 2$ if $p \cdot (0,0) = 1$, else $0$ if $p \cdot (1,1) = 1$, else $1$, together with $s_{\to BC}(0) = (0,0)$ and $s_{\to BC}(1) = (1,1)$, defines a valid state $s$ of $(B \parr C) \otimes D$. Evaluating gives $u \cdot s = B_{2, 0} = 1 \neq 0 = B_{2, 1} = v \cdot s$, so $u \not\sim v$.
+
+\emph{Step 2 ($d_1^+(u) \sim d_1^+(v)$).} The space $B \otimes D$ has no states at all: any $t \in (B \otimes D)^-$ would satisfy $D_{0, t_{\to D}(1)} = B_{1, t_{\to B}(0)} = 1$ and $D_{1, t_{\to D}(1)} = B_{1, t_{\to B}(1)} = 1$, impossible since no column of $D$ is $(1,1)^{\mathsf{T}}$. Hence $(B \otimes D) \parr C$ has empty state set, and $d_1^+(u) \sim d_1^+(v)$ vacuously.
+
+\emph{Step 3 ($d_2^+(u) \sim d_2^+(v)$).} Let $(x, t)$ be any state of $B \parr (D \otimes C)$. Since no column of $D$ is $(1,1)^{\mathsf{T}}$, no $c \in \{0,1,2\}$ can satisfy $C_{c, t_{\to C}(0)} = 1 = C_{c, t_{\to C}(1)}$. Because columns $0$ and $1$ of $C$ are both non-zero, this forces $t_{\to C}(0) \neq t_{\to C}(1)$. There are only two cases:
+\begin{itemize}
+  \item If $t_{\to C}(0) = 0$ and $t_{\to C}(1) = 1$, then $d_2^+(u) \cdot (x, t) = B_{p_{u,\to B}(0), x} = B_{2, x} = B_{p_{v,\to B}(1), x} = d_2^+(v) \cdot (x, t)$.
+  \item If $t_{\to C}(0) = 1$ and $t_{\to C}(1) = 0$, then $d_2^+(u) \cdot (x, t) = B_{p_{u,\to B}(1), x} = B_{0, x} = 0 = B_{p_{v,\to B}(0), x} = d_2^+(v) \cdot (x, t)$.
+\end{itemize}
+Thus $d_2^+(u) \sim d_2^+(v)$.
+\end{proof}
+
+\section{Universal Pointed and \texorpdfstring{$1$}{1}-Pointed Contextual Cancellation}
+
+Theorem~\ref{thm:ce} exploits the absence of a zero row/column (in $D$ and $B \otimes D$). Once every atomic space is pointed ($\Chupt$) or $1$-pointed ($\Chuone$), the phenomenon disappears completely: even a \emph{single} contextual linear-distributivity map reflects row equality on all points.
+
+\begin{definition}[Pointed and $1$-Pointed Chu Spaces]\label{def:pointed}
+A Chu space $\mathcal{A}$ is \emph{pointed} ($\mathcal{A} \in \Chupt$) if there exist $0_A \in A^+$ and $0_A^- \in A^-$ such that $0_A \cdot x = 0$ for all $x \in A^-$ and $a \cdot 0_A^- = 0$ for all $a \in A^+$. Dually, $\mathcal{A}$ is \emph{$1$-pointed} ($\mathcal{A} \in \Chuone$) if there exist $1_A \in A^+$ and $1_A^- \in A^-$ with $1_A \cdot x = 1$ for all $x \in A^-$ and $a \cdot 1_A^- = 1$ for all $a \in A^+$.
+\end{definition}
+
+Both $\Chupt$ and $\Chuone$ are closed under all $\MLL$ connectives: $\mathcal{A}^\bot$ swaps the distinguished point and state, and $\mathcal{A} \otimes \mathcal{B}$ has zero point $(0_A, 0_B)$ and constant zero state $(a \mapsto 0_B^-, b \mapsto 0_A^-)$ (and dually for $\Chuone$). The key structural tool is the existence of rank-$1$ Boolean product states.
+
+\begin{lemma}[Rank-$1$ Tensor States]\label{lem:rank1}
+\begin{enumerate}
+  \item If $\mathcal{A}, \mathcal{B} \in \Chupt$, then for every $x \in A^-$ and $y \in B^-$, the maps
+  \[
+    s_{\to B}(a) := \begin{cases} y & \text{if } a \cdot x = 1, \\ 0_B^- & \text{if } a \cdot x = 0, \end{cases}
+    \qquad
+    s_{\to A}(b) := \begin{cases} x & \text{if } b \cdot y = 1, \\ 0_A^- & \text{if } b \cdot y = 0 \end{cases}
+  \]
+  form a valid state $s_{x,y}^{\land} \in (\mathcal{A} \otimes \mathcal{B})^-$ satisfying $(a, b) \cdot s_{x,y}^{\land} = (a \cdot x) \land (b \cdot y)$.
+  \item Dually, if $\mathcal{A}, \mathcal{B} \in \Chuone$, then setting $s_{\to B}(a) := 1_B^-$ if $a \cdot x = 1$ else $y$ (and symmetrically $s_{\to A}$) yields a valid state $s_{x,y}^{\lor} \in (\mathcal{A} \otimes \mathcal{B})^-$ satisfying $(a, b) \cdot s_{x,y}^{\lor} = (a \cdot x) \lor (b \cdot y)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[Grid Dichotomy]\label{lem:dichotomy}
+Let $\mathcal{A}, \mathcal{B} \in \Chu$ and $a_1, a_2 \in A^+$, $b_1, b_2 \in B^+$. If $(a_1 \cdot x) \land (b_1 \cdot y) = (a_2 \cdot x) \land (b_2 \cdot y)$ for all $x \in A^-, y \in B^-$, then either
+\begin{itemize}
+  \item $(\mathrm{ZeroRow}(a_1) \lor \mathrm{ZeroRow}(b_1))$ and $(\mathrm{ZeroRow}(a_2) \lor \mathrm{ZeroRow}(b_2))$, or
+  \item $a_1 \sim a_2$ and $b_1 \sim b_2$.
+\end{itemize}
+Dually, if $(a_1 \cdot x) \lor (b_1 \cdot y) = (a_2 \cdot x) \lor (b_2 \cdot y)$ for all $x, y$, then either both pairs have a $\mathrm{OneRow}$ factor or $a_1 \sim a_2$ and $b_1 \sim b_2$.
+\end{lemma}
+
+\begin{proof}
+If there exist $x_0 \in A^-$ with $a_1 \cdot x_0 = 1$ and $y_0 \in B^-$ with $b_1 \cdot y_0 = 1$, then evaluating at $(x_0, y_0)$ forces $a_2 \cdot x_0 = 1$ and $b_2 \cdot y_0 = 1$; fixing $y_0$ yields $a_1 \cdot x = a_2 \cdot x$ for all $x$, and fixing $x_0$ yields $b_1 \cdot y = b_2 \cdot y$ for all $y$. Otherwise $\mathrm{ZeroRow}(a_1) \lor \mathrm{ZeroRow}(b_1)$, so $(a_2 \cdot x) \land (b_2 \cdot y) = 0$ for all $x, y$, forcing $\mathrm{ZeroRow}(a_2) \lor \mathrm{ZeroRow}(b_2)$. The $\lor$-dual is identical.
+\end{proof}
+
+\begin{theorem}[Universal Pointed and $1$-Pointed Contextual Cancellation]\label{thm:ctx}
+Let $H[-]$ be any positive one-hole $\MLL$ context (built from $\otimes$ and $\parr$), let $B, C, D$ be $\MLL$ formulas, and let $\boldsymbol{\mathcal{A}} \in \Chupt^n$ (respectively $\boldsymbol{\mathcal{A}} \in \Chuone^n$). Then the single contextual linear-distributivity map
+\[
+  H[d_1] : H[(B \parr C) \otimes D](\boldsymbol{\mathcal{A}}) \longrightarrow H[(B \otimes D) \parr C](\boldsymbol{\mathcal{A}})
+\]
+reflects row equality on all individual points.
+\end{theorem}
+
+\begin{proof}
+We give the pointed proof; the $1$-pointed proof is identical using $s^{\lor}$ and $\mathrm{OneRow}$.
+
+\emph{Base case ($H[-] = [-]$).} Let $p_1 = (q_1, d_1)$ and $p_2 = (q_2, d_2)$ be points of $(B \parr C) \otimes D$ with $d_1^+(p_1) \sim d_1^+(p_2)$. For any $x \in B^-, y \in C^-, z \in D^-$, evaluating $d_1^+(p_i)$ at the target state $(s_{x,z}^{\land}, y)$ gives
+\[
+  d_1^+(q_i, d_i) \cdot (s_{x,z}^{\land}, y) = (q_{i,\to B}(y), d_i) \cdot s_{x,z}^{\land} = (q_{i,\to B}(y) \cdot x) \land (d_i \cdot z) = (q_i \cdot (x,y)) \land (d_i \cdot z).
+\]
+By Lemma~\ref{lem:dichotomy}, either both pairs have a $\mathrm{ZeroRow}$ factor---in which case both $p_1$ and $p_2$ have zero rows in $(B \parr C) \otimes D$, hence $p_1 \sim p_2$---or $q_1 \sim q_2$ and $d_1 \sim d_2$, in which case $p_1 \sim p_2$ by Lemma~\ref{lem:basic}(1).
+
+\emph{Context induction.} Suppose $f : \mathcal{X} \to \mathcal{Y}$ reflects row equality between pointed spaces $\mathcal{X}, \mathcal{Y} \in \Chupt$, and let $\mathcal{E} \in \Chupt$. Note that $f$ automatically reflects zero rows: if $\mathrm{ZeroRow}(f^+(a))$, then $f^+(a) \sim f^+(0_X)$ (since every Chu morphism preserves zero rows), so $a \sim 0_X$, hence $\mathrm{ZeroRow}(a)$. For $f \otimes \mathrm{id}_{\mathcal{E}}$, if $(f^+(a_1), e_1) \sim (f^+(a_2), e_2)$ in $\mathcal{Y} \otimes \mathcal{E}$, testing on $s_{y, z}^{\land} \in (\mathcal{Y} \otimes \mathcal{E})^-$ gives $(f^+(a_1) \cdot y) \land (e_1 \cdot z) = (f^+(a_2) \cdot y) \land (e_2 \cdot z)$ for all $y \in Y^-, z \in E^-$. Applying Lemma~\ref{lem:dichotomy} and reflection of both row equality and zero rows by $f$ yields $(a_1, e_1) \sim (a_2, e_2)$. The case $\mathrm{id}_{\mathcal{E}} \otimes f$ is symmetric, and the $\parr$-context cases hold unconditionally by Lemma~\ref{lem:basic}(2).
+\end{proof}
+
+\section{From semisimple formulas to arbitrary formulas}
+
+Following Definition~10.1 of~\cite{DHPP2026}, for any unit-free $\MLL$ formula $F$ in negation normal form, let $\mathrm{numLits}(F) \ge 1$ be its number of literal occurrences and let $\nu(F)$ be the number of unordered pairs of literal occurrences whose least common ancestor in the formula tree of $F$ is a $\otimes$-node:
+\[
+  \nu(\ell) = 0, \qquad \nu(A \parr B) = \nu(A) + \nu(B), \qquad \nu(A \otimes B) = \nu(A) + \nu(B) + \mathrm{numLits}(A)\,\mathrm{numLits}(B).
+\]
+A formula $F$ is \emph{semisimple} iff no $\parr$ occurs below any $\otimes$. Taking an innermost $\otimes$-node that dominates a $\parr$ shows that every non-semisimple formula $F$ decomposes \emph{syntactically} (without needing general associativity) as either $H[(B \parr C) \otimes D]$ or $H[D \otimes (B \parr C)]$. In both cases, rewriting to $F' = H[(B \otimes D) \parr C]$ via $H[d_1]$ (precomposed with tensor commutativity in the right-handed case) strictly reduces $\nu(F)$ by $\mathrm{numLits}(C)\,\mathrm{numLits}(D) > 0$, while reflecting row equality on $\Chupt^n$ and $\Chuone^n$ by Theorem~\ref{thm:ctx}.
+
+\begin{theorem}[Reflection by level induction]\label{thm:fc}
+Let $\equiv$ be any family of relations on global elements of $\MLL$ formulas that (i) implies row equality on $\Chupt^n$ (resp.\ $\Chuone^n$) at every semisimple formula, and (ii) is preserved under postcomposition with contextual linear-distributivity steps $H[d_1]$ and $H[d_1 \circ \sigma_{\otimes}]$. Then for \emph{every} $\MLL$ formula $F$ and all $\eta, \theta$ with $\eta \equiv \theta$, we have $\eta_{\boldsymbol{\mathcal{A}}} \sim \theta_{\boldsymbol{\mathcal{A}}}$ for all $\boldsymbol{\mathcal{A}} \in \Chupt^n$ (resp.\ $\Chuone^n$).
+
+In particular, instantiating $\equiv$ by observational equality $\equiv_{\Coh}$ on logical elements (using Corollary~9.26 for~(i) and Theorem~10.9 with Lemma~10.6 of~\cite{DHPP2026} for~(ii)), every logical element $\eta : \mathbf{1} \to F$ satisfies
+\[
+  \eta_{\boldsymbol{\mathcal{A}}} \sim \llbracket \pi_\eta \rrbracket^{\Chu}_{\boldsymbol{\mathcal{A}}}
+  \qquad\text{for every }\MLL\text{ formula }F\text{ and every }\boldsymbol{\mathcal{A}} \in \Chupt^n \cup \Chuone^n.
+\]
+\end{theorem}
+
+\begin{proof}
+Use strong induction on $\nu(F)$. If $F$ is semisimple, (i) applies directly. Otherwise $F$ admits an explicit redex step $r : F \to F'$ with $\nu(F') < \nu(F)$. By (ii), $r \circ \eta \equiv r \circ \theta$; by the induction hypothesis, $r_{\boldsymbol{\mathcal{A}}}^+(\eta_{\boldsymbol{\mathcal{A}}}) \sim r_{\boldsymbol{\mathcal{A}}}^+(\theta_{\boldsymbol{\mathcal{A}}})$; and by Theorem~\ref{thm:ctx} (together with reflection of tensor commutativity), $\eta_{\boldsymbol{\mathcal{A}}} \sim \theta_{\boldsymbol{\mathcal{A}}}$.
+\end{proof}
+
+\section{Top-Level Tensor Reduction and Depth-\texorpdfstring{$2$}{2} Lifting Obstruction}
+
+Two structural results clarify what happens outside $\Chupt^n \cup \Chuone^n$.
+
+\begin{proposition}[Top-Level Tensor Reduction]\label{prop:tensor}
+For any $\MLL$ formula $G \otimes H$, a global element $\eta$ of $G \otimes H$ is logical if and only if both component projections $\pi_1 \circ \eta$ and $\pi_2 \circ \eta$ are logical elements of $G$ and $H$. Moreover, if $\eta, \theta$ agree up to row equality on $G$ and $H$ at an arbitrary Chu tuple $\boldsymbol{\mathcal{A}} \in \Chu^n$, then $\eta_{\boldsymbol{\mathcal{A}}} \sim \theta_{\boldsymbol{\mathcal{A}}}$ in $(G \otimes H)(\boldsymbol{\mathcal{A}})$.
+\end{proposition}
+
+\begin{proof}
+By definition of Chu relations on tensor products, $(G \otimes H)(R)^+$ is the componentwise product of $G(R)^+$ and $H(R)^+$. Row-equality preservation follows immediately from Lemma~\ref{lem:basic}(1).
+\end{proof}
+
+
+A related test is whether adjoining a zero point and a zero state to each matrix always allows a state to be extended while keeping its old coordinates. The following calculation rules out this particular extension procedure. Proposition 10.11(ii) allows other spaces and relations.
+\begin{theorem}[Depth-$2$ State-Lifting Obstruction for $\mathcal{A} \mapsto \mathcal{A}_0$]\label{thm:obs}
+Consider the finite Chu spaces
+\[
+  B = \begin{pmatrix} 1 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix}, \qquad
+  C = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 1 & 1 \end{pmatrix}, \qquad
+  D = \begin{pmatrix} 1 \\ 1 \end{pmatrix},
+\]
+and the state $s \in ((B \parr C) \otimes D)^-$ given by $s_{\to D}(p) = 0$, $s_{\to BC}(0) = (2, 0)$, and $s_{\to BC}(1) = (0, 2)$. Then there is no state $s_0 \in ((B_0 \parr C_0) \otimes D_0)^-$ extending $s$ on the original coordinates (i.e., with $s_{0,\to BC}(0) = (2,0)$ and $s_{0,\to BC}(1) = (0,2)$).
+\end{theorem}
+
+\begin{proof}
+Because column~$2$ of both $B$ and $C$ is $(1,1)^{\mathsf{T}}$, every point $p \in (B \parr C)^+$ evaluates to $1$ on both $(2,0)$ and $(0,2)$, so $s$ is a valid state of $(B \parr C) \otimes D$. In $B_0 \parr C_0$ (denoting the adjoined zero point/state by $\bot$), define the hybrid point $p_0$ by $p_{0,\to C}(2) = 1$, $p_{0,\to C}(x) = \bot$ for $x \neq 2$, and $p_{0,\to B}(y) = 1$ for $y \neq \bot$, $p_{0,\to B}(\bot) = \bot$. Both sides of the adjointness condition equal $1$ iff $x = 2 \land y \neq \bot$, so $p_0 \in (B_0 \parr C_0)^+$. Yet $p_0 \cdot (2, 0) = 1$ while $p_0 \cdot (0, 2) = 0$. Any state $s_0$ extending $s$ would therefore require $z := s_{0,\to D}(p_0) \in D_0^-$ to satisfy $D_{0, z} = 1$ and $D_{1, z} = 0$, which is impossible because every column of $D_0$ has identical entries in rows $0$ and $1$.
+\end{proof}
+
+
+\section{Application to logical elements}
+For the application of level induction, take the relation on global families to require logicality of both families as well as observational agreement. By Theorem 10.9 of \cite{DHPP2026} they then have the same extracted linking. Lemma 10.6 transports that linking along the same rule map for both families, which remain logical. Applying Theorem 10.9 again gives observational agreement of the images. This supplies the preservation hypothesis without imposing any claim about arbitrary nonlogical families.
+\clearpage
+
+\section{Verification and priority}
+Lean checks the finite counterexample, contextual reflection, the induction conditional on its base and preservation hypotheses, the tensor reduction and the specified lifting obstruction. The application to observational equality uses the cited external results. Priority for these restricted results remains open. The accompanying archive lists the checked declarations and their assumptions.
+
+\section{Author contributions and use of AI}
+The project record credits Jacob Budnitz with developing the mathematical argument and manuscript with assistance from Google Gemini on the proofs, Lean formalization and drafting. Budnitz directed the revision and priority review. OpenAI Codex compared the primary sources, revised the exposition and verification claims, and replayed the Lean proofs.
+\begin{thebibliography}{9}
+
+\bibitem{DHPP2026}
+H.~Devarajan, D.~J.~D.~Hughes, G.~Plotkin, and V.~Pratt,
+\emph{Observational Full Completeness for Multiplicative Linear Logic in Chu Spaces},
+preprint, \texttt{arXiv:2612.05047v1} [cs.LO], December 2026.
+
+\bibitem{DHPP1999}
+H.~Devarajan, D.~Hughes, G.~Plotkin, and V.~Pratt,
+\emph{Full completeness of the multiplicative linear logic of Chu spaces},
+in Proc.\ 14th Annual IEEE Symposium on Logic in Computer Science (LICS), IEEE, 1999, pp.~234--243.
+\end{thebibliography}
+\end{document}

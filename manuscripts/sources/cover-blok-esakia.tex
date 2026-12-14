@@ -1,0 +1,356 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,graphicx,array,float,xcolor}
+\usepackage[draft,hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\DL}{\mathcal{DL}}
+\newcommand{\Lbot}{\mathcal{L}_{\bot}}
+\newcommand{\MSfour}{\mathcal{MS}4}
+\newcommand{\MGrz}{\mathcal{M}\mathsf{Grz}}
+\newcommand{\MGrzZero}{\mathcal{M}\mathsf{Grz}_0}
+\newcommand{\Mtriv}{M_{\mathrm{triv}}}
+\newcommand{\Mtop}{M_{\top}}
+\newcommand{\Mbot}{M_{\bot}}
+\newcommand{\ExtL}{\mathsf{Ext}(\LL)}
+\newcommand{\MExt}{\mathsf{MExt}(\MSfour)}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\circop}{\mathord{\bigcirc}}
+\newcommand{\sem}[1]{[\![#1]\!]}
+\title[Modal companions of bounded lattice logic]{\LARGE\bfseries Modal companions of bounded lattice logic}
+\author{Jacob Budnitz}
+\date{December 14, 2026}
+\begin{document}\emergencystretch=3em
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}\emergencystretch=3em: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+The translation of bounded lattice logic into monotone S4 embeds the lattice of axiomatic extensions. We show why the corresponding map back can identify distinct modal extensions. Two companions of the base logic jointly force distributivity. More generally, a companion with a bijection on all extensions above it exists exactly for distributive lattice logic and the inconsistent logic. This settles the principal-interval version of the Blok--Esakia question for this translation.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace*{-31pt}
+
+\section{Which interval can recover the lattice extensions?}
+De Groot and Valliappan \cite[Theorem 15 and Section 6]{deGrootValliappan2026} embed bounded lattice logic into classical monotone S4 and ask for an analogue of the Blok--Esakia theorem \cite{Blok1976,Esakia1979}. We study the version in which one chooses a modal companion and takes all its axiomatic extensions. The map back is fixed by their translation. We do not rule out other translations or restrictions to other classes.
+\begin{theorem}[Main Result]\label{thm:main}
+Let $(\tau, \rho)$ be the companion adjunction between $\ExtL$ and $\MExt$ induced by the de Groot--Valliappan translation $t : \mathbf{L} \to \mathbf{C}$.
+\begin{enumerate}
+  \item \emph{(Generalized GMT \& Galois Insertion)} For every $L \in \ExtL$ and $M \in \MExt$, $\tau(L) \subseteq M \iff L \subseteq \rho(M)$ and $\rho(\tau(L)) = L$.
+  \item \emph{(Failure of Join-Preservation \& No Greatest Companion)} There exist finitely axiomatized logics $M_1, M_2 \in \MExt$ (with $\MGrz \subseteq \MGrzZero \subseteq M_1$) such that
+  \[
+    \rho(M_1) = \rho(M_2) = \rho(\MGrzZero) = \rho(\MGrz) = \LL,
+  \]
+  yet $\DL \subseteq \rho(M_1 \oplus M_2) \supsetneq \LL$. In particular, $\rho$ does not preserve binary joins, $\LL$ has no greatest modal companion in $\MExt$ (nor in $\mathsf{MExt}(\MSfour \oplus \{\neg\circop\bot\})$), and $\MGrz$ is not a greatest modal companion of $\LL$.
+  \item \emph{(Exact Blok--Esakia Dichotomy)} For any $L \in \ExtL$, there exists $G \in \MExt$ with $\rho(G) = L$ such that $\rho|_{\mathsf{MExt}(G)} : \mathsf{MExt}(G) \to \mathsf{Ext}(L)$ is a lattice isomorphism (equivalently, injective and surjective, or even merely injective) if and only if $L \in \{\DL, \Lbot\}$.
+\end{enumerate}
+\end{theorem}
+
+\section{Preliminaries: $\LL$, $\MSfour$, and the Companion Adjunction}
+
+Let $\mathbf{L}$ be the propositional language of bounded lattice logic with countably many variables $p_0, p_1, \dots$ and connectives $\top, \bot, \land, \lor$. A \emph{sequent} is a pair $(\varphi, \psi) \in \mathbf{L}^2$, written $\varphi \vdash \psi$. Bounded lattice logic $\LL$ is generated by reflexivity, transitivity (cut), $\top$-right, $\bot$-left, $\land$-introduction/elimination, $\lor$-introduction/elimination, and uniform substitution. Its algebraic semantics is the variety of bounded lattices $(K, \le, 0, 1, \sqcap, \sqcup)$. The distributive sequent is
+\[
+  \mathrm{dist} := \bigl(p_0 \land (p_1 \lor p_2) \;\vdash\; (p_0 \land p_1) \lor (p_0 \land p_2)\bigr),
+\]
+generating distributive lattice logic $\DL := \LL \oplus \{\mathrm{dist}\}$, while $\Lbot := \LL \oplus \{\top \vdash \bot\}$ is the inconsistent lattice logic. We write $\ExtL$ for the complete lattice of axiomatic extensions of $\LL$ (sets of sequents closed under the lattice rules and uniform substitution).
+
+Let $\mathbf{C}$ be the classical modal language with variables $p_0, p_1, \dots$, classical connectives $\top, \bot, \neg, \land, \lor, \to$, and a unary closure modality $\circop$. Classical monotone $\mathcal{S}4$ ($\MSfour$) is the least set of $\mathbf{C}$-formulas containing all classical tautologies and the axioms
+\[
+  p_0 \to \circop p_0 \quad (\text{inflation}), \qquad \circop\circop p_0 \to \circop p_0 \quad (\text{idempotence}),
+\]
+and closed under modus ponens, uniform substitution, and the monotonicity rule $\varphi \to \psi \;/\; \circop\varphi \to \circop\psi$. We write $\MExt$ for the complete lattice of axiomatic extensions of $\MSfour$ (sets of formulas closed under all $\MSfour$-rules and uniform substitution).
+
+\begin{definition}[$\MSfour$-Algebras and Closed-Element Lattices]
+An \emph{$\MSfour$-algebra} is a pair $A = (B, c)$ where $B = (B, \le, 0, 1, \land, \lor, \neg)$ is a Boolean algebra and $c : B \to B$ is a closure operator ($a \le b \implies c(a) \le c(b)$, $a \le c(a)$, and $c(c(a)) \le c(a)$). Its \emph{closed-element lattice} $\Cl(A)$ has carrier $\{a \in B \mid c(a) = a\}$, order inherited from $B$, bounds $0_{\Cl} = c(0)$ and $1_{\Cl} = 1$, meet $a \sqcap b = a \land b$, and join $a \sqcup b = c(a \lor b)$.
+\end{definition}
+
+Standard Lindenbaum--Tarski constructions (\texttt{lattice\_sound\_complete}, \texttt{ms4\_sound\_complete}) establish strong algebraic completeness: a sequent $s$ is derivable from $\Gamma$ in $\LL$ iff $s$ is valid in every bounded lattice validating $\Gamma$, and a formula $\varphi$ is derivable from $\Sigma$ in $\MSfour$ iff $\varphi$ is valid in every $\MSfour$-algebra validating $\Sigma$.
+
+Following Section~2.3 of~\cite{deGrootValliappan2026}, the translation $t : \mathbf{L} \to \mathbf{C}$ is defined recursively by
+\[
+\begin{aligned}
+  t(p) &= \circop p, & t(\top) &= \top, & t(\bot) &= \circop\bot, \\
+  t(\varphi \land \psi) &= t(\varphi) \land t(\psi), & t(\varphi \lor \psi) &= \circop(t(\varphi) \lor t(\psi)),
+\end{aligned}
+\]
+and lifts to sequents by $t(\varphi \vdash \psi) := t(\varphi) \to t(\psi)$. For any $\MSfour$-algebra $A = (B, c)$, $v : \mathbb{N} \to B$, and $\varphi \in \mathbf{L}$, induction on $\varphi$ shows $\sem{t(\varphi)}^A_v = \sem{\varphi}^{\Cl(A)}_{c \circ v}$ (since $c$ maps $B$ surjectively onto $\Cl(A)$). Consequently:
+
+\begin{lemma}[Semantic Bridge]\label{lem:bridge}
+For every $\MSfour$-algebra $A$ and every lattice sequent $s = (\varphi \vdash \psi)$,
+\[
+  A \models t(s) \iff \Cl(A) \models s.
+\]
+\end{lemma}
+
+The \emph{lattice companion} $\rho : \MExt \to \ExtL$ and \emph{least modal companion} $\tau : \ExtL \to \MExt$ are defined by
+\[
+  \rho(M) := \{s \in \mathbf{L}^2 \mid t(s) \in M\}, \qquad \tau(L) := \MSfour \oplus \{t(s) \mid s \in L\}.
+\]
+Clearly $\rho$ and $\tau$ are order-preserving, and Lemma~\ref{lem:bridge} together with algebraic completeness immediately gives the adjunction $\tau(L) \subseteq M \iff L \subseteq \rho(M)$.
+
+\section{Generalized GMT Embedding and Galois Insertion}
+
+To prove $\rho(\tau(L)) = L$ for every $L \in \ExtL$, it suffices to represent every bounded lattice $K$ as $\Cl(A)$ for some $\MSfour$-algebra $A$. While finite lattices embed into their full powerset closure algebra, an arbitrary (possibly infinite) bounded lattice $K$ need not have arbitrary suprema. We resolve this constructively by restricting to the Boolean subalgebra generated by principal downsets in $K \setminus \{0_K\}$.
+
+\begin{definition}[Positive Downset Closure Algebra $B_K^+$]\label{def:bkplus}
+Let $K$ be any bounded lattice and $X^+ := K \setminus \{0_K\}$. For $a \in K$, set $\downarrow^+ a := \{x \in X^+ \mid x \le a\}$. Let $B_K^+ \subseteq \mathcal{P}(X^+)$ be the Boolean subalgebra generated by $\{\downarrow^+ a \mid a \in K\}$. Every $S \in B_K^+$ is a finite union of basic differences $\downarrow^+ a_i \setminus \bigcup_{j} \downarrow^+ b_{ij}$ (with $\downarrow^+ a_i \subseteq X^+$), so every $S \in B_K^+$ has a least upper bound $\sup_K(S) \in K$ (namely the finite join of those $a_i$ whose basic difference is nonempty, or $0_K$ if $S = \emptyset$); in fact, the stronger property holds that for every $S \in B_K^+$ there exists $m \in K$ such that $S \subseteq \downarrow^+ m$ and every upper bound $u \in K$ of $S$ satisfies $m \le u$. Define $c_K^+(S) := \downarrow^+(\sup_K S)$.
+\end{definition}
+
+\begin{proposition}[Representation and Galois Insertion]\label{prop:galois}
+For every bounded lattice $K$:
+\begin{enumerate}
+  \item $(B_K^+, c_K^+)$ is an $\MSfour$-algebra with $c_K^+(\emptyset) = \emptyset$.
+  \item The map $a \mapsto \downarrow^+ a$ is a bounded-lattice isomorphism $K \xrightarrow{\sim} \Cl(B_K^+, c_K^+)$.
+  \item For every $L \in \ExtL$, $\rho(\tau(L)) = L$; hence $(\tau, \rho)$ is a Galois insertion between $\ExtL$ and $\MExt$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+To check that every $S \in B_K^+$ admits $\sup_K(S) \in K$, note that $B_K^+$ is the set of finite unions of sets of the form $\downarrow^+ a \cap \bigcap_{j=1}^n (X^+ \setminus \downarrow^+ b_j)$. For a single such basic piece $P$, if $P = \emptyset$ then $\sup_K(P) = 0_K$; if $P \ne \emptyset$, then $a \in P$ (since $x \in P$ implies $x \le a$ and $x \not\le b_j$, hence $a \not\le b_j$ and $a \ne 0_K$), so $\sup_K(P) = a$. Taking finite joins in $K$ across the pieces of a finite union gives $\sup_K(S) \in K$ with $S \subseteq \downarrow^+(\sup_K S) \in B_K^+$. Monotonicity, inflation, and idempotence of $c_K^+$ follow directly from the universal property of $\sup_K$, and $c_K^+(\emptyset) = \downarrow^+ 0_K = \emptyset$.
+
+For (2), if $\downarrow^+ a = \downarrow^+ b$ then $a \le b$ (if $a = 0_K$ this is trivial; if $a \ne 0_K$ then $a \in \downarrow^+ a = \downarrow^+ b$) and symmetrically $b \le a$, so $a \mapsto \downarrow^+ a$ is injective. It is surjective onto $\Cl(B_K^+, c_K^+)$ because every closed $S$ satisfies $S = c_K^+(S) = \downarrow^+(\sup_K S)$, and it preserves $0, 1, \sqcap, \sqcup$.
+
+For (3), $L \subseteq \rho(\tau(L))$ holds by definition of $\tau$. Conversely, if $s \notin L$, algebraic completeness of $\LL$ yields a bounded lattice $K \models L$ refuting $s$. By (2) and Lemma~\ref{lem:bridge}, $(B_K^+, c_K^+) \models \tau(L)$ and $(B_K^+, c_K^+) \not\models t(s)$, so $s \notin \rho(\tau(L))$.
+\end{proof}
+
+\section{No Greatest Modal Companion and Failure of Join-Preservation}
+
+The classical Blok--Esakia correspondence motivates testing a Grzegorczyk axiom here. In the monotone setting, the natural closure-operator analogue of $\mathsf{Grz}$ is
+\[
+  \mathsf{Grz}_{\circop} := p_0 \to \circop\bigl(p_0 \land \neg\circop(\neg p_0 \land \circop p_0)\bigr),
+\]
+yielding $\MGrz := \MSfour \oplus \{\mathsf{Grz}_{\circop}\}$ and $\MGrzZero := \MSfour \oplus \{\neg\circop\bot, \mathsf{Grz}_{\circop}\}$. We also introduce three explicit axioms:
+\begin{align*}
+  \mathsf{Z}_1 &:= \circop(\neg p_0 \land \circop p_0) \to (\neg p_0 \land \circop p_0), \\
+  \alpha_1 &:= (\circop\neg\circop p_0 \land \circop\neg\circop p_1) \to \circop(\neg\circop p_0 \land \neg\circop p_1), \\
+  \gamma_1 &:= (\neg\circop\neg\circop p_0 \land \circop p_1) \to \circop(\neg\circop\neg\circop p_0 \land p_1),
+\end{align*}
+and define two finitely axiomatized extensions of $\MSfour_0 := \MSfour \oplus \{\neg\circop\bot\}$:
+\[
+  M_1 := \MSfour \oplus \{\neg\circop\bot, \mathsf{Z}_1\}, \qquad M_2 := \MSfour \oplus \{\neg\circop\bot, \alpha_1, \gamma_1\}.
+\]
+Notice that $\mathsf{Z}_1$ implies $\mathsf{Grz}_{\circop}$ in $\MSfour$: if $c(\neg x \land c(x)) = \neg x \land c(x)$, then $x \le x \land \neg(\neg x \land c(x)) = x \land \neg c(\neg x \land c(x)) \le c(x \land \neg c(\neg x \land c(x)))$. Hence $\MGrz \subseteq \MGrzZero \subseteq M_1$.
+
+\begin{lemma}[$M_2$ is a Modal Companion of $\LL$]\label{lem:m2}
+For every bounded lattice $K$, $(B_K^+, c_K^+) \models M_2$. Consequently, $\rho(M_2) = \LL$.
+\end{lemma}
+
+\begin{proof}
+We already have $c_K^+(\emptyset) = \emptyset$, so $(B_K^+, c_K^+) \models \neg\circop\bot$. Let $A = (B_K^+, c_K^+)$. For any $x \in B_K^+$, $c(x) = \downarrow^+ a$ for $a = \sup_K x$, so $\neg c(x) = X^+ \setminus \downarrow^+ a$. Observe that for any $a \in K$:
+\[
+  c(X^+ \setminus \downarrow^+ a) = \begin{cases} \emptyset & \text{if } a = 1_K, \\ X^+ & \text{if } a < 1_K, \end{cases}
+\]
+because if $a < 1_K$ then $1_K \in X^+ \setminus \downarrow^+ a$, forcing $\sup_K(X^+ \setminus \downarrow^+ a) = 1_K$.
+\begin{itemize}
+  \item \emph{Validity of $\alpha_1$:} Let $c(x) = \downarrow^+ a$ and $c(y) = \downarrow^+ b$. If $a = 1_K$ or $b = 1_K$, then $c(\neg c(x)) \land c(\neg c(y)) = \emptyset$. If $a < 1_K$ and $b < 1_K$, then $1_K \in (X^+ \setminus \downarrow^+ a) \cap (X^+ \setminus \downarrow^+ b)$, so $c(\neg c(x) \land \neg c(y)) = X^+$.
+  \item \emph{Validity of $\gamma_1$:} By the same dichotomy, $\neg c(\neg c(x))$ is $X^+$ when $c(x) = X^+$ and $\emptyset$ otherwise; in both cases $\neg c(\neg c(x)) \land c(y) \le c(\neg c(\neg c(x)) \land y)$.
+\end{itemize}
+Thus $(B_K^+, c_K^+) \models M_2$ for all bounded lattices $K$. By Proposition~\ref{prop:galois}(2) and Lemma~\ref{lem:bridge}, every sequent in $\rho(M_2)$ holds in all bounded lattices, so $\rho(M_2) = \LL$.
+\end{proof}
+
+\begin{lemma}[$M_1$, $\MGrzZero$, and $\MGrz$ are Modal Companions of $\LL$]\label{lem:m1}
+$\rho(M_1) = \rho(\MGrzZero) = \rho(\MGrz) = \LL$.
+\end{lemma}
+
+\begin{proof}
+Since $\MGrz \subseteq \MGrzZero \subseteq M_1$, it suffices to show $\rho(M_1) \subseteq \LL$. For any bounded lattice $K$, let $B_K \subseteq \mathcal{P}(K)$ be the Boolean subalgebra generated by $\{\downarrow a \mid a \in K\}$ (now including $0_K \in K$), and define a closure operator $c_K^{\mathrm{grz}}$ on $B_K$ by
+\[
+  c_K^{\mathrm{grz}}(S) := \begin{cases} \downarrow(\sup_K S) & \text{if } 0_K \in S, \\ S & \text{if } 0_K \notin S. \end{cases}
+\]
+As in Definition~\ref{def:bkplus}, every $S \in B_K$ has a least upper bound $\sup_K S \in K$, so $c_K^{\mathrm{grz}}$ is a well-defined closure operator on $B_K$ with $c_K^{\mathrm{grz}}(\emptyset) = \emptyset$. Crucially, for \emph{every} $S \in B_K$, $0_K \notin (K \setminus S) \cap c_K^{\mathrm{grz}}(S)$: if $0_K \in S$ then $0_K \notin K \setminus S$, while if $0_K \notin S$ then $c_K^{\mathrm{grz}}(S) = S$ so $(K \setminus S) \cap c_K^{\mathrm{grz}}(S) = \emptyset$. Therefore $c_K^{\mathrm{grz}}(\neg S \land c_K^{\mathrm{grz}}(S)) = \neg S \land c_K^{\mathrm{grz}}(S)$, proving $(B_K, c_K^{\mathrm{grz}}) \models M_1$.
+
+Now note that $a \mapsto \downarrow a$ embeds $K$ into $\Cl(B_K, c_K^{\mathrm{grz}})$ preserving $\top, \land, \lor$ (since $0_K \in \downarrow a$ for all $a \in K$), though $\downarrow 0_K = \{0_K\} \ne \emptyset = 0_{\Cl}$. To handle $\bot$, we apply syntactic $\bot$-elimination in $\LL$: for any $\varphi \in \mathbf{L}$, let $\varepsilon(\varphi) \in \{\mathsf{bot}, \mathsf{pos}(\varphi')\}$ replace every $\bot$ via $\bot \land \psi \equiv \bot$ and $\bot \lor \psi \equiv \psi$. Then every $\varphi \in \mathbf{L}$ is $\LL$-equivalent to either $\bot$ or a $\bot$-free formula $\varphi'$. If $s = (\varphi \vdash \psi) \in \rho(M_1)$:
+\begin{itemize}
+  \item If $\varepsilon(\varphi) = \mathsf{bot}$, then $\varphi \vdash_{\LL} \bot \vdash_{\LL} \psi$, so $s \in \LL$.
+  \item If $\varepsilon(\varphi) = \mathsf{pos}(\varphi')$ and $\varepsilon(\psi) = \mathsf{bot}$, then evaluating $t(s)$ in the $2$-element trivial $\MSfour$-algebra $A_1 = (\mathbf{2}, \mathrm{id}) \models M_1$ at the all-$1$ valuation gives $\sem{t(\varphi')}^{A_1} = 1$ and $\sem{t(\bot)}^{A_1} = 0$, contradicting $s \in \rho(M_1)$.
+  \item If $\varepsilon(\varphi) = \mathsf{pos}(\varphi')$ and $\varepsilon(\psi) = \mathsf{pos}(\psi')$, then for any bounded lattice $K$ and valuation $v : \mathbb{N} \to K$, evaluating $(\varphi' \vdash \psi')$ in $\Cl(B_K, c_K^{\mathrm{grz}})$ at $p \mapsto \downarrow v(p)$ yields $\downarrow \sem{\varphi'}^K_v \subseteq \downarrow \sem{\psi'}^K_v$, hence $\sem{\varphi'}^K_v \le \sem{\psi'}^K_v$. By algebraic completeness, $(\varphi' \vdash \psi') \in \LL$, so $s \in \LL$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Collapse of $M_1 \oplus M_2$ to Distributivity]\label{thm:m1m2}
+In every $\MSfour$-algebra $A = (B, c) \models M_1 \oplus M_2$, every pair of closed elements $a, b \in \Cl(A)$ satisfies $c(a \lor b) = a \lor b$. Consequently, $\Cl(A)$ is distributive, $\DL \subseteq \rho(M_1 \oplus M_2)$, $\rho(M_1 \oplus M_2) \ne \rho(M_1) \oplus \rho(M_2)$, $\LL$ has no greatest modal companion, and $\MGrz$ is not a greatest modal companion of $\LL$.
+\end{theorem}
+
+\begin{proof}
+Let $A = (B, c) \models M_1 \oplus M_2$, and write $\mathrm{int}(x) := \neg c(\neg x)$ for the dual interior operator (so $\mathrm{int}(x) \le x$, and $\neg\mathrm{int}(x) = c(\neg x)$ is closed whenever $c(x) = x$). Let $a, b \in \Cl(A)$ and set $z := c(a \lor b) \in \Cl(A)$. We derive $z \le a \lor b$ in six algebraic steps:
+\begin{enumerate}
+  \item \emph{Interior of $a$ and $b$:} Since $c(a) = a$, $\alpha_1$ and $\gamma_1$ simplify to $c(\neg a) \land c(\neg b) \le c(\neg a \land \neg b) = c(\neg(a \lor b))$ and $\mathrm{int}(x) \land c(y) \le c(\mathrm{int}(x) \land y)$ for all closed $x$ and all $y \in B$.
+  \item \emph{$c(\mathrm{int}(a) \lor \mathrm{int}(b)) \le a \lor b$:} Since $a$ is closed, $p := \neg\mathrm{int}(a) = c(\neg a)$ is closed, so $\neg c(\neg c(p)) = \neg c(\mathrm{int}(a))$. Applying $\gamma_1$ to $p = c(\neg a)$ and $q = \mathrm{int}(a) \lor \mathrm{int}(b)$ gives
+  \[
+    \neg c(\mathrm{int}(a)) \land c(\mathrm{int}(a) \lor \mathrm{int}(b)) \le c\bigl(\neg c(\mathrm{int}(a)) \land (\mathrm{int}(a) \lor \mathrm{int}(b))\bigr) \le c(\mathrm{int}(b)) \le c(b) = b.
+  \]
+  Hence $c(\mathrm{int}(a) \lor \mathrm{int}(b)) \le c(\mathrm{int}(a)) \lor b \le a \lor b$ (using $\mathrm{int}(a) \le a = c(a)$).
+  \item \emph{$\mathrm{int}(z) \land (a \lor b) \le \mathrm{int}(a) \lor \mathrm{int}(b)$:} Applying $\gamma_1$ to $p = z$ (which is closed) and $q = \neg(a \lor b)$ yields
+  \[
+    \mathrm{int}(z) \land c(\neg(a \lor b)) \le c(\mathrm{int}(z) \land \neg(a \lor b)) \le c(\neg(a \lor b) \land z) = \neg(a \lor b) \land z \le \neg(a \lor b),
+  \]
+  where the equality is $\mathsf{Z}_1$ applied to $a \lor b$. Hence $\mathrm{int}(z) \land (a \lor b) \land c(\neg(a \lor b)) = 0$, so
+  \[
+    \mathrm{int}(z) \land (a \lor b) \le \neg c(\neg(a \lor b)) = \neg c(\neg a \land \neg b) \le \neg(c(\neg a) \land c(\neg b)) = \mathrm{int}(a) \lor \mathrm{int}(b),
+  \]
+  using $\alpha_1$ on $a, b$ in the penultimate inequality.
+  \item \emph{$c(\mathrm{int}(z)) \le a \lor b$:} Applying $\gamma_1$ to $p = z$ and $q = a \lor b$ yields
+  \[
+    \mathrm{int}(z) = \mathrm{int}(z) \land z = \mathrm{int}(z) \land c(a \lor b) \le c(\mathrm{int}(z) \land (a \lor b)) \le c(\mathrm{int}(a) \lor \mathrm{int}(b)).
+  \]
+  Applying $c$ to both sides and using idempotence and Step~(2) gives $c(\mathrm{int}(z)) \le a \lor b$.
+  \item \emph{Boundary-element closure from $\mathsf{Z}_1$:} For every $y \in B$ with $y \le z$ and $y \le c(\neg z)$, we have $y \le c(\neg z) \le c(\neg y)$, so $y = \neg(\neg y) \land c(\neg y)$ is closed by $\mathsf{Z}_1$ applied to $\neg y$.
+  \item \emph{$z \le a \lor b$:} Set $w := \neg c(\mathrm{int}(z)) \land (a \lor b)$. Then $w \le a \lor b \le z$ and $w \le \neg c(\mathrm{int}(z)) \le \neg \mathrm{int}(z) = c(\neg z)$, so $c(w) = w$ by Step~(5). Applying $\gamma_1$ to $p = \neg\mathrm{int}(z)$ (which is closed, so $\neg c(\neg c(p)) = \neg c(\mathrm{int}(z))$) and $q = a \lor b$ gives
+  \[
+    \neg c(\mathrm{int}(z)) \land z = \neg c(\mathrm{int}(z)) \land c(a \lor b) \le c(w) = w \le a \lor b.
+  \]
+  Therefore $z \le c(\mathrm{int}(z)) \lor (a \lor b) \le a \lor b$ by Step~(4).
+\end{enumerate}
+Thus $c(a \lor b) = a \lor b$ for all $a, b \in \Cl(A)$. Distributivity of $\Cl(A)$ follows immediately from distributivity of $B$, so $\DL \subseteq \rho(M_1 \oplus M_2)$ by Lemma~\ref{lem:bridge}. Since $\mathrm{dist} \notin \LL$ (witnessed by the $5$-element diamond lattice $M_3$), $\rho(M_1 \oplus M_2) \ne \LL = \rho(M_1) \oplus \rho(M_2)$. If $\LL$ had a greatest modal companion $M$, then $M_1, M_2 \subseteq M$ would force $M_1 \oplus M_2 \subseteq M$ and hence $\mathrm{dist} \in \rho(M) = \LL$, a contradiction.
+\end{proof}
+
+\section{Universal Failure Beyond Distributivity and Exact Dichotomy}
+
+Could a Blok--Esakia isomorphism still hold above some proper extension $G \in \MExt$ with a non-distributive lattice companion $\rho(G)$? We prove that the answer is \emph{never}: injectivity of $\rho|_{\mathsf{MExt}(G)}$ fails for \emph{every} $G \in \MExt$ whose lattice companion $\rho(G)$ is not distributive.
+
+Define two canonical maximal consistent modal logics and the inconsistent modal logic:
+\[
+  \Mtriv := \MSfour \oplus \{\circop p_0 \leftrightarrow p_0\}, \qquad \Mtop := \MSfour \oplus \{\circop\bot\}, \qquad \Mbot := \MSfour \oplus \{\bot\}.
+\]
+The $2$-element trivial algebra $A_1 = (\mathbf{2}, \mathrm{id})$ has $\Cl(A_1) \cong \mathbf{2}$, the $2$-element distributive lattice.
+
+\begin{lemma}[Maximality of $\DL$ and $\Mtriv$]\label{lem:max}
+\begin{enumerate}
+  \item $\DL$ is complete with respect to $\mathbf{2}$ (via syntactic disjunctive normal form) and is the unique maximal consistent logic in $\ExtL$: for every $L \in \ExtL$ with $\DL \subseteq L$, either $L = \DL$ or $L = \Lbot$.
+  \item $\rho(\Mtriv) = \DL$, and $\Mtriv$ is maximal consistent in $\MExt$: for every $M \in \MExt$ with $\Mtriv \subseteq M$, either $M = \Mtriv$ or $M = \Mbot$.
+  \item $\rho(\Mtop) = \rho(\Mbot) = \Lbot$.
+\end{enumerate}
+\end{lemma}
+
+The crux of the universal obstruction is a uniform finite-subalgebra theorem for $\MSfour$-algebras with $c(0) = 0$.
+
+\begin{theorem}[$\le 8$-Element Distributive Subalgebra Theorem]\label{thm:subalg}
+Let $A = (B, c)$ be any $\MSfour$-algebra such that $c(0) = 0$ and $\Cl(A)$ is not distributive. Then $A$ contains an $\MSfour$-subalgebra $S$ of cardinality at most $8$ such that $\Cl(S)$ is distributive yet $S \not\models \circop p_0 \leftrightarrow p_0$.
+\end{theorem}
+
+\begin{proof}
+Because $\Cl(A)$ is not distributive, there exist $x, y \in \Cl(A)$ with $c(x \lor y) \ne x \lor y$; in particular, $\Cl(A)$ is not closed under Boolean complements in $B$, so there exists $a \in \Cl(A)$ such that $b := c(\neg a) \ne \neg a$ (if every closed element had closed complement, then $c(x \lor y) = c(\neg(\neg x \land \neg y)) = \neg(\neg x \land \neg y) = x \lor y$ for all $x, y \in \Cl(A)$). Let $d := c(\neg b) \in \Cl(A)$. Then $\neg a \le b$ implies $\neg b \le a$, hence $d = c(\neg b) \le c(a) = a$; also $\neg d \le b$ and $\neg a \le \neg d$, so $c(\neg d) = b$. We split into two cases on $d \land b$:
+
+\emph{Case 1: $d \land b \ne 0$.} Consider the three pairwise disjoint elements $e_1 := \neg b$, $e_2 := d \land b$, and $e_3 := \neg d$. Since $\neg b \le d$ and $\neg d \le b$, we have $e_1 \lor e_2 = d$, $e_2 \lor e_3 = b$, and $e_1 \lor e_2 \lor e_3 = 1$, so the Boolean subalgebra $S = \langle e_1, e_2, e_3 \rangle_{\mathrm{BA}} \subseteq B$ has at most $8$ elements. Computing $c$ on all $8$ combinations:
+\begin{align*}
+  c(0) &= 0, & c(e_3) &= c(\neg d) = b = e_2 \lor e_3, & c(e_2) &= e_2 \text{ (as } d, b \in \Cl(A)\text{)}, \\
+  c(e_2 \lor e_3) &= c(b) = b, & c(e_1) &= c(\neg b) = d = e_1 \lor e_2, & c(e_1 \lor e_3) &= 1 \text{ (since } d \lor b = 1\text{)}, \\
+  c(e_1 \lor e_2) &= c(d) = d, & c(1) &= 1.
+\end{align*}
+Thus $S$ is an $\MSfour$-subalgebra of $A$. Since $e_2 = d \land b \ne 0$, the closed elements of $S$ are precisely $\{0, e_2, d, b, 1\}$, which are closed under $\lor$ in $B$ (as $d \lor b = 1$); hence $\Cl(S)$ is distributive. Yet $c(e_3) = b \ne e_3$ (otherwise $b \le \neg d$ gives $d \land b = 0$), so $S \not\models \circop p_0 \leftrightarrow p_0$.
+
+\emph{Case 2: $d \land b = 0$.} Then $d \le \neg b \le c(\neg b) = d$, so $c(\neg b) = \neg b$. Consider the three pairwise disjoint elements $u_1 := \neg b$, $u_2 := a \land b$, and $u_3 := \neg a$. Since $\neg b \le a$ and $\neg a \le b$, we have $u_1 \lor u_2 = a$, $u_2 \lor u_3 = b$, and $u_1 \lor u_2 \lor u_3 = 1$. Computing $c$ on the $\le 8$-element Boolean subalgebra $T = \langle u_1, u_2, u_3 \rangle_{\mathrm{BA}}$:
+\begin{align*}
+  c(0) &= 0, & c(u_3) &= c(\neg a) = b = u_2 \lor u_3, & c(u_2) &= u_2 \text{ (as } a, b \in \Cl(A)\text{)}, \\
+  c(u_2 \lor u_3) &= b, & c(u_1) &= c(\neg b) = u_1, & c(u_1 \lor u_3) &= 1 \text{ (since } \neg b \lor b = 1\text{)}, \\
+  c(u_1 \lor u_2) &= a, & c(1) &= 1.
+\end{align*}
+Thus $T$ is an $\MSfour$-subalgebra of $A$. Because $b \ne \neg a$, we have $u_2 = a \land b \ne 0$, so the closed elements of $T$ are $\{0, u_1, u_2, a, b, 1\}$, which are again closed under $\lor$ in $B$; hence $\Cl(T)$ is distributive, while $c(u_3) = b \ne u_3$, so $T \not\models \circop p_0 \leftrightarrow p_0$.
+\end{proof}
+
+\begin{theorem}[Universal Failure and Exact Blok--Esakia Dichotomy]\label{thm:dichotomy}
+\begin{enumerate}
+  \item \emph{(Universal Failure)} For every $G \in \MExt$ with $\rho(G) \notin \{\DL, \Lbot\}$, there exist $M_1, M_2 \in \mathsf{MExt}(G)$ with $M_1 \ne M_2$ and $\rho(M_1) = \rho(M_2)$.
+  \item \emph{(Exact Dichotomy)} For any $L \in \ExtL$, there exists $G \in \MExt$ with $\rho(G) = L$ such that $\rho|_{\mathsf{MExt}(G)} : \mathsf{MExt}(G) \to \mathsf{Ext}(L)$ is an order isomorphism if and only if $L \in \{\DL, \Lbot\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), let $G \in \MExt$ with $\rho(G) \notin \{\DL, \Lbot\}$.
+\begin{itemize}
+  \item \emph{Case A: $\neg\circop\bot \notin G$.} By completeness of $\MSfour$, there exists $A = (B, c) \models G$ with $c(0) \ne 0$. The principal ideal $A{\downarrow}c(0) := ([0, c(0)], c_{\top})$ with constant top closure $c_{\top}(x) = c(0)$ is a non-trivial homomorphic image of $A$ via $x \mapsto x \land c(0)$, hence validates $G \oplus \Mtop$ while refuting $\bot$. Therefore $M_1 := G \oplus \Mtop \subsetneq \Mbot =: M_2$ both extend $G$ and satisfy $\rho(M_1) = \rho(M_2) = \Lbot$ by Lemma~\ref{lem:max}(3).
+  \item \emph{Case B: $\neg\circop\bot \in G$.} By Lemma~\ref{lem:max}(1), $\mathrm{dist} \notin \rho(G)$, so completeness of $\MSfour$ and Lemma~\ref{lem:bridge} yield an $\MSfour$-algebra $A \models G$ with $c(0) = 0$ and non-distributive $\Cl(A)$. Since $A$ is non-trivial with $c(0) = 0$ and $c(1) = 1$, $A_1 = (\mathbf{2}, \mathrm{id})$ embeds into $A$, so $G \subseteq \Mtriv$ by Lemma~\ref{lem:max}(2). By Theorem~\ref{thm:subalg}, $A$ contains a subalgebra $S$ validating $G \oplus \tau(\DL)$ yet refuting $\circop p_0 \leftrightarrow p_0$. Thus $M_1 := G \oplus \tau(\DL) \subsetneq \Mtriv =: M_2$ both extend $G$ and satisfy $\DL = \rho(\tau(\DL)) \subseteq \rho(M_1) \subseteq \rho(\Mtriv) = \DL$, giving $\rho(M_1) = \rho(M_2) = \DL$.
+\end{itemize}
+For (2), necessity is immediate from (1). Conversely, for $L = \DL$, take $G = \Mtriv$: by Lemma~\ref{lem:max}, $\mathsf{MExt}(\Mtriv) = \{\Mtriv, \Mbot\}$ and $\mathsf{Ext}(\DL) = \{\DL, \Lbot\}$, with $\rho(\Mtriv) = \DL$ and $\rho(\Mbot) = \Lbot$. For $L = \Lbot$, take $G = \Mbot$, where both intervals are singletons.
+\end{proof}
+
+
+\section{Verification and priority}
+Lean checks algebraic completeness, the Galois insertion, both companions, failure of join preservation, noninjectivity and the exact principal-interval criterion. The explicit eight-element size bound is explained by the three-piece Boolean construction in the paper. The interval classification appears new for this translation. The accompanying archive lists the checked declarations and their assumptions.
+
+\section{Author contributions and use of AI}
+The project record credits Jacob Budnitz with developing the mathematical argument and manuscript with assistance from Google Gemini on the proofs, Lean formalization and drafting. Budnitz directed the revision and priority review. OpenAI Codex compared the primary sources, revised the exposition and verification claims, and replayed the Lean proofs.
+\begin{thebibliography}{9}
+
+\bibitem{deGrootValliappan2026}
+J.~de Groot and N.~Valliappan,
+\emph{Cover semantics beyond distributivity},
+preprint, \texttt{arXiv:2612.07785v1} [cs.LO], December 2026.
+
+\bibitem{Blok1976}
+W.~J.~Blok,
+\emph{Varieties of Interior Algebras},
+Ph.D.\ thesis, University of Amsterdam, 1976.
+
+\bibitem{Esakia1979}
+L.~Esakia,
+\emph{On the variety of Grzegorczyk algebras},
+Studies in Non-Classical Logics and Set Theory, Nauka, Moscow, 1979, pp.~257--287 (in Russian).
+\end{thebibliography}
+\end{document}

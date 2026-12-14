@@ -1,0 +1,281 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,graphicx,array,float,xcolor}
+\usepackage[draft,hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+
+\newcommand{\UnifInt}{\mathrm{UnifInt}}
+\newcommand{\DCraig}{\mathrm{DCraig}}
+\newcommand{\LBOTH}{L_{\mathrm{BOTH}}}
+\newcommand{\LS}{L_{\mathrm{S}}}
+\newcommand{\Ltoy}{L_{\mathrm{toy}}}
+\newcommand{\KBOTH}{\mathcal{K}_{\mathrm{BOTH}}}
+\newcommand{\KS}{\mathcal{K}_{\mathrm{S}}}
+\newcommand{\Ktoy}{\mathcal{K}_{\mathrm{toy}}}
+\newcommand{\PL}{\mathrm{PL}}
+\title[Interpolation densities without normality]{\LARGE\bfseries Interpolation densities without normality}
+\author{Jacob Budnitz}
+\date{December 14, 2026}
+\begin{document}\emergencystretch=3em
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}\emergencystretch=3em: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+What fraction of depth-one formulas admit uniform interpolation as the retained vocabulary grows? We construct three classical neighborhood logics in which interpolation fails, yet the limiting proportions for uniform and Craig interpolation are respectively $(1,1)$, $(1,0)$ and $(0,0)$. In the middle example almost every formula has a uniform interpolant while almost no inconsistent pair has a Craig interpolant. The counts allow interpolants of arbitrary modal depth.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace*{-31pt}
+
+\section{What is counted}
+Kontchakov, Kuijer and Wolter \cite[Sections 3 and 10]{KKW2026} ask what happens without normality. We use their counting convention. Take disjoint sets $\sigma,\rho,\rho'$ of $n,m,m$ variables respectively. Count formulas of depth at most one over $\sigma\cup\rho$ up to logical equivalence. A uniform interpolant of $\varphi$ is a $\sigma$-formula entailed by it that entails every $\rho$-free consequence, including those involving fresh variables. Write $\UnifInt^1_{n,m}$ for the successful fraction.
+
+For Craig interpolation count ordered inconsistent pairs, using $\rho$ on the left and $\rho'$ on the right in addition to $\sigma$. A separator is a $\sigma$-formula entailed by the left and inconsistent with the right. Write $\DCraig^1_{n,m}$ for the fraction with a separator. Neither definition bounds the depth of the interpolant.
+
+\section{Unpointed Neighborhood Semantics and Normality-Free Lifting}
+
+Modal formulas are generated from propositional variables $\mathsf{Var} = \mathbb{N}$ by $\varphi ::= p \mid \top \mid \neg\varphi \mid \varphi \land \psi \mid \Box\varphi$, with standard abbreviations $\bot, \lor, \to, \leftrightarrow$ and modal depth $\mathrm{md}(\varphi)$. An \emph{unpointed neighborhood frame} $F = (W, N)$ consists of a nonempty set $W$ and a neighborhood function $N : W \to \mathcal{P}(\mathcal{P}(W))$~\cite{Chellas1980,Pacuit2017}. A neighborhood model $M = (F, V)$ adds a valuation $V : \mathbb{N} \to \mathcal{P}(W)$, with satisfaction $M, w \models \Box\varphi \iff \{u \in W \mid M, u \models \varphi\} \in N(w)$. Validity in a frame class $\mathcal{K}$ is quantified over all models on frames in $\mathcal{K}$ and all worlds $w \in W$, and local consequence $\varphi \models_{\mathcal{K}} \psi$ means $M, w \models \varphi \implies M, w \models \psi$ for every $M$ based on $F \in \mathcal{K}$ and every $w \in W$.
+
+Every class $\mathcal{K}$ of unpointed neighborhood frames determines a classical modal logic closed under Modus Ponens, uniform substitution, and congruence $\mathrm{RE}$ (\texttt{classical\_modal\_logic\_rules}). Notice that quantifying over \emph{all} worlds of unpointed frames is essential here: if one restricted validity to a designated root world of pointed frames, congruence $\mathrm{RE}$ could fail unless the class is closed under generated subframes.
+
+For a signature $\tau \subseteq \mathbb{N}$ and truth assignment $\pi : \mathbb{N} \to \{\mathrm{true}, \mathrm{false}\}$, define the pinned model $M^{\downarrow\tau,\pi} = (M.F, V^{\downarrow\tau,\pi})$ by $V^{\downarrow\tau,\pi}(v) = W$ if $v \in \tau$ and $\pi(v)=\mathrm{true}$, $V^{\downarrow\tau,\pi}(v) = \emptyset$ if $v \in \tau$ and $\pi(v)=\mathrm{false}$, and $V^{\downarrow\tau,\pi}(v) = M.V(v)$ otherwise. Let $\varphi^{\downarrow\tau,\pi}$ be the substitution replacing each $v \in \tau$ by $\top$ or $\bot$ according to $\pi(v)$. Similarly, for $v \subseteq \mathbb{N}$, define the variable-flipped model $M^{\sim v}$ and formula $\varphi^{\sim v}$.
+
+\begin{proposition}[Pinning, Flipping, and Lifting Without Normality]\label{prop:lifting}
+Let $\mathcal{K}$ be any class of unpointed neighborhood frames, and let $\sigma, \tau, \rho$ be finite signatures with $\sigma \cap \tau = \emptyset$.
+\begin{enumerate}
+  \item \emph{(Substitution)} For every model $M$, world $w$, and formula $\varphi$:
+  \[
+    M^{\downarrow\tau,\pi}, w \models \varphi \iff M, w \models \varphi^{\downarrow\tau,\pi}, \qquad
+    M^{\sim v}, w \models \varphi \iff M, w \models \varphi^{\sim v}.
+  \]
+  \item \emph{(Normality-Free Uniform Lifting)} Suppose $\varphi$ uses variables in $\sigma \cup \rho$, $\varphi_{\mathrm{lift}} \models_{\mathcal{K}} \varphi$, and every $(M,w)$ on $\mathcal{K}$ satisfying $\varphi$ has $M^{\downarrow\tau,\mathrm{true}}, w \models \varphi_{\mathrm{lift}}$. If $\varphi$ has no uniform $\sigma$-interpolant in $L(\mathcal{K})$ (forgetting $\rho$), then $\varphi_{\mathrm{lift}}$ has no uniform $(\sigma \cup \tau)$-interpolant (forgetting $\rho$).
+  \item \emph{(Normality-Free Craig Lifting)} Suppose $\varphi_i^{\mathrm{lift}} \models_{\mathcal{K}} \varphi_i$ ($i=1,2$), every $(M,w)$ on $\mathcal{K}$ satisfying $\varphi_i$ has $M^{\downarrow\tau,\mathrm{true}}, w \models \varphi_i^{\mathrm{lift}}$, and $\varphi_1 \land \varphi_2 \models_{\mathcal{K}} \bot$. If $(\varphi_1, \varphi_2)$ has no Craig $\sigma$-interpolant in $L(\mathcal{K})$, then $(\varphi_1^{\mathrm{lift}}, \varphi_2^{\mathrm{lift}})$ is inconsistent and has no Craig $(\sigma \cup \tau)$-interpolant.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) is a direct structural induction on $\varphi$ using extensionality of $N(w)$. For Part~(2), if $\theta$ were a uniform $(\sigma \cup \tau)$-interpolant of $\varphi_{\mathrm{lift}}$, then $\theta^{\downarrow\tau,\mathrm{true}}$ is a uniform $\sigma$-interpolant of $\varphi$: given any $\rho$-free consequence $\chi$ of $\varphi$, shift the variables of $\chi$ outside $\sigma$ above $\max(\sigma \cup \tau \cup \rho)$ to obtain $\chi'$ disjoint from $\tau \cup \rho$. Since $\varphi_{\mathrm{lift}} \models_{\mathcal{K}} \varphi$, we get $\varphi_{\mathrm{lift}} \models_{\mathcal{K}} \chi'$, hence $\theta \models_{\mathcal{K}} \chi'$, and pinning $\tau$ to $\mathrm{true}$ yields $\theta^{\downarrow\tau,\mathrm{true}} \models_{\mathcal{K}} (\chi')^{\downarrow\tau,\mathrm{true}} = \chi'$, from which undoing the variable shift gives $\theta^{\downarrow\tau,\mathrm{true}} \models_{\mathcal{K}} \chi$. Part~(3) is immediate by pinning any putative Craig interpolant $\theta$ to $\theta^{\downarrow\tau,\mathrm{true}}$.
+\end{proof}
+
+
+These lifting implications require the displayed hypotheses. They do not assert that pinned atoms exhaust an enlarged cell. That is the difficulty in applying the pinning argument of \cite[Lemma 3.11]{KKW2026}. If the cell factorization gives at least $2^n$ failing cells each of size at most $B$, then the two success fractions are bounded respectively by
+\[
+ (1-2^{-B})^{2^n},\qquad (1-2^{-2B})^{2^n}.
+\]
+Indeed a failing cell loses at least one choice among at most $2^B$ subsets or $2^{2B}$ ordered pairs. Both bounds tend to zero.
+\section{Three Non-Normal Classical Modal Logics and Neighborhood Doubling}
+
+We define three classes of unpointed neighborhood frames. Every frame $F = (W, N)$ in all three classes satisfies the non-normality condition
+\[
+  \forall w \in W,\qquad \emptyset \notin N(w) \quad\text{and}\quad W \notin N(w),
+\]
+so all three logics validate $\neg\Box\top$ and $\neg\Box\bot$ (violating both necessitation and the normality axiom $\Box\top$).
+
+\begin{definition}[The Frame Classes $\KBOTH$, $\KS$, and $\Ktoy$]\label{def:classes}
+\begin{enumerate}
+  \item $\KBOTH = \KBOTH^{(1)} \cup \KBOTH^{(2)}$, where $F = (W, N)$ with $\emptyset, W \notin N(w)$ lies in:
+  \begin{itemize}
+    \item $\KBOTH^{(1)}$ (Type~1) iff $\forall w \in W,\, \forall X \subseteq W,\, \neg(X \in N(w) \land X^c \in N(w))$;
+    \item $\KBOTH^{(2)}$ (Type~2) iff $\forall w \in W,\, \forall X \subseteq W,\, (w \in X \land X \in N(w)) \implies X^c \in N(w)$.
+  \end{itemize}
+  \item $\KS = \KS^{(1)} \cup \KS^{(2)}$, where $F = (W, N)$ with $\emptyset, W \notin N(w)$ lies in:
+  \begin{itemize}
+    \item $\KS^{(1)}$ (Type~1) iff $\forall w \in W,\, \forall X \in N(w),\, w \in X$;
+    \item $\KS^{(2)}$ (Type~2) iff $\forall w \in W,\, \forall X \in N(w),\, w \notin X$.
+  \end{itemize}
+  \item $\Ktoy = \{F_{\mathrm{toy}1}, F_{\mathrm{toy}2}\}$, where both frames have $W = \{0, 1\}$, with $N_1(w) = \{\{w\}\}$ in $F_{\mathrm{toy}1}$ and $N_2(w) = \{\{1 - w\}\}$ in $F_{\mathrm{toy}2}$.
+\end{enumerate}
+Let $\LBOTH = L(\KBOTH)$, $\LS = L(\KS)$, and $\Ltoy = L(\Ktoy)$.
+\end{definition}
+
+Because $\emptyset, W \notin N(w)$ everywhere, every variable-free ($\emptyset$-signature) formula $\theta$ of \emph{arbitrary modal depth} evaluates to the same truth value at every world of every frame in $\KBOTH \cup \KS \cup \Ktoy$.
+
+\begin{proposition}[Failure of UIP and CIP at $d=1, n=0, m=1$]\label{prop:fail}
+Let $\sigma = \emptyset$, $\rho = \{p_0\}$, $\rho' = \{p_1\}$.
+\begin{enumerate}
+  \item In $\LBOTH$, the depth-$1$ formulas $\varphi_{\mathrm{BOTH}} = p_0 \land \Box p_0 \land \neg\Box\neg p_0$ and $\psi_{\mathrm{BOTH}} = \Box p_1 \land \Box\neg p_1$ are inconsistent ($\varphi_{\mathrm{BOTH}} \land \psi_{\mathrm{BOTH}} \models_{\KBOTH} \bot$), yet admit no Craig separator over $\emptyset$, and the left formula has no uniform interpolant over $\emptyset$ at any depth.
+  \item In both $\LS$ and $\Ltoy$, the depth-$1$ formulas $\varphi_{\mathrm{S}} = p_0 \land \Box p_0$ and $\psi_{\mathrm{S}} = \neg p_1 \land \Box p_1$ are inconsistent, yet admit no Craig separator over $\emptyset$, and the left formula has no uniform interpolant over $\emptyset$ at any depth.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In $\LBOTH$, $\varphi_{\mathrm{BOTH}}$ holds only on Type~1 frames and $\psi_{\mathrm{BOTH}}$ holds only on Type~2 frames, so $\varphi_{\mathrm{BOTH}} \land \psi_{\mathrm{BOTH}}$ is unsatisfiable. Yet $\varphi_{\mathrm{BOTH}}$ is satisfied at $0$ in $F_{\mathrm{toy}1} \in \KBOTH^{(1)}$ (with $V(p_0) = \{0\}$), while $\psi_{\mathrm{BOTH}}$ is satisfied at $0$ in the $2$-world Type~2 frame $F_{\mathrm{BOTH}2}$ with $N(w) = \{\{w\}, \{1-w\}\}$. By the variable-free induction, any $\emptyset$-formula $\theta$ entailed by $\varphi_{\mathrm{BOTH}}$ must also hold at $(F_{\mathrm{BOTH}2}, 0)$, contradicting $\theta \models_{\KBOTH} \neg\psi_{\mathrm{BOTH}}$. The argument for $\LS$ and $\Ltoy$ uses $F_{\mathrm{toy}1}$ and $F_{\mathrm{toy}2}$ identically.
+\end{proof}
+
+To compute exact densities $\UnifInt^1_{n,m}$ and $\DCraig^1_{n,m}$ in $\LBOTH$ and $\LS$, we need to know precisely which depth-$1$ formulas over $\sigma_n \cup \rho_m$ admit uniform or Craig interpolants of \emph{arbitrary} modal depth. Fix $n, m \ge 0$, with $\sigma_n = \{0, \dots, n-1\}$ and $\rho_m = \{n, \dots, n+m-1\}$. A \emph{depth-$1$ atom} $a = (c_0, r_0, \mathrm{boxVal})$ specifies the truth assignment $c_0 : \mathrm{Fin}\,n \to \mathbf{2}$ on $\sigma_n$, $r_0 : \mathrm{Fin}\,m \to \mathbf{2}$ on $\rho_m$, and $\mathrm{boxVal} : (\mathbf{2}^n \times \mathbf{2}^m \to \mathbf{2}) \to \mathbf{2}$ assigning truth values to $\Box\gamma$ for all Boolean functions $\gamma$ of $\sigma_n \cup \rho_m$ (with $\mathrm{boxVal}(\bot) = \mathrm{boxVal}(\top) = 0$). Two atoms lie in the same \emph{$\sigma_n$-cell} $C$ iff they agree on $c_0$ and on $\mathrm{boxVal}(\gamma)$ for all $\rho_m$-independent functions $\gamma(c, r) = \beta(c)$.
+
+\begin{theorem}[Arbitrary-Depth Neighborhood Doubling Amalgamation]\label{thm:amalg}
+Let $\mathcal{K} \in \{\KBOTH, \KS\}$, let $(M, w_0)$ be a model on a Type-$i$ frame $F \in \mathcal{K}^{(i)}$ ($i \in \{1,2\}$), let $a$ be a depth-$1$ atom in the same $\sigma_n$-cell as $(M, w_0)$ that satisfies the local Type-$i$ condition, and let $\chi$ be any $\rho_m$-free formula of \emph{arbitrary} modal depth with $M, w_0 \models \chi$. Then there exists a Type-$i$ model $(M^*, w_0^*)$ on $\mathcal{K}^{(i)}$ such that $M^*, w_0^* \models \chi$ and $(M^*, w_0^*)$ realizes $a$.
+\end{theorem}
+
+\begin{proof}
+Form the doubled world space $W^* = (W \times \mathbf{2}^m) \sqcup (\mathbf{2}^n \times \mathbf{2}^m)$ with distinguished point $w_0^* = \mathrm{inl}(w_0, a.r_0)$. On $\mathrm{inl}(w, r)$, copy $M.V$ on all variables outside $\rho_m$ and set $\rho_m$ according to $r$; on $\mathrm{inr}(c, r)$, set $\sigma_n$ to $c$, $\rho_m$ to $r$, and all other variables to $\mathrm{false}$. Call $Y \subseteq W^*$ \emph{$\rho_m$-invariant} if membership in $Y$ ignores the $\mathbf{2}^m$ coordinate on both summands. Define $N^*(z)$ by:
+\begin{itemize}
+  \item $N^*(\mathrm{inr}(c, r)) = \emptyset$;
+  \item for $\rho_m$-invariant $Y$, $Y \in N^*(\mathrm{inl}(w, r)) \iff \{u \in W \mid \mathrm{inl}(u, a.r_0) \in Y\} \in N(w)$;
+  \item for non-$\rho_m$-invariant $Y$, $Y \in N^*(\mathrm{inl}(w, r))$ iff $(w, r) = (w_0, a.r_0)$ and $Y$ is the extension in $M^*$ of some $\gamma$ with $a.\mathrm{boxVal}(\gamma) = 1$.
+\end{itemize}
+By structural induction on $\psi$, every $\rho_m$-free formula $\psi$ has a $\rho_m$-invariant extension in $M^*$ agreeing with $M$ on $\mathrm{inl}(w, r)$ (\texttt{amalg\_preserves\_rho\_free}), so $M^*, w_0^* \models \chi$. Because the $\mathrm{inr}$ summand contains every $(c, r) \in \mathbf{2}^n \times \mathbf{2}^m$, two distinct $\gamma, \gamma'$ have distinct extensions in $M^*$, so $(M^*, w_0^*)$ realizes $a$ (\texttt{amalg\_realizes\_atom}). Finally, since $\rho_m$-invariance is closed under complementation and preserves $\emptyset$ and $W^*$, $F^*$ inherits the Type-$i$ frame condition on $\rho_m$-invariant sets from $F$ and on non-$\rho_m$-invariant sets from $a$ (\texttt{amalgamation\_BOTH}, \texttt{amalgamation\_S}).
+\end{proof}
+
+
+Every locally allowed atom is realized. Take all Boolean assignments as worlds, use the indicated assignment as root and put precisely the designated truth sets into its neighborhood, leaving all other neighborhoods empty. The same construction for a retained cell compatible with both types produces one model on a frame of both types. Each atom has a characteristic conjunction, since only finitely many Boolean functions occur. Thus subsets of realized atoms give precisely the equivalence classes being counted.
+
+In a cell compatible with both types, suppose a nonempty selection is possible only in one type. A fresh copy of an opposite exclusive atom is inconsistent with that selection. No retained formula separates them. Indeed the common model just constructed can be extended separately by the doubling construction to realize either atom while preserving its entire retained theory. The negation of the opposite atom is a consequence free of the original forgotten letters, so this also rules out uniform interpolation. In contrast, if the selection is possible in both types, extend any countermodel to a proposed forgotten-letter-free consequence by a compatible selected atom. Doubling preserves the counterexample. Thus the cell itself is a uniform interpolant there. Two atoms of the same type on disjoint private alphabets can coexist by first realizing one, then applying doubling to realize the other while preserving the first. These arguments also give the pure-cell cases. Disjunction of the successful cell interpolants supplies a global one.
+Theorem~\ref{thm:amalg} characterizes depth-$1$ interpolation inside every $\sigma_n$-cell $C$ of $\LBOTH$ and $\LS$: partition $C$ into the \emph{both-type} core $M_0 = C^{(1)} \cap C^{(2)}$ and the \emph{pure-type} fringes $A_1 = C^{(1)} \setminus C^{(2)}$ and $A_2 = C^{(2)} \setminus C^{(1)}$, so $|C| = |M_0| + |A_1| + |A_2|$. By symmetry, $|A_1| = |A_2|$ in every \emph{mixed} cell (a cell where $M_0, A_1, A_2$ are all possible; non-mixed cells are pure Type~1 or pure Type~2 and always have intra-cell density $1$). Inside a mixed cell $C$:
+\begin{itemize}
+  \item A nonempty subset $S \subseteq C$ (representing $\varphi|_C$) lacks a uniform interpolant iff $S \subseteq A_1$ or $S \subseteq A_2$ (pure-type subsets force the frame type without being definable by any $\rho_m$-free formula, whereas any $S$ hitting $M_0$, or hitting both $A_1$ and $A_2$, is interpolated by the $\sigma_n$-cell formula itself via Theorem~\ref{thm:amalg}). Hence the fraction of depth-$1$ formulas succeeding in cell $C$ is
+  \[
+    \UnifInt_C = \frac{2^{|C|} - 2(2^{|A_1|} - 1)}{2^{|C|}} = 1 - 2(2^{|A_1|} - 1)\,2^{-|C|}.
+  \]
+  \item A pair of subsets $S_1,S_2\subseteq C$ is inconsistent in $\mathcal{K}$ iff $S_1 = \emptyset$, or $S_2 = \emptyset$, or $(S_1 \subseteq A_1 \land S_2 \subseteq A_2)$, or $(S_1 \subseteq A_2 \land S_2 \subseteq A_1)$. The first two cases always have trivial interpolants ($\bot$ or $\top$ on $C$), giving $2^{|C|+1} - 1$ interpolable pairs; the last two cases have NO Craig interpolant by Theorem~\ref{thm:amalg}, giving $2(2^{|A_1|} - 1)^2$ non-interpolable pairs. Hence
+  \[
+    \DCraig_C = \frac{2^{|C|+1} - 1}{\bigl(2^{|C|+1} - 1\bigr) + 2\bigl(2^{|A_1|} - 1\bigr)^2}.
+  \]
+\end{itemize}
+Choices are independent across the $\sigma_n$-partition. Thus $\UnifInt^1_{n,m} = \prod_{C \text{ mixed}} \UnifInt_C$ and $\DCraig^1_{n,m} = \prod_{C \text{ mixed}} \DCraig_C$.
+
+\section{Exact Counts and Two Limit Calculations}
+
+Let $Q(n) = 2^{2^n - 1} - 1$ be the number of complementary pairs $\{\beta, \neg\beta\}$ in $\PL(\sigma_n) \setminus \{\bot, \top\}$, and let $P(n, m) = 2^{2^{n+m} - 1} - 2^{2^n - 1}$ be the number of complementary pairs $\{\gamma, \neg\gamma\}$ in $\PL(\sigma_n \cup \rho_m) \setminus \PL(\sigma_n)$.
+
+\begin{theorem}[Simultaneous Convergence in $\LBOTH$: $(1,1)$ Regime]\label{thm:both}
+In $\LBOTH$, there are $N_{\mathrm{BOTH}}(n) = 2^{n + Q(n)}$ mixed $\sigma_n$-cells (those assigning at most one of $\Box\beta, \Box\neg\beta$ to true, and never setting $\Box\beta = 1, \Box\neg\beta = 0$ when $\beta(c_0)=1$, leaving $2$ valid choices per pair in $Q(n)$). Each mixed cell has
+\[
+  |M_0| = 2^m \cdot 2^{P(n,m)}, \qquad |A_1| = |A_2| = 2^m \bigl(3^{P(n,m)} - 2^{P(n,m)}\bigr), \qquad |C| = |M_0| + 2|A_1|.
+\]
+In particular:
+\begin{enumerate}
+  \item At $(n, m) = (0, 1)$, $Q(0) = 0$, $P(0,1) = 1$, $|M_0| = 4$, $|A_1| = |A_2| = 2$, $|C| = 8$, yielding exact success densities $\UnifInt^1_{0,1}(\LBOTH) = \frac{125}{128} < 1$ and $\DCraig^1_{0,1}(\LBOTH) = \frac{511}{529} < 1$.
+  \item For every fixed $m \ge 1$, $\lim_{n \to \infty} \UnifInt^1_{n,m}(\LBOTH) = 1$ and $\lim_{n \to \infty} \DCraig^1_{n,m}(\LBOTH) = 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For each complementary pair $\{\gamma, \neg\gamma\}$ counted by $P(n,m)$, let $\gamma^+$ be the member true at $(c_0, r_0)$ and $\gamma^-$ its complement. The $4$ truth assignments to $(\Box\gamma^+, \Box\gamma^-)$ classify as: $(0,0)$ and $(0,1)$ satisfy both Type~1 and Type~2 ($2$ choices); $(1,0)$ is pure Type~1; $(1,1)$ is pure Type~2. Multiplying over all $P(n,m)$ pairs and $2^m$ choices of $r_0$ gives $|M_0| = 2^m 2^{P(n,m)}$ and $|A_1| = |A_2| = 2^m(3^{P(n,m)} - 2^{P(n,m)})$.
+
+For asymptotics, Bernoulli's inequality gives $1 - \UnifInt^1_{n,m} \le N_{\mathrm{BOTH}}(n) \cdot 2 \cdot 2^{|A_1| - |C|} = 2^{n + Q(n) + 1 - |M_0| - |A_1|}$ and $1 - \DCraig^1_{n,m} \le N_{\mathrm{BOTH}}(n) \cdot 2 \cdot 2^{2|A_1| - |C|} = 2^{n + Q(n) + 1 - |M_0|}$. For $n,m\ge1$, $P(n,m) \ge 3 \cdot 2^{2^n - 1}$. The core size $|M_0| = 2^m \cdot 2^{P(n,m)}$ is \emph{triply exponential} in $n$, whereas $n + Q(n) = n + 2^{2^n - 1} - 1$ is only doubly exponential. In particular, $2n + Q(n) + 2 \le |M_0|$ for all $n \ge 1, m \ge 1$ (\texttt{M0\_BOTH\_dominates}), so both failure gaps are bounded by $2^{-n} \to 0$.
+\end{proof}
+
+\begin{theorem}[Asymptotic Separation in $\LS$: $(1,0)$ Regime]\label{thm:S}
+In $\LS$, there are $N_{\mathrm{S}}(n) = 2^n$ mixed $\sigma_n$-cells (those with $\Box\beta = 0$ for all $\beta \in \PL(\sigma_n)$). Each mixed cell has
+\[
+  |M_0| = 2^m, \qquad |A_1| = |A_2| = 2^m \bigl(2^{P(n,m)} - 1\bigr), \qquad |C| = 2^m + 2|A_1|.
+\]
+For every fixed $m \ge 1$,
+\[
+  \lim_{n \to \infty} \UnifInt^1_{n,m}(\LS) = 1 \qquad\text{while}\qquad \lim_{n \to \infty} \DCraig^1_{n,m}(\LS) = 0.
+\]
+\end{theorem}
+
+\begin{proof}
+In a mixed cell of $\LS$, Type~1 requires $\Box\gamma^- = 0$ (leaving $2^{P(n,m)}$ choices for $\Box\gamma^+$) and Type~2 requires $\Box\gamma^+ = 0$ (leaving $2^{P(n,m)}$ choices for $\Box\gamma^-$); only the all-zero box assignment lies in $M_0$, giving $|M_0| = 2^m$ and $|A_1| = |A_2| = 2^m(2^{P(n,m)} - 1)$.
+
+For uniform interpolation, the intra-cell failure gap is $2(2^{|A_1|} - 1)/2^{|C|} \le 2 \cdot 2^{-|M_0| - |A_1|}$. Since $|A_1|$ is triply exponential in $n$ while $N_{\mathrm{S}}(n) = 2^n$ is singly exponential, Bernoulli's inequality yields $1 - \UnifInt^1_{n,m}(\LS) \le 2^{n + 1 - |M_0| - |A_1|} \to 0$.
+
+For Craig interpolation, however, the $2|A_1|$ terms \emph{cancel} between numerator and denominator. Since $|C| = 2^m + 2|A_1|$ and $2(2^{|A_1|} - 1)^2 \ge 2^{2|A_1| - 1}$, every single mixed cell satisfies the $n$-uniform upper bound
+\[
+  \DCraig_C \le \frac{2^{2^m + 2}}{2^{2^m + 2} + 1} < 1.
+\]
+Raising this constant strictly below $1$ to the power $N_{\mathrm{S}}(n) = 2^n$ forces $\DCraig^1_{n,m}(\LS) \le \bigl(\frac{2^{2^m+2}}{2^{2^m+2}+1}\bigr)^{2^n} \to 0$.
+\end{proof}
+
+\section{The two-world calculation}
+Set $m=1$ in $\Ltoy$. The retained assignment at the root and the retained box values identify the other world's retained assignment when it differs. In that case the box of the root's retained description distinguishes the two frame types. For a fixed type and pair of retained assignments we can vary the two private values independently. Hence these cells introduce no failures.
+
+When the two retained assignments agree, every retained box is false, and all retained formulas of arbitrary depth agree between the types by induction. There are $2^n$ such cells. Equal private values give two shared atoms, one per constant value. Unequal private values give two exclusive atoms per type, distinguished by the root value and which singleton is a neighborhood. Thus $|C|=6$, $|M_0|=2$, and $|A_1|=|A_2|=2$. Within either type the private valuation can be changed without affecting any other letters. The preceding separation and extension arguments therefore apply. There are $64-6=58$ successful subsets and $127$ successful pairs out of $127+18=145$ inconsistent pairs. Consequently
+\[
+ \UnifInt^1_{n,1}=(29/32)^{2^n},\qquad
+ \DCraig^1_{n,1}=(127/145)^{2^n}.
+\]
+Both tend to zero. The three examples establish possible limits, without classifying all classical modal logics.
+\clearpage
+
+\section{Verification and priority}
+Lean checks substitution, conditional lifting, failures of interpolation, two amalgamation constructions and limits of explicit rational sequences. The identification of those sequences with semantic densities and the two-world enumeration are written proofs. The depth-one separation appears new under the stated counting convention. The accompanying archive lists the checked declarations and their assumptions.
+
+\section{Author contributions and use of AI}
+The project record credits Jacob Budnitz with developing the mathematical argument and manuscript with assistance from Google Gemini on the proofs, Lean formalization and drafting. Budnitz directed the revision and priority review. OpenAI Codex compared the primary sources, revised the exposition and verification claims, and replayed the Lean proofs.
+\begin{thebibliography}{9}
+
+\bibitem{KKW2026}
+R.~Kontchakov, L.~B.~Kuijer, and F.~Wolter,
+\emph{The Density of Interpolants in Modal Logic: First Results},
+preprint, \texttt{arXiv:2611.26091} [cs.LO], November 2026.
+
+\bibitem{Chellas1980}
+B.~F.~Chellas,
+\emph{Modal Logic: An Introduction},
+Cambridge University Press, Cambridge, 1980.
+
+\bibitem{Pacuit2017}
+E.~Pacuit,
+\emph{Neighborhood Semantics for Modal Logic},
+Short Textbooks in Logic, Springer, Cham, 2017.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,49 @@
+Lean 4.36.0
+77a7a9a3f46f1dbc56d5311044f8655e5d3318b6f70e6de74c2c9657b94fbe17  manuscripts/cover-blok-esakia.pdf
+8286988a5f85477b8f7f91363aeb88099a61d7da1659117574e23012c6e46064  manuscripts/sources/cover-blok-esakia.tex
+f008b8c8a07e4e76117c62b3d8d379e293007c114bfd112bce7a1594f444d46b  manuscripts/sources/cover-blok-esakia-verification.zip
+CoverBlokEsakia.lattice_sound_complete (Ax : CoverBlokEsakia.LSeq → Prop) (s : CoverBlokEsakia.LSeq) :
+  CoverBlokEsakia.LProv Ax s ↔
+    ∀ (K : CoverBlokEsakia.BoundedLattice),
+      (∀ (t : CoverBlokEsakia.LSeq), Ax t → CoverBlokEsakia.validL K t) → CoverBlokEsakia.validL K s
+CoverBlokEsakia.ms4_sound_complete (Ax : CoverBlokEsakia.MForm → Prop) (φ : CoverBlokEsakia.MForm) :
+  CoverBlokEsakia.MProv Ax φ ↔
+    ∀ (A : CoverBlokEsakia.MS4Alg),
+      (∀ (ψ : CoverBlokEsakia.MForm), Ax ψ → CoverBlokEsakia.validM A ψ) → CoverBlokEsakia.validM A φ
+CoverBlokEsakia.gmt_galois_insertion (L : CoverBlokEsakia.ExtL) :
+  CoverBlokEsakia.rho (CoverBlokEsakia.tau L) = L ∧
+    ∀ (M : CoverBlokEsakia.MExtMS4), (CoverBlokEsakia.tau L).le M ↔ L.le (CoverBlokEsakia.rho M)
+CoverBlokEsakia.m2_companion : CoverBlokEsakia.rho CoverBlokEsakia.M_2 = CoverBlokEsakia.L_base
+CoverBlokEsakia.m1_companion : CoverBlokEsakia.rho CoverBlokEsakia.M_1 = CoverBlokEsakia.L_base
+CoverBlokEsakia.mgrz_companions :
+  CoverBlokEsakia.rho CoverBlokEsakia.M_Grz0 = CoverBlokEsakia.L_base ∧
+    CoverBlokEsakia.rho CoverBlokEsakia.M_Grz = CoverBlokEsakia.L_base
+CoverBlokEsakia.m1_join_m2_proves_dist :
+  (CoverBlokEsakia.rho (CoverBlokEsakia.M_1.join CoverBlokEsakia.M_2)).mem CoverBlokEsakia.distSeq
+CoverBlokEsakia.rho_not_join_hom_and_no_greatest_companion :
+  CoverBlokEsakia.rho (CoverBlokEsakia.M_1.join CoverBlokEsakia.M_2) ≠
+      (CoverBlokEsakia.rho CoverBlokEsakia.M_1).join (CoverBlokEsakia.rho CoverBlokEsakia.M_2) ∧
+    (¬∃ M,
+          CoverBlokEsakia.rho M = CoverBlokEsakia.L_base ∧
+            ∀ (N : CoverBlokEsakia.MExtMS4), CoverBlokEsakia.rho N = CoverBlokEsakia.L_base → N.le M) ∧
+      ¬∀ (N : CoverBlokEsakia.MExtMS4), CoverBlokEsakia.rho N = CoverBlokEsakia.L_base → N.le CoverBlokEsakia.M_Grz
+CoverBlokEsakia.universal_blok_esakia_failure (G : CoverBlokEsakia.MExtMS4)
+  (hneDL : CoverBlokEsakia.rho G ≠ CoverBlokEsakia.L_DL) (hneBot : CoverBlokEsakia.rho G ≠ CoverBlokEsakia.L_bot) :
+  ∃ M1 M2, G.le M1 ∧ G.le M2 ∧ M1 ≠ M2 ∧ CoverBlokEsakia.rho M1 = CoverBlokEsakia.rho M2
+CoverBlokEsakia.blok_esakia_exact_dichotomy (L : CoverBlokEsakia.ExtL) :
+  (∃ G,
+      CoverBlokEsakia.rho G = L ∧
+        (∀ (M1 M2 : CoverBlokEsakia.MExtMS4),
+            G.le M1 → G.le M2 → CoverBlokEsakia.rho M1 = CoverBlokEsakia.rho M2 → M1 = M2) ∧
+          ∀ (L' : CoverBlokEsakia.ExtL), L.le L' → ∃ M, G.le M ∧ CoverBlokEsakia.rho M = L') ↔
+    L = CoverBlokEsakia.L_DL ∨ L = CoverBlokEsakia.L_bot
+'CoverBlokEsakia.lattice_sound_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoverBlokEsakia.ms4_sound_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoverBlokEsakia.gmt_galois_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoverBlokEsakia.m2_companion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoverBlokEsakia.m1_companion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoverBlokEsakia.mgrz_companions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoverBlokEsakia.m1_join_m2_proves_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoverBlokEsakia.rho_not_join_hom_and_no_greatest_companion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoverBlokEsakia.universal_blok_esakia_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoverBlokEsakia.blok_esakia_exact_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]

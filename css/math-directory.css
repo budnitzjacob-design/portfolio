@@ -107,6 +107,16 @@
 .topic-note > summary:hover, .topic-note[open] > summary { background: #e4edf9; }
 .topic-note small, .topic-note time { color: #405b79; font-size: 12px; }
 .topic-note small { font-weight: bold; margin-right: .55em; }
+.topic-note > summary small { display: inline-block; white-space: nowrap; }
+.topic-note > summary small::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 5px;
+  vertical-align: -3px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2216%22%20height=%2216%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20fill=%22%23998563%22%20d=%22M3%203h13v9l-4%204H3z%22/%3E%3Cpath%20fill=%22%23805419%22%20d=%22M1%201h14v11l-3%203H1z%22/%3E%3Cpath%20fill=%22%23fffec4%22%20d=%22M2%202h12v9l-3%203H2z%22/%3E%3Cpath%20fill=%22%23ffe76a%22%20d=%22M3%204h11v7h-3v3H3z%22/%3E%3Cpath%20fill=%22%23fff39a%22%20d=%22M3%204h10v7h-3v2H3z%22/%3E%3Cpath%20stroke=%22%234667a1%22%20d=%22M4%206.5h8m-8%202h8m-8%202h5%22/%3E%3Cpath%20fill=%22%23ba7518%22%20d=%22M10%2010h4v1h-3v3h-1z%22/%3E%3Cpath%20fill=%22%23fffce6%22%20d=%22M11%2011h3v1h-1v1h-1v1h-1z%22/%3E%3Cpath%20stroke=%22%23374868%22%20stroke-width=%222%22%20d=%22M4%200v4m4-4v4m4-4v4%22/%3E%3Cpath%20stroke=%22%23a4c7ec%22%20d=%22M3.5%201v2m4-2v2m4-2v2%22/%3E%3C/svg%3E") no-repeat center;
+}
 .topic-note > div { padding: 10px 14px 12px; font: 16px/1.5 Georgia, serif; }
 .topic-note p { margin: .65em 0; }
 .topic-note .note-sources { margin: 0; padding-top: 8px; border-top: 1px solid #ccd7e4; }

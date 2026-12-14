@@ -5,6 +5,10 @@ The directory lists every proof title under its subfield; subfields start collap
 badges and Lean status are read from math-proof.html, so that page remains the
 single source of truth; rerun this script whenever it changes.
 
+File each manuscript under its central subject. If no folder fits, add a new
+topic in the research index, even for a single paper. Keep named games in
+their own folders and match the subfield in Selected Results where applicable.
+
     python3 tools/build_math_directory.py path/to/math-proof.html
 
 Writes the subfield and daily directories, or checks both with --check.

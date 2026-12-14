@@ -1,0 +1,179 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Uniform contrastive learning\\on classes closed under finite additions}
+\author{Jacob Budnitz}
+\date{December 13, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+A fixed contrast operator can fail in two ways on a language class closed under finite additions. Adding all neighbors of one word removes its boundary. Independently, if many eligible words occur as neighbors of other eligible words, varying the additions forces a scorer to realize every sign pattern on a common sample. We give a quantitative capacity lower bound, a four-state collision example and a positive construction for finite families of copy languages. We distinguish these results from the structural hypotheses of Sengupta's bounded-fan-out conjecture.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
+\section{One edit can suffice}
+Sengupta~\cite{S} distinguishes the full operator \(R\), used for closure, from the training moves \(T(x)\subseteq R(x)\). For a language \(L\), write \(m^+(x)=|T(x)\cap L|\). Conjecture~25 in Section~8.1 requires, among other conditions, a bound
+\[
+ \mathbb E_p\log(1+m^+(x))\le c
+ <\log 2-\log(1+M_0e^{-2B})
+\]
+for every admissible input law \(p\) on \(L\), with orbit bound \(M_0\) and score bound \(B>0\). Definition~1 permits point masses. Hence even one eligible word with an in-language training move violates the bound. Conversely, when every eligible move leaves the language, the expectation is zero. This meets the displayed condition if \(M_0e^{-2B}<1\).
+
+\begin{proposition}
+On the binary pair domain let \(R\) flip the first bit, the second bit or both, and let \(T\) retain just the single flips. For \(L=\{00,01,11\}\) and \(p=\delta_{00}\), the full closure has four words and the training penalty is \(\log 2\).
+\end{proposition}
+\begin{proof}
+The first step from \(00\) reaches all three other pairs. Further steps preserve length. Of the two training outputs, \(01\) belongs to \(L\) and \(10\) does not. Thus a boundary is visible even though the collision bound fails with \(M_0=3\).
+\end{proof}
+
+\begin{center}
+\begin{tabular}{ccc}
+ & \(00\) & \\
+ \(\swarrow\) & \(\downarrow\) & \(\searrow\)\\
+ \(01\) & \(11\) & \(10\)\\
+ training, inside & closure only & training, outside
+\end{tabular}
+
+{\small Figure 1. The three moves from the observed pair.}
+\end{center}
+
+\section{What the example tests}
+Example~2 of~\cite{S} already gives the collision \(aba\mapsto aaa\) and analyzes its effect on loss. Here the obstruction concerns the uniform threshold itself. One can generate the three pairs by the alternatives \(S\to00\mid01\mid11\), linking the two positions as a single constituent. At \(00\) the alternatives \(00,11\) encode agreement. Changing one end disrupts that agreement, but a different alternative accepts \(01\).
+
+For a reading in which single-end edits of a designated pair count as training, the example gives a counterexample with bounded closure on the target class \(\{L\}\). Extend the moves to arbitrary words by allowing them on every adjacent pair. Each move touches at most two adjacent sites, uses no target information and remains available in either factor of a concatenation. This gives the inclusion of Definition~2. On the target and everything reachable from it the moves coincide with the table above. The closure of any target sample has size at most four.
+
+Two qualifications matter. On unrestricted binary inputs the extension can reach exponentially many words. Also, a convention requiring training moves to violate every possible analysis could exclude \(00\mapsto01\). The example leaves those readings open. The results below concern the actual training sets, however selected.
+
+\section{Finite additions and collisions}
+Fix finite sets \(T(x)\), let \(W=\{x:|T(x)|\le M_0\}\), and allow every finitely supported probability law on \(L\cap W\). If a bound on the full operator is required, impose it separately on each support used below. Boundary support means \(T(x)\setminus L\ne\varnothing\) at every supported word. Faithfulness also requires one scorer ranking each such word strictly above all its outside neighbors.
+
+\begin{theorem}
+Suppose the class contains \(L_0\cup F\) for every finite set \(F\). If \(x\in W\), some target and point mass fail boundary support. If \(T(x)\ne\varnothing\), the same witness has penalty at least \(\log 2\). When \(L_0=\varnothing\) and \(T(x)\subseteq W\), any threshold \(c<\log 2\) can also be exceeded with full support on the finite target, provided \(T(x)\ne\varnothing\).
+\end{theorem}
+\begin{proof}
+Take \(F=\{x\}\cup T(x)\) and put all mass at \(x\). Every move stays inside. For full support blend that point mass with a small positive proportion \(\epsilon\) of the uniform law on \(F\). The penalty is at least \((1-\epsilon)\log 2\), which exceeds \(c\) for sufficiently small \(\epsilon\).
+\end{proof}
+
+Finite languages have fan-out one. A grammar for \(L_0\) admits finite additions by using a fresh start symbol with the old start and finitely many literal alternatives. Thus the theorem applies to all \(k\)-multiple context-free languages for \(k\ge1\), and to the fan-out-two languages containing \(L_0=\{a^nb^nc^n:n\ge1\}\). For the latter base, start with \((ab,c)\), iterate \((u,v)\mapsto(aub,cv)\) and concatenate. Containment alone does not imply minimum fan-out two.
+
+\section{How finite additions force capacity}
+For a law \(p\) let \(D_p\) consist of its support and all training neighbors of that support. Assume that for every admissible target and law, every sample \(s_1,\ldots,s_n\) in \(D_p\) satisfies
+\[
+ \mathbb E_\sigma\sup_{h\in H}\frac1n\sum_{i=1}^n\sigma_i h(s_i)
+ \le \sqrt{\kappa/n},
+\]
+where the signs are independent and fair. A margin \(\gamma>0\) requires one \(h\in H\) scoring the support at least \(\gamma\) and each outside neighbor at most \(-\gamma\). Saturation is the case \(\gamma=B\) for scores in \([-B,B]\).
+
+\begin{theorem}
+Under the finite-addition hypothesis, suppose every admissible target and law admits margin \(\gamma\). For \(N\ge1\), if more than \(N(M_0+2)\) distinct \(x\in W\setminus L_0\) have \(x\in T(y)\) for some \(y\in W\setminus\{x\}\), then \(\kappa\ge N\gamma^2\).
+\end{theorem}
+\begin{proof}
+Build disjoint sets \(X,Y\) of targets and triggers. After \(j\) steps exclude \(X\), \(Y\) and all neighbors of \(X\), at most \(j(M_0+2)\) words. Choose a remaining target \(x\) and a trigger \(y\) as in the hypothesis. Since \(x\) was outside all neighborhoods of \(X\), \(y\notin X\). Add \(x\) to \(X\) and \(y\) to \(Y\). Triggers may repeat.
+
+After \(N\) steps fix the uniform law on \(X\cup Y\) for the reference language \(L_0\cup X\cup Y\). Its domain contains the sample \(X\). For any sign pattern on \(X\), form a new language by adding only \(Y\) and the positive targets to \(L_0\), and sample uniformly on those additions. Every negative target is outside this language and is a neighbor of a trigger still in the support. The margin scorer therefore gives signed average at least \(\gamma\). All these scorers belong to the same class on the reference sample. Taking the supremum and expectation gives \(\gamma\le\sqrt{\kappa/N}\).
+\end{proof}
+
+Thus infinitely many such targets rule out a fixed finite capacity at positive margin. Strict ranking alone supplies no common margin. The argument uses no collision bound.
+
+\section{Two positive cases}
+Let \(E\) consist of eligible words reached by no move from any eligible word, including themselves. For every target contained in \(E\), the same scorer, \(+B\) on \(E\) and \(-B\) elsewhere, saturates all constraints. Every move leaves \(E\). The singleton class has zero expected signed average. Empty neighborhoods still prevent boundary support.
+
+\begin{theorem}
+Fix an alphabet of size \(m\ge2\) and a nonempty list of \(d\) letter maps \(\pi\) on it. For the languages \(L_\pi=\{u\#\pi(u):u\ne\epsilon\}\), with \(\pi\) applied letterwise and a fresh separator, a single training operator gives boundary support, zero collisions and saturation with capacity at most \(dB^2\). Each language has fan-out at most two.
+\end{theorem}
+\begin{proof}
+Generate \((a,\pi(a))\) for each letter, append corresponding letters simultaneously, then join the components with the separator. On a word with one separator and nonempty suffix replace the first suffix letter by any different letter. Elsewhere return no moves. All \(m-1\) alternatives on a target word violate its alignment. For each map use a scorer giving \(+B\) on aligned nonempty pairs and \(-B\) on misaligned pairs.
+
+For each scorer write \(Z_j=\sum_i\sigma_i h_j(s_i)\). The maximum is at most \((\sum_j Z_j^2)^{1/2}\). Cauchy--Schwarz and sign independence give \(\mathbb E\max_j Z_j\le(\sum_j\mathbb E Z_j^2)^{1/2}\le B\sqrt{dn}\). Divide by \(n\).
+\end{proof}
+
+The bound is elementary and depends on family size. The construction concerns one-step training. It makes no claim of recursive composition for the separator rule or of a capacity bound depending only on fan-out.
+
+\section{From finite witnesses to the uniform bound}
+The reference sample in the capacity proof matters because Definition~4 of~\cite{S} allows the domain to depend on the data law. Each labeling uses its own law to obtain a scorer. Only after choosing these scorers do we apply the complexity bound, once, on the reference domain. A separate bound for each target with a different scorer class would not justify this step.
+
+For example, if \(M_0=2\) and nine eligible words outside the base have eligible incoming moves from other words, take \(N=2\). All four sign patterns on two selected words must occur with margin. The bound reads \(\kappa\ge2\gamma^2\), even when the same trigger supplies both words. This tests the scoring requirement independently of whether the selected laws have small collision penalties.
+
+\section{Verification and scope}
+The formal capacity test quantifies over choices of one scorer for each sign vector. For bounded real scores and a nonempty class this agrees with the supremum formulation. For each of the finitely many sign vectors choose a scorer within \(\epsilon\) of its supremum. The average then misses the average supremum by at most \(\epsilon\). Letting \(\epsilon\) decrease to zero gives one direction, and each choice is bounded by its supremum for the other. The formal test squares only nonnegative averages.
+
+
+Lean 4.36.0 checks the finite pair calculation, the general obstructions and the positive constructions using finite support, an abstract ordered field and a monotone penalty. The supplement maps each result to its declarations. The real logarithm, the extension to adjacent pairs and the interpretation of linked sites are written arguments. The contribution appears to be the finite-addition criterion and its quantitative consequence for uniform capacity. Priority remains open.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz directed problem selection, scope and verification standards. Gemini assisted with source review, proofs, Lean development and the initial manuscript. OpenAI Codex checked the source and formal statements, developed and formalized the binary example, replayed the proofs and revised the paper.
+
+\begin{thebibliography}{9}
+\bibitem{S} R. Sengupta, \emph{A Reverse-Gold Theorem: Positive-Data Identification by Substrate-Bounded Contrastive Learners}, \href{https://arxiv.org/abs/2610.28747v2}{arXiv:2610.28747v2} (2026), Definitions 1--8, Proposition 17, Conjecture 25 and Appendix B.
+\end{thebibliography}
+\end{document}

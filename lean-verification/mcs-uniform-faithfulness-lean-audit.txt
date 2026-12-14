@@ -1,0 +1,197 @@
+MCSUniformFaithfulness.not_uniformly_faithful_of_contains_closed_orbit {α K : Type}
+  [MCSUniformFaithfulness.ArchimedeanOrderedField K] (R : MCSUniformFaithfulness.ContrastOp α)
+  (H : MCSUniformFaithfulness.HypothesisClass α K) (C : MCSUniformFaithfulness.LangClass α) (M0 : Nat) (x : List α)
+  (hxW : R.orbitSize x ≤ M0) (L : MCSUniformFaithfulness.Lang α) (hLC : C L) (hxL : L x)
+  (hRxL : ∀ (y : List α), y ∈ R.orbit x → L y) : ¬MCSUniformFaithfulness.UniformlyFaithful R H C M0
+'MCSUniformFaithfulness.not_uniformly_faithful_of_contains_closed_orbit' depends on axioms: [propext]
+MCSUniformFaithfulness.collision_obstruction_point_mass {α K : Type} [MCSUniformFaithfulness.ArchimedeanOrderedField K]
+  (R : MCSUniformFaithfulness.ContrastOp α) (M0 : Nat) (lg : MCSUniformFaithfulness.MonotoneLog K) (c : K)
+  (hc : c <ₖ lg.logFn 2) (x : List α) (hxW : R.orbitSize x ≤ M0) (hxne : 1 ≤ R.orbitSize x)
+  (L : MCSUniformFaithfulness.Lang α) (hxL : L x) (hRxL : ∀ (y : List α), y ∈ R.orbit x → L y) :
+  ∃ p, MCSUniformFaithfulness.OrbitBound R p M0 ∧ c <ₖ MCSUniformFaithfulness.expectedCollision R p lg
+'MCSUniformFaithfulness.collision_obstruction_point_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+MCSUniformFaithfulness.collision_obstruction_full_support {α K : Type} [DecidableEq α]
+  [MCSUniformFaithfulness.ArchimedeanOrderedField K] (R : MCSUniformFaithfulness.ContrastOp α) (M0 : Nat)
+  (lg : MCSUniformFaithfulness.MonotoneLog K) (c : K) (hc : c <ₖ lg.logFn 2) (x : List α) (hxW : R.orbitSize x ≤ M0)
+  (hxne : 1 ≤ R.orbitSize x) (hRxW : ∀ (y : List α), y ∈ R.orbit x → R.orbitSize y ≤ M0) :
+  ∃ p, p.FullSupport ∧ MCSUniformFaithfulness.OrbitBound R p M0 ∧ c <ₖ MCSUniformFaithfulness.expectedCollision R p lg
+'MCSUniformFaithfulness.collision_obstruction_full_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+MCSUniformFaithfulness.extract_disjoint_target_triggers {α : Type} [DecidableEq α]
+  (R : MCSUniformFaithfulness.ContrastOp α) (M0 : Nat) (U : List (List α)) (hUnd : U.Nodup)
+  (hU : ∀ (x : List α), x ∈ U → MCSUniformFaithfulness.InternalImage R M0 x) (N : Nat) :
+  N * (M0 + 2) < U.length →
+    ∃ X Y,
+      X.Nodup ∧
+        X.length = N ∧
+          Y.Nodup ∧
+            Y.length ≤ N ∧
+              (∀ (x : List α), x ∈ X → x ∈ U) ∧
+                (∀ (x : List α), x ∈ X → R.orbitSize x ≤ M0) ∧
+                  (∀ (y : List α), y ∈ Y → R.orbitSize y ≤ M0) ∧
+                    (∀ (x : List α), x ∈ X → ¬x ∈ Y) ∧ ∀ (x : List α), x ∈ X → ∃ y, y ∈ Y ∧ x ∈ R.orbit y
+'MCSUniformFaithfulness.extract_disjoint_target_triggers' depends on axioms: [propext, Classical.choice, Quot.sound]
+MCSUniformFaithfulness.shattering_rademacher_lower_bound {α K : Type} [MCSUniformFaithfulness.ArchimedeanOrderedField K]
+  (H : MCSUniformFaithfulness.HypothesisClass α K) (X : MCSUniformFaithfulness.Lang α) (κ γ : K)
+  (hγ : MCSUniformFaithfulness.AOF.zero <ₖ γ) (hcap : MCSUniformFaithfulness.RademacherCapBound H X κ) {N : Nat}
+  (hN : 0 < N) (S : Fin N → List α) (hSX : ∀ (i : Fin N), X (S i)) (f : (Fin N → Bool) → H.Θ)
+  (hshat : ∀ (σ : Fin N → Bool) (i : Fin N), γ ≤ₖ MCSUniformFaithfulness.AOF.signK (σ i) *ₖ H.score (f σ) (S i)) :
+  γ *ₖ γ *ₖ MCSUniformFaithfulness.AOF.natCast N ≤ₖ κ
+'MCSUniformFaithfulness.shattering_rademacher_lower_bound' depends on axioms: [propext]
+MCSUniformFaithfulness.no_uniform_margin_realizability {α K : Type} [DecidableEq α]
+  [MCSUniformFaithfulness.ArchimedeanOrderedField K] (R : MCSUniformFaithfulness.ContrastOp α)
+  (H : MCSUniformFaithfulness.HypothesisClass α K) (C : MCSUniformFaithfulness.LangClass α) (M0 : Nat) (κ γ : K)
+  (hγ : MCSUniformFaithfulness.AOF.zero <ₖ γ) (N : Nat) (hN : 0 < N)
+  (hκ : κ <ₖ γ *ₖ γ *ₖ MCSUniformFaithfulness.AOF.natCast N) (U : List (List α)) (hUnd : U.Nodup)
+  (hU : ∀ (x : List α), x ∈ U → MCSUniformFaithfulness.InternalImage R M0 x) (hUlen : N * (M0 + 2) < U.length)
+  (L0 : MCSUniformFaithfulness.Lang α) (hL0_disj : ∀ (x : List α), x ∈ U → ¬L0 x)
+  (hC_patch : ∀ (F : List (List α)), C fun z => L0 z ∨ z ∈ F)
+  (hcap_uniform :
+    ∀ (L : MCSUniformFaithfulness.Lang α),
+      C L →
+        ∀ (p : MCSUniformFaithfulness.SupportDist α K L),
+          MCSUniformFaithfulness.OrbitBound R p M0 →
+            MCSUniformFaithfulness.RademacherCapBound H (MCSUniformFaithfulness.OrbitSupport R p) κ) :
+  ¬∀ (L : MCSUniformFaithfulness.Lang α),
+      C L →
+        ∀ (p : MCSUniformFaithfulness.SupportDist α K L),
+          MCSUniformFaithfulness.OrbitBound R p M0 → MCSUniformFaithfulness.MarginRealizable R H p γ
+'MCSUniformFaithfulness.no_uniform_margin_realizability' depends on axioms: [propext, Classical.choice, Quot.sound]
+MCSUniformFaithfulness.no_uniform_saturated_realizability {α K : Type} [DecidableEq α]
+  [MCSUniformFaithfulness.ArchimedeanOrderedField K] (R : MCSUniformFaithfulness.ContrastOp α)
+  (H : MCSUniformFaithfulness.HypothesisClass α K) (C : MCSUniformFaithfulness.LangClass α) (M0 : Nat) (κ : K) (N : Nat)
+  (hN : 0 < N) (hκ : κ <ₖ H.B *ₖ H.B *ₖ MCSUniformFaithfulness.AOF.natCast N) (U : List (List α)) (hUnd : U.Nodup)
+  (hU : ∀ (x : List α), x ∈ U → MCSUniformFaithfulness.InternalImage R M0 x) (hUlen : N * (M0 + 2) < U.length)
+  (L0 : MCSUniformFaithfulness.Lang α) (hL0_disj : ∀ (x : List α), x ∈ U → ¬L0 x)
+  (hC_patch : ∀ (F : List (List α)), C fun z => L0 z ∨ z ∈ F)
+  (hcap_uniform :
+    ∀ (L : MCSUniformFaithfulness.Lang α),
+      C L →
+        ∀ (p : MCSUniformFaithfulness.SupportDist α K L),
+          MCSUniformFaithfulness.OrbitBound R p M0 →
+            MCSUniformFaithfulness.RademacherCapBound H (MCSUniformFaithfulness.OrbitSupport R p) κ) :
+  ¬MCSUniformFaithfulness.UniformlySaturatedRealizable R H C M0
+'MCSUniformFaithfulness.no_uniform_saturated_realizability' depends on axioms: [propext, Classical.choice, Quot.sound]
+MCSUniformFaithfulness.degenerate_complementary_regime {α K : Type} [MCSUniformFaithfulness.ArchimedeanOrderedField K]
+  (R : MCSUniformFaithfulness.ContrastOp α) (M0 : Nat) (B : K) (hB : MCSUniformFaithfulness.AOF.zero <ₖ B) :
+  have E := fun z => R.orbitSize z ≤ M0 ∧ ¬MCSUniformFaithfulness.InternalImage R M0 z ∧ ¬z ∈ R.orbit z;
+  ∃ H,
+    H.B = B ∧
+      (∀ (X : MCSUniformFaithfulness.Lang α),
+          MCSUniformFaithfulness.RademacherCapBound H X MCSUniformFaithfulness.AOF.zero) ∧
+        ∀ (L : MCSUniformFaithfulness.Lang α),
+          (∀ (z : List α), L z → E z) →
+            ∀ (p : MCSUniformFaithfulness.SupportDist α K L),
+              MCSUniformFaithfulness.OrbitPure R p ∧ MCSUniformFaithfulness.SaturatedRealizable R H p
+'MCSUniformFaithfulness.degenerate_complementary_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+MCSUniformFaithfulness.kMCFL_mono {α : Type} {k₁ k₂ : Nat} (h : k₁ ≤ k₂) {L : MCSUniformFaithfulness.Lang α}
+  (hL : MCSUniformFaithfulness.IsKMCFL k₁ L) : MCSUniformFaithfulness.IsKMCFL k₂ L
+'MCSUniformFaithfulness.kMCFL_mono' depends on axioms: [propext, Quot.sound]
+MCSUniformFaithfulness.finite_is_1MCFL {α : Type} (F : List (List α)) : MCSUniformFaithfulness.IsKMCFL 1 fun w => w ∈ F
+'MCSUniformFaithfulness.finite_is_1MCFL' depends on axioms: [propext, Quot.sound]
+MCSUniformFaithfulness.kMCFL_union_finite {α : Type} {k : Nat} (hk : 1 ≤ k) {L : MCSUniformFaithfulness.Lang α}
+  (hL : MCSUniformFaithfulness.IsKMCFL k L) (F : List (List α)) : MCSUniformFaithfulness.IsKMCFL k fun w => L w ∨ w ∈ F
+'MCSUniformFaithfulness.kMCFL_union_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+MCSUniformFaithfulness.abc_is_2MCFL : MCSUniformFaithfulness.IsKMCFL 2 MCSUniformFaithfulness.L_abc
+'MCSUniformFaithfulness.abc_is_2MCFL' depends on axioms: [propext, Classical.choice, Quot.sound]
+MCSUniformFaithfulness.perm_copy_is_2MCFL {m : Nat} (π : Fin m → Fin m) :
+  MCSUniformFaithfulness.IsKMCFL 2 (MCSUniformFaithfulness.permCopyLang π)
+'MCSUniformFaithfulness.perm_copy_is_2MCFL' depends on axioms: [propext, Quot.sound]
+MCSUniformFaithfulness.finite_class_rademacher_cap {α K : Type} [MCSUniformFaithfulness.ArchimedeanOrderedField K]
+  (H : MCSUniformFaithfulness.HypothesisClass α K) (params : List H.Θ) (hcov : ∀ (θ : H.Θ), θ ∈ params)
+  (X : MCSUniformFaithfulness.Lang α) :
+  MCSUniformFaithfulness.RademacherCapBound H X (H.B *ₖ H.B *ₖ MCSUniformFaithfulness.AOF.natCast params.length)
+'MCSUniformFaithfulness.finite_class_rademacher_cap' depends on axioms: [propext, Quot.sound]
+MCSUniformFaithfulness.positive_uniform_faithfulness_perm_copy_2MCFL {m : Nat} (hm : 2 ≤ m) {K : Type}
+  [MCSUniformFaithfulness.ArchimedeanOrderedField K] (maps : List (Fin m → Fin m)) (B : K)
+  (hB : MCSUniformFaithfulness.AOF.zero <ₖ B) :
+  have R := MCSUniformFaithfulness.R_cs m;
+  have H := MCSUniformFaithfulness.H_cs maps B hB;
+  have C := fun L => ∃ π, π ∈ maps ∧ L = MCSUniformFaithfulness.permCopyLang π;
+  (∀ (L : MCSUniformFaithfulness.Lang (Fin m ⊕ Unit)), C L → MCSUniformFaithfulness.IsKMCFL 2 L) ∧
+    (∀ (w : List (Fin m ⊕ Unit)), R.orbitSize w ≤ m - 1) ∧
+      (∀ (X : MCSUniformFaithfulness.Lang (Fin m ⊕ Unit)),
+          MCSUniformFaithfulness.RademacherCapBound H X (B *ₖ B *ₖ MCSUniformFaithfulness.AOF.natCast maps.length)) ∧
+        ∀ (L : MCSUniformFaithfulness.Lang (Fin m ⊕ Unit)),
+          C L →
+            ∀ (p : MCSUniformFaithfulness.SupportDist (Fin m ⊕ Unit) K L),
+              MCSUniformFaithfulness.BoundarySupport R L p ∧
+                MCSUniformFaithfulness.OrbitPure R p ∧
+                  MCSUniformFaithfulness.SaturatedRealizable R H p ∧ MCSUniformFaithfulness.PointwiseFaithful R H p
+'MCSUniformFaithfulness.positive_uniform_faithfulness_perm_copy_2MCFL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MCSUniformFaithfulness.refute_uniform_faithfulness_kMCFL {α K : Type} [MCSUniformFaithfulness.ArchimedeanOrderedField K]
+  (k : Nat) (hk : 1 ≤ k) (R : MCSUniformFaithfulness.ContrastOp α) (H : MCSUniformFaithfulness.HypothesisClass α K)
+  (M0 : Nat) (x : List α) (hxW : R.orbitSize x ≤ M0) :
+  ¬MCSUniformFaithfulness.UniformlyFaithful R H (MCSUniformFaithfulness.IsKMCFL k) M0
+'MCSUniformFaithfulness.refute_uniform_faithfulness_kMCFL' depends on axioms: [propext, Quot.sound]
+MCSUniformFaithfulness.refute_uniform_faithfulness_strict_2MCFL {K : Type}
+  [MCSUniformFaithfulness.ArchimedeanOrderedField K] (R : MCSUniformFaithfulness.ContrastOp (Fin 3))
+  (H : MCSUniformFaithfulness.HypothesisClass (Fin 3) K) (M0 : Nat) (x : List (Fin 3)) (hxW : R.orbitSize x ≤ M0) :
+  ¬MCSUniformFaithfulness.UniformlyFaithful R H
+      (fun L => MCSUniformFaithfulness.IsKMCFL 2 L ∧ ∀ (w : List (Fin 3)), MCSUniformFaithfulness.L_abc w → L w) M0
+'MCSUniformFaithfulness.refute_uniform_faithfulness_strict_2MCFL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MCSUniformFaithfulness.refute_conjecture_8_1_collisions_kMCFL {α K : Type} [DecidableEq α]
+  [MCSUniformFaithfulness.ArchimedeanOrderedField K] (k : Nat) (hk : 1 ≤ k) (R : MCSUniformFaithfulness.ContrastOp α)
+  (M0 : Nat) (lg : MCSUniformFaithfulness.MonotoneLog K) (c : K) (hc : c <ₖ lg.logFn 2) (x : List α)
+  (hxW : R.orbitSize x ≤ M0) (hxne : 1 ≤ R.orbitSize x) (hRxW : ∀ (y : List α), y ∈ R.orbit x → R.orbitSize y ≤ M0) :
+  ∃ L,
+    MCSUniformFaithfulness.IsKMCFL k L ∧
+      ∃ p,
+        p.FullSupport ∧ MCSUniformFaithfulness.OrbitBound R p M0 ∧ c <ₖ MCSUniformFaithfulness.expectedCollision R p lg
+'MCSUniformFaithfulness.refute_conjecture_8_1_collisions_kMCFL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MCSUniformFaithfulness.refute_conjecture_8_1_capacity_kMCFL {α K : Type} [DecidableEq α]
+  [MCSUniformFaithfulness.ArchimedeanOrderedField K] (k : Nat) (hk : 1 ≤ k) (R : MCSUniformFaithfulness.ContrastOp α)
+  (H : MCSUniformFaithfulness.HypothesisClass α K) (M0 : Nat) (κ : K) (N : Nat) (hN : 0 < N)
+  (hκ : κ <ₖ H.B *ₖ H.B *ₖ MCSUniformFaithfulness.AOF.natCast N) (U : List (List α)) (hUnd : U.Nodup)
+  (hU : ∀ (x : List α), x ∈ U → MCSUniformFaithfulness.InternalImage R M0 x) (hUlen : N * (M0 + 2) < U.length)
+  (hcap :
+    ∀ (L : MCSUniformFaithfulness.Lang α),
+      MCSUniformFaithfulness.IsKMCFL k L →
+        ∀ (p : MCSUniformFaithfulness.SupportDist α K L),
+          MCSUniformFaithfulness.OrbitBound R p M0 →
+            MCSUniformFaithfulness.RademacherCapBound H (MCSUniformFaithfulness.OrbitSupport R p) κ) :
+  ¬MCSUniformFaithfulness.UniformlySaturatedRealizable R H (MCSUniformFaithfulness.IsKMCFL k) M0
+'MCSUniformFaithfulness.refute_conjecture_8_1_capacity_kMCFL' depends on axioms: [propext, Classical.choice, Quot.sound]
+MCSUniformFaithfulness.refute_conjecture_8_1_capacity_strict_2MCFL {K : Type}
+  [MCSUniformFaithfulness.ArchimedeanOrderedField K] (R : MCSUniformFaithfulness.ContrastOp (Fin 3))
+  (H : MCSUniformFaithfulness.HypothesisClass (Fin 3) K) (M0 : Nat) (κ : K) (N : Nat) (hN : 0 < N)
+  (hκ : κ <ₖ H.B *ₖ H.B *ₖ MCSUniformFaithfulness.AOF.natCast N) (U : List (List (Fin 3))) (hUnd : U.Nodup)
+  (hU : ∀ (x : List (Fin 3)), x ∈ U → MCSUniformFaithfulness.InternalImage R M0 x)
+  (hUdisj : ∀ (x : List (Fin 3)), x ∈ U → ¬MCSUniformFaithfulness.L_abc x) (hUlen : N * (M0 + 2) < U.length)
+  (hcap :
+    ∀ (L : MCSUniformFaithfulness.Lang (Fin 3)),
+      (MCSUniformFaithfulness.IsKMCFL 2 L ∧ ∀ (w : List (Fin 3)), MCSUniformFaithfulness.L_abc w → L w) →
+        ∀ (p : MCSUniformFaithfulness.SupportDist (Fin 3) K L),
+          MCSUniformFaithfulness.OrbitBound R p M0 →
+            MCSUniformFaithfulness.RademacherCapBound H (MCSUniformFaithfulness.OrbitSupport R p) κ) :
+  ¬MCSUniformFaithfulness.UniformlySaturatedRealizable R H
+      (fun L => MCSUniformFaithfulness.IsKMCFL 2 L ∧ ∀ (w : List (Fin 3)), MCSUniformFaithfulness.L_abc w → L w) M0
+'MCSUniformFaithfulness.refute_conjecture_8_1_capacity_strict_2MCFL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MCSUniformFaithfulness.square_closed :
+  MCSUniformFaithfulness.square.length = 4 ∧
+    ∀ (w : List Bool),
+      w ∈ MCSUniformFaithfulness.square →
+        (MCSUniformFaithfulness.pairFull w).length = 3 ∧
+          (∀ (y : List Bool), y ∈ MCSUniformFaithfulness.pairFull w → y ∈ MCSUniformFaithfulness.square) ∧
+            ∀ (y : List Bool), y ∈ MCSUniformFaithfulness.pairTrain.orbit w → y ∈ MCSUniformFaithfulness.pairFull w
+'MCSUniformFaithfulness.square_closed' depends on axioms: [propext]
+MCSUniformFaithfulness.triangle_collision {K : Type} [MCSUniformFaithfulness.ArchimedeanOrderedField K]
+  (lg : MCSUniformFaithfulness.MonotoneLog K) :
+  MCSUniformFaithfulness.IsKMCFL 1 MCSUniformFaithfulness.triangle ∧
+    ∃ p,
+      MCSUniformFaithfulness.OrbitBound MCSUniformFaithfulness.pairTrain p 3 ∧
+        MCSUniformFaithfulness.expectedCollision MCSUniformFaithfulness.pairTrain p lg = lg.logFn 2
+'MCSUniformFaithfulness.triangle_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SHA-256
+9d568e1c77d4d417f44956e9b6ad7603884a3d63c522798fb847818f4a2df7f3  manuscripts/mcs-uniform-faithfulness.pdf
+6985ff2cb0dc4d8845f8830462a12c8ea539ea22d211e9ce4b7410dfac8bc8e8  manuscripts/sources/mcs-uniform-faithfulness.tex
+74f26c79abf986ac322ed8137cc3e6ed5293bbde4e526f22b8aa46aaef5b72fd  lean-verification/MCSUniformFaithfulness.lean
+b72475760dbf237b7512fca5ab1304c83decbc7a17efac44610eaabc7d4f46a7  manuscripts/sources/mcs-uniform-faithfulness-verification.zip

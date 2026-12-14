@@ -1,0 +1,58 @@
+0d8b5037222ddeaf8e21977a141c7df26333f788c8054c1d04dd32577e10fca2  manuscripts/wall-sink.pdf
+b0b3e8dec851372694ef4b04ddd40687f461bacd3c850fc0d7cb67291debedce  manuscripts/sources/wall-sink-verification.zip
+750de078eac10c9e46e8877152200baf5f0fb48b25a1eb4dffd3f410989dc04b  manuscripts/sources/wall-sink.tex
+
+# Wall–sink duality by reversing the mex recurrence
+
+Jacob Budnitz, December 13, 2026. Alternative proof of a known result. McBee, Theorem 1.5, https://doi.org/10.5281/zenodo.25023543 (December 9), proves the formula for all parameters and supplies Lean sources. Here the proof reverses mex without first enumerating the wall zero positions. No first-publication or first-formalization claim.
+
+With Lean 4.36.0 run lake build and lake env lean Audit.lean from this directory. Compare the latter output with audit.txt. There are no external package dependencies. Run python3 example.py to check the illustrated values over two periods by direct recurrence. Compile paper/wall-sink.tex with tectonic in paper/.
+
+- Theorem 1. wall_sink_duality_theorem assumes a positive period on all positive sink indices, not eventual periodicity. It proves reflection on all nonnegative wall indices and the wall period. sink_period_of_wall_period gives the converse under the same existence hypothesis. wall_sink_least_period_theorem transfers least periods.
+- Lemma 2. sink_I1 through sink_I4 cover the four local rules before periodic extension. Lemma 3. sinkPer_mex and sinkPer_reverse_mex establish forward and reverse recurrences for the extension. sinkPer_boundary, dualSeq_neg_low and dualSeq_neg_boundary handle the initial ranges used by wall_sink_nimber_duality.
+- sinkNim_eq_linearWord, sink_linear_regime_periodic and additive_linear_regime_theorem check the linear case including the period input. The general application relies on Bhagat, Larsson, Manabe and Yamashita, arXiv:2601.18715v3, Theorem 3. This package does not formalize the quadratic period formula. The example check is finite and separate from the proof.
+WallSinkDuality.sink_I1 {a b : Nat} (ha : 0 < a) (hab : a < b) (z : Int) : sinkNim a b z = 1 ↔ sinkNim a b (z + ↑a) = 2
+'WallSinkDuality.sink_I1' depends on axioms: [propext, Classical.choice, Quot.sound]
+WallSinkDuality.sink_I2 {a b : Nat} (ha : 0 < a) (hab : a < b) {z : Int} (hz : 1 ≤ z) (h0 : sinkNim a b z = 0) :
+  sinkNim a b (z - ↑b) = 2 ∧ sinkNim a b (z - (↑a + ↑b)) = 1
+'WallSinkDuality.sink_I2' depends on axioms: [propext, Classical.choice, Quot.sound]
+WallSinkDuality.sink_I3 {a b : Nat} (ha : 0 < a) (hab : a < b) {z : Int} (hz : 1 ≤ z) (h3 : sinkNim a b z = 3) :
+  sinkNim a b (z - ↑b) = 1
+'WallSinkDuality.sink_I3' depends on axioms: [propext, Classical.choice, Quot.sound]
+WallSinkDuality.sink_I4 {a b : Nat} (ha : 0 < a) (hab : a < b) (z : Int) (h3 : sinkNim a b z = 3) :
+  sinkNim a b (z + ↑a) = 0
+'WallSinkDuality.sink_I4' depends on axioms: [propext, Classical.choice, Quot.sound]
+WallSinkDuality.sinkPer_mex {a b p : Nat} (ha : 0 < a) (hb : 0 < b) (hper : IsSinkPurelyPeriodic a b p) (z : Int) :
+  sinkPer a b p z = mex3 (sinkPer a b p (z - ↑a)) (sinkPer a b p (z - ↑b)) (sinkPer a b p (z - (↑a + ↑b)))
+'WallSinkDuality.sinkPer_mex' depends on axioms: [propext, Quot.sound]
+WallSinkDuality.sinkPer_boundary {a b p : Nat} (ha : 0 < a) (hab : a < b) (hper : IsSinkPurelyPeriodic a b p) {y : Int}
+  (hlo : -↑b + 1 ≤ y) (hhi : y ≤ 0) : sinkPer a b p y = 0 ∨ sinkPer a b p y = 3
+'WallSinkDuality.sinkPer_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+WallSinkDuality.sinkPer_reverse_mex {a b p : Nat} (ha : 0 < a) (hab : a < b) (hper : IsSinkPurelyPeriodic a b p)
+  (y : Int) :
+  sigma (sinkPer a b p y) =
+    mex3 (sigma (sinkPer a b p (y + ↑a))) (sigma (sinkPer a b p (y + ↑b))) (sigma (sinkPer a b p (y + (↑a + ↑b))))
+'WallSinkDuality.sinkPer_reverse_mex' depends on axioms: [propext, Classical.choice, Quot.sound]
+WallSinkDuality.wall_sink_duality_theorem {a b p : Nat} (ha : 0 < a) (hab : a < b) (hper : IsSinkPurelyPeriodic a b p) :
+  IsWallPurelyPeriodic a b p ∧ ∀ (n : Nat), wallNim a b n = sigma (sinkPer a b p (-↑b - ↑n))
+'WallSinkDuality.wall_sink_duality_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+WallSinkDuality.sink_period_of_wall_period {a b p q : Nat} (ha : 0 < a) (hab : a < b)
+  (hper : IsSinkPurelyPeriodic a b p) (hq : IsWallPurelyPeriodic a b q) : IsSinkPurelyPeriodic a b q
+'WallSinkDuality.sink_period_of_wall_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+WallSinkDuality.wall_sink_least_period_theorem {a b p : Nat} (ha : 0 < a) (hab : a < b)
+  (hleast : IsSinkLeastPeriod a b p) : IsWallLeastPeriod a b p
+'WallSinkDuality.wall_sink_least_period_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+WallSinkDuality.sinkNim_eq_linearWord {a q d : Nat} (ha : 0 < a) (hq : 1 ≤ q) (hd : d ≤ a)
+  (hab : a < (2 * q - 1) * a + d) (n : Nat) :
+  1 ≤ n → sinkNim a ((2 * q - 1) * a + d) ↑n = linearWord a q d (WallSinkDuality.modIdx✝ ((4 * q - 1) * a + d) ↑n)
+'WallSinkDuality.sinkNim_eq_linearWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+WallSinkDuality.sink_linear_regime_periodic {a q d : Nat} (ha : 0 < a) (hq : 1 ≤ q) (hd : d ≤ a)
+  (hab : a < (2 * q - 1) * a + d) : IsSinkPurelyPeriodic a ((2 * q - 1) * a + d) ((4 * q - 1) * a + d)
+'WallSinkDuality.sink_linear_regime_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+WallSinkDuality.additive_linear_regime_theorem {a q d : Nat} (ha : 0 < a) (hq : 1 ≤ q) (hd : d ≤ a)
+  (hab : a < (2 * q - 1) * a + d) :
+  IsWallPurelyPeriodic a ((2 * q - 1) * a + d) ((4 * q - 1) * a + d) ∧
+    ∀ (n : Nat),
+      wallNim a ((2 * q - 1) * a + d) n =
+        sigma (sinkPer a ((2 * q - 1) * a + d) ((4 * q - 1) * a + d) (-↑((2 * q - 1) * a + d) - ↑n))
+'WallSinkDuality.additive_linear_regime_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]

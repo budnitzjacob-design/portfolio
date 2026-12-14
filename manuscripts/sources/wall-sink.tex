@@ -1,0 +1,202 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Wall–sink duality by reversing\\the mex recurrence}
+\author{Jacob Budnitz}
+\date{December 13, 2026}
+\DeclareMathOperator{\mex}{mex}
+\begin{document}
+\emergencystretch=2em
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+For subtraction moves $a,b,a+b$, reflecting a period of the sink nimbers and exchanging $0$ with $2$ gives the wall nimbers. We give a local proof of this known identity. Four implications among nearby sink values let us reverse the mex recurrence. A boundary argument then removes the illegal moves. The proof works with any pure sink period and gives equality of the two sets of periods.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+\section{Two rules at the boundary}
+Fix integers $0<a<b$ and put $S=\{a,b,a+b\}$. The nimber of a position is the least nonnegative integer absent from its options' nimbers, denoted by $\mex$. Wall play forbids a move below zero. Sink play allows it and ends the game at any nonpositive heap. Thus
+\[
+\begin{aligned}
+ W(n)&=\mex\{W(n-s):s\in S,\ s\le n\} &&(n\ge0),\\
+ G(z)&=\mex\{G(z-s):s\in S\} &&(z>0),
+\end{aligned}
+\]
+with $G(z)=0$ for $z\le0$. Both sequences take values in $\{0,1,2,3\}$. Write $\sigma$ for the permutation exchanging $0$ and $2$ and fixing $1$ and $3$.
+
+Bhagat, Larsson, Manabe and Yamashita \cite[Theorem 3 and (3)]{B} proved pure periodicity of the positive sink sequence and conjectured its reflection law. McBee \cite[Theorem 1.5]{M} proved that law for all parameters and supplied Lean proofs. His argument uses a symmetry of the enumerated wall zero positions. Here we derive the reflection directly from local rules, using sink periodicity as an input.
+
+\begin{theorem}\label{main}
+Suppose $p>0$ and $G(z+p)=G(z)$ for every $z\ge1$. Extend the positive sequence to the integers by $g(y)=G(1+((y-1)\bmod p))$. Then
+\[
+ W(n)=\sigma(g(-b-n))\qquad(n\ge0).
+\]
+The wall sequence from zero and the sink sequence from one have the same positive periods, hence the same least period.
+\end{theorem}
+
+In the notation of \cite{B}, take $m=a$ and $\delta=b-a$. Their Theorem 3 supplies the hypothesis for every pair, with no coprimality restriction. Residue zero in the sink word denotes position $p$, even though the actual terminal position has $G(0)=0$.
+
+\begin{center}
+\begin{tabular}{r|rrrrrrrr}
+Wall index $n$ &0&1&2&3&4&5&6&7\\
+Sink index $y$ &17&16&15&14&13&12&11&10\\
+$G(y)$ &2&2&1&1&2&0&1&3\\
+$W(n)$ &0&0&1&1&0&2&1&3
+\end{tabular}
+
+\small For $S=\{2,5,7\}$ and $p=22$, the sink index runs backward from $17$.\\
+The last two rows illustrate the exchange in \cite[Example 5]{B}.
+\end{center}
+
+\section{Four local implications}
+\begin{lemma}\label{local}
+For positive $z$ the following rules hold.
+\[
+\begin{aligned}
+ G(z)=1&\ \Longleftrightarrow\ G(z+a)=2, &(A)\\
+ G(z)=0&\ \Longrightarrow\ G(z-b)=2,\quad G(z-a-b)=1, &(B)\\
+ G(z)=3&\ \Longrightarrow\ G(z-b)=1, &(C)\\
+ G(z)=3&\ \Longrightarrow\ G(z+a)=0. &(D)
+\end{aligned}
+\]
+Rules (A) and (D) also hold at nonpositive arguments.
+\end{lemma}
+\begin{proof}
+On $[1,a]$ every option is terminal, so the value is $1$. This proves the nonpositive cases. Use simultaneous strong induction, establishing the rules at $z>0$ in the order (B), (C), (D), (A). Write $u=z-a$, $v=z-b$ and $t=z-a-b$.
+
+For (B), all three option values are nonzero, so $t>0$. If $G(t)=3$, rule (D) gives $G(v)=0$. If $G(t)=2$, rule (A) gives $G(t-a)=1$. The options at $u$ then include $2$ and $1$. Since $G(u)\ne0$, it must be $3$. But (C) at $u$ would give $G(t)=1$. Hence $G(t)=1$, and (A) gives $G(v)=2$.
+
+For (C), the options have values $0,1,2$. The value at $u$ cannot be $1$ by (A). If $G(t)=1$, then $t>0$, $G(v)=2$ and $G(u)=0$. Rule (B) at $u$ would give $G(t)=2$. Thus $G(v)=1$.
+
+For (D), we now know $G(v)=1$, hence $G(v+a)=2$. The options at $z+a$ have values $3,2,1$, giving zero.
+
+Finally suppose $G(z)=1$. Neither $G(v)$ nor $G(t)$ is $1$, so neither $G(v+a)$ nor $G(v)$ is $2$ by (A) at smaller arguments. Thus $G(v)$ is $0$ or $3$. In the latter case $G(v+a)=0$ by (D). The options at $z+a$ contain $0$ and $1$ and omit $2$. Conversely, if $G(z+a)=2$, its options exclude $2$. This excludes $G(z)=2$ directly and $G(z)=0$ by (B), since $v$ is also an option. Rule (D) excludes $3$.
+\end{proof}
+
+\newpage
+\section{Reversing the recurrence}
+Translate any finite list of indices by a sufficiently large multiple of $p$. This transfers the forward recurrence and Lemma~\ref{local} to $g$ everywhere. In particular, values at distance $a,b$ or $a+b$ differ.
+
+\begin{lemma}
+For every integer $y$,
+\[
+ \sigma(g(y))=\mex\{\sigma(g(y+s)):s\in S\}.
+\]
+\end{lemma}
+\begin{proof}
+Write $x,A,B,C$ for the values at $y,y+a,y+b,y+a+b$, respectively. Then $C=\mex\{x,A,B\}$. The proposed answer $\sigma(x)$ is absent by the distance property. We check that all smaller values occur.
+
+If $x=2$ there is nothing to check. If $x=1$, then $A=2$ by rule (A). If $x=3$, then $A=0$ by (D), and $B=0$ would force $x=2$ by (B). Thus $B$ is $1$ or $2$. If $B=1$, then $C=2$ by (A). If $B=2$, then $C=1$ by mex. In either case $A,B,C$ supply all three required values after exchange.
+
+If $x=0$, we need both $1$ and $2$ among $A,B,C$. If $C=3$, this follows from its mex. If $C=2$, rule (A) gives $B=1$. If $C=1$, then $B$ differs from both $0$ and $1$, and $B=3$ would force $C=0$ by (D). Thus $B=2$.
+\end{proof}
+
+\section{Removing the illegal options}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Put $F(n)=\sigma(g(-b-n))$ on all integers. By the preceding lemma $F$ satisfies the three-option recurrence everywhere. To recover the wall rule we need the following boundary values.
+\[
+ F(j)=1\quad(-a-b\le j<-b),\qquad
+ F(j)\in\{2,3\}\quad(-b\le j<0).
+\]
+The first range reflects into $[1,a]$. For the second take $1-b\le y\le0$. At $y+b$ the sink value is $1$ or $2$, since two moves reach the sink. In the first case $g(y+b+a)=2$ by (A). In either case the distance property excludes $g(y)=2$. This also excludes $g(y)=1$ indirectly, since then $g(y+a)=2$, impossible in the same range or in $[1,a]$.
+
+Induct on $n\ge0$. Below $a$ all three negative options have nonzero values, giving zero. For $a\le n<b$ the one legal option has value $0$ or $1$, since below $b$ only the move $a$ can be legal. Both illegal values are at least $2$, so deleting them preserves mex.
+
+For $b\le n<a+b$ the legal values are $F(n-b)=0$ and $F(n-a)\in\{0,1\}$. The illegal value $F(n-a-b)$ is $2$ or $3$. Only a $2$ together with $F(n-a)=1$ could change mex. But that $2$ means $g(a-n)=0$, whence (B) gives $g(a-n-b)=2$ and $F(n-a)=0$. From $a+b$ onward all moves are legal. This proves the identity.
+
+Every sink period therefore works for the wall. Conversely, if $q$ is a wall period, injectivity of $\sigma$ gives $g(y)=g(y-q)$ for $y\le-b$. Translate by multiples of $p$ to obtain the equality everywhere.
+\end{proof}
+
+\newpage
+\section{Periods and verification}
+For clarity, put $\delta=b-a$ and let $d$ be the remainder of $\delta$ modulo $2a$. In our notation the period supplied by \cite[Theorem 3]{B} is
+\[
+ p=\begin{cases}
+  3a+2\delta-d & 0\le d\le a,\\
+  a(a+2\delta+d)/\gcd(a,d) & a<d<2a.
+ \end{cases}
+\]
+For example, $a=2$ and $b=5$ give $\delta=d=3$ and the second line gives $22$. At wall index $17$ the reflected index is $-22$, represented by $22$ in the positive word. The proof of Theorem~\ref{main} needs only the existence of a period. It never uses either expression for its length.
+
+The Lean 4.36.0 supplement checks the two lemmas, boundary argument and Theorem~\ref{main} with its period hypothesis. In the first case take $q=1+(\delta-d)/(2a)$. For $b=(2q-1)a+d$ with $q\ge1$, $0\le d\le a$ and $b>a$, it also verifies the repeating sink word from \cite[(4)]{B},
+\[
+ (1^a2^a)^q\,3^d0^a(3^a0^a)^{q-1},
+\]
+of length $(4q-1)a+d$. Exponents indicate repetition. For other parameters the application uses the published periodicity theorem. We claim no priority for the identity, period formula or first formalization. Priority for this local proof is unsettled.
+
+\section{Contributions and use of artificial intelligence}
+\href{https://jacobbudnitz.com}{Jacob Budnitz} directed and audited the project and authored this work. Google Gemini assisted with the literature and priority search, computational exploration of the four implications in Lemma~\ref{local}, proof drafting and the Lean 4.36.0 formalization without external dependencies. OpenAI Codex identified and checked McBee's earlier publication, replayed the supplied Lean proofs and axiom checks, and prepared the reading edition and its worked example.
+\begin{thebibliography}{9}
+\bibitem{B} A. Bhagat, U. Larsson, H. Manabe and T. Yamashita, \emph{Additive sink subtraction}, \href{https://arxiv.org/abs/2601.18715v3}{arXiv:2601.18715v3}, 2026.
+\bibitem{M} J. McBee, \emph{Universal Nimber Structure, the Winning Ways Formula, and Proof of the Additive Sink--Wall Duality Conjecture}, Zenodo, December 9, 2026, \href{https://doi.org/10.5281/zenodo.25023543}{doi:10.5281/zenodo.25023543}.
+\end{thebibliography}
+\end{document}

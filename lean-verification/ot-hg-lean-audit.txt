@@ -1,0 +1,93 @@
+# When rankings and weights agree on every subtableau
+
+Run bash verify.sh with elan and Lean 4.36.0. Build the paper with tectonic paper/ot-hg.tex.
+The audit prints types and checks transitive dependencies against the standard three axioms.
+In AxiomCheck.lean the declarations in print order correspond to
+
+* Lemma 1, items 1–3, plus OTConsistent_iff_Stratified in ERC for refinement
+* Lemma 2, items 4–6, with gordan_int giving the alternative and dotting proving exclusion
+* Theorem 3, items 7–9
+* Corollary 4, items 10–11
+* Proposition 5 and its example, items 12–14
+* Theorem 6, items 15–16
+
+Lean uses integer rows, strict rankings and positive natural weights. Repetitions are allowed in the membership version. Minimality uses single deletions in an actual sublist. The threshold conclusion in item 16 covers single omissions. Positivity gives all smaller subsets in prose. Real approximation, margin arithmetic, the counting bound, the illustrated deletions and literature comparisons are written arguments.
+bc2ea98b8cb552011c6e72b03a4efa451abdab9b26ea2be385a5e433f5704912  paper/ot-hg.pdf
+fe9ab5ab45e04bdc02195b25b9cfff3910a2fb62d1261d2b08cdffdadb7697c4  paper/ot-hg.tex
+b13a8a47c4fffde083f2c4fa4e8bd90421848ffd7069394b2950e0494dba061c  ot-hg-verification.zip
+fb8b0d0dd52a52c880c18d1cfdaa77cd9fe45dc686cf2ae39bee655516768122  OTvsHGCollapse.lean
+7fdef159dca7619b8750e74da9b08fc81cf57bbccb0b116a1be265410a0f1a51  OTvsHGCollapse/AxiomCheck.lean
+2fbc42a19bad62e5905b5bd0458f7ba42cddd3f7c85fc9cab3bc7b0c184f65dc  OTvsHGCollapse/CollapseAndGang.lean
+15b7063948a108c525e4c9861cd7479ef8e22fe462b782177cb1439915717c4a  OTvsHGCollapse/ERC.lean
+48714171711e721f9f033a8da9db3f06c26153f24d1fd5dcd00a2535df513b79  OTvsHGCollapse/FarkasHG.lean
+291d507fe6a8cb3116b953972cb735a93b506ea0e1fd4b6975e0484c6a6e7c1e  OTvsHGCollapse/RCD.lean
+✔ [2/12] Built OTvsHGCollapse.ERC (345ms)
+✔ [4/12] Built OTvsHGCollapse.RCD (374ms)
+✔ [6/12] Built OTvsHGCollapse.FarkasHG (663ms)
+✔ [8/12] Built OTvsHGCollapse.CollapseAndGang (883ms)
+✔ [10/12] Built OTvsHGCollapse (179ms)
+Build completed successfully (12 jobs).
+'OTvsHG.OT_implies_HG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OTvsHG.OTConsistent_iff_rcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OTvsHG.OTConsistent_iff_NoFusionObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OTvsHG.gordan_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OTvsHG.HGConsistent_iff_NoFarkasCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OTvsHG.farkas_support_is_fusionCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OTvsHG.hereditary_collapse_iff_cycles_farkas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OTvsHG.hereditary_collapse_iff_minimal_cycles_farkas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OTvsHG.gang_effect_has_minimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OTvsHG.collapse_of_neg_dominates_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OTvsHG.collapse_binary_unique_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OTvsHG.two_constraint_HG_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OTvsHG.collapse_two_constraints_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OTvsHG.prince_two_constraint_gang' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OTvsHG.minimalGangTableau_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OTvsHG.exactKGangTableau_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+OTvsHG.OT_implies_HG {m : Nat} (T : OTvsHG.Tableau m) : OTvsHG.OTConsistent T → OTvsHG.HGConsistent T
+OTvsHG.OTConsistent_iff_rcd {m : Nat} (T : OTvsHG.Tableau m) : OTvsHG.OTConsistent T ↔ OTvsHG.rcd T = true
+OTvsHG.OTConsistent_iff_NoFusionObstruction {m : Nat} (T : OTvsHG.Tableau m) :
+  OTvsHG.OTConsistent T ↔ OTvsHG.NoFusionObstruction T
+OTvsHG.gordan_int (m : Nat) (A : OTvsHG.Tableau m) :
+  (∃ x, ∀ (v : OTvsHG.DiffVec m), v ∈ A → 0 < OTvsHG.dotInt x v) ∨ OTvsHG.IsPosComb✝ A fun x => 0
+OTvsHG.HGConsistent_iff_NoFarkasCert {m : Nat} (T : OTvsHG.Tableau m) : OTvsHG.HGConsistent T ↔ OTvsHG.NoFarkasCert T
+OTvsHG.farkas_support_is_fusionCycle {m : Nat} (T : OTvsHG.Tableau m) (cs : List Nat) (hlen : cs.length = List.length T)
+  (hpos : 0 < OTvsHG.sumNat cs) (hle : ∀ (j : Fin m), OTvsHG.linComb cs T j ≤ 0) :
+  OTvsHG.IsFusionCycle (OTvsHG.supportRows cs T)
+OTvsHG.hereditary_collapse_iff_cycles_farkas {m : Nat} (T : OTvsHG.Tableau m) :
+  OTvsHG.HereditaryCollapse T ↔
+    ∀ (S : OTvsHG.Tableau m),
+      (∀ (v : OTvsHG.DiffVec m), v ∈ S → v ∈ T) → OTvsHG.IsFusionCycle S → OTvsHG.HasFarkasCert S
+OTvsHG.hereditary_collapse_iff_minimal_cycles_farkas {m : Nat} (T : OTvsHG.Tableau m) :
+  OTvsHG.HereditaryCollapse T ↔
+    ∀ (M : OTvsHG.Tableau m), List.Sublist M T → OTvsHG.IsMinimalFusionCycle M → OTvsHG.HasFarkasCert M
+OTvsHG.gang_effect_has_minimal_witness {m : Nat} (T : OTvsHG.Tableau m) (hHG : OTvsHG.HGConsistent T)
+  (hnotOT : ¬OTvsHG.OTConsistent T) :
+  ∃ M, List.Sublist M T ∧ OTvsHG.IsMinimalFusionCycle M ∧ OTvsHG.HGConsistent M ∧ ¬OTvsHG.OTConsistent M
+OTvsHG.collapse_of_neg_dominates_pos {m : Nat} (T : OTvsHG.Tableau m)
+  (hDom : ∀ (j : Fin m) (v : OTvsHG.DiffVec m), v ∈ T → v j < 0 → OTvsHG.posColSum T j ≤ -v j) :
+  OTvsHG.HereditaryCollapse T
+OTvsHG.collapse_binary_unique_W {m : Nat} (T : OTvsHG.Tableau m) (hBin : OTvsHG.IsBinary T)
+  (hUniqueW : ∀ (j : Fin m), (List.filter (fun v => decide (0 < v j)) T).length ≤ 1) : OTvsHG.HereditaryCollapse T
+OTvsHG.two_constraint_HG_iff (T : OTvsHG.Tableau 2) :
+  OTvsHG.HGConsistent T ↔
+    (∀ (v : OTvsHG.DiffVec 2), v ∈ T → 0 < v 0 ∨ 0 < v 1) ∧
+      ∀ (u : OTvsHG.DiffVec 2),
+        u ∈ T → ∀ (v : OTvsHG.DiffVec 2), v ∈ T → 0 < u 0 → u 1 < 0 → v 0 < 0 → 0 < v 1 → -u 1 * -v 0 < u 0 * v 1
+OTvsHG.collapse_two_constraints_binary (T : OTvsHG.Tableau 2) (hBin : OTvsHG.IsBinary T) : OTvsHG.HereditaryCollapse T
+OTvsHG.prince_two_constraint_gang :
+  OTvsHG.HGConsistent OTvsHG.princeGangTableau ∧ ¬OTvsHG.OTConsistent OTvsHG.princeGangTableau
+OTvsHG.minimalGangTableau_spec (k : Nat) (hk : 2 ≤ k) :
+  OTvsHG.IsBinary (OTvsHG.minimalGangTableau k) ∧
+    OTvsHG.HGConsistent (OTvsHG.minimalGangTableau k) ∧
+      ¬OTvsHG.OTConsistent (OTvsHG.minimalGangTableau k) ∧ OTvsHG.IsMinimalFusionCycle (OTvsHG.minimalGangTableau k)
+OTvsHG.exactKGangTableau_spec (k : Nat) (hk : 2 ≤ k) :
+  OTvsHG.IsBinary (OTvsHG.exactKGangTableau k) ∧
+    OTvsHG.HGConsistent (OTvsHG.exactKGangTableau k) ∧
+      ¬OTvsHG.OTConsistent (OTvsHG.exactKGangTableau k) ∧
+        ∀ (w : Fin (k + 1) → Nat),
+          (∀ (v : OTvsHG.DiffVec (k + 1)), v ∈ OTvsHG.exactKGangTableau k → 0 < OTvsHG.dotNat w v) →
+            (↑(w 0) < OTvsHG.finSum fun j => ↑(w j.succ)) ∧
+              ∀ (r : Fin k), (OTvsHG.finSum fun j => if j = r then 0 else ↑(w j.succ)) < ↑(w 0)
+OTvsHG.OTConsistent_iff_Stratified {m : Nat} (T : OTvsHG.Tableau m) :
+  OTvsHG.OTConsistent T ↔ OTvsHG.StratifiedOTConsistent T
+'OTvsHG.OTConsistent_iff_Stratified' depends on axioms: [propext, Quot.sound]

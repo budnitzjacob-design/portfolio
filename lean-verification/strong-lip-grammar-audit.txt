@@ -1,0 +1,80 @@
+c0d3aa60aab9945f5ed3dc200978383b870742a3efdd1fd5db42815d55158570  manuscripts/strong-lip-grammar.pdf
+66415cb3b2b7e6448174b8b191c35ce70aae59d8cc8649c278e8173220e7c89a  manuscripts/sources/strong-lip-grammar-verification.zip
+
+Lean checks bridge obstructions, the reflexive equivalence, global interpolation and the explicit systems separating conditions. The general nonreflexive classification remains open.
+
+'StrongLipGrammar.split_bridge_refutes_strong_cip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.split_bridge_prefix_refutes_strong_cip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.semRefl_bridge_refutes_strong_cip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.reflexive_strong_lip_iff_bridge_free' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.bridge_free_global_strong_lip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.bridge_free_strong_lip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.split_global_strong_lip_fails_Km' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.per_xyx_not_bridge_free' depends on axioms: [propext, Quot.sound]
+'StrongLipGrammar.per_xyx_not_equiv_bridge_free' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.per_xyx_has_strong_lip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.per_xyx_fails_global_strong_lip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.xyx_fails_strong_cip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.four_xyx_fails_strong_cip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.sym_xyx_fails_strong_cip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.eucl_xyx_fails_strong_cip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.serial_per_xyx_fails_strong_cip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.per_xyzx_fails_strong_cip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.split_bridge_refutes_strong_cip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.split_bridge_prefix_refutes_strong_cip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.semRefl_bridge_refutes_strong_cip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.reflexive_strong_lip_iff_bridge_free' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.bridge_free_global_strong_lip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.bridge_free_strong_lip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.split_global_strong_lip_fails_Km' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.per_xyx_not_bridge_free' depends on axioms: [propext, Quot.sound]
+'StrongLipGrammar.per_xyx_not_equiv_bridge_free' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.per_xyx_has_strong_lip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.per_xyx_fails_global_strong_lip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.xyx_fails_strong_cip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.four_xyx_fails_strong_cip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.sym_xyx_fails_strong_cip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.eucl_xyx_fails_strong_cip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.serial_per_xyx_fails_strong_cip' depends on axioms: [propext, choice, Quot.sound]
+'StrongLipGrammar.per_xyzx_fails_strong_cip' depends on axioms: [propext, choice, Quot.sound]
+StrongLipGrammar.split_bridge_refutes_strong_cip (C : Condition → Prop) (x : MChar) (u v : List MChar) (hv : v ≠ [])
+  (hlang : Lang C x (u ++ v)) (hdisj : ∀ (i : Nat), wordIdxs v i → ¬wordIdxs u i ∧ i ≠ x.idx) : ¬StrongCIP C
+'StrongLipGrammar.split_bridge_refutes_strong_cip' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongLipGrammar.split_bridge_prefix_refutes_strong_cip (C : Condition → Prop) (x : MChar) (u v : List MChar)
+  (hu : u ≠ []) (hlang : Lang C x (u ++ v)) (hdisj : ∀ (i : Nat), wordIdxs u i → ¬wordIdxs v i ∧ i ≠ x.idx) :
+  ¬StrongCIP C
+'StrongLipGrammar.split_bridge_prefix_refutes_strong_cip' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongLipGrammar.semRefl_bridge_refutes_strong_cip (C : Condition → Prop) (x : MChar) (s : List MChar)
+  (hrefl : SemRefl C x) (hlang : Lang C x s) (hfor : ∃ c, c ∈ s ∧ c.idx ≠ x.idx) : ¬StrongCIP C
+'StrongLipGrammar.semRefl_bridge_refutes_strong_cip' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongLipGrammar.reflexive_strong_lip_iff_bridge_free (C : Condition → Prop) (hrefl : ∀ (x : MChar), SemRefl C x) :
+  StrongLIP C ↔ BridgeFree C
+'StrongLipGrammar.reflexive_strong_lip_iff_bridge_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongLipGrammar.bridge_free_global_strong_lip (C : Condition → Prop) (hBF : BridgeFree C) : GlobalStrongLIP C
+'StrongLipGrammar.bridge_free_global_strong_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongLipGrammar.bridge_free_strong_lip (C : Condition → Prop) (hBF : BridgeFree C) : StrongLIP C
+'StrongLipGrammar.bridge_free_strong_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongLipGrammar.split_global_strong_lip_fails_Km : ¬SplitGlobalStrongLIP fun x => False
+'StrongLipGrammar.split_global_strong_lip_fails_Km' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongLipGrammar.per_xyx_not_bridge_free (ix iy : Nat) (hne : ix ≠ iy) : ¬BridgeFree (C_per_xyx ix iy)
+'StrongLipGrammar.per_xyx_not_bridge_free' depends on axioms: [propext, Quot.sound]
+StrongLipGrammar.per_xyx_not_equiv_bridge_free (ix iy : Nat) (hne : ix ≠ iy) (C' : Condition → Prop) :
+  BridgeFree C' → ¬∀ (A : Formula), Valid (C_per_xyx ix iy) A ↔ Valid C' A
+'StrongLipGrammar.per_xyx_not_equiv_bridge_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongLipGrammar.per_xyx_has_strong_lip (ix iy : Nat) (hne : ix ≠ iy) : StrongLIP (C_per_xyx ix iy)
+'StrongLipGrammar.per_xyx_has_strong_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongLipGrammar.per_xyx_fails_global_strong_lip (ix iy : Nat) (hne : ix ≠ iy) : ¬GlobalStrongLIP (C_per_xyx ix iy)
+'StrongLipGrammar.per_xyx_fails_global_strong_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongLipGrammar.xyx_fails_strong_cip (ix iy : Nat) (hne : ix ≠ iy) : ¬StrongCIP (C_xyx ix iy)
+'StrongLipGrammar.xyx_fails_strong_cip' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongLipGrammar.four_xyx_fails_strong_cip (ix iy : Nat) (hne : ix ≠ iy) : ¬StrongCIP (C_four_xyx ix iy)
+'StrongLipGrammar.four_xyx_fails_strong_cip' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongLipGrammar.sym_xyx_fails_strong_cip (ix iy : Nat) (hne : ix ≠ iy) : ¬StrongCIP (C_sym_xyx ix iy)
+'StrongLipGrammar.sym_xyx_fails_strong_cip' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongLipGrammar.eucl_xyx_fails_strong_cip (ix iy : Nat) (hne : ix ≠ iy) : ¬StrongCIP (C_eucl_xyx ix iy)
+'StrongLipGrammar.eucl_xyx_fails_strong_cip' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongLipGrammar.serial_per_xyx_fails_strong_cip (ix iy : Nat) (hne : ix ≠ iy) : ¬StrongCIP (C_serial_per_xyx ix iy)
+'StrongLipGrammar.serial_per_xyx_fails_strong_cip' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongLipGrammar.per_xyzx_fails_strong_cip (ix iy iz : Nat) (hxy : ix ≠ iy) (hxz : ix ≠ iz) (hyz : iy ≠ iz) :
+  ¬StrongCIP (C_per_xyzx ix iy iz)
+'StrongLipGrammar.per_xyzx_fails_strong_cip' depends on axioms: [propext, Classical.choice, Quot.sound]

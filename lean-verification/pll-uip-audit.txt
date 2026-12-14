@@ -1,0 +1,80 @@
+af02b7a4ec00a18d8fe931db9a3da6efdf78835634d28d019430603edef3ea38  manuscripts/pll-uip.pdf
+175378d5e4f59e4a0a7abbf71f9ba5f45649d89a7a9ab059a3ff9f86c183c8f5  manuscripts/sources/pll-uip-verification.zip
+
+Lean checks cut, equivalence with the Hilbert system, the two witness interpolants and strictness of the iteration hierarchy.
+
+'PllUip.gminus_weakening' depends on axioms: [propext]
+'PllUip.gminus_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PllUip.gminus_cut_multiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PllUip.gminus_cut_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PllUip.gminus_iff_ielMinus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PllUip.ielMinus_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PllUip.ielMinus_disjunction_property' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PllUip.not_ielMinus_box_bot_to_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PllUip.ieln_exact_post_interpolant' depends on axioms: [propext]
+'PllUip.ieln_exact_pre_interpolant' depends on axioms: [propext]
+'PllUip.pll_exact_uniform_interpolants' depends on axioms: [propext]
+'PllUip.ieln_stabilizes_at_bound' depends on axioms: [propext]
+'PllUip.ieln_strict_below_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PllUip.ieln_strict_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PllUip.gminus_weakening' depends on axioms: [propext]
+'PllUip.gminus_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PllUip.gminus_cut_multiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PllUip.gminus_cut_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PllUip.gminus_iff_ielMinus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PllUip.ielMinus_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PllUip.ielMinus_disjunction_property' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PllUip.not_ielMinus_box_bot_to_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PllUip.ieln_exact_post_interpolant' depends on axioms: [propext]
+'PllUip.ieln_exact_pre_interpolant' depends on axioms: [propext]
+'PllUip.pll_exact_uniform_interpolants' depends on axioms: [propext]
+'PllUip.ieln_stabilizes_at_bound' depends on axioms: [propext]
+'PllUip.ieln_strict_below_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PllUip.ieln_strict_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+PllUip.gminus_weakening {n : Nat} {Γ : List PllUip.Form} {χ : PllUip.Form} (a : PllUip.Form) :
+  PllUip.GMinus n Γ χ → PllUip.GMinus n (a :: Γ) χ
+'PllUip.gminus_weakening' depends on axioms: [propext]
+PllUip.gminus_contraction {n : Nat} {Γ : List PllUip.Form} {χ : PllUip.Form} (a : PllUip.Form) :
+  PllUip.GMinus n (a :: a :: Γ) χ → PllUip.GMinus n (a :: Γ) χ
+'PllUip.gminus_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+PllUip.gminus_cut_multiplicative {Γ Λ : List PllUip.Form} {γ χ : PllUip.Form} (h1 : PllUip.GMinusProv Γ γ)
+  (h2 : PllUip.GMinusProv (γ :: Λ) χ) : PllUip.GMinusProv (Γ ++ Λ) χ
+'PllUip.gminus_cut_multiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+PllUip.gminus_cut_additive {Γ : List PllUip.Form} {γ χ : PllUip.Form} (h1 : PllUip.GMinusProv Γ γ)
+  (h2 : PllUip.GMinusProv (γ :: Γ) χ) : PllUip.GMinusProv Γ χ
+'PllUip.gminus_cut_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+PllUip.gminus_iff_ielMinus (Γ : List PllUip.Form) (χ : PllUip.Form) :
+  PllUip.GMinusProv Γ χ ↔ PllUip.IelMinus ((PllUip.conjList Γ).imp χ)
+'PllUip.gminus_iff_ielMinus' depends on axioms: [propext, Classical.choice, Quot.sound]
+PllUip.ielMinus_consistent : ¬PllUip.IelMinus PllUip.Form.bot
+'PllUip.ielMinus_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PllUip.ielMinus_disjunction_property {α β : PllUip.Form} (h : PllUip.IelMinus (α.or β)) :
+  PllUip.IelMinus α ∨ PllUip.IelMinus β
+'PllUip.ielMinus_disjunction_property' depends on axioms: [propext, Classical.choice, Quot.sound]
+PllUip.not_ielMinus_box_bot_to_bot : ¬PllUip.IelMinus (PllUip.Form.bot.box.imp PllUip.Form.bot)
+'PllUip.not_ielMinus_box_bot_to_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+PllUip.ieln_exact_post_interpolant {extra : PllUip.Form → Prop} (n p q r : Nat) (hpq : p ≠ q) (hpr : p ≠ r)
+  (hclosed : ∀ (σ : Nat → PllUip.Form) (φ : PllUip.Form), extra φ → extra (PllUip.subst σ φ))
+  (hstab : ∀ (α : PllUip.Form), extra ((PllUip.boxN (n + 1) α).imp (PllUip.boxN n α))) :
+  PllUip.IsUniformPostInterpolant (PllUip.IelHilb extra) p (PllUip.phiPost p q r) (PllUip.interpPost n q r)
+'PllUip.ieln_exact_post_interpolant' depends on axioms: [propext]
+PllUip.ieln_exact_pre_interpolant {extra : PllUip.Form → Prop} (n p q r : Nat) (hpq : p ≠ q) (hpr : p ≠ r)
+  (hclosed : ∀ (σ : Nat → PllUip.Form) (φ : PllUip.Form), extra φ → extra (PllUip.subst σ φ))
+  (hstab : ∀ (α : PllUip.Form), extra ((PllUip.boxN (n + 1) α).imp (PllUip.boxN n α))) :
+  PllUip.IsUniformPreInterpolant (PllUip.IelHilb extra) p (PllUip.phiPre p q r) (PllUip.interpPre n q r)
+'PllUip.ieln_exact_pre_interpolant' depends on axioms: [propext]
+PllUip.pll_exact_uniform_interpolants (p q r : Nat) (hpq : p ≠ q) (hpr : p ≠ r) :
+  PllUip.IsUniformPostInterpolant PllUip.PLL p (PllUip.phiPost p q r) (PllUip.interpPost 1 q r) ∧
+    PllUip.IsUniformPreInterpolant PllUip.PLL p (PllUip.phiPre p q r) (PllUip.interpPre 1 q r)
+'PllUip.pll_exact_uniform_interpolants' depends on axioms: [propext]
+PllUip.ieln_stabilizes_at_bound (n k q r : Nat) (hk : n ≤ k) :
+  PllUip.IelN n ((PllUip.interpPost k q r).iff (PllUip.interpPost n q r))
+'PllUip.ieln_stabilizes_at_bound' depends on axioms: [propext]
+PllUip.ieln_strict_below_bound (n i j q r : Nat) (hn : 1 ≤ n) (hij : i < j) (hjn : j ≤ n) (hqr : q ≠ r) :
+  ¬PllUip.IelN n ((PllUip.interpPost i q r).imp (PllUip.interpPost j q r))
+'PllUip.ieln_strict_below_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PllUip.ieln_strict_hierarchy (n q : Nat) (hn : 1 ≤ n) :
+  (∀ (φ : PllUip.Form), PllUip.IelN (n + 1) φ → PllUip.IelN n φ) ∧
+    PllUip.IelN n ((PllUip.boxN (n + 1) (PllUip.Form.var q)).imp (PllUip.boxN n (PllUip.Form.var q))) ∧
+      ¬PllUip.IelN (n + 1) ((PllUip.boxN (n + 1) (PllUip.Form.var q)).imp (PllUip.boxN n (PllUip.Form.var q)))
+'PllUip.ieln_strict_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]

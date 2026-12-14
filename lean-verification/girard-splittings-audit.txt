@@ -1,0 +1,94 @@
+56e80ce9f26ecfd1f72249a6482d29d1ccf9cf23365b70f7ddcbd843714ac8c8  manuscripts/girard-splittings.pdf
+99ae0fd5d3577d3be21ea0fbd51b5a019329a5ecc07b970cb0fcb77f78f43e45  manuscripts/sources/girard-splittings-verification.zip
+
+Lean checks the phase construction, nilpotency, quotient embedding and absence of completely join prime elements and splitting pairs.
+
+'GirardSplittings.Subvariety.ofAlg_freeAlg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirardSplittings.Subvariety.splittingPair_completelyJoinPrime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GirardSplittings.PhaseSpace.phaseAlg' depends on axioms: [propext, Quot.sound]
+'GirardSplittings.Perturbed.Bn_simple_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirardSplittings.Perturbed.Bn_w_pow_n_ne_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirardSplittings.Perturbed.Bn_models_w_pow_succ_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirardSplittings.Perturbed.Bn_models_sepEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirardSplittings.Perturbed.not_in_V_Bn_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirardSplittings.AlmostEmbed.barV_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirardSplittings.AlmostEmbed.alg_le_iSup_Bn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirardSplittings.no_splitting_algebra_in_GA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirardSplittings.no_completely_join_prime_in_GA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirardSplittings.no_splitting_pair_in_GA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirardSplittings.Subvariety.ofAlg_freeAlg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirardSplittings.Subvariety.splittingPair_completelyJoinPrime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GirardSplittings.PhaseSpace.phaseAlg' depends on axioms: [propext, Quot.sound]
+'GirardSplittings.Perturbed.Bn_simple_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirardSplittings.Perturbed.Bn_w_pow_n_ne_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirardSplittings.Perturbed.Bn_models_w_pow_succ_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirardSplittings.Perturbed.Bn_models_sepEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirardSplittings.Perturbed.not_in_V_Bn_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirardSplittings.AlmostEmbed.barV_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirardSplittings.AlmostEmbed.alg_le_iSup_Bn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirardSplittings.no_splitting_algebra_in_GA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirardSplittings.no_completely_join_prime_in_GA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirardSplittings.no_splitting_pair_in_GA' depends on axioms: [propext, Classical.choice, Quot.sound]
+GirardSplittings.Subvariety.ofAlg_freeAlg (V : GirardSplittings.Subvariety) :
+  GirardSplittings.Subvariety.ofAlg V.freeAlg = V
+'GirardSplittings.Subvariety.ofAlg_freeAlg' depends on axioms: [propext, Classical.choice, Quot.sound]
+GirardSplittings.Subvariety.splittingPair_completelyJoinPrime {U V : GirardSplittings.Subvariety}
+  (h : U.SplittingPair V) : V.CompletelyJoinPrime
+'GirardSplittings.Subvariety.splittingPair_completelyJoinPrime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GirardSplittings.PhaseSpace.phaseAlg.{u} {M : Type u} (CM : GirardSplittings.CommMonoid M) (D : M → Prop) :
+  GirardSplittings.GirardAlgebra (GirardSplittings.PhaseSpace.Closed CM D)
+'GirardSplittings.PhaseSpace.phaseAlg' depends on axioms: [propext, Quot.sound]
+GirardSplittings.Perturbed.Bn_simple_nilpotent.{u} {A : Type u} (G : GirardSplittings.GirardAlgebra A) {n : Nat}
+  (hn : 3 ≤ n) (X : GirardSplittings.Perturbed.BnCarrier G hn)
+  (hX : ¬(GirardSplittings.Perturbed.Bn G hn).le (GirardSplittings.Perturbed.Bn G hn).one X) :
+  (GirardSplittings.Perturbed.Bn G hn).pow
+      ((GirardSplittings.Perturbed.Bn G hn).meet X (GirardSplittings.Perturbed.Bn G hn).one) (n + 1) =
+    (GirardSplittings.Perturbed.Bn G hn).bot
+'GirardSplittings.Perturbed.Bn_simple_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+GirardSplittings.Perturbed.Bn_w_pow_n_ne_bot.{u} {A : Type u} (G : GirardSplittings.GirardAlgebra A) {n : Nat}
+  (hn : 3 ≤ n) (ρ : Nat → GirardSplittings.Perturbed.BnCarrier G hn) :
+  (GirardSplittings.Perturbed.Bn G hn).pow
+      (GirardSplittings.GTerm.eval (GirardSplittings.Perturbed.Bn G hn) ρ GirardSplittings.Perturbed.wTerm) n ≠
+    (GirardSplittings.Perturbed.Bn G hn).bot
+'GirardSplittings.Perturbed.Bn_w_pow_n_ne_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+GirardSplittings.Perturbed.Bn_models_w_pow_succ_bot.{u} {A : Type u} (G : GirardSplittings.GirardAlgebra A) {n : Nat}
+  (hn : 3 ≤ n) :
+  GirardSplittings.ModelsEq (GirardSplittings.Perturbed.Bn G hn)
+    { lhs := GirardSplittings.Perturbed.wTerm.pow (n + 1), rhs := GirardSplittings.GTerm.bot }
+'GirardSplittings.Perturbed.Bn_models_w_pow_succ_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+GirardSplittings.Perturbed.Bn_models_sepEq.{u} {A : Type u} (G : GirardSplittings.GirardAlgebra A) {n : Nat}
+  (hn : 3 ≤ n) : GirardSplittings.ModelsEq (GirardSplittings.Perturbed.Bn G hn) (GirardSplittings.Perturbed.sepEq n)
+'GirardSplittings.Perturbed.Bn_models_sepEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GirardSplittings.Perturbed.not_in_V_Bn_unique {A : Type} (G : GirardSplittings.GirardAlgebra A) (hNT : G.Nontrivial)
+  {n1 n2 : Nat} (hn1 : 3 ≤ n1) (hn2 : 3 ≤ n2)
+  (h1 :
+    (GirardSplittings.Subvariety.ofAlg G).le (GirardSplittings.Subvariety.ofAlg (GirardSplittings.Perturbed.Bn G hn1)))
+  (h2 :
+    (GirardSplittings.Subvariety.ofAlg G).le
+      (GirardSplittings.Subvariety.ofAlg (GirardSplittings.Perturbed.Bn G hn2))) :
+  n1 = n2
+'GirardSplittings.Perturbed.not_in_V_Bn_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+GirardSplittings.AlmostEmbed.barV_injective {A : Type} (G : GirardSplittings.GirardAlgebra A) (hNT : G.Nontrivial)
+  (k : Nat) (hk : 3 ≤ k) (a b : A)
+  (h :
+    (GirardSplittings.AlmostEmbed.barV G hNT k hk).toFun a = (GirardSplittings.AlmostEmbed.barV G hNT k hk).toFun b) :
+  a = b
+'GirardSplittings.AlmostEmbed.barV_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+GirardSplittings.AlmostEmbed.alg_le_iSup_Bn {A : Type} (G : GirardSplittings.GirardAlgebra A) (hNT : G.Nontrivial)
+  (k : Nat) (hk : 3 ≤ k) :
+  (GirardSplittings.Subvariety.ofAlg G).le
+    (GirardSplittings.Subvariety.iSup fun i => GirardSplittings.Subvariety.ofAlg (GirardSplittings.Perturbed.Bn G ⋯))
+'GirardSplittings.AlmostEmbed.alg_le_iSup_Bn' depends on axioms: [propext, Classical.choice, Quot.sound]
+GirardSplittings.no_splitting_algebra_in_GA {A : Type} (G : GirardSplittings.GirardAlgebra A) (hNT : G.Nontrivial) :
+  ¬(GirardSplittings.Subvariety.ofAlg G).CompletelyJoinPrime
+'GirardSplittings.no_splitting_algebra_in_GA' depends on axioms: [propext, Classical.choice, Quot.sound]
+GirardSplittings.no_completely_join_prime_in_GA (V : GirardSplittings.Subvariety) : ¬V.CompletelyJoinPrime
+'GirardSplittings.no_completely_join_prime_in_GA' depends on axioms: [propext, Classical.choice, Quot.sound]
+GirardSplittings.no_splitting_pair_in_GA (U V : GirardSplittings.Subvariety) : ¬U.SplittingPair V
+'GirardSplittings.no_splitting_pair_in_GA' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,109 @@
+cc59b479476f534f81fef6cffacdeaf235b39fe5894b9d237d0340b304ba23da  manuscripts/lgp-s4-semantics.pdf
+c49d918875f11aa19beab4b9ff64beca40b12f9ef4331d7af98c12a7f7151b97  manuscripts/sources/lgp-s4-semantics-verification.zip
+
+Lean checks the failure of modus ponens, soundness and completeness for the extended calculus, the single world construction and projection results.
+
+'LgpS4.cut_free_fails_modus_ponens' depends on axioms: [propext]
+'LgpS4.cut_free_no_classical_semantics' depends on axioms: [propext]
+'LgpS4.cut_closure_strictly_stronger' depends on axioms: [propext]
+'LgpS4.soundness_cut_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LgpS4.soundness_cut_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LgpS4.strong_soundness_fitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LgpS4.strong_soundness_mkrtychev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LgpS4.strong_completeness_fitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LgpS4.strong_completeness_mkrtychev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LgpS4.lgp_soundness_completeness_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LgpS4.finite_model_property_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LgpS4.semantic_forgetful_projection' depends on axioms: [propext]
+'LgpS4.cut_closed_projects_to_S4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LgpS4.strict_refinement_tautology' depends on axioms: [propext]
+'LgpS4.strict_refinement_witness_swap' depends on axioms: [propext]
+'LgpS4.derives_axiomT' does not depend on any axioms
+'LgpS4.derives_positive_introspection' does not depend on any axioms
+'LgpS4.derives_wang_example1' does not depend on any axioms
+'LgpS4.derives_axiomK' does not depend on any axioms
+'LgpS4.cut_free_fails_modus_ponens' depends on axioms: [propext]
+'LgpS4.cut_free_no_classical_semantics' depends on axioms: [propext]
+'LgpS4.cut_closure_strictly_stronger' depends on axioms: [propext]
+'LgpS4.soundness_cut_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LgpS4.soundness_cut_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LgpS4.strong_soundness_fitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LgpS4.strong_soundness_mkrtychev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LgpS4.strong_completeness_fitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LgpS4.strong_completeness_mkrtychev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LgpS4.lgp_soundness_completeness_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LgpS4.finite_model_property_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LgpS4.semantic_forgetful_projection' depends on axioms: [propext]
+'LgpS4.cut_closed_projects_to_S4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LgpS4.strict_refinement_tautology' depends on axioms: [propext]
+'LgpS4.strict_refinement_witness_swap' depends on axioms: [propext]
+'LgpS4.derives_axiomT' does not depend on any axioms
+'LgpS4.derives_positive_introspection' does not depend on any axioms
+'LgpS4.derives_wang_example1' does not depend on any axioms
+'LgpS4.derives_axiomK' does not depend on any axioms
+LgpS4.cut_free_fails_modus_ponens :
+  (∃ t, LgpS4.Derives [] [LgpS4.witnessA] t) ∧
+    (∃ t, LgpS4.Derives [] [LgpS4.witnessA.imp LgpS4.witnessB] t) ∧ ¬∃ t, LgpS4.Derives [] [LgpS4.witnessB] t
+'LgpS4.cut_free_fails_modus_ponens' depends on axioms: [propext]
+LgpS4.cut_free_no_classical_semantics {W : Type} (sat : W → LgpS4.Form → Prop)
+  (hImp : ∀ (w : W) (A B : LgpS4.Form), sat w (A.imp B) ↔ sat w A → sat w B)
+  (hSound : ∀ {A : LgpS4.Form} {t : LgpS4.Term}, LgpS4.Derives [] [A] t → ∀ (w : W), sat w A) :
+  (∀ (w : W), sat w LgpS4.witnessB) ∧ ¬∃ t, LgpS4.Derives [] [LgpS4.witnessB] t
+'LgpS4.cut_free_no_classical_semantics' depends on axioms: [propext]
+LgpS4.cut_closure_strictly_stronger : LgpS4.CutDerives [] [LgpS4.witnessB] ∧ ¬∃ t, LgpS4.Derives [] [LgpS4.witnessB] t
+'LgpS4.cut_closure_strictly_stronger' depends on axioms: [propext]
+LgpS4.soundness_cut_free {Γ Δ : List LgpS4.Form} {t : LgpS4.Term} (h : LgpS4.Derives Γ Δ t) : LgpS4.FittingValidSeq Γ Δ
+'LgpS4.soundness_cut_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+LgpS4.soundness_cut_closed {Γ Δ : List LgpS4.Form} (h : LgpS4.CutDerives Γ Δ) : LgpS4.FittingValidSeq Γ Δ
+'LgpS4.soundness_cut_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+LgpS4.strong_soundness_fitting {Φ : LgpS4.Form → Prop} {A : LgpS4.Form} (h : LgpS4.Entails Φ A) :
+  LgpS4.FittingEntails Φ A
+'LgpS4.strong_soundness_fitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+LgpS4.strong_soundness_mkrtychev {Φ : LgpS4.Form → Prop} {A : LgpS4.Form} (h : LgpS4.Entails Φ A) :
+  LgpS4.MkrtychevEntails Φ A
+'LgpS4.strong_soundness_mkrtychev' depends on axioms: [propext, Classical.choice, Quot.sound]
+LgpS4.strong_completeness_fitting {Φ : LgpS4.Form → Prop} {A : LgpS4.Form} (h : LgpS4.FittingEntails Φ A) :
+  LgpS4.Entails Φ A
+'LgpS4.strong_completeness_fitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+LgpS4.strong_completeness_mkrtychev {Φ : LgpS4.Form → Prop} {A : LgpS4.Form} (h : LgpS4.MkrtychevEntails Φ A) :
+  LgpS4.Entails Φ A
+'LgpS4.strong_completeness_mkrtychev' depends on axioms: [propext, Classical.choice, Quot.sound]
+LgpS4.lgp_soundness_completeness_equiv (Φ : LgpS4.Form → Prop) (A : LgpS4.Form) :
+  (LgpS4.Entails Φ A ↔ LgpS4.FittingEntails Φ A) ∧ (LgpS4.Entails Φ A ↔ LgpS4.MkrtychevEntails Φ A)
+'LgpS4.lgp_soundness_completeness_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+LgpS4.finite_model_property_unit {Φ : LgpS4.Form → Prop} (hΦ : LgpS4.Consistent Φ) :
+  ∃ M, ∀ (A : LgpS4.Form), Φ A → M.forces A
+'LgpS4.finite_model_property_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+LgpS4.semantic_forgetful_projection {A : LgpS4.Form} (h : LgpS4.FittingValid A) : LgpS4.S4Valid (LgpS4.forget A)
+'LgpS4.semantic_forgetful_projection' depends on axioms: [propext]
+LgpS4.cut_closed_projects_to_S4 {A : LgpS4.Form} (h : LgpS4.CutDerives [] [A]) : LgpS4.S4Valid (LgpS4.forget A)
+'LgpS4.cut_closed_projects_to_S4' depends on axioms: [propext, Classical.choice, Quot.sound]
+LgpS4.strict_refinement_tautology :
+  have F := LgpS4.Form.jst (LgpS4.Term.var 0) ((LgpS4.Form.atom 0).imp (LgpS4.Form.atom 0));
+  LgpS4.S4Valid (LgpS4.forget F) ∧ ¬LgpS4.FittingValid F
+'LgpS4.strict_refinement_tautology' depends on axioms: [propext]
+LgpS4.strict_refinement_witness_swap :
+  have F :=
+    (LgpS4.Form.jst (LgpS4.Term.var 0) (LgpS4.Form.atom 0)).imp (LgpS4.Form.jst (LgpS4.Term.var 1) (LgpS4.Form.atom 0));
+  LgpS4.S4Valid (LgpS4.forget F) ∧ ¬LgpS4.FittingValid F
+'LgpS4.strict_refinement_witness_swap' depends on axioms: [propext]
+LgpS4.derives_axiomT (s : LgpS4.Term) (A : LgpS4.Form) (c : Nat) :
+  LgpS4.Derives [] [(LgpS4.Form.jst s A).imp A] (LgpS4.Term.const c).L.I_R
+'LgpS4.derives_axiomT' does not depend on any axioms
+LgpS4.derives_positive_introspection (s : LgpS4.Term) (A : LgpS4.Form) (c : Nat) :
+  LgpS4.Derives [LgpS4.Form.jst s A] [LgpS4.Form.jst (s.bang.app (LgpS4.Term.const c)) (LgpS4.Form.jst s A)]
+    (LgpS4.Term.const c).bang
+'LgpS4.derives_positive_introspection' does not depend on any axioms
+LgpS4.derives_wang_example1 (x : LgpS4.Term) (A : LgpS4.Form) (c : Nat) :
+  LgpS4.Derives []
+    [(LgpS4.Form.jst x A).imp
+        (LgpS4.Form.jst (x.bang.app (LgpS4.Term.const c).L.bang)
+          (LgpS4.Form.jst (x.bang.app (LgpS4.Term.const c).L) A))]
+    (LgpS4.Term.const c).L.bang.bang.I_R
+'LgpS4.derives_wang_example1' does not depend on any axioms
+LgpS4.derives_axiomK (x y : LgpS4.Term) (A B : LgpS4.Form) (c₁ c₂ : Nat) :
+  have b := (LgpS4.Term.const c₁).I_L (LgpS4.Term.const c₂);
+  LgpS4.Derives []
+    [(LgpS4.Form.jst x (A.imp B)).imp ((LgpS4.Form.jst y A).imp (LgpS4.Form.jst (x.bang.app (y.bang.app b.L.E_L.L)) B))]
+    b.L.E_L.L.bang.I_R.I_R
+'LgpS4.derives_axiomK' does not depend on any axioms

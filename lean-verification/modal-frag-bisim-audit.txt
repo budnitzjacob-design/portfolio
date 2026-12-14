@@ -1,0 +1,98 @@
+49be93f0668c66ea05da9ba151fe8a20f1ea38a4333ed61bdd0d102784d6d859  manuscripts/modal-frag-bisim.pdf
+955ddb5da210fbf4429e06784751d3ac80412a3e820f6d4da69b6bbfc1a467a2  manuscripts/sources/modal-frag-bisim-verification.zip
+
+Lean checks invariance, the image finite converse, bounded games, arity bounds and three separation families.
+
+'ModalFragBisim.polyBisim_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.polyBisimilar_implies_modEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.gameWin_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.hennessy_milner_imageFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.game_characterization_imageFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.game_characterization_finiteProp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.baker_pixley_decomposable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.baker_pixley_bounded_collapse_imageFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.classical_bisim_iff_bounded_BF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.directed_sim_iff_bounded_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.sep_E2_box_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.sep_V2_diam_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.sep_L0_diam_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.polyBisim_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.polyBisimilar_implies_modEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.gameWin_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.hennessy_milner_imageFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.game_characterization_imageFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.game_characterization_finiteProp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.baker_pixley_decomposable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.baker_pixley_bounded_collapse_imageFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.classical_bisim_iff_bounded_BF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.directed_sim_iff_bounded_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.sep_E2_box_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.sep_V2_diam_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalFragBisim.sep_L0_diam_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalFragBisim.polyBisim_invariance {W P : Type} {K : ModalFragBisim.KripkeModel W P} {M : ModalFragBisim.ModalSig}
+  {C : ModalFragBisim.BoolClone} {bound : Option Nat} {Z : ModalFragBisim.PosFamily W}
+  (hZ : ModalFragBisim.IsPolyBisim K M C bound Z) (φ : ModalFragBisim.MForm P M C) (m : Nat)
+  (R : ModalFragBisim.BoolRel m) (w : Fin m → W) : Z m R w → R fun i => ModalFragBisim.eval K φ (w i)
+'ModalFragBisim.polyBisim_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalFragBisim.polyBisimilar_implies_modEquiv {W P : Type} {K : ModalFragBisim.KripkeModel W P}
+  {M : ModalFragBisim.ModalSig} {C : ModalFragBisim.BoolClone} {w₁ w₂ : W}
+  (h : ModalFragBisim.PolyBisimilar K M C w₁ w₂) : ModalFragBisim.ModEquiv K M C w₁ w₂
+'ModalFragBisim.polyBisimilar_implies_modEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalFragBisim.gameWin_invariance {W P : Type} {K : ModalFragBisim.KripkeModel W P} {M : ModalFragBisim.ModalSig}
+  {C : ModalFragBisim.BoolClone} {bound : Option Nat} (φ : ModalFragBisim.MForm P M C) (k m : Nat)
+  (R : ModalFragBisim.BoolRel m) (w : Fin m → W) :
+  φ.depth ≤ k → ModalFragBisim.GameWin K M C bound k m R w → R fun i => ModalFragBisim.eval K φ (w i)
+'ModalFragBisim.gameWin_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalFragBisim.hennessy_milner_imageFinite {W P : Type} {K : ModalFragBisim.KripkeModel W P} (hIF : K.ImageFinite)
+  (M : ModalFragBisim.ModalSig) (C : ModalFragBisim.BoolClone) (w₁ w₂ : W) :
+  ModalFragBisim.ModEquiv K M C w₁ w₂ ↔ ModalFragBisim.PolyBisimilar K M C w₁ w₂
+'ModalFragBisim.hennessy_milner_imageFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalFragBisim.game_characterization_imageFinite {W P : Type} {K : ModalFragBisim.KripkeModel W P} (hIF : K.ImageFinite)
+  (M : ModalFragBisim.ModalSig) (C : ModalFragBisim.BoolClone) (k m : Nat) (R : ModalFragBisim.BoolRel m)
+  (w : Fin m → W) :
+  ModalFragBisim.Inv C R ∧ ModalFragBisim.RelSatDepth K M C k R w ↔ ModalFragBisim.GameWin K M C none k m R w
+'ModalFragBisim.game_characterization_imageFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalFragBisim.game_characterization_finiteProp {W : Type} {N : Nat} (K : ModalFragBisim.KripkeModel W (Fin N))
+  (M : ModalFragBisim.ModalSig) (C : ModalFragBisim.BoolClone) (k m : Nat) (R : ModalFragBisim.BoolRel m)
+  (w : Fin m → W) :
+  ModalFragBisim.Inv C R ∧ ModalFragBisim.RelSatDepth K M C k R w ↔ ModalFragBisim.GameWin K M C none k m R w
+'ModalFragBisim.game_characterization_finiteProp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalFragBisim.baker_pixley_decomposable {d k : Nat} (_hd : d ≥ 1) {C : ModalFragBisim.BoolClone}
+  {h : ModalFragBisim.BoolOp (d + 1)} (hNU : ModalFragBisim.IsNearUnanimity h) (hmem : C.mem (d + 1) h)
+  {Q : ModalFragBisim.BoolRel k} (hQ : ModalFragBisim.Inv C Q) (hne : ∃ u, Q u) (t : Fin k → Bool)
+  (hproj : ∀ (s : Fin d → Fin k), ∃ u, Q u ∧ ∀ (j : Fin d), u (s j) = t (s j)) : Q t
+'ModalFragBisim.baker_pixley_decomposable' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalFragBisim.baker_pixley_bounded_collapse_imageFinite {W P : Type} [hP : Nonempty P]
+  {K : ModalFragBisim.KripkeModel W P} (hIF : K.ImageFinite) (M : ModalFragBisim.ModalSig)
+  (C : ModalFragBisim.BoolClone) {d : Nat} (hd : d ≥ 2) {h : ModalFragBisim.BoolOp (d + 1)}
+  (hNU : ModalFragBisim.IsNearUnanimity h) (hmem : C.mem (d + 1) h) (w₁ w₂ : W) :
+  ModalFragBisim.ModEquiv K M C w₁ w₂ ↔ ModalFragBisim.BoundedPolyBisimilar K M C d w₁ w₂
+'ModalFragBisim.baker_pixley_bounded_collapse_imageFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalFragBisim.classical_bisim_iff_bounded_BF {W P : Type} [hP : Nonempty P] (K : ModalFragBisim.KripkeModel W P)
+  (w₁ w₂ : W) :
+  (∃ Z, ModalFragBisim.IsClassicalBisim K Z ∧ Z w₁ w₂) ↔
+    ModalFragBisim.BoundedPolyBisimilar K ModalFragBisim.fullModalSig ModalFragBisim.cloneBF 2 w₁ w₂
+'ModalFragBisim.classical_bisim_iff_bounded_BF' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalFragBisim.directed_sim_iff_bounded_M {W P : Type} [hP : Nonempty P] (K : ModalFragBisim.KripkeModel W P)
+  (w₁ w₂ : W) :
+  (∃ S₁ S₂, ModalFragBisim.IsDirectedSim K S₁ ∧ ModalFragBisim.IsDirectedSim K S₂ ∧ S₁ w₁ w₂ ∧ S₂ w₂ w₁) ↔
+    ModalFragBisim.BoundedPolyBisimilar K ModalFragBisim.fullModalSig ModalFragBisim.cloneM 2 w₁ w₂
+'ModalFragBisim.directed_sim_iff_bounded_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalFragBisim.sep_E2_box_unbounded (n : Nat) :
+  ModalFragBisim.PolyBisimilar (ModalFragBisim.sepModelE2 n) ModalFragBisim.boxSig ModalFragBisim.cloneE2
+      ModalFragBisim.SepWorldE2.uRoot ModalFragBisim.SepWorldE2.vRoot ∧
+    ¬ModalFragBisim.BoundedPolyBisimilar (ModalFragBisim.sepModelE2 n) ModalFragBisim.boxSig ModalFragBisim.cloneE2 n
+        ModalFragBisim.SepWorldE2.uRoot ModalFragBisim.SepWorldE2.vRoot
+'ModalFragBisim.sep_E2_box_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalFragBisim.sep_V2_diam_unbounded (n : Nat) :
+  ModalFragBisim.PolyBisimilar (ModalFragBisim.sepModelV2 n) ModalFragBisim.diamSig ModalFragBisim.cloneV2
+      ModalFragBisim.SepWorldV2.uRoot ModalFragBisim.SepWorldV2.vRoot ∧
+    ¬ModalFragBisim.BoundedPolyBisimilar (ModalFragBisim.sepModelV2 n) ModalFragBisim.diamSig ModalFragBisim.cloneV2 n
+        ModalFragBisim.SepWorldV2.uRoot ModalFragBisim.SepWorldV2.vRoot
+'ModalFragBisim.sep_V2_diam_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModalFragBisim.sep_L0_diam_unbounded (n : Nat) :
+  ModalFragBisim.PolyBisimilar (ModalFragBisim.sepModelL0 n) ModalFragBisim.diamSig ModalFragBisim.cloneL0
+      ModalFragBisim.SepWorldL0.uRoot ModalFragBisim.SepWorldL0.vRoot ∧
+    ¬ModalFragBisim.BoundedPolyBisimilar (ModalFragBisim.sepModelL0 n) ModalFragBisim.diamSig ModalFragBisim.cloneL0 n
+        ModalFragBisim.SepWorldL0.uRoot ModalFragBisim.SepWorldL0.vRoot
+'ModalFragBisim.sep_L0_diam_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]

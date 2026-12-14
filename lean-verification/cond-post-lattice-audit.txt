@@ -1,0 +1,89 @@
+114f390dbf2e9e40df164eb0a0989447f5f196475e082fb409e731c508e168a3  manuscripts/cond-post-lattice.pdf
+b6adb8a46c8cab5dc25328234e9ba33bc7da3e25a152b1d1460b5023d653a3cd  manuscripts/sources/cond-post-lattice-verification.zip
+
+Lean checks compact coatoms on the conditional side, their absence on the multimodal side and both order nonisomorphisms.
+
+'CondPostLattice.not_orderIso_of_compact_coatom' depends on axioms: [propext, Quot.sound]
+'CondPostLattice.lindenbaumLimit_isCoatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondPostLattice.nextKOmega_compact_continuum_coatoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondPostLattice.nextKOmega_no_compact_coatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondPostLattice.logicCk_isCompact_and_isCoatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondPostLattice.logicCK_isCompact_and_isCoatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondPostLattice.four_compact_coatoms_distinct_ck' depends on axioms: [propext, Quot.sound]
+'CondPostLattice.four_compact_coatoms_distinct_CK' depends on axioms: [propext, Quot.sound]
+'CondPostLattice.nextKOmega_not_orderIso_nExtCk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondPostLattice.nExtCk_not_orderIso_nextKOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondPostLattice.nextKOmega_not_orderIso_NExtCK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondPostLattice.NExtCK_not_orderIso_nextKOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondPostLattice.not_orderIso_of_compact_coatom' depends on axioms: [propext, Quot.sound]
+'CondPostLattice.lindenbaumLimit_isCoatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondPostLattice.nextKOmega_compact_continuum_coatoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondPostLattice.nextKOmega_no_compact_coatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondPostLattice.logicCk_isCompact_and_isCoatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondPostLattice.logicCK_isCompact_and_isCoatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondPostLattice.four_compact_coatoms_distinct_ck' depends on axioms: [propext, Quot.sound]
+'CondPostLattice.four_compact_coatoms_distinct_CK' depends on axioms: [propext, Quot.sound]
+'CondPostLattice.nextKOmega_not_orderIso_nExtCk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondPostLattice.nExtCk_not_orderIso_nextKOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondPostLattice.nextKOmega_not_orderIso_NExtCK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CondPostLattice.NExtCK_not_orderIso_nextKOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+CondPostLattice.not_orderIso_of_compact_coatom.{u, v} {α : Type u} {β : Type v} {leA : α → α → Prop}
+  {leB : β → β → Prop} (hA : ∃ c, CondPostLattice.IsCompact leA c ∧ CondPostLattice.IsCoatom leA c)
+  (hB : ¬∃ d, CondPostLattice.IsCompact leB d ∧ CondPostLattice.IsCoatom leB d)
+  (e : CondPostLattice.OrderIso α β leA leB) : False
+'CondPostLattice.not_orderIso_of_compact_coatom' depends on axioms: [propext, Quot.sound]
+CondPostLattice.lindenbaumLimit_isCoatom (L₀ : CondPostLattice.NExtKOmega)
+  (hcons : ¬L₀.mem CondPostLattice.FmOmega.bot) :
+  CondPostLattice.IsCoatom CondPostLattice.leOmega (CondPostLattice.lindenbaumLimit L₀)
+'CondPostLattice.lindenbaumLimit_isCoatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CondPostLattice.nextKOmega_compact_continuum_coatoms {L : CondPostLattice.NExtKOmega}
+  (hcomp : CondPostLattice.IsCompact CondPostLattice.leOmega L) (hcons : ¬L.mem CondPostLattice.FmOmega.bot) :
+  ∃ f,
+    (∀ (S : Nat → Bool), CondPostLattice.leOmega L (f S) ∧ CondPostLattice.IsCoatom CondPostLattice.leOmega (f S)) ∧
+      ∀ (S₁ S₂ : Nat → Bool), f S₁ = f S₂ → S₁ = S₂
+'CondPostLattice.nextKOmega_compact_continuum_coatoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+CondPostLattice.nextKOmega_no_compact_coatom :
+  ¬∃ L, CondPostLattice.IsCompact CondPostLattice.leOmega L ∧ CondPostLattice.IsCoatom CondPostLattice.leOmega L
+'CondPostLattice.nextKOmega_no_compact_coatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CondPostLattice.logicCk_isCompact_and_isCoatom (m : Fin 4) :
+  CondPostLattice.IsCompact CondPostLattice.leCk (CondPostLattice.logicCk m) ∧
+    CondPostLattice.IsCoatom CondPostLattice.leCk (CondPostLattice.logicCk m)
+'CondPostLattice.logicCk_isCompact_and_isCoatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CondPostLattice.logicCK_isCompact_and_isCoatom (m : Fin 4) :
+  CondPostLattice.IsCompact CondPostLattice.leCK (CondPostLattice.logicCK m) ∧
+    CondPostLattice.IsCoatom CondPostLattice.leCK (CondPostLattice.logicCK m)
+'CondPostLattice.logicCK_isCompact_and_isCoatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CondPostLattice.four_compact_coatoms_distinct_ck (m₁ m₂ : Fin 4) :
+  CondPostLattice.logicCk m₁ = CondPostLattice.logicCk m₂ → m₁ = m₂
+'CondPostLattice.four_compact_coatoms_distinct_ck' depends on axioms: [propext, Quot.sound]
+CondPostLattice.four_compact_coatoms_distinct_CK (m₁ m₂ : Fin 4) :
+  CondPostLattice.logicCK m₁ = CondPostLattice.logicCK m₂ → m₁ = m₂
+'CondPostLattice.four_compact_coatoms_distinct_CK' depends on axioms: [propext, Quot.sound]
+CondPostLattice.nextKOmega_not_orderIso_nExtCk :
+  ∀
+    (a :
+      CondPostLattice.OrderIso CondPostLattice.NExtKOmega CondPostLattice.nExtCk CondPostLattice.leOmega
+        CondPostLattice.leCk),
+    False
+'CondPostLattice.nextKOmega_not_orderIso_nExtCk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CondPostLattice.nExtCk_not_orderIso_nextKOmega :
+  ∀
+    (a :
+      CondPostLattice.OrderIso CondPostLattice.nExtCk CondPostLattice.NExtKOmega CondPostLattice.leCk
+        CondPostLattice.leOmega),
+    False
+'CondPostLattice.nExtCk_not_orderIso_nextKOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+CondPostLattice.nextKOmega_not_orderIso_NExtCK :
+  ∀
+    (a :
+      CondPostLattice.OrderIso CondPostLattice.NExtKOmega CondPostLattice.NExtCK CondPostLattice.leOmega
+        CondPostLattice.leCK),
+    False
+'CondPostLattice.nextKOmega_not_orderIso_NExtCK' depends on axioms: [propext, Classical.choice, Quot.sound]
+CondPostLattice.NExtCK_not_orderIso_nextKOmega :
+  ∀
+    (a :
+      CondPostLattice.OrderIso CondPostLattice.NExtCK CondPostLattice.NExtKOmega CondPostLattice.leCK
+        CondPostLattice.leOmega),
+    False
+'CondPostLattice.NExtCK_not_orderIso_nextKOmega' depends on axioms: [propext, Classical.choice, Quot.sound]

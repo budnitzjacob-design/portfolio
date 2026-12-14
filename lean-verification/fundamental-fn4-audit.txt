@@ -1,0 +1,96 @@
+044d188faa3817bfd3f045cd174d3f8149390e701a15d22d5dbd0c654e7b40e5  manuscripts/fundamental-fn4.pdf
+3c076f8bb3845b8dfaba22be83135291996ecc09ad1962dc85e4aa98cdce7277  manuscripts/sources/fundamental-fn4-verification.zip
+
+Lean checks the canonical construction, soundness and completeness for the frame condition defined here and the finite failure of the additional case rule.
+
+'FundamentalFn4.fn4_alg_sound_and_complete' depends on axioms: [propext, Quot.sound]
+'FundamentalFn4.dualFN4Alg' depends on axioms: [propext, Quot.sound]
+'FundamentalFn4.dual_infinitary_box_dist' does not depend on any axioms
+'FundamentalFn4.dualFN4PlusAlg' depends on axioms: [propext, Quot.sound]
+'FundamentalFn4.FN4PlusFrame.toFN4Frame' does not depend on any axioms
+'FundamentalFn4.CanFrame.canFN4Frame' does not depend on any axioms
+'FundamentalFn4.CanFrame.canEmbed_is_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundamentalFn4.fn4_frame_sound' depends on axioms: [propext, Quot.sound]
+'FundamentalFn4.fn4_frame_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundamentalFn4.fn4_frame_sound_and_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundamentalFn4.f6_fails_indirect_enrichment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundamentalFn4.f6_refutes_box_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundamentalFn4.fn4_strictly_weaker_than_fn4plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundamentalFn4.fn4_alg_sound_and_complete' depends on axioms: [propext, Quot.sound]
+'FundamentalFn4.dualFN4Alg' depends on axioms: [propext, Quot.sound]
+'FundamentalFn4.dual_infinitary_box_dist' does not depend on any axioms
+'FundamentalFn4.dualFN4PlusAlg' depends on axioms: [propext, Quot.sound]
+'FundamentalFn4.FN4PlusFrame.toFN4Frame' does not depend on any axioms
+'FundamentalFn4.CanFrame.canFN4Frame' does not depend on any axioms
+'FundamentalFn4.CanFrame.canEmbed_is_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundamentalFn4.fn4_frame_sound' depends on axioms: [propext, Quot.sound]
+'FundamentalFn4.fn4_frame_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundamentalFn4.fn4_frame_sound_and_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundamentalFn4.f6_fails_indirect_enrichment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundamentalFn4.f6_refutes_box_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FundamentalFn4.fn4_strictly_weaker_than_fn4plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+FundamentalFn4.fn4_alg_sound_and_complete (φ ψ : FundamentalFn4.Formula) :
+  FundamentalFn4.DerivesFN4 φ ψ ↔ FundamentalFn4.SemAlgFN4 φ ψ
+'FundamentalFn4.fn4_alg_sound_and_complete' depends on axioms: [propext, Quot.sound]
+FundamentalFn4.dualFN4Alg (F : FundamentalFn4.FN4Frame) : FundamentalFn4.FN4Alg
+'FundamentalFn4.dualFN4Alg' depends on axioms: [propext, Quot.sound]
+FundamentalFn4.dual_infinitary_box_dist (F : FundamentalFn4.FN4Frame) {I : Type} (A : I → { U // F.IsProp U })
+  (C : { U // F.IsProp U }) (x : F.X) :
+  F.closure (fun u => ∃ i, (A i).val u) x ∧ F.boxOp C.val x → F.closure (fun u => ∃ i, (A i).val u ∧ F.boxOp C.val u) x
+'FundamentalFn4.dual_infinitary_box_dist' does not depend on any axioms
+FundamentalFn4.dualFN4PlusAlg (F : FundamentalFn4.FN4PlusFrame) : FundamentalFn4.FN4PlusAlg
+'FundamentalFn4.dualFN4PlusAlg' depends on axioms: [propext, Quot.sound]
+FundamentalFn4.FN4PlusFrame.toFN4Frame (F : FundamentalFn4.FN4PlusFrame) : FundamentalFn4.FN4Frame
+'FundamentalFn4.FN4PlusFrame.toFN4Frame' does not depend on any axioms
+FundamentalFn4.CanFrame.canFN4Frame (A : FundamentalFn4.FN4Alg) : FundamentalFn4.FN4Frame
+'FundamentalFn4.CanFrame.canFN4Frame' does not depend on any axioms
+FundamentalFn4.CanFrame.canEmbed_is_embedding (A : FundamentalFn4.FN4Alg) :
+  (∀ (a b : A.L),
+      A.le a b ↔
+        (FundamentalFn4.dualFN4Alg (FundamentalFn4.CanFrame.canFN4Frame A)).le (FundamentalFn4.CanFrame.canEmbed A a)
+          (FundamentalFn4.CanFrame.canEmbed A b)) ∧
+    FundamentalFn4.CanFrame.canEmbed A A.top = (FundamentalFn4.dualFN4Alg (FundamentalFn4.CanFrame.canFN4Frame A)).top ∧
+      FundamentalFn4.CanFrame.canEmbed A A.bot =
+          (FundamentalFn4.dualFN4Alg (FundamentalFn4.CanFrame.canFN4Frame A)).bot ∧
+        (∀ (a b : A.L),
+            FundamentalFn4.CanFrame.canEmbed A (A.inf a b) =
+              (FundamentalFn4.dualFN4Alg (FundamentalFn4.CanFrame.canFN4Frame A)).inf
+                (FundamentalFn4.CanFrame.canEmbed A a) (FundamentalFn4.CanFrame.canEmbed A b)) ∧
+          (∀ (a b : A.L),
+              FundamentalFn4.CanFrame.canEmbed A (A.sup a b) =
+                (FundamentalFn4.dualFN4Alg (FundamentalFn4.CanFrame.canFN4Frame A)).sup
+                  (FundamentalFn4.CanFrame.canEmbed A a) (FundamentalFn4.CanFrame.canEmbed A b)) ∧
+            (∀ (a : A.L),
+                FundamentalFn4.CanFrame.canEmbed A (A.neg a) =
+                  (FundamentalFn4.dualFN4Alg (FundamentalFn4.CanFrame.canFN4Frame A)).neg
+                    (FundamentalFn4.CanFrame.canEmbed A a)) ∧
+              ∀ (a : A.L),
+                FundamentalFn4.CanFrame.canEmbed A (A.box a) =
+                  (FundamentalFn4.dualFN4Alg (FundamentalFn4.CanFrame.canFN4Frame A)).box
+                    (FundamentalFn4.CanFrame.canEmbed A a)
+'FundamentalFn4.CanFrame.canEmbed_is_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+FundamentalFn4.fn4_frame_sound {φ ψ : FundamentalFn4.Formula} (h : FundamentalFn4.DerivesFN4 φ ψ) :
+  FundamentalFn4.SemFrameFN4 φ ψ
+'FundamentalFn4.fn4_frame_sound' depends on axioms: [propext, Quot.sound]
+FundamentalFn4.fn4_frame_complete {φ ψ : FundamentalFn4.Formula} (h : FundamentalFn4.SemFrameFN4 φ ψ) :
+  FundamentalFn4.DerivesFN4 φ ψ
+'FundamentalFn4.fn4_frame_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+FundamentalFn4.fn4_frame_sound_and_complete (φ ψ : FundamentalFn4.Formula) :
+  FundamentalFn4.DerivesFN4 φ ψ ↔ FundamentalFn4.SemFrameFN4 φ ψ
+'FundamentalFn4.fn4_frame_sound_and_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+FundamentalFn4.f6_fails_indirect_enrichment :
+  ¬∀ (x z y : FundamentalFn4.F6.X),
+      FundamentalFn4.F6.openRel z x →
+        FundamentalFn4.F6.openRel z y →
+          ∃ y', FundamentalFn4.F6.prerefines y' y ∧ FundamentalFn4.F6.openRel z y' ∧ FundamentalFn4.F6.acc y' x
+'FundamentalFn4.f6_fails_indirect_enrichment' depends on axioms: [propext, Classical.choice, Quot.sound]
+FundamentalFn4.f6_refutes_box_case :
+  (FundamentalFn4.evalFrame FundamentalFn4.F6 FundamentalFn4.f6Val FundamentalFn4.boxCaseLHS).val ⟨1, ⋯⟩ ∧
+    ¬(FundamentalFn4.evalFrame FundamentalFn4.F6 FundamentalFn4.f6Val FundamentalFn4.boxCaseRHS).val ⟨1, ⋯⟩
+'FundamentalFn4.f6_refutes_box_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+FundamentalFn4.fn4_strictly_weaker_than_fn4plus :
+  ¬FundamentalFn4.DerivesFN4 FundamentalFn4.boxCaseLHS FundamentalFn4.boxCaseRHS ∧
+    FundamentalFn4.DerivesFN4Plus FundamentalFn4.boxCaseLHS FundamentalFn4.boxCaseRHS ∧
+      ¬FundamentalFn4.SemFrameFN4 FundamentalFn4.boxCaseLHS FundamentalFn4.boxCaseRHS ∧
+        FundamentalFn4.SemFrameFN4Plus FundamentalFn4.boxCaseLHS FundamentalFn4.boxCaseRHS
+'FundamentalFn4.fn4_strictly_weaker_than_fn4plus' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,96 @@
+59628cd082ecfb7f67c854bf5176582ab76dfbd67301454da4464a085433677c  manuscripts/deep-pal-multiagent.pdf
+7d4f2c432ff084cd28cb47b40eda57840af1f9cf2953d19668266c5a0d077cb6  manuscripts/sources/deep-pal-multiagent-verification.zip
+
+Lean checks soundness, completeness from truth, cut admissibility, elimination and conservativity for the defined calculi. This does not certify arbitrary extensions of the event syntax.
+
+'DeepPalMultiagent.os5_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.os5_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.os5_cut_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.os5_mp_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.opal_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.opalCut_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.opal_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.opal_cut_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.opal_mp_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.opal_ann_elim_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.oeal_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.oealCut_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.oeal_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.oeal_cut_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.oeal_mp_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.oeal_action_elim_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.opal_oeal_conservative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.os5_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.os5_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.os5_cut_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.os5_mp_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.opal_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.opalCut_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.opal_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.opal_cut_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.opal_mp_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.opal_ann_elim_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.oeal_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.oealCut_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.oeal_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.oeal_cut_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.oeal_mp_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.oeal_action_elim_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepPalMultiagent.opal_oeal_conservative' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeepPalMultiagent.os5_sound {A B : DeepPalMultiagent.SForm} (h : DeepPalMultiagent.OS5 A B)
+  (M : DeepPalMultiagent.S5Model) (w : M.W) : DeepPalMultiagent.SForm.sat M w A → DeepPalMultiagent.SForm.sat M w B
+'DeepPalMultiagent.os5_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeepPalMultiagent.os5_complete {F0 : DeepPalMultiagent.SForm} (hval : F0.valid) :
+  DeepPalMultiagent.OS5 DeepPalMultiagent.SForm.top F0
+'DeepPalMultiagent.os5_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeepPalMultiagent.os5_cut_admissible {F : DeepPalMultiagent.SForm}
+  (h : DeepPalMultiagent.OS5Cut DeepPalMultiagent.SForm.top F) : DeepPalMultiagent.OS5 DeepPalMultiagent.SForm.top F
+'DeepPalMultiagent.os5_cut_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeepPalMultiagent.os5_mp_admissible {A B : DeepPalMultiagent.SForm}
+  (hA : DeepPalMultiagent.OS5 DeepPalMultiagent.SForm.top A)
+  (hAB : DeepPalMultiagent.OS5 DeepPalMultiagent.SForm.top (A.imp B)) :
+  DeepPalMultiagent.OS5 DeepPalMultiagent.SForm.top B
+'DeepPalMultiagent.os5_mp_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeepPalMultiagent.opal_sound {A B : DeepPalMultiagent.PForm} (h : DeepPalMultiagent.OPAL A B)
+  (M : DeepPalMultiagent.S5Model) (w : M.W) : A.sat M w → B.sat M w
+'DeepPalMultiagent.opal_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeepPalMultiagent.opalCut_sound {A B : DeepPalMultiagent.PForm} (h : DeepPalMultiagent.OPALCut A B)
+  (M : DeepPalMultiagent.S5Model) (w : M.W) : A.sat M w → B.sat M w
+'DeepPalMultiagent.opalCut_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeepPalMultiagent.opal_complete {F : DeepPalMultiagent.PForm} (hval : F.valid) :
+  DeepPalMultiagent.OPAL DeepPalMultiagent.PForm.top F
+'DeepPalMultiagent.opal_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeepPalMultiagent.opal_cut_admissible {F : DeepPalMultiagent.PForm}
+  (h : DeepPalMultiagent.OPALCut DeepPalMultiagent.PForm.top F) : DeepPalMultiagent.OPAL DeepPalMultiagent.PForm.top F
+'DeepPalMultiagent.opal_cut_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeepPalMultiagent.opal_mp_admissible {A B : DeepPalMultiagent.PForm}
+  (hA : DeepPalMultiagent.OPAL DeepPalMultiagent.PForm.top A)
+  (hAB : DeepPalMultiagent.OPAL DeepPalMultiagent.PForm.top (A.imp B)) :
+  DeepPalMultiagent.OPAL DeepPalMultiagent.PForm.top B
+'DeepPalMultiagent.opal_mp_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeepPalMultiagent.opal_ann_elim_equiv (F : DeepPalMultiagent.PForm) :
+  DeepPalMultiagent.OPAL DeepPalMultiagent.PForm.top (F.iff (DeepPalMultiagent.elimP F).toPForm)
+'DeepPalMultiagent.opal_ann_elim_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeepPalMultiagent.oeal_sound {A B : DeepPalMultiagent.EForm} (h : DeepPalMultiagent.OEAL A B)
+  (M : DeepPalMultiagent.S5Model) (w : M.W) : A.sat M w → B.sat M w
+'DeepPalMultiagent.oeal_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeepPalMultiagent.oealCut_sound {A B : DeepPalMultiagent.EForm} (h : DeepPalMultiagent.OEALCut A B)
+  (M : DeepPalMultiagent.S5Model) (w : M.W) : A.sat M w → B.sat M w
+'DeepPalMultiagent.oealCut_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeepPalMultiagent.oeal_complete {F : DeepPalMultiagent.EForm} (hval : F.valid) :
+  DeepPalMultiagent.OEAL DeepPalMultiagent.EForm.top F
+'DeepPalMultiagent.oeal_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeepPalMultiagent.oeal_cut_admissible {F : DeepPalMultiagent.EForm}
+  (h : DeepPalMultiagent.OEALCut DeepPalMultiagent.EForm.top F) : DeepPalMultiagent.OEAL DeepPalMultiagent.EForm.top F
+'DeepPalMultiagent.oeal_cut_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeepPalMultiagent.oeal_mp_admissible {A B : DeepPalMultiagent.EForm}
+  (hA : DeepPalMultiagent.OEAL DeepPalMultiagent.EForm.top A)
+  (hAB : DeepPalMultiagent.OEAL DeepPalMultiagent.EForm.top (A.imp B)) :
+  DeepPalMultiagent.OEAL DeepPalMultiagent.EForm.top B
+'DeepPalMultiagent.oeal_mp_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeepPalMultiagent.oeal_action_elim_equiv (F : DeepPalMultiagent.EForm) :
+  DeepPalMultiagent.OEAL DeepPalMultiagent.EForm.top (F.iff (DeepPalMultiagent.elimE F).toEForm)
+'DeepPalMultiagent.oeal_action_elim_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DeepPalMultiagent.opal_oeal_conservative (F : DeepPalMultiagent.PForm) :
+  DeepPalMultiagent.OPAL DeepPalMultiagent.PForm.top F ↔ DeepPalMultiagent.OEAL DeepPalMultiagent.EForm.top F.toEForm
+'DeepPalMultiagent.opal_oeal_conservative' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,60 @@
+67fbeea0e22ef8a05e0ed9a07174f146aa896c526eb69650993b900eadfb64c9  manuscripts/feng-s4-nonfinite.pdf
+887d97d96d320e23ae1a626a01d5c186e771a866f9a631b5e686fdc4d97b0c40  manuscripts/sources/feng-s4-nonfinite-verification.zip
+
+Lean checks the separating formula, local realization, nonderivability for any finite list of schemes valid on confluent frames and failure of the proposed smaller calculus.
+
+'FengS4NonFinite.cluster_decomp_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FengS4NonFinite.psiL_valid_S4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FengS4NonFinite.frameL_not_valid_psiL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FengS4NonFinite.wC1_tie_classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FengS4NonFinite.wC2_no_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FengS4NonFinite.frameL_local_S42_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FengS4NonFinite.no_finite_axiomatization_s4_s42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FengS4NonFinite.tg4_gs_incomplete_for_s4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FengS4NonFinite.cluster_decomp_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FengS4NonFinite.psiL_valid_S4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FengS4NonFinite.frameL_not_valid_psiL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FengS4NonFinite.wC1_tie_classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FengS4NonFinite.wC2_no_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FengS4NonFinite.frameL_local_S42_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FengS4NonFinite.no_finite_axiomatization_s4_s42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FengS4NonFinite.tg4_gs_incomplete_for_s4' depends on axioms: [propext, Classical.choice, Quot.sound]
+FengS4NonFinite.cluster_decomp_linear (F : KripkeFrame) (hS4 : IsS4 F) (L : Nat) (A B : F.W → Prop) (k : Nat)
+  (S : List F.W) :
+  S.length ≤ k →
+    S.Nodup →
+      (∀ (z : F.W), z ∈ S → ∀ (w : F.W), F.R z w → w ∈ S) →
+        (∀ (z : F.W), z ∈ S → L * countList (F.succ z) A = countList (F.succ z) B) → L * countList S A = countList S B
+'FengS4NonFinite.cluster_decomp_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+FengS4NonFinite.psiL_valid_S4 (L : Nat) (hL : L ≥ 2) : ValidOnClass IsS4 (psiL L)
+'FengS4NonFinite.psiL_valid_S4' depends on axioms: [propext, Classical.choice, Quot.sound]
+FengS4NonFinite.frameL_not_valid_psiL (L : Nat) (hL : L ≥ 2) : ¬ValidOnWeighted (frameL L) (psiL L)
+'FengS4NonFinite.frameL_not_valid_psiL' depends on axioms: [propext, Classical.choice, Quot.sound]
+FengS4NonFinite.wC1_tie_classify (L : Nat) (hL : L ≥ 2) (c : World L → Int) (hc : ∀ (u : World L), (c u).natAbs ≤ 1)
+  (hzero : dotW L c (wC1 L) = 0) :
+  (c World.c1a = 0 ∧
+      c World.c1b = 0 ∧ (∀ (k : Fin L), c (World.piv k) = 0) ∧ ∀ (j : Fin (2 ^ (L - 1))), c (World.pay j) = 0) ∨
+    ∃ k0 sgn,
+      (sgn = 1 ∨ sgn = -1) ∧
+        c World.c1a = sgn ∧
+          (c World.c1b = if ↑k0 + 1 < L then 0 else -sgn) ∧
+            (∀ (k : Fin L), c (World.piv k) = (if ↑k = ↑k0 then sgn else 0) - if ↑k = (↑k0 + 1) % L then sgn else 0) ∧
+              ∀ (j : Fin (2 ^ (L - 1))),
+                c (World.pay j) =
+                  (if bitSet ↑k0 ↑j = true then sgn else 0) - if bitSet ((↑k0 + 1) % L) ↑j = true then sgn else 0
+'FengS4NonFinite.wC1_tie_classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+FengS4NonFinite.wC2_no_ties (L : Nat) (hL : L ≥ 2) (c : World L → Int) (hc : ∀ (u : World L), (c u).natAbs ≤ 1)
+  (hzero : dotW L c (wC2 L) = 0) : (∀ (k : Fin L), c (World.piv k) = 0) ∧ ∀ (j : Fin (2 ^ (L - 1))), c (World.pay j) = 0
+'FengS4NonFinite.wC2_no_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+FengS4NonFinite.frameL_local_S42_realization (n : Nat) (V : Nat → World (n + 2) → Prop) :
+  ∃ MK,
+    IsS42 MK.F ∧
+      ∃ π,
+        (∀ (u : World (n + 2)), ∃ x, π x = u) ∧
+          ∀ (φ : Form), Form.usesVars n φ → ∀ (x : MK.F.W), MK.eval x φ ↔ { F := frameL (n + 2), V := V }.eval (π x) φ
+'FengS4NonFinite.frameL_local_S42_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+FengS4NonFinite.no_finite_axiomatization_s4_s42 (Γ : List Form) (hΓ : ∀ (χ : Form), χ ∈ Γ → ValidOnClass IsS42 χ) :
+  ValidOnClass IsS4 (psiL (Form.maxVarList Γ + 2)) ∧ ¬Provable Γ (psiL (Form.maxVarList Γ + 2))
+'FengS4NonFinite.no_finite_axiomatization_s4_s42' depends on axioms: [propext, Classical.choice, Quot.sound]
+FengS4NonFinite.tg4_gs_incomplete_for_s4 : ValidOnClass IsS4 axiomCD ∧ ¬Provable [axiomT, axiom4, axiomGS] axiomCD
+'FengS4NonFinite.tg4_gs_incomplete_for_s4' depends on axioms: [propext, Classical.choice, Quot.sound]

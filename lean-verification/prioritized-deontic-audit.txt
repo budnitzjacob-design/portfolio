@@ -1,0 +1,283 @@
+f2074a807ae3e40ea3b260e0558783175fb61ab399da3804342172ae03786ea6  manuscripts/prioritized-deontic.pdf
+f7fb7a88e279b2f1dc2b875928841058e301f4e6071a6381020b78daed72ea8b  manuscripts/sources/prioritized-deontic-verification.zip
+
+Lean checks order properties, consequence rules, embeddings under the stated premises, the four norm separation and the exception construction.
+
+'PrioritizedDeontic.idealityLe_preorder_and_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioritizedDeontic.idealityLe_flat_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioritizedDeontic.idealityLe_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioritizedDeontic.lexNormLe_total_and_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioritizedDeontic.prioritized_defeasible_SA_and_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioritizedDeontic.prioritized_conflict_resolution_and_no_explosion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PrioritizedDeontic.prioritized_no_drowning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioritizedDeontic.prioritized_no_prohibited_exception' depends on axioms: [propext, Quot.sound]
+'PrioritizedDeontic.hansson_system_P_and_RM_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioritizedDeontic.linear_priority_collapse_and_DP_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PrioritizedDeontic.violation_iff_not_guardedMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioritizedDeontic.prioritized_bridge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioritizedDeontic.prioritized_faithful_embedding_hansson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioritizedDeontic.prioritized_embedding_dp_and_linear_upgrade' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PrioritizedDeontic.modular_brewka_equivalence_and_nonmodular_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PrioritizedDeontic.permission_as_exception_consistency_and_non_collapse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PrioritizedDeontic.idealityLe_preorder_and_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioritizedDeontic.idealityLe_flat_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioritizedDeontic.idealityLe_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioritizedDeontic.lexNormLe_total_and_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioritizedDeontic.prioritized_defeasible_SA_and_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioritizedDeontic.prioritized_conflict_resolution_and_no_explosion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PrioritizedDeontic.prioritized_no_drowning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioritizedDeontic.prioritized_no_prohibited_exception' depends on axioms: [propext, Quot.sound]
+'PrioritizedDeontic.hansson_system_P_and_RM_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioritizedDeontic.linear_priority_collapse_and_DP_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PrioritizedDeontic.violation_iff_not_guardedMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioritizedDeontic.prioritized_bridge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioritizedDeontic.prioritized_faithful_embedding_hansson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrioritizedDeontic.prioritized_embedding_dp_and_linear_upgrade' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PrioritizedDeontic.modular_brewka_equivalence_and_nonmodular_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PrioritizedDeontic.permission_as_exception_consistency_and_non_collapse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PrioritizedDeontic.idealityLe_preorder_and_antisymm {n k : Nat} {W : Type}
+  (sys : PrioritizedDeontic.PrioritizedSystem n k) (val : W → PrioritizedDeontic.Valuation) :
+  (∀ (w : W), PrioritizedDeontic.idealityLe sys val w w) ∧
+    (∀ (w₁ w₂ w₃ : W),
+        PrioritizedDeontic.idealityLe sys val w₁ w₂ →
+          PrioritizedDeontic.idealityLe sys val w₂ w₃ → PrioritizedDeontic.idealityLe sys val w₁ w₃) ∧
+      ∀ (w₁ w₂ : W),
+        PrioritizedDeontic.idealityLe sys val w₁ w₂ ∧ PrioritizedDeontic.idealityLe sys val w₂ w₁ ↔
+          ∀ (i : Fin n), PrioritizedDeontic.violated sys (val w₁) i ↔ PrioritizedDeontic.violated sys (val w₂) i
+'PrioritizedDeontic.idealityLe_preorder_and_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrioritizedDeontic.idealityLe_flat_collapse {n k : Nat} {W : Type} (sys : PrioritizedDeontic.PrioritizedSystem n k)
+  (hflat : ∀ (i j : Fin n), ¬sys.lt i j) (val : W → PrioritizedDeontic.Valuation) (w₁ w₂ : W) :
+  PrioritizedDeontic.idealityLe sys val w₁ w₂ ↔
+    ∀ (i : Fin n), PrioritizedDeontic.violated sys (val w₁) i → PrioritizedDeontic.violated sys (val w₂) i
+'PrioritizedDeontic.idealityLe_flat_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrioritizedDeontic.idealityLe_smooth {n k : Nat} {W : Type} (sys : PrioritizedDeontic.PrioritizedSystem n k)
+  (val : W → PrioritizedDeontic.Valuation) (A : PrioritizedDeontic.PropForm) (w₁ : W)
+  (hw₁ : PrioritizedDeontic.evalProp (val w₁) A = true) :
+  PrioritizedDeontic.isMaximal (PrioritizedDeontic.idealityLe sys val)
+      (fun w => PrioritizedDeontic.evalProp (val w) A = true) w₁ ∨
+    ∃ w₂,
+      PrioritizedDeontic.isMaximal (PrioritizedDeontic.idealityLe sys val)
+          (fun w => PrioritizedDeontic.evalProp (val w) A = true) w₂ ∧
+        PrioritizedDeontic.idealityLt sys val w₂ w₁
+'PrioritizedDeontic.idealityLe_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrioritizedDeontic.lexNormLe_total_and_smooth {m L : Nat} {W : Type} (nb : PrioritizedDeontic.NormalityBase m L)
+  (val : W → PrioritizedDeontic.Valuation) :
+  (∀ (w : W), PrioritizedDeontic.lexNormLe nb val w w) ∧
+    (∀ (w₁ w₂ w₃ : W),
+        PrioritizedDeontic.lexNormLe nb val w₁ w₂ →
+          PrioritizedDeontic.lexNormLe nb val w₂ w₃ → PrioritizedDeontic.lexNormLe nb val w₁ w₃) ∧
+      (∀ (w₁ w₂ : W), PrioritizedDeontic.lexNormLe nb val w₁ w₂ ∨ PrioritizedDeontic.lexNormLe nb val w₂ w₁) ∧
+        ∀ (A : PrioritizedDeontic.PropForm) (w₁ : W),
+          PrioritizedDeontic.evalProp (val w₁) A = true →
+            PrioritizedDeontic.isMaximal (PrioritizedDeontic.lexNormLe nb val)
+                (fun w => PrioritizedDeontic.evalProp (val w) A = true) w₁ ∨
+              ∃ w₂,
+                PrioritizedDeontic.isMaximal (PrioritizedDeontic.lexNormLe nb val)
+                    (fun w => PrioritizedDeontic.evalProp (val w) A = true) w₂ ∧
+                  PrioritizedDeontic.lexNormLe nb val w₂ w₁ ∧ ¬PrioritizedDeontic.lexNormLe nb val w₁ w₂
+'PrioritizedDeontic.lexNormLe_total_and_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrioritizedDeontic.prioritized_defeasible_SA_and_inclusion :
+  (∀ {n k m L : Nat} {W : Type} {nb : PrioritizedDeontic.NormalityBase m L}
+      {sys : PrioritizedDeontic.PrioritizedSystem n k} (M : PrioritizedDeontic.TwoTierModel W nb sys) (i : Fin n)
+      (C : PrioritizedDeontic.PropForm),
+      (∀ (j : Fin n), ¬sys.lt i j) →
+        (∀ (j : Fin n), ¬PrioritizedDeontic.Overrides sys.hard (sys.obls j) (sys.obls i)) →
+          (∀ (p : Fin k), ¬PrioritizedDeontic.PermDerogates sys.hard (sys.perms p) (sys.obls i)) →
+            (∃ w, PrioritizedDeontic.evalProp (M.val w) (((sys.obls i).body.and C).and (sys.obls i).head) = true) →
+              PrioritizedDeontic.holdsObl M ((sys.obls i).body.and C) (sys.obls i).head) ∧
+    ∃ sys,
+      (∀ (j : Fin 2), ¬PrioritizedDeontic.Overrides sys.hard (sys.obls j) (sys.obls ⟨0, ⋯⟩)) ∧
+        PrioritizedDeontic.holdsObl (PrioritizedDeontic.canonicalModel PrioritizedDeontic.emptyNormBase sys)
+            PrioritizedDeontic.PropForm.top (sys.obls ⟨1, ⋯⟩).head ∧
+          ¬PrioritizedDeontic.holdsObl (PrioritizedDeontic.canonicalModel PrioritizedDeontic.emptyNormBase sys)
+              PrioritizedDeontic.PropForm.top (sys.obls ⟨0, ⋯⟩).head
+'PrioritizedDeontic.prioritized_defeasible_SA_and_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrioritizedDeontic.prioritized_conflict_resolution_and_no_explosion :
+  (∃ sys,
+      PrioritizedDeontic.holdsObl (PrioritizedDeontic.canonicalModel PrioritizedDeontic.emptyNormBase sys)
+          PrioritizedDeontic.PropForm.top (PrioritizedDeontic.PropForm.atom 0).neg ∧
+        ¬PrioritizedDeontic.holdsObl (PrioritizedDeontic.canonicalModel PrioritizedDeontic.emptyNormBase sys)
+              PrioritizedDeontic.PropForm.top (PrioritizedDeontic.PropForm.atom 0) ∧
+          PrioritizedDeontic.holdsHansson (PrioritizedDeontic.canonicalModel PrioritizedDeontic.emptyNormBase sys)
+              PrioritizedDeontic.PropForm.top (PrioritizedDeontic.PropForm.atom 0).neg ∧
+            ¬PrioritizedDeontic.holdsHansson (PrioritizedDeontic.canonicalModel PrioritizedDeontic.emptyNormBase sys)
+                PrioritizedDeontic.PropForm.top (PrioritizedDeontic.PropForm.atom 0)) ∧
+    ∃ sys,
+      PrioritizedDeontic.holdsObl (PrioritizedDeontic.canonicalModel PrioritizedDeontic.emptyNormBase sys)
+          PrioritizedDeontic.PropForm.top (PrioritizedDeontic.PropForm.atom 0) ∧
+        PrioritizedDeontic.holdsObl (PrioritizedDeontic.canonicalModel PrioritizedDeontic.emptyNormBase sys)
+            PrioritizedDeontic.PropForm.top (PrioritizedDeontic.PropForm.atom 0).neg ∧
+          ¬PrioritizedDeontic.holdsObl (PrioritizedDeontic.canonicalModel PrioritizedDeontic.emptyNormBase sys)
+              PrioritizedDeontic.PropForm.top (PrioritizedDeontic.PropForm.atom 1)
+'PrioritizedDeontic.prioritized_conflict_resolution_and_no_explosion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PrioritizedDeontic.prioritized_no_drowning {n k m L : Nat} {W : Type} {nb : PrioritizedDeontic.NormalityBase m L}
+  {sys : PrioritizedDeontic.PrioritizedSystem n k} (M : PrioritizedDeontic.TwoTierModel W nb sys) (i : Fin n)
+  (hmax : ∀ (j : Fin n), ¬sys.lt i j)
+  (hdef_abn :
+    ∀ (j : Fin n),
+      PrioritizedDeontic.Overrides sys.hard (sys.obls j) (sys.obls i) →
+        PrioritizedDeontic.holdsNormCond M PrioritizedDeontic.PropForm.top (sys.obls j).body.neg)
+  (hperm_abn :
+    ∀ (p : Fin k),
+      PrioritizedDeontic.PermDerogates sys.hard (sys.perms p) (sys.obls i) →
+        PrioritizedDeontic.holdsNormCond M PrioritizedDeontic.PropForm.top
+          ((sys.perms p).body.and (sys.perms p).head).neg)
+  (hsatAB : ∃ w, PrioritizedDeontic.evalProp (M.val w) ((sys.obls i).body.and (sys.obls i).head) = true)
+  (hnot_all :
+    ¬PrioritizedDeontic.holdsNormCond M PrioritizedDeontic.PropForm.top ((sys.obls i).body.imp (sys.obls i).head)) :
+  PrioritizedDeontic.holdsObl M (sys.obls i).body (sys.obls i).head
+'PrioritizedDeontic.prioritized_no_drowning' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrioritizedDeontic.prioritized_no_prohibited_exception (lt : Fin 3 → Fin 3 → Prop)
+  (hspo : PrioritizedDeontic.StrictPartialOrder lt) :
+  have a := PrioritizedDeontic.PropForm.atom 0;
+  have f := PrioritizedDeontic.PropForm.atom 1;
+  have n := PrioritizedDeontic.PropForm.atom 2;
+  have obls := fun i =>
+    if ↑i = 0 then { body := PrioritizedDeontic.PropForm.top, head := f.neg }
+    else if ↑i = 1 then { body := a, head := f } else { body := PrioritizedDeontic.PropForm.top, head := n };
+  have sys := { hard := [], obls := obls, perms := fun p => p.elim0, lt := lt, lt_spo := hspo };
+  have nb := { rules := fun x => { body := PrioritizedDeontic.PropForm.top, head := a.neg }, level := fun x => ⟨0, ⋯⟩ };
+  ¬PrioritizedDeontic.holdsObl (PrioritizedDeontic.canonicalModel nb sys) PrioritizedDeontic.PropForm.top a.neg
+'PrioritizedDeontic.prioritized_no_prohibited_exception' depends on axioms: [propext, Quot.sound]
+PrioritizedDeontic.hansson_system_P_and_RM_dichotomy :
+  (∀ {n k : Nat} {W : Type} {sys : PrioritizedDeontic.PrioritizedSystem n k}
+      (M : PrioritizedDeontic.TwoTierModel W PrioritizedDeontic.emptyNormBase sys)
+      (A A' B C : PrioritizedDeontic.PropForm),
+      PrioritizedDeontic.holdsHansson M A A ∧
+        (PrioritizedDeontic.PLEquiv A A' →
+            (PrioritizedDeontic.holdsHansson M A B ↔ PrioritizedDeontic.holdsHansson M A' B)) ∧
+          (PrioritizedDeontic.PLEntails B C →
+              PrioritizedDeontic.holdsHansson M A B → PrioritizedDeontic.holdsHansson M A C) ∧
+            (PrioritizedDeontic.holdsHansson M A B →
+                PrioritizedDeontic.holdsHansson M A C → PrioritizedDeontic.holdsHansson M A (B.and C)) ∧
+              (PrioritizedDeontic.holdsHansson M A C →
+                  PrioritizedDeontic.holdsHansson M B C → PrioritizedDeontic.holdsHansson M (A.or B) C) ∧
+                (PrioritizedDeontic.holdsHansson M A B →
+                    PrioritizedDeontic.holdsHansson M A C → PrioritizedDeontic.holdsHansson M (A.and B) C) ∧
+                  (PrioritizedDeontic.holdsHansson M A B →
+                    PrioritizedDeontic.holdsHansson M (A.and B) C → PrioritizedDeontic.holdsHansson M A C)) ∧
+    (∀ {n k : Nat} {W : Type} {sys : PrioritizedDeontic.PrioritizedSystem n k},
+        PrioritizedDeontic.IsLinear sys.lt →
+          ∀ (M : PrioritizedDeontic.TwoTierModel W PrioritizedDeontic.emptyNormBase sys)
+            (A B C : PrioritizedDeontic.PropForm),
+            PrioritizedDeontic.holdsHansson M A C →
+              ¬PrioritizedDeontic.holdsHansson M A B.neg → PrioritizedDeontic.holdsHansson M (A.and B) C) ∧
+      ∃ sys,
+        PrioritizedDeontic.holdsHansson (PrioritizedDeontic.canonicalModel PrioritizedDeontic.emptyNormBase sys)
+            PrioritizedDeontic.PropForm.top (PrioritizedDeontic.PropForm.atom 1) ∧
+          ¬PrioritizedDeontic.holdsHansson (PrioritizedDeontic.canonicalModel PrioritizedDeontic.emptyNormBase sys)
+                PrioritizedDeontic.PropForm.top (PrioritizedDeontic.PropForm.atom 0).neg ∧
+            ¬PrioritizedDeontic.holdsHansson (PrioritizedDeontic.canonicalModel PrioritizedDeontic.emptyNormBase sys)
+                (PrioritizedDeontic.PropForm.top.and (PrioritizedDeontic.PropForm.atom 0))
+                (PrioritizedDeontic.PropForm.atom 1)
+'PrioritizedDeontic.hansson_system_P_and_RM_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrioritizedDeontic.linear_priority_collapse_and_DP_separation :
+  (∀ {n k : Nat} {W : Type} {sys : PrioritizedDeontic.PrioritizedSystem n k},
+      PrioritizedDeontic.IsLinear sys.lt →
+        ∀ (M : PrioritizedDeontic.TwoTierModel W PrioritizedDeontic.emptyNormBase sys)
+          (A B : PrioritizedDeontic.PropForm),
+          (∃ w, PrioritizedDeontic.evalProp (M.val w) A = true) →
+            (PrioritizedDeontic.holdsObl M A B ↔ PrioritizedDeontic.holdsHansson M A B)) ∧
+    ∃ sys,
+      PrioritizedDeontic.holdsObl (PrioritizedDeontic.canonicalModel PrioritizedDeontic.emptyNormBase sys)
+          PrioritizedDeontic.PropForm.top (PrioritizedDeontic.PropForm.atom 0) ∧
+        PrioritizedDeontic.holdsObl (PrioritizedDeontic.canonicalModel PrioritizedDeontic.emptyNormBase sys)
+            PrioritizedDeontic.PropForm.top (PrioritizedDeontic.PropForm.atom 0).neg ∧
+          ¬PrioritizedDeontic.holdsObl (PrioritizedDeontic.canonicalModel PrioritizedDeontic.emptyNormBase sys)
+                PrioritizedDeontic.PropForm.top
+                ((PrioritizedDeontic.PropForm.atom 0).and (PrioritizedDeontic.PropForm.atom 0).neg) ∧
+            ¬PrioritizedDeontic.holdsHansson (PrioritizedDeontic.canonicalModel PrioritizedDeontic.emptyNormBase sys)
+                PrioritizedDeontic.PropForm.top (PrioritizedDeontic.PropForm.atom 0)
+'PrioritizedDeontic.linear_priority_collapse_and_DP_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PrioritizedDeontic.violation_iff_not_guardedMat {n k : Nat} (sys : PrioritizedDeontic.PrioritizedSystem n k)
+  (v : PrioritizedDeontic.Valuation) (i : Fin n) :
+  PrioritizedDeontic.violated sys v i ↔ PrioritizedDeontic.evalProp v (PrioritizedDeontic.guardedRule sys i).mat = false
+'PrioritizedDeontic.violation_iff_not_guardedMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrioritizedDeontic.prioritized_bridge_iff {n k : Nat} {W : Type} {sys : PrioritizedDeontic.PrioritizedSystem n k}
+  (M : PrioritizedDeontic.TwoTierModel W PrioritizedDeontic.emptyNormBase sys) (hrep : PrioritizedDeontic.IsReplete M)
+  (a : PrioritizedDeontic.PropForm) (w : W) :
+  PrioritizedDeontic.isMaximal (PrioritizedDeontic.idealityLe sys M.val)
+      (fun u => PrioritizedDeontic.evalProp (M.val u) a = true) w ↔
+    PrioritizedDeontic.evalProp (M.val w) a = true ∧
+      ∃ H,
+        PrioritizedDeontic.InPMaxfOrd sys a H ∧
+          ∀ (i : Fin n), H i → PrioritizedDeontic.evalProp (M.val w) (PrioritizedDeontic.guardedRule sys i).mat = true
+'PrioritizedDeontic.prioritized_bridge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrioritizedDeontic.prioritized_faithful_embedding_hansson {n k : Nat} (sys : PrioritizedDeontic.PrioritizedSystem n k)
+  (a x : PrioritizedDeontic.PropForm) :
+  (∀ (W : Type) (M : PrioritizedDeontic.TwoTierModel W PrioritizedDeontic.emptyNormBase sys),
+      PrioritizedDeontic.IsReplete M → PrioritizedDeontic.holdsHansson M a x) ↔
+    PrioritizedDeontic.InOutfOrd sys a x
+'PrioritizedDeontic.prioritized_faithful_embedding_hansson' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrioritizedDeontic.prioritized_embedding_dp_and_linear_upgrade {n k : Nat}
+  (sys : PrioritizedDeontic.PrioritizedSystem n k) (a x : PrioritizedDeontic.PropForm) :
+  (PrioritizedDeontic.InOutfOrd sys a x →
+      ∀ (W : Type) (M : PrioritizedDeontic.TwoTierModel W PrioritizedDeontic.emptyNormBase sys),
+        PrioritizedDeontic.IsReplete M →
+          (∃ w, PrioritizedDeontic.evalProp (M.val w) a = true) → PrioritizedDeontic.holdsObl M a x) ∧
+    (PrioritizedDeontic.IsLinear sys.lt →
+      PrioritizedDeontic.PLSat a →
+        ((∀ (W : Type) (M : PrioritizedDeontic.TwoTierModel W PrioritizedDeontic.emptyNormBase sys),
+            PrioritizedDeontic.IsReplete M → PrioritizedDeontic.holdsObl M a x) ↔
+          PrioritizedDeontic.InOutfOrd sys a x))
+'PrioritizedDeontic.prioritized_embedding_dp_and_linear_upgrade' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PrioritizedDeontic.modular_brewka_equivalence_and_nonmodular_separation :
+  (∀ {n k : Nat} (sys : PrioritizedDeontic.PrioritizedSystem n k) (a x : PrioritizedDeontic.PropForm),
+      PrioritizedDeontic.PLSat a → PrioritizedDeontic.InOutfOrd sys a x → PrioritizedDeontic.InOutfLin sys a x) ∧
+    (∀ {n k : Nat} (sys : PrioritizedDeontic.PrioritizedSystem n k),
+        PrioritizedDeontic.IsModular sys.lt →
+          ∀ (a : PrioritizedDeontic.PropForm),
+            PrioritizedDeontic.PLSat a →
+              ∀ (H : Fin n → Prop), PrioritizedDeontic.InPMaxfOrd sys a H ↔ PrioritizedDeontic.InPMaxfLin sys a H) ∧
+      ∃ sys,
+        PrioritizedDeontic.InOutfLin sys PrioritizedDeontic.PropForm.top (PrioritizedDeontic.PropForm.atom 1) ∧
+          ¬PrioritizedDeontic.InOutfOrd sys PrioritizedDeontic.PropForm.top (PrioritizedDeontic.PropForm.atom 1)
+'PrioritizedDeontic.modular_brewka_equivalence_and_nonmodular_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PrioritizedDeontic.permission_as_exception_consistency_and_non_collapse (lt : Fin 2 → Fin 2 → Prop)
+  (hspo : PrioritizedDeontic.StrictPartialOrder lt) :
+  have a := PrioritizedDeontic.PropForm.atom 0;
+  have f := PrioritizedDeontic.PropForm.atom 1;
+  have n := PrioritizedDeontic.PropForm.atom 2;
+  have obls := fun i =>
+    if ↑i = 0 then { body := PrioritizedDeontic.PropForm.top, head := f.neg }
+    else { body := PrioritizedDeontic.PropForm.top, head := n };
+  have perms := fun x => { body := a, head := f };
+  have sys := { hard := [], obls := obls, perms := perms, lt := lt, lt_spo := hspo };
+  have nb := { rules := fun x => { body := PrioritizedDeontic.PropForm.top, head := a.neg }, level := fun x => ⟨0, ⋯⟩ };
+  have M := PrioritizedDeontic.canonicalModel nb sys;
+  ¬PrioritizedDeontic.holdsObl M a f.neg ∧
+    ¬PrioritizedDeontic.holdsObl M a f ∧
+      ((∀ (j : Fin 2), ¬lt ⟨1, ⋯⟩ j) → PrioritizedDeontic.holdsObl M a n) ∧
+        ((∀ (j : Fin 2), ¬lt ⟨0, ⋯⟩ j) → PrioritizedDeontic.holdsObl M PrioritizedDeontic.PropForm.top f.neg) ∧
+          ¬PrioritizedDeontic.holdsObl M PrioritizedDeontic.PropForm.top a.neg
+'PrioritizedDeontic.permission_as_exception_consistency_and_non_collapse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,142 @@
+5be39e386ec4f342eb787155fcc0c6423d2ac61a7116d3132de28251b54c9621  manuscripts/majority-zero-one.pdf
+15d69661b2414ad67b87fd6c1372d09fddea785895fcb72056b3b2ecef7ce366  manuscripts/sources/majority-zero-one-verification.zip
+
+Lean uses rational probabilities and checks finite probability bounds, Boolean collapse, the guarded law and converse, and the two limiting estimates. The interpretation of the iterated limit uses the source definition in prose.
+
+'MajorityZeroOne.PMF.iid_rational_chernoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MajorityZeroOne.PMF.iid_symm_anti_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MajorityZeroOne.support_bias_iff_full_bias_of_nondeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MajorityZeroOne.fermat_full_boolean_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MajorityZeroOne.graph_boolean_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MajorityZeroOne.tree_boolean_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MajorityZeroOne.conjecture43_literal_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MajorityZeroOne.modal_root_zero_one_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MajorityZeroOne.modal_root_zero_one_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MajorityZeroOne.conjecture38_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MajorityZeroOne.PMF.iid_rational_chernoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MajorityZeroOne.PMF.iid_symm_anti_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MajorityZeroOne.support_bias_iff_full_bias_of_nondeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MajorityZeroOne.fermat_full_boolean_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MajorityZeroOne.graph_boolean_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MajorityZeroOne.tree_boolean_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MajorityZeroOne.conjecture43_literal_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MajorityZeroOne.modal_root_zero_one_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MajorityZeroOne.modal_root_zero_one_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MajorityZeroOne.conjecture38_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MajorityZeroOne.PMF.iid_rational_chernoff {β : Type} (μ : MajorityZeroOne.PMF β) (f : β → Int)
+  (hf : ∀ (b : β), f b = 1 ∨ f b = 0 ∨ f b = -1) (hδ : 0 < μ.expect fun b => MajorityZeroOne.Q.ofInt (f b)) (n : Nat) :
+  have δ := μ.expect fun b => MajorityZeroOne.Q.ofInt (f b);
+  ((μ.iid n).prob fun t => decide (MajorityZeroOne.PMF.Tuple.sumInt f t ≤ 0)) ≤
+    (1 - δ * δ * MajorityZeroOne.Q.mk 1 4 ⋯) ^ n
+'MajorityZeroOne.PMF.iid_rational_chernoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MajorityZeroOne.PMF.iid_symm_anti_zero_one {β : Type} (μ : MajorityZeroOne.PMF β) (f : β → Int)
+  (hf : ∀ (b : β), f b = 1 ∨ f b = 0 ∨ f b = -1)
+  (hsym : (μ.prob fun b => decide (f b = 1)) = μ.prob fun b => decide (f b = -1))
+  (hr : 0 < μ.prob fun b => decide (f b = 1)) (n : Nat) (hn : 1 ≤ n) :
+  have r := μ.prob fun b => decide (f b = 1);
+  have half := MajorityZeroOne.Q.mk 1 2 ⋯;
+  (half ≤ (μ.iid n).prob fun t => decide (0 ≤ MajorityZeroOne.PMF.Tuple.sumInt f t)) ∧
+    ((μ.iid n).prob fun t => decide (0 ≤ MajorityZeroOne.PMF.Tuple.sumInt f t)) ≤
+      1 - r * (1 + MajorityZeroOne.Q.ofNat 6 * r).inv
+'MajorityZeroOne.PMF.iid_symm_anti_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+MajorityZeroOne.support_bias_iff_full_bias_of_nondeg {k : Nat} (p : Fin k → MajorityZeroOne.Q)
+  (hp0 : ∀ (i : Fin k), 0 < p i) (hp1 : ∀ (i : Fin k), p i < 1) :
+  MajorityZeroOne.SupportBooleanBias (MajorityZeroOne.valDist k p ⋯ ⋯) ↔
+    MajorityZeroOne.FullBooleanBias (MajorityZeroOne.valDist k p ⋯ ⋯)
+'MajorityZeroOne.support_bias_iff_full_bias_of_nondeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+MajorityZeroOne.fermat_full_boolean_bias (k : Nat) :
+  (∀ (i : Fin k), 0 < MajorityZeroOne.fermatP k i ∧ MajorityZeroOne.fermatP k i < 1) ∧
+    MajorityZeroOne.FullBooleanBias (MajorityZeroOne.valDist k (MajorityZeroOne.fermatP k) ⋯ ⋯)
+'MajorityZeroOne.fermat_full_boolean_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+MajorityZeroOne.graph_boolean_collapse {k : Nat} (μ : MajorityZeroOne.PMF (MajorityZeroOne.Val k))
+  (hbias : MajorityZeroOne.SupportBooleanBias μ) (q : MajorityZeroOne.Q) (hq0 : 0 < q) (hq1 : q ≤ 1)
+  (φ : MajorityZeroOne.MajForm k) :
+  ∃ C r,
+    0 ≤ C ∧
+      0 ≤ r ∧
+        r < 1 ∧
+          ∀ (n : Nat) (s : Fin n),
+            ((MajorityZeroOne.graphDist μ q ⋯ hq1 n).prob fun G =>
+                MajorityZeroOne.evalGraph G s φ !=
+                  MajorityZeroOne.evalBool (MajorityZeroOne.collapse μ φ) (G.fst.get s)) ≤
+              C * r ^ n
+'MajorityZeroOne.graph_boolean_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+MajorityZeroOne.tree_boolean_collapse {k : Nat} (μ : MajorityZeroOne.PMF (MajorityZeroOne.Val k))
+  (hbias : MajorityZeroOne.SupportBooleanBias μ) (φ : MajorityZeroOne.MajForm k) :
+  ∃ C r,
+    0 ≤ C ∧
+      0 ≤ r ∧
+        r < 1 ∧
+          ∀ (n d : Nat),
+            MajorityZeroOne.modalDepth φ ≤ d →
+              ((MajorityZeroOne.treeDist μ n d).prob fun t =>
+                  MajorityZeroOne.evalTree φ t != MajorityZeroOne.evalBool (MajorityZeroOne.collapse μ φ) t.rootVal) ≤
+                C * r ^ n
+'MajorityZeroOne.tree_boolean_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+MajorityZeroOne.conjecture43_literal_refutation (k : Nat) (hk : 1 ≤ k) (q : MajorityZeroOne.Q) (hq0 : 0 ≤ q)
+  (hq1 : q ≤ 1) :
+  have μ := MajorityZeroOne.valDist k (MajorityZeroOne.fermatP k) ⋯ ⋯;
+  have φ :=
+    ((MajorityZeroOne.MajForm.atom ⟨0, hk⟩).neg.dis
+        (MajorityZeroOne.MajForm.top.maj MajorityZeroOne.MajForm.bot).neg).neg;
+  MajorityZeroOne.FullBooleanBias μ ∧
+    MajorityZeroOne.modalDepth φ = 1 ∧
+      0 < MajorityZeroOne.fermatP k ⟨0, hk⟩ ∧
+        MajorityZeroOne.fermatP k ⟨0, hk⟩ < 1 ∧
+          (∀ (n : Nat) (s : Fin n),
+              ((MajorityZeroOne.graphDist μ q hq0 hq1 n).prob fun G => MajorityZeroOne.evalGraph G s φ) =
+                MajorityZeroOne.fermatP k ⟨0, hk⟩) ∧
+            ∀ (n d : Nat),
+              1 ≤ d →
+                ((MajorityZeroOne.treeDist μ n d).prob fun t => MajorityZeroOne.evalTree φ t) =
+                  MajorityZeroOne.fermatP k ⟨0, hk⟩
+'MajorityZeroOne.conjecture43_literal_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MajorityZeroOne.modal_root_zero_one_law {k : Nat} (μ : MajorityZeroOne.PMF (MajorityZeroOne.Val k))
+  (hbias : MajorityZeroOne.SupportBooleanBias μ) (q : MajorityZeroOne.Q) (hq0 : 0 < q) (hq1 : q ≤ 1)
+  (φ : MajorityZeroOne.MajForm k) (hroot : MajorityZeroOne.isModalRoot φ = true) :
+  ∃ L,
+    (L = 0 ∨ L = 1) ∧
+      ∀ (ε : MajorityZeroOne.Q),
+        0 < ε →
+          ∃ N,
+            ∀ (n : Nat),
+              N ≤ n →
+                (∀ (s : Fin n),
+                    (((MajorityZeroOne.graphDist μ q ⋯ hq1 n).prob fun G => MajorityZeroOne.evalGraph G s φ) - L).abs <
+                      ε) ∧
+                  ∀ (d : Nat),
+                    MajorityZeroOne.modalDepth φ ≤ d →
+                      (((MajorityZeroOne.treeDist μ n d).prob fun t => MajorityZeroOne.evalTree φ t) - L).abs < ε
+'MajorityZeroOne.modal_root_zero_one_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+MajorityZeroOne.modal_root_zero_one_converse {k : Nat} (μ : MajorityZeroOne.PMF (MajorityZeroOne.Val k))
+  (hfail : ¬MajorityZeroOne.SupportBooleanBias μ) (q : MajorityZeroOne.Q) (hq0 : 0 < q) (hq1 : q ≤ 1) :
+  ∃ φ c,
+    MajorityZeroOne.isModalRoot φ = true ∧
+      MajorityZeroOne.modalDepth φ = 1 ∧
+        0 < c ∧
+          (∀ (n : Nat),
+              1 ≤ n →
+                ∀ (s : Fin n),
+                  (MajorityZeroOne.Q.mk 1 2 ⋯ ≤
+                      (MajorityZeroOne.graphDist μ q ⋯ hq1 n).prob fun G => MajorityZeroOne.evalGraph G s φ) ∧
+                    ((MajorityZeroOne.graphDist μ q ⋯ hq1 n).prob fun G => MajorityZeroOne.evalGraph G s φ) ≤ 1 - c) ∧
+            ∀ (n : Nat),
+              1 ≤ n →
+                ∀ (d : Nat),
+                  1 ≤ d →
+                    (MajorityZeroOne.Q.mk 1 2 ⋯ ≤
+                        (MajorityZeroOne.treeDist μ n d).prob fun t => MajorityZeroOne.evalTree φ t) ∧
+                      ((MajorityZeroOne.treeDist μ n d).prob fun t => MajorityZeroOne.evalTree φ t) ≤ 1 - c
+'MajorityZeroOne.modal_root_zero_one_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+MajorityZeroOne.conjecture38_refutation :
+  (∀ (ε : MajorityZeroOne.Q),
+      0 < ε →
+        ∃ N,
+          ∀ (n : Nat),
+            N ≤ n → (MajorityZeroOne.treeDist MajorityZeroOne.unif1 n 1).prob MajorityZeroOne.evalPsi38 < ε) ∧
+    ∀ (ε : MajorityZeroOne.Q),
+      0 < ε →
+        ∃ N,
+          ∀ (n : Nat),
+            N ≤ n → 1 - ε < (MajorityZeroOne.treeDist MajorityZeroOne.unif1 n 2).prob MajorityZeroOne.evalPhi38
+'MajorityZeroOne.conjecture38_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]

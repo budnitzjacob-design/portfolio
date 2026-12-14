@@ -1,0 +1,94 @@
+fe6dae0ebc2e4ccff4ac144c6827a1f148e57fd0ec5676c6f7f8e13184b47cf1  manuscripts/rb-pdl-sat.pdf
+d9edf2c9d124cd63262bc9c515828d99d809e294c67ff146996900e73ac0eb65  manuscripts/sources/rb-pdl-sat-verification.zip
+
+Lean checks the machine simulation, finite elimination and model bound, embeddings and separation witnesses. Effectivity, the machine undecidability result and runtime estimates are external to these checks.
+
+'RbPdl.rb_pdl_undecidability_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.surfSat_iff_coreSat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.flD_length_le' depends on axioms: [propext, Quot.sound]
+'RbPdl.pratt_elim_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.pratt_elim_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.finite_rb_pdl_decidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.finite_rb_pdl_fmp_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.pdl_embeds_in_fin_rb_pdl' depends on axioms: [propext, Quot.sound]
+'RbPdl.rb_bisimulation_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.boxD_interdefinable_under_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.program_equiv_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.npdl_embeds_in_rb_pdl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.rb_pdl_strictly_more_expressive_than_npdl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.test_free_rb_pdl_strictly_weaker' depends on axioms: [propext, Quot.sound]
+'RbPdl.rb_pdl_undecidability_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.surfSat_iff_coreSat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.flD_length_le' depends on axioms: [propext, Quot.sound]
+'RbPdl.pratt_elim_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.pratt_elim_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.finite_rb_pdl_decidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.finite_rb_pdl_fmp_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.pdl_embeds_in_fin_rb_pdl' depends on axioms: [propext, Quot.sound]
+'RbPdl.rb_bisimulation_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.boxD_interdefinable_under_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.program_equiv_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.npdl_embeds_in_rb_pdl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.rb_pdl_strictly_more_expressive_than_npdl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RbPdl.test_free_rb_pdl_strictly_weaker' depends on axioms: [propext, Quot.sound]
+RbPdl.rb_pdl_undecidability_reduction (M : RbPdl.Minsky2CM) : RbPdl.AddSatisfiable (RbPdl.encode2CM M) ↔ ¬M.Halts
+'RbPdl.rb_pdl_undecidability_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+RbPdl.surfSat_iff_coreSat {K : Nat} (spec : RbPdl.FinSpec K) (M : RbPdl.FinModel K) (s : M.S) (c : Fin K)
+  (φ : RbPdl.SurfForm) : RbPdl.SurfSat spec M s c φ ↔ RbPdl.CoreSat spec M s c φ.toCore
+'RbPdl.surfSat_iff_coreSat' depends on axioms: [propext, Classical.choice, Quot.sound]
+RbPdl.flD_length_le (φ : RbPdl.CoreForm) : (RbPdl.flD φ).length ≤ RbPdl.fSize φ
+'RbPdl.flD_length_le' depends on axioms: [propext, Quot.sound]
+RbPdl.pratt_elim_sound {K : Nat} (hK : 0 < K) (spec : RbPdl.FinSpec K) (φ : RbPdl.CoreForm)
+  (hsat : RbPdl.FinRbSatisfiable spec φ) :
+  ∃ t c i,
+    RbPdl.idxOf? (RbPdl.flD φ) φ = some i ∧
+      RbPdl.elimFixpoint hK spec (RbPdl.flD φ) t = true ∧ RbPdl.getBit t c i = true
+'RbPdl.pratt_elim_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RbPdl.pratt_elim_complete {K : Nat} (hK : 0 < K) (spec : RbPdl.FinSpec K) (φ : RbPdl.CoreForm)
+  (t : Fin (2 ^ (K * (RbPdl.flD φ).length))) (c : Fin K) (i : Fin (RbPdl.flD φ).length)
+  (hi : RbPdl.idxOf? (RbPdl.flD φ) φ = some i) (ht : RbPdl.elimFixpoint hK spec (RbPdl.flD φ) t = true)
+  (hb : RbPdl.getBit t c i = true) : RbPdl.CoreSat spec (RbPdl.canonModel hK spec (RbPdl.flD φ)) ⟨t, ht⟩ c φ
+'RbPdl.pratt_elim_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+RbPdl.finite_rb_pdl_decidable {K : Nat} (hK : 0 < K) (spec : RbPdl.FinSpec K) (φ : RbPdl.CoreForm) :
+  RbPdl.decideFinRbPdl hK spec φ = true ↔ RbPdl.FinRbSatisfiable spec φ
+'RbPdl.finite_rb_pdl_decidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+RbPdl.finite_rb_pdl_fmp_injective {K : Nat} (hK : 0 < K) (spec : RbPdl.FinSpec K) (φ : RbPdl.CoreForm)
+  (hsat : RbPdl.FinRbSatisfiable spec φ) :
+  ∃ N M emb s c, N ≤ 2 ^ (K * RbPdl.fSize φ) ∧ (∀ (x y : M.S), emb x = emb y → x = y) ∧ RbPdl.CoreSat spec M s c φ
+'RbPdl.finite_rb_pdl_fmp_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+RbPdl.pdl_embeds_in_fin_rb_pdl (φ : RbPdl.PdlForm) :
+  RbPdl.PdlSatisfiable φ ↔ RbPdl.FinRbSatisfiable RbPdl.trivialSpec (RbPdl.pdlToCore φ)
+'RbPdl.pdl_embeds_in_fin_rb_pdl' depends on axioms: [propext, Quot.sound]
+RbPdl.rb_bisimulation_invariance {K : Nat} (spec : RbPdl.FinSpec K) (M1 M2 : RbPdl.FinModel K) (Z : M1.S → M2.S → Prop)
+  (hZ : RbPdl.IsRbBisim M1 M2 Z) (φ : RbPdl.SurfForm) (s1 : M1.S) (s2 : M2.S) (c : Fin K) (hrel : Z s1 s2) :
+  RbPdl.SurfSat spec M1 s1 c φ ↔ RbPdl.SurfSat spec M2 s2 c φ
+'RbPdl.rb_bisimulation_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+RbPdl.boxD_interdefinable_under_neg {K : Nat} (spec : RbPdl.FinSpec K) (M : RbPdl.FinModel K) (q negQ topQ : Nat)
+  (hneg : ∀ (c : Fin K), spec.evalQ negQ c = !spec.evalQ q c) (htop : ∀ (c : Fin K), spec.evalQ topQ c = true)
+  (π : RbPdl.CoreProg) (ψ : RbPdl.SurfForm) (s : M.S) (c : Fin K) :
+  RbPdl.SurfSat spec M s c (RbPdl.SurfForm.boxD π q ψ) ↔
+    RbPdl.SurfSat spec M s c
+      ((RbPdl.SurfForm.boxC π negQ ((RbPdl.SurfForm.prop 0).and (RbPdl.SurfForm.prop 0).neg)).and
+        (RbPdl.SurfForm.boxC π topQ ψ))
+'RbPdl.boxD_interdefinable_under_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+RbPdl.program_equiv_hierarchy :
+  (∀ (K : Nat) (spec1 spec2 : RbPdl.FinSpec K) (M : RbPdl.FinModel K) (s : M.S) (c : Fin K) (φ : RbPdl.CoreForm),
+      RbPdl.StrongResEquiv spec1 spec2 → (RbPdl.CoreSat spec1 M s c φ ↔ RbPdl.CoreSat spec2 M s c φ)) ∧
+    ∃ spec1 spec2 M s c φ,
+      (∀ (a : Nat) (x : Fin 2), spec1.pre a x = spec2.pre a x) ∧
+        RbPdl.CoreSat spec1 M s c φ ∧ ¬RbPdl.CoreSat spec2 M s c φ
+'RbPdl.program_equiv_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+RbPdl.npdl_embeds_in_rb_pdl (M : RbPdl.RbInfModel) (φ : RbPdl.NpdlForm) (s : M.S) (c : Nat) :
+  RbPdl.NpdlSatInf M s φ ↔ RbPdl.RbInfSat M s (some c) (RbPdl.npdlToRb c φ)
+'RbPdl.npdl_embeds_in_rb_pdl' depends on axioms: [propext, Classical.choice, Quot.sound]
+RbPdl.rb_pdl_strictly_more_expressive_than_npdl :
+  ¬∃ φ,
+      ∀ (w : RbPdl.ResInf),
+        RbPdl.NpdlSatInf (RbPdl.sepModel w) false φ ↔
+          RbPdl.RbInfSat (RbPdl.sepModel w) false (some 0) RbPdl.boundedTermFormula
+'RbPdl.rb_pdl_strictly_more_expressive_than_npdl' depends on axioms: [propext, Classical.choice, Quot.sound]
+RbPdl.test_free_rb_pdl_strictly_weaker :
+  ¬∃ φ,
+      RbPdl.IsTestFreeForm φ ∧
+        ∀ (M : RbPdl.TcModel) (s : M.S) (c : Nat), RbPdl.TcSat M s c φ ↔ RbPdl.TcSat M s c RbPdl.testWitnessFormula
+'RbPdl.test_free_rb_pdl_strictly_weaker' depends on axioms: [propext, Quot.sound]

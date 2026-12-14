@@ -1,0 +1,156 @@
+9b818d55f1ea884abbe64d4d03a292b60b0841e9ed0cceb7e533e9b1069200fb  manuscripts/nelson-modal-complexity.pdf
+450085f9a42e2d32af47afa766fc17e601010394a0b21265924fd4f5126cab9d  manuscripts/sources/nelson-modal-complexity-verification.zip
+
+Lean checks bounded countermodels, the reduction and correspondence lemmas. The algorithmic space accounting and complexity classifications are written arguments.
+
+'NelsonModal.modal_heredity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NelsonModal.modal_valuation_no_gluts' depends on axioms: [propext, Quot.sound]
+'NelsonModal.modal_valuation_no_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NelsonModal.modal_f_sufficiency' depends on axioms: [propext, Quot.sound]
+'NelsonModal.elliptical_sem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NelsonModal.classical_embedding_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NelsonModal.qbf_reduction_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NelsonModal.qbf_reduction_poly_size' depends on axioms: [propext, Quot.sound]
+'NelsonModal.ConnectedPSPACE.connected_chain_realizable_iff_not_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NelsonModal.ConnectedPSPACE.connected_single_exp_fmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NelsonModal.ConnectedPSPACE.decideConnected_sound_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NelsonModal.ConnectedPSPACE.connected_dfs_space_cubic' depends on axioms: [propext, Quot.sound]
+'NelsonModal.NonConnectedFMP.nonconnected_elementary_fmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NelsonModal.NonConnectedFMP.all_ten_logics_bounded_fmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NelsonModal.NonDualExtensions.nondual2_correspondence_noncontrapositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NelsonModal.NonDualExtensions.nondual2_correspondence_contrapositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NelsonModal.NonDualExtensions.duality_dichotomy_contrapositive_vs_noncontrapositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NelsonModal.modal_heredity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NelsonModal.modal_valuation_no_gluts' depends on axioms: [propext, Quot.sound]
+'NelsonModal.modal_valuation_no_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NelsonModal.modal_f_sufficiency' depends on axioms: [propext, Quot.sound]
+'NelsonModal.elliptical_sem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NelsonModal.classical_embedding_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NelsonModal.qbf_reduction_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NelsonModal.qbf_reduction_poly_size' depends on axioms: [propext, Quot.sound]
+'NelsonModal.ConnectedPSPACE.connected_chain_realizable_iff_not_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NelsonModal.ConnectedPSPACE.connected_single_exp_fmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NelsonModal.ConnectedPSPACE.decideConnected_sound_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NelsonModal.ConnectedPSPACE.connected_dfs_space_cubic' depends on axioms: [propext, Quot.sound]
+'NelsonModal.NonConnectedFMP.nonconnected_elementary_fmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NelsonModal.NonConnectedFMP.all_ten_logics_bounded_fmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NelsonModal.NonDualExtensions.nondual2_correspondence_noncontrapositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NelsonModal.NonDualExtensions.nondual2_correspondence_contrapositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NelsonModal.NonDualExtensions.duality_dichotomy_contrapositive_vs_noncontrapositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+NelsonModal.modal_heredity {L : NelsonModal.GNLogic} (M : NelsonModal.ModalModel L) (a : NelsonModal.Form) (x y : M.W) :
+  M.le x y → (NelsonModal.eval1 M x a → NelsonModal.eval1 M y a) ∧ (NelsonModal.eval0 M x a → NelsonModal.eval0 M y a)
+'NelsonModal.modal_heredity' depends on axioms: [propext, Classical.choice, Quot.sound]
+NelsonModal.modal_valuation_no_gluts {L : NelsonModal.GNLogic} (hN : L.hasNoGluts = true) (M : NelsonModal.ModalModel L)
+  (a : NelsonModal.Form) (x : M.W) : NelsonModal.eval1 M x a → ¬NelsonModal.eval0 M x a
+'NelsonModal.modal_valuation_no_gluts' depends on axioms: [propext, Quot.sound]
+NelsonModal.modal_valuation_no_gaps {L : NelsonModal.GNLogic} (hB : L.hasNoGaps = true) (M : NelsonModal.ModalModel L)
+  (a : NelsonModal.Form) (x : M.W) : ¬NelsonModal.eval1 M x a → NelsonModal.eval0 M x a
+'NelsonModal.modal_valuation_no_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+NelsonModal.modal_f_sufficiency {L : NelsonModal.GNLogic} (hC : L.isContrapositive = true)
+  (M : NelsonModal.ModalModel L) (a : NelsonModal.Form) (x : M.W) :
+  NelsonModal.eval1 M x a → NelsonModal.eval0 M x a → M.F x
+'NelsonModal.modal_f_sufficiency' depends on axioms: [propext, Quot.sound]
+NelsonModal.elliptical_sem_iff {L : NelsonModal.GNLogic} (M : NelsonModal.ModalModel L) (x : M.W)
+  (a b : NelsonModal.Form) :
+  NelsonModal.eval1 M x (NelsonModal.Form.ellImp L a b) ↔
+    ∀ (y : M.W), M.le x y → NelsonModal.eval1 M y a → NelsonModal.eval1 M y b
+'NelsonModal.elliptical_sem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+NelsonModal.classical_embedding_sound (L : NelsonModal.GNLogic) (C : NelsonModal.ClassicalModel) (a : NelsonModal.Form)
+  (x : (NelsonModal.ClassicalModel.toModalModel L C).W) :
+  (NelsonModal.eval1 (NelsonModal.ClassicalModel.toModalModel L C) x a ↔ NelsonModal.cEval C x a) ∧
+    (NelsonModal.eval0 (NelsonModal.ClassicalModel.toModalModel L C) x a ↔ ¬NelsonModal.cEval C x a)
+'NelsonModal.classical_embedding_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+NelsonModal.qbf_reduction_correct (L : NelsonModal.GNLogic) (q : NelsonModal.QBF) (hwf : q.WellFormed) :
+  NelsonModal.evalQBF q = true ↔ ¬NelsonModal.Valid L (NelsonModal.qbfFormula L q)
+'NelsonModal.qbf_reduction_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+NelsonModal.qbf_reduction_poly_size (L : NelsonModal.GNLogic) (q : NelsonModal.QBF) :
+  (NelsonModal.qbfFormula L q).size ≤
+    100 * (q.quants.length + 1) * (q.quants.length + 1) + 4 * NelsonModal.cnfSize q.matrix + 30
+'NelsonModal.qbf_reduction_poly_size' depends on axioms: [propext, Quot.sound]
+NelsonModal.ConnectedPSPACE.connected_chain_realizable_iff_not_valid {L : NelsonModal.GNLogic}
+  (hConn : L.isConnected = true) (φ : NelsonModal.Form) :
+  ¬NelsonModal.Valid L φ ↔
+    ∃ c,
+      NelsonModal.ConnectedPSPACE.ChainRealizable L φ.subformsRaw φ.md c ∧
+        ∃ rootIdx, φ.subformsRaw[↑rootIdx] = φ ∧ ∃ i, c[↑i].t1 rootIdx = false
+'NelsonModal.ConnectedPSPACE.connected_chain_realizable_iff_not_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+NelsonModal.ConnectedPSPACE.connected_single_exp_fmp {L : NelsonModal.GNLogic} (hConn : L.isConnected = true)
+  (φ : NelsonModal.Form) (hnval : ¬NelsonModal.Valid L φ) :
+  ∃ N M, M.W = Fin N ∧ N ≤ (2 * φ.size + 2) * (2 * φ.size + 1) ^ φ.md ∧ ∃ x, ¬NelsonModal.eval1 M x φ
+'NelsonModal.ConnectedPSPACE.connected_single_exp_fmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+NelsonModal.ConnectedPSPACE.decideConnected_sound_complete {L : NelsonModal.GNLogic} (hConn : L.isConnected = true)
+  (φ : NelsonModal.Form) : NelsonModal.ConnectedPSPACE.decideConnected L φ = true ↔ NelsonModal.Valid L φ
+'NelsonModal.ConnectedPSPACE.decideConnected_sound_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+NelsonModal.ConnectedPSPACE.connected_dfs_space_cubic (φ : NelsonModal.Form) :
+  NelsonModal.ConnectedPSPACE.dfsStackBits φ ≤ 6 * (φ.size + 1) ^ 3
+'NelsonModal.ConnectedPSPACE.connected_dfs_space_cubic' depends on axioms: [propext, Quot.sound]
+NelsonModal.NonConnectedFMP.nonconnected_elementary_fmp {L : NelsonModal.GNLogic} (hNonConn : L.isConnected = false)
+  (φ : NelsonModal.Form) (hnval : ¬NelsonModal.Valid L φ) :
+  ∃ N M,
+    M.W = Fin N ∧
+      N ≤ NelsonModal.NonConnectedFMP.nonConnBound φ.size ((φ.size + 1) ^ (2 * φ.size + 1)) φ.md ∧
+        ∃ x, ¬NelsonModal.eval1 M x φ
+'NelsonModal.NonConnectedFMP.nonconnected_elementary_fmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+NelsonModal.NonConnectedFMP.all_ten_logics_bounded_fmp (L : NelsonModal.GNLogic) (φ : NelsonModal.Form)
+  (hnval : ¬NelsonModal.Valid L φ) :
+  ∃ N M, M.W = Fin N ∧ N ≤ NelsonModal.NonConnectedFMP.unifiedFMPBound L φ ∧ ∃ x, ¬NelsonModal.eval1 M x φ
+'NelsonModal.NonConnectedFMP.all_ten_logics_bounded_fmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+NelsonModal.NonDualExtensions.nondual2_correspondence_noncontrapositive {L : NelsonModal.GNLogic}
+  (hNC : L.isContrapositive = false) (Fr : NelsonModal.NonDualExtensions.NonDual2Frame L) :
+  (NelsonModal.NonDualExtensions.FrameValid Fr ((NelsonModal.Form.var 0).neg.box.imp (NelsonModal.Form.var 0).dia.neg) ↔
+      ∀ (x y : Fr.W), Fr.RDia x y → ∃ w, Fr.RBox x w ∧ Fr.le w y) ∧
+    (NelsonModal.NonDualExtensions.FrameValid Fr
+          ((NelsonModal.Form.var 0).dia.neg.imp (NelsonModal.Form.var 0).neg.box) ↔
+        ∀ (x y : Fr.W), Fr.RBox x y → ∃ w, Fr.RDia x w ∧ Fr.le w y) ∧
+      (NelsonModal.NonDualExtensions.FrameValid Fr
+            ((NelsonModal.Form.var 0).neg.dia.imp (NelsonModal.Form.var 0).box.neg) ↔
+          ∀ (x y : Fr.W), Fr.RDia x y → ∃ w, Fr.RBox x w ∧ Fr.le y w) ∧
+        (NelsonModal.NonDualExtensions.FrameValid Fr
+            ((NelsonModal.Form.var 0).box.neg.imp (NelsonModal.Form.var 0).neg.dia) ↔
+          ∀ (x y : Fr.W), Fr.RBox x y → ∃ w, Fr.RDia x w ∧ Fr.le y w)
+'NelsonModal.NonDualExtensions.nondual2_correspondence_noncontrapositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+NelsonModal.NonDualExtensions.nondual2_correspondence_contrapositive {L : NelsonModal.GNLogic}
+  (hC : L.isContrapositive = true) (Fr : NelsonModal.NonDualExtensions.NonDual2Frame L) :
+  (NelsonModal.NonDualExtensions.FrameValid Fr ((NelsonModal.Form.var 0).neg.box.imp (NelsonModal.Form.var 0).dia.neg) ↔
+      (∀ (x y : Fr.W), Fr.RDia x y → ∃ w, Fr.RBox x w ∧ Fr.le w y) ∧
+        ∀ (x y : Fr.W), Fr.RDia x y → ∃ w, Fr.RBox x w ∧ Fr.le y w) ∧
+    (NelsonModal.NonDualExtensions.FrameValid Fr
+        ((NelsonModal.Form.var 0).dia.neg.imp (NelsonModal.Form.var 0).neg.box) ↔
+      (∀ (x y : Fr.W), Fr.RBox x y → ∃ w, Fr.RDia x w ∧ Fr.le w y) ∧
+        ∀ (x y : Fr.W), Fr.RBox x y → ∃ w, Fr.RDia x w ∧ Fr.le y w)
+'NelsonModal.NonDualExtensions.nondual2_correspondence_contrapositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+NelsonModal.NonDualExtensions.duality_dichotomy_contrapositive_vs_noncontrapositive (L : NelsonModal.GNLogic) :
+  (L.isContrapositive = true →
+      ∀ (Fr : NelsonModal.NonDualExtensions.NonDual2Frame L),
+        (∀ (a : NelsonModal.Form), NelsonModal.NonDualExtensions.FrameValid Fr (a.neg.box.iff a.dia.neg)) →
+          ∀ (a : NelsonModal.Form), NelsonModal.NonDualExtensions.FrameValid Fr (a.neg.dia.iff a.box.neg)) ∧
+    (L.isContrapositive = false →
+      ∃ Fr,
+        (∀ (a : NelsonModal.Form), NelsonModal.NonDualExtensions.FrameValid Fr (a.neg.box.iff a.dia.neg)) ∧
+          ¬NelsonModal.NonDualExtensions.FrameValid Fr
+              ((NelsonModal.Form.var 0).neg.dia.imp (NelsonModal.Form.var 0).box.neg))
+'NelsonModal.NonDualExtensions.duality_dichotomy_contrapositive_vs_noncontrapositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

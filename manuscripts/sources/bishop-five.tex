@@ -1,0 +1,198 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+
+\title[When five-row bishop graphs need four copies]{\LARGE\bfseries When five-row bishop graphs need four copies}
+\author{Jacob Budnitz}
+\date{December 14, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Write each square of a chessboard the same number of times in a word, so that two squares alternate exactly when a bishop can move between them. On a five-row board, three copies suffice through column fourteen. Adding the fifteenth column forces four copies, and four suffice at every larger width. We prove the change at fifteen using a 34-square obstruction and a repeating table of positions. We also give three-copy words for two families of king boards and for three-row knight boards through width 32.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace*{-31pt}
+
+\section{The change at column fifteen}
+Given a graph $G$, a $k$-uniform representation is a word containing each vertex exactly $k$ times in which the restriction to any two distinct letters alternates if and only if they are adjacent. Write $R(G)$ for the least positive such $k$. Deleting all occurrences of unwanted vertices gives a representation of the induced subgraph. For chess pieces the vertices are squares of an otherwise empty board, and edges are single legal moves.
+
+\begin{theorem}
+Let $B_{5,n}$ denote the bishop graph on five rows and $n$ columns. Then
+\[
+ R(B_{5,n})=
+ \begin{cases}
+ 2&1\le n\le3,\\
+ 3&4\le n\le14,\\
+ 4&15\le n.
+ \end{cases}
+\]
+\end{theorem}
+
+Kitaev and Pyatkin \cite[Section 2.4]{KP} settled the two-copy cases and asked for the remaining values in Section 3. Their Proposition 9 compares bishop graphs with rook graphs on rectangles. At five rows its two lower-bound rectangles are $2\times4$ and $3\times3$. Both have representation number three \cite{R}. The earlier four-row result \cite{C} also gives a lower bound of three. What forces the next increase is a set of squares whose diagonal coordinates form a band.
+
+For the short boards, a single copy would make every pair adjacent, yet two different squares in one column are nonadjacent. For widths up to three the upper bound follows by transposition from \cite[Section 2.4]{KP}. From width four on, the triangular prism in the four-by-four corner rules out two copies. For the upper bound through fourteen, the accompanying table \texttt{bishop514List} assigns three positions to each of the 70 squares. The verification below checks every pair. Restriction gives all intermediate widths.
+
+\section{Why three copies fail}
+Index rows and columns from zero. Consider the rook graph $H$ restricted to the pairs $(a,b)$ with $0\le a,b\le7$ and $|a-b|\le2$. Its 34 vertices embed in the five-row board by
+\[
+ (a,b)\longmapsto (2+a-b,\ a+b).
+\]
+The sum and difference of the two board coordinates are $2+2a$ and $2-2b$. Hence the map is injective and two distinct images share a diagonal exactly when the pairs share a coordinate. The largest column is fourteen.
+
+\begin{center}
+\begin{tabular}{c|*{15}{c}}
+ &0&1&2&3&4&5&6&7&8&9&10&11&12&13&14\\\hline
+0&&&$\bullet$&&$\bullet$&&$\bullet$&&$\bullet$&&$\bullet$&&$\bullet$&&\\
+1&&$\bullet$&&$\bullet$&&$\bullet$&&$\bullet$&&$\bullet$&&$\bullet$&&$\bullet$&\\
+2&$\bullet$&&$\bullet$&&$\bullet$&&$\bullet$&&$\bullet$&&$\bullet$&&$\bullet$&&$\bullet$\\
+3&&$\bullet$&&$\bullet$&&$\bullet$&&$\bullet$&&$\bullet$&&$\bullet$&&$\bullet$&\\
+4&&&$\bullet$&&$\bullet$&&$\bullet$&&$\bullet$&&$\bullet$&&$\bullet$&&
+\end{tabular}
+
+The image of $H$. Only the middle row uses both end columns.
+\end{center}
+
+\begin{lemma}
+The graph $H$ has no three-uniform representation.
+\end{lemma}
+\begin{proof}
+We give a finite proof by refutation. A putative word totally orders 102 events. Number the pairs lexicographically from zero and number event $i$ of vertex $v$ by $34i+v$ for $i=0,1,2$. The 5,151 Boolean variables, numbered from one in lexicographic order of unordered event pairs $e<f$, mean that $e$ precedes $f$. Use the negated literal for the reverse comparison.
+
+Require each vertex's copies to occur in order and forbid both cyclic orders on every triple. For distinct vertices $u,v$ consider the five comparisons in
+\[
+ u_0<v_0<u_1<v_1<u_2<v_2.
+\]
+For an edge, the first comparison implies each of the other four. Include the reversed roles as well. For a nonedge forbid the conjunction of all five comparisons in either order. Every representation satisfies these clauses.
+
+We may further put the first copy of $(0,0)$ before that of $(7,7)$ by simultaneously reversing both coordinates if needed. Transposing both coordinates fixes these corners and exchanges $(0,1)$ and $(1,0)$, so we can require the first copy of $(0,1)$ to precede the first of $(1,0)$ as well. Both permutations preserve adjacency.
+
+The file \texttt{b82\_core\_4.cnf} contains 22,722 clauses. The checker reconstructs the clause families above, shifting both coordinate indices up by one, and checks membership of every retained clause. A subset suffices because a word would satisfy the whole family after normalization.
+
+The companion LRAT file gives 27,837 additions. For each proposed clause the checker assumes its literals false and reads previously justified clauses in the specified order. A clause with a single remaining literal forces that literal. A clause with none left gives a contradiction. Thus each addition follows from earlier clauses. The final addition, number 50,559, is empty. The supplied \texttt{verify\_b82\_lrat.py} checks these deductions using integer literals alone.
+\end{proof}
+
+By restriction this excludes three copies at every width at least fifteen. The prism already excludes two, so the lower bound is four.
+
+\section{Four positions per square}
+For a square $(r,c)$ write $r+c=4q+2p+e$ with $p,e\in\{0,1\}$. Put $M=40(n+4)+261$. Its four positions are obtained by adding $eM+40q$ to every entry of the tuple $A_{r,p}$ below. Reading the squares in increasing position order gives the word. Gaps in the numbering have no effect.
+\[
+\begin{array}{c|rr}
+r&A_{r,0}&A_{r,1}\\\hline
+0&(11,136,153,224)&(93,167,235,260)\\
+1&(6,124,148,218)&(92,151,222,239)\\
+2&(2,109,147,185)&(90,128,215,238)\\
+3&(1,85,146,179)&(89,112,183,237)\\
+4&(0,70,141,154)&(83,94,177,236)
+\end{array}
+\]
+
+Different colors $e$ occupy disjoint intervals since $40q+260<M$. They neither attack nor alternate. For one color order the two squares by $q$ and let $d$ be the difference of their quotients. Write $(r,p)$ and $(s,t)$ for their remaining indices. Their column difference is $4d+2t-2p+r-s$. When $d\ge7$ it is at least 22, and the second tuple begins after the first ends since $280>260$.
+
+For completeness the entire remaining table test is the following. Loop through the ten choices for each index pair and $0\le d\le6$, omitting $d=0$ with identical indices. Merge $A_{r,p}$ and $40d+A_{s,t}$ in sorted order and record the source of each entry. In all 690 cases the entries are distinct, and the sources alternate precisely when
+\[
+ |r-s|=|4d+2t-2p+r-s|.
+\]
+This is the bishop adjacency test. Both \texttt{positions.py} and the Lean proof check this finite calculation. Together with the lower bounds it proves Theorem 1.
+
+\section{Three copies for kings and knights}
+\begin{theorem}
+The king graph has representation number three for $3\le m,n\le10$ and for $3\le m\le5$, $3\le n\le20$, including transposes. The knight graph on three rows has representation number three for $5\le n\le32$.
+\end{theorem}
+\begin{proof}
+For kings the lower bound comes from the three-by-three corner \cite[Lemma 2]{KP}. For knights it comes from the three-by-five corner \cite[Section 2.5]{KP}. The following tables in \texttt{FrontierComplete.lean} give the upper bounds at the largest boards needed. Each entry lists a row, a column and three positions.
+\[
+\begin{array}{l|r|r}
+\text{table}&\text{squares}&\text{pairs tested}\\\hline
+\texttt{king1010List}&100&4950\\
+\texttt{king520List}&100&4950\\
+\texttt{knight332List}&96&4560\\
+\texttt{bishop514List}&70&2415
+\end{array}
+\]
+The last row supplies the earlier bishop check. Each table covers the board once, with increasing triples and no repeated positions. For each pair merge the triples as above. Alternation agrees in every case with maximum coordinate difference one for kings, sorted absolute differences $(1,2)$ for knights, or equal absolute differences for bishops. Restrict to the required rectangle. Transposition preserves legal moves.
+\end{proof}
+
+Kitaev and Pyatkin already supplied three copies for four-row kings at all widths \cite[Theorem 4]{KP}. The new finite examples improve on the four-copy bounds in \cite{C} for larger king boards in the stated ranges and for the stated knight boards. They leave the unrestricted families open.
+
+\section{Verification and priority}
+Lean 4.36.0 checks the two smaller bishop ranges, the universal construction, the band restriction and the two other piece families. The declaration \texttt{exact\_of\_band\_refutation} explicitly assumes the band exclusion. Its proof is supplied separately by the clause argument and Python replay above. The bundle contains the tables, dependencies, checks and instructions. The five-row formula appears to be the first all-width classification in the sources reviewed. Priority for individual finite boards remains open.
+
+\section{Author contributions and use of AI}
+Jacob Budnitz provided the constructions, certificate and manuscript for review and directed the revision and publication. The handoff credits Google Gemini with SAT search programming, periodic table discovery, formalization and drafting. OpenAI Codex checked prior work, revised the proofs, added the conditional Lean theorem and an independent position checker, and replayed the certificates.
+
+\begin{thebibliography}{9}
+\bibitem{R} J. Budnitz, \href{https://jacobbudnitz.com/mathematics/rook-exact/}{Word representations of rook graphs and bishop graphs}, 2026.
+\bibitem{C} J. Budnitz, \href{https://jacobbudnitz.com/mathematics/chessboard-words/}{Word representations for bishops, knights and kings}, 2026.
+\bibitem{KP} S. Kitaev and A. Pyatkin, On the representation number of chessboard graphs, Acta Informatica 63 (2026), article 33, \href{https://doi.org/10.1007/s00236-026-00547-w}{doi:10.1007/s00236-026-00547-w}.
+\end{thebibliography}
+\end{document}

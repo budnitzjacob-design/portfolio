@@ -1,0 +1,76 @@
+Lean 4.36.0
+1fd759631141d44693df7c7c73641c2e5649f56be698fe59ef1c4361bbe3dfe6  manuscripts/bishop-five.pdf
+d55a629cc75330ebd003e72bbd0f8e5bdef7cd3345e412a1aad4e23d871db78d  manuscripts/sources/bishop-five.tex
+6e116d8499338dacd2f1bcea7c1253b879344394556f24f49052841939a8d6d4  manuscripts/sources/bishop-five-verification.zip
+king 10 10 3 OK
+king 5 20 3 OK
+knight 3 32 3 OK
+bishop 5 14 3 OK
+bishop 5 3 2 OK
+{(0, 0): [11, 136, 153, 224], (0, 1): [93, 167, 235, 260], (1, 0): [6, 124, 148, 218], (1, 1): [92, 151, 222, 239], (2, 0): [2, 109, 147, 185], (2, 1): [90, 128, 215, 238], (3, 0): [1, 85, 146, 179], (3, 1): [89, 112, 183, 237], (4, 0): [0, 70, 141, 154], (4, 1): [83, 94, 177, 236]}
+bishop 5 1 4 OK
+bishop 5 3 4 OK
+bishop 5 4 4 OK
+bishop 5 14 4 OK
+bishop 5 15 4 OK
+bishop 5 16 4 OK
+bishop 5 47 4 OK
+Band embedding OK
+Step 1 OK: All 22722 core CNF clauses verified semantically valid (0.11s)
+Step 2 OK: All 27837 LRAT RUP steps independently verified -> EMPTY CLAUSE DERIVED (0.47s)!
+info: ChessboardRepNumber: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [2/9] Built ChessboardRepNumber.WordRep (543ms)
+✔ [4/9] Built ChessboardRepNumber.PosRepBridge (450ms)
+✔ [6/9] Built ChessboardRepNumber.Graphs (573ms)
+✔ [8/9] Built ChessboardRepNumber.BishopBounds (3.9s)
+Build completed successfully (9 jobs).
+'ChessboardRepNumber.FrontierComplete.exact_of_band_refutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChessboardRepNumber.FrontierComplete.bishop_5_n_four_representable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChessboardRepNumber.FrontierComplete.bishop_5_n_rep_number_eq_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChessboardRepNumber.FrontierComplete.bishop_5_n_rep_number_eq_three_le_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChessboardRepNumber.FrontierComplete.posRep_band82_of_bishop_5_n' depends on axioms: [propext, Quot.sound]
+'ChessboardRepNumber.FrontierComplete.king_rep_number_eq_three_10_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChessboardRepNumber.FrontierComplete.king_rep_number_eq_three_5_20' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChessboardRepNumber.FrontierComplete.knight_3_n_rep_number_eq_three_le_32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ChessboardRepNumber.FrontierComplete.exact_of_band_refutation
+  (noBand : ¬Nonempty (ChessboardRepNumber.PosRep ChessboardRepNumber.FrontierComplete.BandRook82 3)) (n : Nat)
+  (hn : 15 ≤ n) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.BishopGraph 5 n) 4 ∧
+    ∀ (k : Nat), k < 4 → ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.BishopGraph 5 n) k
+ChessboardRepNumber.FrontierComplete.bishop_5_n_four_representable (n : Nat) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.BishopGraph 5 n) 4
+ChessboardRepNumber.FrontierComplete.bishop_5_n_rep_number_eq_two (n : Nat) (hn1 : 1 ≤ n) (hn3 : n ≤ 3) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.BishopGraph 5 n) 2 ∧
+    ∀ (k : Nat), k < 2 → ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.BishopGraph 5 n) k
+ChessboardRepNumber.FrontierComplete.bishop_5_n_rep_number_eq_three_le_14 (n : Nat) (hn4 : 4 ≤ n) (hn14 : n ≤ 14) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.BishopGraph 5 n) 3 ∧
+    ∀ (k : Nat), k < 3 → ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.BishopGraph 5 n) k
+ChessboardRepNumber.FrontierComplete.posRep_band82_of_bishop_5_n {n k : Nat} (hn : 15 ≤ n)
+  (rep : ChessboardRepNumber.PosRep (ChessboardRepNumber.BishopGraph 5 n) k) :
+  ChessboardRepNumber.PosRep ChessboardRepNumber.FrontierComplete.BandRook82 k
+ChessboardRepNumber.FrontierComplete.king_rep_number_eq_three_10_10 (m n : Nat) (hm3 : 3 ≤ m) (hm10 : m ≤ 10)
+  (hn3 : 3 ≤ n) (hn10 : n ≤ 10) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.KingGraph m n) 3 ∧
+    ∀ (k : Nat), k < 3 → ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.KingGraph m n) k
+ChessboardRepNumber.FrontierComplete.king_rep_number_eq_three_5_20 (m n : Nat) (hm3 : 3 ≤ m) (hm5 : m ≤ 5) (hn3 : 3 ≤ n)
+  (hn20 : n ≤ 20) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.KingGraph m n) 3 ∧
+    ∀ (k : Nat), k < 3 → ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.KingGraph m n) k
+ChessboardRepNumber.FrontierComplete.knight_3_n_rep_number_eq_three_le_32 (n : Nat) (hn5 : 5 ≤ n) (hn32 : n ≤ 32) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.KnightGraph 3 n) 3 ∧
+    ∀ (k : Nat), k < 3 → ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.KnightGraph 3 n) k

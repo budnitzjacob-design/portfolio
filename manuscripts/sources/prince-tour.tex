@@ -1,0 +1,243 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+
+\title[Closed prince tours on even squares]{\LARGE\bfseries Closed prince tours on even squares}
+\author{Jacob Budnitz}
+\date{December 14, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+A $k$-prince jumps between cells at Manhattan distance exactly $k$. We answer Mella's question by constructing a closed tour of the $2n$ by $2n$ board for every positive odd $k\le 2n-1$. On the smallest admissible board we pair opposite diagonals. To enlarge the tour we split the new border into cycles and join them to the old tour while leaving half of the new border available for the next enlargement.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace*{-31pt}
+
+\section{The exact threshold}
+Use coordinates $0,\ldots,2n-1$ on both axes. A closed tour is a cyclic list containing every cell once. A move from $(x,y)$ to $(u,v)$ is legal when
+\[
+ |x-u|+|y-v|=k.
+\]
+The return from the last cell to the first must also be legal.
+
+\begin{theorem}
+Let $n\ge1$ and $k\ge0$ be integers. A closed $k$-prince tour of the $2n$ by $2n$ board exists if and only if $k$ is odd and $1\le k\le 2n-1$.
+\end{theorem}
+
+An even jump preserves the parity of $x+y$ and misses one color. From $(n-1,n-1)$ the farthest cell is at distance $2n$. Since $k$ must be odd, the claimed upper bound follows. We prove sufficiency below.
+
+Chartrand and Zhang \cite[Fig.~10]{CZ} gave a $5$-prince tour on the eight-by-eight board. Mella \cite[pp.~36--37]{M} supplied the missing $7$-prince tour, settled $n\le4$ and asked for the full range in the theorem. His Theorem 1.3, based on Kam\v{c}ev \cite[Theorem 3]{K}, gives the sufficient bound $n\ge(k-1)(3k-2)$ for odd $k$. The formalization \cite{D} proves necessity and the small-board and asymptotic results. It states the general question as a proposition.
+
+For $k=1$ start with the four cells of the two-by-two square in cyclic order. To enlarge, translate by $(1,1)$ and take the new perimeter in order. Remove the inner edge $(1,1)(1,2)$ and the outer edge $(0,1)(0,2)$, then join the two pairs with equal heights. The resulting tour again contains $(0,0)(0,1)$.
+
+More generally, if two disjoint cycles contain edges $xy$ and $uv$, removing them and inserting legal edges $xu$ and $yv$ joins the two remaining paths into one cycle. Only the two removed edges are lost. We use this operation repeatedly.
+
+\newpage
+\section{The smallest board for a fixed odd jump}
+Take $n\ge2$ and put $M=2n-1=k$. For $0\le s\le M$, let $A_s$ consist of the cells with both coordinates below $n$ and sum $s$, together with the cells with both coordinates at least $n$ and sum $M+s$. Put $B_s=\rho(A_s)$ for $\rho(x,y)=(y,M-x)$. The sets $A_s,B_s$ partition the board.
+
+Every pair from opposite parts of $A_s$ has distance $M$, since both coordinates increase and their sum increases by $M$. For $s<n$ the two sizes are $s+1,s$. For $s\ge n$ they are $M-s,M-s+1$. Thus we can alternate through each set, prescribing any two distinct endpoints in its larger part. Rotation gives the same freedom in $B_s$.
+
+For $s\ne1$ make a path $P_s$ through $B_s$ and then $A_s$. The middle column gives the last cell in $B_s$ and first in $A_s$. Each such join has length $M$.
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{c|c|c|c}
+$s$ & Start & Join & End\\ \hline
+$0$ & $(0,M)$ & $(0,M)\to(0,0)$ & $(0,0)$\\
+$2\le s<n$ & $(s-1,M-1)$ & $(s,M)\to(0,s)$ & $(s,0)$\\
+$n\le s\le M-2$ & $(M,M-s)$ & $(s,0)\to(M,s)$ & $(s+1,M-1)$\\
+$M-1$ & $(M,1)$ & $(M-1,0)\to(M,M-1)$ & $(M-1,M)$\\
+$M$ & $(M,0)$ & $(M,0)\to(M,M)$ & $(M,M)$
+\end{tabular}
+\end{center}
+The extreme rows use singletons on both sides. The other endpoints follow by substituting into the two diagonal equations, applying $\rho^{-1}$ on the $B$ side.
+
+Build two chains in increasing order within each group. Chain $E$ uses the even indices below $n$, then the odd indices at least $n$. Chain $O$ uses the odd indices from $3$ to $n-1$, then the even indices at least $n$. Each index except $1$ occurs once. Within a group the step $s\to s+2$ has coordinate differences $1,M-1$ below $n$ and $M-s-1,s+1$ above. At a change of group the join is $(s,0)\to(M,s)$.
+
+Chain $E$ runs from $(0,M)$ to $(M,M)$. Chain $O$ starts at $(2,M-1)$ if $n\ge4$ and at $(M,1)$ for $n=2,3$. It ends at $(M-1,M)$. Insert the six unused cells of index one as follows, reading cyclically:
+\[
+ (1,0),\ O,\ (0,M-1),\ (n,n-1),\ E^{\rm rev},\ (n,n),\ (0,1),\ (1,M).
+\]
+The stated endpoints give distance $M$ at every join, including the return to $(1,0)$. In particular this tour contains the edge $(0,1)(1,M)$.
+
+\newpage
+\section{Adding a border}
+Fix odd $k\ge3$. Write $M$ for the maximum coordinate of the new board. Number the $4M$ cells of its border counterclockwise, starting at $(0,0)$ and moving to the right. Extend the numbering periodically:
+\[
+ g_M(t)=
+ \begin{cases}
+ (t,0)&0\le t<M,\\
+ (M,t-M)&M\le t<2M,\\
+ (3M-t,M)&2M\le t<3M,\\
+ (0,4M-t)&3M\le t<4M.
+ \end{cases}
+\]
+Advancing $k\le M$ steps crosses at most one corner in the interior of the walk, so its endpoints are at distance $k$. Addition of $k$ modulo $4M$ splits the border into
+\[
+ d=\gcd(4M,k)=\gcd(M,k)
+\]
+cycles, one for each residue modulo $d$.
+
+After each enlargement we retain every undirected edge
+\[
+ \{g_M(t),g_M(t+k)\},\qquad 0\le t<2M.
+\]
+The starting cells of these edges occupy the bottom and right sides. A half-turn makes the corresponding top and left edges available for the next enlargement.
+
+\subsection{First enlargement}
+Here $M=k+2$ and $d=1$. Translate the smallest tour by $(1,1)$. Its distinguished edge now has endpoints $x=(1,2)$ and $y=(2,M-1)$. Cut the border edge from $u=(1,M)$ to $v=(0,3)$, starting at $3M-1$. The cross distances are $M-2$ and $2+(M-4)$, both equal to $k$. This joins the cycles and preserves every required edge.
+
+\subsection{All later enlargements}
+Now $M\ge k+4$. Put $H=M-2$. Rotate the old tour by a half-turn and translate it by $(1,1)$. Its retained edges now include all translates of the edges starting at indices $2H\le t<4H$ on the old border.
+
+For $1\le r<d$, and also for $r=d$ when $d<k$, choose the following edges. The inner one starts at old index $3H-k+r$ before translation and the outer one at $3M-k+r$:
+\begin{align*}
+ x&=(k-r+1,M-1), &y&=(1,M-1-r),\\
+ v&=(k-r,M), &u&=(0,M-r).
+\end{align*}
+Here $xy$ is the inner edge and $vu$ is the outer edge. The latter belongs to residue $r$ modulo $d$.
+
+\newpage
+\section{Joining the cycles}
+For the edges just specified, the new lengths are
+\[
+ \|x-u\|_1=(k-r+1)+(r-1)=k,\qquad
+ \|y-v\|_1=(k-r-1)+(r+1)=k.
+\]
+The inner edges are distinct because their top endpoints are distinct and their other endpoints lie below that row. Each step therefore joins a fresh border cycle to the growing tour. When $d<k$, the last value $r=d$ handles residue zero.
+
+\begin{center}
+\begin{tikzpicture}[x=0.82cm,y=0.82cm]
+\foreach \dx/\name in {0/Remove,6/Insert}{
+\begin{scope}[xshift=\dx cm]
+\draw[gray!45] (0,0) grid (3,2);
+\draw[gray,thick] (0,0)--(0,2)--(3,2);
+\node at (1.5,3.00) {\name};
+\ifnum\dx=0
+\draw[blue!60!black,very thick,dashed] (0,1)--(2,2) (1,0)--(3,1);
+\else
+\draw[teal!70!black,very thick] (0,1)--(3,1) (1,0)--(2,2);
+\fi
+\foreach \x/\y/\p/\a in {0/1/u/left,2/2/v/above,1/0/y/below,3/1/x/right}{
+\fill (\x,\y) circle (2.3pt);
+\node[\a] at (\x,\y) {$\p$};}
+\end{scope}}
+\end{tikzpicture}
+
+\small Figure 1. Upper left corner for $M=9$, $k=3$, $r=1$. Segments denote jumps. The crossing on the right is not a cell of either edge.
+\end{center}
+
+If $d=k$, residue zero still needs a splice. Since $M$ is an odd multiple of $k$ larger than $k$, we have $M\ge3k$. Use
+\[
+ x=(1,2k-1),\qquad y=(1,k-1),\qquad u=(0,k),\qquad v=(0,0).
+\]
+The inner edge starts at $4H-(2k-2)$ before translation. Both endpoints lie on the translated left side below the top row, so this edge is still present. The border edge starts at $4M-k$ in residue zero. Both cross distances are $1+(k-1)=k$.
+
+All removed outer edges start at indices at least $2M$. No reverse orientation can represent a required edge because $0<2k<4M$. Thus the retained half survives. Starting at side $k+1$ and adding two at a time reaches every admissible side, proving the theorem. \hfill$\square$
+
+\section{Verification and priority}
+The Lean 4.36.0 declaration \texttt{PrinceTour.mella\_open\_problem\_iff} checks the full statement. A separate program verifies all 120 admissible pairs with $n\le15$. The general sufficiency result appears to be new. We claim no priority for the obstructions or the previously constructed tours.
+
+\newpage
+\section{A tour at the threshold}
+For $k=9$ the first admissible square has side ten. The table gives visit numbers for the construction on the smallest board, with $(0,0)$ at the lower left. The two chains use indices $0,2,4,5,7,9$ and $3,6,8$, respectively. The cycle begins at $(1,0)$ and closes from $(1,9)$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{|*{10}{c|}}\hline
+97 & 100 & 91 & 8 & 77 & 56 & 25 & 42 & 35 & 38\\ \hline
+36 & 95 & 2 & 85 & 66 & 75 & 50 & 29 & 40 & 33\\ \hline
+93 & 4 & 83 & 64 & 17 & 10 & 73 & 52 & 27 & 44\\ \hline
+6 & 81 & 62 & 19 & 48 & 89 & 12 & 71 & 54 & 23\\ \hline
+79 & 60 & 21 & 46 & 31 & 98 & 87 & 14 & 69 & 58\\ \hline
+76 & 57 & 24 & 43 & 34 & 37 & 94 & 3 & 84 & 67\\ \hline
+9 & 74 & 55 & 26 & 41 & 92 & 5 & 82 & 65 & 16\\ \hline
+90 & 11 & 72 & 53 & 28 & 7 & 80 & 63 & 18 & 49\\ \hline
+99 & 88 & 13 & 70 & 51 & 78 & 61 & 20 & 47 & 30\\ \hline
+96 & 1 & 86 & 15 & 68 & 59 & 22 & 45 & 32 & 39\\ \hline
+\end{tabular}
+\end{center}
+
+For instance, the move from visit 1 to visit 2 increases the first coordinate by one and the second by eight. The last jump is vertical. This is why a construction restricted to generalized knight moves would not describe this particular tour.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz supplied the manuscript, proof and verifier and directed review, revision and publication. The project account credits Budnitz and Gemini jointly with the construction, formalization, computational checks, literature review and draft. Codex revised the argument and exposition, compared the published and formal results, prepared the illustrations, replayed Lean and independently checked the examples and retained edges.
+
+\begin{thebibliography}{9}
+\bibitem{CZ} G. Chartrand and P. Zhang, \href{https://bica.the-ica.org/Volumes/98/Reprints/BICA2021-27-Reprint.pdf}{A chessboard problem and irregular domination}, Bull. Inst. Combin. Appl. 98 (2023), 43--59.
+\bibitem{D} Google DeepMind, \href{https://github.com/google-deepmind/formal-papers-2023/tree/07aeb63067d9f2b6e2e31b0f56f66747f4ec7bfc/arxiv/2307.16868}{Formalization of Mella's paper}, Formal Papers 2023, \texttt{AsymptoticTour.lean}, section OpenProblem (2026).
+\bibitem{K} N. Kam\v{c}ev, \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v21i1p31}{Generalised knight's tours}, Electron. J. Combin. 21 (2014), P1.31.
+\bibitem{M} L. Mella, \href{https://bica.the-ica.org/Volumes/101/Reprints/BICA2023-45-Reprint.pdf}{A solution to the 7-prince's tour problem}, Bull. Inst. Combin. Appl. 101 (2024), 35--38.
+\end{thebibliography}
+\end{document}

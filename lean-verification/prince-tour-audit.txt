@@ -1,0 +1,76 @@
+Lean 4.36.0
+603bdcdd29ff20ba01f366e67dc51e70aa4020217b536a094b1937e6972b794d  manuscripts/prince-tour.pdf
+eee13bf4a75f3481a890fe612e04c9130b913f171d1eed3d692526f66d25802f  manuscripts/sources/prince-tour.tex
+52401daea20048eac52d3fc4afda26086ce6a91ae4fca71fb46b2d80875d2e80  manuscripts/sources/prince-tour-verification.zip
+PrinceTour.prince_tour_necessity (n k : Nat) (hn : 1 ≤ n) (h : ∃ L, PrinceTour.IsClosedTour (2 * n) k L) :
+  k % 2 = 1 ∧ 1 ≤ k ∧ k ≤ 2 * n - 1
+PrinceTour.splice_two_cycles {α : Type} {R : α → α → Prop} (hSym : ∀ (a b : α), R a b → R b a) {H C : List α}
+  (hH : PrinceTour.IsCycle R H) (hC : PrinceTour.IsCycle R C) (hDisj : ∀ (z : α), z ∈ H → ¬z ∈ C) {x y u v : α}
+  (heH : PrinceTour.HasUndirEdge H x y) (heC : PrinceTour.HasUndirEdge C u v) (hxu : R x u) (hyv : R y v) :
+  ∃ H',
+    PrinceTour.IsCycle R H' ∧
+      (∀ (z : α), z ∈ H' ↔ z ∈ H ∨ z ∈ C) ∧
+        (∀ (a b : α),
+            PrinceTour.HasUndirEdge H a b → ¬(a = x ∧ b = y ∨ a = y ∧ b = x) → PrinceTour.HasUndirEdge H' a b) ∧
+          ∀ (a b : α), PrinceTour.HasUndirEdge C a b → ¬(a = u ∧ b = v ∨ a = v ∧ b = u) → PrinceTour.HasUndirEdge H' a b
+PrinceTour.blockPair_spec {n s : Nat} (hn : 2 ≤ n) (hs1 : s ≠ 1) (hsu : s < 2 * n) :
+  ∃ hne,
+    (PrinceTour.blockPair n s).Nodup ∧
+      PrinceTour.IsChain (PrinceTour.IsAdj (2 * n - 1)) (PrinceTour.blockPair n s) ∧
+        (PrinceTour.blockPair n s).head hne = PrinceTour.pairHead n s ∧
+          (PrinceTour.blockPair n s).getLast hne = PrinceTour.pairLast n s ∧
+            ∀ (p : Nat × Nat), p ∈ PrinceTour.blockPair n s ↔ PrinceTour.OnBoard (2 * n) p ∧ PrinceTour.blockIdx n p = s
+PrinceTour.chainSeq_spec {n : Nat} (hn : 2 ≤ n) {seq : List Nat} (hseq : seq ≠ []) :
+  seq.Nodup →
+    (∀ (s : Nat), s ∈ seq → s ≠ 1 ∧ s < 2 * n) →
+      PrinceTour.IsChain
+          (fun s1 s2 => PrinceTour.IsAdj (2 * n - 1) (PrinceTour.pairLast n s1) (PrinceTour.pairHead n s2)) seq →
+        ∃ hne,
+          (PrinceTour.chainSeq n seq).Nodup ∧
+            PrinceTour.IsChain (PrinceTour.IsAdj (2 * n - 1)) (PrinceTour.chainSeq n seq) ∧
+              (PrinceTour.chainSeq n seq).head hne = PrinceTour.pairHead n (seq.head hseq) ∧
+                (PrinceTour.chainSeq n seq).getLast hne = PrinceTour.pairLast n (seq.getLast hseq) ∧
+                  ∀ (p : Nat × Nat),
+                    p ∈ PrinceTour.chainSeq n seq ↔ PrinceTour.OnBoard (2 * n) p ∧ PrinceTour.blockIdx n p ∈ seq
+PrinceTour.extremal_tour_spec (n : Nat) (hn : 2 ≤ n) :
+  PrinceTour.IsClosedTour (2 * n) (2 * n - 1) (PrinceTour.extremalTour n) ∧
+    PrinceTour.HasUndirEdge (PrinceTour.extremalTour n) (0, 1) (1, 2 * n - 1)
+PrinceTour.ringCycle_spec {m k r : Nat} (hm : 1 ≤ m) (hk_odd : k % 2 = 1) (hk_le : k ≤ 2 * m - 1)
+  (hr : r < (2 * m - 1).gcd k) :
+  PrinceTour.IsCycle (PrinceTour.IsAdj k) (PrinceTour.ringCycle m k r) ∧
+    (∀ (p : Nat × Nat),
+        p ∈ PrinceTour.ringCycle m k r ↔
+          ∃ t, t < 4 * (2 * m - 1) ∧ t % (2 * m - 1).gcd k = r ∧ PrinceTour.ringPos m t = p) ∧
+      ∀ (t : Nat),
+        t % (2 * m - 1).gcd k = r →
+          PrinceTour.HasDirEdge (PrinceTour.ringCycle m k r) (PrinceTour.ringPos m t) (PrinceTour.ringPos m (t + k))
+PrinceTour.tour_k_eq_1 (n : Nat) (hn : 1 ≤ n) :
+  ∃ L, PrinceTour.IsClosedTour (2 * n) 1 L ∧ PrinceTour.HasUndirEdge L (0, 0) (0, 1)
+PrinceTour.peel_first_step (n0 : Nat) (hn0 : 2 ≤ n0) : ∃ T, PrinceTour.HasBottomRightIntact (n0 + 1) (2 * n0 - 1) T
+PrinceTour.corner_splice_coords {m k r : Nat} (hm : 2 ≤ m) (hk : 3 ≤ k) (hMk : k + 2 ≤ 2 * m - 1) (hr1 : 1 ≤ r)
+  (hrk : r < k) :
+  have Min := 2 * m - 1;
+  have Mout := 2 * (m + 1) - 1;
+  PrinceTour.ringPos (m + 1) (3 * Mout - k + r) = (k - r, Mout) ∧
+    PrinceTour.ringPos (m + 1) (3 * Mout - k + r + k) = (0, Mout - r) ∧
+      PrinceTour.shift1 (PrinceTour.ringPos m (3 * Min - k + r)) = (k - r + 1, Mout - 1) ∧
+        PrinceTour.shift1 (PrinceTour.ringPos m (3 * Min - k + r + k)) = (1, Mout - 1 - r) ∧
+          PrinceTour.IsAdj k (k - r + 1, Mout - 1) (0, Mout - r) ∧ PrinceTour.IsAdj k (1, Mout - 1 - r) (k - r, Mout)
+PrinceTour.peel_inductive_step {m k : Nat} (hk_odd : k % 2 = 1) (hk3 : 3 ≤ k) (hMk : k + 2 ≤ 2 * m - 1)
+  (hprev : ∃ T, PrinceTour.HasBottomRightIntact m k T) : ∃ T', PrinceTour.HasBottomRightIntact (m + 1) k T'
+PrinceTour.prince_tour_sufficiency (n k : Nat) (hn : 1 ≤ n) (hk_odd : k % 2 = 1) (hk1 : 1 ≤ k) (hkle : k ≤ 2 * n - 1) :
+  ∃ L, PrinceTour.IsClosedTour (2 * n) k L
+PrinceTour.mella_open_problem_iff (n k : Nat) (hn : 1 ≤ n) :
+  (∃ L, PrinceTour.IsClosedTour (2 * n) k L) ↔ k % 2 = 1 ∧ 1 ≤ k ∧ k ≤ 2 * n - 1
+'PrinceTour.prince_tour_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrinceTour.splice_two_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrinceTour.blockPair_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrinceTour.chainSeq_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrinceTour.extremal_tour_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrinceTour.ringCycle_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrinceTour.tour_k_eq_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrinceTour.peel_first_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrinceTour.corner_splice_coords' depends on axioms: [propext, Quot.sound]
+'PrinceTour.peel_inductive_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrinceTour.prince_tour_sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrinceTour.mella_open_problem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

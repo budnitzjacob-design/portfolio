@@ -240,6 +240,9 @@ def build(source, archive, publication_dates=None):
             '<link href="images/favicon.ico" rel="icon"/>\n'
             f'{stylesheet}\n<link href="css/math-directory.css?v=daily-progress-4" rel="stylesheet"/>')
     scripts = f'<script defer="" src="math-directory.js?v=daily-progress"></script>\n{cursor}'
+    if daily:
+        head += '\n<link href="css/math-progress-charts.css?v=progress-charts-1" rel="stylesheet"/>'
+        scripts = scripts.replace(cursor, f'<script defer="" src="math-progress-charts.js?v=progress-charts-1"></script>\n{cursor}')
     counts = {key: sum(entry[key] for entry in entries) for key in ('priority', 'novel', 'lean')}
     page = PAGE.format(head=head, titlebar=titlebar, footer=footer, directory=directory,
                        scripts=scripts, page_title=page_title, group_label=group_label, **counts)

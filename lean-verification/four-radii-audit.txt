@@ -1,0 +1,47 @@
+b355c2f635d525c0aa593072315a6f136277802a8dac73997a9f4f013d17fe1d  manuscripts/four-radii.pdf
+06e466f62a3bf0dc39945d9da5fd4276bf2dd29a70129bc6eaba3e6f2cc92147  manuscripts/sources/four-radii-verification.zip
+
+Four.terminal and Four.five check numerical cases. Four.capacity checks the induction assuming the geometric inputs. Four.thirds, Four.diamond and Four.trees verify application inequalities. The tree geometry and graph reductions are in prose. Separate C++ and Python enumerations check covers at orders 14, 16, 17 and 18.
+
+Four.bonusStep (m : Nat) : bonus (m + 1) = bonus m + (m + 2) / 2
+'Four.bonusStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.extraction (Bad : Nat → Nat → Nat → Prop) (last : ∀ (s n : Nat), Bad 4 s n → s + 10 < n)
+  (step : ∀ (m s n : Nat), 4 ≤ m → Bad (m + 1) s n → ∃ r t u, s = t + r ∧ u + r + (m + 2) / 2 ≤ n ∧ Bad m t u)
+  (m s n : Nat) (lo : 4 ≤ m) (bad : Bad m s n) : s + bonus m < n
+'Four.extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.lower (m : Nat) (hm : 1 ≤ m) : 3 * (m * m) + 16 ≤ 4 * cap m
+'Four.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.terminal (a b c d n : Nat) (ab : a < b) (bc : b < c) (cd : c < d) (size : n ≤ a + b + c + d + 10) :
+  6 ≤ d ∧ n ≤ a + b + c + 3 + (2 * d + 1) ∨
+    d = 5 ∧ 2 ≤ c ∧ c ≤ 4 ∧ n ≤ a + b + 2 + (c + 13) ∨
+      d = 4 ∧ c = 2 ∧ n ≤ a + b + 2 + 14 ∨
+        d = 4 ∧ c = 3 ∧ b = 1 ∧ n ≤ a + 1 + 17 ∨
+          d = 4 ∧ c = 3 ∧ b = 2 ∧ n ≤ a + 1 + 18 ∨ a = 0 ∧ b = 1 ∧ c = 2 ∧ d = 3 ∧ n ≤ 16
+'Four.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.five (c D left right : Nat) (hc : 2 ≤ c) (lc : c ≤ 4) (hd : 11 ≤ D) (space : D + 1 + left + right ≤ c + 13) :
+  c + 1 < D - (c + 1) ∧ (left < c ∨ right < c) ∧ c + 13 - (c + 2) ≤ 11
+'Four.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.capacity (Bad : Nat → Nat → Nat → Prop) (last : ∀ (s n : Nat), Bad 4 s n → s + 10 < n)
+  (step : ∀ (m s n : Nat), 4 ≤ m → Bad (m + 1) s n → ∃ r t u, s = t + r ∧ u + r + (m + 2) / 2 ≤ n ∧ Bad m t u)
+  (m n : Nat) (lo : 4 ≤ m) (hn : n ≤ cap m) : ¬Bad m (m * (m - 1) / 2) n
+'Four.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.expand (k : Nat) (hk : 5 ≤ k) : (k - 1) * (k - 1) + 2 * k = k * k + 1
+'Four.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.square (k : Nat) : 18 * k ≤ k * k + 81
+'Four.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.thirds (n k h : Nat) (hk : 5 ≤ k) (hn : n ≤ k * k) (core : 3 * h + 4 ≤ 2 * n) : h ≤ cap (k - 1)
+'Four.thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.diamond (n k h : Nat) (hk : 37 ≤ k) (hn : n ≤ k * k) (core : 7 * h + 12 ≤ 5 * n) : h ≤ cap (k - 1)
+'Four.diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.trees (n k h d : Nat) (hk : 5 ≤ k) (hn : n ≤ k * k) (core : 2 * h + 2 ≤ n + d) (lim : 3 * d ≤ n)
+  (except : n ≠ 81 ∨ d ≠ 27) : h ≤ cap (k - 1)
+'Four.trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+14 centroid codes 4287
+16 centroid codes 25875
+17 centroid codes 48629
+18 centroid codes 164622
+14 3159 pass
+16 19320 pass
+17 48629 pass
+18 123867 pass
+Negative controls passed

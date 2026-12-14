@@ -77,7 +77,7 @@
 \setlength{\abovedisplayshortskip}{\baselineskip}
 \setlength{\belowdisplayshortskip}{\baselineskip}
 \begin{abstract}
-An ordinary deal of 34 distinct cards can enter a cycle in which one player wins twice and the other immediately wins just once. This contradicts the necessary condition proposed by Okwor in OEIS A400411. We construct such cycles for every deck size $4q(r+1)-2$ with $r\ge1$ and $q\ge2$. We also show how to reach any cycle from an ordinary deal up to exchanging players, and give a sufficient condition for divisibility of a return time by the deck size plus two.
+An earlier 34-card counterexample disproved Okwor’s proposed restriction on deck sizes in War. We extend the counterexample to infinitely many sizes by constructing cycles with unequal winning runs for every deck size $4q(r+1)-2$ with $r\ge1$ and $q\ge2$. We also show how to reach any cycle from an ordinary deal up to exchanging players, and give a sufficient condition for divisibility of a return time by the deck size plus two.
 \end{abstract}
 \maketitle
 \thispagestyle{fancy}
@@ -86,15 +86,17 @@ An ordinary deal of 34 distinct cards can enter a cycle in which one player wins
 \section{Which decks allow unequal runs?}
 In War the two players hold queues that together contain the cards $1,\ldots,n$ once each. At each turn both remove the front card. The higher card wins and its owner appends the two cards, winner first. Play ends if either queue empties. Write $P_i(t)$ for player $i$'s queue before turn $t$, starting at zero. An ordinary deal gives the players $\lceil n/2\rceil$ and $\lfloor n/2\rfloor$ cards respectively. A cycle has a positive return time $L$ to the same ordered queues, with no empty queue along the way. We allow multiples of the least return time.
 
-Spivey's Theorem~3 construction \cite{Spivey2010} gives alternating winning runs of equal length. Okwor \cite{Okwor2026,OEISA400411} found exceptions at 14 cards and constructed exceptions for $n=2^v m$ with $v\ge1$, $m\ge7$ and $m\equiv3\pmod4$. The conjecture in A400411 asks whether these are the only sizes reachable from ordinary deals with a cycle outside Spivey's class. We rule out even the broader description by equal runs of any fixed length, allowing any phase.
+Spivey's Theorem~3 construction \cite{Spivey2010} gives alternating winning runs of equal length. Okwor \cite{Okwor2026,OEISA400411} found exceptions at 14 cards and constructed exceptions for $n=2^v m$ with $v\ge1$, $m\ge7$ and $m\equiv3\pmod4$. Okwor’s Conjecture~6.14 asserts necessity. A 34-card counterexample appeared in November 2026 \cite{first,second}. We extend its winner word to a family that excludes equal runs of any fixed length, allowing any phase.
 
 \begin{theorem}\label{main}
 Let $r\ge1$ and $q\ge2$ be integers. Put $P=4(r+1)$ and $n=qP-2$. An ordinary deal reaches a cycle with repeating winner word $11(21)^{2r}22$, up to exchanging players. Every return time on this cycle is divisible by $n+2$.
 \end{theorem}
 
-Taking $r=2$ and $q=2k+1$ for $k\ge1$ gives $n=24k+10$. Its odd part $12k+5$ is $1$ modulo $4$. Thus $34,58,82,\ldots$ contradict necessity. The result leaves both a complete classification and Okwor's general divisibility conjecture $n+2^{v_2(n)}\mid L$ open here.
+Taking $r=2$ and $q=2k+1$ for $k\ge1$ gives $n=24k+10$. Its odd part $12k+5$ is $1$ modulo $4$. Thus $34,58,82,\ldots$ contradict necessity. The result leaves both a complete classification and Okwor's Conjecture~6.9, $n+2^{v_2(n)}\mid L$ open here.
 
 \section{From a cycle back to a deal}
+Okwor asks about reachability in \cite[\S10, problem~5]{Okwor2026}. Spivey \cite[p.~751]{Spivey2010} and Okwor \cite[Theorem~6.4]{Okwor2026} undo wins for particular families. The suffix argument below works on every cycle.
+
 \begin{theorem}[Universal Ordinary-Deal Reachability]\label{thm:reach}
 Let $n \ge 2$ and let $(s, L)$ be any cycle of $n$-card War.
 Then there exist an ordinary deal $d$ (with $|d_1| = \lceil n/2 \rceil$ and $|d_2| = \lfloor n/2 \rfloor$) and an integer $t_0 \ge 0$ such that $\mathrm{step}^{t_0}(d) \in \{s, \mathrm{swap}(s)\}$, where $\mathrm{swap}(P_1, P_2) = (P_2, P_1)$.
@@ -152,7 +154,7 @@ For $r = 2$ and $q = 3$ ($P = 12$, $n = 34 = 17 \cdot 2^1$, odd part $m = 17 \eq
   P_1(0) &= [16, 12, 8, 4, 1, 29, 28, 27, 19, 18, 15, 14, 11, 10, 7, 6, 3],\\
   P_2(0) &= [22, 31, 21, 30, 20, 26, 17, 34, 13, 25, 9, 33, 5, 24, 2, 32, 23]
 \end{align*}
-reaches the cycle after five wins by player 2. Read the queues at that time and again twelve turns later. Mapping the old occupant of each slot to its new occupant gives the following disjoint cycles, with 29 fixed.
+is on the cycle after five wins by player 2. Read the queues at turns 5 and 17. Mapping the old occupant of each slot to its new occupant gives the following disjoint cycles, with 29 fixed.
 \[
 \begin{aligned}
  &(28\ 26\ 22\ 25\ 21\ 24\ 20\ 23\ 27)(34\ 31\ 33\ 30\ 32)\\
@@ -173,22 +175,32 @@ First pile size &12&13&14&13&14&13&14&13&14&13&14&13
 \end{tabular}
 \caption{One block after the five opening turns. The first pile has 13 cards before every odd turn. The ranks repeat after turn 11 even though the cards within each rank can change places.}
 \end{figure}
+\section{What was already known}
+The public deal of pblivin0x \cite{first} already has the same 12 winners, slot permutation of order 180 and least period 2160. The Lean refutation by simondev-yt-bot \cite{second} uses another deal. Direct replay of both and the deal above gives three distinct numbered cycles. Each first enters its cycle at turn 3. Turn 5 aligns the block with its initial double win.
+
+The case $q=2$ also has a precise antecedent. Use Okwor’s notation in \cite[Theorem~6.6]{Okwor2026} with parameters $(r-1,1)$. After two turns and an exchange of players the queues read $ABBC\,W_{r-1}$ and $BC\,U_r$. These are our two rank lists in order of decreasing strength, with the strongest rank called A and unused ranks omitted. That family has $n\equiv6\pmod8$ and does not give $24k+10$.
 \clearpage
 \section{Verification and prior work}
 Lean 4.36.0 checks reachability, the clock lemma, rank restoration, family existence and the infinite counterexamples. For the displayed deal it checks the five moves and existence of a return divisible by 36. The least period calculation above is separate and reproducible with \texttt{check.py}.
 
-For comparison, Okwor \cite{Okwor2026} gives an exact odd-deck period formula. The companion Lean files verify the weaker divisibilities for odd $n$. After a possible one-turn shift the sizes are $2a,2b+1$ with $a,b\ge1$. Winners alternate and $2a,2b,n+1$ each divide $L$. We claim no priority for this result or for the existence of unequal runs in general. Priority for the new parameter range remains subject to further literature review.
+Okwor \cite[Theorem~5.1]{Okwor2026} gives an exact odd-deck period formula. The companion Lean files verify the weaker divisibilities for odd $n$. After a possible one-turn shift the sizes are $2a,2b+1$ with $a,b\ge1$. Winners alternate and $2a,2b,n+1$ each divide $L$. We claim no priority for this result or for the existence of unequal runs in general. Okwor’s Theorems~6.10 and 6.13 and Corollary~6.12 already give card periods for specific families. Our clock uses a pile-size hypothesis. We found no prior statement of the infinite progression or universal reachability. Priority remains uncertain.
 
 \section{Contributions and use of artificial intelligence}
-Jacob Budnitz supplied the manuscript and formal development for review and directed revision and publication. The supplied account credits AI assistance with exploration, counterexample discovery, proof design, Lean formalization and drafting. Codex revised the exposition, compared the claims with prior work and Lean statements, replayed the proofs and independently checked the 34-card orbit.
+Jacob Budnitz supplied the manuscript and formal development for review and directed revision and publication. The supplied account credits AI assistance with exploration, counterexample discovery, proof design, Lean formalization and drafting. Codex revised the exposition, compared the claims with prior work and Lean statements, replayed the proofs and replayed the three 34-card deals and corrected the attribution.
 
 \begin{thebibliography}{9}
 
 \bibitem{Okwor2026}
-D.~Okwor, \emph{Endless Games of War: Counting the Deals That Never End}, Zenodo preprint (2026), \url{https://doi.org/10.5281/zenodo.22957685}.
+D.~Okwor, \emph{Endless Games of War: Counting the Deals That Never End}, version 4 (2026), \url{https://doi.org/10.5281/zenodo.23397151}.
 
 \bibitem{OEISA400411}
 D.~Okwor, Sequence \texttt{A400411} (\emph{Number of deals in the card game War with $n$ distinct cards that enter a cycle}), The On-Line Encyclopedia of Integer Sequences (2026), \url{https://oeis.org/A400411}.
+
+\bibitem{first}
+pblivin0x, \emph{OEIS A400411}, Open Math Agents, November 28, 2026, \url{https://github.com/lefttosolve2/open-math-agents/pull/16063}.
+
+\bibitem{second}
+simondev-yt-bot, \emph{OEIS A400411}, Open Math Agents, November 29, 2026, \url{https://github.com/lefttosolve2/open-math-agents/pull/62322}.
 
 \bibitem{Spivey2010}
 M.~Z. Spivey, \emph{Cycles in War}, Integers \textbf{10} (2010), \#G02, 747--764.

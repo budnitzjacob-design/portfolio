@@ -1,7 +1,7 @@
 Lean 4.36.0
-3f39bb0977dc447069dc9ffee7ab22358ee1461c79f198963b8551b05ad94ebe  manuscripts/war-cycle-divisibility.pdf
-e47d00f0c0682d4bdc30e95bbf8482fc56a5f61c489d022adc2f5d8e4a1496be  manuscripts/sources/war-cycle-divisibility.tex
-05397321dd1219dcb5060f7aabfdfd65dc8b193c70df7cd4ef448bdbc2edc4a2  manuscripts/sources/war-cycle-divisibility-verification.zip
+6e002b939d58bc160d2c12be3ac2a3b081cbc092c578973df69201a49647440e  manuscripts/war-cycle-divisibility.pdf
+5c81ca82a7c9dd8061e150e38329bd34159859a30fbf4e42828f64ae9a9ccc08  manuscripts/sources/war-cycle-divisibility.tex
+018c3344d9f17733d76d8e6c32f6d610dfbd6b9c2e8d988f12af0163a31002ea  manuscripts/sources/war-cycle-divisibility-verification.zip
 WarCycleDivisibility.cycle_reachable_from_ordinary_deal {n L : Nat} {s : State} (hv : ValidDeck n s)
   (hcyc : IsCycle s L) :
   ∃ deal d,
@@ -77,3 +77,7 @@ WarCycleDivisibility.cyc34_respectsRank : RespectsRank f34 2 3 cyc34
 [[29], [28, 26, 22, 25, 21, 24, 20, 23, 27], [19, 17, 16, 18], [15, 13, 12, 14], [11, 9, 8, 10], [7, 5, 4, 6], [3, 2, 1], [34, 31, 33, 30, 32]]
 180
 First positive return from turn 5 is after 2160 turns
+16063 3 2160 22222112121212122
+62322/90056 3 2160 22222112121212122
+paper 3 2160 22222112121212122
+Same slot permutation, distinct numbered cycles

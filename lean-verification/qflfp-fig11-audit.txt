@@ -1,7 +1,7 @@
 Lean 4.36.0
-6c66aa3eb46f33411a5575b3c59859565b2a0d7490186005f545ccbc23c96229  manuscripts/qflfp-fig11.pdf
-c21942cb82aea2a7aa278fe3223346d3bb1d20494791dfaff049220f00c4f2bd  manuscripts/sources/qflfp-fig11.tex
-1a0a9ff36ed452b93670a2afd9cf48b789371e3bfc0a7b4c3b00877775d743fe  manuscripts/sources/qflfp-fig11-verification.zip
+21ccb441792f767f34a24b945684185faaf8489c30fbcb7778fb8c3b8dcb8381  manuscripts/qflfp-fig11.pdf
+0f5542fd20241f124a4e0b11d6b9e3e1f095f37595807fc7ae799b7ebcdce9c6  manuscripts/sources/qflfp-fig11.tex
+222a055580cfbfb8df5cb59a77f0700f0ba8083463de8150912eb142ad55e380  manuscripts/sources/qflfp-fig11-verification.zip
 QFLFPFig11.f_Fig11_is_OSL3 (u v z : List QFLFPFig11.Sym) (hsuf : QFLFPFig11.f_Fig11 u = QFLFPFig11.f_Fig11 v) :
   List.drop (QFLFPFig11.f_Fig11 u).length (QFLFPFig11.f_Fig11 (u ++ z)) =
     List.drop (QFLFPFig11.f_Fig11 v).length (QFLFPFig11.f_Fig11 (v ++ z))

@@ -1,0 +1,54 @@
+e0cb85253a5ff711a697a4248fcb95b1ab4ca8318973e52d731db2957774b78c  manuscripts/regular-total-two.pdf
+4d86d2dae99cf57c49bfbc05b988aceb091e6b8d4cb2b415baf81788cb616bc2  manuscripts/sources/regular-total-two-verification.zip
+
+B3T2.m_star_coalition_exists checks a partition conditional on its neighborhood data. The parity theorems compare counts with Conjecture 1. B3T2.matchingCount checks the quadratic estimate given the matching count. The matching argument and regular realization are in prose. Python builds degrees 6 through 22.
+
+B3T2.degIn_mono {n : Nat} (G : B3T2.SimpleGraph n) (A B : Fin n → Bool) (hsub : ∀ (u : Fin n), A u = true → B u = true)
+  (v : Fin n) : B3T2.degIn G A v ≤ B3T2.degIn G B v
+'B3T2.degIn_mono' depends on axioms: [propext, Quot.sound]
+B3T2.degIn_strict_of_new_nb {n : Nat} (G : B3T2.SimpleGraph n) (A B : Fin n → Bool)
+  (hsub : ∀ (u : Fin n), A u = true → B u = true) (v w : Fin n) (hadj : G.adj v w = true) (hAw : A w = false)
+  (hBw : B w = true) : B3T2.degIn G A v + 1 ≤ B3T2.degIn G B v
+'B3T2.degIn_strict_of_new_nb' depends on axioms: [propext, Quot.sound]
+B3T2.m_star_coalition_exists {n m q : Nat} (_hm : m ≥ 1) (hq : q ≥ 1) (G : B3T2.SimpleGraph n)
+  (part : Fin n → Fin (m + m * q)) (hnonempty : ∀ (c : Fin (m + m * q)), ∃ v, part v = c) (w : Fin m → Fin n)
+  (hw_deg1 : ∀ (i : Fin m), B3T2.degIn G (fun v => part v == ⟨↑i, ⋯⟩) (w i) = 1)
+  (hother_deg2 : ∀ (i : Fin m) (v : Fin n), v ≠ w i → B3T2.degIn G (fun u => part u == ⟨↑i, ⋯⟩) v ≥ 2)
+  (hx_vert : Fin m → Fin q → Fin n) (hx_part : ∀ (i : Fin m) (t : Fin q), part (hx_vert i t) = ⟨m + ↑i * q + ↑t, ⋯⟩)
+  (hx_unique : ∀ (i : Fin m) (t : Fin q) (u : Fin n), part u = ⟨m + ↑i * q + ↑t, ⋯⟩ → u = hx_vert i t)
+  (hx_adj : ∀ (i : Fin m) (t : Fin q), G.adj (w i) (hx_vert i t) = true) :
+  Nonempty (B3T2.Total2CoalitionPartition G (m + m * q))
+'B3T2.m_star_coalition_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+B3T2.conjecture1_refuted_all_even (k : Nat) (hk : k ≥ 3) :
+  have d := 2 * k;
+  have m := (d + 2) / 4;
+  2 ≤ m ∧ 2 * m + 1 ≤ d ∧ B3T2.mStarSize d m > B3T2.conjBound d
+'B3T2.conjecture1_refuted_all_even' depends on axioms: [propext, Quot.sound]
+B3T2.conjecture1_refuted_all_odd (k : Nat) (hk : k ≥ 4) :
+  have d := 2 * k + 1;
+  have m := (d + 3) / 4;
+  2 ≤ m ∧ 2 * m + 1 ≤ d ∧ B3T2.mStarSize d m > B3T2.conjBound d
+'B3T2.conjecture1_refuted_all_odd' depends on axioms: [propext, Quot.sound]
+B3T2.corrected_upper_bound (Δ δ r : Nat) (hδ : δ ≤ Δ) (hr : 2 * r ≤ δ) : r * (Δ - 2 * r) + δ ≤ Δ * Δ / 8 + δ
+'B3T2.corrected_upper_bound' depends on axioms: [propext, Quot.sound]
+B3T2.counterexample_d6_exceeds_conj : B3T2.mStarSize 6 2 > B3T2.conjBound 6
+'B3T2.counterexample_d6_exceeds_conj' does not depend on any axioms
+B3T2.matchingCount (r D p : Nat) (h : 2 * r ≤ D) (cover : p ≤ 2 * r + r * (D - 2 * r)) : p ≤ (D + 2) ^ 2 / 8
+'B3T2.matchingCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+6 2 44 8
+7 2 64 10
+8 2 88 12
+9 3 126 15
+10 3 168 18
+11 3 216 21
+12 3 270 24
+13 4 344 28
+14 4 424 32
+15 4 512 36
+16 4 608 40
+17 5 730 45
+18 5 860 50
+19 5 1000 55
+20 5 1150 60
+21 6 1332 66
+22 6 1524 72

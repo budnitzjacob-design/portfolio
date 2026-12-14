@@ -1,0 +1,28 @@
+f72f83f6cf6bab85ab7f716915c9cddd8602f11b10bced1efa396ab4707ac998  manuscripts/outer-tree.pdf
+c7fd4a7a22b2e4f106f8152e8ca812083ae6d082303bc95d8c54130278bae93f  manuscripts/sources/outer-tree-verification.zip
+
+B3T4.singleton_toi_iff_k3_or_star checks the singleton classification. Lean also checks the degree-two minimum hypothesis for the three-part construction, the bipartite construction and supportInCommonPart. The exact tree formula is proved in prose and compared with every partition of all unlabeled trees through nine vertices.
+
+B3T4.singleton_not_toi {n : Nat} (G : B3T4.SimpleGraph n) (x : Fin n) : ¬B3T4.IsTOISet G fun v => v == x
+'B3T4.singleton_not_toi' depends on axioms: [propext, Classical.choice, Quot.sound]
+B3T4.delta_ge_2_ctoi_ge_3 {n : Nat} (hn : n ≥ 3) (G : B3T4.SimpleGraph n) (hmin : B3T4.MinDegGe2 G) :
+  Nonempty (B3T4.TOICoalitionPartition G 3)
+'B3T4.delta_ge_2_ctoi_ge_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+B3T4.complete_bipartite_ctoi_sharp (δ Δ : Nat) (hδ : δ ≥ 1) (hΔ : Δ ≥ 1) :
+  Nonempty (B3T4.TOICoalitionPartition (B3T4.completeBipartite δ Δ) (Δ + 1))
+'B3T4.complete_bipartite_ctoi_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+B3T4.singleton_toi_iff_k3_or_star {n : Nat} (hn : n ≥ 2) (G : B3T4.SimpleGraph n) (hif : B3T4.IsIsolateFree G) :
+  B3T4.IsSingletonTOI G ↔ B3T4.IsK3 G ∨ B3T4.IsStar G
+'B3T4.singleton_toi_iff_k3_or_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+B3T4.supportInCommonPart {n : Nat} (G : SimpleGraph n) (A B C : Fin n → Bool) (ab : IsTOISet G (unionB A B))
+  (ac : IsTOISet G (unionB A C)) (disj : ∀ (v : Fin n), B v = true → C v = true → False) (leaf v : Fin n)
+  (only : ∀ (y : Fin n), G.adj leaf y = true → y = v) : A v = true
+'B3T4.supportInCommonPart' depends on axioms: [propext]
+2 1 2
+3 1 5
+4 2 15
+5 3 52
+6 6 203
+7 11 877
+8 23 4140
+9 47 21147

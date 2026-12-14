@@ -1,0 +1,41 @@
+a69e61389c276bfe3981144f3ff9d8aadc7f7e5442107d4b1694efad22e18023  manuscripts/locating-codes.pdf
+b2efac3fcb1ea588c3bf0ec7df5e0b269dd1a43a69e39d67dcf62eb28259c0b8  manuscripts/sources/locating-codes-verification.zip
+
+B3T3.open_problem_2_all_n_ge_3 checks existence. B3T3.gk_simultaneous_tightness constructs a partition for all k at least three. Lean also checks the order and numeric inequalities. The optimality argument, connectivity and small exceptions are in prose. Python checks codes through k equal to eight.
+
+B3T3.singleton_not_ld_of_ge_3 {n : Nat} (hn : n ≥ 3) (G : B3T3.SimpleGraph n) (x : Fin n) :
+  ¬B3T3.IsLDSet G fun v => v == x
+'B3T3.singleton_not_ld_of_ge_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+B3T3.all_vertices_is_ld {n : Nat} (G : B3T3.SimpleGraph n) : B3T3.IsLDSet G fun x => true
+'B3T3.all_vertices_is_ld' does not depend on any axioms
+B3T3.sizeB_le_n {n : Nat} (S : Fin n → Bool) : B3T3.sizeB S ≤ n
+'B3T3.sizeB_le_n' depends on axioms: [propext]
+B3T3.sizeB_insert {n : Nat} (S : Fin n → Bool) (x : Fin n) (hx : S x = false) :
+  (B3T3.sizeB fun v => S v || v == x) = B3T3.sizeB S + 1
+'B3T3.sizeB_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+B3T3.exists_maximal_non_ld {n : Nat} (hn : n ≥ 3) (G : B3T3.SimpleGraph n) :
+  ∃ A, (∃ v, A v = true) ∧ ¬B3T3.IsLDSet G A ∧ ∀ (x : Fin n), A x = false → B3T3.IsLDSet G fun v => A v || v == x
+'B3T3.exists_maximal_non_ld' depends on axioms: [propext, Classical.choice, Quot.sound]
+B3T3.open_problem_2_all_n_ge_3 {n : Nat} (hn : n ≥ 3) (G : B3T3.SimpleGraph n) :
+  ∃ p, p ≥ 2 ∧ Nonempty (B3T3.LDCoalitionPartition G p)
+'B3T3.open_problem_2_all_n_ge_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+B3T3.gkN_formula (k : Nat) (hk : k ≥ 3) : B3T3.gkN k = 2 ^ k + k - 3
+'B3T3.gkN_formula' depends on axioms: [propext, Quot.sound]
+B3T3.gk_log_bounds (k : Nat) (hk : k ≥ 3) : 2 ^ k < B3T3.gkN k + 1 ∧ B3T3.gkN k + 1 ≤ 2 ^ (k + 1)
+'B3T3.gk_log_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+B3T3.gk_gamma_L_lower_bound (k : Nat) (hk : k ≥ 3) : k - 1 + (2 ^ (k - 1) - 1) < B3T3.gkN k
+'B3T3.gk_gamma_L_lower_bound' depends on axioms: [propext, Quot.sound]
+B3T3.eq_of_bitTest_eq (s a b : Nat) :
+  a < 2 ^ s → b < 2 ^ s → (∀ (i : Nat), i < s → B3T3.bitTest a i = B3T3.bitTest b i) → a = b
+'B3T3.eq_of_bitTest_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+B3T3.exists_bit_true (s a : Nat) : 1 ≤ a → a < 2 ^ s → ∃ i, i < s ∧ B3T3.bitTest a i = true
+'B3T3.exists_bit_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+B3T3.gk_simultaneous_tightness (k : Nat) (hk : k ≥ 3) :
+  Nonempty (B3T3.LDCoalitionPartition (B3T3.graphGk k) (1 + 2 * B3T3.gkM k))
+'B3T3.gk_simultaneous_tightness' depends on axioms: [propext, Classical.choice, Quot.sound]
+3 8 7
+4 17 15
+5 34 31
+6 67 63
+7 132 127
+8 261 255

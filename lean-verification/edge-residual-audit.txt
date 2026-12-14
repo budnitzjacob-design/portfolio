@@ -1,0 +1,28 @@
+736db12db0e08e8e11e75bfe9f48876006ac6a9a6418db697c380d8f987c28f6  manuscripts/edge-residual.pdf
+fb8c24f966e12cdf3571467ce2fb71185cd3681b084fdd4dd8cf45bd307d580a  manuscripts/sources/edge-residual-verification.zip
+
+B3T5.residualCriterion proves the main equivalence. Lean also checks the two families, vertex cover and matching bounds. Disconnected components and the comparison with Figure 6 are handled in prose. Python compares both criteria on all labeled graphs with edges through six vertices.
+
+B3T5.pair_edge_dom_iff_vertex_cover {V : Type} (G : B3T5.EdgeSet V) (e f : B3T5.Edge V) (he : G e) (hf : G f) :
+  B3T5.IsPairEdgeDom G e f ↔ B3T5.IsVertexCover G fun x => B3T5.Incident x e ∨ B3T5.Incident x f
+'B3T5.pair_edge_dom_iff_vertex_cover' does not depend on any axioms
+B3T5.singleton_ec_tau_le_4 {V : Type} (G : B3T5.EdgeSet V) (hsec : B3T5.IsSingletonECGraph G) (e0 : B3T5.Edge V)
+  (he0 : G e0) : ∃ a b c d, B3T5.IsVertexCover G fun x => x = a ∨ x = b ∨ x = c ∨ x = d
+'B3T5.singleton_ec_tau_le_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+B3T5.singleton_ec_no_matching_4 {V : Type} (G : B3T5.EdgeSet V) (hsec : B3T5.IsSingletonECGraph G)
+  (e1 e2 e3 e4 : B3T5.Edge V) (h1 : G e1) (h2 : G e2) (h3 : G e3) (h4 : G e4) (d12 : ¬B3T5.EdgesMeet e1 e2)
+  (d13 : ¬B3T5.EdgesMeet e1 e3) (d14 : ¬B3T5.EdgesMeet e1 e4) (d23 : ¬B3T5.EdgesMeet e2 e3)
+  (d24 : ¬B3T5.EdgesMeet e2 e4) (d34 : ¬B3T5.EdgesMeet e3 e4) : False
+'B3T5.singleton_ec_no_matching_4' does not depend on any axioms
+B3T5.k2r_is_singleton_ec (r : Nat) (hr : r ≥ 3) : B3T5.IsSingletonECGraph (B3T5.K2r r)
+'B3T5.k2r_is_singleton_ec' depends on axioms: [propext, Quot.sound]
+B3T5.k2_join_indep_is_singleton_ec (r : Nat) (hr : r ≥ 2) : B3T5.IsSingletonECGraph (B3T5.K2JoinIndep r)
+'B3T5.k2_join_indep_is_singleton_ec' depends on axioms: [propext, Quot.sound]
+B3T5.residualCriterion {V : Type} (G : EdgeSet V) :
+  IsSingletonECGraph G ↔ ∀ (e : Edge V), G e → (∃ g, Residual G e g) → ∃ f, IsFullEdge (Residual G e) f
+'B3T5.residualCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+2 1 1
+3 7 7
+4 63 63
+5 1023 1023
+6 32767 17576

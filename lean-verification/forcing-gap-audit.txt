@@ -1,0 +1,43 @@
+cb85ab79ba2d43f7b456730685037bb17c951b5dd45bf172ca478dab447c6b45  manuscripts/forcing-gap.pdf
+94ddecfe3d360c156fd414521a9c44fae3a6cb6b26b7bbe70bab88358da9ad5d  manuscripts/sources/forcing-gap-verification.zip
+
+B3T1 checks fort lemmas, md_bound_from_z2_z3 under its numeric assumptions, and forcing witnesses on six and seven vertices. Python replays 651 reverse unit propagation certificates. The encoding, cited large-order results and link to the theorem are outside Lean.
+
+B3T1.fort_disjoint_round {n : Nat} (G : B3T1.SimpleGraph n) (S F : Fin n → Bool) (hF : B3T1.IsFort G F)
+  (hdisj : ∀ (v : Fin n), S v = true → F v = false) (w : Fin n) : B3T1.zfRound G S w = true → F w = false
+'B3T1.fort_disjoint_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+B3T1.fort_intersects_zf_set {n : Nat} (G : B3T1.SimpleGraph n) (S F : Fin n → Bool) (hZ : B3T1.IsZFSet G S)
+  (hF : B3T1.IsFort G F) : ∃ v, S v = true ∧ F v = true
+'B3T1.fort_intersects_zf_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+B3T1.white_set_at_fixpoint_is_fort {n : Nat} (G : B3T1.SimpleGraph n) (C : Fin n → Bool) (hfix : B3T1.zfRound G C = C)
+  (hwhite : ∃ v, C v = false) : B3T1.IsFort G fun v => !C v
+'B3T1.white_set_at_fixpoint_is_fort' depends on axioms: [propext, Classical.choice, Quot.sound]
+B3T1.md_bound_from_z2_z3 (n Z Zbar : Nat) (hn : n ≥ 7) (hZ1 : 1 ≤ Z) (hZZ : Z ≤ Zbar) (hZbn : Zbar ≤ n)
+  (hprop31 : Zbar ≥ n - 1 → Zbar = Z) (hz1 : Z = 1 → Zbar ≤ 2) (hz2 : Z = 2 → Zbar ≤ n - 4)
+  (hz3 : Z = 3 → Zbar ≤ n - 3) : Zbar - Z ≤ n - 6
+'B3T1.md_bound_from_z2_z3' depends on axioms: [propext, Quot.sound]
+B3T1.p6_zset_size1 : B3T1.IsZFSet (B3T1.pathGraph 6) fun v => ↑v == 0
+'B3T1.p6_zset_size1' depends on axioms: [propext, Classical.choice, Quot.sound]
+B3T1.p6_minimal_zset_size2 : B3T1.IsMinimalZFSet (B3T1.pathGraph 6) fun v => ↑v == 2 || ↑v == 3
+'B3T1.p6_minimal_zset_size2' depends on axioms: [propext, Classical.choice, Quot.sound]
+B3T1.sharpG7_zset_size4 : B3T1.IsZFSet B3T1.sharpG7 fun v => ↑v == 0 || ↑v == 2 || ↑v == 3 || ↑v == 4
+'B3T1.sharpG7_zset_size4' depends on axioms: [propext, Classical.choice, Quot.sound]
+B3T1.sharpG7_minimal_zset_size5 :
+  B3T1.IsMinimalZFSet B3T1.sharpG7 fun v => ↑v == 0 || ↑v == 1 || ↑v == 2 || ↑v == 4 || ↑v == 5
+'B3T1.sharpG7_minimal_zset_size5' depends on axioms: [propext, Classical.choice, Quot.sound]
+7 2 2 16 RUP
+8 2 2 22 RUP
+9 2 2 29 RUP
+7 2 3 25 RUP
+8 2 3 41 RUP
+9 2 3 63 RUP
+7 3 2 11 RUP
+8 3 2 16 RUP
+9 3 2 22 RUP
+10 3 2 29 RUP
+11 3 2 37 RUP
+12 3 2 46 RUP
+13 3 2 56 RUP
+14 3 2 67 RUP
+15 3 2 79 RUP
+16 3 2 92 RUP

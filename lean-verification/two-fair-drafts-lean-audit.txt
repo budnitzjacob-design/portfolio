@@ -1,0 +1,42 @@
+Two fair drafts for the five-cycle
+December 13, 2026
+
+Lean 4.36.0 checks the two explicit schedules together and rules out every single schedule for strict positive-Borda rankings. The numerical defect table uses Theorem 2.1 of Anholcer et al. and is replayed separately in Python.
+Five schedules were known to work for thirteen goods, and one was known to fail in the worst case. Two suffice, so the minimum is exactly two. Priority for the pair remains open.
+He, Theorem 5 https://zenodo.org/records/24873673
+Anholcer et al., Theorems 2.1 and 6.8, https://arxiv.org/abs/2612.02800
+The lower bound is reproduced from the earlier FairDraftMenus source. The new upper bound uses wa_ok, wb_ok and pair_covers. The combined declaration is FairDraftMenus.exact_menu_C5_13. Agent labels in Lean and pair.log start at zero. The menu choice rule is proved in the paper and implemented by case analysis in pair_covers.
+Extract into an empty directory with elan installed. Run lean -DwarningAsError=true TwoDrafts.lean and compare the axiom report with release.log. The final 0 records the exit status. Run python3 pair.py and compare against pair.log. The table is independent of the Lean proof. Compile with tectonic TwoDrafts.tex.
+
+d1351c3760de72fc911d644ff0b4f462d4c912d74233b44f6fc4e02fd377685b  TwoDrafts.lean
+6865205df557ee42c2e7820b839741ae7c496cea8ac580da1f8cf0ed1ea6b9c1  manuscripts/two-fair-drafts.pdf
+b3818746bd6805bf3db500eff1adaf95bbc597fc1a0cf1a4e18944acbb5e9716  manuscripts/sources/two-fair-drafts-verification.zip
+
+'FairDraftMenus.no_two_word_menu_K4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FairDraftMenus.three_word_menu_K4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FairDraftMenus.no_universal_word_C5_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+FairDraftMenus.canonical_words_fail_witnesses :
+  FairDraftMenus.isEFXCompleteBool FairDraftMenus.W_123443 FairDraftMenus.P1 = false ∧
+    FairDraftMenus.isEFXCompleteBool FairDraftMenus.W_123443 FairDraftMenus.P2 = false ∧
+      FairDraftMenus.isEFXCompleteBool FairDraftMenus.W_123443 FairDraftMenus.P3 = false ∧
+        FairDraftMenus.isEFXCompleteBool FairDraftMenus.W_123434 FairDraftMenus.P1 = false ∧
+          FairDraftMenus.isEFXCompleteBool FairDraftMenus.W_123434 FairDraftMenus.P2 = false ∧
+            FairDraftMenus.isEFXCompleteBool FairDraftMenus.W_123434 FairDraftMenus.P3 = false
+'FairDraftMenus.canonical_words_fail_witnesses' depends on axioms: [propext, Quot.sound]
+FairDraftMenus.no_word_survives_three_witnesses (w : FairDraftMenus.Word 4 6) :
+  ¬FairDraftMenus.IsEFX (FairDraftMenus.completeGraph 4) w FairDraftMenus.P1 ∨
+    ¬FairDraftMenus.IsEFX (FairDraftMenus.completeGraph 4) w FairDraftMenus.P2 ∨
+      ¬FairDraftMenus.IsEFX (FairDraftMenus.completeGraph 4) w FairDraftMenus.P3
+'FairDraftMenus.no_word_survives_three_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+FairDraftMenus.no_two_word_menu_K4_6 (w1 w2 : FairDraftMenus.Word 4 6) :
+  ¬FairDraftMenus.IsTwoWordMenu (FairDraftMenus.completeGraph 4) w1 w2
+'FairDraftMenus.no_two_word_menu_K4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+FairDraftMenus.three_word_menu_K4_6 :
+  FairDraftMenus.IsThreeWordMenu (FairDraftMenus.completeGraph 4) FairDraftMenus.W_123443 FairDraftMenus.W_124334
+    FairDraftMenus.W_312442
+'FairDraftMenus.three_word_menu_K4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+FairDraftMenus.no_universal_word_C5_13 (w : FairDraftMenus.Word 5 13) :
+  ¬FairDraftMenus.IsUniversal FairDraftMenus.cycle5 w
+'FairDraftMenus.no_universal_word_C5_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FairDraftMenus.exact_menu_C5_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+0

@@ -1,0 +1,55 @@
+39a1256820e634ff45d15992410d05481d91133409c1062e7b1fcf9e80935535  manuscripts/square-pursuit.pdf
+6593c1c48f936956f2206f869443559132abfb70f3248e00b9014afcdc77b672  manuscripts/sources/square-pursuit-verification.zip
+
+Square.timed checks capture within k − 2 cop turns after placement for every common start of k − 3 cops and every robber start, for k ≥ 5 on connected simple graphs excluding induced Pₖ and C₄. Square.splitWalk, Square.finish and Square.chase prove the strategy in a list-based game model. The path lower bound is in prose. Python checks finite examples separately.
+
+def Square.Near : {V : Type} → (V → V → Prop) → V → V → Prop :=
+fun {V} E w x => w = x ∨ E w x
+def Square.Clear : {V : Type} → (V → V → Prop) → List V → V → Prop :=
+fun {V} E L x => ∀ (w : V), w ∈ L → ¬Near E w x
+def Square.NoSquare : {V : Type} → (V → V → Prop) → Prop :=
+fun {V} E => ∀ (w r p y : V), ¬Near E w r → E w p → E p r → E w y → E r y → Near E p y
+inductive Square.Path : {V : Type} → (V → V → Prop) → List V → Prop
+number of parameters: 2
+constructors:
+Square.Path.one : ∀ {V : Type} {E : V → V → Prop} (x : V), Path E [x]
+Square.Path.add : ∀ {V : Type} {E : V → V → Prop} {L : List V} {w p : V},
+  Path E (w :: L) → E w p → Clear E L p → Path E (p :: w :: L)
+inductive Square.Walk : {V : Type} → (V → V → Prop) → (V → Prop) → V → V → Prop
+number of parameters: 4
+constructors:
+Square.Walk.start : ∀ {V : Type} {E : V → V → Prop} {R : V → Prop} {w : V}, Walk E R w w
+Square.Walk.step : ∀ {V : Type} {E : V → V → Prop} {R : V → Prop} {w x y : V}, Walk E R w x → E x y → R y → Walk E R w y
+inductive Square.Moves : {V : Type} → (V → V → Prop) → List V → List V → Prop
+number of parameters: 2
+constructors:
+Square.Moves.nil : ∀ {V : Type} {E : V → V → Prop}, Moves E [] []
+Square.Moves.cons : ∀ {V : Type} {E : V → V → Prop} {x y : V} {L M : List V},
+  Near E x y → Moves E L M → Moves E (x :: L) (y :: M)
+inductive Square.Win : {V : Type} → (V → V → Prop) → Nat → List V → V → Prop
+number of parameters: 2
+constructors:
+Square.Win.now : ∀ {V : Type} {E : V → V → Prop} {n : Nat} {L : List V} {r : V}, ¬Clear E L r → Win E (n + 1) L r
+Square.Win.play : ∀ {V : Type} {E : V → V → Prop} {n : Nat} {L M : List V} {r : V},
+  Moves E L M → (¬r ∈ M → ∀ (y : V), Near E r y → ¬y ∈ M → Win E n M y) → Win E (n + 1) L r
+Square.splitWalk {V : Type} {E : V → V → Prop} {w r : V} {L : List V} (h : Walk E (Clear E L) w r)
+  (safe : ¬Near E w r) : ∃ p, E w p ∧ Clear E L p ∧ Walk E (Clear E (w :: L)) p r
+'Square.splitWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Square.finish {V : Type} {E : V → V → Prop} {w p r : V} {L : List V} {k : Nat} (symm : ∀ (x y : V), E x y → E y x)
+  (forbid : ∀ (A : List V), Path E A → A.length = k → False) (square : NoSquare E) (path : Path E (w :: L))
+  (len : L.length + 4 = k) (wp : E w p) (cp : Clear E L p) (h : Walk E (Clear E (w :: L)) p r)
+  (cr : Clear E (w :: L) r) : Win E 2 (w :: L) r
+'Square.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Square.chase {V : Type} {E : V → V → Prop} {w r : V} {L : List V} {k : Nat} (symm : ∀ (x y : V), E x y → E y x)
+  (forbid : ∀ (A : List V), Path E A → A.length = k → False) (square : NoSquare E) (n : Nat) (path : Path E (w :: L))
+  (len : L.length + n + 4 = k) (h : Walk E (Clear E L) w r) : Win E (n + 2) (List.replicate (n + 1) w ++ L) r
+'Square.chase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Square.timed {V : Type} (E : V → V → Prop) (symm : ∀ (x y : V), E x y → E y x) (_simple : ∀ (x : V), ¬E x x)
+  (connected : ∀ (x y : V), Walk E (Clear E []) x y) (k : Nat) (hk : 5 ≤ k)
+  (forbid : ∀ (A : List V), Path E A → A.length = k → False) (square : NoSquare E) (start robber : V) :
+  Win E (k - 2) (List.replicate (k - 3) start) robber
+'Square.timed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Blown-up Petersen (n=12, 8 triangles, (P_6, C_4)-free) verified paths: 104
+Twin extension, worst common start 2
+Connected labeled eligible graphs of orders 1-5 at k=5 534
+Path boundary attained at k=5 through 8

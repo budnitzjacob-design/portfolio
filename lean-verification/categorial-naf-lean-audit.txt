@@ -1,0 +1,132 @@
+CategorialNAF.symmetry_of_naf_cut {R : List CategorialNAF.Form → CategorialNAF.Form → Prop}
+  (S : CategorialNAF.NAFCutSystem R) {A B : CategorialNAF.Form} (hAB : R [A] B) : R [B] A
+'CategorialNAF.symmetry_of_naf_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.dichotomy_of_naf_cut {R : List CategorialNAF.Form → CategorialNAF.Form → Prop}
+  (S : CategorialNAF.NAFCutSystem R) (A B : CategorialNAF.Form) : R [A] B ∨ R [A.neg] B
+'CategorialNAF.dichotomy_of_naf_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.two_class_collapse {R : List CategorialNAF.Form → CategorialNAF.Form → Prop}
+  (S : CategorialNAF.NAFCutSystem R) (A B C : CategorialNAF.Form) : R [A] B ∨ R [A] C ∨ R [B] C
+'CategorialNAF.two_class_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.no_conservative_three_atoms {R : List CategorialNAF.Form → CategorialNAF.Form → Prop}
+  (S : CategorialNAF.NAFCutSystem R) (A B C : CategorialNAF.Form) (hAB : ¬R [A] B) (hAC : ¬R [A] C) (hBC : ¬R [B] C) :
+  False
+'CategorialNAF.no_conservative_three_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.no_asymmetric_entailment {R : List CategorialNAF.Form → CategorialNAF.Form → Prop}
+  (S : CategorialNAF.NAFCutSystem R) (A B : CategorialNAF.Form) (hAB : R [A] B) (hBA : ¬R [B] A) : False
+'CategorialNAF.no_asymmetric_entailment' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.self_negation_of_cut {R : List CategorialNAF.Form → CategorialNAF.Form → Prop}
+  (hNegR : ∀ (Γ : List CategorialNAF.Form) (A : CategorialNAF.Form), ¬R Γ A → R Γ A.neg)
+  (hCut1 : ∀ (A B C : CategorialNAF.Form), R [A] B → R [B] C → R [A] C) {p q : CategorialNAF.Form} (hpq : ¬R [p] q)
+  (hnegqp : ¬R [q.neg] p) : R [p] p.neg
+'CategorialNAF.self_negation_of_cut' does not depend on any axioms
+CategorialNAF.explosion_of_cut_and_ex_falso {R : List CategorialNAF.Form → CategorialNAF.Form → Prop}
+  (hId : ∀ (A : CategorialNAF.Form), R [A] A)
+  (hNegR : ∀ (Γ : List CategorialNAF.Form) (A : CategorialNAF.Form), ¬R Γ A → R Γ A.neg)
+  (hWithR : ∀ (Γ : List CategorialNAF.Form) (A B : CategorialNAF.Form), R Γ A → R Γ B → R Γ (A.with_ B))
+  (hCut1 : ∀ (A B C : CategorialNAF.Form), R [A] B → R [B] C → R [A] C)
+  (hExFalso : ∀ (A B : CategorialNAF.Form), R [A.with_ A.neg] B) {p q : CategorialNAF.Form} (hpq : ¬R [p] q)
+  (hnegqp : ¬R [q.neg] p) (B : CategorialNAF.Form) : R [p] B
+'CategorialNAF.explosion_of_cut_and_ex_falso' does not depend on any axioms
+CategorialNAF.bi_disjoint (Γ : List CategorialNAF.Form) (C : CategorialNAF.Form) :
+  ¬(CategorialNAF.BiProv Γ C ∧ CategorialNAF.BiRefute Γ C)
+'CategorialNAF.bi_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.bi_exhaustive (Γ : List CategorialNAF.Form) (C : CategorialNAF.Form) :
+  CategorialNAF.BiProv Γ C ∨ CategorialNAF.BiRefute Γ C
+'CategorialNAF.bi_exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.biRefute_iff_not_biProv (Γ : List CategorialNAF.Form) (C : CategorialNAF.Form) :
+  CategorialNAF.BiRefute Γ C ↔ ¬CategorialNAF.BiProv Γ C
+'CategorialNAF.biRefute_iff_not_biProv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.bi_naf_right (Γ : List CategorialNAF.Form) (A : CategorialNAF.Form) :
+  CategorialNAF.BiProv Γ A.neg ↔ ¬CategorialNAF.BiProv Γ A
+'CategorialNAF.bi_naf_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.bi_naf_left (Γ₁ Γ₂ : List CategorialNAF.Form) (A C : CategorialNAF.Form) :
+  CategorialNAF.BiProv (Γ₁ ++ [A.neg] ++ Γ₂) C ↔ ¬CategorialNAF.BiProv (Γ₁ ++ [A] ++ Γ₂) C
+'CategorialNAF.bi_naf_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.bi_neg_commute_LR (Γ₁ Γ₂ : List CategorialNAF.Form) (A B : CategorialNAF.Form) :
+  CategorialNAF.BiProv (Γ₁ ++ [A.neg] ++ Γ₂) B.neg ↔ CategorialNAF.BiProv (Γ₁ ++ [A] ++ Γ₂) B
+'CategorialNAF.bi_neg_commute_LR' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.biDecide_eq_true_iff (Γ : List CategorialNAF.Form) (C : CategorialNAF.Form) :
+  CategorialNAF.biDecide Γ C = true ↔ CategorialNAF.BiProv Γ C
+'CategorialNAF.biDecide_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.conservative_extension_mv {Γ : List CategorialNAF.Form} {C : CategorialNAF.Form}
+  (hpos : CategorialNAF.PosSeq Γ C) : CategorialNAF.BiProv Γ C ↔ CategorialNAF.MVProv Γ C
+'CategorialNAF.conservative_extension_mv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.mv_double_neg_id_fails (p : Nat) :
+  ¬CategorialNAF.MVProv [(CategorialNAF.Form.atom p).neg.neg] (CategorialNAF.Form.atom p).neg.neg
+'CategorialNAF.mv_double_neg_id_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.bi_double_neg_id (p : Nat) :
+  CategorialNAF.BiProv [(CategorialNAF.Form.atom p).neg.neg] (CategorialNAF.Form.atom p).neg.neg
+'CategorialNAF.bi_double_neg_id' depends on axioms: [propext]
+CategorialNAF.bi_diff_right {Γ : List CategorialNAF.Form} {A B : CategorialNAF.Form}
+  (hctx : CategorialNAF.ctxNoTopNeg Γ) (hA : CategorialNAF.BiProv Γ A) (hB : CategorialNAF.BiRefute Γ B) :
+  CategorialNAF.BiProv Γ (A.diff B)
+'CategorialNAF.bi_diff_right' depends on axioms: [propext]
+CategorialNAF.bi_diff_left1 {Γ₁ Γ₂ : List CategorialNAF.Form} {A B C : CategorialNAF.Form}
+  (hno : CategorialNAF.noTopNeg (Γ₁ ++ [A.diff B] ++ Γ₂) C) (hA : CategorialNAF.BiProv (Γ₁ ++ [A] ++ Γ₂) C) :
+  CategorialNAF.BiProv (Γ₁ ++ [A.diff B] ++ Γ₂) C
+'CategorialNAF.bi_diff_left1' depends on axioms: [propext]
+CategorialNAF.bi_diff_left2 {Γ₁ Γ₂ : List CategorialNAF.Form} {A B C : CategorialNAF.Form}
+  (hno : CategorialNAF.noTopNeg (Γ₁ ++ [A.diff B] ++ Γ₂) C) (hB : CategorialNAF.BiRefute (Γ₁ ++ [B] ++ Γ₂) C) :
+  CategorialNAF.BiProv (Γ₁ ++ [A.diff B] ++ Γ₂) C
+'CategorialNAF.bi_diff_left2' depends on axioms: [propext]
+CategorialNAF.principleB_nonlocal_succeeds :
+  CategorialNAF.BiProv
+    [CategorialNAF.Form.atom 0,
+      ((CategorialNAF.Form.atom 0).diff (CategorialNAF.Form.atom 1)).lslash (CategorialNAF.Form.atom 2)]
+    (CategorialNAF.Form.atom 2)
+'CategorialNAF.principleB_nonlocal_succeeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.principleB_local_blocked :
+  ¬CategorialNAF.BiProv
+      [CategorialNAF.Form.atom 1,
+        ((CategorialNAF.Form.atom 1).diff (CategorialNAF.Form.atom 1)).lslash (CategorialNAF.Form.atom 2)]
+      (CategorialNAF.Form.atom 2)
+'CategorialNAF.principleB_local_blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.bi_id_negFree {A : CategorialNAF.Form} (hA : A.negFree) : CategorialNAF.BiProv [A] A
+'CategorialNAF.bi_id_negFree' depends on axioms: [propext]
+CategorialNAF.bi_id_iterNeg {A : CategorialNAF.Form} (hA : A.negFree) (k : Nat) :
+  CategorialNAF.BiProv [CategorialNAF.Form.iterNeg k A] (CategorialNAF.Form.iterNeg k A)
+'CategorialNAF.bi_id_iterNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.bi_cut_negFree {Δ Γ₁ Γ₂ : List CategorialNAF.Form} {A C : CategorialNAF.Form}
+  (hΔ : CategorialNAF.ctxNegFree Δ) (hA : A.negFree) (hΓ₁ : CategorialNAF.ctxNegFree Γ₁)
+  (hΓ₂ : CategorialNAF.ctxNegFree Γ₂) (hC : C.negFree) (h1 : CategorialNAF.BiProv Δ A)
+  (h2 : CategorialNAF.BiProv (Γ₁ ++ [A] ++ Γ₂) C) : CategorialNAF.BiProv (Γ₁ ++ Δ ++ Γ₂) C
+'CategorialNAF.bi_cut_negFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.bi_cut_refute_negFree {Δ Γ₁ Γ₂ : List CategorialNAF.Form} {A C : CategorialNAF.Form}
+  (hΔ : CategorialNAF.ctxNegFree Δ) (hA : A.negFree) (hΓ₁ : CategorialNAF.ctxNegFree Γ₁)
+  (hΓ₂ : CategorialNAF.ctxNegFree Γ₂) (hC : C.negFree) (h1 : CategorialNAF.BiProv Δ A)
+  (h2 : CategorialNAF.BiRefute (Γ₁ ++ Δ ++ Γ₂) C) : CategorialNAF.BiRefute (Γ₁ ++ [A] ++ Γ₂) C
+'CategorialNAF.bi_cut_refute_negFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.bi_stratified_parity_cut_even {Δ Γ₁ Γ₂ : List CategorialNAF.Form} {A C : CategorialNAF.Form}
+  (hΔ : CategorialNAF.ctxNegFree Δ) (hA : A.negFree) (hΓ₁ : CategorialNAF.ctxTopNegOnly Γ₁)
+  (hΓ₂ : CategorialNAF.ctxTopNegOnly Γ₂) (hC : C.topNegOnly)
+  (heven : (CategorialNAF.ctxTopNegCount Γ₁ + CategorialNAF.ctxTopNegCount Γ₂ + C.topNegCount) % 2 = 0)
+  (h1 : CategorialNAF.BiProv Δ A) (h2 : CategorialNAF.BiProv (Γ₁ ++ [A] ++ Γ₂) C) :
+  CategorialNAF.BiProv (Γ₁ ++ Δ ++ Γ₂) C
+'CategorialNAF.bi_stratified_parity_cut_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.bi_stratified_parity_cut_odd {Δ Γ₁ Γ₂ : List CategorialNAF.Form} {A C : CategorialNAF.Form}
+  (hΔ : CategorialNAF.ctxNegFree Δ) (hA : A.negFree) (hΓ₁ : CategorialNAF.ctxTopNegOnly Γ₁)
+  (hΓ₂ : CategorialNAF.ctxTopNegOnly Γ₂) (hC : C.topNegOnly)
+  (hodd : (CategorialNAF.ctxTopNegCount Γ₁ + CategorialNAF.ctxTopNegCount Γ₂ + C.topNegCount) % 2 = 1)
+  (h1 : CategorialNAF.BiProv Δ A) (h2 : CategorialNAF.BiProv (Γ₁ ++ Δ ++ Γ₂) C) :
+  CategorialNAF.BiProv (Γ₁ ++ [A] ++ Γ₂) C
+'CategorialNAF.bi_stratified_parity_cut_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.covariant_cut_fails_atomic_odd :
+  have p := CategorialNAF.Form.atom 0;
+  have q := CategorialNAF.Form.atom 1;
+  have Δ := [p.rslash q, q];
+  have C := ((p.rslash q).prod q).neg;
+  CategorialNAF.BiProv Δ p ∧ CategorialNAF.BiProv [p] C ∧ ¬CategorialNAF.BiProv Δ C
+'CategorialNAF.covariant_cut_fails_atomic_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CategorialNAF.no_cut_conservative_extension_of_L {R : List CategorialNAF.Form → CategorialNAF.Form → Prop}
+  (S : CategorialNAF.NAFCutSystem R)
+  (hCons :
+    ∀ (Γ : List CategorialNAF.Form) (C : CategorialNAF.Form),
+      CategorialNAF.ctxNegFree Γ → C.negFree → (R Γ C ↔ CategorialNAF.BiProv Γ C)) :
+  False
+'CategorialNAF.no_cut_conservative_extension_of_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SHA-256
+e756ca0864487ada22daae18ee2f80087e213d437ad91413951d3981539dc0ae  manuscripts/categorial-naf.pdf
+cc96b4ececc69c0e426071c20733db1142d63fa3e880422b13700880a38cf088  manuscripts/sources/categorial-naf.tex
+1bfdcba012db7b4f348174cbcc86308cf0b3036a1619022f5b6984ad88fce5e9  lean-verification/CategorialNAF.lean
+9265761fbc43e0b4557181e0b2bee0c07e5f5695b2e8d14ab7ce2cb43ed6dffe  manuscripts/sources/categorial-naf-verification.zip

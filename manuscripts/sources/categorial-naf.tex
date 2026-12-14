@@ -1,0 +1,175 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Cut and bilateral negation as failure\\in categorial grammar}
+\author{Jacob Budnitz}
+\date{December 13, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Morrill and Valent\'in ask for a left rule for negation as failure. We give one for an ordered calculus with empty contexts, product, divisions and additive conjunction. Exposing a negation on either side exchanges proof and refutation. We prove decidability and agreement with a right-only system on a polarity fragment. With negation confined to outer prefixes, their total parity determines the direction of substitution. In contrast, transitive singleton entailment with identity and exact failure negation has at most two equivalence classes.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
+
+\section{What a left rule must change}
+Morrill and Valent\'in~\cite{mv} ask on p.~15, following rule (41), how to handle negation as failure on the left. Their example (47) already shows the danger of Cut. A later application of difference still relies on absence of a proof~\cite{book}. We isolate the obstruction and give a left rule by changing the order of proof search. The comparison below concerns a specified ordered fragment. It leaves the full modal displacement grammar and its linguistic interpretation open.
+
+\begin{theorem}
+Let \(R(\Gamma,A)\) satisfy \(R(\Gamma,\neg A)\) exactly when \(R(\Gamma,A)\) fails. If \(A\preceq B\) means \(R([A],B)\) and is reflexive and transitive, it is an equivalence relation with at most two classes.
+\end{theorem}
+\begin{proof}
+If \(A\preceq B\) but \(B\npreceq A\), then \(B\preceq\neg A\), hence \(A\preceq\neg A\), contradicting reflexivity and exact failure. Thus the relation is symmetric. Fix \(A\). Every \(B\) outside its class satisfies \(B\npreceq A\), so \(B\preceq\neg A\). All such \(B\) lie in one class.
+\end{proof}
+
+Three distinct atoms in the negation-free calculus below have no entailments between them. Consequently no such \(R\) can agree with that calculus even on atoms.
+
+Keep transitivity and only the implication from failure to negation. If \(p\npreceq q\) and \(\neg q\npreceq p\), then \(p\preceq\neg q\preceq\neg p\). With identity, conjunction introduction and \(A\mathbin{\&}\neg A\preceq B\) for all \(A,B\), this gives \(p\preceq B\) for every \(B\). Taking \(B=q\) contradicts the first hypothesis. This is a conditional obstruction.
+
+\section{Proof and refutation}
+Formulas are built from natural-number atoms by product \(\cdot\), divisions \(/\) and \(\backslash\), conjunction \(\&\) and negation. Contexts are ordered lists, possibly empty. Write \(P(\Gamma,C)\) and \(F(\Gamma,C)\) for proof and refutation. An exposed negation heads a context entry or the goal. Remove any one such negation and exchange \(P\) and \(F\). In particular the positive rules are
+\[
+ \frac{F(\Gamma,A)}{P(\Gamma,\neg A)}
+ \qquad
+ \frac{F(X,A,Y\,;C)}{P(X,\neg A,Y\,;C)} .
+\]
+Here a semicolon separates a list from its goal. Interchanging the letters gives the negative rules. While a negation is exposed these are the only available rules.
+
+Otherwise use the following alternatives for proof. Write \(\Gamma\to C\) for a positive premise or conclusion and \(X[-]\) for a list with a single hole. Each row reads from conclusion to required premises. Try all ordered decompositions, including empty pieces.
+\[
+\begin{array}{ll}
+[p]\to p & \text{no premises, for atomic }p\\
+X[A\cdot B]\to C & X[A,B]\to C\\
+U,V\to A\cdot B & U\to A,\quad V\to B\\
+X[A/B,U]\to C & U\to B,\quad X[A]\to C\\
+U\to A/B & U,B\to A\\
+X[U,A\backslash B]\to C & U\to A,\quad X[B]\to C\\
+U\to A\backslash B & A,U\to B\\
+X[A_1\mathbin{\&} A_2]\to C & X[A_i]\to C\quad(i=1\text{ or }2)\\
+U\to A\mathbin{\&} B & U\to A,\quad U\to B
+\end{array}
+\]
+For refutation require a refuted premise for every applicable alternative. This succeeds vacuously with no alternatives and fails for atomic identity.
+
+\begin{theorem}
+Exactly one judgment holds at each sequent. Both are decidable. Removing any exposed negation reverses the answer.
+\end{theorem}
+\begin{proof}
+Induct on the total number of formula nodes. Every premise is smaller. Without exposed negations the finite disjunction of conjunctions in the table and its dual are complementary by induction. With one exposed negation the claim follows by exchanging judgments. With two possible choices, removing either leaves the other available. By induction either order gives the answer at the same twice-reduced sequent after two exchanges. Thus all choices agree. The recursion decides proof by choosing one exposed negation whenever possible and otherwise testing the table.
+\end{proof}
+
+For \(A-B=A\mathbin{\&}\neg B\), in a conclusion without exposed negations, proof of \(A\) and refutation of \(B\) in the same context suffice on the right. On the left either proof with \(A\) in the hole or refutation with \(B\) there suffices. These follow by conjunction and one exchange.
+
+\section{Comparison with right-only search}
+Define right-only search by giving a negated goal priority as before, but allowing the table whenever the goal has no leading negation. There is no negation step in the context. Assign left polarity to context entries and right polarity to the goal. Reverse polarity in the denominator of \(A/B\) and the first argument of \(A\backslash B\). Preserve it elsewhere, including under negation.
+
+\begin{theorem}
+If every negation has right polarity, the two searches agree. They disagree on \([\neg\neg p]\to\neg\neg p\) for atomic \(p\).
+\end{theorem}
+\begin{proof}
+Every premise inherits the polarity condition, since a division moves its argument to the opposite side. No exposed left negation can occur. The available alternatives therefore coincide, and induction on size gives the same answer for each premise and its dual. In the example, two goal exchanges leave \([\neg\neg p]\to p\), where the right-only search has no alternative. Bilateral search makes two more exchanges and reaches identity.
+\end{proof}
+
+\section{Which way does substitution go?}
+Suppose \(\Delta\to A\) with \(\Delta,A\) negation-free. In \(X[-]\) and \(C\) allow each formula a prefix of negations on a negation-free core. Let \(n\) count all these prefix signs together.
+
+\begin{theorem}
+For even \(n\), \(X[A]\to C\) implies \(X[\Delta]\to C\). For odd \(n\), \(X[\Delta]\to C\) implies \(X[A]\to C\).
+\end{theorem}
+\begin{proof}
+At zero signs this is ordinary Cut for the table. We outline its checked induction on cut formula size followed by the sum of the two sequent sizes. Identity discharges the cut directly. Commute a left step of the first proof into its premise carrying the goal. For a nonprincipal step of the second proof substitute in each premise carrying the marked occurrence, including both branches of conjunction introduction. These moves decrease the second measure.
+
+For principal product, substitute the two factor proofs successively into the expanded context. For conjunction use the introduction branch selected on the left. For \(D/E\), substitute the argument proof \(U\to E\) into \(\Delta,E\to D\), then substitute \(\Delta,U\to D\) into the remaining premise. For \(E\backslash D\) the argument goes before \(\Delta\). Each new cut uses a proper subformula.
+
+Strip all prefixes on both sides of the proposed implication. Each exchange complements both answers. Even parity preserves the base implication and odd parity gives its contrapositive.
+\end{proof}
+
+\begin{proposition}
+Forward substitution can fail at odd parity even for an atomic cut.
+\end{proposition}
+\begin{proof}
+Take distinct atoms \(p,q\) numbered zero and one, \(\Delta=[p/q,q]\) and \(D=(p/q)\cdot q\). Division gives \(\Delta\to p\). Neither split of \([p]\) proves the product \(D\), since the empty list proves neither \(q\) nor \(p/q\). But \(\Delta\to D\) by product introduction and division identity. Hence \([p]\to\neg D\) succeeds while \(\Delta\to\neg D\) fails.
+\end{proof}
+
+\section{Scope and verification}
+Morrill and Valentín~\cite{dl} give the Cut example (19) and argue decidability. The collapse, bilateral rules and parity result appear novel. Priority is open. The Lean 4.36.0 supplement lists theorem types and axioms.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz selected the problem, directed the research and set the verification and editorial standards. Gemini assisted with the literature search, proofs, Lean formalization and initial manuscript. OpenAI Codex checked the sources and theorem statements, replayed Lean and revised the proofs and presentation.
+
+\begin{thebibliography}{9}
+\bibitem{mv} G. Morrill and O. Valent\'in, \href{https://www.cs.upc.edu/~morrill/papers/bindprin100428.pdf}{\emph{On Anaphora and the Binding Principles in Categorial Grammar}}, preprint, 2010, (41)--(47).
+\bibitem{dl} G. Morrill and O. Valent\'in, \href{https://www.cs.upc.edu/~morrill/papers/YJCSS_2701-2.pdf}{\emph{Displacement logic for anaphora}}, J. Comput. System Sci., author proof, p.~8, (19).
+\bibitem{book} G. Morrill and O. Valent\'in, \href{https://arxiv.org/abs/2604.17346}{\emph{Logical Computational Linguistics}}, arXiv:2604.17346, 2026, p.~224, note~4.
+\end{thebibliography}
+\end{document}

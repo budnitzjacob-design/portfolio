@@ -408,7 +408,7 @@
 
   <div class="title">
     <!-- When priority changes, update the fallback count here and in the proof archive title bar. -->
-    <h1 id="kill-title" aria-label="Kill count: 5">KILL COUNT: <span class="num" id="count" aria-hidden="true">5</span></h1>
+    <h1 id="kill-title" aria-label="Kill count: 11">KILL COUNT: <span class="num" id="count" aria-hidden="true">11</span></h1>
     <p class="tagline">
       <svg class="sprite" viewBox="0 0 11 8" aria-hidden="true"></svg>
       <span>CONJECTURES, THEOREMS AND OPEN QUESTIONS SHOT DOWN</span>
@@ -427,7 +427,7 @@
     </div>
     <ol class="list" id="list" tabindex="0" aria-label="Disproved claims. Scrollable list."></ol>
     <div class="board-foot">
-      <span id="tally" aria-live="polite">5 LIKELY PRIORITY</span>
+      <span id="tally" aria-live="polite">11 LIKELY PRIORITY</span>
       <span class="hint" id="hint">SCROLL FOR MORE</span>
     </div>
     <noscript><p>This list needs JavaScript. Public proofs are linked from the <a href="/mathematics" style="color:#35e6ff">proof archive</a>.</p></noscript>
@@ -482,6 +482,30 @@ const KILLS = [
   { group: "priority", who: "Magri", claim: "Curio 9 – no makeable contract",
     kill: "A 32–8 bridge deal defeats every contract. Its 24-point gap exceeds the proposed maximum of 20.",
     links: [{ slug: "magri-32" }] },
+
+  { group: "priority", who: "Yuste-Ginel", claim: "Conjecture 1 on uncertain attacks",
+    kill: "Binary disjunctions and implications between edges always admit the majority of any three allowed graphs. Yuste-Ginel’s proposed encoding fails because three possible defeat graphs have an impossible majority.",
+    links: [{ slug: "yuste-ginel-pref-isaf" }], lean: true },
+
+  { group: "priority", who: "Gawendowicz–Lenzner–Weyand", claim: "Suggested sublinear price of anarchy",
+    kill: "For every integer link price α ≥ 2, a sufficiently large metric star is stable under bilateral neighbourhood deviations yet costs at least α/5 times the optimum.",
+    links: [{ slug: "bilateral-star" }], lean: true },
+
+  { group: "priority", who: "Lambert", claim: "Are multiple-tier strictly local languages a conjunctive variety?",
+    kill: "No. When one letter has two possible readings, requiring every expansion to pass a single tier test can defeat any finite collection of context-sensitive projections.",
+    links: [{ slug: "subregular-phonology" }], lean: true },
+
+  { group: "priority", who: "Obraztsova et al.", claim: "Pure candidacy equilibrium under minimax approval voting",
+    kill: "For every number of seats, there is an election in which every set of entrants leaves someone an incentive to enter or withdraw.",
+    links: [{ slug: "mav-candidacy" }], lean: true },
+
+  { group: "priority", who: "Kuznetsov", claim: "Strong completeness for standard PSCL models",
+    kill: "One hypothesis forces every standard model to have at most two elements. Distributivity then holds in every such model, yet a five-element lattice shows it cannot be derived.",
+    links: [{ slug: "pscl-strong-incompleteness" }], lean: true },
+
+  { group: "priority", who: "Yolyan", claim: "Simultaneous tier-based output strictly local characterization",
+    kill: "A two-state map tracks parity over a binary alphabet. No simultaneous pair of left and right tier-based output strictly local maps computes it in either priority order.",
+    links: [{ slug: "weak-determinism-tosl" }], lean: true },
 
   { group: "novel", who: "Peca-Medlin", claim: "Conjecture 2 - GreedyComb",
     kill: "A comb with three 36-vertex teeth burns in ten rounds. Every GreedyComb starting offset needs eleven.",

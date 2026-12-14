@@ -1,0 +1,181 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Two moves at the end of a Gyárfás path}
+\author{Jacob Budnitz}
+\date{December 13, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Let \(k\ge5\). In a connected \(P_k\)-free graph, \(k-3\) cops can capture the robber in at most \(k-2\) cop moves if the graph has no induced four-cycle with a pendant path of \(k-4\) edges. More generally, failure of two possible moves at the end of a Gyárfás path forces one of two induced graphs on \(k+1\) vertices. The graphs differ by a single edge. For \(k=6\) the Petersen graph shows that three cops can be necessary.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
+\section{The two escape routes}
+All graphs here are finite, simple and nonempty. The cops choose their starting vertices, with repetitions allowed, and the robber then chooses a vertex. The cops move first. Each player may stay or traverse one edge per piece. The cops move simultaneously and win upon sharing a vertex with the robber. We count cop turns after placement. Write \(N[x]\) for the closed neighborhood of \(x\). A position dominates a vertex if some cop is in its closed neighborhood.
+
+Sivaraman~\cite{S} conjectured that \(k-3\) cops suffice on every connected graph without an induced path on \(k\) vertices, for \(k\ge5\). We prove a conditional result. The key choice is which endpoint of an occupied path to vacate.
+
+Put \(m=k-3\). Start with the path \(v_0,\ldots,v_{m-1}\), and write \(a=v_{m-1}\). Add distinct new vertices \(u,w,r,z\) and precisely the edges
+\[
+ au,\quad aw,\quad ur,\quad wr,\quad rz,\quad zv_0 .
+\]
+Call this graph \(H_1\) and put \(H_2=H_1+wz\). The three paths between \(a\) and \(r\) in \(H_1\) have lengths \(2,2,k-2\).
+
+\begin{center}
+\begin{tikzpicture}[scale=1.08,every node/.style={font=\small}]
+\draw[very thick] (0,0)--(2,0)--(4,0);
+\draw[thick] (4,0)--(5,1)--(6,0)--(5,-1)--(4,0)
+ (6,0)--(2,-2)--(0,0);
+\draw[thick,dashed] (5,-1)--(2,-2);
+\foreach \x/\y/\name/\pos in {0/0/v_0/above,2/0/v_1/above,4/0/a/above,5/1/u/above,6/0/r/right,5/-1/w/right,2/-2/z/below}
+ \fill (\x,\y) circle (2.4pt) node[\pos=3pt] {\(\name\)};
+\end{tikzpicture}
+
+{\small Figure 1. For \(k=6\), the solid edges form \(H_1\). Adding the dashed edge gives \(H_2\).}
+\end{center}
+
+\begin{theorem}
+Let \(k\ge5\). If a connected \(P_k\)-free graph contains neither \(H_1\) nor \(H_2\) as an induced subgraph, then \(k-3\) cops can force capture within \(k-2\) cop turns.
+\end{theorem}
+
+\section{Building the occupied path}
+We maintain a path \(v_0,\ldots,v_{s-1}\) with one cop at each vertex and all spare cops at its last vertex. Set \(R_0=V(G)\). For \(0\le j<s\), let \(R_{j+1}\) be a connected component of \(G[R_j\setminus N[v_j]]\), identified with its vertex set. We require \(N[v_j]\cap R_j\ne\varnothing\) and, for \(j\ge1\), \(v_j\in R_{j-1}\). The robber is in \(R_s\) at the start of a cop turn. These conditions make the path induced, since each new vertex avoids the closed neighborhoods of all but its predecessor.
+
+Start all cops at any \(v_0\). A dominated robber is caught in one turn. Otherwise choose \(R_1\) to contain the robber.
+
+\begin{lemma}
+There is a vertex \(u\in R_{s-1}\) adjacent to \(v_{s-1}\) with a neighbor in \(R_s\). If \(G\) is \(P_{s+3}\)-free, every such \(u\) is adjacent to all of \(R_s\).
+\end{lemma}
+\begin{proof}
+Inside \(R_{s-1}\), follow a path from the robber to a vertex in \(N[v_{s-1}]\). Its first edge leaving \(R_s\) ends at a vertex \(u\) in that closed neighborhood by the component definition. This vertex cannot equal \(v_{s-1}\), which has no neighbor in \(R_s\). If \(u\) misses part of \(R_s\), connectivity gives an edge \(xy\) inside \(R_s\) with \(ux\) present and \(uy\) absent. Then \(v_0,\ldots,v_{s-1},u,x,y\) induce the forbidden path.
+\end{proof}
+
+To extend, leave one cop on the last vertex and move all spare cops together to \(u=v_s\). The robber either ends the turn dominated or stays in \(R_s\), since it cannot cross an earlier deleted neighborhood without being dominated. In the latter undominated case take \(R_{s+1}\) to be the component containing the new robber position. The neighbor of \(u\) in \(R_s\) ensures the required intersection.
+
+With \(k-2\) cops this also gives the usual bound for \(k\ge3\). An undominated position with \(s=k-2\) would extend the path by \(u\) and its neighbor to an induced \(P_k\). Thus at most \(k-3\) extensions and one capture turn suffice.
+
+\section{Testing both moves}
+\begin{proof}[Proof of Theorem 1]
+With \(m\) cops, after at most \(m-1\) extensions either capture is one turn away or we have \(s=m\) with the robber at \(r\in R_m\). Choose \(u\) as in the lemma, so \(ur\) is an edge. Consider the two placements
+\[
+ (v_0,\ldots,v_{m-2},u)
+ \qquad\text{and}\qquad
+ (v_1,\ldots,v_{m-1},u).
+\]
+The first moves only the last cop. The second advances every cop one step. If either placement dominates \(N[r]\), choose it and capture on the next turn.
+
+Otherwise let \(w,z\in N[r]\) be undominated by the first and second placements respectively. They are alternative replies from the same position. Both avoid \(N[u]\), so neither is in \(R_m\) and both are adjacent to \(r\).
+
+Any neighbor of \(r\) avoiding the closed neighborhoods of the first \(j\) path vertices belongs to \(R_j\). Indeed, at each deletion it stays connected to \(r\) by their edge. Thus \(w\in R_{m-1}\), and since \(w\notin R_m\), it must see \(a\). Likewise \(z\) avoids every path vertex except possibly \(v_0\) and must see \(v_0\), or it would belong to \(R_m\).
+
+Neither reply can equal a path vertex because \(r\) has no neighbor on the path. They are distinct because only \(z\) sees \(v_0\). The vertex \(u\) sees only \(a\) on the path. This leaves just the edge \(wz\) undecided, giving \(H_1\) or \(H_2\), a contradiction. The total is at most \((m-1)+2=k-2\) turns.
+\end{proof}
+
+\section{Consequences and sharpness}
+Write \(T_{4,\ell}\) for a four-cycle with a path of \(\ell\) edges attached at one endpoint. In either obstruction deleting \(z\) leaves \(a,u,r,w,a\) with the path back to \(v_0\).
+
+\begin{corollary}
+The same bound holds when \(T_{4,k-4}\) is forbidden in addition to \(P_k\). In particular, three cops suffice in four turns on connected \(P_6\)-free graphs with no induced long banner \(T_{4,2}\).
+\end{corollary}
+
+Forbidding a square or a banner also excludes this tadpole. For \(k\ge6\) the two neighbors of \(a\) on the square, \(a\) itself and the first two tail vertices induce a fork, a claw with one edge subdivided. Both obstructions contain an induced \(C_k\) after deleting \(w\). In \(H_2\) the vertices \(w,r,z\) form a triangle, and removing \(u,r\) leaves an induced \(C_{k-1}\). Thus one can instead forbid \(C_k\), or forbid \(H_1\) together with either a triangle or \(C_{k-1}\).
+
+\begin{proposition}
+The Petersen graph belongs to the long-banner-free class above and has cop number three.
+\end{proposition}
+\begin{proof}
+Use two copies of the integers modulo five, joining consecutive residues in the first, residues differing by two in the second, and matching equal residues across copies. The Lean supplement checks connectedness, degree at least three, absence of triangles and four-cycles, and absence of an induced \(P_6\) by finite enumeration. This gives the upper bound.
+
+For the Aigner--Fromme lower bound~\cite{AF}, in girth at least five each cop away from a vertex \(x\) dominates at most one neighbor of \(x\), since two would create a triangle or four-cycle. Start from any unoccupied \(x\) and choose an undominated neighbor for the robber. After each cop turn the robber's current vertex is still unoccupied, so the same choice is possible again. Two cops cannot cover three neighbors.
+\end{proof}
+
+\clearpage
+\section{Prior work and verification}
+Liu~\cite{L} already uses the forward shift in Theorem~3 and states the cycle exclusions in Corollary~1. The AFTD project~\cite{A} studies survival for two moves on an induced cycle and forces neighbors private to occupied sites. Its example with two length-two routes from each path vertex to a common hub contains \(H_1\) by retaining both routes at one end and one at the other. The overlap makes priority uncertain. Here the two replies are compared before either move is played, yielding the explicit forbidden pair and a turn count from initial placement. This does not settle the unrestricted conjecture.
+
+The relation to the earlier cycle argument is particularly direct. In Figure~1 remove \(w\). The occupied path now lies on an induced \(k\)-cycle and the three vacant vertices occur in the order \(u,r,z\). Thus \(r\) is exactly the middle position studied by AFTD. The reply produced by keeping the first cop in place supplies the extra neighbor \(w\) of \(r\). Neither induced graph is asserted to require more than \(k-3\) cops.
+
+The supplement gives the Lean 4.36.0 declarations for the strategy, induced subgraphs and Petersen checks. The time bound uses the stated number of cops. Sharpness concerns the number of cops only.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz selected the problem, directed the research and set verification and editorial standards. Gemini assisted with proofs, Lean formalization and the initial text. OpenAI Codex reviewed prior work, replayed the formal proofs, corrected the strategy description and revised the manuscript and figure.
+
+\begin{thebibliography}{9}
+\bibitem{AF} M. Aigner and M. Fromme, A game of cops and robbers, Discrete Appl. Math. \textbf{8} (1984), 1--12.
+\bibitem{A} AFTD, \href{https://rainwangphy.github.io/aftd-platform/blog/2026-12-01-op-606-6/}{A sharp degree bound for surviving two cop moves on an induced cycle}, OP-606, December 1, 2026.
+\bibitem{L} M. Liu, \href{https://arxiv.org/abs/1908.11478}{The cop number of graphs with forbidden induced subgraphs}, 2019.
+\bibitem{S} V. Sivaraman, \href{https://arxiv.org/abs/1903.01338}{An application of the Gyárfás path argument}, Discrete Math. \textbf{342} (2019), 2306--2307, preprint Conjecture 0.1.
+\end{thebibliography}
+\end{document}

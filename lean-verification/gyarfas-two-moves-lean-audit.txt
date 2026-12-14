@@ -1,0 +1,122 @@
+SivaramanPkFree.sivaraman_pk_free_baseline {V : Type} (G : SivaramanPkFree.SimpleGraph V) {k : Nat} (hk : k ≥ 3)
+  (hconn : G.Connected) (v₀ : V) (hfree : SivaramanPkFree.IsPkFree G k) : SivaramanPkFree.CopWinBound G (k - 2) (k - 2)
+'SivaramanPkFree.sivaraman_pk_free_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.GyarfasPrefix.complete_boundary {V : Type} {G : SivaramanPkFree.SimpleGraph V} {s : Nat}
+  (P : SivaramanPkFree.GyarfasPrefix G s) (hfree : SivaramanPkFree.IsPkFree G (s + 3)) {u x₀ x : V}
+  (huR : P.R ⟨s - 1, ⋯⟩ u) (hvu : G.adj (P.v ⟨s - 1, ⋯⟩) u) (hx₀R : P.R (Fin.last s) x₀) (hux₀ : G.adj u x₀)
+  (hxR : P.R (Fin.last s) x) : G.adj u x
+'SivaramanPkFree.GyarfasPrefix.complete_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.terminal_capture_or_H1_H2 {V : Type} (G : SivaramanPkFree.SimpleGraph V) {m : Nat} (hm : m ≥ 2)
+  (hPk : SivaramanPkFree.IsPkFree G (m + 3)) (P : SivaramanPkFree.GyarfasPrefix G m) {r : V} (hr : P.R (Fin.last m) r) :
+  SivaramanPkFree.CopWinIn G m 2 (SivaramanPkFree.prefixConfig G ⋯ P) r ∨
+    SivaramanPkFree.HasInducedH1 G m hm ∨ SivaramanPkFree.HasInducedH2 G m hm
+'SivaramanPkFree.terminal_capture_or_H1_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.unified_pk_free_cop_number {V : Type} (G : SivaramanPkFree.SimpleGraph V) {k : Nat} (hk : k ≥ 5)
+  (hconn : G.Connected) (v₀ : V) (hPk : SivaramanPkFree.IsPkFree G k) (hH1 : ¬SivaramanPkFree.HasInducedH1 G (k - 3) ⋯)
+  (hH2 : ¬SivaramanPkFree.HasInducedH2 G (k - 3) ⋯) : SivaramanPkFree.CopWinBound G (k - 3) (k - 2)
+'SivaramanPkFree.unified_pk_free_cop_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.pk_tadpole_free_cop_number {V : Type} (G : SivaramanPkFree.SimpleGraph V) {k : Nat} (hk : k ≥ 5)
+  (hconn : G.Connected) (v₀ : V) (hPk : SivaramanPkFree.IsPkFree G k)
+  (hT : ¬SivaramanPkFree.HasInducedTadpole4 G (k - 4)) : SivaramanPkFree.CopWinBound G (k - 3) (k - 2)
+'SivaramanPkFree.pk_tadpole_free_cop_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.p6_long_banner_free_cop_number {V : Type} (G : SivaramanPkFree.SimpleGraph V) (hconn : G.Connected)
+  (v₀ : V) (hP6 : SivaramanPkFree.IsPkFree G 6) (hLB : ¬SivaramanPkFree.HasInducedLongBanner G) :
+  SivaramanPkFree.CopWinBound G 3 4
+'SivaramanPkFree.p6_long_banner_free_cop_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.pk_ck_free_cop_number {V : Type} (G : SivaramanPkFree.SimpleGraph V) {k : Nat} (hk : k ≥ 5)
+  (hconn : G.Connected) (v₀ : V) (hPk : SivaramanPkFree.IsPkFree G k) (hCk : ¬SivaramanPkFree.HasInducedCycle G k) :
+  SivaramanPkFree.CopWinBound G (k - 3) (k - 2)
+'SivaramanPkFree.pk_ck_free_cop_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.pk_theta_ck1_free_cop_number {V : Type} (G : SivaramanPkFree.SimpleGraph V) {k : Nat} (hk : k ≥ 5)
+  (hconn : G.Connected) (v₀ : V) (hPk : SivaramanPkFree.IsPkFree G k) (hH1 : ¬SivaramanPkFree.HasInducedH1 G (k - 3) ⋯)
+  (hCk1 : ¬SivaramanPkFree.HasInducedCycle G (k - 1)) : SivaramanPkFree.CopWinBound G (k - 3) (k - 2)
+'SivaramanPkFree.pk_theta_ck1_free_cop_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.pk_theta_triangle_free_cop_number {V : Type} (G : SivaramanPkFree.SimpleGraph V) {k : Nat} (hk : k ≥ 5)
+  (hconn : G.Connected) (v₀ : V) (hPk : SivaramanPkFree.IsPkFree G k) (hH1 : ¬SivaramanPkFree.HasInducedH1 G (k - 3) ⋯)
+  (hK3 : ¬SivaramanPkFree.HasInducedTriangle G) : SivaramanPkFree.CopWinBound G (k - 3) (k - 2)
+'SivaramanPkFree.pk_theta_triangle_free_cop_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.pk_c4_free_cop_number {V : Type} (G : SivaramanPkFree.SimpleGraph V) {k : Nat} (hk : k ≥ 5)
+  (hconn : G.Connected) (v₀ : V) (hPk : SivaramanPkFree.IsPkFree G k) (hC4 : ¬SivaramanPkFree.HasInducedC4 G) :
+  SivaramanPkFree.CopWinBound G (k - 3) (k - 2)
+'SivaramanPkFree.pk_c4_free_cop_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.pk_banner_free_cop_number {V : Type} (G : SivaramanPkFree.SimpleGraph V) {k : Nat} (hk : k ≥ 5)
+  (hconn : G.Connected) (v₀ : V) (hPk : SivaramanPkFree.IsPkFree G k) (hB : ¬SivaramanPkFree.HasInducedBanner G) :
+  SivaramanPkFree.CopWinBound G (k - 3) (k - 2)
+'SivaramanPkFree.pk_banner_free_cop_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.pk_fork_free_cop_number {V : Type} (G : SivaramanPkFree.SimpleGraph V) {k : Nat} (hk : k ≥ 6)
+  (hconn : G.Connected) (v₀ : V) (hPk : SivaramanPkFree.IsPkFree G k) (hF : ¬SivaramanPkFree.HasInducedFork G) :
+  SivaramanPkFree.CopWinBound G (k - 3) (k - 2)
+'SivaramanPkFree.pk_fork_free_cop_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.aigner_fromme_girth5 {V : Type} (G : SivaramanPkFree.SimpleGraph V) {c : Nat} (v₀ : V)
+  (hg : SivaramanPkFree.GirthGe5 G) (hdeg : SivaramanPkFree.MinDegreeGe G (c + 1)) : ¬SivaramanPkFree.CopWin G c
+'SivaramanPkFree.aigner_fromme_girth5' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.petersen_cop_number_eq_3 :
+  SivaramanPkFree.CopWin SivaramanPkFree.Petersen 3 ∧ ¬SivaramanPkFree.CopWin SivaramanPkFree.Petersen 2
+'SivaramanPkFree.petersen_cop_number_eq_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.GyarfasPrefix.exists_boundary_vertex {V : Type} {G : SivaramanPkFree.SimpleGraph V} {s : Nat}
+  (P : SivaramanPkFree.GyarfasPrefix G s) {r : V} (hr : P.R (Fin.last s) r) :
+  ∃ u a, P.R ⟨s - 1, ⋯⟩ u ∧ G.adj (P.v ⟨s - 1, ⋯⟩) u ∧ P.R (Fin.last s) a ∧ G.adj u a
+'SivaramanPkFree.GyarfasPrefix.exists_boundary_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.GyarfasPrefix.hasInducedPath_add_two {V : Type} {G : SivaramanPkFree.SimpleGraph V} {s : Nat}
+  (P : SivaramanPkFree.GyarfasPrefix G s) {r : V} (hr : P.R (Fin.last s) r) : SivaramanPkFree.HasInducedPath G (s + 2)
+'SivaramanPkFree.GyarfasPrefix.hasInducedPath_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.copWinIn_of_prefix_extension {V : Type} (G : SivaramanPkFree.SimpleGraph V) {c t_end : Nat}
+  (ht : t_end ≥ 1)
+  (h_end :
+    ∀ (P : SivaramanPkFree.GyarfasPrefix G c) (r : V),
+      P.R (Fin.last c) r → SivaramanPkFree.CopWinIn G c t_end (SivaramanPkFree.prefixConfig G ⋯ P) r)
+  (d s : Nat) (hsum : s + d = c) (P : SivaramanPkFree.GyarfasPrefix G s) (r : V) :
+  P.R (Fin.last s) r → SivaramanPkFree.CopWinIn G c (d + t_end) (SivaramanPkFree.prefixConfig G ⋯ P) r
+'SivaramanPkFree.copWinIn_of_prefix_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.copWinBound_of_full_prefix {V : Type} (G : SivaramanPkFree.SimpleGraph V) {c t_end : Nat} (hc : c ≥ 1)
+  (ht : t_end ≥ 1) (hconn : G.Connected) (v₀ : V)
+  (h_end :
+    ∀ (P : SivaramanPkFree.GyarfasPrefix G c) (r : V),
+      P.R (Fin.last c) r → SivaramanPkFree.CopWinIn G c t_end (SivaramanPkFree.prefixConfig G ⋯ P) r) :
+  SivaramanPkFree.CopWinBound G c (c - 1 + t_end)
+'SivaramanPkFree.copWinBound_of_full_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.hasInducedTadpole4_of_H1 {V : Type} (G : SivaramanPkFree.SimpleGraph V) {m : Nat} (hm : m ≥ 2)
+  (h : SivaramanPkFree.HasInducedH1 G m hm) : SivaramanPkFree.HasInducedTadpole4 G (m - 1)
+'SivaramanPkFree.hasInducedTadpole4_of_H1' depends on axioms: [propext, Quot.sound]
+SivaramanPkFree.hasInducedTadpole4_of_H2 {V : Type} (G : SivaramanPkFree.SimpleGraph V) {m : Nat} (hm : m ≥ 2)
+  (h : SivaramanPkFree.HasInducedH2 G m hm) : SivaramanPkFree.HasInducedTadpole4 G (m - 1)
+'SivaramanPkFree.hasInducedTadpole4_of_H2' depends on axioms: [propext, Quot.sound]
+SivaramanPkFree.hasInducedCycle_of_H1 {V : Type} (G : SivaramanPkFree.SimpleGraph V) {m : Nat} (hm : m ≥ 2)
+  (h : SivaramanPkFree.HasInducedH1 G m hm) : SivaramanPkFree.HasInducedCycle G (m + 3)
+'SivaramanPkFree.hasInducedCycle_of_H1' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.hasInducedCycle_of_H2 {V : Type} (G : SivaramanPkFree.SimpleGraph V) {m : Nat} (hm : m ≥ 2)
+  (h : SivaramanPkFree.HasInducedH2 G m hm) : SivaramanPkFree.HasInducedCycle G (m + 3)
+'SivaramanPkFree.hasInducedCycle_of_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.hasInducedTriangle_of_H2 {V : Type} (G : SivaramanPkFree.SimpleGraph V) {m : Nat} (hm : m ≥ 2)
+  (h : SivaramanPkFree.HasInducedH2 G m hm) : SivaramanPkFree.HasInducedTriangle G
+'SivaramanPkFree.hasInducedTriangle_of_H2' does not depend on any axioms
+SivaramanPkFree.hasInducedCycle_pred_of_H2 {V : Type} (G : SivaramanPkFree.SimpleGraph V) {m : Nat} (hm : m ≥ 2)
+  (h : SivaramanPkFree.HasInducedH2 G m hm) : SivaramanPkFree.HasInducedCycle G (m + 2)
+'SivaramanPkFree.hasInducedCycle_pred_of_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.hasInducedC4_of_tadpole4 {V : Type} (G : SivaramanPkFree.SimpleGraph V) {m : Nat}
+  (h : SivaramanPkFree.HasInducedTadpole4 G m) : SivaramanPkFree.HasInducedC4 G
+'SivaramanPkFree.hasInducedC4_of_tadpole4' depends on axioms: [propext, Quot.sound]
+SivaramanPkFree.hasInducedBanner_of_tadpole4 {V : Type} (G : SivaramanPkFree.SimpleGraph V) {m : Nat} (hm : m ≥ 1)
+  (h : SivaramanPkFree.HasInducedTadpole4 G m) : SivaramanPkFree.HasInducedBanner G
+'SivaramanPkFree.hasInducedBanner_of_tadpole4' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.hasInducedFork_of_tadpole4 {V : Type} (G : SivaramanPkFree.SimpleGraph V) {m : Nat} (hm : m ≥ 2)
+  (h : SivaramanPkFree.HasInducedTadpole4 G m) : SivaramanPkFree.HasInducedFork G
+'SivaramanPkFree.hasInducedFork_of_tadpole4' depends on axioms: [propext, Quot.sound]
+SivaramanPkFree.petersen_connected : SivaramanPkFree.Petersen.Connected
+'SivaramanPkFree.petersen_connected' depends on axioms: [propext, Quot.sound]
+SivaramanPkFree.petersen_girth5 : SivaramanPkFree.GirthGe5 SivaramanPkFree.Petersen
+'SivaramanPkFree.petersen_girth5' does not depend on any axioms
+SivaramanPkFree.petersen_no_c4 : ¬SivaramanPkFree.HasInducedC4 SivaramanPkFree.Petersen
+'SivaramanPkFree.petersen_no_c4' does not depend on any axioms
+SivaramanPkFree.petersen_min_deg_3 : SivaramanPkFree.MinDegreeGe SivaramanPkFree.Petersen 3
+'SivaramanPkFree.petersen_min_deg_3' depends on axioms: [propext, Quot.sound]
+SivaramanPkFree.petersen_p6_free : SivaramanPkFree.IsPkFree SivaramanPkFree.Petersen 6
+'SivaramanPkFree.petersen_p6_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+SivaramanPkFree.petersen_copWin_3 : SivaramanPkFree.CopWinBound SivaramanPkFree.Petersen 3 4
+'SivaramanPkFree.petersen_copWin_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SHA-256
+9e7cf2b552648e423ceacbca8fe218eb829b32db1392269d9c96a78d6d05826a  manuscripts/gyarfas-two-moves.pdf
+9fadaba418c3fd2c4918345fb7255d5dadf6421f42c361d7d22c25e6e5d12afc  manuscripts/sources/gyarfas-two-moves.tex
+802a8c5d89498c424d9d015ce4e5597a2e3b57b9f6a7ed850365b7655738716d  lean-verification/SivaramanPkFreeCopNumber.lean
+55ddaf2662fb4933ed19e7e9786ab91128f3d4048b935387f0caa6e2ddb57418  manuscripts/sources/gyarfas-two-moves-verification.zip

@@ -1,0 +1,36 @@
+Lean 4.36.0
+6c66aa3eb46f33411a5575b3c59859565b2a0d7490186005f545ccbc23c96229  manuscripts/qflfp-fig11.pdf
+c21942cb82aea2a7aa278fe3223346d3bb1d20494791dfaff049220f00c4f2bd  manuscripts/sources/qflfp-fig11.tex
+1a0a9ff36ed452b93670a2afd9cf48b789371e3bfc0a7b4c3b00877775d743fe  manuscripts/sources/qflfp-fig11-verification.zip
+QFLFPFig11.f_Fig11_is_OSL3 (u v z : List QFLFPFig11.Sym) (hsuf : QFLFPFig11.f_Fig11 u = QFLFPFig11.f_Fig11 v) :
+  List.drop (QFLFPFig11.f_Fig11 u).length (QFLFPFig11.f_Fig11 (u ++ z)) =
+    List.drop (QFLFPFig11.f_Fig11 v).length (QFLFPFig11.f_Fig11 (v ++ z))
+QFLFPFig11.phi_hat_positive : QFLFPFig11.PositiveInA QFLFPFig11.phi_hat
+QFLFPFig11.lfpIter_iff_lfpTK (w : List QFLFPFig11.Sym) {φ : QFLFPFig11.QFWithA} (hpos : QFLFPFig11.PositiveInA φ)
+  (x : Nat) : QFLFPFig11.lfpIter w φ x ↔ QFLFPFig11.lfpTK w φ x
+QFLFPFig11.lfp_phi_hat_iff (w : List QFLFPFig11.Sym) (pos : Nat) :
+  QFLFPFig11.lfpIter w QFLFPFig11.phi_hat pos ↔ QFLFPFig11.targetS w pos
+QFLFPFig11.outB_Fig11_iff (w : List QFLFPFig11.Sym) (pos : Nat) :
+  QFLFPFig11.evalQFLFP w pos QFLFPFig11.outB_Fig11 ↔
+    QFLFPFig11.labelAt w pos = QFLFPFig11.Label.sym QFLFPFig11.Sym.b ∧ QFLFPFig11.priorBs w pos < 2
+QFLFPFig11.T_Fig11_correct (w : List QFLFPFig11.Sym) :
+  QFLFPFig11.evalTransduction QFLFPFig11.T_Fig11 w = QFLFPFig11.f_Fig11 w
+QFLFPFig11.phi_seenB_positive : QFLFPFig11.PositiveInA QFLFPFig11.phi_seenB
+QFLFPFig11.lfp_seenB_iff (w : List QFLFPFig11.Sym) (pos : Nat) (hlt : pos < QFLFPFig11.modelLen w) :
+  QFLFPFig11.lfpIter w QFLFPFig11.phi_seenB pos ↔ 1 ≤ QFLFPFig11.priorBs w pos
+QFLFPFig11.phi_secondB_correct (w : List QFLFPFig11.Sym) (i : Nat) (hi : i < w.length) :
+  QFLFPFig11.evalQFLFP w (i + 1) QFLFPFig11.phi_secondB ↔
+    w[i] = QFLFPFig11.Sym.b ∧ QFLFPFig11.countB (List.take i w) = 1
+QFLFPFig11.no_bare_second (f : QFLFPFig11.QFWithA) :
+  ¬∀ (w : List QFLFPFig11.Sym) (i : Nat) (hi : i < w.length),
+      QFLFPFig11.lfpIter w f (i + 1) ↔ w[i] = QFLFPFig11.Sym.b ∧ QFLFPFig11.countB (List.take i w) = 1
+'QFLFPFig11.f_Fig11_is_OSL3' depends on axioms: [propext, Quot.sound]
+'QFLFPFig11.phi_hat_positive' depends on axioms: [propext]
+'QFLFPFig11.lfpIter_iff_lfpTK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFLFPFig11.lfp_phi_hat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFLFPFig11.outB_Fig11_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFLFPFig11.T_Fig11_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFLFPFig11.phi_seenB_positive' depends on axioms: [propext]
+'QFLFPFig11.lfp_seenB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFLFPFig11.phi_secondB_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFLFPFig11.no_bare_second' depends on axioms: [propext, Classical.choice, Quot.sound]

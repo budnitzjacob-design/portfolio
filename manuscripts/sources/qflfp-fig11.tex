@@ -1,0 +1,161 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+
+\title[Keeping the first two occurrences]{\LARGE\bfseries Keeping the first two occurrences}
+\author{Jacob Budnitz}
+\date{December 14, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+A transduction proposed by Chandlee and Jardine deletes every $a$ and keeps just the first two $b$'s. We give a Boolean output test that computes it with one positive unary least fixed point and four predecessor steps. Two unnested fixed points suffice to select the second $b$ alone. A single fixed point whose membership must itself select precisely that position cannot do so. These results distinguish two readings of the example and leave the general class separation open.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace*{-31pt}
+
+\section{What Figure 11 asks}
+For a word $w$ over $\{a,b\}$ write $|w|_b$ for its number of $b$'s. The example credited to Shiori Ikawa in Figure 11 of Chandlee and Jardine \cite[\S6.1, p.~59]{CJ} computes
+\[
+ f(w)=b^{\min(2,|w|_b)}.
+\]
+This function is output strictly local of order three in the sense of their Definition 2. Indeed, the suffix of length at most two gives the whole output. This output is the longest common prefix of all outputs on extensions, since the empty continuation is allowed and later letters only append. Equal outputs therefore leave the same remaining capacity and give identical output tails for every continuation.
+
+Conjecture 1 of \cite{CJ} asserts that neither the output strictly local functions nor the subsequential functions are contained in the quantifier-free least fixed point class (QFLFP). The authors propose $f$ as a witness and ask whether one least fixed point can identify the second $b$. These questions differ because a recursive predicate can use positions that the output test later discards. Here a \emph{bare atom} means membership in one least fixed point, with no further test. A \emph{flat formula} permits Boolean combinations of label tests and such atoms, with no fixed point inside another. Definition 3 of \cite{CJ} lists the atoms without an explicit outer Boolean closure rule. We adopt the Boolean usage illustrated by their equation (11) and the first-$b$ test on p.~59. We use only the pattern of that test, whose printed body includes the current $b$ and hence excludes it under negation.
+
+\section{A fixed point with two uses for its marks}
+Number the letters from $1$ through $n$, with boundary positions $0,n+1$. Put $p(x)=\max(0,x-1)$. For the current position $y$ abbreviate $b(p^i(y))$ by $B_i$ and $A(p^i(y))$ by $X_i$. The label predicates $a,b$ are false on both boundaries. For a body $\varphi(A,y)$ positive in $A$, start with the empty set and repeatedly take the set of positions satisfying the body. Monotonicity on this finite domain gives its least fixed point.
+
+\newpage
+\begin{theorem}
+One flat output formula with one least fixed point computes $f$. A flat combination of two independent least fixed point atoms suffices to select exactly the second $b$.
+\end{theorem}
+
+\begin{proof}
+Use the abbreviations $C_i$ below for $i=1,2$. Define the body and its least fixed point $M$ by
+\begin{align*}
+ C_i &= B_i\land(B_{i+1}\lor X_{i+1}\lor X_{i+2}),\\
+ \varphi(A,y)&=\bigl(a(y)\land(B_1\lor X_2\lor C_2)\bigr)\\
+ &\quad{}\lor\bigl(b(y)\land((X_1\land X_2)\lor C_1\lor C_2)\bigr),\\
+ M(x)&=[\operatorname{lfp}_{A,y}\,\varphi(A,y)](x).
+\end{align*}
+All occurrences of $A$ are positive. The boundary labels force both endpoints out. Every recursive test at a letter looks strictly to its left, so the fixed point equation determines membership from left to right.
+
+Before and including the first $b$ nothing is marked. After that $b$ and before the next one, the first $a$ is marked by $B_1$ and later $a$'s copy the mark two places back. The only possible earlier $b$ is the first, and neither $C_i$ can use it because nothing before it is marked or labeled $b$. Thus precisely the odd offsets are marked. This also describes the whole remaining suffix if there is no second $b$.
+
+At the second $b$ there are no two consecutive marks, and both $C_i$ fail. Hence it too is unmarked. Just before it there is either the first $b$ or an $a$ with a mark among the last two positions. Consequently the second $b$ makes $C_1$ true one place later and $C_2$ true two places later. The first following letter is marked by $B_1$ if it is $a$ and by $C_1$ if it is $b$. The next letter is marked by $C_2$ in either case. Two consecutive marks now perpetuate themselves by $X_2$ on $a$ and $X_1\land X_2$ on $b$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{r|*{10}{c}}
+Position &1&2&3&4&5&6&7&8&9&10\\ \hline
+Input &$a$&$b$&$a$&$a$&$a$&$a$&$b$&$a$&$b$&$b$\\
+Mark $M$ &0&0&1&0&1&0&0&1&1&1\\
+Output &&$b$&&&&&$b$&&&
+\end{tabular}
+
+\small Figure 1. The gap uses alternating marks. After position 7 every letter is marked.
+\end{center}
+
+Emit $b$ exactly when $b(x)\land\neg M(x)$ holds and emit nothing otherwise. Reading in order gives $f$, even when the input has fewer than two $b$'s. For the second $b$ alone use the independent atom
+\[
+ S(x)=[\operatorname{lfp}_{A,y}\,(b(p(y))\lor A(p(y)))](x).
+\]
+At zero the least solution is false. At subsequent positions $S$ records whether any earlier letter was $b$, by induction. Thus $b(x)\land S(x)\land\neg M(x)$ selects exactly the second occurrence.
+\end{proof}
+
+\newpage
+\section{Why a bare atom fails}
+\begin{theorem}
+No positive quantifier-free unary body using only labels, Boolean connectives and predecessor iterates in label and predicate tests has a least fixed point agreeing on all letter positions with the singleton second-$b$ test.
+\end{theorem}
+
+\begin{proof}
+Let $d$ be the largest predecessor depth, or zero if there are no tests. Compare
+\[
+ u=ba^db,\qquad v=aa^db.
+\]
+At the final position the two words have identical labels at depths $0$ through $d$. Every strictly earlier position in that window is an $a$. Under the proposed specification none can belong to the least fixed point, hence none occurs at any stage of the increasing iteration.
+
+The final positions agree at stage zero. If they agree at one stage, the current predicate values agree and all strictly earlier predicate values visible there are false in both words. Every atom therefore agrees, so the bodies agree at the next stage. This covers self-reference and $d=0$. Taking the union gives equal final memberships, although only $u$ ends in a second $b$.
+\end{proof}
+
+The proof depends on every $a$ remaining unmarked. Theorem 1 uses those very positions to carry information across an arbitrarily long gap. The Figure 11 function therefore cannot witness the proposed separation under the Boolean convention. Whether some other output strictly local function lies outside that class remains a separate question. The vectorial modal systems studied by Yolyan and Comer \cite{YC} allow several recursive predicates. Our construction uses no simultaneous recursion.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz supplied the draft and formalization and directed review, revision and publication. The draft credits Gemini with literature screening, the alternating-mark construction, Lean formalization and drafting. Codex checked the source definitions, revised the proof and exposition, added the bare-atom obstruction and its Lean proof, and replayed the formal development.
+
+\begin{thebibliography}{9}
+\bibitem{CJ} J. Chandlee and A. Jardine, \emph{Quantifier-free least fixed point functions for phonology}, Mathematics of Language 16 (2019), 50--62. \url{https://aclanthology.org/W19-5705/}
+\bibitem{YC} T. Yolyan and J. Comer, \emph{Phonological processes as modal transductions}, SCiL (2026), 549--559. \url{https://aclanthology.org/2026.scil-main.51/}
+\end{thebibliography}
+\end{document}

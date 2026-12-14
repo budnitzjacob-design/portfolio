@@ -1,0 +1,223 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr,tikz}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Three limit shapes in generalized\\Bulgarian solitaire}
+\author{Jacob Budnitz}
+\date{December 13, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+When each diagram is scaled by its own tallest pile, a stable state and the two phases of a recurrent cycle can approach three different triangles of unit area. The column widths tend to zero in all three diagrams. We extend the example to a sequence of rules indexed by every deck size. We also give a lattice proof of the interlacing estimate and show that a stable limit of right height one forces agreement under this normalization.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+
+\section{Two ways to rescale a diagram}
+A configuration $\lambda$ lists pile sizes in decreasing order, indexed from zero and extended by zeros. Its mass $|\lambda|$ is the number of cards. A rule picks $\sigma(h)$ cards from each pile of height $h$, collects all picked cards in one new pile, then sorts. Write $f(h)=h-\sigma(h)$. We require $\sigma(0)=0$, $\sigma(1)=1$ and both $\sigma$ and $f$ nondecreasing. Equivalently, the selected ranks from the bottom are those where $\sigma$ increases by one.
+
+A stable configuration is fixed by the move. A recurrent one belongs to a cycle, possibly a fixed point. At deck size $n$ the stable reference is the stable configuration of greatest mass at most $n$. For $x>0$ define
+\[
+ D_a(\lambda,x)=\frac{a}{|\lambda|}\lambda_{\lfloor ax\rfloor},
+ \qquad H(\lambda,x)=D_{|\lambda|/\lambda_0}(\lambda,x).
+\]
+Both profiles have area one. Only $H$ always gives the tallest column height one. It uses the actual mass of the configuration, including when the reference has fewer than $n$ cards.
+
+Eriksson, Jonsson and Sjöstrand ask in Conjecture 1 whether pointwise convergence of the stable profiles forces the same limit for every choice of recurrent states. Their 2017 preprint \cite[\S\S5,7]{E} uses $H$. Their 2020 article \cite[Definitions 2--4]{J} uses the same $a_n$ for both diagrams.
+
+Davis \cite[pp.~1--4]{D} disproved both unrestricted versions with a cycle having at most two piles, and proved agreement for every common scale $a_n\to\infty$. In that example the scales chosen by $H$ stay bounded. Here they diverge, and the discrepancy persists at a fixed positive distance from the vertical axis. The common-scale theorem remains intact.
+
+\section{A stable state and a two-cycle}
+For a given rule the stable configurations are exactly
+$S(h)=(h,f(h),f^2(h),\ldots)$, with superscripts denoting iteration. Indeed, the amounts removed telescope to $h$. Conversely the new pile in a nonempty fixed point must be its largest pile since every old positive pile shrinks. The remaining piles then follow by iteration. The mass of $S(h)$ increases strictly with $h$ by monotonicity.
+
+\begin{theorem}\label{tri}
+There is a sequence of rules for every positive deck size with stable reference of mass $n$ and self-normalized limit
+\[
+ T_5(x),\qquad T_c(x)=\max\{2/c-2x/c^2,0\}\quad(x>0).
+\]
+Along a subsequence, two recurrent states on the same deck under the same rule have respective limits $T_6$ and $T_4$. All three horizontal scales diverge.
+\end{theorem}
+\begin{proof}
+For $m\ge2$ put $N_m=2m^2+7m-1$. Pick the bottom card and the cards at ranks $2m+1$ through $4m$ whenever present. In particular
+\[
+ \sigma(h)=\mathbf1_{h>0}+\min\{(h-2m)_+,2m\},
+ \qquad u_+=\max\{u,0\}.
+\]
+Append the common tail $U=(2m-1,2m-2,\ldots,1)$ to each displayed pair. The resulting states have mass $N_m$ since $|U|=m(2m-1)$. The last two columns give the first two piles after the move.
+\begin{center}
+\begin{tabular}{c|rr|rr}
+ & First & Second & Collected & First remainder\\ \hline
+$S$ & $5m$ & $3m-1$ & $5m$ & $3m-1$\\
+$A$ & $6m-1$ & $2m$ & $4m+1$ & $4m-2$\\
+$B$ & $4m+1$ & $4m-2$ & $6m-1$ & $2m$
+\end{tabular}
+\end{center}
+Indeed the first pile contributes $2m+1$, the second contributes $m,1,2m-1$ respectively, and the tail contributes $2m-1$. The second remainder is always $2m-1$, restoring the tail. Thus $S$ is fixed and $A,B$ alternate.
+
+If the top is $h_m$ with $h_m/m\to c$, the sampled index $i=\lfloor xN_m/h_m\rfloor$ satisfies $i/m\to 2x/c$. Eventually $i\ge2$, so the pile there is $(2m+1-i)_+$. Dividing by $h_m$ gives $T_c$ even at the end of its support. Its height at the right limit of zero is $2/c$, its base has length $c$, and its area is one. At $x=1$ the three values for $S,A,B$ are $8/25,5/18,3/8$ respectively.
+
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=5cm]
+\draw[->] (0,0)--(6.65,0) node[right] {$x$};
+\draw[->] (0,0)--(0,.59);
+\foreach \x in {1,4,5,6} \draw (\x,0)--(\x,-.012) node[below] {$\x$};
+\draw[gray,dotted] (1,0)--(1,.49);
+\draw[very thick,blue!65!black] (0,.4)--(5,0);
+\draw[thick,dashed,red!65!black] (0,.333333)--(6,0);
+\draw[thick,dash dot,teal!70!black] (0,.5)--(4,0);
+\foreach \y/\t in {.5/4,.4/5,.333333/6} \node[left] at (0,\y) {$T_{\t}$};
+\end{tikzpicture}
+
+\small The stable profile is solid. The two cycle phases have different scales.\\
+The intercepts show right limits. The first columns shrink to zero width.
+\end{center}
+
+\newpage
+It remains to define rules between the sizes $N_m$. For $N_m\le n<N_{m+1}$ write
+\[
+ e=n-N_m=\frac{j(j+1)}2+r,\qquad 0\le r\le j,
+\]
+taking the largest triangular number at most $e$. At $e=0$ retain the rule above. Otherwise form a partition
+\[
+ P_i=S_i+(j-i)_++r\mathbf1_{i=0}.
+\]
+It has mass $n$. Its successive drops are nonincreasing since each summand has this property. For $S$ the positive drops are $2m+1,m,1,\ldots,1$. By \cite[Lemma 2]{J}, every such convex partition is stable for some admissible rule. Explicitly, if the drops are $d_i=P_i-P_{i+1}$, choose the lowest $d_i-d_{i+1}$ ranks in each interval $(P_{i+1},P_i]$. This is possible since its length is $d_i$. The final nonempty interval is selected in full, so rank one is picked. Telescoping gives $\sigma(P_i)=d_i$, as required. Uniqueness by mass makes $P$ the reference. For $n<N_2$ one may simply pick all cards.
+
+Since $e<4m+9$, we have $j=O(\sqrt m)$. The top changes by at most $2j$, and every coordinate beyond $j$ stays fixed. Thus $P_0/m\to5$ and $n/m^2\to2$. For each fixed $x>0$ the sampled index grows linearly in $m$, beyond the added staircase. The preceding limit calculation gives $T_5$ along the entire sequence. Choosing the stable states at intermediate sizes and $A$ at $N_m$ now contradicts the self-normalized implication.
+\end{proof}
+
+\section{Comparing the states on a cycle}
+Davis \cite[Lemmas 1--2 and pp.~2--3]{D} proves constancy of the pick count across the range of new pile sizes and the one-column interlacing inequalities by following returning cards. We give a proof by projecting onto the differences of successive stable diagrams.
+
+\begin{lemma}\label{shell}
+Write $\lambda^t$ for a periodic orbit, with time extended periodically to all integers. For $r\ge1$ let $k_r$ be the number of coordinates where $S(r)$ and $S(r-1)$ differ. In those coordinates the bits
+\[
+ b_i^t=\mathbf1_{\lambda_i^t\ge S(r)_i},\qquad 0\le i<k_r,
+\]
+rotate one place to the right at each move.
+\end{lemma}
+\begin{proof}
+The differences start at one and remain one until the iterates coincide, because $f$ has increments zero or one. Denote the move by $F$. It preserves mass and coordinatewise order, since the remainders and collected pile are monotone and sorting preserves paired inequalities. For any fixed point $\nu$,
+\[
+ F(\lambda)\vee\nu\le F(\lambda\vee\nu),\qquad
+ F(\lambda\wedge\nu)\le F(\lambda)\wedge\nu,
+\]
+where the lattice operations act coordinatewise. Along a cycle the join masses can only decrease and the meet masses can only increase. Periodicity forces equality of masses and therefore equality coordinatewise. Applying the two identities successively shows that
+$(\lambda^t\wedge S(r))\vee S(r-1)$ follows the same move rule.
+
+This projection equals $S(r-1)$ with the indicated bits added. For $i<k_r-1$ the extra card survives because the difference at the next iterate is one. At $k_r-1$ it is picked because the iterates coalesce. The new pile therefore has size $r-1+b_{k_r-1}^t$. Every remainder is at most $f(r)\le r-1$, so the new pile goes first. This is the asserted rotation.
+\end{proof}
+
+\begin{proposition}\label{bounds}
+Let $m,M$ be the smallest and largest top piles on a cycle of mass $n$. Then $f(M)\le m$ and $\sigma(m)=\sigma(M)$. If $\zeta=S(h)$ is the stable reference, each cycle state $\lambda$ satisfies
+\[
+ \zeta_{i+1}\le\lambda_i,\qquad \lambda_{i+1}\le\zeta_i,\qquad
+ \zeta_1\le\lambda_0\le 2h-\zeta_1 .
+\]
+Moreover $\|\lambda-\zeta\|_1\le M\le 2h-\zeta_1$.
+\end{proposition}
+\begin{proof}
+For $m<r\le M$ the top bit varies, so $k_r>1$ and $f(r)=f(r-1)+1$. Thus $\sigma$ is constant throughout $[m,M]$. If $s=f(M)>m$, the two thresholds $M,s$ have consecutive rotation lengths $k_M,k_M-1$, since the first iteration sends the pair $M,M-1$ to $s,s-1$. Their top bits are nested. The Chinese remainder theorem would allow the upper bit to be one and the lower zero simultaneously, a contradiction.
+
+The coordinatewise maximum of the cycle is stable since its image dominates it and has the same mass. The minimum is stable by the reversed inequality. These two states are $S(M)$ and $S(m)$. Their masses bracket $n$, so $m\le h\le M$. Both $\lambda$ and $\zeta$ lie between them. Iterating $f(M)\le m$ gives $S(M)_{i+1}\le S(m)_i$, proving interlacing. Also $M\le m+\sigma(m)\le h+\sigma(h)=2h-\zeta_1$. Finally the sum of the absolute differences is bounded by the sum of $S(M)_i-S(m)_i$, at most $M$ by telescoping.
+\end{proof}
+
+\section{When normalization preserves the limit}
+\begin{theorem}\label{unit}
+Let $\zeta$ and $\lambda$ denote the stable reference and an arbitrary recurrent state for each $n$. Suppose $|\zeta|/\zeta_0\to\infty$ and $H(\zeta,x)\to\phi(x)$ for every $x>0$, where $\phi$ is continuous there and $\phi(0^+)=1$. Then $\lambda_0/\zeta_0\to1$ and $H(\lambda,x)\to\phi(x)$ for every $x>0$.
+\end{theorem}
+\begin{proof}
+Set $h=\zeta_0$, $s=|\zeta|$. For any fixed $u>0$, eventually $\zeta_1/h\ge H(\zeta,u)$. Letting $u$ decrease to zero gives $\zeta_1/h\to1$. Proposition~\ref{bounds} forces $\lambda_0/h\to1$. Also $0\le n-s\le M\le2h$ by the same bounds, so $n/s\to1$. Thus $b=n/\lambda_0$ and $a=s/h$ satisfy $b/a\to1$.
+
+For $0<\delta<x$, eventually $\lfloor a(x-\delta)\rfloor+1\le\lfloor bx\rfloor$ and $\lfloor bx\rfloor+1\le\lfloor a(x+\delta)\rfloor$. Interlacing and monotonicity give
+\[
+ H(\zeta,x+\delta)\le (\lambda_0/h)H(\lambda,x)\le H(\zeta,x-\delta).
+\]
+Take limits from below and above, then let $\delta$ tend to zero.
+\end{proof}
+
+The height assumption is sufficient. Theorem~\ref{tri} gives failure at right height $2/5$ and makes no claim that every lower height forces failure.
+
+\newpage\section{Verification and priority}
+Lean 4.36.0 checks the finite configurations, the cycle, explicit separation at $x=1$ for $m\ge50$, the arithmetic and convexity of the added staircase, rotation and the finite comparison bounds. The passage to limits, the realization of intermediate rules using \cite[Lemma 2]{J}, and the assembly over all deck sizes are written arguments. The earlier fixed-scale counterexample and common-scale result are due to Davis. We have not located an earlier diverging-scale example for the height normalization. Priority for that refinement remains uncertain.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz directed the research, selected the problem and oversaw priority and editorial review. Google Gemini assisted with computational exploration, the two-cycle construction, the lattice proof, the original Lean formalization and drafting. OpenAI Codex checked the two source formulations and Davis's proof, developed the extension to all deck sizes, formalized its finite padding estimates, replayed the package and revised the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{D} C. Davis, \emph{The limit-shape conjecture for generalized Bulgarian solitaire}, \href{https://github.com/1337isnot1337/solved-conjectures/blob/56b5895f522ed30bd92b8e629a9326db672f73fc/results/l-solitaire-limit-shapes/proof.pdf}{research note}, November 2026.
+\bibitem{E} K. Eriksson, M. Jonsson and J. Sjöstrand, \emph{Limit shapes of stable configurations of a generalized Bulgarian solitaire}, \href{https://arxiv.org/abs/1703.07099}{arXiv:1703.07099}, 2017.
+\bibitem{J} K. Eriksson, M. Jonsson and J. Sjöstrand, \emph{Limit shapes of stable and recurrent configurations of a generalized Bulgarian solitaire}, \href{https://combinatorialpress.com/article/ojac/vol15/192.pdf}{Online Journal of Analytic Combinatorics 15 (2020), no.~10}.
+\end{thebibliography}
+\end{document}

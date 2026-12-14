@@ -1,0 +1,166 @@
+e1810713cc3272150aa82639c0743f81dfd957041ed062dbd2c1383f9efd3377  manuscripts/bulgarian-solitaire.pdf
+d7ea0c195e72bf5cf40092be1ec4060ad05110606a5ade13ca5925427a51eab4  manuscripts/sources/bulgarian-solitaire-verification.zip
+86f42ff9deb08646584345793ae78554c5d43c712175372b67addfb726c8762f  manuscripts/sources/bulgarian-solitaire.tex
+
+# Three limit shapes in generalized Bulgarian solitaire
+
+Jacob Budnitz, December 13, 2026. Lean 4.36.0, no external dependencies.
+
+Run lake build, lake env lean Types.lean and lake env lean GeneralizedBulgarianSolitaire/AxiomAudit.lean in the extracted directory. Compare types.txt and audit.txt. Run tectonic solitaire.tex inside paper/ for the reading edition.
+
+Theorem 1. In LimitShape, counterSigma_wellBehaved, counterStable_size, counterStable_isStable, counterRec0_size, counterRec1_size and counterCycle_isCycle establish the family at every m ≥ 2. counterexample_limit_shape_gap checks the bounds at x = 1 for m ≥ 50. The stable height there is between .31 and .33, the first cycle height at most .29 and the second at least .36. The new Padding module checks splitExtra, padding and stableExampleConvex for the mass correction, convexity and size of the perturbation. The selection of each intermediate rule by the journal paper’s Lemma 2, assembly across all n, limits and areas are written arguments.
+
+Lemma 2. shellBit_step checks the rotation given the first index of coincidence, whose existence is proved by shell_exists. Time in Lean is natural, extended periodically in the text.
+
+Proposition 3. cycle_sandwich, cycle_sandwich_shift, cycle_sigma_const, largestStable_bounds, recurrent_stable_sandwich, recurrent_first_pile_bounds and recurrent_l1_bound check the finite comparisons. First and second piles have indices 0 and 1.
+
+Theorem 4. The finite bounds in Proposition 3 are used in the written proof. LimitShape also includes rational inequalities with explicit index assumptions. They do not formalize the passage to real limits or automatically identify the reference mass with n. The reading edition uses actual mass throughout.
+
+The diverging self-normalization example concerns the 2017 formulation. Davis already disproved both unrestricted versions and proved convergence for diverging common scales. See the manuscript for sources.
+GeneralizedBulgarianSolitaire.step_size {σ : Nat → Nat} (hσ : WellBehaved σ) (a : Cfg) : (step hσ a).size = a.size
+GeneralizedBulgarianSolitaire.step_mono {σ : Nat → Nat} (hσ : WellBehaved σ) {a b : Cfg} (hab : a ⪯ b) :
+  step hσ a ⪯ step hσ b
+GeneralizedBulgarianSolitaire.stableCfg_stable {σ : Nat → Nat} (hσ : WellBehaved σ) (M : Nat) :
+  IsStable hσ (stableCfg hσ M)
+GeneralizedBulgarianSolitaire.stable_eq_stableCfg {σ : Nat → Nat} (hσ : WellBehaved σ) {a : Cfg} (ha : IsStable hσ a) :
+  a = stableCfg hσ (a.f 0)
+GeneralizedBulgarianSolitaire.example11_stable : IsStable sigma11_wellBehaved (mkCfg4 5 3 2 1 ⋯ ⋯ ⋯)
+GeneralizedBulgarianSolitaire.example11_cycle4 :
+  have c0 := mkCfg4 6 2 2 1 ⋯ ⋯ ⋯;
+  have c1 := mkCfg4 5 4 1 1 ⋯ ⋯ ⋯;
+  have c2 := mkCfg4 6 3 2 0 ⋯ ⋯ ⋯;
+  have c3 := mkCfg4 4 4 2 1 ⋯ ⋯ ⋯;
+  step sigma11_wellBehaved c0 = c1 ∧
+    step sigma11_wellBehaved c1 = c2 ∧ step sigma11_wellBehaved c2 = c3 ∧ step sigma11_wellBehaved c3 = c0
+GeneralizedBulgarianSolitaire.surplus_step_le {σ : Nat → Nat} (hσ : WellBehaved σ) {a ν : Cfg} (hν : IsStable hσ ν) :
+  surplus (step hσ a) ν ≤ surplus a ν
+GeneralizedBulgarianSolitaire.deficit_step_le {σ : Nat → Nat} (hσ : WellBehaved σ) {a ν : Cfg} (hν : IsStable hσ ν) :
+  deficit (step hσ a) ν ≤ deficit a ν
+GeneralizedBulgarianSolitaire.IsCycle.join_stable {σ : Nat → Nat} {hσ : WellBehaved σ} {p : Nat} {c : Nat → Cfg}
+  (hc : IsCycle hσ p c) {ν : Cfg} (hν : IsStable hσ ν) : IsCycle hσ p fun t => c t ⊔ ν
+GeneralizedBulgarianSolitaire.IsCycle.meet_stable {σ : Nat → Nat} {hσ : WellBehaved σ} {p : Nat} {c : Nat → Cfg}
+  (hc : IsCycle hσ p c) {ν : Cfg} (hν : IsStable hσ ν) : IsCycle hσ p fun t => c t ⊓ ν
+GeneralizedBulgarianSolitaire.IsCycle.cycleMax_stable {σ : Nat → Nat} {hσ : WellBehaved σ} {p : Nat} {c : Nat → Cfg}
+  (hc : IsCycle hσ p c) : IsStable hσ (cycleMax p c)
+GeneralizedBulgarianSolitaire.IsCycle.cycleMin_stable {σ : Nat → Nat} {hσ : WellBehaved σ} {p : Nat} {c : Nat → Cfg}
+  (hc : IsCycle hσ p c) : IsStable hσ (cycleMin p c)
+GeneralizedBulgarianSolitaire.shellBit_step {σ : Nat → Nat} {hσ : WellBehaved σ} {p : Nat} {c : Nat → Cfg}
+  (hc : IsCycle hσ p c) {r k : Nat} (hr : 1 ≤ r) (hk : 1 ≤ k)
+  (hk_lt : ∀ (i : Nat), i < k → iterBar σ i r = iterBar σ i (r - 1) + 1)
+  (hk_ge : ∀ (i : Nat), k ≤ i → iterBar σ i r = iterBar σ i (r - 1)) (t : Nat) :
+  shellBit σ c r (t + 1) 0 = shellBit σ c r t (k - 1) ∧
+    ∀ (i : Nat), i + 1 < k → shellBit σ c r (t + 1) (i + 1) = shellBit σ c r t i
+GeneralizedBulgarianSolitaire.cycle_sandwich {σ : Nat → Nat} {hσ : WellBehaved σ} {p : Nat} {c : Nat → Cfg}
+  (hc : IsCycle hσ p c) : bar σ ((cycleMax p c).f 0) ≤ (cycleMin p c).f 0
+GeneralizedBulgarianSolitaire.cycle_sandwich_shift {σ : Nat → Nat} {hσ : WellBehaved σ} {p : Nat} {c : Nat → Cfg}
+  (hc : IsCycle hσ p c) (i : Nat) : (cycleMax p c).f (i + 1) ≤ (cycleMin p c).f i
+GeneralizedBulgarianSolitaire.cycle_sigma_const {σ : Nat → Nat} {hσ : WellBehaved σ} {p : Nat} {c : Nat → Cfg}
+  (hc : IsCycle hσ p c) :
+  σ ((cycleMax p c).f 0) = σ ((cycleMin p c).f 0) ∧ (cycleMax p c).f 0 - (cycleMin p c).f 0 ≤ σ ((cycleMin p c).f 0)
+GeneralizedBulgarianSolitaire.recurrent_stable_sandwich {σ : Nat → Nat} {hσ : WellBehaved σ} {p : Nat} {c : Nat → Cfg}
+  (hc : IsCycle hσ p c) {Mstar : Nat} (hlo : (cycleMin p c).f 0 ≤ Mstar) (hhi : Mstar ≤ (cycleMax p c).f 0)
+  (t i : Nat) : (stableCfg hσ Mstar).f (i + 1) ≤ (c t).f i ∧ (c t).f (i + 1) ≤ (stableCfg hσ Mstar).f i
+GeneralizedBulgarianSolitaire.recurrent_first_pile_bounds {σ : Nat → Nat} {hσ : WellBehaved σ} {p : Nat} {c : Nat → Cfg}
+  (hc : IsCycle hσ p c) {Mstar : Nat} (hlo : (cycleMin p c).f 0 ≤ Mstar) (hhi : Mstar ≤ (cycleMax p c).f 0) (t : Nat) :
+  (stableCfg hσ Mstar).f 1 ≤ (c t).f 0 ∧ (c t).f 0 + (stableCfg hσ Mstar).f 1 ≤ 2 * (stableCfg hσ Mstar).f 0
+GeneralizedBulgarianSolitaire.recurrent_l1_bound {σ : Nat → Nat} {hσ : WellBehaved σ} {p : Nat} {c : Nat → Cfg}
+  (hc : IsCycle hσ p c) {Mstar : Nat} (hlo : (cycleMin p c).f 0 ≤ Mstar) (hhi : Mstar ≤ (cycleMax p c).f 0) (t : Nat) :
+  l1Dist (c t) (stableCfg hσ Mstar) ≤ (cycleMax p c).f 0 ∧
+    l1Dist (c t) (stableCfg hσ Mstar) + (stableCfg hσ Mstar).f 1 ≤ 2 * (stableCfg hσ Mstar).f 0
+GeneralizedBulgarianSolitaire.largestStable_bounds {σ : Nat → Nat} {hσ : WellBehaved σ} {p : Nat} {c : Nat → Cfg}
+  (hc : IsCycle hσ p c) {Mstar : Nat} (hMstar_le : (stableCfg hσ Mstar).size ≤ (c 0).size)
+  (hMstar_max : ∀ (M' : Nat), (stableCfg hσ M').size ≤ (c 0).size → M' ≤ Mstar) :
+  (cycleMin p c).f 0 ≤ Mstar ∧ Mstar ≤ (cycleMax p c).f 0
+GeneralizedBulgarianSolitaire.fixed_scaling_limit_shape_sandwich {σ : Nat → Nat} {hσ : WellBehaved σ} {p_cyc : Nat}
+  {c : Nat → Cfg} (hc : IsCycle hσ p_cyc c) {Mstar : Nat} (hlo : (cycleMin p_cyc c).f 0 ≤ Mstar)
+  (hhi : Mstar ≤ (cycleMax p_cyc c).f 0) (t n a p q dp dq : Nat) (ha : 0 < a) (hq : 0 < q) (hdq : 0 < dq)
+  (hlt : dp * q < p * dq) (hstep : 2 * q * dq * a ≤ dp * n) :
+  (stableCfg hσ Mstar).f ((p * dq + dp * q) * n / (q * dq * a)) ≤ (c t).f (p * n / (q * a)) ∧
+    (c t).f (p * n / (q * a)) ≤ (stableCfg hσ Mstar).f ((p * dq - dp * q) * n / (q * dq * a))
+GeneralizedBulgarianSolitaire.first_pile_ratio_close {σ : Nat → Nat} {hσ : WellBehaved σ} {p_cyc : Nat} {c : Nat → Cfg}
+  (hc : IsCycle hσ p_cyc c) {Mstar : Nat} (hlo : (cycleMin p_cyc c).f 0 ≤ Mstar) (hhi : Mstar ≤ (cycleMax p_cyc c).f 0)
+  (t D E : Nat) (hED : E ≤ D) (hunit : (D - E) * (stableCfg hσ Mstar).f 0 ≤ D * (stableCfg hσ Mstar).f 1) :
+  (D - E) * (stableCfg hσ Mstar).f 0 ≤ D * (c t).f 0 ∧ D * (c t).f 0 ≤ (D + E) * (stableCfg hσ Mstar).f 0
+GeneralizedBulgarianSolitaire.unit_height_implies_pile1_ratio {σ : Nat → Nat} (hσ : WellBehaved σ)
+  (Mstar n q0 D E : Nat) (hMpos : 0 < Mstar) (hq0 : 0 < q0) (hscale : q0 * Mstar ≤ n)
+  (hval : (D - E) * Mstar ≤ D * (stableCfg hσ Mstar).f (n / (q0 * Mstar))) :
+  (D - E) * (stableCfg hσ Mstar).f 0 ≤ D * (stableCfg hσ Mstar).f 1
+GeneralizedBulgarianSolitaire.self_normalized_limit_shape_sandwich {σ : Nat → Nat} {hσ : WellBehaved σ} {p_cyc : Nat}
+  {c : Nat → Cfg} (hc : IsCycle hσ p_cyc c) {Mstar : Nat} (hlo : (cycleMin p_cyc c).f 0 ≤ Mstar)
+  (hhi : Mstar ≤ (cycleMax p_cyc c).f 0) (t n p q dp dq D E : Nat) (hE : 2 * E < D)
+  (hunit : (D - E) * Mstar ≤ D * (stableCfg hσ Mstar).f 1)
+  (hidx_hi : p * n / (q * (c t).f 0) + 1 ≤ (p * dq + dp * q) * n / (q * dq * Mstar))
+  (hidx_lo : (p * dq - dp * q) * n / (q * dq * Mstar) + 1 ≤ p * n / (q * (c t).f 0)) :
+  D * (stableCfg hσ Mstar).f ((p * dq + dp * q) * n / (q * dq * Mstar)) * (c t).f 0 ≤
+      (D + E) * Mstar * (c t).f (p * n / (q * (c t).f 0)) ∧
+    (D - E) * Mstar * (c t).f (p * n / (q * (c t).f 0)) ≤
+      D * (stableCfg hσ Mstar).f ((p * dq - dp * q) * n / (q * dq * Mstar)) * (c t).f 0
+GeneralizedBulgarianSolitaire.recurrent_l1_le_two_first_pile {σ : Nat → Nat} {hσ : WellBehaved σ} {p_cyc : Nat}
+  {c : Nat → Cfg} (hc : IsCycle hσ p_cyc c) {Mstar : Nat} (hlo : (cycleMin p_cyc c).f 0 ≤ Mstar)
+  (hhi : Mstar ≤ (cycleMax p_cyc c).f 0) (t : Nat) : l1Dist (c t) (stableCfg hσ Mstar) ≤ 2 * (stableCfg hσ Mstar).f 0
+GeneralizedBulgarianSolitaire.counterSigma_wellBehaved (m : Nat) (hm : 2 ≤ m) : WellBehaved (counterSigma m)
+GeneralizedBulgarianSolitaire.counterStable_size (m : Nat) (hm : 2 ≤ m) : (counterStable m hm).size = counterN m
+GeneralizedBulgarianSolitaire.counterStable_isStable (m : Nat) (hm : 2 ≤ m) : IsStable ⋯ (counterStable m hm)
+GeneralizedBulgarianSolitaire.counterRec0_size (m : Nat) (hm : 2 ≤ m) : (counterRec0 m hm).size = counterN m
+GeneralizedBulgarianSolitaire.counterRec1_size (m : Nat) (hm : 2 ≤ m) : (counterRec1 m hm).size = counterN m
+GeneralizedBulgarianSolitaire.counterCycle_isCycle (m : Nat) (hm : 2 ≤ m) : IsCycle ⋯ 2 (counterCycle m hm)
+GeneralizedBulgarianSolitaire.counterexample_limit_shape_gap (m : Nat) (hm : 50 ≤ m) :
+  have hm2 := ⋯;
+  have n := counterN m;
+  have lamSt := counterStable m hm2;
+  have lam0 := counterRec0 m hm2;
+  have lam1 := counterRec1 m hm2;
+  m * lamSt.f 0 ≤ 3 * n ∧
+    31 * lamSt.f 0 ≤ 100 * lamSt.f (n / lamSt.f 0) ∧
+      100 * lamSt.f (n / lamSt.f 0) ≤ 33 * lamSt.f 0 ∧
+        100 * lam0.f (n / lam0.f 0) ≤ 29 * lam0.f 0 ∧ 36 * lam1.f 0 ≤ 100 * lam1.f (n / lam1.f 0)
+GeneralizedBulgarianSolitaire.splitExtra (e : Nat) : ∃ j r, r ≤ j ∧ 2 * e = j * (j + 1) + 2 * r
+GeneralizedBulgarianSolitaire.padding (c : Cfg) (hc : convexPiles c.f) (e : Nat) :
+  ∃ j r,
+    r ≤ j ∧
+      j * (j + 1) + 2 * r = 2 * e ∧
+        (padded c j r).size = c.size + e ∧
+          convexPiles (padded c j r).f ∧
+            (padded c j r).f 0 ≤ c.f 0 + 2 * j ∧ ∀ (i : Nat), j < i → (padded c j r).f i = c.f i
+GeneralizedBulgarianSolitaire.stableExampleConvex (m : Nat) (hm : 2 ≤ m) : convexPiles (counterStable m hm).f
+'GeneralizedBulgarianSolitaire.step_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.step_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.stableCfg_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.stable_eq_stableCfg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.example11_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.example11_cycle4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.surplus_step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.deficit_step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.IsCycle.join_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.IsCycle.meet_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.IsCycle.cycleMax_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.IsCycle.cycleMin_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.shellBit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.cycle_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.cycle_sandwich_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.cycle_sigma_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.recurrent_stable_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.recurrent_first_pile_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.recurrent_l1_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.largestStable_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.fixed_scaling_limit_shape_sandwich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralizedBulgarianSolitaire.first_pile_ratio_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.unit_height_implies_pile1_ratio' depends on axioms: [propext, Quot.sound]
+'GeneralizedBulgarianSolitaire.self_normalized_limit_shape_sandwich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralizedBulgarianSolitaire.recurrent_l1_le_two_first_pile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralizedBulgarianSolitaire.counterSigma_wellBehaved' depends on axioms: [propext, Quot.sound]
+'GeneralizedBulgarianSolitaire.counterStable_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.counterStable_isStable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.counterRec0_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.counterRec1_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.counterCycle_isCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.counterexample_limit_shape_gap' depends on axioms: [propext, Quot.sound]
+'GeneralizedBulgarianSolitaire.splitExtra' depends on axioms: [propext, Quot.sound]
+'GeneralizedBulgarianSolitaire.padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralizedBulgarianSolitaire.stableExampleConvex' depends on axioms: [propext, Quot.sound]

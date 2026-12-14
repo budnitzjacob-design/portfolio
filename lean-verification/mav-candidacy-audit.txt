@@ -1,0 +1,14 @@
+Source revision https://github.com/budnitzjacob-design/math-proofs-record/tree/e37e5bd544e4514f0f9a5e3d7bfe022cc12c9364/mav-candidacy
+MAV.result checks all 16 and 32 single-seat states and the extension to every committee size under the score, priority and vacancy conditions in MAV.Minimax. Page 3 explains why lexicographic selection satisfies them. No minimality or priority claim is formalized.
+SHA-256
+c35be0d7ebbc76ebc5aa51c5d4fe0dd574a0dc9dfde5f404521b6bbb8b7b0e49  manuscripts/mav-candidacy.pdf
+4e4527e6b9bf7ddffde9930c2d50a6f1a63c39b957f3f24253b76766d4bb5a87  manuscripts/sources/mav-candidacy-verification.zip
+'MAV.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem MAV.result : (MAV.AllSizes MAV.votes4 MAV.rank4 ∧ MAV.AllSizes MAV.votes5 MAV.binary5) ∧
+  (∀ (i j : Fin 4), i ≠ j → MAV.rank4 i j < MAV.rank4 i i) ∧
+    (∀ (i j k : Fin 4), j ≠ k → MAV.rank4 i j ≠ MAV.rank4 i k) ∧
+      (∀ (s : MAV.Slate 4), MAV.unstable MAV.votes4 MAV.rank4 s) ∧
+        (∀ (i : Fin 5), i ∈ MAV.approvals i) ∧ ∀ (s : MAV.Slate 5), MAV.unstable MAV.votes5 MAV.binary5 s :=
+⟨MAV.minimaxAll, MAV.counterexamples⟩
+
+MAV.lean SHA-256 6c81c888e3bec3f83c3792be236b35c75d3d41bdc3d6a6ff8e5ba315d48bcab8

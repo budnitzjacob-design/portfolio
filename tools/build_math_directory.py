@@ -111,7 +111,11 @@ def check_review(entries, review, selected):
     items = re.split(r'^\s*"?slug"?:\s*"([^"]+)"', results, flags=re.M)
     if len(items) == 1:
         raise SystemExit('Cannot read Selected Results badges')
+    fields = {entry["id"]: entry["subfield"] for entry in entries}
     for identifier, item in zip(items[1::2], items[2::2]):
+        field = re.search(r'^\s*"?subfield"?:\s*"([^"]+)"', item, re.M)
+        if not field or fields.get(identifier) != field[1]:
+            raise SystemExit(f'Reconcile Selected Results subfield with the archive for: {identifier}')
         flags = re.findall(r'^\s*"?(priority|novel)"?:\s*(true|false)', item, re.M)
         badges = {key: value == 'true' for key, value in flags}
         if identifier not in reviewed or (badges.get('priority'), badges.get('novel')) != reviewed[identifier]:

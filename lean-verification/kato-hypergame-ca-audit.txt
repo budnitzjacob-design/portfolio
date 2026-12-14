@@ -1,7 +1,7 @@
 Equilibrium transfer in four-valued hypergames
 Lean checks the four conditional transfers, the truth-order criterion and the examples on a shared state space. The interpretation as restriction to the common safe core is in prose.
-11fa53dfbdcf5a2a9a9fab526d1d40b54a57d82c36d22426196af1dab4447e77  manuscripts/kato-hypergame-ca.pdf
-c4c9833f786ed3cac0b1d001cf87b9397b946a1949d2616f098a40889108ba5c  manuscripts/sources/kato-hypergame-ca-verification.zip
+68798ffb6deaf9bce8592acdf882d7910a00d3758ee60c4a4ee0cbf7d28ffc71  manuscripts/kato-hypergame-ca.pdf
+d05893a1673152431b13160abc89c78be01af2385765cb322c8769d64ce82d6e  manuscripts/sources/kato-hypergame-ca-verification.zip
 e220af6b7e18dfc4cf377811bd1ae6b782b996ba4346246fca9fb287317fe50b  KatoHypergameCA.lean
 'KatoHypergameCA.hypergame_nash_iff_composite' does not depend on any axioms
 'KatoHypergameCA.sanction_visibility_preserves_gmr' does not depend on any axioms

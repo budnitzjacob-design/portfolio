@@ -1,0 +1,61 @@
+Lean 4.36.0
+e641cc7e575ad32ed5ccf231fee53c8da961420132be625a944f8d109eba87b8  manuscripts/iotsl-boundaries.pdf
+8dddb3d96cb33d32dde418ab2f4fb2a066e41fc12181467090eb90a21a6bd706  manuscripts/sources/iotsl-boundaries.tex
+3c4c2bbadd5e9d16b4d579a93a9fe86ba54eda829b6bcac4fe633e761edcb19c  manuscripts/sources/iotsl-boundaries-verification.zip
+IOTSLBoundaries.star_free_aperiodic {α : Type} (e : IOTSLBoundaries.StarFreeExpr α) :
+  ∃ N,
+    ∀ (m : Nat),
+      N ≤ m →
+        ∀ (u x v : List α),
+          IOTSLBoundaries.evalSF e (u ++ IOTSLBoundaries.repeatList m x ++ v) ↔
+            IOTSLBoundaries.evalSF e (u ++ IOTSLBoundaries.repeatList (m + 1) x ++ v)
+IOTSLBoundaries.L_ab_on_repeat (n : Nat) (hn : 2 ≤ n) :
+  IOTSLBoundaries.L_ab (IOTSLBoundaries.repeatList n [IOTSLBoundaries.Sym2.a, IOTSLBoundaries.Sym2.b]) ↔ n % 2 = 0
+IOTSLBoundaries.L_ab_is_OTSL33 : IOTSLBoundaries.IsOTSL 3 3 IOTSLBoundaries.L_ab
+IOTSLBoundaries.otsl33_binary_not_star_free : ¬IOTSLBoundaries.IsStarFree IOTSLBoundaries.L_ab
+IOTSLWitnessGM.tierA_in_SL7 (n : Nat) : IOTSLWitnessGM.inSL 7 IOTSLWitnessGM.allowed_GM (IOTSLWitnessGM.tierA n)
+IOTSLWitnessGM.tierB_in_SL7 (n : Nat) : IOTSLWitnessGM.inSL 7 IOTSLWitnessGM.allowed_GM (IOTSLWitnessGM.tierB n)
+IOTSLWitnessGM.inSL7_GM_imp_tierA_or_tierB (t : List IOTSLWitnessGM.Sym5)
+  (h : IOTSLWitnessGM.inSL 7 IOTSLWitnessGM.allowed_GM t) :
+  (∃ n, t = IOTSLWitnessGM.tierA n) ∨ ∃ n, t = IOTSLWitnessGM.tierB n
+IOTSLWitnessGM.L_GM_imp_pi (w : List IOTSLWitnessGM.Sym5) (hw : IOTSLWitnessGM.L_GM w) :
+  (∃ n, IOTSLWitnessGM.piIOSL3 7 IOTSLWitnessGM.rule_GM w = IOTSLWitnessGM.tierA n) ∨
+    ∃ n, IOTSLWitnessGM.piIOSL3 7 IOTSLWitnessGM.rule_GM w = IOTSLWitnessGM.tierB n
+IOTSLWitnessGM.pi_imp_L_GM (w : List IOTSLWitnessGM.Sym5)
+  (h :
+    (∃ n, IOTSLWitnessGM.piIOSL3 7 IOTSLWitnessGM.rule_GM w = IOTSLWitnessGM.tierA n) ∨
+      ∃ n, IOTSLWitnessGM.piIOSL3 7 IOTSLWitnessGM.rule_GM w = IOTSLWitnessGM.tierB n) :
+  IOTSLWitnessGM.L_GM w
+IOTSLWitnessGM.L_GM_in_IOTSL : IOTSLWitnessGM.IsIOTSL3 7 7 IOTSLWitnessGM.L_GM
+IOTSLWitnessGM.marker_lower_bound (proj : List IOTSLWitnessGM.Sym5 → List IOTSLWitnessGM.Sym5)
+  (haa :
+    proj (IOTSLWitnessGM.shortWord IOTSLWitnessGM.Sym5.a IOTSLWitnessGM.Sym5.a) =
+      IOTSLWitnessGM.shortWord IOTSLWitnessGM.Sym5.a IOTSLWitnessGM.Sym5.a)
+  (hbb :
+    proj (IOTSLWitnessGM.shortWord IOTSLWitnessGM.Sym5.b IOTSLWitnessGM.Sym5.b) =
+      IOTSLWitnessGM.shortWord IOTSLWitnessGM.Sym5.b IOTSLWitnessGM.Sym5.b)
+  (hab :
+    proj (IOTSLWitnessGM.shortWord IOTSLWitnessGM.Sym5.a IOTSLWitnessGM.Sym5.b) =
+      IOTSLWitnessGM.shortWord IOTSLWitnessGM.Sym5.a IOTSLWitnessGM.Sym5.b)
+  (k : Nat) (G : List (IOTSLWitnessGM.PadSym IOTSLWitnessGM.Sym5) → Prop)
+  (exactG : ∀ (w : List IOTSLWitnessGM.Sym5), IOTSLWitnessGM.L_GM w ↔ IOTSLWitnessGM.inSL k G (proj w)) : 7 ≤ k
+IOTSLWitnessGM.sharp_GM :
+  (∀ (w : List IOTSLWitnessGM.Sym5),
+      IOTSLWitnessGM.L_GM w ↔
+        IOTSLWitnessGM.inSL 7 IOTSLWitnessGM.allowed_GM (IOTSLWitnessGM.piIOSL3 7 IOTSLWitnessGM.rule_GM w)) ∧
+    ∀ (k : Nat) (G : List (IOTSLWitnessGM.PadSym IOTSLWitnessGM.Sym5) → Prop),
+      (∀ (w : List IOTSLWitnessGM.Sym5),
+          IOTSLWitnessGM.L_GM w ↔ IOTSLWitnessGM.inSL k G (IOTSLWitnessGM.piIOSL3 7 IOTSLWitnessGM.rule_GM w)) →
+        7 ≤ k
+'IOTSLBoundaries.star_free_aperiodic' depends on axioms: [propext, Quot.sound]
+'IOTSLBoundaries.L_ab_on_repeat' depends on axioms: [propext, Quot.sound]
+'IOTSLBoundaries.L_ab_is_OTSL33' depends on axioms: [propext]
+'IOTSLBoundaries.otsl33_binary_not_star_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IOTSLWitnessGM.tierA_in_SL7' depends on axioms: [propext, Quot.sound]
+'IOTSLWitnessGM.tierB_in_SL7' depends on axioms: [propext, Quot.sound]
+'IOTSLWitnessGM.inSL7_GM_imp_tierA_or_tierB' depends on axioms: [propext, Quot.sound]
+'IOTSLWitnessGM.L_GM_imp_pi' depends on axioms: [propext, Quot.sound]
+'IOTSLWitnessGM.pi_imp_L_GM' depends on axioms: [propext, Quot.sound]
+'IOTSLWitnessGM.L_GM_in_IOTSL' depends on axioms: [propext, Quot.sound]
+'IOTSLWitnessGM.marker_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IOTSLWitnessGM.sharp_GM' depends on axioms: [propext, Classical.choice, Quot.sound]

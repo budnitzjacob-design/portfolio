@@ -1,0 +1,173 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+
+\title[Local windows for deleting tiers]{\LARGE\bfseries Local windows for deleting tiers}
+\author{Jacob Budnitz}
+\date{December 14, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+For Graf and Mayer's five-letter language we give a deleting projection that sees just the two immediate input neighbors and the last six retained letters. A strictly local test of width seven suffices on the projected word. Seven is necessary for every projection that leaves three specified short words intact. We also exhibit a binary output-local projection whose width-three tier test recognizes a non-star-free language.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace*{-31pt}
+
+\section{What the windows measure}
+A projection scans left to right and either copies the current letter to a string called the \emph{tier} or deletes it. A strictly $k$-local test (SL-$k$) accepts when every length-$k$ factor of the tier is allowed, after padding on each side with $k-1$ copies of the corresponding boundary marker. Write $\#$ for the left marker and $\$$ for the right.
+
+In Graf and Mayer's IO-TSL-$(i,j,k)$ notation \cite[Definitions 1, 3 and 4]{GM}, each keep condition inspects at most $i-1$ surrounding input letters and $j-1$ preceding tier letters. Both window sizes count the current letter. The split between lookback and lookahead can vary by condition. The case $i=1$ uses only the current letter and the tier history, and is called O-TSL.
+
+Graf and Mayer \cite[p.~153]{GM} proposed the language
+\[
+ L=a(d^+cd^+ed^+)^+a\ \cup\ b(d^+cd^+ed^+)^+b
+\]
+as a possible separator. Its membership in IO-TSL was established in \cite{A}. The question here is how much of the input must be visible at once and how narrow the final tier test can be. The earlier rule sometimes consults the next two letters. The rule below always uses the same centered input window.
+
+\begin{theorem}
+The language $L$ admits an IO-TSL-$(3,7,7)$ grammar with one input letter on either side of the current letter. Its final test has minimum width seven among all grammars for $L$ whose projections fix each of
+\[
+ adcdeda,\qquad bdcdedb,\qquad adcdedb.
+\]
+\end{theorem}
+
+\begin{proof}
+First consider the lower bound. The first two words belong to $L$ and the third does not. Any padded factor of width at most six in the third word misses at least one endpoint letter. It therefore occurs at the same offset in one of the first two words. No allowed-factor test of that width can reject the third tier while accepting the other two.
+\end{proof}
+
+\newpage
+\section{The centered projection}
+\noindent\textit{Proof of the upper bound in Theorem 1.}
+Write $M=\{a,b\}$. Copy all letters except $d$ unconditionally. For a $d$, write $u,v$ for its immediate input neighbors, using boundary markers where necessary. Let $t$ denote the tier so far, padded on the left. Copy the $d$ if any row applies. A dash means no restriction.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{ccl}
+$u$ & $v$ & Required suffix of $t$\\ \hline
+$\#$ & --- & ---\\
+--- & $\$$ & ---\\
+$M$ & --- & $\#a$ or $\#b$\\
+$c$ & --- & $dc$\\
+$e$ or $d$ & $M$ & $de$\\
+$e$ & $d$ & $de$\\
+$d$ & $c$ & $adcded$ or $ddcded$
+\end{tabular}
+\end{center}
+Use the padded seven-letter factors of the following two families as the allowed set, where $r\ge0$:
+\[
+ A_r=ad(cdedd)^r cdeda,\qquad B_r=bd(cded)^r cdedb.
+\]
+To see that the factors enforce exactly these forms, the left padding forces the first six letters $adcded$ or $bdcded$. At either suffix in the left column below, stop with the indicated final letter or continue with the indicated block.
+\begin{center}
+\begin{tabular}{lcc}
+Six-letter suffix & Stop & Continue\\ \hline
+$adcded$ or $ddcded$ & $a$ & $dcded$\\
+$bdcded$ or $edcded$ & $b$ & $cded$
+\end{tabular}
+\end{center}
+Indeed, sliding the six-letter window through either continuation gives a forced next letter until the next listed suffix. A final marker forces right padding. The supplement lists the 39 allowed factors and verifies both directions.
+
+On a valid input the first run of $d$'s and each run after $c$ contribute one letter. Between an $e$ and the next $c$ there must be at least two $d$'s, since consecutive blocks share this gap. The first $d$ is copied. The last is also copied exactly in the $a$ case, by the last row of the rule. This restores the appropriate suffix after the next $cded$. In the final gap the first $d$ is copied whether the gap has length one or more, and the rest are deleted.
+
+Conversely, the tier preserves all non-$d$ letters, and a stray initial or terminal $d$ survives. Every required gap is visible on the tier. A single $d$ between $e$ and $c$ is always deleted, so such a gap must contain at least two letters. Splitting each of those gaps into two positive runs recovers the printed expression. The three short words are unchanged by inspection. \hfill$\square$
+
+\newpage
+\section{Comparison with the earlier projection}
+The earlier construction \cite{A} advertises width nine for the final test. Its two-letter lookahead tests for $dc$ without inspecting the preceding input. Its other conditions use at most one neighbor on each side. Thus each individual context already fits input width three.
+
+The earlier rule doubles the gap for $b$ instead of $a$. Interchanging $a,b$ in the allowed factors above gives a width-seven test for that projection too. On a valid input the last $d$ before each $c$ survives, and the penultimate one survives in an internal gap precisely in the $b$ case. The earlier rule also retains a boundary $d$ and deletes a single $d$ between $e$ and $c$, so the same converse applies. An independent product check in the supplement visits 627 reachable states. The improvement here is the uniform one-letter lookahead. The lower bound leaves open what other projections can do if they alter the short words.
+
+\section{A binary example}
+Graf \cite[p.~158, note 8]{G} credits Zelenskii with a non-star-free intersection of an SL and an O-TSL language. This already implies non-star-freeness of the O-TSL operand by closure of star-free languages under intersection. An earlier three-letter example appears in \cite{I}. We give explicit binary rules.
+
+\begin{theorem}
+A binary O-TSL language with $j=k=3$ can fail to be star-free.
+\end{theorem}
+\begin{proof}
+Keep $a$ precisely after tier suffix $\#\#$ or $bb$. Keep $b$ precisely after $\#a$, $ab$ or $ba$. Accept when the tier ends in $bb$, a width-three test using the right marker. Reading successive copies of $ab$ gives the suffixes
+\[
+ \#\#\ \longrightarrow\ ab\ \longrightarrow\ bb\
+ \longrightarrow\ ab\ \longrightarrow\ bb\ \longrightarrow\cdots .
+\]
+From $ab$ only the $b$ survives, and from $bb$ both letters survive. Hence $(ab)^n$ is accepted exactly for positive even $n$. For a star-free expression membership on powers of a fixed word eventually stabilizes. The supplement proves this by induction with arbitrary left and right contexts, contradicting the alternation.
+\end{proof}
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz supplied the draft and proofs and directed review, revision and publication. The supplied account credits Gemini with literature searches, grammar design, formalization and drafting. Codex compared the earlier grammars, proved and formalized the lower bound, rewrote the article and replayed the checks.
+
+\begin{thebibliography}{9}
+\bibitem{A} J. Budnitz, \href{https://jacobbudnitz.com/mathematics/alternating-tier}{A tier for Graf and Mayer's proposed separator}, Theorem 1 (December 5, 2026).
+\bibitem{I} J. Budnitz, \href{https://jacobbudnitz.com/mathematics/output-tiers}{Intersection fails for output-local tiers}, Theorem 2 (December 5, 2026).
+\bibitem{G} T. Graf, \href{https://par.nsf.gov/servlets/purl/10402377}{Subregular linguistics}, Theoretical Linguistics 48 (2022), 145--184.
+\bibitem{GM} T. Graf and C. Mayer, \href{https://aclanthology.org/W18-5817/}{Sanskrit n-retroflexion is input-output tier-based strictly local}, SIGMORPHON (2018), 151--160.
+\end{thebibliography}
+\end{document}

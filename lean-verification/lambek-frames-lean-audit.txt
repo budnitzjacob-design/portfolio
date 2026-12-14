@@ -1,0 +1,37 @@
+# SubexpLambekFrames
+
+Run bash verify.sh at the extracted root with Lean 4.36.0 via elan. No external packages. Run tectonic paper/lambek-frames.tex to rebuild the paper.
+
+Theorem 1 uses the first four declarations for the calculus with cut and adjacent contraction in Syntax.lean. Proposition 2 uses the last declaration with one index and all three permissions empty. No mutual independence, additive completeness or cut elimination is asserted. Historical comparisons and priority assessments are outside Lean.
+
+03aaa06b1e524310e1cc4d40341a8c77dc512b545e1a1c2227786fcb0eb321cd  lambek-frames.pdf
+52935e940d3e20709b6e6f7387d8a72c34bddabd2e67c61a6550c192fd2075c5  lambek-frames-verification.zip
+783aade5a946b124d9402f69ed00d101c8f47435baa2aed4bf45fb546b64fbd1  lambek-frames.tex
+9637b916c200d4a203edc692341ad1fc3a269efe7ce44d722ba5d1dace1c2848  SubexpLambekFrames.lean
+
+✔ [2/12] Built SubexpLambekFrames.Syntax (329ms)
+✔ [4/12] Built SubexpLambekFrames.FrameSemantics (312ms)
+✔ [6/12] Built SubexpLambekFrames.CanonicalModel (254ms)
+ℹ [8/12] Built SubexpLambekFrames.MainTheorem (140ms)
+info: SubexpLambekFrames/MainTheorem.lean:32:0: 'SubexpLambek.subexp_lambek_sound_and_complete' depends on axioms: [propext]
+info: SubexpLambekFrames/MainTheorem.lean:33:0: 'SubexpLambek.empty_signature_failures' depends on axioms: [propext, Quot.sound]
+✔ [10/12] Built SubexpLambekFrames (138ms)
+Build completed successfully (12 jobs).
+SubexpLambek.subexp_lambek_sound_and_complete {I Atom : Type} {sig : SubexpSig I} {Γ : List (Form I Atom)}
+  {A : Form I Atom} : SeqProv sig Γ A ↔ Valid sig Γ A
+'SubexpLambek.subexp_lambek_sound_and_complete' depends on axioms: [propext]
+SubexpLambek.soundness {I Atom : Type} {sig : SubexpSig I} {Γ : List (Form I Atom)} {A : Form I Atom}
+  (h : SeqProv sig Γ A) : Valid sig Γ A
+'SubexpLambek.soundness' depends on axioms: [propext]
+SubexpLambek.truth_lemma {I : Type} (Atom : Type) (sig : SubexpSig I) (A : Form I Atom) (Γ : List (Form I Atom)) :
+  Forces (CanModel Atom sig) Γ A ↔ SeqProv sig Γ A
+'SubexpLambek.truth_lemma' depends on axioms: [propext]
+SubexpLambek.completeness {I Atom : Type} {sig : SubexpSig I} {Γ : List (Form I Atom)} {A : Form I Atom}
+  (h : Valid sig Γ A) : SeqProv sig Γ A
+'SubexpLambek.completeness' depends on axioms: [propext]
+SubexpLambek.empty_signature_failures :
+  ¬SeqProv sigEmpty [Form.bang () (Form.atom ())] Form.one ∧
+    ¬SeqProv sigEmpty [Form.bang () (Form.atom ())] ((Form.bang () (Form.atom ())).mul (Form.bang () (Form.atom ()))) ∧
+      ¬SeqProv sigEmpty [Form.bang () (Form.atom false), Form.atom true]
+          ((Form.atom true).mul (Form.bang () (Form.atom false)))
+'SubexpLambek.empty_signature_failures' depends on axioms: [propext, Quot.sound]

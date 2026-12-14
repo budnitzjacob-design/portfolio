@@ -1,0 +1,43 @@
+# StronglyCongruentialRNF
+
+Run bash verify.sh at the extracted root with Lean 4.36.0 via elan. No external packages. Run tectonic paper/guarded-rnf.tex to rebuild the paper.
+
+Theorem 1 uses PrintedThird and Fourth in Printed.lean. Theorem 2 uses sc_cfg_no_finite_rnf and the next two declarations, with exact class equality in Syntax.lean. Theorem 3 uses the final three declarations. IsRNF restricts condition 3 to nonempty surrounding context. The paper spells out the symmetric right-side argument, while Lean bounds the left side alone. Historical comparisons and priority assessments are outside Lean.
+
+fdf6a4ba32b2f49e4d86d7787b6e8c01c5c6badec43bbe1f63632d543d25648e  guarded-rnf.pdf
+f60d893452a9da426b7eb17447df8bebfbb4fc4975f132979e4a52102b8ad29a  guarded-rnf-verification.zip
+794aff0b46d835d07b74f01fec61eb5003c806dba96ff9d81bb0ebac21f142c4  guarded-rnf.tex
+17c8abaac139b6de96af654d0b09d4a05836298870288070e8994c03d980c415  StronglyCongruentialRNF.lean
+
+✔ [2/16] Built StronglyCongruentialRNF.Syntax (324ms)
+✔ [4/16] Built StronglyCongruentialRNF.QuotientAlgebra (173ms)
+✔ [6/16] Built StronglyCongruentialRNF.Printed (201ms)
+✔ [8/16] Built StronglyCongruentialRNF.CounterexampleAnBn (513ms)
+✔ [10/16] Built StronglyCongruentialRNF.CounterexampleNonUnique (801ms)
+ℹ [12/16] Built StronglyCongruentialRNF.MainTheorem (146ms)
+info: StronglyCongruentialRNF/MainTheorem.lean:40:0: 'StronglyCongruentialRNF.sc_cfg_no_finite_rnf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StronglyCongruentialRNF/MainTheorem.lean:41:0: 'StronglyCongruentialRNF.rnf_not_unique_for_finite_sc_cfg' depends on axioms: [propext, Quot.sound]
+✔ [14/16] Built StronglyCongruentialRNF (155ms)
+Build completed successfully (16 jobs).
+StronglyCongruentialRNF.printed_empty {N T : Type} {G : CFG N T} (h : PrintedThird G) (f : Fourth G) (A : N)
+  (w : List T) : ¬LangNT G A w
+'StronglyCongruentialRNF.printed_empty' depends on axioms: [propext, Quot.sound]
+StronglyCongruentialRNF.sc_cfg_no_finite_rnf :
+  IsUseful G_anbn ∧
+    IsStronglyCongruential G_anbn ∧
+      ∀ (N : Type) (G : CFG N AB), IsUseful G → IsRNF G → (∀ (w : List AB), Lang G w ↔ Lang G_anbn w) → False
+'StronglyCongruentialRNF.sc_cfg_no_finite_rnf' depends on axioms: [propext, Classical.choice, Quot.sound]
+StronglyCongruentialRNF.G_anbn_lang (w : List AB) : Lang G_anbn w ↔ LangAnBn w
+'StronglyCongruentialRNF.G_anbn_lang' depends on axioms: [propext, Classical.choice, Quot.sound]
+StronglyCongruentialRNF.G_anbn_strongly_congruential : IsStronglyCongruential G_anbn
+'StronglyCongruentialRNF.G_anbn_strongly_congruential' depends on axioms: [propext, Classical.choice, Quot.sound]
+StronglyCongruentialRNF.rnf_not_unique_for_finite_sc_cfg :
+  IsUseful G_fin₁ ∧
+    IsRNF G_fin₁ ∧
+      IsUseful G_fin₂ ∧
+        IsRNF G_fin₂ ∧ (∀ (w : List ABCD), Lang G_fin₁ w ↔ Lang G_fin₂ w) ∧ ¬Nonempty (GramIso G_fin₁ G_fin₂)
+'StronglyCongruentialRNF.rnf_not_unique_for_finite_sc_cfg' depends on axioms: [propext, Quot.sound]
+StronglyCongruentialRNF.G_fin₁_lang (w : List ABCD) : Lang G_fin₁ w ↔ LangFin w
+'StronglyCongruentialRNF.G_fin₁_lang' depends on axioms: [propext, Quot.sound]
+StronglyCongruentialRNF.G_fin₂_lang (w : List ABCD) : Lang G_fin₂ w ↔ LangFin w
+'StronglyCongruentialRNF.G_fin₂_lang' depends on axioms: [propext, Quot.sound]

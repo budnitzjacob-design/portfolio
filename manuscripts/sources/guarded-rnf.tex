@@ -1,0 +1,161 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Reduced normal form for strongly\\congruential grammars}
+\author{Jacob Budnitz}
+\date{December 13, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Coste and Nicolas asked whether reduced normal form could be canonical for languages of strongly congruential grammars. With empty surrounding contexts allowed, their third and fourth conditions prevent every terminal derivation from a nonterminal. Even after excluding that case, the language of positive equal blocks of two letters has no finite useful grammar in the resulting form. A four-word language has two nonisomorphic ones. We separate these readings and verify all three results in Lean.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
+\section{What the reduction requires}
+A reduction replaces part of a production by a nonterminal that can derive it. Coste and Nicolas \cite[p.~160]{cn} proposed four conditions on the resulting grammar. The distinction between replacing a proper part and replacing the entire expression changes the answer even for a one-word language.
+
+Write $L(\alpha)$ for the terminal yields of a sentential form, $S$ for the start symbol and $L=L(S)$. We use finite productions and reflexive transitive derivation $\Rightarrow^*$. In a useful grammar each nonterminal is reachable and productive. Two words are syntactically congruent if they have the same accepting contexts $(x,y)$, where acceptance means $xwy\in L$. Strong congruentiality requires $L(A)$ to equal the whole class of each of its members \cite[p.~141]{sc}.
+
+We use the following reading of Definition~2 of \cite{cn}. Each nonterminal represents a whole class. Each nonstart has at least two distinct right sides. The third condition, for nonterminals $A,B$ and sentential forms $\delta,\alpha,\gamma$, is
+\[
+\begin{aligned}
+ B\Rightarrow^*\delta\alpha\gamma,\quad A\Rightarrow^*\alpha
+ &\quad\Longrightarrow\quad \exists\, (B\to pAq)\in P\\
+ &\hspace{32mm} p\Rightarrow^*\delta,\quad q\Rightarrow^*\gamma .
+\end{aligned}
+\]
+Finally, among rules for the same head, inclusion of one right side's yield language in another forces identical right sides. We call the variant restricting the third condition to $\delta\gamma\ne\varepsilon$ \emph{guarded RNF}. This is an explicit change to the printed formula. Both versions allow $A=B$.
+
+\section{The empty context}
+\begin{theorem}
+With unrestricted contexts, conditions three and four alone imply $L(A)=\varnothing$ for every nonterminal $A$.
+\end{theorem}
+\begin{proof}
+Use $B=A$, $\alpha=A$ and empty contexts. Reflexivity forces a rule $A\to pAq$ with both $p$ and $q$ nullable. Its right side generates every yield of $A$, hence every yield of any other right side for $A$. Condition four makes this the only right side. Each step from a form containing $A$ preserves at least one occurrence of $A$, ruling out a terminal yield.
+\end{proof}
+
+The finite-language grammar on page 161 of \cite{cn} has only rules from the start to terminal words. It illustrates why one should examine a reading that allows such rules. The next argument uses only nonempty outside contexts and terminal middle words.
+
+\section{An obstruction with arbitrarily long sides}
+\begin{theorem}
+The useful strongly congruential grammar $S\to aSb\mid ab$ has no equivalent finite useful grammar in guarded RNF.
+\end{theorem}
+\begin{proof}
+Its language is $L=\{a^n b^n:n\geq1\}$ by counting recursive steps. Every member accepts exactly the contexts $(a^t,b^t)$ for $t\geq0$. Conversely the empty context excludes all nonmembers from this class.
+
+Fix a hypothetical grammar in guarded RNF. Usefulness puts every yield of every nonterminal inside some word of $L$, so it has the form $a^m b^n$. A pure power $a^m$, including the empty word, is isolated by the context $(\varepsilon,ab^{m+1})$. Indeed any replacement must consist entirely of $a$'s and have length $m$. The mirror argument isolates pure powers of $b$. No nonstart can generate a singleton, since distinct alternatives would have comparable yield languages.
+
+When $m,n>0$, accepting contexts are exactly $(a^i,b^j)$ with $i+m=n+j$. A word in the same class must be a factor, cannot be a pure power, and has the same difference $m-n$. Thus the possible nonterminal languages are
+\[
+ L,\qquad a^d L,\qquad L b^d \qquad(d>0).
+\]
+Suppose $X$ generates $a^d L$. Apply condition three to $X\Rightarrow^*a^d ab$ and $S\Rightarrow^*ab$. It supplies $X\to pSq$ with $p\Rightarrow^*a^d$ and $q\Rightarrow^*\varepsilon$. This rule alone generates all of $a^d L$. Condition four prohibits a second alternative, contradicting condition two since $X\ne S$. The same argument on the right excludes $Lb^d$.
+
+Now every nonterminal generates $L$. For each $k\geq1$ the comparison
+\[
+ S\Rightarrow^* a^k (ab)b^k,\qquad S\Rightarrow^* ab
+\]
+forces $S\to pSq$ with $p\Rightarrow^*a^k$ and $q\Rightarrow^*b^k$. Neither side can contain a nonterminal since every yield of one contains both letters. Thus the rules include $S\to a^k S b^k$ for all $k$, contradicting finiteness.
+\end{proof}
+
+\section{Two presentations of four words}
+\begin{theorem}
+The language $\{ac,bc,ad,bd\}$ has two nonisomorphic finite useful grammars in guarded RNF.
+\end{theorem}
+\begin{proof}
+Compare the following presentations.
+\[
+\begin{array}{c@{\qquad\qquad}c}
+ S\to ac\mid bc\mid ad\mid bd & S\to AB\\
+ & A\to a\mid b\\
+ & B\to c\mid d
+\end{array}
+\]
+All symbols are useful. The complete words form one class, accepted only in the empty context. The first letters have exactly the two right completions $c,d$, and the last letters exactly the two left completions $a,b$. These contexts determine the respective classes. Alternative right sides for a common head have disjoint nonempty languages.
+
+In the left grammar there is no derived proper factor that a nonterminal derives. In the right grammar a proper occurrence must occupy the first or second slot of a form derived from $S$. Only $A$ can derive the first slot and only $B$ the second, including the unexpanded cases. The rule $S\to AB$ witnesses both, since the opposite slot derives its observed form. The nonterminal counts differ.
+\end{proof}
+
+\section{Scope and verification}
+Scicluna and de la Higuera \cite[p.~146]{sc} already display grammars for equal blocks. Their outer examples include single-rule nonstarts. The obstruction concerns every possible finite guarded presentation. The first four-word grammar instantiates the finite-language construction of \cite[p.~161]{cn}. Kuriyama \cite[Theorem~13.4]{ku} separates presentation properties for relative classes under a finite-monoid observation. Here the decisive requirement is a single production witnessing each context. Priority remains open. Neither argument concerns a procedure that selects a preferred grammar by further restrictions.
+
+The Lean audit checks the unrestricted implication separately. The predicate \texttt{IsRNF} uses the guard. For Theorem~2 the checked contradiction already follows from the length of the left side $p$ alone. Theorem~3 compares grammars up to bijective renaming of nonterminals.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz selected the formalizations for publication and set the review and verification standards. OpenAI Codex compared the supplied proofs with the sources, strengthened the Lean definition of strong congruentiality, proved Theorem~1 in Lean, replayed the guarded counterexamples and wrote the manuscript. The supplied files do not identify the original proof developer.
+\begin{thebibliography}{9}
+\bibitem{cn} F. Coste and J. Nicolas, Learning local substitutable context-free languages from positive examples in polynomial time and data by reduction, PMLR 93 (2019), 155--168.
+\bibitem{ku} T. Kuriyama, Relative prime factorization and finite-state presentations under fixed finite-monoid observation, arXiv:2609.03643 (2026).
+\bibitem{sc} J. Scicluna and C. de la Higuera, Grammatical inference of some probabilistic context-free grammars from positive data using minimum satisfiability, PMLR 34 (2014), 139--152.
+\end{thebibliography}
+\end{document}

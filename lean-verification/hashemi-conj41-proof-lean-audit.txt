@@ -8,8 +8,8 @@ Hashemi and Hyun, Theorem A.1 https://arxiv.org/abs/2609.10367
 With elan installed, extract into an empty directory and run lake exe cache get then lake env lean HashemiConj41.lean. Compare the axiom reports and types in HashemiConj41.lean.log. Its final 0 records the exit code. Compile with tectonic hashemi-conj41-proof.tex.
 
 2a7bc74fe4413f12b5dc606485345d3f7e678c0f40c8958f0b5432d0f02b6750  HashemiConj41.lean
-045df43c2f5a2c28af3af5b6c9331e12a6639174f5446ce661e781cc4396d59f  manuscripts/hashemi-conj41-proof.pdf
-f092698580fb04dba1e5615e457c6e0571c15aafa59616ed3510328d22883d0d  manuscripts/sources/hashemi-conj41-proof-verification.zip
+915587ce89277ad4ad8e1a1f3318750ae9e2afc9e1988f9401c0d117578a60f7  manuscripts/hashemi-conj41-proof.pdf
+b18a0aa961588a136ff684da5cd57cce305cd8ee041208213930fe12eecbead7  manuscripts/sources/hashemi-conj41-proof-verification.zip
 
 'HashemiConj41.hashemi_conj_4_1_and_remark_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HashemiConj41.hashemi_remark_4_2_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]

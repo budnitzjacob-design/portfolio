@@ -9,8 +9,8 @@ With elan installed, extract into an empty directory and run lake exe cache get 
 Run python3 algebra.py with SymPy installed to check the cleared numerator, the quadratic identity, the endpoint ratios and Taylor polynomials. Compare with algebra.log. This algebra check supplements the formal replay. See Verification and scope in the manuscript.
 
 1e57cca09571929fd0b8fedc8e045347ac38152813e0a9dc6f9a1db3aa4ae930  ChebotarevConj1.lean
-1a35424e34c432aaad6cd38ad3c514231df4bae56b256b03fbdc960a09747b99  manuscripts/chebotarev-conj1.pdf
-7fb0bdae4bc1554c56eee2c64075f3bd10ece3a090891788e1918011d5606102  manuscripts/sources/chebotarev-conj1-verification.zip
+48fea8cfcc413233ed34cf14b23f00e21a88083620e0306e17948dc4dad98b0c  manuscripts/chebotarev-conj1.pdf
+176312c1d9b8e123cf4dd396c484c94b213fef22f9fafca94456d158e9ac07bf  manuscripts/sources/chebotarev-conj1-verification.zip
 
 'ChebotarevConj1.chebotarev_conj1' depends on axioms: [propext, Classical.choice, Quot.sound]
 ChebotarevConj1.cot_sq_ge {t : ℝ} (ht0 : 0 < t) (ht1 : t ≤ Real.pi / 2) :

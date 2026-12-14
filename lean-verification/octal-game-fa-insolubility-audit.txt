@@ -1,7 +1,7 @@
 Lean 4.36.0
-a601ee38c6d7d8bb216cacb0112023c5ac39e169b1e8b137a4c0155e80d8e2ae  manuscripts/octal-game-fa-insolubility.pdf
-18fbc8d63315fe7544066478659bd38f522359bbff965478484f57e94ef10d1c  manuscripts/sources/octal-game-fa-insolubility.tex
-39d1dcc2657f0e138f9e7fcb571cc15998f9e0d94642ce0015da60397266b9fd  manuscripts/sources/octal-game-fa-insolubility-verification.zip
+e746d55c8b2030250c945ec36744efaef3b7f916942a8309e30bbb053da517a6  manuscripts/octal-game-fa-insolubility.pdf
+e60d30f3266560a8de386c4a8e40c7d65dcd956b12c1e4a45c2dfaac382367d1  manuscripts/sources/octal-game-fa-insolubility.tex
+4103c986ff808eaffa692e4798eb5d72d38fdf3ccd2383feaa5652cc94b60d13  manuscripts/sources/octal-game-fa-insolubility-verification.zip
 OctalGameFAInsolubility.not_regular_of_distinguishing_family {α : Type} {L : List α → Prop} (u : Nat → List α)
   (hdist : ∀ (i j : Nat), i < j → ∃ w, ¬(L (u i ++ w) ↔ L (u j ++ w))) : ¬Regular L
 'OctalGameFAInsolubility.not_regular_of_distinguishing_family' depends on axioms: [propext,

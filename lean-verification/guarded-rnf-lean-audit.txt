@@ -4,9 +4,9 @@ Run bash verify.sh at the extracted root with Lean 4.36.0 via elan. No external 
 
 Theorem 1 uses PrintedThird and Fourth in Printed.lean. Theorem 2 uses sc_cfg_no_finite_rnf and the next two declarations, with exact class equality in Syntax.lean. Theorem 3 uses the final three declarations. IsRNF restricts condition 3 to nonempty surrounding context. The paper spells out the symmetric right-side argument, while Lean bounds the left side alone. Historical comparisons and priority assessments are outside Lean.
 
-fdf6a4ba32b2f49e4d86d7787b6e8c01c5c6badec43bbe1f63632d543d25648e  guarded-rnf.pdf
-f60d893452a9da426b7eb17447df8bebfbb4fc4975f132979e4a52102b8ad29a  guarded-rnf-verification.zip
-794aff0b46d835d07b74f01fec61eb5003c806dba96ff9d81bb0ebac21f142c4  guarded-rnf.tex
+d9ba4d2187cbe167a699f4d7a7a1908e65110817a29ab2645c0a987e4bed7576  guarded-rnf.pdf
+6262772918e11f7dfb31a51d2b5c563d9ebde1803cd1fa5284188efc532011dc  guarded-rnf-verification.zip
+a6e92b1ca37bda2d76737d7bf174fc8dd2fa098d1f04c823288078d3801e2581  guarded-rnf.tex
 17c8abaac139b6de96af654d0b09d4a05836298870288070e8994c03d980c415  StronglyCongruentialRNF.lean
 
 ✔ [2/16] Built StronglyCongruentialRNF.Syntax (324ms)

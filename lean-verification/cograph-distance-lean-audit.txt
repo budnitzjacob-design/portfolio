@@ -4,12 +4,12 @@ Fresh unpack, SHA256SUMS verified. Compiler and import audit both exited 0.
 Theorem 1 uses paired_endpoints and the structural lemmas below. The real-field interpretation, vertex counts, identification with shortest paths and error estimate are in the paper.
 Numerical illustration only. C++ table reproduced and Python shortest-path comparison passed all six inputs.
 SHA-256
-9be78cbe11ab954046a6add88c0e47c928bf15a5fa1485bc85412e2dab032270  release/cograph-distance.pdf
-df014efe49bb263cf2f69a9146c631a2dccd323b42ee3644ec17cf07d8fe1f08  cograph-distance-verification.zip
+5188f1a7a2d1a98c923d5956dc9552e9bec5cce5fafe102d672c579534cc4055  release/cograph-distance.pdf
+e3c881fc33ac48aebb3d951960ca87a2020c0925e6b05113e78c288adda989f8  cograph-distance-verification.zip
 36c5ce31f3c990f590956d04960b8588658d76eb7085e441c338626330ead1e3  Audit.lean
 995acdc845059127e98ca2792cc489957ea52110ac88fa806b788af73f6eb169  CographDistanceSharpness.lean
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
-bb4cace8c867b3880e8925d72d41c653db883fffac222242ce8a27b419ca10c6  cograph-distance.tex
+feda8aa155ef133780e3cbea4d51a4032a193328c1739c805b871a1212dcd0a3  cograph-distance.tex
 8535d3d8cdd636c9c0ea0a38166ab31880439d711994fe53ae5c4abc0493d1cb  verify_cograph_distance_sharpness.cpp
 845da5f9116b9c15791b824e8d75b7c07a7679f4461f5dfccb1c0991b16e3424  independent.py
 485299dce2c15f5a019ed181beb47a4522b5a36fb36e22b634de872348dea486  examples.tsv

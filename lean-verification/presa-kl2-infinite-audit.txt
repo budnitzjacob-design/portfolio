@@ -1,7 +1,7 @@
 Incompleteness of KL2 and noncompactness of KL1
 Lean checks operational entailment and nonderivability for the four rules, the infinite family and the finite-support impossibility theorem. The comparison of calculi is in prose.
-7939a84b274a12193e7fb4b2ee49423aea4aa875a7dec91918fb881e8a7a0a34  manuscripts/presa-kl2-infinite.pdf
-41ec8910d8cff1a4088d755f4267cd22f5b17dc03a7a6f949193ee7754296895  manuscripts/sources/presa-kl2-infinite-verification.zip
+cf82017cfde177a32a9352d908ae8425c36c2cd8b477174892761816d3fb846b  manuscripts/presa-kl2-infinite.pdf
+b3a0401466c00abd2faf307d9f0358595467c44b465845c384717f6337294160  manuscripts/sources/presa-kl2-infinite-verification.zip
 95107f0436d73502c0fd684367782fe5be3e1180ee73de395126bb6fd270b914  PresaKL2Infinite.lean
 'PresaKL2Infinite.R0_entails_r0_KL2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PresaKL2Infinite.kl2_imperative_valid_M0' depends on axioms: [propext, Classical.choice, Quot.sound]

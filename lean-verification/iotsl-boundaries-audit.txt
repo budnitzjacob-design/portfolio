@@ -1,7 +1,7 @@
 Lean 4.36.0
-e641cc7e575ad32ed5ccf231fee53c8da961420132be625a944f8d109eba87b8  manuscripts/iotsl-boundaries.pdf
-8dddb3d96cb33d32dde418ab2f4fb2a066e41fc12181467090eb90a21a6bd706  manuscripts/sources/iotsl-boundaries.tex
-3c4c2bbadd5e9d16b4d579a93a9fe86ba54eda829b6bcac4fe633e761edcb19c  manuscripts/sources/iotsl-boundaries-verification.zip
+7060e34350ced2c1919ab30ad6ce7d38c5cd7e8306cce4720c8c6c15b05afe62  manuscripts/iotsl-boundaries.pdf
+c2d3c11ac2d21e668c5c9f488b1895a9468cf63ad088f9fbdb7a8d220c83299d  manuscripts/sources/iotsl-boundaries.tex
+83b6601588ddd09788cc0b3f9078c35236f86ff802c6784a1f63df2544a4a361  manuscripts/sources/iotsl-boundaries-verification.zip
 IOTSLBoundaries.star_free_aperiodic {α : Type} (e : IOTSLBoundaries.StarFreeExpr α) :
   ∃ N,
     ∀ (m : Nat),

@@ -4,9 +4,9 @@ Run bash verify.sh at the extracted root with Lean 4.36.0 via elan. No external 
 
 Theorem 1 uses the first four declarations for the calculus with cut and adjacent contraction in Syntax.lean. Proposition 2 uses the last declaration with one index and all three permissions empty. No mutual independence, additive completeness or cut elimination is asserted. Historical comparisons and priority assessments are outside Lean.
 
-03aaa06b1e524310e1cc4d40341a8c77dc512b545e1a1c2227786fcb0eb321cd  lambek-frames.pdf
-52935e940d3e20709b6e6f7387d8a72c34bddabd2e67c61a6550c192fd2075c5  lambek-frames-verification.zip
-783aade5a946b124d9402f69ed00d101c8f47435baa2aed4bf45fb546b64fbd1  lambek-frames.tex
+1ebce0789f80258310831177f511c7f47f33429c7037394e6e5d0b4f071c089e  lambek-frames.pdf
+3e554b08d0a41e4726d0500835432ae8650e39fbb5f06ae42937195e711f4745  lambek-frames-verification.zip
+d31623754beeffb496a725f33c10770d4e591d3174160bfa18ae9437c68b8911  lambek-frames.tex
 9637b916c200d4a203edc692341ad1fc3a269efe7ce44d722ba5d1dace1c2848  SubexpLambekFrames.lean
 
 ✔ [2/12] Built SubexpLambekFrames.Syntax (329ms)

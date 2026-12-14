@@ -32,6 +32,6 @@ ChessboardRepNumber.bishop_rep_number_ge_four (m n : Nat) (hm : 6 ≤ m) (hn : 6
   ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.BishopGraph m n) k
 'ChessboardRepNumber.bishop_rep_number_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-3ebbe6603450e5f0faa350176c30f51f82607e97bf8161808c7bf296fbfd661d  manuscripts/rook-representation.pdf
-d7b53ecebd8fa7809d757dbd05aa896bbff74d6a8d4473928e7b2cc39af9a8f1  manuscripts/sources/rook-representation.tex
-568d6045fcc0ce658f233ecd15d1cc88f190f10ed3a6278e9ab97b7dbb925766  manuscripts/sources/rook-representation-verification.zip
+98d1bf083d5a844da6761d6c0117b271e3ec164c0fc0cf4bc9e8e509b078ea68  manuscripts/rook-representation.pdf
+6cb1da9035ee39f23f117018db18dee078199c94fb9dc7db7468cf5f83dbbbe4  manuscripts/sources/rook-representation.tex
+bdfafd3b9f5656cab14e9ebe45bf4b45beadf553381a5c8c8e6649b1171606d5  manuscripts/sources/rook-representation-verification.zip

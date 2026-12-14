@@ -9,8 +9,8 @@ With elan installed, extract into an empty directory and run lean FairDraftMenus
 Run c++ -O3 -std=c++17 verify_fair_draft_menus.cpp -o verify && ./verify and compare with cpp.log. The 50000 random three-word trials are supplementary. Run python3 panel.py and compare with panel.log. This checks the two displayed lists and the four-row comparison. The Lean source requires only the pinned toolchain. See the PDF for the mapping of declarations to statements.
 
 926c9191045259d5d1092dfb255cf4ebea476dacb7b859d4c22eac8748609ad2  FairDraftMenus.lean
-dcf7cc5fb848b56e8f94d7a5b11af22db56d716c766ec0b89d6664f7ca7cec2b  manuscripts/fair-draft-menus.pdf
-75a3116b5623dff617a5175916e1c5e36dd46cd7bed57cdc31ba65fc613b6ab4  manuscripts/sources/fair-draft-menus-verification.zip
+d1a507a311b06b0775e1a7e6cdca1f3c75213cdb148d981cccb3dda3c128ecb9  manuscripts/fair-draft-menus.pdf
+535d58aca9d60b22b074aa46489774260fe655e81830f765dcf43ef9c0db816d  manuscripts/sources/fair-draft-menus-verification.zip
 
 'FairDraftMenus.no_two_word_menu_K4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FairDraftMenus.three_word_menu_K4_6' depends on axioms: [propext, Classical.choice, Quot.sound]

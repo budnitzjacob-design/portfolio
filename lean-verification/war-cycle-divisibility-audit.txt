@@ -1,7 +1,7 @@
 Lean 4.36.0
-6e002b939d58bc160d2c12be3ac2a3b081cbc092c578973df69201a49647440e  manuscripts/war-cycle-divisibility.pdf
-5c81ca82a7c9dd8061e150e38329bd34159859a30fbf4e42828f64ae9a9ccc08  manuscripts/sources/war-cycle-divisibility.tex
-018c3344d9f17733d76d8e6c32f6d610dfbd6b9c2e8d988f12af0163a31002ea  manuscripts/sources/war-cycle-divisibility-verification.zip
+3af24468c979483dda54d761e99f1d293d8310861f163f3162d57993314c7b84  manuscripts/war-cycle-divisibility.pdf
+16a4d2f7cd8e04484d3fe31b14d77c4894affb30489fa562dbd43e97abf57336  manuscripts/sources/war-cycle-divisibility.tex
+cdeda590025d63ce79e76139a5623ee1e6f6bc63b0f0e8fe1d963035f83462aa  manuscripts/sources/war-cycle-divisibility-verification.zip
 WarCycleDivisibility.cycle_reachable_from_ordinary_deal {n L : Nat} {s : State} (hv : ValidDeck n s)
   (hcyc : IsCycle s L) :
   ∃ deal d,

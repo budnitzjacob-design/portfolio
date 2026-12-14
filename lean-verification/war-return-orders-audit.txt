@@ -1,7 +1,7 @@
 Lean 4.36.0
-44f2c2453af82fe9800eebe618c88a4b3f1b91cf057b29b3c469a4cdbcc3cab4  manuscripts/war-return-orders.pdf
-5fbdf2fe333cc1f64333669c1bb8f3a1c26cb637f17b2e92d0a2ce09331a78ec  manuscripts/sources/war-return-orders.tex
-3807582545b0c7ab32256d0da1771a2b8d794ade5595b42708cc5083de10674b  manuscripts/sources/war-return-orders-verification.zip
+95fc254ff95812a8c0afadd458082d96afdc98000751d21344ea74201b61b5d3  manuscripts/war-return-orders.pdf
+c9b27ec416fb55a7c5e59af79e111d752d755827555b7bed65425168553e887a  manuscripts/sources/war-return-orders.tex
+6ce8d6288a4551705a55c505f7c6583a967e4a34262b8dfdb4564da202afd69f  manuscripts/sources/war-return-orders-verification.zip
 WarCycleDivisibility.cycle_reachable_from_ordinary_deal {n L : Nat} {s : State} (hv : ValidDeck n s)
   (hcyc : IsCycle s L) :
   ∃ deal d,

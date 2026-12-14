@@ -191,7 +191,7 @@ MCSUniformFaithfulness.triangle_collision {K : Type} [MCSUniformFaithfulness.Arc
 'MCSUniformFaithfulness.triangle_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 SHA-256
-9d568e1c77d4d417f44956e9b6ad7603884a3d63c522798fb847818f4a2df7f3  manuscripts/mcs-uniform-faithfulness.pdf
-6985ff2cb0dc4d8845f8830462a12c8ea539ea22d211e9ce4b7410dfac8bc8e8  manuscripts/sources/mcs-uniform-faithfulness.tex
+f25b4776f201fc5e034a1c3e4442fa46bdc37487b4a4eaf2dbdb32e722bf406e  manuscripts/mcs-uniform-faithfulness.pdf
+891d602cb4bc4a360815532f35c0db3ca8b0d54befe90dc685067ab22b3bbc96  manuscripts/sources/mcs-uniform-faithfulness.tex
 74f26c79abf986ac322ed8137cc3e6ed5293bbde4e526f22b8aa46aaef5b72fd  lean-verification/MCSUniformFaithfulness.lean
-b72475760dbf237b7512fca5ab1304c83decbc7a17efac44610eaabc7d4f46a7  manuscripts/sources/mcs-uniform-faithfulness-verification.zip
+53ba28eab06a490729a69209c7eda8ac095b30a6e0d5b443487f89839b14821b  manuscripts/sources/mcs-uniform-faithfulness-verification.zip

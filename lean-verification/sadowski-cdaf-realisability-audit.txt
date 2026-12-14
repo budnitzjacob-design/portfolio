@@ -1,7 +1,7 @@
 Single-context realisability in argumentation frameworks
 Lean checks the context, reduction equivalence, acyclic criterion and example properties. Size, cycle count, the complexity conclusions and the translation from a context to a target are written arguments.
-6c875db89caf958e28edb43e7c96f1869f5128275305be6a74682903e3a31838  manuscripts/sadowski-cdaf-realisability.pdf
-33975adf320ebf976f88c87f4e7a05335e5ebe8574dd5ba9fbddaa0821136e70  manuscripts/sources/sadowski-cdaf-realisability-verification.zip
+3940c32bbdfe22b4d705f11c7d0295d0a96c75f5bdee6f59dfde19d0e6ca772d  manuscripts/sadowski-cdaf-realisability.pdf
+abe1a3fe114392e26828b08f601352bb64d19667650d7bc629d7df4022b3ba63  manuscripts/sources/sadowski-cdaf-realisability-verification.zip
 2fb6be4528273ef4c945abcb26bbe27870ea4f3cd19e290f821a438b60c65996  SadowskiCDAF.lean
 'SadowskiCDAF.redR_loopless' depends on axioms: [propext]
 'SadowskiCDAF.redR_G_independent' depends on axioms: [propext]

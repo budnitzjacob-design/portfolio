@@ -44,9 +44,9 @@ HeOpenProblem16.open_problem_16a_uniform_sierpinski {q : ℕ} (hq : Nat.Prime q)
     ∀ r ≥ 1, ¬Nat.Prime (2 ^ r * q + 1)
 
 6cd2abec66c3507618b9d2c5c2aa7ab66466783eca402c0c84382f88607b6bdf  HeOpenProblem16.lean
-9b1b2a7087565dd2ff1dbee0b31d8459d409e3bbe400e6e6e8d1e8fc5a0595a1  he-open-problem-16.tex
+49812f86ab4d64dd08e77189c138231095cc5f051ba0e940f5f937e12d65a288  he-open-problem-16.tex
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
 8d9987b7ce875059cb8e9e8a66bc871cb29777f2a3435c98ef7069cee49400db  lakefile.toml
 5433c5627170bc9b607b6849bcbdffa3f1ece5e27de06be5c2b4d8fd1083bb99  lake-manifest.json
-950ccedc8feecc1b16b82ba6450beaa3dcbcead12aec38b721272d5ad909d7ff  he-open-problem-16.pdf
-7eaa3ce399411a18d2b68c6fda22b9dab556e8fbce2e7886f20a52d6ad8a9eb9  he-open-problem-16-verification.zip
+2514d089ababc474ab150c411bd70e887a16330c878928b4c665a6fdf32c4f38  he-open-problem-16.pdf
+caa60c50b61c4bc8dd4f864397f54ca7780c1317585885c337d702877c082a96  he-open-problem-16-verification.zip

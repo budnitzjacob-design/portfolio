@@ -83,7 +83,7 @@
 \setlength{\abovedisplayshortskip}{\baselineskip}
 \setlength{\belowdisplayshortskip}{\baselineskip}
 \begin{abstract}
-Wang and Hunter asked whether a finite-state buffered machine can recognize doubled words while choosing its mode deterministically. We prove that no such machine over a binary alphabet recognizes even the squares with root length at least two. The argument works for any language of squares containing every power $u^{2\cdot4^r}$ with $|u|\ge2$ and $r\ge0$. Two runs on different words must reach the same state with empty buffers at the same cut. Exchanging their suffixes produces a nonsquare.
+A finite-state machine with a buffer can save a block of input and match it against what comes next. Wang and Hunter asked whether such a machine can recognize exactly the binary words $uu$ with $|u|\ge2$ if it must choose unambiguously when to use the buffer. We prove that it cannot, even if it may still choose among states. Two runs on different doubled words must reach the same state with empty buffers at the same cut. Exchanging their remaining inputs then makes the machine accept a word that is not doubled.
 \end{abstract}
 \maketitle
 \thispagestyle{fancy}

@@ -9,8 +9,8 @@ The lower bound is reproduced from the earlier FairDraftMenus source. The new up
 Extract into an empty directory with elan installed. Run lean -DwarningAsError=true TwoDrafts.lean and compare the axiom report with release.log. The final 0 records the exit status. Run python3 pair.py and compare against pair.log. The table is independent of the Lean proof. Compile with tectonic TwoDrafts.tex.
 
 d1351c3760de72fc911d644ff0b4f462d4c912d74233b44f6fc4e02fd377685b  TwoDrafts.lean
-6865205df557ee42c2e7820b839741ae7c496cea8ac580da1f8cf0ed1ea6b9c1  manuscripts/two-fair-drafts.pdf
-b3818746bd6805bf3db500eff1adaf95bbc597fc1a0cf1a4e18944acbb5e9716  manuscripts/sources/two-fair-drafts-verification.zip
+8459164715e974704b405b6010c4c1a11c2c9940678d4341a32cfbe3bd8d2f8b  manuscripts/two-fair-drafts.pdf
+16275dcb8220ae74b7e5739df2814f286ac75a2b0f537fa381c9b8c1eb37cc72  manuscripts/sources/two-fair-drafts-verification.zip
 
 'FairDraftMenus.no_two_word_menu_K4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FairDraftMenus.three_word_menu_K4_6' depends on axioms: [propext, Classical.choice, Quot.sound]

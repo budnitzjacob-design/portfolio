@@ -15,9 +15,9 @@ SHA-256
 18563515df0946fdc0bdfa0d1359d850f7b9d250fa9cf7ce253ec6242cf13c5f  check.py
 70685c17b556095b56c2689808cb1b56211148b6809fa5606c201f1cb7365579  arithmetic.json
 83db4dee69fc295076de2675d1c9e80be5084873e051edeb72a22906fda6f38a  lean-output.txt
-3642ab894f35399becae1ebbf7a963c4fbcd413b55581baff888b0d431e40883  kohen-conj13.tex
-bd6245cfc398142d48f5ad4e3c54daf080aeae1b9f73dea62908aad91fe9acc0  kohen-conj13.pdf
-5cdcdf0d5d844f346303e55743fd8a75037dc51a6366a7ebbb3f11d0627df8ce  kohen-conj13-verification.zip
+32e5eaf7668da1b15ae143845f5826eef11d12bf1ae5b4cbbaeb7565cc5d12ac  kohen-conj13.tex
+d465c8bc8cf8e5b4555599e20c3795806c716b0a88e560148091778e929b4457  kohen-conj13.pdf
+57f4c6d0db3edd19acbe23ca8eaff9db013d3bb5ceebfb31277e15d2b0944972  kohen-conj13-verification.zip
 
 Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 lake env lean -DwarningAsError=true KohenConj13.lean (exit 0)

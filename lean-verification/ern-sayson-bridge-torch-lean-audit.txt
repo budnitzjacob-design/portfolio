@@ -38,7 +38,7 @@ ErnSaysonBridgeTorch.T5_isOptimal (n : ℕ) (hn : 20 ≤ n) :
 'ErnSaysonBridgeTorch.T5_isOptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 SHA-256
-547fef0373b20e72caf9a34906e4167da86bac22fbfdd9389f587431f29338a1  bridge.tex
+6cca5490539fd519f94a7ec9c44dffd83ccd07009985fe2ba2791fd48a517985  bridge.tex
 2c692f2ec5df03108e435b6c4796aac98ccd2d88120a1f2f5d016947899a38de  ErnSaysonBridgeTorch.lean
 cbfd456e9a9727428e7a6adac64f1f1610150a9eee6bb6472c7a7b206048c8d2  Audit.lean
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
@@ -47,5 +47,5 @@ bb3190588784e31b269a5fbe18432642b207e7ec6fc42b5a2bbd6e83d87107de  lakefile.toml
 aa5bf7367a8d397586e16a5ac951984a92abd15e3192dbf3af3239f10d432093  README.txt
 7ecb26f9773426ddee0d8f307c9ba47bd6752bb8c4930a1d417d4b3310e7e52b  replay.log
 a4895fbbf017f31833d6e145c1c6101aa5658106f3518a716eecdd3bf076c820  compiler.log
-2c3463202f53f0706806b23e97d22041ce90756e7dd9f22bd654abcfebe01897  manuscripts/ern-sayson-bridge-torch.pdf
-9041c7a9ca84884bdea62461b50c0479b85fe04dc39c1ce7fe3b32179dbf0a9d  manuscripts/sources/ern-sayson-bridge-torch-verification.zip
+9accc674d5fadd6d0da62e0073fa1b38599d1b722485c1c8f24d7b122642cba0  manuscripts/ern-sayson-bridge-torch.pdf
+08c284383db1bfc7cde9cdf15b72f93dfb1eec8c451288a110e60401ed4ede26  manuscripts/sources/ern-sayson-bridge-torch-verification.zip

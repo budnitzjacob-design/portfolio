@@ -72,6 +72,6 @@ CheckersTheorems.four_leaves (R : CheckersTheorems.Sq → Prop) (a b c d : Check
       CheckersTheorems.Leaf R r ∧ CheckersTheorems.Leaf R s ∧ p ≠ q ∧ p ≠ r ∧ p ≠ s ∧ q ≠ r ∧ q ≠ s ∧ r ≠ s
 'CheckersTheorems.four_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-4b6c1b4991ff5f69806f37373aa6f80caf1e1f370dc0b81c7908a5d4f7f7abe1  manuscripts/checkers-replies.pdf
-2fd1a59dfdb901c9f4ab0f0c2233567bc81268c6bba8310b6a4c5bdb3d67dd88  manuscripts/sources/checkers-replies.tex
-195773f90c31e171c33cc0b475a68946a324637725fb063be752f75ae742dbc5  manuscripts/sources/checkers-replies-verification.zip
+27920a434cdb9c0bb3062e40e12035ff2c017fff69c9b312584381cff81f7099  manuscripts/checkers-replies.pdf
+53c70c9061dc9c6e03c3f8f7595e4cc266c0a9f4d8a8c6511a4fe1cb5cad941b  manuscripts/sources/checkers-replies.tex
+a1b1b2e3c255abadbfc4ebe082af0c3a63817f88a4d86c2ea5227ba9d878a9d5  manuscripts/sources/checkers-replies-verification.zip

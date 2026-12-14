@@ -34,7 +34,7 @@ BinaryASGASP.Mmax_optimal {n m : Nat} (d : BinaryASGASP.Profile n m) (z : Binary
 'BinaryASGASP.Mmax_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 cec1f1a739fc0b022c3dd0040c02b39b00e3830d88a9a0bd1512aa33e1dbcc2a  BinaryASGASP.lean
-5959526e419a8340d1b06adcf45b62a6d3c25d6a2f5dafce75bcac19a657d212  binary-asgasp-nom.tex
+7d5e00a39098c5290e9a273b200c9eb2ee4973520326f949697d009566d2f185  binary-asgasp-nom.tex
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
-8086c07de2f1f17e33ce2445fb30e54e883ffdce3657162feede984ea6fac175  binary-asgasp-nom.pdf
-436fdfd03c8e929ae38158a375037b094fcf416da5a10135b7ddd2340b3e0de8  binary-asgasp-nom-verification.zip
+db412516812581500400fcee3696ec25c01a89f9815f4cc35e73cc401ccf9193  binary-asgasp-nom.pdf
+2bf1599baff166e81a7dc65cf4585618b35df159c74753a984ad494f6073f105  binary-asgasp-nom-verification.zip

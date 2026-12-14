@@ -76,7 +76,7 @@
 \setlength{\abovedisplayshortskip}{\baselineskip}
 \setlength{\belowdisplayshortskip}{\baselineskip}
 \begin{abstract}
-Can every feasible system of weighted comparisons drawn from a tableau also be satisfied by ranking the constraints? It suffices to test the minimal failures of ranking. Each must admit a nonzero nonnegative integer combination of its rows that is nonpositive in every coordinate. We prove this criterion, give two inexpensive sufficient tests and construct binary examples in which arbitrarily many comparisons are needed to witness disagreement. The proofs are accompanied by a standalone Lean development.
+A grammar may choose between two candidates by adding weighted penalties or by consulting the highest-ranked constraint on which they differ. When do these methods agree on which sets of comparisons can be satisfied? We give an exact test for agreement on every subset of a finite collection. It suffices to examine minimal failures of ranking. Agreement holds precisely when, in each such failure, we can repeat some comparisons to make the total penalty count for the winners at least that for the losers on every constraint, using at least one comparison. We also show that detecting disagreement can require arbitrarily many comparisons.
 \end{abstract}
 \maketitle
 \thispagestyle{fancy}

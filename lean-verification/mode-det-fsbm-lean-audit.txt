@@ -31,7 +31,7 @@ ModeDetFSBM.mode_det_strictly_weaker_than_FSBM :
         ModeDetFSBM.ModeDeterministic M → ¬∀ (w : List Bool), ModeDetFSBM.Accepts M w ↔ L w
 
 9f2aacf11a4c62c46d07fe5cceabefcf6eb551a286a9c70b85b8f589185dd113  ModeDetFSBM.lean
-db5cd1808854aeffef7fb918fd71eb475f28a25112038c565da8f55eabab03af  mode-det-fsbm.tex
+24b3067ef9f75000cd88517763f96c72ab2a5c61066605bcbd60c514b22f7209  mode-det-fsbm.tex
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
-25886d9d4fe122749e8ca2143366f70ddd648a47dfb08a24308f58db8a46d087  mode-det-fsbm.pdf
-1752e93712c98b89b2245187c8ce4dfe4ba07b6b384594ea73c6711992078334  mode-det-fsbm-verification.zip
+f27434ac18b29ac3a06eb8079521e932e8b3ac0305adb2f611249f5328cef5a6  mode-det-fsbm.pdf
+f83a3ed0747eb9af063c0a5165c3fdc471582120c7639e544d6db34b0a7221a5  mode-det-fsbm-verification.zip

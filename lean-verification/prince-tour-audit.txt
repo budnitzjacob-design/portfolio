@@ -1,7 +1,7 @@
 Lean 4.36.0
-603bdcdd29ff20ba01f366e67dc51e70aa4020217b536a094b1937e6972b794d  manuscripts/prince-tour.pdf
-eee13bf4a75f3481a890fe612e04c9130b913f171d1eed3d692526f66d25802f  manuscripts/sources/prince-tour.tex
-52401daea20048eac52d3fc4afda26086ce6a91ae4fca71fb46b2d80875d2e80  manuscripts/sources/prince-tour-verification.zip
+4f294f7f939ce2bb3f30f5aac09cf4d983c872dc80f15bc636a11f44e53501a2  manuscripts/prince-tour.pdf
+beaca09d9bd4b519bd9a0ae9db7e38e875e918e7badbd3f153d5db981dce8e5d  manuscripts/sources/prince-tour.tex
+e190b479852fdbe90ee1b00984d1c4e6c018837e5fe7dd6e4a1b94404a5f2842  manuscripts/sources/prince-tour-verification.zip
 PrinceTour.prince_tour_necessity (n k : Nat) (hn : 1 ≤ n) (h : ∃ L, PrinceTour.IsClosedTour (2 * n) k L) :
   k % 2 = 1 ∧ 1 ≤ k ∧ k ≤ 2 * n - 1
 PrinceTour.splice_two_cycles {α : Type} {R : α → α → Prop} (hSym : ∀ (a b : α), R a b → R b a) {H C : List α}

@@ -20,6 +20,6 @@ Capped.security {n : ℕ} {b t a : ℝ} (v u x y p q : Fin n → ℝ) (e : ℝ) 
 Capped.cap_gain {b t v : ℝ} (h : t * b < v) : t * b < t * b + (v - t * b) / 2
 'Capped.cap_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-d02f102eb1e4ab3b3049f5ca83d410dd7c80dbc86a14a8402ea1e729033017ef  manuscripts/capped-blotto.pdf
-c8db6ff527d1ee5aa7ec99cc79c856af9dbd45a1b530b450ae83aa0db557f82b  manuscripts/sources/capped-blotto.tex
-3da0495fc9e38cd6ebcd810e29ddabdc7f81cf7f67bf4a8aa500cb3ba7fbd423  manuscripts/sources/capped-blotto-verification.zip
+18060c2da5e91a13da4a8d7f77f3f8e465ed9c89dd277f421c225d7004192a30  manuscripts/capped-blotto.pdf
+559333d41ca194945c468e23c7ef530ae6e8268bc94af7763553d4c353bd243a  manuscripts/sources/capped-blotto.tex
+5098da5431a1a98b354cfa01f4775886874ee37a7873a32fea273d4735540225  manuscripts/sources/capped-blotto-verification.zip

@@ -10,6 +10,6 @@ PeaceableQueens.odd_torus_density {n : Nat} (hodd : n % 2 = 1) (cfg : PeaceableQ
   60 * min cfg.numWhite cfg.numBlack ≤ 7 * (n * n)
 'PeaceableQueens.odd_torus_density' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-30ba4b983d5032c8f19dec63f8aa10850cbb3eb195b35ff1c93cfd7d6ee42622  manuscripts/odd-torus.pdf
-130b8a81923a2cebe1e285c4f65a40a4fcc56519e27afeb86c28be3fefe4b526  manuscripts/sources/odd-torus.tex
-c725b30db63224f8b88799bf2d5bf0b0203c3f049e8519aebddf0e62a82dbfa8  manuscripts/sources/odd-torus-verification.zip
+82a745d3ec56f809e71bdd9f6dca4b783cf4156d7109bffc1d0d48ed07aaed39  manuscripts/odd-torus.pdf
+8062b49848e7cef09e7575fa46376e5b9435be9cc972eb8f19f68e131dcd7cbe  manuscripts/sources/odd-torus.tex
+9d5257e4b50fefc9e857f594c3bff44232161da928669289b1b1eb7b63056146  manuscripts/sources/odd-torus-verification.zip

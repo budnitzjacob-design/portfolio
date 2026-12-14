@@ -86,7 +86,7 @@
 \setlength{\abovedisplayshortskip}{\baselineskip}
 \setlength{\belowdisplayshortskip}{\baselineskip}
 \begin{abstract}
-Can a classifier detect a single exceptional token in an arbitrarily long constant tail? We give a language recognized by one averaging hard-attention head that defeats both threshold conventions for fixed-depth, single-head kernel attention without position signals or boundary markers. The proof needs no uniform classification margin. A single start token suffices for uniform attention. We also give a quadratic promise problem for prefix counting and a separate communication bound for two types of brackets.
+Consider words over $a,b,c$. Accept a word ending in $b$ if it contains no $a$, and one ending in $c$ if it contains an $a$. Reject all other words. One attention head that averages over the highest-scoring positions recognizes this language. We prove that no fixed-depth network in the single-head softmax model studied here can do so without position information or boundary markers. The separation holds for both strict and non-strict decision thresholds. Adding a single start symbol makes even uniform attention sufficient.
 \end{abstract}
 \maketitle
 \thispagestyle{fancy}

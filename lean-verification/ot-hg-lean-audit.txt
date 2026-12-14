@@ -12,9 +12,9 @@ In AxiomCheck.lean the declarations in print order correspond to
 * Theorem 6, items 15–16
 
 Lean uses integer rows, strict rankings and positive natural weights. Repetitions are allowed in the membership version. Minimality uses single deletions in an actual sublist. The threshold conclusion in item 16 covers single omissions. Positivity gives all smaller subsets in prose. Real approximation, margin arithmetic, the counting bound, the illustrated deletions and literature comparisons are written arguments.
-bc2ea98b8cb552011c6e72b03a4efa451abdab9b26ea2be385a5e433f5704912  paper/ot-hg.pdf
-fe9ab5ab45e04bdc02195b25b9cfff3910a2fb62d1261d2b08cdffdadb7697c4  paper/ot-hg.tex
-b13a8a47c4fffde083f2c4fa4e8bd90421848ffd7069394b2950e0494dba061c  ot-hg-verification.zip
+8bab900f54a088947308f7521008d33d4f62bb3f1337df44a30778b8bf354e59  paper/ot-hg.pdf
+9ef55658c9487b00d0e48801b95ed4c6d30c2bc1932ca5a26a3063dbbcf804e9  paper/ot-hg.tex
+dc46a4e9e6c8eaf7f1202a66aadf7f63d32bf727b32e462bb502ac6e4a9c7532  ot-hg-verification.zip
 fb8b0d0dd52a52c880c18d1cfdaa77cd9fe45dc686cf2ae39bee655516768122  OTvsHGCollapse.lean
 7fdef159dca7619b8750e74da9b08fc81cf57bbccb0b116a1be265410a0f1a51  OTvsHGCollapse/AxiomCheck.lean
 2fbc42a19bad62e5905b5bd0458f7ba42cddd3f7c85fc9cab3bc7b0c184f65dc  OTvsHGCollapse/CollapseAndGang.lean

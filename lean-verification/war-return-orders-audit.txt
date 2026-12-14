@@ -1,0 +1,135 @@
+Lean 4.36.0
+44f2c2453af82fe9800eebe618c88a4b3f1b91cf057b29b3c469a4cdbcc3cab4  manuscripts/war-return-orders.pdf
+5fbdf2fe333cc1f64333669c1bb8f3a1c26cb637f17b2e92d0a2ce09331a78ec  manuscripts/sources/war-return-orders.tex
+3807582545b0c7ab32256d0da1771a2b8d794ade5595b42708cc5083de10674b  manuscripts/sources/war-return-orders-verification.zip
+WarCycleDivisibility.cycle_reachable_from_ordinary_deal {n L : Nat} {s : State} (hv : ValidDeck n s)
+  (hcyc : IsCycle s L) :
+  ∃ deal d,
+    IsOrdinaryDeal n deal ∧ (iterStep d deal = s ∨ iterStep d deal = swapPlayers s) ∧ IsCycle (iterStep d deal) L
+WarCycleDivisibility.odd_cycle_strict_alternation {n L : Nat} {s : State} (hodd : n % 2 = 1) (hv : ValidDeck n s)
+  (hcyc : IsCycle s L) (t : Nat) : winnerAt s (t + 1) = !winnerAt s t
+WarCycleDivisibility.odd_cycle_ge_five {n L : Nat} {s : State} (hodd : n % 2 = 1) (hv : ValidDeck n s)
+  (hcyc : IsCycle s L) : n ≥ 5
+WarCycleDivisibility.odd_cycle_divisible_full {n L : Nat} {s : State} (hodd : n % 2 = 1) (hv : ValidDeck n s)
+  (hcyc : IsCycle s L) :
+  n + 1 ∣ L ∧
+    ∃ s0 a b,
+      (s0 = s ∨ s0 = step s) ∧
+        s0.fst.length = 2 * a ∧
+          s0.snd.length = 2 * b + 1 ∧ a ≥ 1 ∧ b ≥ 1 ∧ 2 * a + 2 * b + 1 = n ∧ 2 * a ∣ L ∧ 2 * b ∣ L
+WarCycleDivisibility.odd_cycle_divisible {n L : Nat} {s : State} (hodd : n % 2 = 1) (hv : ValidDeck n s)
+  (hcyc : IsCycle s L) : n + 1 ∣ L
+WarCycleDivisibility.even_cycle_card1_next_odd {n L : Nat} {s : State} (heven : n % 2 = 0) (hv : ValidDeck n s)
+  (hcyc : IsCycle s L) (hs0 : s.fst.length % 2 = 0) (t : Nat) {p : Bool} (h1 : CardAt 1 (iterStep t s) p 0) :
+  ∃ Δ, Δ > 0 ∧ (t + Δ) % 2 = 1 ∧ CardAt 1 (iterStep (t + Δ) s) (!p) 0
+WarCycleDivisibility.even_constant_odd_pile_divisible {n L c : Nat} {s : State} (hn : n ≥ 2) (heven : n % 2 = 0)
+  (hv : ValidDeck n s) (hcyc : IsCycle s L) (hs0 : s.fst.length % 2 = 0)
+  (hconst : ∀ (t : Nat), t % 2 = 1 → (iterStep t s).fst.length = c) : n + 2 ∣ L
+WarCycleDivisibility.nonspivey_family_exists {r q : Nat} (hr1 : r ≥ 1) (hq2 : q ≥ 2) :
+  ∃ s L, ValidDeck (famN r q) s ∧ IsCycle s L ∧ ¬IsSpiveyWinnerSeq s ∧ famN r q + 2 ∣ L
+WarCycleDivisibility.nonspivey_family_from_ordinary_deal {r q : Nat} (hr1 : r ≥ 1) (hq2 : q ≥ 2) :
+  ∃ deal t0 L,
+    IsOrdinaryDeal (famN r q) deal ∧
+      IsCycle (iterStep t0 deal) L ∧ ¬IsSpiveyWinnerSeq (iterStep t0 deal) ∧ famN r q + 2 ∣ L
+WarCycleDivisibility.okwor_conjecture2_disproved_infinitely_often (k : Nat) (hk : k ≥ 1) :
+  have m := 12 * k + 5;
+  have n := m * 2;
+  m % 4 = 1 ∧
+    ∃ deal t0 L,
+      IsOrdinaryDeal n deal ∧ IsCycle (iterStep t0 deal) L ∧ ¬IsSpiveyWinnerSeq (iterStep t0 deal) ∧ n + 2 ∣ L
+WarCycleDivisibility.counterexample_n34_concrete :
+  IsOrdinaryDeal 34 deal34 ∧
+    iterStep 5 deal34 = cyc34 ∧ ∃ L, L > 0 ∧ IsCycle cyc34 L ∧ ¬IsSpiveyWinnerSeq cyc34 ∧ 36 ∣ L
+WarCycleDivisibility.cycleLF_reachable_from_ordinary_deal {n L : Nat} {s : State} (hv : ValidDeck n s)
+  (hcyc : IsCycleLF s L) :
+  ∃ deal t0,
+    IsOrdinaryDeal n deal ∧
+      (iterStepLF t0 deal = s ∨ iterStepLF t0 deal = swapPlayers s) ∧ IsCycleLF (iterStepLF t0 deal) L
+WarCycleDivisibility.loserFirst_odd_pile_always_wins {n L : Nat} {s : State} (hodd : n % 2 = 1) (hv : ValidDeck n s)
+  (hcyc : IsCycleLF s L) (t : Nat) : winnerAtLF s t = decide ((iterStepLF t s).fst.length % 2 = 1)
+WarCycleDivisibility.loserFirst_odd_cycle_divisible {n L : Nat} {s : State} (hn3 : n ≥ 3) (hodd : n % 2 = 1)
+  (hv : ValidDeck n s) (hcyc : IsCycleLF s L) : (∀ (t : Nat), winnerAtLF s (t + 1) = !winnerAtLF s t) ∧ n - 1 ∣ L
+WarCycleDivisibility.loserFirst_even_cardN_clock {n L c : Nat} {s : State} (_hn4 : n ≥ 4) (heven : n % 2 = 0)
+  (hc_odd : c % 2 = 1) (hc_lt : c < n) (hv : ValidDeck n s) (hcyc : IsCycleLF s L)
+  (hconst_odd : ∀ (t : Nat), t % 2 = 1 → (iterStepLF t s).fst.length = c) (hn_in_p2 : n ∈ s.snd) : n - c + 1 ∣ L
+WarCycleDivisibility.loserFirst_nonspivey_family_exists {r q : Nat} (hr : r ≥ 1) (hq : q ≥ 1) :
+  ∃ s L, ValidDeck (lfN r q) s ∧ IsCycleLF s L ∧ ¬IsSpiveyWinnerSeqLF s ∧ lfN r q - 2 ∣ L
+WarCycleDivisibility.loserFirst_nonspivey_family_from_ordinary_deal {r q : Nat} (hr : r ≥ 1) (hq : q ≥ 1) :
+  ∃ deal t0 L,
+    IsOrdinaryDeal (lfN r q) deal ∧
+      IsCycleLF (iterStepLF t0 deal) L ∧ ¬IsSpiveyWinnerSeqLF (iterStepLF t0 deal) ∧ lfN r q - 2 ∣ L
+WarCycleDivisibility.loserFirst_n10_concrete :
+  IsOrdinaryDeal 10 lfDeal10 ∧
+    IsCycleLF (iterStepLF 3 lfDeal10) 48 ∧
+      (∀ (t : Nat), 0 < t → t < 48 → iterStepLF t (iterStepLF 3 lfDeal10) ≠ iterStepLF 3 lfDeal10) ∧
+        ¬IsSpiveyWinnerSeqLF (iterStepLF 3 lfDeal10) ∧ 10 - 2 ∣ 48
+WarCycleDivisibility.vscaled_nonspivey_family_exists {v r q : Nat} (hv : v ≥ 1) (hr : r ≥ 1) (hq : q ≥ 2) :
+  ∃ s L, ValidDeck (vN v r q) s ∧ IsCycle s L ∧ ¬IsSpiveyWinnerSeq s ∧ vN v r q + 2 ^ v ∣ L
+WarCycleDivisibility.vscaled_nonspivey_from_ordinary_deal {v r q : Nat} (hv : v ≥ 1) (hr : r ≥ 1) (hq : q ≥ 2) :
+  ∃ deal t0 L,
+    IsOrdinaryDeal (vN v r q) deal ∧
+      IsCycle (iterStep t0 deal) L ∧ ¬IsSpiveyWinnerSeq (iterStep t0 deal) ∧ vN v r q + 2 ^ v ∣ L
+WarCycleDivisibility.okwor_conjecture2_disproved_all_valuations (v j : Nat) (hv : v ≥ 1) (hj : j ≥ 1) :
+  have m := 12 * j + 5;
+  have n := m * 2 ^ v;
+  m % 4 = 1 ∧
+    ∃ deal t0 L,
+      IsOrdinaryDeal n deal ∧ IsCycle (iterStep t0 deal) L ∧ ¬IsSpiveyWinnerSeq (iterStep t0 deal) ∧ n + 2 ^ v ∣ L
+WarCycleDivisibility.fixedOrder_odd_no_alternating_cycle {n : Nat} {s : State} {L : Nat} (hodd : n % 2 = 1)
+  (hv : ValidDeck n s) (hcyc : IsCycleFO s L) (halt : ∀ (t : Nat), winnerAtFO s (t + 1) = !winnerAtFO s t) : False
+WarCycleDivisibility.fixedOrder_even_exact_period_family (m : Nat) (hm : m ≥ 2) :
+  ValidDeck (2 * m) (dealFO m) ∧
+    (dealFO m).fst.length = m ∧
+      (dealFO m).snd.length = m ∧
+        iterStepFO (m - 2) (dealFO m) = cycFO m ∧
+          IsCycleFO (cycFO m) (2 * m * (m - 1)) ∧
+            ∀ (t : Nat), 0 < t → t < 2 * m * (m - 1) → iterStepFO t (cycFO m) ≠ cycFO m
+WarCycleDivisibility.every_player_wins_in_cycle {k : Nat} (hk : k > 0) (R : ReturnRule k) {s : KState k} {L : Nat}
+  (hcyc : IsKCycle hk R s L) (i : Fin k) : ∃ t, t < L ∧ findWinner hk (iterStepK hk R t s) = i
+WarCycleDivisibility.kplayer_universal_triangular_lower_bound {k : Nat} (hk : k > 0) (R : ReturnRule k) {s : KState k}
+  {L : Nat} (hcyc : IsKCycle hk R s L) : 2 * totalCards s ≥ k * (k + 1) ∧ L ≥ k
+WarCycleDivisibility.kplayer_triangular_equality_singleton_wins {k : Nat} (hk : k > 0) (R : ReturnRule k) {s : KState k}
+  {L : Nat} (hcyc : IsKCycle hk R s L) (heq : 2 * totalCards s = k * (k + 1)) : (s (findWinner hk s)).length = 1
+WarCycleDivisibility.kplayer_loserFirst_sharp_period_k (k : Nat) (hk : k ≥ 2) :
+  have hk0 := ⋯;
+  have R := cyclicLoserFirstRule k hk0;
+  2 * totalCards (sharpState k) = k * (k + 1) ∧
+    ValidKDeck (k * (k + 1) / 2) (sharpState k) ∧
+      IsKCycle hk0 R (sharpState k) k ∧ ∀ (t : Nat), 0 < t → t < k → iterStepK hk0 R t (sharpState k) ≠ sharpState k
+'WarCycleDivisibility.cycle_reachable_from_ordinary_deal' depends on axioms: [propext, Quot.sound]
+'WarCycleDivisibility.odd_cycle_strict_alternation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarCycleDivisibility.odd_cycle_ge_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarCycleDivisibility.odd_cycle_divisible_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarCycleDivisibility.odd_cycle_divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarCycleDivisibility.even_cycle_card1_next_odd' depends on axioms: [propext, Quot.sound]
+'WarCycleDivisibility.even_constant_odd_pile_divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarCycleDivisibility.nonspivey_family_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarCycleDivisibility.nonspivey_family_from_ordinary_deal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarCycleDivisibility.okwor_conjecture2_disproved_infinitely_often' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WarCycleDivisibility.counterexample_n34_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarCycleDivisibility.cycleLF_reachable_from_ordinary_deal' depends on axioms: [propext, Quot.sound]
+'WarCycleDivisibility.loserFirst_odd_pile_always_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarCycleDivisibility.loserFirst_odd_cycle_divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarCycleDivisibility.loserFirst_even_cardN_clock' depends on axioms: [propext, Quot.sound]
+'WarCycleDivisibility.loserFirst_nonspivey_family_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarCycleDivisibility.loserFirst_nonspivey_family_from_ordinary_deal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WarCycleDivisibility.loserFirst_n10_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarCycleDivisibility.vscaled_nonspivey_family_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarCycleDivisibility.vscaled_nonspivey_from_ordinary_deal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarCycleDivisibility.okwor_conjecture2_disproved_all_valuations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WarCycleDivisibility.fixedOrder_odd_no_alternating_cycle' depends on axioms: [propext, Quot.sound]
+'WarCycleDivisibility.fixedOrder_even_exact_period_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarCycleDivisibility.every_player_wins_in_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarCycleDivisibility.kplayer_universal_triangular_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WarCycleDivisibility.kplayer_triangular_equality_singleton_wins' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WarCycleDivisibility.kplayer_loserFirst_sharp_period_k' depends on axioms: [propext, Classical.choice, Quot.sound]

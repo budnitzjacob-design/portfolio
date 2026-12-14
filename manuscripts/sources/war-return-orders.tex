@@ -1,0 +1,196 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+
+\title[Return orders and cycles in War]{\LARGE\bfseries Return orders and cycles in War}
+\author{Jacob Budnitz}
+\date{December 13, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+The order in which a winner collects the cards changes which cycles can occur in War. We construct unequal winning runs under two collection rules. For winner-first play the odd part of the deck size can be $12j+5$ at every positive 2-adic valuation. A fixed order by seat excludes alternating cycles on odd decks and gives them on every even deck of at least four cards. With $k$ players a cyclic order realizes the triangular survival bound in exactly $k$ turns.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace*{-31pt}
+
+\section{Rules and prior work}
+Two queues contain the distinct cards $1,\ldots,n$, front first. Both players remove their front card. The higher card wins and its owner appends both cards. An ordinary deal gives the first player $\lceil n/2\rceil$ cards and the second the rest. On a cycle both queues stay nonempty and the ordered state returns after $L>0$ turns. We call the smallest such $L$ the period. Indices and turns start at zero.
+
+Okwor's winner-first conjecture \cite[Conjecture 6.14]{O} was refuted at 34 cards \cite{P}. The progression at valuation one appears in \cite{B}. Okwor's Theorem 6.3 already covers odd parts congruent to three modulo four by repeated doubling. Our first construction gives a progression congruent to one at every positive valuation. For loser-first play, A400868 \cite{L} counts endless deals. The 128-card refutation \cite{R} concerns powers of two. Our results concern the internal structure of cycles.
+
+For either rule any cycle state can be reached from an ordinary deal up to exchanging players. Indeed, after a multiple of $L$ exceeding $n$, each queue is a suffix of collected pairs. Put the shorter queue first and let $d$ be its deficit from $\lceil n/2\rceil$. The second queue has $\lfloor n/2\rfloor+d\ge2d$ cards. Undo $d$ wins by the second player, peeling off a final pair each time and prepending its larger card to the second queue and its smaller to the first. Each pair has the required order, so forward play recovers the state. This extends the winner-first argument of \cite{B}.
+
+\section{Two families with unequal runs}
+Write $1,2$ for the winners and concatenate their symbols. A run is a maximal string of identical symbols, read cyclically. In both constructions below assign distinct cards in increasing order of the indicated ranks, breaking ties arbitrarily. Every comparison is strict in rank. One block restores the rank lists, hence acts by a fixed permutation of their slots. A positive power restores all labels. We specify a return time, without asserting minimality.
+
+\begin{theorem}
+For winner-first play take $v,r\ge1$, $q\ge2$, $k=2^v$ and $P=2k(r+1)$. At $n=qP-k$ an ordinary deal reaches a cycle with unequal runs and a return time divisible by $n+k$. In particular $r=2$, $q=2j+1$ gives $n=2^v(12j+5)$ for every $j\ge1$.
+\end{theorem}
+
+\begin{proof}
+Put $h(i)=v-\operatorname{popcount}(i\bmod k)$, subtracting the number of binary ones. Use $q-1$ copies of the following length-$P$ list for the first queue:
+\[
+ A_i=2r+1-\lfloor i/k\rfloor+h(i),\qquad 0\le i<P.
+\]
+The second list has length $P-k$. For $0\le i<k$ and $0\le u<kr$ set
+\[
+ B_i=2r+h(i),\quad B_{k+2u}=2r+1+h(u),\quad
+ B_{k+2u+1}=2r-2-2\lfloor u/k\rfloor+h(u).
+\]
+The first $k$ wins append pairs $(A_i,B_i)$. During the middle $2kr$ turns player two wins the even offsets and player one the odd offsets. To check this, write $u=ak+b$, $0\le b<k$, and $e=\lfloor 2b/k\rfloor$. Then
+\[
+ h(2u)=h(u)+e,\qquad h(2u+1)=h(u)+e-1.
+\]
+Thus the opposing first ranks are $2r-2a+h(u)$ and $2r-2a+h(u)-1$. The final $k$ turns pit $h(i)$ against the first $k$ entries collected by player two. At $i=2b,2b+1$ these entries are $2r+1+h(b),2r+h(b)$ for $b<k/2$, so player two wins.
+
+For clarity, the appended first list consists of pairs with first entries
+\[
+ 2r+1+h(i)\ (i<k),\qquad 2r-2a-1+h(u)\ (u<kr)
+\]
+and second entries one smaller. These are exactly $(A_{2s},A_{2s+1})$ in order by the same binary identities. The second queue retains the middle winning pairs with $k/2\le u<kr$, followed by the final pairs. Equivalently it is obtained from the middle list of pairs
+$(2r+1+h(u),2r-2a+h(u))$
+by removing its first $k$ entries and interleaving those removed entries with $h(i)$ at the end. For $u=k/2+b<k$ use $h(u)=h(b)-1$ to recover the first $k$ entries of $B$. The pairs for $u\ge k$ give its middle formula with index $u-k$. The final pairs give that formula at indices $(r-1)k+i$, since the removed entries are $2r+1+h(i)$. The block is $1^k(21)^{kr}2^k$. Taking $q$ times the permutation order in blocks suffices. Apply reachability above.
+\end{proof}
+
+\begin{theorem}
+For loser-first play let $r,q\ge1$, $P=4(r+1)$ and $n=qP+2$. An ordinary deal reaches a cycle with unequal runs and a return time divisible by $n-2$.
+\end{theorem}
+
+\begin{proof}
+Put $H=2r+1$. Start with $[H,H+1]$ against $q$ copies of $B_j=\lfloor(j+1)/2\rfloor$, $0\le j<P$. Two wins leave $[0,H,1,H+1]$. After $u$ further pairs of turns the first list is
+\[
+ [u,X,u+1,Y],\qquad (X,Y)=
+ \begin{cases}(H,H+1)&u\text{ even},\\(H+1,H)&u\text{ odd}.\end{cases}
+\]
+Indeed for $0\le u<2r$ the opponents are $u+1,u+2$. Player two collects $[u,u+1]$ and player one collects $[u+2,X]$. The last two losses leave $[H,H+1]$ and append $[2r,H,H,H+1]$ to the second list, completing one copy of $B$. The block is $11(21)^{2r}22$. Again take $q$ times the permutation order and reverse to an ordinary deal.
+\end{proof}
+
+The slot permutations explain the factor $q$ more precisely. In loser-first play the last slot of each copy of $B$ moves to the preceding copy, with the first wrapping to the last. In winner-first play the last slot of the first $A$ moves to the end of $B$ on the final loss. The end of $B$ moves to the end of the last $A$ on the final middle turn. The other copies shift forward. Thus a return at a block boundary requires a multiple of $q$ blocks.
+
+For example, in loser-first play $[2,4,8,7,9]$ against $[5,6,10,1,3]$ reaches $[7,9]$ against $[1,3,2,5,4,6,8,10]$ after three turns. Lean checks return after 48 further turns and excludes every earlier positive return to this state.
+
+\section{Two clocks for loser-first play}
+\begin{theorem}
+For odd $n\ge3$ the odd-length queue wins on every turn of a cycle. Winners alternate and $n-1\mid L$. For even $n\ge4$, suppose the first queue has the same odd length $c$ at every odd turn and card $n$ starts in the second queue. Then $n-c+1\mid L$.
+\end{theorem}
+
+\begin{proof}
+For odd $n$, sum the cards whose index has the same parity as their queue length. The surviving cards retain membership. The removed contribution is the front of the even queue and the new contribution is the losing card. A strict decrease is impossible on a cycle. Thus the odd queue wins, and lengths change parity.
+
+Let the winning queue have length $a$ and the other length $b$. The loser comes to the front in the winning queue after $a$ turns. Since $a$ is odd it loses again, now to the queue of length $b-1$. It returns to its original front after $a+b-1$ turns with no earlier visit there. The same lengths recur, proving divisibility.
+
+For even $n$ the maximum stays in the second queue. When it plays at an odd turn its next appearance is $n-c+1$ turns later, again odd. If its first play is even, the second queue then has even length, so the next play is odd. The state repeats after $L$ turns, so that odd play recurs after an integral number of these gaps.
+\end{proof}
+
+\section{Fixed order by seat}
+\begin{theorem}
+Always append the first player's card before the second player's card. Odd decks admit no strictly alternating cycle. Every $n=2m$ with $m\ge2$ has an ordinary deal reaching an alternating cycle of period $2m(m-1)$.
+\end{theorem}
+
+\begin{proof}
+Start with a win by player one. Let the lengths be $a,b$ and the first two cards $x,u$ and $y,v$, respectively. Here $b\ge2$ and when $a=1$ take $u=x$. We have $x>y$ and $v>u$. In two turns the queues drop their first two entries and append $[x,y]$ and $[u,v]$, interpreting the first operation as leaving $[y]$ if $a=1$.
+
+For odd $a$ and even $b$, sum even positions of the first queue and odd positions of the second. Untouched indices shift by two. The change is $y-x<0$. For even $a$ and odd $b$, sum odd positions of the first and even positions of the second. The change is $v-u>0$. Either contradicts return, which must take an even number of turns.
+
+For even $n$ start with
+\[
+ [3,\ldots,m,2m,1],\qquad [m+2,\ldots,2m-1,2,m+1],
+\]
+where descending ranges are empty. After $m-2$ wins by player two the queues are $[2m,1]$ and the pairs $[i+2,m+1+i]$ for $0\le i<m-1$. Each two turns the maximum wins and the next high card in the second queue wins. The low list (the companion of $2m$ followed by the first entries of the pairs) rotates left once, as does the list of second entries. Their lengths $m,m-1$ are coprime and all labels distinct. Odd returns change lengths, giving the stated period.
+\end{proof}
+
+\section{A cyclic order for several players}
+\begin{theorem}
+Let $k\ge2$ seats play one card each, highest winning all $k$ in a prescribed order. On any all-active cycle $L\ge k$ and $n\ge k(k+1)/2$. At equality in deck size the unique singleton wins each turn. Collecting clockwise from the winner's successor through the winner attains equality with period $k$.
+\end{theorem}
+
+\begin{proof}
+Every seat must win to restore its length. The first winning times are distinct nonnegative integers and each seat needs at least its first winning time plus one cards. Summing gives Hughes's survival bound \cite[Proposition 10 and Corollary 11]{H}. Equality forces times $0,\ldots,k-1$ and exactly these lengths plus one. Restart at any turn.
+
+Number seats from zero. Give seat $i$ a row of $i$ low cards followed by a high card. Use all distinct cards with every high card above every low card. In turns $t=0,\ldots,k-1$ seat $t$ shows its high card. The later seats show original low cards. Each earlier seat $i<t$ shows the card it took from seat $t$ on turn $i$, since this is entry $t-i-1$ of its collection. Thus seat $t$ wins. Its new row begins with $k-1-t$ cards from later seats, followed by its own original low cards in order and then its high card. The remaining turns remove exactly that prefix. This proves return and the lower bound proves minimality.
+\end{proof}
+
+Hughes also attains the triangular bound with increasing putback in the discussion following Corollary 11. The seat rule here specifies a different order and restores the individual labels in one round of wins. We make no claim of priority for the bound or general attainability.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz supplied the four drafts and Lean development and directed review, revision and publication. The drafts credit AI assistance with exploration, proofs, formalization and writing. Codex combined the papers, revised the arguments, checked earlier work and replayed Lean. The supplement maps declarations to statements and identifies the written steps.
+
+\begin{thebibliography}{9}
+\bibitem{B} J. Budnitz, \emph{Unequal winning runs in War}, \url{https://jacobbudnitz.com/mathematics/war-cycle-divisibility}.
+\bibitem{H} T. B. Hughes, \emph{The smallest War cycle keeping $k$ players active has $k(3k-1)/2$ cards}, v3, \url{https://zenodo.org/records/24721387}.
+\bibitem{O} D. Okwor, \emph{Endless games of War}, v4, \url{https://zenodo.org/records/23397151}.
+\bibitem{L} D. Okwor, \emph{Losing-card-first deals}, \url{https://oeis.org/A400868}.
+\bibitem{P} pblivin0x, 34-card example, \url{https://github.com/lefttosolve2/open-math-agents/pull/16063}. Lean refutation in pull request 62322.
+\bibitem{R} Left to Solve, 128-card example, \url{https://github.com/lefttosolve2/open-math-agents/pull/54907}.
+\end{thebibliography}
+\end{document}

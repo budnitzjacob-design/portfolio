@@ -46,9 +46,9 @@
 
     <div class="explorer-chrome">
       <div class="xp-toolbar" role="toolbar" aria-label="Explorer toolbar">
-        <a class="xp-tool-btn" href="/mathematics/" title="Return to full 198-entry Proof Archive">
+        <a class="xp-tool-btn" href="/mathematics/" title="Return to full 246-entry Proof Archive">
           <span aria-hidden="true" class="pixel folder-icon"></span>
-          <span>All 198 Proofs</span>
+          <span>All 246 Proofs</span>
         </a>
         <span aria-hidden="true" class="toolbar-sep"></span>
         <button aria-pressed="false" class="xp-tool-btn" data-view="tiles" type="button">Tiles</button>
@@ -146,7 +146,7 @@
           <div class="xp-task-body">
             <a class="xp-task-item" href="/mathematics/">
               <span aria-hidden="true" class="pixel folder-icon"></span>
-              <span>Proof Archive (198)</span>
+              <span>Proof Archive (246)</span>
             </a>
             <a class="xp-task-item" href="/mathematics/daily-progress/">
               <span aria-hidden="true" class="pixel folder-icon"></span>
@@ -180,7 +180,7 @@
     </div>
 
     <footer>
-      <span id="file-status" role="status">58 objects (from 198 in archive)</span>
+      <span id="file-status" role="status">50 objects (from 246 in archive)</span>
       <a aria-current="page" href="/mathematics/selected/">Selected Results</a>
       <a href="/mathematics/daily-progress/">Daily Progress</a>
       <a href="/mathematics">Proof Archive</a>
@@ -223,7 +223,7 @@
     }
   ];
 
-  const RESULTS = [
+  const CANDIDATES = [
     /* ---------- STRUCTURAL & GENERAL THEOREMS ---------- */
     {
       "slug": "erdos-778-ii",
@@ -329,7 +329,7 @@
       title: "Minimum percolating sets in strong products of graphs",
       subfield: "Bootstrap percolation",
       category: "structural",
-      flagship: true,
+      flagship: false,
       priority: true,
       novel: true,
       lean: true,
@@ -341,7 +341,7 @@
       title: "Local inequalities for colored partitions into powers of two",
       subfield: "Number theory",
       category: "structural",
-      flagship: true,
+      flagship: false,
       priority: true,
       novel: true,
       lean: true,
@@ -353,7 +353,7 @@
       title: "Who wins Litt’s game at a fixed horizon?",
       subfield: "Litt’s game",
       category: "structural",
-      flagship: true,
+      flagship: false,
       priority: true,
       novel: true,
       lean: true,
@@ -414,39 +414,6 @@
       lean: false,
       summary: "Explains Chapoton’s nonnegativity prediction for the Γ-triangle of a preorder by showing each entry counts matched pairs of sets separated by matroid activities."
     },
-    {
-      slug: "epenthesis-trigger-borders",
-      title: "Word borders classify one-sided epenthesis",
-      subfield: "Computational phonology",
-      category: "structural",
-      flagship: false,
-      priority: false,
-      novel: true,
-      lean: true,
-      summary: "Gives a complete border-theoretic classification of one-sided epenthesis for arbitrary trigger words omitting the inserted letter: a fixed reading window recognizes all possible outputs if and only if the trigger is borderless."
-    },
-    {
-      slug: "tier-independence",
-      title: "Tier-element independence implies constraint uniqueness for strings",
-      subfield: "Formal language theory",
-      category: "structural",
-      flagship: false,
-      priority: false,
-      novel: true,
-      lean: true,
-      summary: "Answers Swanson’s question for strings: under tier-element independence, every ordered pair of symbols admits at most one valid tier choice, verified in Lean for every string language."
-    },
-    {
-      slug: "additive-discretization",
-      title: "Additive discretization of proper geodesic spaces",
-      subfield: "Metric geometry",
-      category: "structural",
-      flagship: false,
-      priority: false,
-      novel: true,
-      lean: true,
-      summary: "Answers the unbounded-degree version of Kozma’s question by constructing a progressively refined discretization of any proper geodesic space with uniform constant additive distance error."
-    },
 
     /* ---------- THRESHOLDS & COMPLEXITY ---------- */
     {
@@ -487,7 +454,7 @@
       title: "Counting EJR+ committees with few approvers",
       subfield: "Computational social choice",
       category: "thresholds",
-      flagship: true,
+      flagship: false,
       priority: true,
       novel: true,
       lean: true,
@@ -603,29 +570,6 @@
       lean: true,
       summary: "Establishes the exact minimal threshold for improving-move cycles on spider networks: six players and four arms are both necessary and jointly attained."
     },
-    {
-      slug: "hook-threshold",
-      title: "The last reversal of adjacent hook counts in two partition classes",
-      subfield: "Number theory",
-      category: "thresholds",
-      flagship: false,
-      priority: false,
-      novel: true,
-      lean: false,
-      kill: "Kill Count (Novel)",
-      summary: "Following Ferudun’s disproof of Yee’s linear threshold, locates the last reversal of adjacent hook counts in two partition classes within a bounded remainder (quadratic growth; estimates 5,647.60 vs. observed 5,646 at hook length 126)."
-    },
-    {
-      slug: "shared-subtrees",
-      title: "A sharp parsimony bound for trees with shared subtrees",
-      subfield: "Mathematical phylogenetics",
-      category: "thresholds",
-      flagship: false,
-      priority: false,
-      novel: true,
-      lean: false,
-      summary: "Gives a size criterion guaranteeing that the reference tree beats every rival rearrangement of shared subtrees under parsimony, shown to be tight to within 1 against a published example."
-    },
 
     /* ---------- DISPROOFS, REFUTATIONS & CORRECTIONS ---------- */
     {
@@ -667,7 +611,7 @@
       title: "Can a tree have an equilibrium that improving moves cannot reach?",
       subfield: "Algorithmic game theory",
       category: "refutations",
-      flagship: true,
+      flagship: false,
       priority: true,
       novel: true,
       lean: true,
@@ -771,18 +715,6 @@
       summary: "Refutes sharpness of the Brešar–Hedžet–Henning bound: eight holes in a Manhattan-distance-2 ring on a 7 × 7 grid force 16 seeds against the published lower bound of 15 (counterexample checked in Lean)."
     },
     {
-      slug: "tier-complement-normal-form",
-      title: "Complement closure for context-sensitive tier projection",
-      subfield: "Formal language theory",
-      category: "refutations",
-      flagship: false,
-      priority: false,
-      novel: true,
-      lean: true,
-      kill: "Kill Count (Novel)",
-      summary: "Refutes Graf–Mayer’s proposed nonclosure under complement for input-output tier-based strictly local languages via a single normal-form scan recognizing both a language and its complement."
-    },
-    {
       slug: "piecewise-output-tiers",
       title: "Piecewise testability on an output-local tier",
       subfield: "Formal language theory",
@@ -793,18 +725,6 @@
       lean: true,
       kill: "Kill Count (Novel)",
       summary: "Settles two comparisons in Graf and Mayer’s Conjecture 3, proving both piecewise-testable and strictly piecewise languages sit properly inside the input-output tier class."
-    },
-    {
-      slug: "cubic-cycles",
-      title: "When can improving moves cycle on a cubic network?",
-      subfield: "Algorithmic game theory",
-      category: "refutations",
-      flagship: false,
-      priority: false,
-      novel: true,
-      lean: true,
-      kill: "Kill Count (Novel)",
-      summary: "Establishes the sharp vacancy cutoff for cubic networks: improving moves always terminate with two vacancies, whereas five agents on the 3-cube cycle with three vacancies (extending to every larger vacancy count)."
     },
 
     /* ---------- CONSTRUCTIONS, OBSTRUCTIONS & RECORDS ---------- */
@@ -874,18 +794,13 @@
       lean: true,
       summary: "Answers Przybocki’s question for arbitrary numbers of bit changes: constructs binary blocks of lengths 8, 16, 32, … where flipping any nonzero number of bits up to 1/8 of the block forces a forbidden repetition."
     },
-    {
-      slug: "uniform-threshold",
-      title: "Five moves in a uniform hypergraph",
-      subfield: "Domination games",
-      category: "constructions",
-      flagship: false,
-      priority: false,
-      novel: true,
-      lean: true,
-      summary: "Lowers the uniformity needed to force a long domination game from 51 vertices per hyperedge down to 16 (and every uniformity ≥ 16), for either starting player."
-    }
   ];
+
+  // Apply both limits before search, filtering and view counts.
+  const RESULTS = CANDIDATES.slice(0, 50);
+  RESULTS.filter(item => item.flagship).slice(17).forEach(item => {
+    item.flagship = false;
+  });
 
   const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 
@@ -1162,7 +1077,7 @@
     const shownLean = visible.filter(r => r.lean).length;
     statusEl.textContent =
       visible.length + " object" + (visible.length === 1 ? "" : "s") +
-      " (from 198 in archive) · " +
+      " (from 246 in archive) · " +
       shownPriority + " likely priority · " + shownLean + " Lean verified";
   }
 

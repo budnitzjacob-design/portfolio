@@ -1,0 +1,198 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+
+\title[Unequal winning runs in War]{\LARGE\bfseries Unequal winning runs in War}
+\author{Jacob Budnitz}
+\date{December 13, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+An ordinary deal of 34 distinct cards can enter a cycle in which one player wins twice and the other immediately wins just once. This contradicts the necessary condition proposed by Okwor in OEIS A400411. We construct such cycles for every deck size $4q(r+1)-2$ with $r\ge1$ and $q\ge2$. We also show how to reach any cycle from an ordinary deal up to exchanging players, and give a sufficient condition for divisibility of a return time by the deck size plus two.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace*{-31pt}
+
+\section{Which decks allow unequal runs?}
+In War the two players hold queues that together contain the cards $1,\ldots,n$ once each. At each turn both remove the front card. The higher card wins and its owner appends the two cards, winner first. Play ends if either queue empties. Write $P_i(t)$ for player $i$'s queue before turn $t$, starting at zero. An ordinary deal gives the players $\lceil n/2\rceil$ and $\lfloor n/2\rfloor$ cards respectively. A cycle has a positive return time $L$ to the same ordered queues, with no empty queue along the way. We allow multiples of the least return time.
+
+Spivey's Theorem~3 construction \cite{Spivey2010} gives alternating winning runs of equal length. Okwor \cite{Okwor2026,OEISA400411} found exceptions at 14 cards and constructed exceptions for $n=2^v m$ with $v\ge1$, $m\ge7$ and $m\equiv3\pmod4$. The conjecture in A400411 asks whether these are the only sizes reachable from ordinary deals with a cycle outside Spivey's class. We rule out even the broader description by equal runs of any fixed length, allowing any phase.
+
+\begin{theorem}\label{main}
+Let $r\ge1$ and $q\ge2$ be integers. Put $P=4(r+1)$ and $n=qP-2$. An ordinary deal reaches a cycle with repeating winner word $11(21)^{2r}22$, up to exchanging players. Every return time on this cycle is divisible by $n+2$.
+\end{theorem}
+
+Taking $r=2$ and $q=2k+1$ for $k\ge1$ gives $n=24k+10$. Its odd part $12k+5$ is $1$ modulo $4$. Thus $34,58,82,\ldots$ contradict necessity. The result leaves both a complete classification and Okwor's general divisibility conjecture $n+2^{v_2(n)}\mid L$ open here.
+
+\section{From a cycle back to a deal}
+\begin{theorem}[Universal Ordinary-Deal Reachability]\label{thm:reach}
+Let $n \ge 2$ and let $(s, L)$ be any cycle of $n$-card War.
+Then there exist an ordinary deal $d$ (with $|d_1| = \lceil n/2 \rceil$ and $|d_2| = \lfloor n/2 \rfloor$) and an integer $t_0 \ge 0$ such that $\mathrm{step}^{t_0}(d) \in \{s, \mathrm{swap}(s)\}$, where $\mathrm{swap}(P_1, P_2) = (P_2, P_1)$.
+\end{theorem}
+
+\begin{proof}
+Run the cycle for a multiple of $L$ at least $n$. Every original card has now left its original slot and passed through the front. Each queue consists of a suffix of the pairs appended to it. Reading from the bottom, the cards therefore split into descending pairs in queue order, with at most one unmatched card at the front.
+
+After a possible exchange let $d=\lceil n/2\rceil-|P_1|\ge0$. Since $|P_1|\ge1$, we have $d\le\lfloor n/2\rfloor$, so $|P_2|=\lfloor n/2\rfloor+d\ge2d$. Undo $d$ wins by player 2. Each time remove the last pair $[y,x]$ of the second queue and put $y$ at its front and $x$ at the front of the first. Since $y>x$, forward play reverses each operation. The resulting sizes are ordinary.
+\end{proof}
+
+\section{A return clock}
+\begin{lemma}\label{clock}
+Suppose $n$ is even and $|P_1(0)|$ is even on a cycle. If $|P_1(t)|=c$ at every odd turn, then $n+2\mid L$.
+\end{lemma}
+\begin{proof}
+Both sizes have the parity of $t$. Card 1 always loses. If the receiving queue has size $b$ just before play, the card has $b$ cards ahead of it afterwards. It next plays at $t+b+1$, an odd turn. From an odd appearance in the second queue it takes $c+1$ turns to appear in the first and $n-c+1$ more to reappear in the second. Such appearances must occur since every card advances to the front and card 1 changes sides each time. Their exact spacing is $n+2$, so every return time is a multiple of that spacing.
+\end{proof}
+
+\section{Building the queues}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Give the first queue $P$ cards and the second $B=(q-1)P-2$. We first assign ranks, with higher ranks stronger. Indices start at zero. For the second queue extend the pattern periodically and write $t=j\bmod P$.
+\begin{align*}
+  A_i &=
+  \begin{cases}
+    2r + 3 & i = 0,\\
+    2r + 2 & i \in \{1, 2\},\\
+    0 & i = P - 1,\\
+    2r + 1 - \lfloor (i - 3)/2 \rfloor & 3 \le i \le P - 2,
+  \end{cases}\\
+  D_j &=
+  \begin{cases}
+    2r + 2 & t = P - 1,\\
+    0 & t = P - 3,\\
+    2r + 3 & t \text{ even},\, t \equiv 2 \pmod 4,\\
+    2r + 2 & t \text{ even},\, t \equiv 0 \pmod 4,\\
+    2r + 1 - (t - 1)/2 & t \text{ odd},\, t \le P - 5.
+  \end{cases}
+\end{align*}
+
+Assign cards in increasing rank order, breaking ties by queue and position. The following check shows that ties never occur in play. Concatenate the initial ranks of each queue with its subsequent appends, so that turn $i$ reads entry $i$ of each stream.
+
+The first two comparisons give player 1 the pairs $(2r+3,2r+2)$ and $(2r+2,2r+1)$, reproducing $A_0,\ldots,A_3$. For $0\le m<2r$, turns $2+2m$ and $3+2m$ still use original cards because $B\ge P-2$. On the first of these turns player 2 beats $2r+2-m$ with $2r+3$ for even $m$ or $2r+2$ for odd $m$. On the second, player 1 beats $2r-m$ with $2r+1-m$, except that the losing rank is zero at $m=2r-1$.
+
+The pair appended by player 1 is exactly $(A_{4+2m},A_{5+2m})$. Player 2 appends at stream indices $B+2m,B+2m+1$, congruent to $2m-2,2m-1$ modulo $P$. For $m=0$ these residues are $P-2,P-1$ and give $(2r+3,2r+2)$. For $m>0$ the even residue gives the winning rank just described and the odd one gives $2r+2-m$. Thus the second stream continues the $D$ pattern even when $B=P-2$.
+
+On turns $P-2,P-1$ the second queue now shows $2r+3,2r+2$ against $2,0$. Its last four appends reproduce $D_{P-6},\ldots,D_{P-3}$, as required since $B+4r\equiv P-6\pmod P$. Both streams have consumed and appended $P$ cards. Both rank lists are restored.
+
+The prescribed moves permute the slots, so a power of the block restores all distinct cards. The prefix $1121$ contains consecutive wins followed by an isolated win, excluding equal runs. The first queue has size $P+1$ at every odd turn. Lemma~\ref{clock} gives divisibility and Theorem~\ref{thm:reach} supplies the ordinary deal.
+\end{proof}
+
+\section{The 34-card example}
+For $r = 2$ and $q = 3$ ($P = 12$, $n = 34 = 17 \cdot 2^1$, odd part $m = 17 \equiv 1 \pmod 4$), the following explicit ordinary $(17, 17)$ deal
+\begin{align*}
+  P_1(0) &= [16, 12, 8, 4, 1, 29, 28, 27, 19, 18, 15, 14, 11, 10, 7, 6, 3],\\
+  P_2(0) &= [22, 31, 21, 30, 20, 26, 17, 34, 13, 25, 9, 33, 5, 24, 2, 32, 23]
+\end{align*}
+reaches the cycle after five wins by player 2. Read the queues at that time and again twelve turns later. Mapping the old occupant of each slot to its new occupant gives the following disjoint cycles, with 29 fixed.
+\[
+\begin{aligned}
+ &(28\ 26\ 22\ 25\ 21\ 24\ 20\ 23\ 27)(34\ 31\ 33\ 30\ 32)\\
+ &(19\ 17\ 16\ 18)(15\ 13\ 12\ 14)(11\ 9\ 8\ 10)(7\ 5\ 4\ 6)(3\ 2\ 1).
+\end{aligned}
+\]
+The winner block has a unique cyclic occurrence of $11$, so every return uses whole blocks. Their permutation has order $\operatorname{lcm}(9,5,4,3)=180$. The least return time is therefore $12\cdot180=2160$.
+
+\begin{figure}[h]
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{r|cc|cccccccc|cc}
+Turn &0&1&2&3&4&5&6&7&8&9&10&11\\ \hline
+First rank &7&6&6&5&5&4&4&3&3&2&2&0\\
+Second rank &6&5&7&4&6&3&7&2&6&0&7&6\\ \hline
+Winner &1&1&2&1&2&1&2&1&2&1&2&2\\
+First pile size &12&13&14&13&14&13&14&13&14&13&14&13
+\end{tabular}
+\caption{One block after the five opening turns. The first pile has 13 cards before every odd turn. The ranks repeat after turn 11 even though the cards within each rank can change places.}
+\end{figure}
+\clearpage
+\section{Verification and prior work}
+Lean 4.36.0 checks reachability, the clock lemma, rank restoration, family existence and the infinite counterexamples. For the displayed deal it checks the five moves and existence of a return divisible by 36. The least period calculation above is separate and reproducible with \texttt{check.py}.
+
+For comparison, Okwor \cite{Okwor2026} gives an exact odd-deck period formula. The companion Lean files verify the weaker divisibilities for odd $n$. After a possible one-turn shift the sizes are $2a,2b+1$ with $a,b\ge1$. Winners alternate and $2a,2b,n+1$ each divide $L$. We claim no priority for this result or for the existence of unequal runs in general. Priority for the new parameter range remains subject to further literature review.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz supplied the manuscript and formal development for review and directed revision and publication. The supplied account credits AI assistance with exploration, counterexample discovery, proof design, Lean formalization and drafting. Codex revised the exposition, compared the claims with prior work and Lean statements, replayed the proofs and independently checked the 34-card orbit.
+
+\begin{thebibliography}{9}
+
+\bibitem{Okwor2026}
+D.~Okwor, \emph{Endless Games of War: Counting the Deals That Never End}, Zenodo preprint (2026), \url{https://doi.org/10.5281/zenodo.22957685}.
+
+\bibitem{OEISA400411}
+D.~Okwor, Sequence \texttt{A400411} (\emph{Number of deals in the card game War with $n$ distinct cards that enter a cycle}), The On-Line Encyclopedia of Integer Sequences (2026), \url{https://oeis.org/A400411}.
+
+\bibitem{Spivey2010}
+M.~Z. Spivey, \emph{Cycles in War}, Integers \textbf{10} (2010), \#G02, 747--764.
+
+\end{thebibliography}
+
+\end{document}

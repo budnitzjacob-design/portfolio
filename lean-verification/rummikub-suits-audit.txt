@@ -1,0 +1,48 @@
+fa8db5369a5a396ab5fe2392c5db8af372c40d9f8f0b53416fc3235d49db4755  manuscripts/rummikub-suits.pdf
+a8ad538661fefc1d0f05470a2762ce9da0847f1c54043a7b6e7bd0882b3c8525  manuscripts/sources/rummikub-suits-verification.zip
+
+Lean checks the active-suit bound, score preservation and the one-rank packing criterion. The dynamic program, input encoding and polynomial runtime are written arguments.
+
+'RummikubPoly.exists_bounded_active_suits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RummikubPoly.exists_bounded_active_suits_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RummikubPoly.optimal_score_eq_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RummikubPoly.group_packing_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RummikubPoly.group_packing_sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RummikubPoly.group_packing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RummikubPoly.exists_bounded_active_suits (s : Nat) (hs : 1 ≤ s) (m : Nat) (sol : RummikubPoly.Solution) :
+  RummikubPoly.totalRunTiles sol.runs ≤ m →
+    RummikubPoly.Solution.valid s sol →
+      ∃ sol',
+        RummikubPoly.Solution.valid s sol' ∧
+          (∀ (r suit : Nat), sol'.tileCount r suit = sol.tileCount r suit) ∧
+            ∀ (r : Nat), (RummikubPoly.activeSuitsAt sol'.runs r).length ≤ (s - 1) * (s * s)
+RummikubPoly.exists_bounded_active_suits_standard (sol : RummikubPoly.Solution)
+  (hval : RummikubPoly.Solution.valid 3 sol) :
+  ∃ sol',
+    RummikubPoly.Solution.valid 3 sol' ∧
+      (∀ (r suit : Nat), sol'.tileCount r suit = sol.tileCount r suit) ∧
+        ∀ (r : Nat), (RummikubPoly.activeSuitsAt sol'.runs r).length ≤ 18
+RummikubPoly.optimal_score_eq_bounded (s n k : Nat) (hs : 1 ≤ s) (hand : Nat → Nat → Nat) (sol : RummikubPoly.Solution)
+  (hval : RummikubPoly.Solution.valid s sol) (hw : RummikubPoly.Solution.withinHand hand sol) :
+  ∃ sol',
+    RummikubPoly.Solution.valid s sol' ∧
+      RummikubPoly.Solution.withinHand hand sol' ∧
+        RummikubPoly.Solution.score n k sol' = RummikubPoly.Solution.score n k sol ∧
+          ∀ (r : Nat), (RummikubPoly.activeSuitsAt sol'.runs r).length ≤ (s - 1) * (s * s)
+RummikubPoly.group_packing_necessity (s k : Nat) (c : Nat → Nat) (gs : List (List Nat))
+  (hval : RummikubPoly.ValidRankGroups s k c gs) :
+  s * gs.length ≤ RummikubPoly.totalGroupTiles gs ∧
+    RummikubPoly.totalGroupTiles gs ≤ RummikubPoly.sumRange k fun j => min (c j) gs.length
+RummikubPoly.group_packing_sufficiency (s k t : Nat) (c : Nat → Nat) (ht : 1 ≤ t)
+  (hge : s * t ≤ RummikubPoly.sumRange k fun j => min (c j) t) :
+  ∃ gs,
+    RummikubPoly.ValidRankGroups s k c gs ∧
+      gs.length = t ∧ RummikubPoly.totalGroupTiles gs = RummikubPoly.sumRange k fun j => min (c j) t
+RummikubPoly.group_packing_iff (s k t : Nat) (c : Nat → Nat) (ht : 1 ≤ t) :
+  (∃ gs,
+      RummikubPoly.ValidRankGroups s k c gs ∧
+        gs.length = t ∧ RummikubPoly.totalGroupTiles gs = RummikubPoly.sumRange k fun j => min (c j) t) ↔
+    s * t ≤ RummikubPoly.sumRange k fun j => min (c j) t
+PASS 1: Group Packing Theorem verified vs. brute-force DFS on 500 small instances.
+PASS 2: Round-robin group construction verified on 2,000 instances (k<=25, m<=15).
+PASS 3: Active-Suit Pigeonhole Bound (<=18 active suits/rank) verified on 500 multi-suit instances.

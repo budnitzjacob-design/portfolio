@@ -1,0 +1,50 @@
+7d29c8dd431444369cb3c63106b79af265804e01c869b75ec7ce7bf980dad6bf  manuscripts/intersection-star.pdf
+9869092f29f0905e0a3023fa8f6eb41726d9b4b864189365475d89b70903d0f6  manuscripts/sources/intersection-star-verification.zip
+
+Lean checks the normal form, regularity, submonoid argument, strict inclusion, empty alphabet and two table identities. The interpretation of the earlier tables is in prose.
+
+Build completed successfully (14 jobs).
+'SubregularInterStar.interStar_normalForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubregularInterStar.bigInter_finiteStars_isRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubregularInterStar.regular_submonoid_in_classicalUF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubregularInterStar.interStar_subset_concatStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubregularInterStar.interStar_strict_subset_concatStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubregularInterStar.interStar_eq_concatStar_of_isEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubregularInterStar.infinite_interStar_in_classicalUF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubregularInterStar.interStar_not_subset_classicalUF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubregularInterStar.classicalUF_strict_subset_concatStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubregularInterStar.table1_row3c_eq_compact_uf' depends on axioms: [propext, Quot.sound]
+'SubregularInterStar.table1_row3a_eq_compact_uf' depends on axioms: [propext, Quot.sound]
+SubregularInterStar.interStar_normalForm {α : Type} (e : SubregExpr α) (he : SubregExpr.UsesOnly opsInterStar e) :
+  IsFiniteLang e.eval ∨ ∃ Fs, Fs ≠ [] ∧ e.eval = bigInter (List.map (fun F => lStar (lFinite F)) Fs)
+SubregularInterStar.bigInter_finiteStars_isRegular {α : Type} [DecidableEq α] (Fs : List (List (List α)))
+  (hne : Fs ≠ []) : ∃ r, r.eval = bigInter (List.map (fun F => lStar (lFinite F)) Fs)
+SubregularInterStar.regular_submonoid_in_classicalUF {α : Type} {L : Lang α} (hreg : ∃ r, r.eval = L)
+  (hsub : IsSubmonoid L) : InClassicalUF L
+SubregularInterStar.interStar_subset_concatStar {α : Type} [DecidableEq α] {L : Lang α} (hL : InInterStar L) :
+  InConcatStar L
+SubregularInterStar.interStar_strict_subset_concatStar {α : Type} [DecidableEq α] (a : α) :
+  (∀ (L : Lang α), InInterStar L → InConcatStar L) ∧ ∃ L, InConcatStar L ∧ ¬InInterStar L
+SubregularInterStar.interStar_eq_concatStar_of_isEmpty {α : Type} (he : ∀ (a : α), False) (L : Lang α) :
+  InInterStar L ↔ InConcatStar L
+SubregularInterStar.infinite_interStar_in_classicalUF {α : Type} [DecidableEq α] {L : Lang α} (hL : InInterStar L)
+  (hinf : ¬IsFiniteLang L) : InClassicalUF L
+SubregularInterStar.interStar_not_subset_classicalUF {α : Type} (a : α) : ∃ L, InInterStar L ∧ ¬InClassicalUF L
+SubregularInterStar.classicalUF_strict_subset_concatStar {α : Type} (a : α) :
+  (∀ (L : Lang α), InClassicalUF L → InConcatStar L) ∧ ∃ L, InConcatStar L ∧ ¬InClassicalUF L
+SubregularInterStar.table1_row3c_eq_compact_uf : row3cLang = row3cUF.eval
+SubregularInterStar.table1_row3a_eq_compact_uf : row3aLang = row3aUF.eval
+[PASS] Table1_Row3a     | minDFA= 7 states | checked= 3280 | accepted=   8 | pure_UF=True
+[PASS] Table1_Row3c     | minDFA= 5 states | checked= 1023 | accepted=  55 | pure_UF=True
+[PASS] NoBB_StartEndA   | minDFA= 4 states | checked= 1023 | accepted=  89 | pure_UF=True
+[PASS] EvenRuns         | minDFA= 4 states | checked= 1023 | accepted=  31 | pure_UF=True
+[PASS] ThreeWay         | minDFA= 6 states | checked= 1023 | accepted=  34 | pure_UF=True
+[PASS] Unary_2_3        | minDFA= 6 states | checked=   19 | accepted=   4 | pure_UF=True
+[PASS] Unary_2_3_5      | minDFA= 5 states | checked=   19 | accepted=  17 | pure_UF=True
+[PASS] OnlyLambda       | minDFA= 2 states | checked=  127 | accepted=   1 | pure_UF=True
+[PASS] OverlapBlocks    | minDFA=10 states | checked=  511 | accepted= 166 | pure_UF=True
+[PASS] Ternary_3Way     | minDFA=10 states | checked= 1093 | accepted=  40 | pure_UF=True
+[PASS] Compact Row 3c UF = ((ab)*·(a·(ab)*·a)*)* verified on 8191 words up to len 12!
+[PASS] Compact Row 3a UF = ((aa)*·(ba·(aa)*·aac)*)* verified on 29524 words up to len 9!
+
+ALL TESTS PASSED! Total words checked: 46856

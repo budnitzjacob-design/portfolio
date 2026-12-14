@@ -1,0 +1,53 @@
+4e5965700d027c923e24ffcdae7e450d63d7112bbb5ccc467e74e2093a0fe9da  manuscripts/q-correspondence.pdf
+2c760aba6b2a6306d46d6c5e194fc28280ed18ca253ec22f2a3bada6d1b368f4  manuscripts/sources/q-correspondence-verification.zip
+
+Lean checks adjacency on equivalences, folding, cut factorization, the wall boundary and the obstruction over colored orders. The representation comparison and composition arguments are written.
+
+'QTheoryCorrespondence.adj_iff_phiAdj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QTheoryCorrespondence.projQ_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QTheoryCorrespondence.projQ_id_on_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QTheoryCorrespondence.center_embedding_fo_definable_from_string' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QTheoryCorrespondence.fo_cut_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QTheoryCorrespondence.brick_wall_many_boundary_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QTheoryCorrespondence.qprime_not_fo_definable_from_linear_orders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+QTheoryCorrespondence.adj_iff_phiAdj {n : Nat} (R : Fin n → Fin n → Prop) (hEq : QTheoryCorrespondence.IsEquiv R) :
+  QTheoryCorrespondence.IsAdj R ↔ QTheoryCorrespondence.PhiAdj R
+QTheoryCorrespondence.projQ_valid {n : Nat} (R' : Fin n → Fin n → Prop) (hEq : QTheoryCorrespondence.IsEquiv R') :
+  QTheoryCorrespondence.IsEquiv (QTheoryCorrespondence.projQ R') ∧
+    QTheoryCorrespondence.IsAdj (QTheoryCorrespondence.projQ R')
+QTheoryCorrespondence.projQ_id_on_Q {n : Nat} (R' : Fin n → Fin n → Prop) (hEq : QTheoryCorrespondence.IsEquiv R')
+  (hAdj : QTheoryCorrespondence.IsAdj R') : QTheoryCorrespondence.projQ R' = R'
+QTheoryCorrespondence.center_embedding_fo_definable_from_string (k : Nat) :
+  (∀ (u : Fin k × Bool), QTheoryCorrespondence.finToFold k (QTheoryCorrespondence.foldToFin k u) = u) ∧
+    (∀ (x : Fin (2 * k)), QTheoryCorrespondence.foldToFin k (QTheoryCorrespondence.finToFold k x) = x) ∧
+      (∀ (u v : Fin k × Bool),
+          QTheoryCorrespondence.foldSucc k u v ↔
+            QTheoryCorrespondence.finSucc (QTheoryCorrespondence.foldToFin k u) (QTheoryCorrespondence.foldToFin k v)) ∧
+        ∀ (u v : Fin k × Bool),
+          QTheoryCorrespondence.foldR k u v ↔
+            QTheoryCorrespondence.centerEmbedR k (QTheoryCorrespondence.foldToFin k u)
+              (QTheoryCorrespondence.foldToFin k v)
+QTheoryCorrespondence.fo_cut_factor {m r : Nat} (φ : QTheoryCorrespondence.FOForm m r) :
+  ∃ B fL fR comb,
+    ∀ (N : Nat) (col : Fin N → Fin m) (c : Nat) (hc : c ≤ N) (env : Fin r → Fin N),
+      QTheoryCorrespondence.evalFO col φ env ↔
+        comb (fL (QTheoryCorrespondence.leftSide col c hc env)) (fR (QTheoryCorrespondence.rightSide col c hc env))
+QTheoryCorrespondence.brick_wall_many_boundary_vertices (k : Nat) (hk : k ≥ 12) (A : Fin k × Fin k → Bool)
+  (hlow : k * k / 3 ≤ QTheoryCorrespondence.countGrid k A)
+  (hhigh : QTheoryCorrespondence.countGrid k A ≤ 2 * (k * k) / 3) :
+  ∃ f,
+    (∀ (i j : Fin (k / 4)), f i = f j → i = j) ∧
+      ∀ (i : Fin (k / 4)), A (f i) = true ∧ ∃ q, A q = false ∧ QTheoryCorrespondence.brickAdj k (f i) q
+QTheoryCorrespondence.qprime_not_fo_definable_from_linear_orders (m C : Nat) (hC : C ≥ 1)
+  (τ : QTheoryCorrespondence.FOTransduction m C) :
+  ∃ k,
+    ∀ (N : Nat) (col : Fin N → Fin m) (pos : Fin k × Fin k → Fin N) (copy : Fin k × Fin k → Fin C),
+      (∀ (p q : Fin k × Fin k), pos p = pos q → copy p = copy q → p = q) →
+        (∀ (p q : Fin k × Fin k),
+            QTheoryCorrespondence.brickAdj k p q ↔
+              QTheoryCorrespondence.evalFO col (τ.adjForm (copy p) (copy q)) fun i => if ↑i = 0 then pos p else pos q) →
+          False

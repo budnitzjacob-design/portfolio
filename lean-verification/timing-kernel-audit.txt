@@ -1,0 +1,11 @@
+44ed1d106b8c4ac236c57b280e8c0a330269348a4e0a8e08f9eb7a53deb731fa  manuscripts/timing-kernel.pdf
+e3191723c1d8d88469bf76cc2d48e993ca183eccfce6d1011f1bc70870454800  manuscripts/sources/timing-kernel-verification.zip
+
+Lean checks only the abstract implication from separated row and column bounds to absence of a saddle. The continuous estimates, endpoint identities and example are written proofs.
+
+'Kernel.no_saddle' does not depend on any axioms
+Kernel.no_saddle {X Y A : Type} (le lt : A → A → Prop) (trans : ∀ (a b c : A), le a b → le b c → le a c)
+  (asymm : ∀ (a b : A), lt a b → ¬le b a) (K : X → Y → A) (p q : A) (gap : lt p q)
+  (rows : ∀ (x : X) (u : A), (∀ (y : Y), le u (K x y)) → le u p)
+  (cols : ∀ (y : Y) (u : A), (∀ (x : X), le (K x y) u) → le q u) :
+  ¬∃ x y, (∀ (v : X), le (K v y) (K x y)) ∧ ∀ (w : Y), le (K x y) (K x w)

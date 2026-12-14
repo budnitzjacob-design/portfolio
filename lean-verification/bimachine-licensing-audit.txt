@@ -1,0 +1,49 @@
+a362935e8dbf479174d00787ec2e24bafe4fb6aa9f1569c7b7242834518c05b3  manuscripts/bimachine-licensing.pdf
+a8ec294c8d1cd46f988ea64eae9e732953357903d4d3ef16e696991cca511a18  manuscripts/sources/bimachine-licensing-verification.zip
+
+Lean checks the table lemma, the separating maps, both synchronized implications and the sour-grapes obstruction for the stated machines. The translation to linguistic conventions is written.
+
+'WeakDetBimachine.def6_rectangular_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakDetBimachine.yolyan_welldef_iff_conflict_free' depends on axioms: [propext]
+'WeakDetBimachine.bidir_in_yolyan_sync' depends on axioms: [propext]
+'WeakDetBimachine.bidir_not_mmbm_def6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakDetBimachine.bidir_not_mmbm_def6_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakDetBimachine.cad_in_mmbm_def6' depends on axioms: [propext, Quot.sound]
+'WeakDetBimachine.cad_not_yolyan_sync' depends on axioms: [propext]
+'WeakDetBimachine.mmbm_and_yolyan_sync_incomparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakDetBimachine.mmbm_sync_strict_subset_yolyan_sync' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakDetBimachine.split_in_mmbm_sync_not_unidir' depends on axioms: [propext]
+'WeakDetBimachine.change_licensed_iff_yolyan_sync' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakDetBimachine.sour_grapes_not_change_licensed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakDetBimachine.sour_grapes_not_mmbm_def6_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakDetBimachine.def6_rectangular_collapse {X Y : Type} (B : WeakDetBimachine.Bimachine X Y) (h6 : B.SatisfiesDef6)
+  (x : X) :
+  (∀ (qL : B.QL) (r₁ r₂ : B.QR), B.ω qL x r₁ = B.ω qL x r₂) ∨ ∀ (l₁ l₂ : B.QL) (qR : B.QR), B.ω l₁ x qR = B.ω l₂ x qR
+WeakDetBimachine.yolyan_welldef_iff_conflict_free {A : Type} [DecidableEq A] (x yL yR : A) :
+  (∃ σ,
+      WeakDetBimachine.yolyanSimPred x yL yR σ = true ∧
+        ∀ (τ : A), WeakDetBimachine.yolyanSimPred x yL yR τ = true → τ = σ) ↔
+    yL ≠ x → yR ≠ x → yL = yR
+WeakDetBimachine.bidir_in_yolyan_sync : WeakDetBimachine.InWDYolyanSync WeakDetBimachine.bidir
+WeakDetBimachine.bidir_not_mmbm_def6 : ¬WeakDetBimachine.Bimachine.InWDMMBM WeakDetBimachine.bidir
+WeakDetBimachine.bidir_not_mmbm_def6_bounded : ¬WeakDetBimachine.Bimachine.InWDMMBMBounded WeakDetBimachine.bidir
+WeakDetBimachine.cad_in_mmbm_def6 : WeakDetBimachine.Bimachine.InWDMMBMBounded WeakDetBimachine.fCAD
+WeakDetBimachine.cad_not_yolyan_sync : ¬WeakDetBimachine.InWDYolyanSync WeakDetBimachine.fCAD
+WeakDetBimachine.mmbm_and_yolyan_sync_incomparable :
+  (WeakDetBimachine.InWDYolyanSync WeakDetBimachine.bidir ∧
+      ¬WeakDetBimachine.Bimachine.InWDMMBMBounded WeakDetBimachine.bidir) ∧
+    WeakDetBimachine.Bimachine.InWDMMBMBounded WeakDetBimachine.fCAD ∧
+      ¬WeakDetBimachine.InWDYolyanSync WeakDetBimachine.fCAD
+WeakDetBimachine.mmbm_sync_strict_subset_yolyan_sync :
+  (∀ {A : Type} [inst : DecidableEq A] (f : List A → List A),
+      WeakDetBimachine.InWDMMBMSync f → WeakDetBimachine.InWDYolyanSync f) ∧
+    WeakDetBimachine.InWDYolyanSync WeakDetBimachine.bidir ∧ ¬WeakDetBimachine.InWDMMBMSync WeakDetBimachine.bidir
+WeakDetBimachine.split_in_mmbm_sync_not_unidir :
+  WeakDetBimachine.InWDMMBMSync WeakDetBimachine.splitFun ∧
+    (¬∃ L, ∀ (w : List WeakDetBimachine.SplitSym), L.eval w = WeakDetBimachine.splitFun w) ∧
+      ¬∃ R, ∀ (w : List WeakDetBimachine.SplitSym), R.eval w = WeakDetBimachine.splitFun w
+WeakDetBimachine.change_licensed_iff_yolyan_sync {A : Type} [DecidableEq A] (f : List A → List A) :
+  WeakDetBimachine.InWDChangeLicensed f ↔ WeakDetBimachine.InWDYolyanSync f
+WeakDetBimachine.sour_grapes_not_change_licensed : ¬WeakDetBimachine.InWDChangeLicensed WeakDetBimachine.sourGrapes
+WeakDetBimachine.sour_grapes_not_mmbm_def6_bounded :
+  ¬WeakDetBimachine.Bimachine.InWDMMBMBounded WeakDetBimachine.sourGrapes

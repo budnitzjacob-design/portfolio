@@ -1,0 +1,38 @@
+658b653ecb00e0291f11118ea29827a6a61f9924e5e2485880b3d39423087f1a  manuscripts/bilateral-star.pdf
+640a9971f2b5cf7d41f1ad93099da37e52067b5164fba0a6227dc1dc4ac09ea1  manuscripts/sources/bilateral-star-verification.zip
+
+Lean verifies metricity, costs, stability and the three integer cost comparisons. The price-of-anarchy interpretation uses the published upper bound and a written comparison with optimum.
+
+'MBGNCGBnePoA.starMetric_is_metric' depends on axioms: [propext, Quot.sound]
+'MBGNCGBnePoA.centerStar_socialCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MBGNCGBnePoA.leafStar_socialCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MBGNCGBnePoA.star_is_BNE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MBGNCGBnePoA.bne_poa_refutes_sublinear_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MBGNCGBnePoA.bne_poa_sharp_half_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MBGNCGBnePoA.bne_poa_intermediate_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+MBGNCGBnePoA.starMetric_is_metric (n a b : Nat) : MBGNCGBnePoA.IsMetric (MBGNCGBnePoA.starMetric n a b)
+MBGNCGBnePoA.centerStar_socialCost (n a b α : Nat) (hn : n ≥ 2) :
+  MBGNCGBnePoA.socialCost (MBGNCGBnePoA.starMetric n a b) α (MBGNCGBnePoA.centerStar n) =
+    (2 * n - 2 + 2 * α) * ((n - 1) * (a + b))
+MBGNCGBnePoA.leafStar_socialCost (n a b α : Nat) (hn : n ≥ 2) :
+  MBGNCGBnePoA.socialCost (MBGNCGBnePoA.starMetric n a b) α (MBGNCGBnePoA.leafStar n hn) =
+    (2 * n - 2 + 2 * α) * (a + b + (n - 2) * (2 * b))
+MBGNCGBnePoA.star_is_BNE (n a b α : Nat) (hn : n ≥ 3) (_hα : α ≥ 1) (hslope : a + b ≤ α * b)
+  (hbase : α * (a + b) ≤ 2 * (α * b - a) + 2 * b * (n - 2)) :
+  MBGNCGBnePoA.IsBNE (MBGNCGBnePoA.starMetric n a b) α (MBGNCGBnePoA.centerStar n)
+MBGNCGBnePoA.bne_poa_refutes_sublinear_alpha (α n : Nat) (hα : α ≥ 2) (hn : 4 * n ≥ α * α + 8) :
+  MBGNCGBnePoA.IsMetric (MBGNCGBnePoA.starMetric n α 2) ∧
+    MBGNCGBnePoA.IsBNE (MBGNCGBnePoA.starMetric n α 2) α (MBGNCGBnePoA.centerStar n) ∧
+      5 * MBGNCGBnePoA.socialCost (MBGNCGBnePoA.starMetric n α 2) α (MBGNCGBnePoA.centerStar n) ≥
+        α * MBGNCGBnePoA.socialCost (MBGNCGBnePoA.starMetric n α 2) α (MBGNCGBnePoA.leafStar n ⋯)
+MBGNCGBnePoA.bne_poa_sharp_half_alpha (m α n : Nat) (hm : m ≥ 1) (hα : α ≥ m + 1)
+  (hn1 : 2 * (m + 1) * (n - 2) ≥ m * (α * α) + (m - 1) * α) (hn2 : n ≥ m * α + 3) :
+  MBGNCGBnePoA.IsMetric (MBGNCGBnePoA.starMetric n (m * α) (m + 1)) ∧
+    MBGNCGBnePoA.IsBNE (MBGNCGBnePoA.starMetric n (m * α) (m + 1)) α (MBGNCGBnePoA.centerStar n) ∧
+      2 * (m + 1) * MBGNCGBnePoA.socialCost (MBGNCGBnePoA.starMetric n (m * α) (m + 1)) α (MBGNCGBnePoA.centerStar n) ≥
+        m * α * MBGNCGBnePoA.socialCost (MBGNCGBnePoA.starMetric n (m * α) (m + 1)) α (MBGNCGBnePoA.leafStar n ⋯)
+MBGNCGBnePoA.bne_poa_intermediate_regime (α n : Nat) (hα : α ≥ 2) (hn : n ≥ 3) (hreg : α * α ≥ 4 * (n - 2)) :
+  MBGNCGBnePoA.IsMetric (MBGNCGBnePoA.starMetric n (2 * (n - 2)) α) ∧
+    MBGNCGBnePoA.IsBNE (MBGNCGBnePoA.starMetric n (2 * (n - 2)) α) α (MBGNCGBnePoA.centerStar n) ∧
+      (α + 2) * MBGNCGBnePoA.socialCost (MBGNCGBnePoA.starMetric n (2 * (n - 2)) α) α (MBGNCGBnePoA.centerStar n) ≥
+        (n - 1) * MBGNCGBnePoA.socialCost (MBGNCGBnePoA.starMetric n (2 * (n - 2)) α) α (MBGNCGBnePoA.leafStar n ⋯)

@@ -1,0 +1,95 @@
+8bc1581673211c45ef7dbbe3ac4ab5510ec9c53198ee66926ad6a452406961f7  manuscripts/neighbourhood-floors.pdf
+a44c7d3cce0d82983e9fd29bb4db3774b5a5996ad77cfe7d7ea4edfcabf62e62  manuscripts/sources/neighbourhood-floors-verification.zip
+
+Lean checks the ordered-field inequalities, conditional floor guarantee and triangular lower-bound calculation. Integral costs, the reduction for zero peaks and the limiting argument are written. Auxiliary checks outside the paper confer no priority.
+
+'UrbanNeighbourhood.rudimentary_cost_above_peak' depends on axioms: [propext]
+'UrbanNeighbourhood.rudimentary_cost_bound_universal' depends on axioms: [propext]
+'UrbanNeighbourhood.five_eighths_core_ineq' depends on axioms: [propext]
+'UrbanNeighbourhood.theorem_five_eighths_rudimentary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrbanNeighbourhood.five_eighths_floor_only_exact' depends on axioms: [propext]
+'UrbanNeighbourhood.triPeak_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrbanNeighbourhood.half_rudimentary_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrbanNeighbourhood.gvz_thm2_opt' depends on axioms: [propext]
+'UrbanNeighbourhood.unrestricted_continuous_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrbanNeighbourhood.concave_preserving_linear_lower_bound' does not depend on any axioms
+UrbanNeighbourhood.rudimentary_cost_above_peak {K : Type} [F : UrbanNeighbourhood.LinOrderedField K] {u h τ : K}
+  (hu : UrbanNeighbourhood.k0 ≤ u) (hh : UrbanNeighbourhood.k0 < h) :
+  u * (τ - h / UrbanNeighbourhood.k2) ≤ u * (τ * τ) / (UrbanNeighbourhood.k2 * h)
+UrbanNeighbourhood.rudimentary_cost_bound_universal {K : Type} [F : UrbanNeighbourhood.LinOrderedField K]
+  {u h τ cost : K} (hu : UrbanNeighbourhood.k0 ≤ u) (hh : UrbanNeighbourhood.k0 < h)
+  (h_below : τ ≤ h → cost ≤ u * (τ * τ) / (UrbanNeighbourhood.k2 * h))
+  (h_above : h ≤ τ → cost ≤ u * (τ - h / UrbanNeighbourhood.k2)) : cost ≤ u * (τ * τ) / (UrbanNeighbourhood.k2 * h)
+UrbanNeighbourhood.five_eighths_core_ineq {K : Type} [F : UrbanNeighbourhood.LinOrderedField K] {S T U : K}
+  (hW : UrbanNeighbourhood.k0 < S + T) (hU : UrbanNeighbourhood.k0 < U) :
+  UrbanNeighbourhood.k4 / UrbanNeighbourhood.k5 * (S + T) ≤ U ∨
+    UrbanNeighbourhood.k4 / UrbanNeighbourhood.k5 * (S + T) ≤ S + T * T / U
+UrbanNeighbourhood.theorem_five_eighths_rudimentary {K : Type} [F : UrbanNeighbourhood.LinOrderedField K] {n : Nat}
+  (G : UrbanNeighbourhood.GameInstance K n) (r : Fin n) (hA_lt : UrbanNeighbourhood.prefSum G.u ↑r < G.N)
+  (hAr_ge : G.N ≤ UrbanNeighbourhood.prefSum G.u ↑r + G.u r)
+  (hopt_le_W :
+    G.opt ≤ UrbanNeighbourhood.prefSum (fun i => G.u i * G.h i) ↑r + (G.N - UrbanNeighbourhood.prefSum G.u ↑r) * G.h r)
+  (ε : K) (hε_nonneg : UrbanNeighbourhood.k0 ≤ ε) :
+  ∃ τ,
+    (∀ (x : Fin n → K),
+        UrbanNeighbourhood.IsNashEq G (UrbanNeighbourhood.rudimentary G τ) x →
+          ε * G.opt ≤ UrbanNeighbourhood.welfare (UrbanNeighbourhood.rudimentary G τ) x) ∧
+      UrbanNeighbourhood.quadCost G τ ≤ UrbanNeighbourhood.k5 / UrbanNeighbourhood.k8 * (ε * ε) * G.opt
+UrbanNeighbourhood.five_eighths_floor_only_exact {K : Type} [F : UrbanNeighbourhood.LinOrderedField K] {ε τ₁ τ₂ : K}
+  (hε : UrbanNeighbourhood.k0 ≤ ε)
+  (hfloor :
+    (τ₁ ≤ τ₂ → ε * (UrbanNeighbourhood.k5 / UrbanNeighbourhood.k6) ≤ τ₂) ∧
+      (τ₂ ≤ τ₁ →
+        ε * (UrbanNeighbourhood.k5 / UrbanNeighbourhood.k6) ≤
+          UrbanNeighbourhood.k1 / UrbanNeighbourhood.k2 * τ₁ + UrbanNeighbourhood.k1 / UrbanNeighbourhood.k2 * τ₂)) :
+  UrbanNeighbourhood.k5 / UrbanNeighbourhood.k8 * (ε * ε) * (UrbanNeighbourhood.k5 / UrbanNeighbourhood.k6) ≤
+    UrbanNeighbourhood.k1 / UrbanNeighbourhood.k4 * (τ₁ * τ₁) +
+      UrbanNeighbourhood.k3 / UrbanNeighbourhood.k4 * (τ₂ * τ₂)
+UrbanNeighbourhood.triPeak_opt {K : Type} [F : UrbanNeighbourhood.LinOrderedField K] {δ : K}
+  (hδ0 : UrbanNeighbourhood.k0 < δ) (hδhalf : δ ≤ UrbanNeighbourhood.k1 / UrbanNeighbourhood.k2) :
+  (UrbanNeighbourhood.k1 - δ) * UrbanNeighbourhood.triPeak δ (UrbanNeighbourhood.k1 - δ) = UrbanNeighbourhood.k1 - δ ∧
+    ∀ (x : K),
+      UrbanNeighbourhood.k0 ≤ x →
+        x ≤ UrbanNeighbourhood.k1 → x * UrbanNeighbourhood.triPeak δ x ≤ UrbanNeighbourhood.k1 - δ
+UrbanNeighbourhood.half_rudimentary_lower_bound {K : Type} [F : UrbanNeighbourhood.LinOrderedField K] {δ ε τ₁ τ₂ : K}
+  (hδ0 : UrbanNeighbourhood.k0 < δ) (hδhalf : δ ≤ UrbanNeighbourhood.k1 / UrbanNeighbourhood.k2)
+  (hε0 : UrbanNeighbourhood.k0 ≤ ε) (hε1 : ε ≤ UrbanNeighbourhood.k1) (_hτ₁ : UrbanNeighbourhood.k0 ≤ τ₁)
+  (hτ₂ : UrbanNeighbourhood.k0 ≤ τ₂) (hNE_01 : τ₁ ≤ τ₂ → ε * (UrbanNeighbourhood.k1 - δ) ≤ τ₂)
+  (hNE_10 : τ₂ ≤ τ₁ → ε * (UrbanNeighbourhood.k1 - δ) ≤ τ₁) :
+  (UrbanNeighbourhood.k1 - δ) / UrbanNeighbourhood.k2 * (ε * ε) * (UrbanNeighbourhood.k1 - δ) ≤
+    UrbanNeighbourhood.triCost τ₁ + τ₂
+UrbanNeighbourhood.gvz_thm2_opt (K : Type) [F : UrbanNeighbourhood.LinOrderedField K] :
+  UrbanNeighbourhood.k1 / UrbanNeighbourhood.k2 *
+        (UrbanNeighbourhood.k1 - UrbanNeighbourhood.k1 / UrbanNeighbourhood.k2) =
+      UrbanNeighbourhood.k1 / UrbanNeighbourhood.k4 ∧
+    ∀ (x : K), x * (UrbanNeighbourhood.k1 - x) ≤ UrbanNeighbourhood.k1 / UrbanNeighbourhood.k4
+UrbanNeighbourhood.unrestricted_continuous_collapse {K : Type} [F : UrbanNeighbourhood.LinOrderedField K] {ε δ : K}
+  (hε0 : UrbanNeighbourhood.k0 < ε) (hδ0 : UrbanNeighbourhood.k0 < δ) (hδ_lt : δ < ε / UrbanNeighbourhood.k4) :
+  (∀ (x : K),
+      UrbanNeighbourhood.k0 ≤ x →
+        x ≤ UrbanNeighbourhood.k1 → UrbanNeighbourhood.k1 - x ≤ UrbanNeighbourhood.spikeG1 ε δ x) ∧
+    (UrbanNeighbourhood.k1 - (UrbanNeighbourhood.k1 - δ) = δ ∧
+        δ + (ε / UrbanNeighbourhood.k4 - δ) / δ * (UrbanNeighbourhood.k1 - δ - (UrbanNeighbourhood.k1 - δ)) = δ) ∧
+      UrbanNeighbourhood.spikeG1 ε δ UrbanNeighbourhood.k1 = ε / UrbanNeighbourhood.k4 ∧
+        (∀ (x : K), UrbanNeighbourhood.k0 ≤ x → x ≤ UrbanNeighbourhood.k1 → δ ≤ UrbanNeighbourhood.spikeG1 ε δ x) ∧
+          ∀ (η : K),
+            UrbanNeighbourhood.k0 < η →
+              ∃ δ', UrbanNeighbourhood.k0 < δ' ∧ δ' < ε / UrbanNeighbourhood.k4 ∧ ε * δ' / UrbanNeighbourhood.k8 < η
+UrbanNeighbourhood.concave_preserving_linear_lower_bound {K : Type} [F : UrbanNeighbourhood.LinOrderedField K]
+  {g₁ g₂ : K → K} {ε : K} (hc₁ : UrbanNeighbourhood.ConcaveOn01 g₁) (hc₂ : UrbanNeighbourhood.ConcaveOn01 g₂)
+  (hg₁_0 : UrbanNeighbourhood.k1 ≤ g₁ UrbanNeighbourhood.k0) (hg₂_0 : UrbanNeighbourhood.k0 ≤ g₂ UrbanNeighbourhood.k0)
+  (hg₂_1 : UrbanNeighbourhood.k0 ≤ g₂ UrbanNeighbourhood.k1) :
+  (ε / UrbanNeighbourhood.k4 ≤ g₁ UrbanNeighbourhood.k1 →
+      ∀ (x : K),
+        UrbanNeighbourhood.k0 ≤ x →
+          x ≤ UrbanNeighbourhood.k1 → ε / UrbanNeighbourhood.k4 * x ≤ g₁ x - (UrbanNeighbourhood.k1 - x)) ∧
+    ∀ (y : K),
+      UrbanNeighbourhood.k0 ≤ y →
+        y ≤ UrbanNeighbourhood.k1 →
+          ε / UrbanNeighbourhood.k4 ≤ g₂ y →
+            (∀ (t : K),
+                UrbanNeighbourhood.k0 ≤ t → t ≤ UrbanNeighbourhood.k1 → t * (ε / UrbanNeighbourhood.k4) ≤ g₂ (t * y)) ∧
+              ∀ (t : K),
+                UrbanNeighbourhood.k0 ≤ t →
+                  t ≤ UrbanNeighbourhood.k1 →
+                    (UrbanNeighbourhood.k1 - t) * (ε / UrbanNeighbourhood.k4) ≤ g₂ ((UrbanNeighbourhood.k1 - t) * y + t)

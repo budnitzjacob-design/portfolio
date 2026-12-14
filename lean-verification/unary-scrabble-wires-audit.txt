@@ -1,0 +1,50 @@
+bd025f88aec6bbc9076df1998b94d12c10a2009ea819e0649cfc26eb1a395623  manuscripts/unary-scrabble-wires.pdf
+03b498b19af1c84510abeda368b588aee0e5eb0eab9db5c56a6c92cc03cb9640  manuscripts/sources/unary-scrabble-wires-verification.zip
+
+Lean verifies the equal-score rule, uniform odd expansion with a scaled horizon and five line tests. Seven finite boards have separate Python checks. The variable-length argument is written. No general board simulation is assumed outside the conditional result.
+
+'UnaryScrabble.score_win_iff_odd_moves' depends on axioms: [propext, Quot.sound]
+'UnaryScrabble.scoreWinP1_zero_iff_normWin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnaryScrabble.compWin_iff_geoWin_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnaryScrabble.grid_gap_unbridgeable' depends on axioms: [propext, Quot.sound]
+'UnaryScrabble.segment_no_early_fire' depends on axioms: [propext]
+'UnaryScrabble.segment_forward_fire' depends on axioms: [propext, Quot.sound]
+'UnaryScrabble.collinear_diode_block' depends on axioms: [propext, Quot.sound]
+'UnaryScrabble.collinear_no_straddle' depends on axioms: [propext, Quot.sound]
+UnaryScrabble.score_win_iff_odd_moves (w m : Nat) (hw : 0 < w) :
+  match UnaryScrabble.scoresAfter w m with
+  | (s1, s2, snd) => s1 > s2 ↔ m % 2 = 1
+UnaryScrabble.scoreWinP1_zero_iff_normWin (G : UnaryScrabble.NormGame) (w : Nat) (hw : 0 < w) (n : Nat) (s : G.State) :
+  UnaryScrabble.ScoreWinP1 G w n s UnaryScrabble.Turn.p1 0 0 ↔ UnaryScrabble.NormWin G n s
+UnaryScrabble.compWin_iff_geoWin_uniform (G : UnaryScrabble.GeoGraph) (M : Nat) (hM : 1 ≤ M)
+  (hunif : ∀ (u v : Nat), G.halfLen u v = M) (d v : Nat) (vis : List Nat) :
+  UnaryScrabble.CompWin G ((2 * M + 1) * d) (UnaryScrabble.CompState.atNode v vis) ↔ UnaryScrabble.GeoWin G d v vis
+UnaryScrabble.grid_gap_unbridgeable (L : UnaryScrabble.Line) (hgrid : ∀ (x : Int), L x = true → x % 5 = 0) (a : Int) :
+  ¬UnaryScrabble.ValidLinePlay6 L a
+UnaryScrabble.segment_no_early_fire (L : UnaryScrabble.Line) (h0 : L 0 = false) (h1 : L 1 = false) (h2 : L 2 = true)
+  (h3 : L 3 = true) (h4 : L 4 = false) (h5 : L 5 = false) : ¬UnaryScrabble.ValidLinePlay6 L 0
+UnaryScrabble.segment_forward_fire (L : UnaryScrabble.Line) (hm1 : L (-1) = false) (h0 : L 0 = true) (h1 : L 1 = false)
+  (h2 : L 2 = true) (h3 : L 3 = true) (h4 : L 4 = false) (h5 : L 5 = false) (h6 : L 6 = false) :
+  UnaryScrabble.ValidLinePlay6 L 0
+UnaryScrabble.collinear_diode_block (L : UnaryScrabble.Line) (hleft : L (-1) = true) : ¬UnaryScrabble.ValidLinePlay6 L 0
+UnaryScrabble.collinear_no_straddle (L : UnaryScrabble.Line) (hm3 : L (-3) = true) (hm2 : L (-2) = true)
+  (h3 : L 3 = true) :
+  ¬UnaryScrabble.ValidLinePlay6 L (-3) ∧ ¬UnaryScrabble.ValidLinePlay6 L (-2) ∧ ¬UnaryScrabble.ValidLinePlay6 L (-1)
+=== UNARY-ALPHABET SCRABBLE (|Sigma|=1, |Delta|=1, w=6, k=3) VERIFICATION ===
+
+[PASS] 1. Single Edge (S -> T, L=3)
+       Geography P1 wins = True | Scrabble P1 wins = True | States = 4 | All moves score +6 = True
+[PASS] 2. 2-Edge Path (S -> M -> T, L=3,3)
+       Geography P1 wins = False | Scrabble P1 wins = False | States = 7 | All moves score +6 = True
+[PASS] 3. Start -> Split(A, B->C) [P2 wins via S->A]
+       Geography P1 wins = False | Scrabble P1 wins = False | States = 13 | All moves score +6 = True
+[PASS] 4. Start -> Split(A->A2, B->B2) [P1 wins both branches]
+       Geography P1 wins = True | Scrabble P1 wins = True | States = 16 | All moves score +6 = True
+[PASS] 5. Cycle Revisit Blocking (v0->M->S, S->M blocked, S->T wins P1)
+       Geography P1 wins = True | Scrabble P1 wins = True | States = 22 | All moves score +6 = True
+[PASS] 6. Cycle Revisit Suicide Check (S->M suicide, S->T->T2 loses -> P2 wins)
+       Geography P1 wins = False | Scrabble P1 wins = False | States = 25 | All moves score +6 = True
+[PASS] 7. Nested 2-Level Split (v0->S1, S1->S2(C1,C2->C3) or B->B2) [P1 wins]
+       Geography P1 wins = True | Scrabble P1 wins = True | States = 22 | All moves score +6 = True
+
+ALL 7 VERIFICATION SUITES PASSED 100% (FINITE WINNER AND SCORE CHECKS)!

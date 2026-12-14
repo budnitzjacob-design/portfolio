@@ -1,0 +1,50 @@
+da3114e6a3de33763838cb6e1fba13298d113d24006f3c4405a7ee88768c6c06  manuscripts/isl-windows.pdf
+7d6b812cd0b71732c0c83b7e74b5a3cc6bf3010c8c0e81175ec836f9fcbe7257  manuscripts/sources/isl-windows-verification.zip
+
+Lean checks the length obstruction, string and synchronous constructions, the length-preserving upper bound and a binary lower bound for fixed left and right radii. The comparison to Jang is in prose.
+
+'ComonadicISL.zipper_L1' depends on axioms: [propext]
+'ComonadicISL.zipper_L2' does not depend on any axioms
+'ComonadicISL.zipper_L3' depends on axioms: [propext]
+'ComonadicISL.epenthesis_not_zipper_or_writer' depends on axioms: [propext]
+'ComonadicISL.general_isl_monoidal_window_k_plus_1' depends on axioms: [propext, Quot.sound]
+'ComonadicISL.sync_isl_window_k' depends on axioms: [propext, Quot.sound]
+'ComonadicISL.lp_isl_window_2k_minus_1' depends on axioms: [propext, Quot.sound]
+'ComonadicISL.lp_isl_lower_bound_2k_minus_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComonadicISL.refutes_jang_conjecture_k_ge_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+ComonadicISL.zipper_L1 {α : Type} (z : ComonadicISL.ListZipper α) :
+  ComonadicISL.ListZipper.extend ComonadicISL.ListZipper.extract z = z
+ComonadicISL.zipper_L2 {α β : Type} (f : ComonadicISL.ListZipper α → β) (z : ComonadicISL.ListZipper α) :
+  (ComonadicISL.ListZipper.extend f z).extract = f z
+ComonadicISL.zipper_L3 {α β γ : Type} (f : ComonadicISL.ListZipper α → β) (g : ComonadicISL.ListZipper β → γ)
+  (z : ComonadicISL.ListZipper α) :
+  ComonadicISL.ListZipper.extend g (ComonadicISL.ListZipper.extend f z) =
+    ComonadicISL.ListZipper.extend (ComonadicISL.coKleisliComp f g) z
+ComonadicISL.epenthesis_not_zipper_or_writer :
+  (¬∃ f, ∀ (w : List Bool), w ≠ [] → ComonadicISL.applyZipper f w = ComonadicISL.epenthesisISL1.run w) ∧
+    ¬∃ f, ∀ (w : List Bool), w ≠ [] → ComonadicISL.applyWriter f w = ComonadicISL.epenthesisISL1.run w
+ComonadicISL.general_isl_monoidal_window_k_plus_1 {k : Nat} {A B : Type} (hk : k ≥ 1)
+  (T : ComonadicISL.ISLTransducer k A B) :
+  ComonadicISL.HasWindow (k - 1) 1 (ComonadicISL.strCoKleisli T) ∧
+    k - 1 + 1 + 1 = k + 1 ∧
+      ∀ (w : List A), w ≠ [] → (ComonadicISL.applyZipper (ComonadicISL.strCoKleisli T) w).flatten = T.run w
+ComonadicISL.sync_isl_window_k {k : Nat} {A B : Type} (hk : k ≥ 1) (T : ComonadicISL.ISLTransducer k A B) (d0 : B)
+  (hω : ∀ (q : ComonadicISL.ISLState A) (a : A), (T.omega q a).length = 1)
+  (hσ : ∀ (q : ComonadicISL.ISLState A), T.sigma q = []) :
+  ComonadicISL.HasWindow (k - 1) 0 (ComonadicISL.syncCoKleisli T d0) ∧
+    k - 1 + 1 + 0 = k ∧ ∀ (w : List A), ComonadicISL.applyZipper (ComonadicISL.syncCoKleisli T d0) w = T.run w
+ComonadicISL.lp_isl_window_2k_minus_1 {k : Nat} {A B : Type} (hk : k ≥ 1) (T : ComonadicISL.ISLTransducer k A B)
+  (d0 : B) (hlp : ComonadicISL.IsLengthPreserving T) :
+  ComonadicISL.HasWindow (k - 1) (k - 1) (ComonadicISL.lpCoKleisli T d0) ∧
+    k - 1 + 1 + (k - 1) = 2 * k - 1 ∧
+      ∀ (w : List A), ComonadicISL.applyZipper (ComonadicISL.lpCoKleisli T d0) w = T.run w
+ComonadicISL.lp_isl_lower_bound_2k_minus_1 (k : Nat) (hk : k ≥ 2) (g : ComonadicISL.ListZipper Bool → Bool) (L R : Nat)
+  (hwin : ComonadicISL.HasWindow L R g)
+  (hreal : ∀ (w : List Bool), w ≠ [] → ComonadicISL.applyZipper g w = (ComonadicISL.witnessTransducer k).run w) :
+  L ≥ k - 1 ∧ R ≥ k - 1 ∧ L + 1 + R ≥ 2 * k - 1
+ComonadicISL.refutes_jang_conjecture_k_ge_3 (k : Nat) (hk : k ≥ 3) :
+  ComonadicISL.IsLengthPreserving (ComonadicISL.witnessTransducer k) ∧
+    ∀ (g : ComonadicISL.ListZipper Bool → Bool) (L R : Nat),
+      ComonadicISL.HasWindow L R g →
+        (∀ (w : List Bool), w ≠ [] → ComonadicISL.applyZipper g w = (ComonadicISL.witnessTransducer k).run w) →
+          L + 1 + R > k + 1

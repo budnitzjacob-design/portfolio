@@ -1,0 +1,64 @@
+ffc922090076bce70bde33f5cc90b5650de7533a5c00f332bbb2b744a2376438  manuscripts/rainbow-cylinders.pdf
+23e9391ef3d7609d46a94d334ce8465819472bd5761c1e4646c59b81d0690a4a  manuscripts/sources/rainbow-cylinders-verification.zip
+
+Lean checks the two lower bounds, all odd circumferences, the stated multiples of four, the four-cycle classification, the additive two bound and the family with dimensions 4k and 10t. Literature comparisons are written.
+
+info: Singleton3RainbowCylinders: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [2/14] Built Singleton3RainbowCylinders.Basic (586ms)
+✔ [4/14] Built Singleton3RainbowCylinders.C4Exact (619ms)
+✔ [6/14] Built Singleton3RainbowCylinders.LowerBound (932ms)
+✔ [8/14] Built Singleton3RainbowCylinders.Constructions (2.4s)
+✔ [10/14] Built Singleton3RainbowCylinders.Main (691ms)
+✔ [12/14] Built Singleton3RainbowCylinders (144ms)
+Build completed successfully (14 jobs).
+Singleton3RainbowCylinders.theorem_lower_bound_general (m n : Nat) (hm : m ≥ 2) (hn : n ≥ 3) :
+  (∀ (S : Fin m → Fin n → Bool),
+      Singleton3RainbowCylinders.Is3Dom m n S → 2 * Singleton3RainbowCylinders.domWeight m n S ≥ m * n) ∧
+    ∀ (f : Fin m → Fin n → Fin 4),
+      Singleton3RainbowCylinders.IsS3RD m n f → 2 * Singleton3RainbowCylinders.s3rdWeight m n f ≥ m * n
+'Singleton3RainbowCylinders.theorem_lower_bound_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singleton3RainbowCylinders.theorem_lower_bound_odd_n (m n : Nat) (hm : m ≥ 2) (hn : n ≥ 3) (hodd : n % 2 = 1) :
+  (∀ (S : Fin m → Fin n → Bool),
+      Singleton3RainbowCylinders.Is3Dom m n S → Singleton3RainbowCylinders.domWeight m n S ≥ m * n / 2 + 1) ∧
+    ∀ (f : Fin m → Fin n → Fin 4),
+      Singleton3RainbowCylinders.IsS3RD m n f → Singleton3RainbowCylinders.s3rdWeight m n f ≥ m * n / 2 + 1
+'Singleton3RainbowCylinders.theorem_lower_bound_odd_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singleton3RainbowCylinders.theorem_exact_all_odd_n (m n : Nat) (hm : m ≥ 2) (hn : n ≥ 3) (hodd : n % 2 = 1) :
+  (∀ (S : Fin m → Fin n → Bool),
+      Singleton3RainbowCylinders.Is3Dom m n S → Singleton3RainbowCylinders.domWeight m n S ≥ m * n / 2 + 1) ∧
+    (∀ (f : Fin m → Fin n → Fin 4),
+        Singleton3RainbowCylinders.IsS3RD m n f → Singleton3RainbowCylinders.s3rdWeight m n f ≥ m * n / 2 + 1) ∧
+      ∃ f, Singleton3RainbowCylinders.IsS3RD m n f ∧ Singleton3RainbowCylinders.s3rdWeight m n f = m * n / 2 + 1
+'Singleton3RainbowCylinders.theorem_exact_all_odd_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singleton3RainbowCylinders.theorem_exact_mod4_0 (m n : Nat) (hm : m = 3 ∨ m ≥ 5) (hn : n ≥ 4) (hmod : n % 4 = 0) :
+  (∀ (S : Fin m → Fin n → Bool),
+      Singleton3RainbowCylinders.Is3Dom m n S → Singleton3RainbowCylinders.domWeight m n S ≥ m * n / 2) ∧
+    (∀ (f : Fin m → Fin n → Fin 4),
+        Singleton3RainbowCylinders.IsS3RD m n f → Singleton3RainbowCylinders.s3rdWeight m n f ≥ m * n / 2) ∧
+      ∃ f, Singleton3RainbowCylinders.IsS3RD m n f ∧ Singleton3RainbowCylinders.s3rdWeight m n f = m * n / 2
+'Singleton3RainbowCylinders.theorem_exact_mod4_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singleton3RainbowCylinders.theorem_exact_C4_all_m (m : Nat) (hm : m ≥ 1) :
+  (∀ (f : Fin m → Fin 4 → Fin 4),
+      Singleton3RainbowCylinders.IsS3RD m 4 f →
+        Singleton3RainbowCylinders.s3rdWeight m 4 f ≥ Singleton3RainbowCylinders.exactC4Val m) ∧
+    ∃ f,
+      Singleton3RainbowCylinders.IsS3RD m 4 f ∧
+        Singleton3RainbowCylinders.s3rdWeight m 4 f = Singleton3RainbowCylinders.exactC4Val m
+'Singleton3RainbowCylinders.theorem_exact_C4_all_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+Singleton3RainbowCylinders.theorem_upper_bound_even_mod4_2 (m n : Nat) (hm : m ≥ 6) (hme : m % 2 = 0) (hn : n ≥ 6)
+  (hmod : n % 4 = 2) :
+  ∃ f, Singleton3RainbowCylinders.IsS3RD m n f ∧ Singleton3RainbowCylinders.s3rdWeight m n f = m * n / 2 + 2
+'Singleton3RainbowCylinders.theorem_upper_bound_even_mod4_2' depends on axioms: [propext, Quot.sound]
+Singleton3RainbowCylinders.theorem_exact_P4k_C10t (k t : Nat) (hk : k ≥ 1) (ht : t ≥ 1) :
+  (∀ (S : Fin (4 * k) → Fin (10 * t) → Bool),
+      Singleton3RainbowCylinders.Is3Dom (4 * k) (10 * t) S →
+        Singleton3RainbowCylinders.domWeight (4 * k) (10 * t) S ≥ 20 * k * t) ∧
+    (∀ (f : Fin (4 * k) → Fin (10 * t) → Fin 4),
+        Singleton3RainbowCylinders.IsS3RD (4 * k) (10 * t) f →
+          Singleton3RainbowCylinders.s3rdWeight (4 * k) (10 * t) f ≥ 20 * k * t) ∧
+      ∃ f,
+        Singleton3RainbowCylinders.IsS3RD (4 * k) (10 * t) f ∧
+          Singleton3RainbowCylinders.s3rdWeight (4 * k) (10 * t) f = 20 * k * t
+'Singleton3RainbowCylinders.theorem_exact_P4k_C10t' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL 358 INDEPENDENT S3RD CONSTRUCTIONS VERIFIED 100% PASS!

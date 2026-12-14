@@ -1,0 +1,77 @@
+# Testing replies in two-move checkers with kings
+
+December 13, 2026. Source release 1. Extract and run from this directory, with Python 3.10 or later and Lean 4.36.0 via elan. No additional Lean packages. Leave assertions enabled.
+
+    lean CheckersTheorems.lean
+    python3 original.py
+    python3 verify.py
+    python3 bitcheck.py
+    python3 parity.py
+    python3 gate.py
+    tectonic checkers.tex
+
+Compare Lean types and axioms to audit.txt. The namespace is CheckersTheorems. The commands after Lean are independent of it. The PDF build uses Tectonic. The counts file records columns side, positions, initially stuck, failure of elimination, failure of both objectives. The play rows give side, reachable states and two values for Black (normal then misère, 1 win, 0 draw, -1 loss).
+
+* Theorem 1 is a written algorithm. The two paths counting implication is optional_bound. Its inputs include the sharing and missing-mark hypotheses. Flow, disjoint paths, trails and polynomial time are prose. No implementation of the full algorithm is claimed.
+* Lemma 2 uses the Euler criterion in prose. at_most_one_per_parity and at_most_two_mate_in_one use weaker geometric data with coverage, parity, noncollision and indicated initial jumps. Legal capture sequences supply these hypotheses. parity.py independently enumerates captures and compares the predicted start sets. Its rows count zero, one and two winners for a fixed mover.
+* Lemma 3 uses four_leaves for the four distinct squares with a unique target neighbor under the stated diagonal extrema. Existence of extrema and the implication to odd degrees are written.
+* Lemma 4 cites Robertson and Seymour. The nine-edge example following Theorem 1 uses zero-based edge indices 3,4,5,7 in original.py. It concerns abstract paths only.
+* Proposition 5 is exhaustive Python enumeration. verify.py handles all four sizes, original.py checks side four and bitcheck.py checks side five independently using absolute colors. coop3_invariant_never_terminates concerns the four-cycle model. The coordinate translation is written. collinear_step_forces_capture and exists_three_diagonal_ge4 concern geometry only.
+* Proposition 6 is computed in verify.py and original.py using distinct state encodings and propagation algorithms. Neither finite table is verified in Lean.
+* Lemma 7 uses a written spacing argument with gate.py for a single module. suicidal_reserve_no_activation and suicidal_reserve_with_activation prove arithmetic inequalities only. Neither the strategy assumptions nor a hardness reduction are certified.
+
+CheckersTheorems.at_most_one_per_parity {B R : List CheckersTheorems.Sq} {b1 b2 : CheckersTheorems.Sq}
+  (m1 : CheckersTheorems.MateInOne B R b1) (m2 : CheckersTheorems.MateInOne B R b2)
+  (hfirst2 : ∃ r2, r2 ∈ R ∧ ∃ v2 d2, (b2, r2, v2, d2) ∈ m2.steps)
+  (hpar : CheckersTheorems.parity b1 = CheckersTheorems.parity b2) : b1 = b2
+'CheckersTheorems.at_most_one_per_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CheckersTheorems.at_most_two_mate_in_one {B R : List CheckersTheorems.Sq} {r0 : CheckersTheorems.Sq} (hr0 : r0 ∈ R)
+  {b1 b2 b3 : CheckersTheorems.Sq} (m1 : CheckersTheorems.MateInOne B R b1) (m2 : CheckersTheorems.MateInOne B R b2)
+  (m3 : CheckersTheorems.MateInOne B R b3) (hf2 : ∃ r, r ∈ R ∧ ∃ v d, (b2, r, v, d) ∈ m2.steps)
+  (hf3 : ∃ r, r ∈ R ∧ ∃ v d, (b3, r, v, d) ∈ m3.steps) : b1 = b2 ∨ b1 = b3 ∨ b2 = b3
+'CheckersTheorems.at_most_two_mate_in_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CheckersTheorems.optional_bound {E : Type} (P Q forced marked : E → Prop) (shared : ∀ (e : E), P e → Q e → forced e)
+  (pm : ∀ (x y : E), marked x → marked y → ¬P x → ¬P y → x = y)
+  (qm : ∀ (x y : E), marked x → marked y → ¬Q x → ¬Q y → x = y) (a b c : E) (ha : marked a) (hb : marked b)
+  (hc : marked c) (na : ¬forced a) (nb : ¬forced b) (nc : ¬forced c) : a = b ∨ a = c ∨ b = c
+'CheckersTheorems.optional_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CheckersTheorems.coop3_invariant_never_terminates {s0 s : CheckersTheorems.Dark3 × CheckersTheorems.Dark3 × Bool}
+  (h0 : s0.fst ≠ s0.snd.fst) (hreach : CheckersTheorems.Coop3Reach s0 s) :
+  s.fst ≠ s.snd.fst ∧
+    if s.snd.snd = false then ∃ b', CheckersTheorems.adj3 s.fst b' = true ∧ b' ≠ s.snd.fst
+    else ∃ r', CheckersTheorems.adj3 s.snd.fst r' = true ∧ r' ≠ s.fst
+'CheckersTheorems.coop3_invariant_never_terminates' depends on axioms: [propext]
+CheckersTheorems.collinear_step_forces_capture (u : CheckersTheorems.Sq) (d : CheckersTheorems.Dir) :
+  CheckersTheorems.IsJumpOver u (CheckersTheorems.step u d) (CheckersTheorems.jumpDst u d) d
+'CheckersTheorems.collinear_step_forces_capture' does not depend on any axioms
+CheckersTheorems.exists_three_diagonal_ge4 (n : Nat) (hn : n ≥ 4) :
+  (0 < n ∧ 1 < n ∧ (0 + 1) % 2 = 1) ∧ (1 < n ∧ 2 < n ∧ (1 + 2) % 2 = 1) ∧ 2 < n ∧ 3 < n ∧ (2 + 3) % 2 = 1
+'CheckersTheorems.exists_three_diagonal_ge4' depends on axioms: [propext, Classical.choice, Quot.sound]
+CheckersTheorems.suicidal_reserve_no_activation (G M b_b2cl r_b2cl : Nat) (hM_r : r_b2cl ≤ M) :
+  have F_R := 2 * G;
+  have F_B := F_R + M + 1;
+  F_R + r_b2cl < F_B + b_b2cl
+'CheckersTheorems.suicidal_reserve_no_activation' depends on axioms: [propext, Quot.sound]
+CheckersTheorems.suicidal_reserve_with_activation (G M b_spent r_spent b_rem_b2cl : Nat) (hG_pos : G ≥ 1)
+  (hG : b_spent ≤ G) (hR : r_spent ≤ G) (hb : b_rem_b2cl ≤ M) :
+  have F_R := 2 * G;
+  have F_B := F_R + M + 1;
+  r_spent < F_R ∧ F_B + b_rem_b2cl < F_R - r_spent + 2 * F_B
+'CheckersTheorems.suicidal_reserve_with_activation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CheckersTheorems.four_leaves (R : CheckersTheorems.Sq → Prop) (a b c d : CheckersTheorems.Sq) (ha : R a) (hb : R b)
+  (hc : R c) (hd : R d) (top : ∀ (w : CheckersTheorems.Sq), R w → w.x + w.y ≤ a.x + a.y)
+  (bot : ∀ (w : CheckersTheorems.Sq), R w → c.x + c.y ≤ w.x + w.y) (ab : a.x + a.y = b.x + b.y)
+  (cd : c.x + c.y = d.x + d.y) (hi : ∀ (w : CheckersTheorems.Sq), R w → w.x + w.y = a.x + a.y → a.x ≤ w.x ∧ w.x ≤ b.x)
+  (lo : ∀ (w : CheckersTheorems.Sq), R w → w.x + w.y = c.x + c.y → c.x ≤ w.x ∧ w.x ≤ d.x) :
+  have p := { x := a.x, y := a.y + 1 };
+  have q := { x := b.x + 1, y := b.y };
+  have r := { x := c.x - 1, y := c.y };
+  have s := { x := d.x, y := d.y - 1 };
+  CheckersTheorems.Leaf R p ∧
+    CheckersTheorems.Leaf R q ∧
+      CheckersTheorems.Leaf R r ∧ CheckersTheorems.Leaf R s ∧ p ≠ q ∧ p ≠ r ∧ p ≠ s ∧ q ≠ r ∧ q ≠ s ∧ r ≠ s
+'CheckersTheorems.four_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+4b6c1b4991ff5f69806f37373aa6f80caf1e1f370dc0b81c7908a5d4f7f7abe1  manuscripts/checkers-replies.pdf
+2fd1a59dfdb901c9f4ab0f0c2233567bc81268c6bba8310b6a4c5bdb3d67dd88  manuscripts/sources/checkers-replies.tex
+195773f90c31e171c33cc0b475a68946a324637725fb063be752f75ae742dbc5  manuscripts/sources/checkers-replies-verification.zip

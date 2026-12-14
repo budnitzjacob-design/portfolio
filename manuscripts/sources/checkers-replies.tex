@@ -1,0 +1,250 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\usepackage{booktabs}\emergencystretch=2em\title{\LARGE\bfseries Testing replies in two-move checkers\\with kings}
+\author{Jacob Budnitz}
+\date{December 13, Year}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Can Red reply to a proposed first move so that Black cannot capture every remaining red piece in one turn? For kings we give a polynomial test when every possible final landing has degree at most two in the moving king's jump graph. At arbitrary degrees we identify a narrower obstruction involving a single Eulerian graph. We also count cooperative failures on boards through side five, separating elimination from stalemate, and give a local construction for the version in which a player wins by running out of jumps.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+\section{The reply problem}
+
+Bosboom, Congero, Demaine, Demaine and Lynch~\cite[Section~7]{B} ask about mate in two, cooperative elimination and mis\'ere checkers. We study restricted instances of each. Their Theorem~3.3 tests whether a player can avoid taking everything on the current turn. Here the choice of a Red trail changes which Black pieces remain available to take everything on the \emph{next} turn.
+
+Use the squares $(r,c)$ with $0\le r,c<n$ and $r+c$ odd. A king steps one square diagonally or jumps an adjacent opponent to the vacant square just beyond, removing the opponent. A capture takes precedence over any step. The same king must continue jumping until stuck, with a choice among available jumps. A turn means the entire sequence. We test capture of every opponent, so that mere immobilization does not count.
+
+Consider an explicit board of kings with both colors present, Red to move. A reply is safe if Black cannot capture all Red pieces in the following turn. A reply removing all Black pieces is safe. We ask for a legal reply, so a player with no move has none.
+
+Rotate the board using $x=(r+c-1)/2$ and $y=(r-c-1)/2$. Steps are now unit coordinate moves. A jump preserves the pair of residues modulo two. For each Red source $s$, make a graph $H_s$ on $s$ and vacant squares of its parity. Join two vertices at axial distance two if their midpoint holds Black. Each Black piece labels at most one edge because the parity fixes the axis. A nonempty trail from $s$ is exactly a sequence of jumps, since edges cannot be reused, vacated squares may be revisited, and removed midpoints are outside the landing parity. The trail is a legal turn precisely when it uses every edge incident with its endpoint $t$.
+
+\begin{theorem}\label{test}
+There is a polynomial algorithm for deciding whether a safe reply exists among steps and captures ending at $t$ with $\deg_{H_s}(t)\le 2$. For any fixed $(s,t)$ the degree restriction can be dropped unless exactly one candidate Black graph defined below is viable and all its degrees are even.
+\end{theorem}
+
+Thus a proposed first Black move can be verified in polynomial time if every Red jump graph has maximum degree two. For the version asking for a first move satisfying that checkable restriction and winning against every legal reply, the first move is a polynomial certificate. Here we require a Red reply to exist and exclude first moves that already end the game. We do not decide unrestricted mate in two.
+
+\section{Where can the last capture begin?}
+
+Fix the set $R$ of remaining Red squares, which is nonempty. A Black turn taking all of $R$ must cross a chosen $r_0\in R$ on one of two axes. This leaves two possible Black parities. For each, draw the edge through every $r\in R$ whose two ends have that parity, initially ignoring Black occupancy. Reject the parity if an edge is missing or outside the board. Keep only incident vertices. This is the jump graph construction of~\cite{F} with occupancy checked last. Call the graph viable if it is connected with zero or two odd vertices. Its possible Euler trail starts $U$ are all incident vertices in the even case and the two odd vertices otherwise.
+
+\begin{lemma}\label{starts}
+Write $S$ for the Black pieces on the vertices of a viable graph. A capture of all Red pieces in this parity exists exactly when $S$ consists of a single piece in $U$. In particular there are at most two winning pieces overall.
+\end{lemma}
+\begin{proof}
+Every endpoint of every edge must be visited. A stationary Black piece there prevents this, and the moving piece must start at an endpoint. Conversely, with the stated occupancy an Euler trail from that start is legal. All targets have parity different from every landing in this class. The last jump removes the last opponent, ending the turn.
+\end{proof}
+
+The bound is sharp. Place one Red king at an interior square with a Black king immediately to its left and one just below it in rotated coordinates, leaving the other two neighbors vacant. Either Black king can take Red. Even for men the upper bound persists, since relaxing their movement restrictions to king moves preserves a turn that takes every opponent.
+
+\begin{lemma}\label{extreme}
+If both graphs are viable, each has exactly two odd vertices.
+\end{lemma}
+\begin{proof}
+Together the two graphs use both axes at each target. At any incident vertex the degree in its graph is therefore the number of neighboring targets. On the highest occupied line $x+y=h$ choose targets $a,b$ of smallest and largest $x$. The squares just above $a$ and just right of $b$ each have one target neighbor. For example, a second neighbor above $a$ would require a higher sum or a smaller $x$ on the same line. On the lowest occupied line take the left neighbor of its leftmost target and the lower neighbor of its rightmost target. These are two more leaves. The upper pair have distinct abscissas and lie strictly above the occupied sums, and the lower pair have distinct abscissas and lie strictly below. Viability allows only two odd vertices per graph, proving the claim.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(230,88)
+\put(40,43){\line(1,0){136}}
+\put(108,9){\line(0,1){68}}
+\put(108,43){\circle*{9}}
+\put(117,51){$r_0$}
+\put(40,43){\circle{8}}\put(176,43){\circle{8}}
+\put(108,9){\circle{8}}\put(108,77){\circle{8}}
+\put(9,40){$P_1$}\put(189,40){$P_1$}
+\put(119,74){$P_2$}\put(119,6){$P_2$}
+\end{picture}
+\caption{Each target contributes one edge to each parity graph when both exist. The two edges cross at the target without sharing a vertex. For one target the four endpoints are the four leaves of Lemma~\ref{extreme}.}
+\end{figure}
+
+\section{Testing a Red trail}
+
+Fix $s,t$ and set $R=(R_{\rm old}\setminus\{s\})\cup\{t\}$. For each viable graph mark the set $S$ of its vertices occupied by Black \emph{before} the reply. A mark disappears precisely when Red traverses the edge of $H_s$ labelled by that piece. A mark without such an edge is permanent. Thus a requirement to preserve a mark deletes an edge if present, while a requirement to remove a permanent mark is impossible.
+
+\begin{lemma}\label{route}
+Given a constant number of required edges and any forbidden edges in an undirected graph, existence of a trail from $s$ to $t$ satisfying these constraints is decidable in polynomial time.
+\end{lemma}
+\begin{proof}
+Delete forbidden edges, rejecting conflicts. Enumerate the order and direction of the required edges and temporarily remove them. Connect the successive gaps, including the initial and final gaps, by mutually edge-disjoint paths, taking empty paths for equal ends. This suffices by concatenation. Conversely, cutting a trail at the required edges and erasing closed subwalks within each gap gives such paths.
+
+Attach a separate new pendant edge for each terminal occurrence and use these edges as terminals in the line graph. Edge-disjoint paths give vertex-disjoint paths there. In reverse, shorten each line-graph path to an induced path. Consecutive meetings at the same end of an internal edge would give a chord, so the sequence traverses actual edges. Strip the pendants and erase cycles. The number of pairs is fixed, so the disjoint paths theorem~\cite{RS} applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{test}]
+If no capture exists, enumerate legal steps and apply Lemma~\ref{starts}. Otherwise enumerate the source and endpoint of a capture. Require all edges incident with $t$, at most four, rejecting degree zero. When $s=t$ this also ensures a nonempty return.
+
+For each viable graph with two odd vertices, safety in that parity is the union of three conditions.
+\begin{itemize}
+\item Preserve one specified mark outside $U$.
+\item Preserve two distinct specified marks.
+\item Remove all marks in $U$, at most two.
+\end{itemize}
+Enumerate all choices. These conditions are exhaustive by Lemma~\ref{starts}, including when no mark survives. Combine one choice per viable graph and apply Lemma~\ref{route}. The number of choices is polynomial. This handles zero viable graphs as well, and Lemma~\ref{extreme} leaves only the case of a single viable even graph.
+
+In this last case safety requires zero or at least two surviving marks. Suppose $\deg(t)\le2$ in $H_s$. If $s\ne t$, the endpoint must have degree one by trail parity. Remove $t$ and its required final edge, leaving a trail from $s$ to the neighbor of $t$. If $s=t$, its degree must be two. Remove $t$ and the two required edges, leaving a trail between the neighbors. Conversely each such trail extends to a maximal turn. Call the remaining terminals $u,v$ and discard marks consumed by the removed edges.
+
+Reject if $u,v$ are disconnected. Test every pair of marks for simultaneous survival by deleting their edges and checking connectivity. A successful test gives a safe reply. Otherwise every connecting path misses at most one mark. A mark is mandatory if every connecting path uses its edge, as tested by deletion. Every connecting trail uses these mandatory edges too.
+
+There are at most two other marks. Indeed, double the capacity of every edge separating $u$ from $v$ upon deletion, giving all other edges capacity one. Every separating cut now has capacity at least two. Integral flow supplies two paths sharing only mandatory edges of the connection. Each misses at most one mark and every nonmandatory mark is missed by at least one of them. For $u=v$ take two empty paths. It remains to require removal of the at most two nonmandatory marks, using Lemma~\ref{route} in the remaining graph. This tests exactly the zero-survivor possibility.
+\end{proof}
+
+The last argument relies on a single connection. For instance, take edges $51,15,02,13,04,03,25,45,34$ on vertices $0$ through $5$, treating the first two as parallel. For edge-disjoint simple paths joining $0$ to $1$ and $2$ to $3$, the six distinct edge unions each miss one of $13,04,03,45$, with every omission possible. The supplied enumeration checks this abstract example. It makes no claim of board realizability.
+
+\section{Cooperation and stalemate}
+
+In Section~7 of~\cite{B} the players cooperate to eliminate a color. We also test the alternative goal that accepts stalemate, meaning that the mover has no legal turn even though both colors remain.
+
+\begin{proposition}
+For kings alone, the following counts include both colors and both choices of turn. The last columns count positions from which elimination is impossible and those from which neither goal can be reached.
+\end{proposition}
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Side & Positions & Initially stuck & Fail elimination & Fail both\\
+\midrule
+2 & 4 & 4 & 4 & 0\\
+3 & 100 & 36 & 100 & 24\\
+4 & 12,100 & 1,044 & 1,352 & 0\\
+5 & 1,046,500 & 20,824 & 28,192 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+For $d=\lfloor n^2/2\rfloor$ squares, excluding positions missing a color gives $2(3^d-2\cdot2^d+1)$ states. The program \texttt{verify.py} identifies the mover as positive and reverses signs after each turn. From each piece it tries every jump recursively, retaining only completed sequences. If no jump exists it tries all steps. Record reverse links between two-color positions. Seed the search with states having a move eliminating a color, adding stuck states for the alternative goal. Repeatedly include all predecessors. Induction on path length proves that this marks precisely the successful positions. Double the unmarked counts to undo color identification. A separate bit-mask implementation checks side five without this symmetry.
+
+On side three the playable squares form a cycle without a straight triple. With one king of each color there is always an empty neighbor and this remains true after any step. These $4\cdot3\cdot2=24$ states account for the last column on that board.
+\end{proof}
+
+On side five, $28{,}192-20{,}824=7{,}368$ failures of elimination start with a legal move. The distinction persists even after excluding initially stuck positions. The table gives no universal maneuvering theorem for larger boards.
+
+\section{Adversarial play on small boards}
+
+Start with Black men on row zero moving toward increasing rows and Red men on row $n-1$ moving toward decreasing rows, on every playable square of those rows. Black moves first. Men step and jump forward only. Reaching the last row crowns a man and ends the turn. A player unable to move loses in normal play and wins in mis\'ere play. Infinite play is a draw, with no move clock or repetition cutoff.
+
+\begin{proposition}
+For these one-row starts the reachable state counts and optimal outcomes are as follows.
+\end{proposition}
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Side & States & Normal & Mis\'ere\\
+\midrule
+4 & 2,409 & Draw & Red wins\\
+5 & 29,305 & Red wins & Black wins\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+Enumerate reachable placements with rank and turn, stopping at positions without a move. Label terminals according to the rule, always from the mover's perspective. A losing successor gives a win, and an all-winning nonempty successor list gives a loss. Iterate to stability. By induction each assigned label has a finite forcing strategy. Each unlabelled state has an unlabelled successor and no losing successor, so either player can avoid defeat. The two implementations use forward scans and reverse propagation respectively.
+\end{proof}
+
+\section{A reserve for mis\'ere play with compulsory jumps}
+
+Now prohibit quiet moves. The first player without a jump wins. On an explicit board the problem lies in PSPACE by depth-first search, since the total number of individual captures is less than the initial piece count for a nonempty board. The normal-play hardness construction in~\cite[Theorem~4.1]{B} rewards Black with extra turns. To reverse that effect we give those turns to Red.
+
+\begin{lemma}
+For any positive integer $L$, one traversal of an isolated straight Black wire can release $L$ independent single-turn Red captures. Before traversal the attached pieces have no jumps.
+\end{lemma}
+\begin{proof}
+In rotated coordinates put Red kings at $(x,0)$ for even $x$ from $-4$ to $10(L-1)+4$. Leave the intervening squares empty. At each $x=10i$, $0\le i<L$, add Red kings at heights $-1,2,3$ and a Black king at height $1$. Keep the surrounding area empty and translate the wire well inside a sufficiently large board.
+
+In each vertical column the colors from bottom to top are Red, Red, Black, Red, Red. Both potential jumps by Black have occupied landings, as do the two over Black. A Black king entering at $(-5,0)$ jumps along the row, landing only at odd abscissas, with no vertical alternative. It stops one square beyond the last wire piece. In each column the resulting hole at height zero lets Red jump from height two over Black. This removes the only local Black king, ends the turn and leaves the other columns undisturbed. The terminal Black king is five columns from the nearest attachment. Spacing the columns by ten makes the checks independent.
+\end{proof}
+
+An isolated row of two Red kings followed by a Black king with empty surroundings gives one Red turn, and exchanging colors gives one Black turn. Suppose a separate simulation has at most $M$ turns outside these reserves, including any triggering turn. Give Red $2G$ isolated turns and Black $F=2G+M+1$, for $G\ge1$. If Red can prevent activation, Red has at most $2G+M$ turns against at least $F$ available to Black, so Red wins. If Black can force activation within $G$ Black turns despite reserve moves, Red cannot already have run out. Releasing $2F$ Red turns gives Red more than the $F+M$ remaining upper bound for Black, so Black wins. This assumes isolation throughout. Both strategy implications with passes and a connection to the simulation still need proof for a hardness reduction.
+
+\section{Verification and priority}
+
+Lean checks the parity argument under explicit trail hypotheses, the four extreme neighbors given extremizers, the counting step for two paths, the four-cycle invariant, local geometry and the reserve inequalities. The move-to-graph translation, algorithm, wire and complexity arguments are written proofs. Python checks the tables, multigraph and isolated wire. We also compared predicted winning starts with direct captures on every two-color king placement of sides four and five.
+
+The Euler test and the normal compulsory-jump reduction are prior work. The restricted reply algorithm appears new. We found no matching earlier tables under the specified conventions, but priority is uncertain. The three unrestricted questions in~\cite{B} remain outside these results.
+
+\section{Contributions and use of artificial intelligence}
+
+Jacob Budnitz directed problem selection, scope and verification standards. Google Gemini drafted the initial arguments, Lean lemmas and bit-mask computations. OpenAI Codex developed the four-leaf argument, completed the restricted reply test for kings, constructed the local reserve, extended the Lean checks, independently enumerated positions, reviewed prior work and revised the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{B} J. Bosboom, S. Congero, E. D. Demaine, M. L. Demaine and J. Lynch,
+\emph{Losing at Checkers is Hard}, The Mathematics of Various Entertaining Subjects, vol. 3, Princeton University Press, 2019. Section numbers refer to \href{https://arxiv.org/abs/1806.05657}{arXiv:1806.05657}.
+\bibitem{F} A. S. Fraenkel, M. R. Garey, D. S. Johnson, T. Schaefer and Y. Yesha,
+\emph{The complexity of checkers on an $N\times N$ board}, FOCS 1978, 55--64.
+\bibitem{RS} N. Robertson and P. D. Seymour, \emph{Graph minors. XIII. The disjoint paths problem}, J. Combin. Theory Ser. B \textbf{63} (1995), 65--110.
+\end{thebibliography}
+\end{document}

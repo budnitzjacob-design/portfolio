@@ -80,7 +80,7 @@
 \setlength{\abovedisplayshortskip}{\baselineskip}
 \setlength{\belowdisplayshortskip}{\baselineskip}
 \begin{abstract}
-A word represents a graph when two distinct letters alternate exactly when their vertices are adjacent. On a three-row rook board with at least four columns, four copies of each square suffice and three are impossible. We prove the lower bound suggested by Kitaev and Pyatkin by reducing the smallest board to ten cases. A construction for arbitrary rectangles uses one more copy than the shorter side. The lower bound also excludes three copies for bishop boards with both sides at least six.
+A word represents a graph when two distinct letters alternate exactly when their vertices are adjacent. On a three-row rook board with at least four columns, four copies of each square suffice and three are impossible. We prove the lower bound suggested by Kitaev and Pyatkin by reducing the smallest board to ten cases. The Broere--Zantema construction for rectangles uses one more copy than the shorter side. The lower bound also excludes three copies for bishop boards with both sides at least six.
 \end{abstract}
 \maketitle
 \thispagestyle{fancy}
@@ -99,9 +99,9 @@ In a recent paper, Kitaev and Pyatkin~\cite{KP26} initiated a systematic study o
 \]
 In Section~2.3 and Table~2(a) of~\cite{KP26}, the determination of $\Rep(\Rook_{3,n})$ for $n \ge 4$ was left open: the authors noted that a computer search found no $3$-uniform word representing $\Rook_{3,4}$, remarked that they did not regard that computation as a proof, and did not provide a general upper bound for $\Rep(\Rook_{3,n})$ beyond finiteness from Cartesian products.
 
-In this note we resolve the entire $m = 3$ row of Table~2(a) of~\cite{KP26} and establish a general linear upper bound for all rook graphs, together with a consequence for bishop graphs.
+In this note we resolve the entire $m = 3$ row of Table~2(a) of~\cite{KP26} by combining a new lower bound with the product theorem of Broere and Zantema~\cite{BZ}. We also deduce a lower bound for bishop graphs.
 
-\begin{theorem}\label{thm:upper}
+\begin{theorem}[Broere--Zantema, specialized]\label{thm:upper}
 For all integers $m, n \ge 1$, the rook graph $\Rook_{m,n}$ is $(\min(m, n) + 1)$-representable; that is,
 \[
   \Rep(\Rook_{m,n}) \le \min(m, n) + 1.
@@ -120,7 +120,7 @@ For all integers $m, n \ge 6$, the $m \times n$ bishop graph $\Bishop_{m,n}$ sat
 \end{theorem}
 
 
-Kitaev and Pyatkin's Theorem~8 supplies the two-row construction. Their Proposition~9 already gives the diagonal reduction used below, and their discussion in Section~2.4 establishes finiteness for bishops. The new step for bishops is the numerical lower bound. We know of no earlier proof of the three-row result or of this general construction. Priority remains uncertain.
+Theorem~10 of~\cite{BZ} gives a $(k+m-1)$-uniform word for $G\mathbin{\square}K_m$ when $G$ has a $k$-uniform word and $k>1$. Take $G=K_n$ and repeat a permutation twice. This gives $m+1$ copies, and transposition gives Theorem~\ref{thm:upper}. The contribution here is the exclusion of three copies on the $3\times4$ board. The exact three-row value follows. Proposition~9 and Section~2.4 of~\cite{KP26} supply the bishop reduction and finiteness. We found no earlier proof of the obstruction, but priority remains open.
 \section*{Positional Representations and Preliminaries}
 
 For a simple graph $G = (V, E)$ and an integer $k \ge 1$, a $k$-uniform word $w$ representing $G$ is canonically encoded by its \emph{positional representation}: a map $p : V \times [k] \to \mathbb{N}$ such that
@@ -170,6 +170,8 @@ Round & Column 0 & Column 1 & Column 2 & Extra row\\\midrule
 \end{tabular}
 \caption{Read each round from left to right to form $W_{2,3}$. Each two-digit label gives the row and column of one square. The extra row repeats the first square of each column in order.}
 \end{figure}
+
+To compare the words directly, use two copies of the increasing column order in~\cite{BZ}. Label their layer $j$ by row $t=m-j$. Their factor $f_j$ writes the first copy as $B_t$ and the second as $A_{(t+1)\bmod m}$. Thus moving their final $A_0$ to the front gives exactly $W_{m,n}$. Such a rotation preserves alternation because every two-letter projection has equal multiplicities and hence alternates precisely when it alternates cyclically. We give a direct positional proof below.
 
 For $m = 2$, $W_{2,n}$ coincides with the $3$-uniform construction of Kitaev and Pyatkin's Theorem~8~\cite{KP26}. In general, each vertex $(r, c) \in [m] \times [n]$ appears once in $A_t$ for every $t \in [m]$ (at $s = (r - t) \bmod m$) and once in $B_r$. Thus its $m+1$ occurrence positions $p((r,c), j)$ for $j \in \{0, 1, \dots, m\}$ are given in closed form by
 \[
@@ -311,6 +313,12 @@ Running \texttt{lake build} succeeds with zero errors and zero warnings, and \te
 Jacob Budnitz set the research objective and the standards for verification and publication. Google Gemini explored constructions and obstructions with Python and CP-SAT, drafted the argument and manuscript, and developed the Lean formalization. OpenAI Codex reviewed the source comparison, replayed the Lean proofs, implemented the independent comparison check and revised the exposition.
 
 \begin{thebibliography}{9}
+
+\bibitem{BZ}
+B.~Broere and H.~Zantema,
+\emph{The $k$-dimensional cube is $k$-representable},
+J. Autom. Lang. Comb. \textbf{24} (2019), 3--12.
+See Theorem~10 in \href{https://arxiv.org/abs/1808.01800}{arXiv:1808.01800}.
 
 \bibitem{HKP11}
 M.~M. Halld\'orsson, S.~Kitaev, and A.~Pyatkin,

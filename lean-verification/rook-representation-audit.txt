@@ -1,6 +1,6 @@
 # Representation numbers of rook graphs with three rows
 
-Release 1, December 13, 2026. From this directory run
+Release 2, December 13, 2026. From this directory run
 
     python3 closure.py
     cd ChessboardRepNumber
@@ -16,6 +16,8 @@ Lean 4.36.0, no external packages. Compare with audit.log. All declarations belo
 * The independent Python table reports s1, s2 and closed leaves. Number squares 4r+c and positions 12j+4r+c. Expected counts in order are 8,2,2,2,2,2,2,2,4,3. An open branch raises an exception. These counts, literature and priority are outside Lean.
 Input archive SHA-256 ba64b8bc08cc7eaba38d636844f27608432234151748ec85f5a2d56d3d0fb502
 
+Priority correction. Theorem 1 and its word specialize Broere and Zantema, arXiv:1808.01800, Theorem 10, up to layer labels and rotation. The comparison is in prose. The new claim concerns the obstruction in Theorem 2. Theorem 3 applies Kitaev and Pyatkin, Proposition 9. The Lean sources are unchanged.
+
 ChessboardRepNumber.rook_rep_upper_bound (m n : Nat) (hm : 1 ≤ m) (hn : 1 ≤ n) :
   ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.RookGraph m n) (min m n + 1)
 'ChessboardRepNumber.rook_rep_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -30,6 +32,6 @@ ChessboardRepNumber.bishop_rep_number_ge_four (m n : Nat) (hm : 6 ≤ m) (hn : 6
   ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.BishopGraph m n) k
 'ChessboardRepNumber.bishop_rep_number_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-162010d6c627702cbfe955f9425a64c48246c902d57c30db5048526f35e7bdad  manuscripts/rook-representation.pdf
-d78f2fe0d1ce2b73aa9ef404dd6ed9210f574b8e9d571133598972799f9bd247  manuscripts/sources/rook-representation.tex
-aed41261de208a16ce2df5489c94482fe0899a7022667b6e9ed4ef31c699592b  manuscripts/sources/rook-representation-verification.zip
+3ebbe6603450e5f0faa350176c30f51f82607e97bf8161808c7bf296fbfd661d  manuscripts/rook-representation.pdf
+d7b53ecebd8fa7809d757dbd05aa896bbff74d6a8d4473928e7b2cc39af9a8f1  manuscripts/sources/rook-representation.tex
+568d6045fcc0ce658f233ecd15d1cc88f190f10ed3a6278e9ab97b7dbb925766  manuscripts/sources/rook-representation-verification.zip

@@ -1,0 +1,171 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\usepackage{xcolor,booktabs}
+\definecolor{redcard}{HTML}{A42D3B}
+\definecolor{ink}{HTML}{113C4B}
+\newcommand{\s}[1]{\ensuremath{\spadesuit}\,#1}
+\newcommand{\hh}[1]{{\color{redcard}\ensuremath{\heartsuit}\,#1}}
+\newcommand{\dd}[1]{{\color{redcard}\ensuremath{\diamondsuit}\,#1}}
+\newcommand{\cc}[1]{\ensuremath{\clubsuit}\,#1}
+\newcommand{\ns}[1]{{\bfseries\boldmath #1}}
+\title[Twenty-six unique winning plays]{\LARGE\bfseries Twenty-six unique winning plays}
+\author{Jacob Budnitz}
+\date{December 13, 2026}
+\hypersetup{pdftitle={Twenty-six unique winning plays},pdfauthor={Jacob Budnitz}}
+\begin{document}
+\setlength{\footskip}{30pt}
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+South plays one spade after West leads the eight of hearts. On the line below, every card played by dummy or declarer is the only legal card that makes the contract against best defense. All 26 plays qualify, attaining the maximum in \emph{The Bridge World}'s Unique Winner Challenge.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
+
+\section{The deal}
+With all cards visible, count consecutive unique winning plays from dummy's first turn. A sole legal card counts. If two physical cards both succeed, even if equivalent, the run ends \cite{clay,rich}. We seek one line of optimal defense.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+\toprule
+\textbf{Seat}&\s{Spades}&\hh{Hearts}&\dd{Diamonds}&\cc{Clubs}\\
+\midrule
+North&Q 9 7 3&Q 9 4&9 6 2&A 9 3\\
+East&K 10 4&K 10 6 5&J 10 4&10 7 4\\
+South&J 5 2&A 7 2&A Q 7 3&J 8 6\\
+West&A 8 6&J 8 3&K 8 5&K Q 5 2\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\section{The play}
+South declares one spade. West's \hh{8} is an optimal lead. Read each row clockwise from the leader. Bold cards are North's and South's. An asterisk marks a turn with only one legal card.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}rcllllc@{}}
+\toprule
+Trick&Leader&First&Second&Third&Fourth&Winner\\
+\midrule
+1&W&\hh{8}&\ns{\hh{9}}&\hh{10}&\ns{\hh{2}}&E\\
+2&E&\dd{10}&\ns{\dd{Q}}&\dd{K}&\ns{\dd{2}}&W\\
+3&W&\hh{J}&\ns{\hh{Q}}&\hh{K}&\ns{\hh{A}}&S\\
+4&S&\ns{\dd{7}}&\dd{5}&\ns{\dd{6}}&\dd{J}&E\\
+5&E&\hh{6}&\ns{\hh{7}}$^*$&\hh{3}&\ns{\hh{4}}$^*$&S\\
+6&S&\ns{\dd{3}}&\dd{8}&\ns{\dd{9}}$^*$&\dd{4}&N\\
+7&N&\ns{\s{9}}&\s{10}&\ns{\s{J}}&\s{A}&W\\
+8&W&\cc{Q}&\ns{\cc{A}}&\cc{4}&\ns{\cc{6}}&N\\
+9&N&\ns{\cc{9}}&\cc{10}&\ns{\cc{J}}&\cc{K}&W\\
+10&W&\cc{5}&\ns{\cc{3}}$^*$&\cc{7}&\ns{\cc{8}}$^*$&S\\
+11&S&\ns{\s{2}}&\s{6}&\ns{\s{7}}&\s{K}&E\\
+12&E&\s{4}&\ns{\s{5}}$^*$&\s{8}&\ns{\s{Q}}&N\\
+13&N&\ns{\s{3}}$^*$&\hh{5}&\ns{\dd{A}}$^*$&\cc{2}&N\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\newpage
+\section{The last decision}
+South needs two of the last three tricks.
+
+\begin{center}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+North&East&South (leads)&West\\
+\midrule
+\s{Q 7 3}&\s{K 4} \hh{5}&\s{5 2} \dd{A}&\s{8 6} \cc{2}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Only the \s{2} works. North must cover West's six with the seven or the eight with the queen. Here East takes the king and returns the four. North must take West's eight with the queen on play 24. The \s{3} wins as South discards the \dd{A}.
+
+\section{Verification}
+\begin{theorem}
+All 26 plays can be unique winners even against an optimal opening lead.
+\end{theorem}
+\begin{proof}
+For a position with $k$ tricks still required by North--South, success is immediate if $k=0$ and impossible if fewer than $k$ tricks remain. Otherwise try every legal card, reducing $k$ by one when North--South complete a winning trick. Use disjunction on their turns and conjunction on the defenders' turns. Induction on the number of cards left proves this test exact.
+
+The supplied code tests every legal declaring card. All 26 displayed cards pass and all 50 alternatives fail. Eight turns are forced. Before and after each defensive play following the lead, the target is attainable and one more trick is impossible. Checking all leads gives South eight tricks on any diamond and seven otherwise. Two hands of thirteen cards give the upper bound.
+\end{proof}
+
+\section{Scope and prior work}
+Each winner works against all replies, but a defensive tie can shorten the run. After the \hh{8} and nine, East's five also holds South to seven tricks, yet South can play either the two or the seven. The 2019 archive gives Jeff Richmond's 20 \cite{rich}. Later coverage is incomplete and priority for 26 remains open.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz chose the problem, directed the search and set verification standards. OpenAI Codex reviewed prior work, found the deal by backward search, wrote the independent checks and Lean code, and drafted this paper.
+
+\begin{thebibliography}{9}
+\bibitem{clay} \emph{The Bridge World}, \href{https://web.archive.org/web/20150321130806/http://www.bridgeworld.com/indexphp.php?page=/pages/readingroom/esoterica/uniquewinnerchallenge.html}{Unique Winner Challenge}, Paul Clayman's 12 plays, archived March 21, 2015.
+\bibitem{rich} \emph{The Bridge World}, \href{https://web.archive.org/web/20191215101029/https://www.bridgeworld.com/indexphp.php?page=/pages/readingroom/esoterica/uniquewinnerchallenge.html}{Unique Winner Challenge}, Jeff Richmond's 20 plays, archived December 15, 2019.
+\end{thebibliography}
+\end{document}

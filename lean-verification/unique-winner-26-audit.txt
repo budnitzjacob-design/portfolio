@@ -1,0 +1,49 @@
+Twenty-six unique winning plays
+Release review, December 14, 2026
+
+Lean 4.36.0 checks UW26.deck by reduction. UW26.full_witness uses native_decide to recompute the 26 unique plays on one best-defense line and the guarantee of seven tricks against every lead. This trusts the native compiler and runtime. The bridge rules, order-preserving rank compression and 26-play upper bound are justified in prose. The C++ certificate independently checks the line. DDS supplies the exact values of all leads.
+
+Theorem in the Verification section
+South plays one spade after West leads the eight of hearts. A card wins if North–South can make seven tricks against every continuation, adapting to each reply. Each of the 26 displayed North–South turns has exactly one such legal card. Eight have only one legal card. The defense minimizes the attainable trick count at every step on this line. A different tied defense may break the run.
+
+The executable predicate UW26.passed runs UW26.verify from the fixed deal. At every North–South turn it compares the minimax test for every legal card with equality to the displayed card. It checks each subsequent defensive turn at the required target and one higher before and after the card. It also checks the unrestricted opening position. Seven tricks are guaranteed and the displayed line holds South to seven. The deal and all 52 plays are checked by UW26.deck.
+
+At a fresh trick only the order of surviving ranks in each suit matters. Matching them in order preserves ownership, legal cards and comparisons, including trumps. Deleting corresponding cards preserves this correspondence, so induction gives the same value for the same leader and target. Two hands of thirteen cards give the upper bound. These arguments and the link between the executable model and bridge are informal. The extra native axiom below excludes this proof from the kernel-only Solved register.
+
+In the unpacked Unique26 directory run
+shasum -a 256 -c SHA256SUMS
+python3 pbn_check.py
+sh replay.sh --negative
+sh verify-lean.sh
+cp Completion.lean Inspect.lean
+echo '#print axioms UW26.full_witness' >> Inspect.lean
+echo '#print UW26.full_witness' >> Inspect.lean
+LEAN_PATH=. lean Inspect.lean
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'UW26.deck' does not depend on any axioms
+'UW26.initial_unique_26' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ initial_unique_26._native.native_decide.ax_1_1]
+'UW26.full_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ UW26.initial_unique_26._native.native_decide.ax_1_1]
+theorem UW26.full_witness : (List.map List.length UW26.hands = [13, 13, 13, 13] ∧
+    UW26.line.length = 52 ∧
+      ((List.range 52).all fun j => List.count j UW26.hands.flatten == 1 && List.count j UW26.line == 1) = true) ∧
+  UW26.passed = true :=
+⟨UW26.deck, UW26.initial_unique_26⟩
+
+PBN, physical deck, legal cards, trace and score agree. Seven tricks, 26 unique plays.
+All leads verified, 18246339 stored, 21.693 CPU
+Verified all leads allow at least seven. Verified 26 unique plays, 50 rejected alternatives. Verified 9144069 boundary values from 18246339.
+Rejected empty certificate
+Rejected legal losing card from dummy
+
+SHA-256
+02d0654e6cde966994a3a68923dfcd40f50b6286bf6ae96541af24c82c2983b1  manuscripts/unique-winner-26.pdf
+c711bb90e93283869389ecac6378974bd8ca6a3996179393f489e90397ae1f18  manuscripts/sources/unique-winner-26.tex
+b95a500eea6b2139ae95258fbfdecc93148531a9a7044dc8cc61efb5f8f72229  manuscripts/sources/unique-winner-26.pbn
+d2e9cfbf5066c9a9346a8130350432c3e8f41318cda62d231bddaf953746005b  manuscripts/sources/unique-winner-26-verification.zip

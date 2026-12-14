@@ -1,0 +1,50 @@
+Word representations for bishops, knights and kings
+
+Lean 4.36.0 checks the exact four-row bishop result for at least four columns, the three-copy construction at every width, the shorter-side-plus-one bishop bound, the ten- and four-copy knight bounds and the four-copy king bound. PosRepBridge converts positions to words. The cited king lower bound and dimension comparison are external. Rook modules are included for reproducibility only.
+
+Unzip in a clean folder with elan installed. Run
+shasum -a 256 -c SHA256SUMS
+lake build && lake env lean Audit.lean
+tectonic chessboard-words.tex
+Compare types and axiom dependencies with replay.txt. Editorial and historical claims are outside Lean.
+
+ChessboardRepNumber.bishop_4_n_rep_number_eq_three (n : Nat) (hn : 4 ≤ n) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.BishopGraph 4 n) 3 ∧
+    ∀ (k : Nat), k < 3 → ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.BishopGraph 4 n) k
+ChessboardRepNumber.bishop_rep_upper_bound (m n : Nat) (hm : 1 ≤ m) (hn : 1 ≤ n) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.BishopGraph m n) (min m n + 1)
+ChessboardRepNumber.knight_rep_upper_bound (m n : Nat) (hm : 1 ≤ m) (hn : 1 ≤ n) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.KnightGraph m n) 10
+ChessboardRepNumber.knight_3_n_four_representable (n : Nat) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.KnightGraph 3 n) 4
+ChessboardRepNumber.king_rep_upper_bound (m n : Nat) (hm : 1 ≤ m) (hn : 1 ≤ n) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.KingGraph m n) 4
+'ChessboardRepNumber.bishop_4_n_rep_number_eq_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessboardRepNumber.bishop_rep_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessboardRepNumber.knight_rep_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessboardRepNumber.knight_3_n_four_representable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessboardRepNumber.king_rep_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChessboardRepNumber.bishop_4_n_three_representable (n : Nat) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.BishopGraph 4 n) 3
+'ChessboardRepNumber.bishop_4_n_three_representable' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+1ce9eff3f51c6ff0946a314f0794414af027a389593ce5590f96ea91fea20655  ChessboardRepNumber.lean
+20313da748b8d17ec30ac6c9141fdb9455d0520c563266b243757f28fd02e5ee  chessboard-words.tex
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+4fd5a9717fe64f20b2ac069acadb20b6b67239c1c05a2f5063ecf05f49673a13  lakefile.toml
+01409e77aae5643727df681ab14b1690b173e6c3ec756f51dbed8caebacac537  lake-manifest.json
+158843ef927f48c2da6e0b93cf5370a59edcc3f63a5ff71e1dad3917fbdd74a3  Audit.lean
+8247d205bb551f0072f89cd9eea40511f86d0ece7925635b3d8cae5ff3c651ed  ChessboardRepNumber/BishopBounds.lean
+330f95702f1054a7c1bc90346a8bacdb6be67523c2656811d8aad4a4303beb4e  ChessboardRepNumber/Graphs.lean
+8714f63b49359017109d4ab3195de8f60405d8640a1b30c12a449c27c6e9931b  ChessboardRepNumber/KingBounds.lean
+919a1f35ade6bd751ccc2274ea62a7f96d666e50a3d498c0cc76f259657d76dc  ChessboardRepNumber/KnightBounds.lean
+1967ee52d0708f41ba50da3f5313c37d8d43341972d29a1b129746d57d171091  ChessboardRepNumber/Main.lean
+50f0d084bd86611196bac240a0ba252c7d797341395904e7db7f480e1fbc1302  ChessboardRepNumber/PosRepBridge.lean
+64e5ee0d37cd0e5af713005ded981873657b5947f137270b781817ec8784f348  ChessboardRepNumber/Rook45Certs.lean
+802e3084cf4c46333d5b67f370e8d3a0563aa23d2f472dfb4b392c79807a1cc5  ChessboardRepNumber/Rook45LowerBound.lean
+24d89004f3e47e7ecd6212babf3fe85a7dd0cd07d09c91dd347d328f8881eb51  ChessboardRepNumber/RookLowerBound.lean
+52c313260ea2e49fb1420ad56376aebe06b2d79db47263c87be6553d9a9f876f  ChessboardRepNumber/RookSquare.lean
+b8578cea8b9ff173eaf982b04f5df8b06e7d8853eff0ece442122746052feb5e  ChessboardRepNumber/RookUpperBound.lean
+1e14ad35f40cf5c4c4f8092d114781de46c12292bf2cf1c8cca596a8bff42fb9  ChessboardRepNumber/WordRep.lean
+221f5966db4e4da62acd7fef14cc365bb45a7a92a92940f46bf8c1c4e6d5c41f  chessboard-words.pdf
+2b836a00a137ef9598a23555571612d667df816fc93c2aca79b9ad433c35e0b0  chessboard-words-verification.zip

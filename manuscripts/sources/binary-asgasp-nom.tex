@@ -1,0 +1,367 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\usepackage{booktabs,mathtools,microtype}
+\setlength{\emergencystretch}{3em}
+\newcommand{\SW}{\operatorname{SW}}
+\newcommand{\NOM}{\mathrm{NOM}}
+\newcommand{\Mstar}{M^{*}}
+\newcommand{\Mlex}{M_{\mathrm{lex}}}
+\newcommand{\Mmax}{M_{\max}}
+\newcommand{\void}{\varnothing}
+\title{\LARGE\bfseries Optimal activity selection with binary preferences and weights}
+\author{Jacob Budnitz}
+\date{December 14, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Can a rule maximize total reported welfare without giving an agent an obvious way to gain by lying? For binary activity preferences and binary interpersonal weights the answer is yes. Among welfare maximizers, minimize the number of pairs assigned to the same real activity, then use lexicographic order. This protects both the best and the worst attainable utility under truthful reporting. Lexicographic order alone fails with four agents and two activities. Maximizing the pair count instead fails with five agents and two activities.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+\section{Introduction}
+
+In the Additively Separable Group Activity Selection Problem (AS-GASP), a finite set of agents $N = \{0,\dots,n-1\}$ is assigned to a finite set of activities $A = \{0,\dots,m-1\}$ or left unassigned (assigned to the void activity $\void$). Each agent $i \in N$ reports a valuation $v_i = (p_i, w_i)$ consisting of activity preferences $p_i : A \to P$ and peer weights $w_i : N \setminus \{i\} \to W$. Given an assignment $z : N \to A \cup \{\void\}$, agent $i$ receives utility $0$ if $z(i) = \void$, and
+\[
+u_i(z; v_i) \;=\; p_i(z(i)) + \sum_{\substack{j \in N \setminus \{i\} \\ z(j) = z(i)}} w_i(j)
+\]
+if $z(i) \in A$. A mechanism $M$ maps each valuation profile $d = (d_0,\dots,d_{n-1})$ to an assignment $M(d)$, and is \emph{utilitarian-optimal} if $M(d)$ maximizes total social welfare $\SW(d, z) = \sum_{i \in N} u_i(z; d_i)$ over all assignments $z$.
+
+Following Troyan and Morrill~\cite{TroyanMorrill2020}, a mechanism $M$ is \emph{non-obviously manipulable} ($\NOM$) if no agent can strictly improve either their best-case or worst-case utility (over all possible reports of the other agents) by misreporting their valuation. Fomenko and Varricchio~\cite{FomenkoVarricchio2026} initiated the systematic study of $\NOM$ in AS-GASP across valuation domains $P \times W$. While they proved impossibility results for signed and general nonnegative valuations, they observed (Table~1, Section~3.4, and Section~5 of~\cite{FomenkoVarricchio2026}) that the binary case $P = W = \{0,1\}$ remained open:
+\begin{quote}
+Does there exist a utilitarian-optimal mechanism satisfying $\NOM$ for binary AS-GASP ($P = W = \{0,1\}$)?
+\end{quote}
+In Appendix~A.3 (Proposition~1 of~\cite{FomenkoVarricchio2026}), they showed that not every optimal mechanism is $\NOM$ in the binary setting by exhibiting a profile-dependent tie-breaking rule that fails $\NOM$ at $n = 3, m = 3$, and left open whether a suitable tie-breaking rule could restore $\NOM$.
+
+\subsection*{Main results}
+Minimizing the pair count suffices. The two failures below do not establish that every successful rule must minimize it.
+
+\begin{theorem}[Affirmative resolution]\label{thm:main}
+For every $n \ge 1$ and $m \ge 1$, let $\Mstar$ be the binary AS-GASP mechanism that chooses the unique assignment maximizing utilitarian social welfare $\SW(d, z)$, breaking ties first by minimizing
+\[
+\Phi(z) \;=\; \sum_{a \in A} |z^{-1}(a)|(|z^{-1}(a)| - 1)
+\]
+and second lexicographically with respect to the activity ordering $0 < 1 < \dots < m-1 < \void$ on agents $0,\dots,n-1$. Then $\Mstar$ is utilitarian-optimal and satisfies $\NOM$.
+\end{theorem}
+
+\begin{theorem}[Two unsuccessful rules]\label{thm:sharp}
+Let $\Mlex$ maximize $\SW$ and break ties lexicographically, and let $\Mmax$ maximize $\SW$, break ties first by maximizing $\Phi(z)$, and second lexicographically. Both $\Mlex$ and $\Mmax$ are utilitarian-optimal, yet:
+\begin{enumerate}[label=(\alph*)]
+\item $\Mlex$ violates $\NOM$ at $(n,m) = (4,2)$;
+\item $\Mmax$ violates $\NOM$ at $(n,m) = (5,2)$.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Proof overview}
+Condition~1 of $\NOM$ (no best-case manipulation) holds for \emph{every} utilitarian-optimal binary mechanism, because an agent's best-case truthful utility is achieved when all other agents report identically zero valuations (Proposition~\ref{prop:cond1}). The entire difficulty lies in Condition~2 (no worst-case manipulation): given an agent $i$, a true valuation $v_t$, a misreport $d_i$, and an adversarial profile $d_{-i}$ yielding truthful utility $u^* = u_i(\Mstar(d_{-i}, v_t); v_t)$, we must construct a counter-profile $d'_{-i}$ such that $u_i(\Mstar(d'_{-i}, d_i); v_t) \le u^*$.
+
+Our proof proceeds in three stages:
+\begin{enumerate}
+\item \emph{Welfare and pair-count bounds from $z = \Mstar(d_{-i}, v_t)$}. By merging $i$'s coalition into any other activity $b$, we derive the coalition-merge inequality $p_t(b) + g_b \le u^* + e$, where $g_b$ is the number of $i$'s friends at $b$ in $z$ and $e$ is the number of $i$'s enemies. When $u^* = 0$ and $p_t(b) = 1$, anti-clustering tie-breaking sharpens this to $g_b + 2 \le e$.
+\item \emph{Partition-clique rigidity under $\Mstar$}. We build counter-profiles $d'_{-i}$ in which the agents $N \setminus \{i\}$ are partitioned into cliques $C_a$ preferring activity $a$, with at most one \emph{pulling} clique $C_{a^*}$ that also values agent $i$ at $1$, while all other cliques $C_c$ ($c \ne a^*$) are \emph{non-pulling} (valuing $i$ at $0$). Anti-clustering guarantees that every non-pulling clique $C_c$ is locked at activity $c$ in $\Mstar(d'_{-i}, d_i)$ (Lemma~\ref{lem:locked}), while the pulling clique $C_{a^*}$ moves as an indivisible block (Lemma~\ref{lem:nosplit}).
+\item \emph{Priority capacity assignment}. Selecting $a^*$ to minimize $p_t(a)$, maximize $d_i.p(a)$, and minimize index $a$, we define activity capacities $T_b$ whose sum dominates the total number of friends $f$. Filling $C_{a^*}$ first with $i$'s friends that $d_i$ also values at $1$ (together with all $e$ enemies) ensures that any deviation of $i$ to $b \ne a^*$ is strictly beaten in $\SW$, $\Phi$, or lexicographic order.
+\end{enumerate}
+
+\section{Model and Preliminaries}\label{sec:model}
+
+Fix integers $n \ge 1$ and $m \ge 1$, with agent set $N = \{0,\dots,n-1\}$ and activity set $A = \{0,\dots,m-1\}$. A \emph{binary valuation} is a pair $v = (p, w)$ where $p : A \to \{0,1\}$ and $w : N \to \{0,1\}$. A \emph{profile} is a tuple $d : N \to \mathcal{V}$, and we write $d[i \mapsto v]$ for the profile obtained by replacing $d_i$ with $v$. An \emph{assignment} is a map $z : N \to A \cup \{\void\}$. For $i \in N$ and $v = (p,w)$,
+\[
+u_i(z; v) \;=\; \begin{cases} 0 & \text{if } z(i) = \void, \\ p(a) + \bigl|\{j \in N \setminus \{i\} : z(j) = a \text{ and } w(j) = 1\}\bigr| & \text{if } z(i) = a \in A. \end{cases}
+\]
+The utilitarian social welfare of $z$ under $d$ is $\SW(d, z) = \sum_{k \in N} u_k(z; d_k)$.
+
+Define the co-assigned ordered-pair count
+\[
+\Phi(z) \;=\; \sum_{k \in N} \bigl|\{j \in N \setminus \{k\} : z(k) \in A \text{ and } z(j) = z(k)\}\bigr| \;=\; \sum_{a \in A} |z^{-1}(a)|(|z^{-1}(a)| - 1).
+\]
+Assign each outcome a rank $\operatorname{rank}(a) = a$ for $a \in A$ and $\operatorname{rank}(\void) = m$. Write $z_1 <_{\mathrm{lex}} z_2$ if there exists $k \in N$ such that $z_1(j) = z_2(j)$ for all $j < k$ and $\operatorname{rank}(z_1(k)) < \operatorname{rank}(z_2(k))$.
+
+\begin{definition}[The mechanism $\Mstar$]
+For a profile $d$, define $z_1 >_d z_2$ if
+\begin{enumerate}
+\item $\SW(d, z_1) > \SW(d, z_2)$, or
+\item $\SW(d, z_1) = \SW(d, z_2)$ and $\Phi(z_1) < \Phi(z_2)$, or
+\item $\SW(d, z_1) = \SW(d, z_2)$, $\Phi(z_1) = \Phi(z_2)$, and $z_1 <_{\mathrm{lex}} z_2$.
+\end{enumerate}
+Since $>_d$ is a strict total order on the finite nonempty set of assignments $(A \cup \{\void\})^N$, it has a unique maximum, which we denote by $\Mstar(d)$.
+\end{definition}
+
+\begin{definition}[Non-obvious manipulability]
+A mechanism $M$ satisfies $\NOM$ if for every $i \in N$, every true valuation $v_t$, every misreport $d_i$, and every opponent profile $d_{-i}$:
+\begin{enumerate}
+\item \emph{(Best-case)} There exists $d'_{-i}$ such that $u_i(M(d_{-i}, d_i); v_t) \le u_i(M(d'_{-i}, v_t); v_t)$.
+\item \emph{(Worst-case)} There exists $d'_{-i}$ such that $u_i(M(d'_{-i}, d_i); v_t) \le u_i(M(d_{-i}, v_t); v_t)$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Condition 1 for all optimal mechanisms]\label{prop:cond1}
+Every utilitarian-optimal binary AS-GASP mechanism $M$ satisfies Condition~(1) of $\NOM$.
+\end{proposition}
+\begin{proof}
+Given $i, v_t, d_i, d_{-i}$, let $z = M(d_{-i}, d_i)$ and define $d'_{-i}$ by setting $d'_j = (0, 0)$ (identically zero) for every $j \ne i$. Then for any assignment $w$, $\SW((d'_{-i}, v_t), w) = u_i(w; v_t)$. By optimality of $M$ on $(d'_{-i}, v_t)$, we have $u_i(z; v_t) = \SW((d'_{-i}, v_t), z) \le \SW((d'_{-i}, v_t), M(d'_{-i}, v_t)) = u_i(M(d'_{-i}, v_t); v_t)$.
+\end{proof}
+
+\section{Structural Bounds for Optimal Assignments}\label{sec:bounds}
+
+For an agent $i$, valuation $v = (p, w)$, and assignment $z$, let $E_i(v) = \{j \ne i : w(j) = 0\}$ (enemies of $i$), $F_i(v) = \{j \ne i : w(j) = 1\}$ (friends of $i$), $e = |E_i(v)|$, $f = |F_i(v)|$, and for $a \in A$, let $g_a(v, z) = |\{j \in F_i(v) : z(j) = a\}|$.
+
+\begin{lemma}[Basic optimality consequences]\label{lem:basic}
+Let $z$ maximize $\SW(d, \cdot)$ on a profile $d$, and let $i \in N$ with $d_i = (p_i, w_i)$.
+\begin{enumerate}[label=(\alph*)]
+\item If $z(i) = \void$, then $p_i(a) = 0$ for all $a \in A$ and $w_i(j) = 0$ for all $j \ne i$.
+\item If $z(i) = a_0 \in A$ and $j \ne i$ satisfies $w_i(j) = 1$, then $z(j) \in A$ (i.e., $z(j) \ne \void$).
+\item If $z(i) = a_0 \in A$ and $b \in A \setminus \{a_0\}$, then
+\begin{equation}\label{eq:merge}
+p_i(b) + g_b(d_i, z) \;\le\; u_i(z; d_i) + |E_i(d_i)|.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) If $p_i(a) = 1$, moving $i$ to $a$ increases $\SW$ by at least $1$. If $w_i(j) = 1$ for some $j \ne i$, moving $i$ to $z(j)$ (if $z(j) \in A$) or moving both $i$ and $j$ to $0 \in A$ (if $z(j) = \void$) increases $\SW$ by at least $1$.
+
+(b) If $z(j) = \void$, moving $j$ to $a_0$ leaves all utilities outside $\{i,j\}$ unchanged and increases $u_i$ by $1$, contradicting optimality.
+
+(c) Let $z'$ be obtained from $z$ by moving every agent $k$ with $z(k) = a_0$ to $b$. Every agent $k \ne i$ with $z(k) = a_0$ stays with all former co-members of $a_0$, so $u_k$ drops by at most $p_k(a_0) \le 1$. Every agent outside $z^{-1}(a_0)$ has non-decreasing utility. Meanwhile $u_i(z'; d_i) - u_i(z; d_i) = p_i(b) + g_b(d_i, z) - p_i(a_0)$. Optimality gives
+\[
+p_i(b) + g_b(d_i, z) - p_i(a_0) \;\le\; |\{k \ne i : z(k) = a_0\}| \;\le\; g_{a_0}(d_i, z) + |E_i(d_i)|,
+\]
+and adding $p_i(a_0)$ yields~\eqref{eq:merge}.
+\end{proof}
+
+Anti-clustering tie-breaking yields a crucial strengthening of~\eqref{eq:merge} when $u_i(z; d_i) = 0$.
+
+\begin{lemma}[Zero-utility strict bound]\label{lem:zero}
+Let $z = \Mstar(d)$ with $z(i) = a_0 \in A$ and $u_i(z; d_i) = 0$. If $b \in A$ satisfies $p_i(b) = 1$, then
+\[
+g_b(d_i, z) + 2 \;\le\; |E_i(d_i)|.
+\]
+\end{lemma}
+\begin{proof}
+Since $u_i(z; d_i) = 0$, we have $p_i(a_0) = 0$ (so $b \ne a_0$) and $g_{a_0}(d_i, z) = 0$, meaning all $c_{a_0} = |\{k \ne i : z(k) = a_0\}|$ co-members of $i$ at $a_0$ belong to $E_i(d_i)$, so $c_{a_0} \le e = |E_i(d_i)|$. By~\eqref{eq:merge}, $1 + g_b \le e$, so it remains to exclude equality $e = g_b + 1$.
+
+Suppose $e = g_b + 1$. Consider $z'$ obtained by moving only agent $i$ from $a_0$ to $b$. Agent $i$ gains $1 + g_b$, while each $k \in z^{-1}(a_0) \setminus \{i\}$ loses at most $1$, so $\SW(d, z') - \SW(d, z) \ge (1 + g_b) - c_{a_0} \ge (1 + g_b) - e = 0$. By optimality of $z$, we must have $\SW(d, z') = \SW(d, z)$ and $c_{a_0} = e = g_b + 1$. In particular, every agent in $E_i(d_i)$ is at $a_0$ in $z$, so no enemy of $i$ is at $b$; hence $c_b = |\{k \ne i : z(k) = b\}| = g_b$. Comparing co-assigned pair counts gives
+\[
+\Phi(z') - \Phi(z) \;=\; 2c_b - 2c_{a_0} \;=\; 2g_b - 2(g_b + 1) \;=\; -2 \;<\; 0,
+\]
+contradicting $z = \Mstar(d)$.
+\end{proof}
+
+\section{Partition-Clique Rigidity under $\Mstar$}\label{sec:cliques}
+
+Fix $i \in N$, a map $\alpha : N \to A$, and a predicate $\mathrm{pull} : A \to \{0,1\}$. Define the \emph{partition-clique profile} $d^{\alpha, \mathrm{pull}}_{-i}$ by giving each $j \in N \setminus \{i\}$ the valuation $v_j = (p_j, w_j)$ where
+\[
+p_j(a) = \mathbf{1}_{a = \alpha(j)}, \qquad w_j(k) = \begin{cases} \mathrm{pull}(\alpha(j)) & \text{if } k = i, \\ \mathbf{1}_{\alpha(k) = \alpha(j)} & \text{if } k \ne i. \end{cases}
+\]
+For $c \in A$, let $C_c = \{j \in N \setminus \{i\} : \alpha(j) = c\}$ be the clique assigned to $c$. Given any report $d_i$ of agent $i$, write $d' = (d^{\alpha, \mathrm{pull}}_{-i}, d_i)$ and $z' = \Mstar(d')$.
+
+\begin{lemma}[No third activity]\label{lem:third}
+For every $a \in A$ and every $j \in C_a$, either $z'(j) = a$, or both $z'(i) \in A$ and $z'(j) = z'(i)$.
+\end{lemma}
+\begin{proof}
+Let $R \subseteq C_a$ be the set of agents in $C_a$ violating the claim, and suppose $|R| \ge 1$. Moving all of $R$ to $a$ leaves $u_i(z'; d_i)$ non-decreasing (since no agent of $R$ was at $z'(i)$) and leaves all utilities outside $C_a$ unchanged. Every $k \in R$ moves to its preferred activity $a$ (gaining $+1$ in $p_k$) and joins all of $C_a \cap z'^{-1}(a)$ while losing only co-members in $R$ (which move together with $k$) or $C_a \cap z'^{-1}(z'(i))$ (no member of $R$ was at $z'(i)$). Thus $\SW$ increases by at least $|R| \ge 1$, contradicting optimality.
+\end{proof}
+
+\begin{lemma}[Non-pulling cliques are locked]\label{lem:locked}
+If $\mathrm{pull}(c) = 0$, then $z'(j) = c$ for every $j \in C_c$.
+\end{lemma}
+\begin{proof}
+Let $S = \{j \in C_c : z'(j) \ne c\}$ and $T = C_c \setminus S$. By Lemma~\ref{lem:third}, if $S \ne \emptyset$ then $z'(i) = b \in A$ for some $b \ne c$ and every $j \in S$ satisfies $z'(j) = b$. Moving all of $S$ from $b$ to $c$ gives each $j \in S$ a gain of $+1$ from $p_j(c) = 1$, plus $+|T|$ from rejoining $T$, while each $k \in T$ gains $+|S|$ from $S$ returning; agent $i$ loses at most $|S|$ (from $d_i.w$ on $S$). Hence
+\[
+\SW(d', z'') - \SW(d', z') \;\ge\; |S| + 2|S||T| - |S| \;=\; 2|S||T| \;\ge\; 0.
+\]
+If $|T| \ge 1$, this is strictly positive, contradicting optimality. Thus $T = \emptyset$, so all of $C_c$ sits at $b$ alongside $i$. Moreover, by Lemma~\ref{lem:third}, no agent outside $C_c$ can sit at $c$ (any $k \in C_{c'}$ with $c' \ne c$ sits at $c'$ or $b$). Therefore moving all of $C_c$ from $b$ to the empty activity $c$ preserves $\SW$ (since $\Delta\SW \ge 0$) and strictly decreases $\Phi$ (every $k \in C_c$ separates from $i$ while gaining no new co-members), contradicting $z' = \Mstar(d')$.
+\end{proof}
+
+\begin{lemma}[Pulling clique indivisibility]\label{lem:nosplit}
+If $\mathrm{pull}(a^*) = 1$ and $z'(i) = b \ne a^*$, then either $z'(j) = a^*$ for all $j \in C_{a^*}$, or $z'(j) = b$ for all $j \in C_{a^*}$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:third}, $C_{a^*}$ partitions into $X = \{j \in C_{a^*} : z'(j) = a^*\}$ and $Y = \{j \in C_{a^*} : z'(j) = b\}$. Suppose $|X| \ge 1$ and $|Y| \ge 1$. Consider two moves:
+\begin{itemize}
+\item Moving $Y$ to $a^*$: each $j \in Y$ gains $+1$ (from $p_j(a^*)$) and $-1$ (from leaving $i$), net $0$, plus $X$ and $Y$ reunite for $+2|X||Y|$; agent $i$ loses at most $|Y|$. Thus $\Delta\SW_1 \ge 2|X||Y| - |Y|$.
+\item Moving $X$ to $b$: each $j \in X$ loses $1$ (from $p_j(a^*)$) and gains $+1$ (from joining $i$), net $0$, plus $X$ and $Y$ reunite for $+2|X||Y|$; agent $i$ gains at least $0$. Thus $\Delta\SW_2 \ge 2|X||Y| \ge 2 > 0$.
+\end{itemize}
+The second move strictly increases $\SW$, contradicting optimality of $z'$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:mainproof}
+
+By Proposition~\ref{prop:cond1}, it remains to prove Condition~(2) of $\NOM$ for $\Mstar$. Fix $i \in N$, $v_t = (p_t, w_t)$, $d_i$, and $d_{-i}$. Let $d = (d_{-i}, v_t)$, $z = \Mstar(d)$, and $u^* = u_i(z; v_t)$. Let $e = |E_i(v_t)|$ and $f = |F_i(v_t)|$.
+
+\textbf{Case 1: $z(i) = \void$.} By Lemma~\ref{lem:basic}(a), $v_t$ vanishes on activities and other agents, so $u_i(w; v_t) = 0 \le u^*$ for every assignment $w$; taking $d'_{-i} = d_{-i}$ suffices.
+
+\textbf{Case 2: $z(i) = a_0 \in A$ and $e = 0$.} Every $j \ne i$ belongs to $F_i(v_t)$, so $z(j) \in A$ by Lemma~\ref{lem:basic}(b). Set $\alpha(j) = z(j)$ for $j \ne i$ and $\mathrm{pull}(c) = 0$ for all $c \in A$. By Lemma~\ref{lem:locked}, every $j \ne i$ is locked at $\alpha(j) = z(j)$ in $z' = \Mstar(d^{\alpha,\mathrm{pull}}_{-i}, d_i)$. If $z'(i) = \void$, then $u_i(z'; v_t) = 0 \le u^*$. If $z'(i) = b \in A$, then $u_i(z'; v_t) = p_t(b) + g_b(v_t, z)$, which equals $u^*$ if $b = a_0$ and is at most $u^* + e = u^*$ if $b \ne a_0$ by~\eqref{eq:merge}.
+
+\textbf{Case 3: $z(i) = a_0 \in A$, $e \ge 1$, $f = 0$, and $u^* \ge 1$.} Since $f = 0$, every assignment $w$ has $u_i(w; v_t) \le 1 \le u^*$, so $d'_{-i} = d_{-i}$ suffices.
+
+\textbf{Case 4: $z(i) = a_0 \in A$, $e \ge 1$, and ($f \ge 1$ or $u^* = 0$).} Choose $a^* \in A$ minimizing $p_t(a)$, breaking ties first by maximizing $d_i.p(a)$, and second by minimizing the activity index $a \in \{0,\dots,m-1\}$. Note that $p_t(a^*) \le p_t(a_0) \le u^*$. Define activity capacities
+\[
+T_b \;=\; \begin{cases}
+u^* - p_t(a^*) & \text{if } b = a^*, \\
+u^* + e & \text{if } b \ne a^* \text{ and } p_t(b) = 0, \\
+e - 2 & \text{if } b \ne a^*,\; p_t(b) = 1,\; \text{and } u^* = 0, \\
+u^* + e - 1 & \text{if } b \ne a^*,\; p_t(b) = 1,\; \text{and } u^* \ge 1.
+\end{cases}
+\]
+
+\begin{lemma}\label{lem:cap}
+$f \le \sum_{b \in A} T_b$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:basic}(b), $f = \sum_{b \in A} g_b(v_t, z)$, and $g_{a_0} = u^* - p_t(a_0)$. For every $b \notin \{a_0, a^*\}$, Lemma~\ref{lem:basic}(c) and Lemma~\ref{lem:zero} directly give $g_b \le T_b$. If $a_0 = a^*$, then $g_{a_0} = T_{a^*}$ as well. If $a_0 \ne a^*$, then $p_t(a^*) \le p_t(a_0)$ and $g_{a^*} \le u^* + e - p_t(a^*)$ by~\eqref{eq:merge}, so
+\[
+g_{a_0} + g_{a^*} \;\le\; (u^* - p_t(a_0)) + (u^* + e - p_t(a^*)) \;=\; T_{a^*} + (u^* + e - p_t(a_0)) \;=\; T_{a^*} + T_{a_0},
+\]
+where the last equality holds because $p_t(a_0) = 1$ implies $u^* \ge 1$. Summing over $b \in A$ yields $f \le \sum_{b \in A} T_b$.
+\end{proof}
+
+By Lemma~\ref{lem:cap}, we may construct $\alpha : N \to A$ placing all $e$ enemies in $C_{a^*}$ and assigning the $f$ friends of $i$ into slots of capacity $T_b$ by filling $C_{a^*}$ first, prioritizing friends $j \in F_i(v_t)$ with $d_i.w(j) = 1$ before friends with $d_i.w(j) = 0$. This yields:
+\begin{enumerate}[label=(P\arabic*)]
+\item $|C_b| \le T_b$ for all $b \ne a^*$, and $|C_{a^*} \cap F_i(v_t)| \le T_{a^*}$ with $|C_{a^*}| = e + |C_{a^*} \cap F_i(v_t)|$;
+\item if $C_b \ne \emptyset$ for some $b \ne a^*$, then $|C_{a^*} \cap F_i(v_t)| = T_{a^*}$, hence $|C_{a^*}| = e + u^* - p_t(a^*)$;
+\item either $d_i.w(j) = 0$ for all $j \in \bigcup_{b \ne a^*} C_b$, or $|\{j \in C_{a^*} : d_i.w(j) = 1\}| \ge T_{a^*}$.
+\end{enumerate}
+
+Set $\mathrm{pull}(c) = \mathbf{1}_{c = a^*}$ and let $z' = \Mstar(d^{\alpha,\mathrm{pull}}_{-i}, d_i)$. By Lemma~\ref{lem:locked}, every $C_c$ ($c \ne a^*$) is locked at $c$ in $z'$.
+\begin{itemize}
+\item If $z'(i) = \void$, then $u_i(z'; v_t) = 0 \le u^*$.
+\item If $z'(i) = a^*$, then the only friends of $i$ at $a^*$ belong to $C_{a^*}$, so $u_i(z'; v_t) \le p_t(a^*) + T_{a^*} = u^*$.
+\item Suppose $z'(i) = b \ne a^*$. By Lemma~\ref{lem:nosplit}, either $C_{a^*}$ stays at $a^*$ (Deviation~1) or $C_{a^*}$ joins $i$ at $b$ (Deviation~2). Let $c_b^d = |\{j \in C_b : d_i.w(j) = 1\}|$ and $k^d = |\{j \in C_{a^*} : d_i.w(j) = 1\}|$.
+\begin{enumerate}
+\item \emph{Subcase $C_b = \emptyset$.} Under Deviation~1, $u_i(z'; v_t) = p_t(b)$, which exceeds $u^*$ only if $u^* = 0$ and $p_t(b) = 1$; then Lemma~\ref{lem:zero} gives $e \ge 2$, so moving $i$ to $a^*$ strictly increases $\SW$ by at least $|C_{a^*}| - d_i.p(b) \ge 2 - 1 = 1$, a contradiction. Under Deviation~2, $u_i(z'; v_t) \le p_t(b) + |C_{a^*} \cap F_i(v_t)|$, which exceeds $u^*$ only if $p_t(b) = 1$ and either $u^* \ge 1$ (so $|C_{a^*} \cap F_i(v_t)| \ge 1$, giving $|C_{a^*}| \ge e + 1 \ge 2$) or $u^* = 0$ (so $e \ge 2$ by Lemma~\ref{lem:zero}, again $|C_{a^*}| \ge 2$); moving both $i$ and $C_{a^*}$ to $a^*$ then strictly increases $\SW$ by at least $|C_{a^*}| - d_i.p(b) \ge 1$, a contradiction.
+\item \emph{Subcase $C_b \ne \emptyset$.} By (P2), $|C_{a^*}| = e + u^* - p_t(a^*)$.
+\begin{itemize}
+\item Under Deviation~2, moving both $i$ and $C_{a^*}$ from $b$ to $a^*$ changes social welfare by
+\[
+\Delta\SW_2 \;=\; |C_{a^*}| + d_i.p(a^*) - d_i.p(b) - c_b^d
+\]
+and strictly decreases $\Phi$ (since $i$ and $C_{a^*}$ separate from the nonempty clique $C_b$ while moving to the empty activity $a^*$). In every case of $(p_t(a^*), p_t(b))$---note $(1,0)$ is impossible by choice of $a^*$---we have $d_i.p(b) + c_b^d \le d_i.p(b) + T_b \le |C_{a^*}| + d_i.p(a^*)$, so $\Delta\SW_2 \ge 0$ and $\Phi$ strictly drops, contradicting $z' = \Mstar(d')$.
+\item Under Deviation~1, moving $i$ from $b$ to $a^*$ changes social welfare by
+\[
+\Delta\SW_1 \;=\; |C_{a^*}| + d_i.p(a^*) + k^d - d_i.p(b) - c_b^d.
+\]
+If $p_t(a^*) = p_t(b)$, then $T_b = |C_{a^*}|$ and $d_i.p(b) \le d_i.p(a^*)$. Hence $\Delta\SW_1 \ge 0$, with equality only when $|C_b| = |C_{a^*}|$ and $d_i.p(b) = d_i.p(a^*)$; in that equality case, moving $i$ to $a^*$ preserves $\SW$, preserves $\Phi$ (since $|C_b| = |C_{a^*}|$), and strictly improves lexicographic order because $a^* < b$ by the tie-breaking choice of $a^*$, contradicting $z' = \Mstar(d')$.
+
+If $p_t(a^*) = 0$ and $p_t(b) = 1$, then $|C_{a^*}| = e + u^*$. When $u^* = 0$, $c_b^d \le T_b = e - 2$, so $\Delta\SW_1 \ge e - 1 - (e - 2) = 1$. When $u^* \ge 1$, $c_b^d \le T_b = u^* + e - 1$; by (P3), either $c_b^d = 0$ (giving $\Delta\SW_1 \ge (e + u^*) - 1 \ge 1$) or $k^d \ge T_{a^*} = u^* \ge 1$ (giving $\Delta\SW_1 \ge (e + u^* + 1) - (1 + u^* + e - 1) = 1$). Every branch contradicts optimality of $z'$.
+\end{itemize}
+\end{enumerate}
+\end{itemize}
+This completes the proof of Theorem~\ref{thm:main}. \qed
+
+\section{Two failures with two activities}\label{sec:sharp}
+
+We now prove Theorem~\ref{thm:sharp}, showing that removing or reversing the anti-clustering tie-breaker destroys $\NOM$ even for small $(n,m)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}(a): $\Mlex$ at $(n,m) = (4,2)$]
+Consider agent $i = 0$ with true valuation $v_t = ((0,0), (0,0,0,1))$ (unique friend is agent $3$) and misreport $d_0 = ((1,0), (0,1,1,1))$ (likes activity $0$ and all peers $1,2,3$).
+
+\emph{Truthful worst case ($u^* = 0$).} Let $d_{-0}$ assign agents $1, 2$ the valuation $((0,1), (1,1,1,0))$ (a pulling clique at activity $1$) and agent $3$ the valuation $((1,0), (0,0,0,0))$ (alone at activity $0$). Under $z_0 = (1,1,1,0)$, social welfare is $0 + 3 + 3 + 1 = 7$. In any assignment $z$ with $z(0) \ne 1$, both agents $1$ and $2$ have utility at most $2$, so $\SW \le 1 + 2 + 2 + 1 = 6 < 7$. In any assignment with $z(0) = 1$, we have $u_0 + u_3 \le 1$, so $\SW \le 7$, with equality forcing $z(0) = z(1) = z(2) = 1$; among those, $z_0 = (1,1,1,0)$ is lexicographically smallest. Thus $\Mlex(d_{-0}, v_t) = z_0$ and $u_0(z_0; v_t) = 0$.
+
+\emph{Manipulated lower bound ($\ge 1$).} Suppose for contradiction that $z' = \Mlex(d'_{-0}, d_0)$ satisfies $u_0(z'; v_t) = 0$ for some $d'_{-0}$. By Lemma~\ref{lem:basic}(a)--(b), $z'(0) = a \in \{0,1\}$ and $z'(3) = b \in \{0,1\}$ with $b \ne a$. Consider $z''$ obtained from $z'$ by merging all agents at activity $1$ into activity $0$:
+\begin{itemize}
+\item If $(a,b) = (0,1)$, each mover from $1$ to $0$ loses at most $1$ (its preference for $1$) while agent $0$ gains $+1$ for every mover (since $d_0.w(j) = 1$ for all $j \ne 0$). Thus $\SW(d', z'') \ge \SW(d', z')$.
+\item If $(a,b) = (1,0)$, agent $0$ moves from $1$ to $0$ (gaining $d_0.p(0) = 1$) and joins agent $3$ (gaining $+1$), for a gain of $+2$, while at most two other agents ($\{1,2\}$) move from $1$ to $0$ and each loses at most $1$. Thus $\SW(d', z'') \ge \SW(d', z')$.
+\end{itemize}
+In both cases at least one agent moves from $1$ to $0$ while no agent moves from $0$ to $1$, so $z'' <_{\mathrm{lex}} z'$, contradicting $z' = \Mlex(d'_{-0}, d_0)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}(b): $\Mmax$ at $(n,m) = (5,2)$]
+Consider agent $i = 0$ with $v_t = ((0,0), (0,0,0,0,1))$ (unique friend is agent $4$) and $d_0 = ((0,0), (0,1,1,1,1))$ (neutral on activities, likes all peers).
+
+\emph{Truthful worst case ($u^* = 0$).} Let $d_{-0}$ make $\{1,2\}$ a pulling clique at activity $1$ and $\{3,4\}$ a non-pulling clique at activity $0$. Under $z_0 = (1,1,1,0,0)$, social welfare is $0 + 3 + 3 + 2 + 2 = 10$. If $z(0) \ne 1$, then $u_1 + u_2 \le 4$ so $\SW \le 1 + 4 + 4 = 9 < 10$; if $z(4) \ne 0$, then $u_3 + u_4 \le 2$ so $\SW \le 1 + 6 + 2 = 9 < 10$. Hence every optimal assignment $z$ has $z(0) = 1$ and $z(4) = 0$, giving $u_0(\Mmax(d_{-0}, v_t); v_t) = 0$.
+
+\emph{Manipulated lower bound ($\ge 1$).} Suppose $z' = \Mmax(d'_{-0}, d_0)$ has $u_0(z'; v_t) = 0$. By Lemma~\ref{lem:basic}(a)--(b), $z'(0) = a \in \{0,1\}$ and $z'(4) = b \in \{0,1\}$ with $b \ne a$. Merging all agents at $b$ into $a$ yields $z''$ with $\SW(d', z'') \ge \SW(d', z')$ (each mover loses at most $1$ and agent $0$ gains $+1$ per mover) and strictly larger pair count $\Phi(z'') > \Phi(z')$ (since $0 \in z'^{-1}(a)$ and $4 \in z'^{-1}(b)$ merge), contradicting $z' = \Mmax(d'_{-0}, d_0)$.
+\end{proof}
+
+\section{Verification and scope}
+In \texttt{BinaryASGASP.lean}, the two properties of $\Mstar$, their existential consequence and the two failures are checked separately. The formal definition compares each realized utility to a witness on the other side of the inequality. Taking extrema gives the stated formulation, and conversely the finite profile spaces attain their extrema. Self-weights are ignored. The earlier three-agent example varies its selection with reports. Here the two orders on assignments are fixed before reports arrive. We found no earlier resolution of the existence question and leave priority open.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz selected the research direction and requested the review and revision. Gemini helped develop and test tie-breaking rules, draft the paper and formalize the proofs. OpenAI Codex compared the claims with primary sources, revised the exposition and replayed the Lean proofs. The source comparisons and judgments about priority are editorial assessments.
+ 
+\begin{thebibliography}{9}
+
+\bibitem{FomenkoVarricchio2026}
+M.~Fomenko and G.~Varricchio,
+\emph{Non-obvious Manipulability in the Additively Separable Group Activity Selection Problem},
+arXiv:2606.05048, June 2026.
+
+\bibitem{TroyanMorrill2020}
+P.~Troyan and T.~Morrill,
+\emph{Obvious manipulations},
+Journal of Economic Theory \textbf{185} (2020), 104970.
+
+\end{thebibliography}
+
+\end{document}

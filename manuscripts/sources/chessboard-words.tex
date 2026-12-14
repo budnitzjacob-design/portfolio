@@ -1,0 +1,493 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\usepackage{booktabs,mathtools,microtype}
+\setlength{\emergencystretch}{3em}
+\newcommand{\Rook}{\mathrm{Rook}}
+\newcommand{\Bishop}{\mathrm{Bishop}}
+\newcommand{\Rep}{\mathcal{R}}
+\newcommand{\Knight}{\mathrm{Knight}}
+\newcommand{\King}{\mathrm{King}}
+
+\title{\LARGE\bfseries Word representations for bishops, knights and kings}
+\author{Jacob Budnitz}
+\date{December 14, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+On a board with four rows and at least four columns the bishop graph has representation number three. On an arbitrary rectangular board with positive dimensions, the shorter side plus one copies suffice for bishops, ten for knights and four for kings. On three rows four copies suffice for knights. We construct the words by specifying positions or concatenating permutations.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+\section*{Introduction}
+
+A simple graph $G = (V, E)$ is \emph{word-representable} if there exists a finite word $w$ over the alphabet $V$ such that distinct vertices $u, v \in V$ are adjacent if and only if they \emph{alternate} in $w$, meaning that the restriction of $w$ to $\{u, v\}$ contains no two consecutive equal letters. A word is \emph{$k$-uniform} if every vertex appears exactly $k$ times, and the \emph{representation number} $\Rep(G)$ is the minimum $k \ge 1$ such that $G$ is represented by a $k$-uniform word~\cite{HKP11,KL15}.
+
+In their study of chessboard graphs, Kitaev and Pyatkin~\cite{KP26} defined the $m \times n$ bishop graph $\Bishop_{m,n}$ on vertex set $[m] \times [n]$ (with $[m] = \{0, 1, \dots, m-1\}$), where distinct squares $(r_1, c_1)$ and $(r_2, c_2)$ are adjacent if and only if they share a diagonal:
+\[
+  r_1 + c_1 = r_2 + c_2 \quad \text{or} \quad r_1 + c_2 = r_2 + c_1.
+\]
+Kitaev and Pyatkin~\cite[Section 3]{KP26} ask for exact representation numbers. Their Proposition~9 gives an induced rook graph and hence a lower bound of three on the four-row strip for $n\ge4$. We match it. On larger boards one can also use the earlier diagonal embedding into two square rook graphs~\cite{prior}, giving an upper bound of $\max(m,n)$ when that maximum is at least two. The bound here depends on the shorter side.
+
+\begin{theorem}\label{thm:bishop4}
+For every integer $n \ge 1$, the bishop graph $\Bishop_{4,n}$ is $3$-representable. Moreover, for every $n \ge 4$,
+\[
+  \Rep(\Bishop_{4,n}) = 3.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:bishopgen}
+For all integers $m, n \ge 1$, the bishop graph $\Bishop_{m,n}$ is $(\min(m, n) + 1)$-representable; that is,
+\[
+  \Rep(\Bishop_{m,n}) \le \min(m, n) + 1.
+\]
+\end{theorem}
+
+\section*{Positional Representations and Color Decomposition}
+
+For a finite graph $G = (V, E)$ and $k \ge 1$, a $k$-uniform word representation of $G$ is equivalent to a \emph{$k$-uniform positional representation}: a map $p : V \times [k] \to \mathbb{N}$ such that
+\begin{enumerate}
+  \item $p(v, 0) < p(v, 1) < \dots < p(v, k-1)$ for every $v \in V$;
+  \item $p(u, i) \neq p(v, j)$ for all $u \neq v$ and $i, j \in [k]$;
+  \item for all $u \neq v$, $uv \in E$ if and only if either $u \prec_p v$ or $v \prec_p u$, where $u \prec_p v$ denotes
+  \[
+    p(u, 0) < p(v, 0) < p(u, 1) < p(v, 1) < \dots < p(u, k-1) < p(v, k-1).
+  \]
+\end{enumerate}
+
+Every bishop graph $\Bishop_{m,n}$ splits into two disjoint classes according to square color $s(r, c) = (r + c) \bmod 2 \in \{0, 1\}$, since adjacent squares always have the same parity of $r + c$. Consequently, placing all occurrences of white squares ($s = 0$) strictly below all occurrences of black squares ($s = 1$) guarantees that no opposite-color pair alternates, reducing verification to each color component independently.
+
+\section*{Proof of Theorem~\ref{thm:bishop4}: Exact Value $\Rep(\Bishop_{4,n}) = 3$}
+
+We establish $\Rep(\Bishop_{4,n}) \le 3$ for all $n \ge 1$ by an explicit periodic $3$-uniform positional encoding, and the matching lower bound $\Rep(\Bishop_{4,n}) \ge 3$ for $n \ge 4$ via an induced $\Rook_{2,3}$ subgraph.
+
+\begin{definition}[Periodic $3$-uniform encoding for $\Bishop_{4,n}$]
+Define the row-offset table $\delta : [4] \times [3] \to \mathbb{N}$ by
+\[
+  \delta(0, \cdot) = (9, 70, 80), \quad
+  \delta(1, \cdot) = (8, 51, 73), \quad
+  \delta(2, \cdot) = (7, 29, 72), \quad
+  \delta(3, \cdot) = (0, 10, 71).
+\]
+For $n \ge 1$, $(r, c) \in [4] \times [n]$, and $t \in [3]$, set
+\[
+  p_n(r, c; t) = ((r + c) \bmod 2)\cdot(23(n + 2) + 81) + 23\Bigl\lfloor \frac{r + c}{2} \Bigr\rfloor + \delta(r, t).
+\]
+\end{definition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bishop4}]
+Write $s = (r + c) \bmod 2$ and $a = \lfloor (r + c)/2 \rfloor$ for $(r, c) \in [4] \times [n]$. Since $r \le 3$ and $c \le n - 1$, we have $r + c \le n + 2$, so $23a + \delta(r, t) \le 23(n + 2) + 80 < 23(n + 2) + 81$. Therefore all occurrences of squares with $s = 0$ lie strictly below all occurrences of squares with $s = 1$, and opposite-color pairs are disjoint and never alternate.
+
+Consider two distinct squares $(r_1, c_1)$ and $(r_2, c_2)$ of the same color $s$, with anti-diagonal indices $a_1 = \lfloor(r_1 + c_1)/2\rfloor$ and $a_2 = \lfloor(r_2 + c_2)/2\rfloor$. Since $r_i + c_i = 2a_i + s$, the bishop adjacency condition simplifies to:
+\begin{itemize}
+  \item Same anti-diagonal ($r_1 + c_1 = r_2 + c_2$): equivalent to $a_1 = a_2$.
+  \item Same main diagonal ($r_1 + c_2 = r_2 + c_1$): equivalent to $a_1 - r_1 = a_2 - r_2$.
+\end{itemize}
+Since $r_1, r_2 \in \{0, 1, 2, 3\}$, any adjacent same-color pair satisfies $|a_1 - a_2| \le |r_1 - r_2| \le 3$.
+
+\emph{Strict monotonicity.} For each $r \in [4]$, $\delta(r, 0) < \delta(r, 1) < \delta(r, 2)$, so $p_n(r, c; \cdot)$ is strictly increasing.
+
+\emph{Global disjointness and long-range non-alternation.} If $a_2 \ge a_1 + 4$, then
+\[
+  23 a_1 + \delta(r_1, 2) \le 23 a_1 + 80 < 23(a_1 + 4) + 0 \le 23 a_2 + \delta(r_2, 0),
+\]
+so all three occurrences of $(r_1, c_1)$ lie strictly below all three occurrences of $(r_2, c_2)$, ensuring both disjointness and non-alternation for $|a_1 - a_2| \ge 4$.
+
+\emph{Local window $|a_1 - a_2| \le 3$.} Subtracting the shared color offset and $23 \min(a_1, a_2)$ reduces both disjointness and exact alternation to $r_1, r_2 \in [4]$ and $d = a_2 - a_1 \in \{0, 1, 2, 3\}$. Direct verification (checked exhaustively by kernel reduction in Lean~4) confirms that all $48$ values $23d + \delta(r, t)$ ($d \in [4]$, $r \in [4]$, $t \in [3]$) are pairwise distinct, that all pairs at $d = 0$ alternate (matching $a_1 = a_2$), and that for $d \in \{1, 2, 3\}$, $(r_1, 0)$ and $(r_2, d)$ alternate if and only if $r_2 - r_1 = d$ (matching $a_1 - r_1 = a_2 - r_2$). Thus $\Rep(\Bishop_{4,n}) \le 3$ for all $n \ge 1$.
+
+On the first four columns the following labels show the induced rook graph. Each label gives the row and column of a rook vertex. Equal first indices run down one diagonal direction and equal second indices run down the other.
+\[
+\begin{array}{cccc}
+\cdot&00&\cdot&\cdot\\
+10&\cdot&01&\cdot\\
+\cdot&11&\cdot&02\\
+\cdot&\cdot&12&\cdot
+\end{array}
+\]
+\emph{Lower bound for $n \ge 4$.} Define $\psi : [2] \times [3] \to [4] \times [n]$ by $\psi(r, c) = (r + c,\; 1 - r + c)$. For $r \in \{0, 1\}$ and $c \in \{0, 1, 2\}$, we have $0 \le r + c \le 3$ and $0 \le 1 - r + c \le 3 < n$, with $(r + c) + (1 - r + c) = 1 + 2c$ and $(r + c) - (1 - r + c) = 2r - 1$. Hence $\psi$ is an induced embedding $\Rook_{2,3} \hookrightarrow_{\mathrm{ind}} \Bishop_{4,n}$. Since $\Rook_{2,3}$ is not $k$-representable for any $k < 3$~\cite{KL15,KP26} (verified directly in \texttt{BishopBounds.lean}), we obtain $\Rep(\Bishop_{4,n}) \ge \Rep(\Rook_{2,3}) = 3$, and therefore $\Rep(\Bishop_{4,n}) = 3$ for all $n \ge 4$.
+\end{proof}
+
+\section*{Proof of Theorem~\ref{thm:bishopgen}: Linear Upper Bound for $\Bishop_{m,n}$}
+
+By board transposition ($(r, c) \mapsto (c, r)$ is an isomorphism $\Bishop_{m,n} \cong \Bishop_{n,m}$), it suffices to construct an $(m+1)$-uniform positional representation of $\Bishop_{m,n}$ for all $m, n \ge 1$.
+
+\begin{definition}[Diagonal-coordinate $(m+1)$-uniform encoding]
+Fix $m, n \ge 1$. For each vertex $v = (r, c) \in [m] \times [n]$, define its color bit $s = (r + c) \bmod 2$, its diagonal coordinates
+\[
+  a = \Bigl\lfloor \frac{r + c}{2} \Bigr\rfloor, \qquad
+  b = \Bigl\lfloor \frac{c + 2m - r - s}{2} \Bigr\rfloor,
+\]
+and its residue $i = a \bmod m \in [m]$. Set $L = m + n + 1$, $B = mL + (m + n)L$, and $C = mB + 1$. For $j \in [m + 1]$, define the block index $\mathrm{blk}(v, j) \in [m]$ and intra-block offset $\mathrm{off}(v, j) \in [B]$ by
+\[
+  \mathrm{blk}(v, j) = \begin{cases}
+    j & \text{if } j \le i, \\
+    i & \text{if } j = i + 1, \\
+    j - 1 & \text{if } j > i + 1,
+  \end{cases}
+\]
+\[
+  \mathrm{off}(v, j) = \begin{cases}
+    b \cdot m + (i - j) & \text{if } j \le i, \\
+    mL + (m + n - 1 - a) \cdot L + b & \text{if } j = i + 1, \\
+    b \cdot m + (m + i - (j - 1)) & \text{if } j > i + 1.
+  \end{cases}
+\]
+Finally, set $q(v, j) = s \cdot C + \mathrm{blk}(v, j) \cdot B + \mathrm{off}(v, j)$.
+\end{definition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bishopgen}]
+First observe that $c + 2m - r - s = (r + c - s) + 2(m - r)$ is even and non-negative, yielding the exact identity
+\[
+  a + m = b + r.
+\]
+Consequently, $0 \le a < m + n$ and $0 \le b < L = m + n + 1$, so $\mathrm{off}(v, j) < B$ and $\mathrm{blk}(v, j) \cdot B + \mathrm{off}(v, j) < C$. Thus opposite-color vertices lie in disjoint intervals and never alternate.
+
+Now let $w_1 = (r_1, c_1)$ and $w_2 = (r_2, c_2)$ be distinct vertices of the same color $s$, with diagonal coordinates $(a_1, b_1)$, $(a_2, b_2)$ and residues $i_1 = a_1 \bmod m$, $i_2 = a_2 \bmod m$. Same-color bishop adjacency is equivalent to $a_1 = a_2$ or $b_1 = b_2$. Crucially, the identity $a + m = b + r$ with $r \in [m]$ implies that if $b_1 = b_2$ and $w_1 \neq w_2$, then $|a_1 - a_2| = |r_1 - r_2| \in \{1, \dots, m - 1\}$, so necessarily $i_1 \neq i_2$!
+
+\emph{Strict monotonicity and disjointness.} For a fixed vertex $v$, as $j$ runs from $0$ to $m$: for $j \le i$ the block increases ($0, 1, \dots, i$); at $j = i + 1$ the block stays at $i$ while $\mathrm{off}(v, i) < mL \le \mathrm{off}(v, i+1)$; and for $j > i + 1$ the block increases ($i + 1, \dots, m - 1$). Hence $q(v, \cdot)$ is strictly increasing. For distinct same-color vertices $w_1, w_2$, in the $A$-sub-block ($\mathrm{off} < mL$) the residue modulo $m$ of $\mathrm{off}(v, j)$ determines $i$ and the quotient determines $b$, while in the $B$-sub-block ($\mathrm{off} \ge mL$) the quotient and remainder modulo $L$ uniquely determine $(a, b)$ and hence $(r, c)$. Thus $q(w_1, j_1) = q(w_2, j_2)$ can only occur in the $A$-sub-block with $b_1 = b_2$ and $i_1 = i_2$, which we just showed is impossible for $w_1 \neq w_2$.
+
+\emph{Same anti-diagonal ($a_1 = a_2$, $b_1 \neq b_2$).} Then $i_1 = i_2 = i$. Without loss of generality $b_1 < b_2$. For every $j \in [m+1]$, both $w_1$ and $w_2$ land in the same block $\mathrm{blk}(w_1, j) = \mathrm{blk}(w_2, j)$ with $\mathrm{off}(w_1, j) < \mathrm{off}(w_2, j)$ (both in the $A$-sub-block when $j \neq i + 1$, and both in the $B$-sub-block at the same $a$ with $b_1 < b_2$ when $j = i + 1$). Moreover, for every $j < m$, $\mathrm{blk}(w_2, j) < \mathrm{blk}(w_1, j + 1)$ except at $j = i$, where both land in block $i$ with $\mathrm{off}(w_2, i) < mL \le \mathrm{off}(w_1, i + 1)$. Hence $w_1 \prec_q w_2$.
+
+\emph{Same main diagonal ($b_1 = b_2 = b$, $a_1 \neq a_2$).} As noted above, $i_1 \neq i_2$; without loss of generality $i_1 < i_2$. One checks directly across the intervals $j \le i_1$, $j = i_1 + 1$, $i_1 + 1 < j \le i_2$, $j = i_2 + 1$, and $j > i_2 + 1$ that $q(w_1, j) < q(w_2, j)$ for all $j \in [m+1]$ and $q(w_2, j) < q(w_1, j + 1)$ for all $j < m$, because in every shared $A$-block the cyclic offset $i - j$ (or $m + i - (j - 1)$) places $w_1$ ahead of $w_2$ on $j \le i_1$ and $j > i_2 + 1$ and places $w_2$ ahead of $w_1$ on $i_1 < j \le i_2$ (matching the block shift caused by $w_1$'s extra $B$-sub-block copy at $j = i_1 + 1$). Hence $w_1 \prec_q w_2$.
+
+\emph{Non-adjacent ($a_1 \neq a_2$ and $b_1 \neq b_2$).} Assume without loss of generality $i_1 \le i_2$.
+\begin{itemize}
+  \item If $i_1 = i_2 = i$: in block $i$, the $A$-sub-block compares $b_1$ vs $b_2$ (putting the smaller $b$ first), whereas the $B$-sub-block compares $m + n - 1 - a_1$ vs $m + n - 1 - a_2$ (putting the larger $a$ first). If $b_1 < b_2$ and $a_1 < a_2$, then $q(w_1, i) < q(w_2, i)$ while $q(w_2, i+1) < q(w_1, i+1)$, breaking alternation; the case $b_1 < b_2$ and $a_1 > a_2$ is impossible, since $a_1 + m = b_1 + r_1$ and $a_2 + m = b_2 + r_2$ imply $0 < (a_1 - a_2) + (b_2 - b_1) = r_1 - r_2 < m$, so $a_1 - a_2 < m$, contradicting $a_1 \equiv a_2 \pmod m$ with $a_1 > a_2$! Thus $b_1 < b_2$ forces $a_1 < a_2$ (and symmetrically $b_2 < b_1$ forces $a_2 < a_1$), so the $A$-sub-block and $B$-sub-block at block $i$ always reverse order, forbidding alternation.
+  \item If $i_1 < i_2$: in block $i_1$ ($j = i_1$), $w_1$ sits at $b_1 m + 0$ and $w_2$ at $b_2 m + (i_2 - i_1)$; in block $i_2$ ($j = i_2 + 1$ for $w_1$, $j = i_2$ for $w_2$), $w_1$ sits at $b_1 m + (m + i_1 - i_2)$ and $w_2$ at $b_2 m + 0$. If $b_1 < b_2$, then $q(w_1, i_1) < q(w_2, i_1)$ while $q(w_1, i_2 + 1) < q(w_2, i_2)$ (since $b_1 m + (m + i_1 - i_2) < b_2 m$ as $b_1 + 1 \le b_2$ and $m + i_1 - i_2 < m$), breaking $w_1 \prec_q w_2$ (which requires $q(w_2, i_2) < q(w_1, i_2 + 1)$). If $b_2 < b_1$, then in block $i_1$, $q(w_2, i_1) < q(w_1, i_1)$ (since $b_2 m + (i_2 - i_1) < b_1 m$), while $w_1$'s $B$-sub-block copy $q(w_1, i_1 + 1)$ lies in block $i_1 < \mathrm{blk}(w_2, i_1 + 1) = i_1 + 1$, giving $q(w_2, i_1) < q(w_1, i_1) < q(w_1, i_1 + 1) < q(w_2, i_1 + 1)$, which gives two consecutive $w_1$'s between $w_2$'s $i_1$-th and $(i_1 + 1)$-th occurrences, forbidding alternation.
+\end{itemize}
+Therefore $q$ is an $(m+1)$-uniform positional representation of $\Bishop_{m,n}$. Applying the same construction to $\Bishop_{n,m}$ when $n < m$ and transposing yields $\Rep(\Bishop_{m,n}) \le \min(m, n) + 1$.
+\end{proof}
+
+\section{Knight moves}
+In~\cite{KP26}, Kitaev and Pyatkin studied the representation numbers of chessboard graphs, including the $m \times n$ knight graph $\Knight_{m,n}$ on vertex set $[m] \times [n]$ (with $[m] = \{0, 1, \dots, m-1\}$), where distinct squares $(r_1, c_1)$ and $(r_2, c_2)$ are adjacent if and only if
+\[
+  \{|r_1 - r_2|,\, |c_1 - c_2|\} = \{1, 2\}.
+\]
+The height-two order directing edges from white to black has comparability degree at most eight. The dimension theorem of F\"uredi and Kahn~\cite{FK} therefore already implies a constant bound by concatenating a realizer. We give ten explicit orders and a different construction on three rows.
+
+\begin{theorem}\label{thm:knight10}
+For all integers $m, n \ge 1$, the knight graph $\Knight_{m,n}$ is $10$-representable; that is,
+\[
+  \Rep(\Knight_{m,n}) \le 10.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:knight3}
+For every integer $n \ge 1$, the $3 \times n$ knight graph $\Knight_{3,n}$ is $4$-representable; that is,
+\[
+  \Rep(\Knight_{3,n}) \le 4.
+\]
+\end{theorem}
+
+\section*{Bipartite Realizers and Positional Representations}
+
+A $k$-uniform positional representation of $G = (V, E)$ is a map $p : V \times [k] \to \mathbb{N}$ such that $p(v, 0) < \dots < p(v, k-1)$ for all $v$, $p(u, i) \neq p(v, j)$ for all $u \neq v$, and $uv \in E$ if and only if $u \prec_p v$ or $v \prec_p u$, where $u \prec_p v$ means $p(u, 0) < p(v, 0) < p(u, 1) < p(v, 1) < \dots < p(u, k-1) < p(v, k-1)$.
+
+\begin{lemma}[Block-order realizer criterion]\label{lem:realizer}
+Let $S \ge 1$, and let $\kappa_0, \kappa_1, \dots, \kappa_{k-1} : V \to \{0, 1, \dots, S - 1\}$ be $k$ injective functions. Define $p : V \times [k] \to \mathbb{N}$ by $p(v, t) = t \cdot S + \kappa_t(v)$. Then $p$ is strictly monotone in $t$ and globally disjoint across distinct vertices, and for any $u \neq v$:
+\[
+  u \prec_p v \iff \forall t \in [k],\; \kappa_t(u) < \kappa_t(v).
+\]
+\end{lemma}
+
+\begin{proof}
+Because $0 \le \kappa_t(v) < S$, the $k$ intervals $[tS, (t+1)S - 1]$ are strictly ordered and pairwise disjoint, so $p(v, 0) < \dots < p(v, k-1)$ and $p(u, i) = p(v, j)$ forces $i = j$ and $\kappa_i(u) = \kappa_i(v)$, contradicting injectivity for $u \neq v$. For any $u \neq v$ and $t < k - 1$, $p(v, t) < (t+1)S \le p(u, t+1)$ holds automatically, so $u \prec_p v$ reduces to $p(u, t) < p(v, t)$ for all $t \in [k]$, i.e., $\kappa_t(u) < \kappa_t(v)$ for all $t \in [k]$.
+\end{proof}
+
+\section*{Proof of Theorem~\ref{thm:knight10}: Universal Bound $\Rep(\Knight_{m,n}) \le 10$}
+
+Call a square $(r, c) \in [m] \times [n]$ \emph{white} if $(r + c) \bmod 2 = 0$ and \emph{black} if $(r + c) \bmod 2 = 1$. The key arithmetic observation characterizes knight adjacency among opposite-color squares by four bounding inequalities and two modulo-$3$ non-congruences.
+
+\begin{lemma}[Arithmetic characterization of knight moves]\label{lem:arith}
+Let $(r_w, c_w)$ be a white square and $(r_b, c_b)$ be a black square. Then $(r_w, c_w)$ and $(r_b, c_b)$ are adjacent in $\Knight_{m,n}$ if and only if all six of the following conditions hold:
+\begin{align*}
+  &r_w - r_b \le 2, \qquad r_b - r_w \le 2, \qquad c_w - c_b \le 2, \qquad c_b - c_w \le 2, \\
+  &r_w \not\equiv r_b \pmod 3, \qquad c_w \not\equiv c_b \pmod 3.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Set $\Delta r = |r_w - r_b|$ and $\Delta c = |c_w - c_b|$. The first four inequalities state $\Delta r, \Delta c \in \{0, 1, 2\}$. Within $\{0, 1, 2\}$, the condition $r_w \not\equiv r_b \pmod 3$ is equivalent to $\Delta r \neq 0$, and $c_w \not\equiv c_b \pmod 3$ is equivalent to $\Delta c \neq 0$. Thus all six conditions hold if and only if $\Delta r, \Delta c \in \{1, 2\}$. Since $(r_w + c_w) \not\equiv (r_b + c_b) \pmod 2$, the sum $\Delta r + \Delta c$ is odd, which rules out $(\Delta r, \Delta c) = (1, 1)$ and $(2, 2)$ and leaves precisely $\{\Delta r, \Delta c\} = \{1, 2\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:knight10}]
+Set $B = 2mn$ and $S = (m + n + 4) B$. Define two opposite lexicographic tie-breakers on $[m] \times [n]$:
+\[
+  \mathrm{lexFwd}(r, c) = r \cdot n + c, \qquad \mathrm{lexRev}(r, c) = m n - 1 - (r \cdot n + c),
+\]
+both taking values in $\{0, \dots, mn - 1\}$. For each $v = (r, c)$ with color bit $s = (r + c) \bmod 2 \in \{0, 1\}$, define $10$ keys $\kappa_0, \dots, \kappa_9 : [m] \times [n] \to \{0, \dots, S - 1\}$ of the form $\kappa_t(v) = \mathrm{pri}_t(v) \cdot B + \mathrm{tie}_t(v)$ as follows:
+\begin{itemize}
+  \item \emph{Window orders ($t \in \{0, 1, 2, 3\}$):}
+  \begin{align*}
+    \kappa_0(r, c) &= (r + 2s) \cdot B + s \cdot mn + \mathrm{lexFwd}(r, c), \\
+    \kappa_1(r, c) &= (m + 2 - r + 2s) \cdot B + s \cdot mn + \mathrm{lexRev}(r, c), \\
+    \kappa_2(r, c) &= (c + 2s) \cdot B + s \cdot mn + \mathrm{lexFwd}(r, c), \\
+    \kappa_3(r, c) &= (n + 2 - c + 2s) \cdot B + s \cdot mn + \mathrm{lexRev}(r, c).
+  \end{align*}
+  \item \emph{Row residue orders ($t = 4 + q$ for $q \in \{0, 1, 2\}$):} let $\mathrm{pri}_{4+q}(r, c) = 2$ if $s = 0$ and $r \equiv q \pmod 3$; $1$ if $s = 1$ and $r \equiv q \pmod 3$; $0$ if $s = 0$ and $r \not\equiv q \pmod 3$; and $3$ if $s = 1$ and $r \not\equiv q \pmod 3$. Set $\kappa_{4+q}(r, c) = \mathrm{pri}_{4+q}(r, c) \cdot B + \mathrm{lexFwd}(r, c)$.
+  \item \emph{Column residue orders ($t = 7 + q$ for $q \in \{0, 1, 2\}$):} defined identically with $c \bmod 3$ in place of $r \bmod 3$.
+\end{itemize}
+
+Each $\kappa_t$ is strictly bounded by $S$ and injective (because the tie-breaker uniquely determines $(r, c)$ inside each primary bucket). By Lemma~\ref{lem:realizer}, $p(v, t) = t \cdot S + \kappa_t(v)$ defines a $10$-uniform positional map in which $u \prec_p v$ holds iff $\kappa_t(u) < \kappa_t(v)$ for all $t \in [10]$.
+
+\emph{Same-color pairs never alternate.} Suppose $u = (r_1, c_1)$ and $v = (r_2, c_2)$ have the same color $s$ and $u \neq v$. If $r_1 < r_2$, then $\kappa_0(u) < \kappa_0(v)$ while $\kappa_1(u) > \kappa_1(v)$. If $r_1 > r_2$, then $\kappa_0(u) > \kappa_0(v)$ while $\kappa_1(u) < \kappa_1(v)$. If $r_1 = r_2$, then $\mathrm{pri}_0(u) = \mathrm{pri}_0(v)$ and $\mathrm{pri}_1(u) = \mathrm{pri}_1(v)$, so $\kappa_0$ compares $\mathrm{lexFwd}(u)$ against $\mathrm{lexFwd}(v)$ while $\kappa_1$ compares $\mathrm{lexRev}(u)$ against $\mathrm{lexRev}(v)$ in the opposite direction. In every case, $\kappa_0$ and $\kappa_1$ disagree on $\{u, v\}$, so neither $u \prec_p v$ nor $v \prec_p u$ holds.
+
+\emph{Black never precedes white.} Let $u = (r_w, c_w)$ be white ($s = 0$) and $v = (r_b, c_b)$ be black ($s = 1$). Choose $q \in \{0, 1, 2\}$ different from both $r_w \bmod 3$ and $r_b \bmod 3$ (possible since there are three residues). Then $\mathrm{pri}_{4+q}(u) = 0 < 3 = \mathrm{pri}_{4+q}(v)$, so $\kappa_{4+q}(u) < \kappa_{4+q}(v)$, ruling out $v \prec_p u$.
+
+\emph{White precedes black iff adjacent.} For white $u = (r_w, c_w)$ and black $v = (r_b, c_b)$:
+\begin{itemize}
+  \item In $\kappa_0$, since $0 \cdot mn + \mathrm{lexFwd}(u) < mn \le 1 \cdot mn + \mathrm{lexFwd}(v)$, we have $\kappa_0(u) < \kappa_0(v) \iff r_w \le r_b + 2$.
+  \item In $\kappa_1$, similarly $\kappa_1(u) < \kappa_1(v) \iff r_b \le r_w + 2$.
+  \item In $\kappa_2$ and $\kappa_3$, similarly $\kappa_2(u) < \kappa_2(v) \iff c_w \le c_b + 2$ and $\kappa_3(u) < \kappa_3(v) \iff c_b \le c_w + 2$.
+  \item In $\kappa_{4+q}$ ($q \in \{0, 1, 2\}$), $\mathrm{pri}_{4+q}(u) \in \{0, 2\}$ and $\mathrm{pri}_{4+q}(v) \in \{1, 3\}$, so $\kappa_{4+q}(u) < \kappa_{4+q}(v)$ fails if and only if $\mathrm{pri}_{4+q}(u) = 2$ and $\mathrm{pri}_{4+q}(v) = 1$, i.e., $r_w \equiv r_b \equiv q \pmod 3$. Thus $\kappa_{4+q}(u) < \kappa_{4+q}(v)$ holds for all $q \in \{0, 1, 2\}$ iff $r_w \not\equiv r_b \pmod 3$.
+  \item Likewise, $\kappa_{7+q}(u) < \kappa_{7+q}(v)$ holds for all $q \in \{0, 1, 2\}$ iff $c_w \not\equiv c_b \pmod 3$.
+\end{itemize}
+By Lemma~\ref{lem:arith}, $u \prec_p v$ holds if and only if $u$ and $v$ are adjacent in $\Knight_{m,n}$.
+\end{proof}
+
+\section*{Proof of Theorem~\ref{thm:knight3}: Strip Bound $\Rep(\Knight_{3,n}) \le 4$}
+
+On the $3 \times n$ strip, we reduce the constant from $10$ to $4$ via an explicit periodic $4$-uniform positional encoding.
+
+\begin{definition}[Periodic $4$-uniform encoding for $\Knight_{3,n}$]
+Define the row-offset table $\eta : [3] \times [4] \to \mathbb{N}$ by
+\[
+  \eta(0, \cdot) = (132, 217, 578, 783), \quad
+  \eta(1, \cdot) = (4, 377, 462, 895), \quad
+  \eta(2, \cdot) = (116, 261, 634, 719).
+\]
+(Each entry has the form $\eta(r, t) = 12 \cdot b(r, t) + 4r + t$ where $b(0, \cdot) = (11, 18, 48, 65)$, $b(1, \cdot) = (0, 31, 38, 74)$, and $b(2, \cdot) = (9, 21, 52, 59)$, ensuring distinct residues modulo~$12$ across all $12$ pairs $(r, t) \in [3] \times [4]$.) For $(r, c) \in [3] \times [n]$ and $t \in [4]$, define
+\[
+  q(r, c; t) = 96c + \eta(r, t).
+\]
+\end{definition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:knight3}]
+For each $r \in [3]$, $\eta(r, 0) < \eta(r, 1) < \eta(r, 2) < \eta(r, 3)$, so $q(r, c; \cdot)$ is strictly increasing.
+
+\emph{Global disjointness.} Because $96 \equiv 0 \pmod{12}$, we have $q(r, c; t) \equiv \eta(r, t) \equiv 4r + t \pmod{12}$. Hence $q(r_1, c_1; t_1) = q(r_2, c_2; t_2)$ forces $4r_1 + t_1 = 4r_2 + t_2$, so $r_1 = r_2$ and $t_1 = t_2$, and then $96c_1 = 96c_2$ forces $c_1 = c_2$. Thus all positions are globally distinct.
+
+\emph{Long-range non-alternation.} Since $4 \le \eta(r, t) \le 895$ for all $r, t$, whenever $c_2 \ge c_1 + 10$ we have
+\[
+  q(r_1, c_1; 3) \le 96c_1 + 895 < 96(c_1 + 10) + 4 \le q(r_2, c_2; 0),
+\]
+so $(r_1, c_1)$ and $(r_2, c_2)$ cannot alternate whenever $|c_1 - c_2| \ge 10$ (nor are they knight-adjacent).
+
+\emph{Local window $|c_1 - c_2| \le 9$.} By translation invariance of $q(r, c; t) = 96c + \eta(r, t)$, subtracting $96\min(c_1, c_2)$ reduces exact alternation to the finite domain $r_1, r_2 \in [3]$ and $d = |c_2 - c_1| \in \{0, 1, \dots, 9\}$: one verifies directly (and exhaustively by kernel reduction in Lean~4) that $(r_1, 0)$ and $(r_2, d)$ alternate under $q$ if and only if $(|r_1 - r_2| = 2 \land d = 1)$ or $(|r_1 - r_2| = 1 \land d = 2)$. Thus $q$ is a valid $4$-uniform positional representation of $\Knight_{3,n}$ for every $n \ge 1$.
+\end{proof}
+
+\section{King moves}
+In~\cite{KP26}, Kitaev and Pyatkin studied the representation number of the $m \times n$ king graph $\King_{m,n} \cong P_m \boxtimes P_n$ on vertex set $[m] \times [n]$ (with $[m] = \{0, 1, \dots, m-1\}$), where distinct squares $(r_1, c_1)$ and $(r_2, c_2)$ are adjacent if and only if
+\[
+  |r_1 - r_2| \le 1 \quad \text{and} \quad |c_1 - c_2| \le 1.
+\]
+Kitaev and Pyatkin~\cite[Theorem 4]{KP26} give three copies for four rows. The following bound holds without a restriction on the number of rows.
+
+\begin{theorem}\label{thm:king4}
+For all integers $m, n \ge 1$, the king graph $\King_{m,n}$ is $4$-representable; that is,
+\[
+  \Rep(\King_{m,n}) \le 4.
+\]
+\end{theorem}
+
+Combined with the lower bound $\Rep(\King_{m,n}) \ge 3$ for $m, n \ge 3$ from~\cite{KP26}, Theorem~\ref{thm:king4} pins $\Rep(\King_{m,n}) \in \{3, 4\}$ for every board of size at least $3 \times 3$.
+
+\section*{Recursive Base-8 Positional Construction}
+
+A $4$-uniform positional representation of $G = (V, E)$ is a map $p : V \times [4] \to \mathbb{N}$ such that $p(v, 0) < p(v, 1) < p(v, 2) < p(v, 3)$ for all $v$, $p(u, i) \neq p(v, j)$ for all $u \neq v$, and $uv \in E$ if and only if $u \prec_p v$ or $v \prec_p u$, where $u \prec_p v$ denotes $p(u, 0) < p(v, 0) < p(u, 1) < p(v, 1) < p(u, 2) < p(v, 2) < p(u, 3) < p(v, 3)$.
+
+We build a family of $4$-uniform positional maps $P_k(r, c, t)$ by induction on the maximum column index $k \ge 0$, valid for all columns $0 \le c \le k$ and all rows $r \ge 2k$.
+
+\begin{definition}[Base layer $P_0$]
+Define the periodic offset table $\beta : \{0, 1\} \times [4] \to \mathbb{N}$ by
+\[
+  \beta(0, \cdot) = (0, 6, 26, 43), \qquad \beta(1, \cdot) = (5, 20, 41, 47),
+\]
+and set $P_0(r, t) = 16\lfloor r/2 \rfloor + \beta(r \bmod 2,\, t)$ for all $r \ge 0$ and $t \in [4]$.
+\end{definition}
+
+Direct finite verification on $r_1, r_2 \in [8]$ together with the shift identity $P_0(2q + r, t) = 16q + P_0(r, t)$ and the bound $16\lfloor r/2\rfloor \le P_0(r, t) \le 16\lfloor r/2\rfloor + 47$ shows that $P_0$ is strictly monotone in $t$, globally disjoint across distinct rows, and satisfies exact path adjacency: for $r_1 \neq r_2$, $P_0(r_1, \cdot)$ and $P_0(r_2, \cdot)$ alternate if and only if $|r_1 - r_2| = 1$.
+
+\begin{definition}[Alternating parent maps and recursive layer $P_k$]
+Define two parent maps $\pi_{\mathrm{even}}, \pi_{\mathrm{odd}} : \mathbb{N} \times [4] \to \mathbb{N} \times [4] \times \{1,2,3,5,6,7\}$, giving for each new occurrence $(r, t)$ a triple $(\mathrm{pr}, \mathrm{pt}, \mathrm{slot})$:
+
+\begin{center}
+\small
+\begin{tabular}{@{}cllll@{}}
+\toprule
+$t$ & $\pi_{\mathrm{even}}(r, t)$ ($r$ even) & $\pi_{\mathrm{even}}(r, t)$ ($r$ odd) & $\pi_{\mathrm{odd}}(r, t)$ ($r$ even) & $\pi_{\mathrm{odd}}(r, t)$ ($r$ odd) \\
+\midrule
+$0$ & $(r-1, 1, 1)$ & $(r-2, 1, 3)$ & $(r, 0, 3)$ & $(r, 0, 6)$ \\
+$1$ & $(r, 1, 5)$   & $(r, 1, 2)$   & $(r+1, 0, 7)$ & $(r+2, 0, 5)$ \\
+$2$ & $(r-2, 3, 5)$ & $(r, 2, 3)$   & $(r, 2, 2)$ & $(r+1, 2, 1)$ \\
+$3$ & $(r, 3, 6)$   & $(r-1, 3, 7)$ & $(r+2, 2, 3)$ & $(r, 3, 5)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Define $P_k(r, c, t)$ recursively for $k \ge 0$, $c \le k$, and $r \ge 2k$:
+\begin{itemize}
+  \item For $k = 0$: $P_0(r, 0, t) = P_0(r, t)$.
+  \item For $k \to k + 1$:
+  \[
+    P_{k+1}(r, c, t) = \begin{cases}
+      8 \cdot P_k(r, c, t) + 4 & \text{if } c \le k, \\
+      8 \cdot P_k(\mathrm{pr}, k, \mathrm{pt}) + \mathrm{slot} & \text{if } c = k + 1,
+    \end{cases}
+  \]
+  where $(\mathrm{pr}, \mathrm{pt}, \mathrm{slot}) = \pi_{\mathrm{even}}(r, t)$ if $k$ is even, and $\pi_{\mathrm{odd}}(r, t)$ if $k$ is odd.
+\end{itemize}
+\end{definition}
+
+Because every old occurrence receives remainder $4 \pmod 8$ while every newly inserted occurrence receives a remainder in $\{1, 2, 3, 5, 6, 7\} \pmod 8$, new occurrences nestle strictly immediately to the left (slots $1, 2, 3$) or right (slots $5, 6, 7$) of their designated parent occurrence in the top layer $c = k$, without disturbing the relative order of any earlier occurrences.
+
+\section*{Inductive Invariant and Proof of Theorem~\ref{thm:king4}}
+
+We prove by induction on $k$ that $P_k$ satisfies four simultaneous invariants on the domain $\{ (r, c) : r \ge 2k,\, 0 \le c \le k \}$:
+\begin{enumerate}
+  \item \textbf{Top-layer order isomorphism:} for all $r_1, r_2 \ge 2k$ and $t_1, t_2 \in [4]$,
+  \[
+    P_k(r_1, k, t_1) < P_k(r_2, k, t_2) \iff P_0(r_1, t_1) < P_0(r_2, t_2).
+  \]
+  \item \textbf{Empty-bracket contiguity:} for every earlier vertex $(r', c')$ with $c' < k$ and $r' \ge 2k$, and every $t' \in [4]$, the occurrence $P_k(r', c', t')$ never lies inside the designated active bracket of any top-layer vertex $(r, k)$:
+  \begin{itemize}
+    \item If $k$ is even: for even $r$, $P_k(r', c', t')$ never lies strictly between $P_k(r-1, k, 1)$ and $P_k(r, k, 1)$ (when $r \ge 2k + 1$); for odd $r$, it never lies strictly between $P_k(r-2, k, 1)$ and $P_k(r, k, 1)$ (when $r \ge 2k + 2$).
+    \item If $k$ is odd: for even $r$, $P_k(r', c', t')$ never lies strictly between $P_k(r, k, 0)$ and $P_k(r+1, k, 0)$; for odd $r$, it never lies strictly between $P_k(r, k, 0)$ and $P_k(r+2, k, 0)$.
+  \end{itemize}
+  \item \textbf{Strict monotonicity and disjointness:} $P_k(r, c, \cdot)$ is strictly increasing in $t$, and $P_k(r_1, c_1, t_1) \neq P_k(r_2, c_2, t_2)$ whenever $(r_1, c_1) \neq (r_2, c_2)$.
+  \item \textbf{Exact king adjacency:} for distinct $(r_1, c_1)$ and $(r_2, c_2)$ in the domain, $P_k(r_1, c_1, \cdot)$ and $P_k(r_2, c_2, \cdot)$ alternate if and only if $|r_1 - r_2| \le 1$ and $|c_1 - c_2| \le 1$.
+\end{enumerate}
+
+\begin{lemma}[Empty-gap non-alternation]\label{lem:emptygap}
+Let $f, g : [4] \to \mathbb{N}$ be strictly increasing. If no value $f(t)$ lies strictly between $g(0)$ and $g(1)$ (or if no value $f(t)$ lies strictly between $g(2)$ and $g(3)$), then $f$ and $g$ do not alternate.
+\end{lemma}
+
+\begin{proof}
+If $f \prec g$, then $g(0) < f(1) < g(1)$ and $g(2) < f(3) < g(3)$. If $g \prec f$, then $g(0) < f(0) < g(1)$ and $g(2) < f(2) < g(3)$. In either case both open intervals $(g(0), g(1))$ and $(g(2), g(3))$ must contain an element of $f([4])$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:king4}]
+We verify the inductive step $k \to k + 1$ for the four invariants (the base case $k = 0$ is immediate from the properties of $P_0$, with contiguity vacuous since no $c' < 0$ exists).
+
+By the top-layer order isomorphism at $k$, comparing any two occurrences in layers $k$ and $k + 1$ reduces via $8a_1 + s_1 < 8a_2 + s_2 \iff a_1 < a_2 \lor (a_1 = a_2 \land s_1 < s_2)$ to comparing the corresponding $1$-step encodings built directly on $P_0$:
+\[
+  S_{\mathrm{even}}(r, t) = 8 P_0(\mathrm{pr}, \mathrm{pt}) + \mathrm{slot}, \qquad
+  S_{\mathrm{odd}}(r, t) = 8 P_0(\mathrm{pr}, \mathrm{pt}) + \mathrm{slot},
+\]
+against $8 P_0(r', t') + 4$. Because both $S_{\mathrm{even}}$ and $S_{\mathrm{odd}}$ satisfy the exact shift identity $S(2q + r, t) = 128q + S(r, t)$ and tight linear bounds in $128\lfloor r/2\rfloor$, every comparison between rows at distance $|r_1 - r_2| \ge 12$ is resolved by linear arithmetic, while all pairs with $|r_1 - r_2| < 12$ reduce to finite tables verified exhaustively by kernel reduction in Lean~4. This immediately establishes:
+\begin{itemize}
+  \item \emph{Top-layer order isomorphism at $k + 1$:} $S_{\mathrm{even}}(r_1, t_1) < S_{\mathrm{even}}(r_2, t_2) \iff P_0(r_1, t_1) < P_0(r_2, t_2)$, and similarly for $S_{\mathrm{odd}}$.
+  \item \emph{Strict monotonicity and disjointness at $k + 1$:} old-vs-old pairs inherit disjointness from $P_k$ (both have residue $4 \pmod 8$), old-vs-new pairs differ modulo~$8$, and new-vs-new pairs inherit disjointness from $S_{\mathrm{even}}$ / $S_{\mathrm{odd}}$.
+  \item \emph{Exact adjacency within $c \le k$, within $c = k + 1$, and between $c = k$ and $c = k + 1$:} old-vs-old pairs are scaled by $x \mapsto 8x + 4$, preserving alternation; new-vs-new pairs are order-isomorphic to $P_0$, so they alternate iff $|r_1 - r_2| = 1$; and layer-$k$ vs layer-$(k+1)$ pairs alternate iff $|r_1 - r_2| \le 1$, checked via the finite shift-reduced window on $S_{\mathrm{even}}$ and $S_{\mathrm{odd}}$.
+  \item \emph{Non-alternation between $c' < k$ and $c = k + 1$:} For each new vertex $(r, k + 1)$, its first two occurrences $P_{k+1}(r, k + 1, 0)$ and $P_{k+1}(r, k + 1, 1)$ lie strictly inside the active bracket of layer~$k$ covered by the contiguity invariant at $k$ (for even $k$: between $8 P_k(r-1, k, 1)$ and $8 P_k(r, k, 1) + 5$ when $r$ is even, or between $8 P_k(r-2, k, 1) + 3$ and $8 P_k(r, k, 1) + 2$ when $r$ is odd; for odd $k$: between $8 P_k(r, k, 0) + 3$ and $8 P_k(r+1, k, 0) + 7$ when $r$ is even, or between $8 P_k(r, k, 0) + 6$ and $8 P_k(r+2, k, 0) + 5$ when $r$ is odd). Because no earlier occurrence $8 P_k(r', c', t') + 4$ ($c' < k$) lies in that open interval, Lemma~\ref{lem:emptygap} proves that $(r', c')$ and $(r, k + 1)$ cannot alternate.
+  \item \emph{Contiguity at $k + 1$:} The next step's active bracket in layer $k + 1$ is bounded by two occurrences of $S_{\mathrm{even}}$ (if $k$ is even) or $S_{\mathrm{odd}}$ (if $k$ is odd) whose parent occurrences in layer $k$ either coincide or span a gap containing no layer-$k$ occurrences and—by the inductive contiguity invariant—no earlier occurrences $c' < k$ either.
+\end{itemize}
+
+Finally, given any finite board dimensions $m, n \ge 1$, restrict $P_{n-1}$ to the shifted vertex coordinates
+\[
+  p(r, c; t) = P_{n-1}(r + 2n,\, c,\, t) \qquad ((r, c) \in [m] \times [n],\; t \in [4]).
+\]
+Since $r + 2n \ge 2(n - 1)$ and $0 \le c \le n - 1$, every vertex lies in the valid domain of $P_{n-1}$, yielding a $4$-uniform positional representation of $\King_{m,n}$.
+\end{proof}
+
+\clearpage\section{Verification and scope}
+The audit gives two declarations for the first theorem and one for each remaining theorem. The Lean project verifies the positional constructions and their conversion to uniform words. The cited king lower bound and the literature comparisons are external. We found no matching general constructions in the sources reviewed. Priority remains open. The exact numbers for general boards remain undetermined.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz set the research objectives and requested review and revision. Gemini helped search for position tables and orders, draft the arguments and develop the Lean proofs. OpenAI Codex compared the claims with primary sources, revised the exposition and replayed the Lean proofs. The source comparisons and judgments about priority are editorial assessments.
+ 
+\begin{thebibliography}{9}
+
+\bibitem{prior} J.~Budnitz, \emph{Word representations of rook graphs and bishop graphs}, \url{https://jacobbudnitz.com/mathematics/rook-exact}.
+\bibitem{FK} Z.~F\"uredi and J.~Kahn, \emph{On the dimensions of ordered sets of bounded degree}, Order 3 (1986), 15--20.
+\bibitem{HKP11}
+M.~M. Halld\'orsson, S.~Kitaev, and A.~Pyatkin,
+\emph{Alternation graphs},
+Lecture Notes in Computer Science \textbf{6986} (2011), 191--202.
+
+\bibitem{KL15}
+S.~Kitaev and V.~Lozin,
+\emph{Words and Graphs},
+Monographs in Theoretical Computer Science, Springer, 2015.
+
+\bibitem{KP26}
+S.~Kitaev and A.~Pyatkin,
+\emph{On the representation number of chessboard graphs},
+Acta Informatica \textbf{63}(4), Article 33 (2026),
+\href{https://doi.org/10.1007/s00236-026-00547-w}{doi:10.1007/s00236-026-00547-w},
+\href{https://arxiv.org/abs/2609.22311}{arXiv:2609.22311}.
+
+\end{thebibliography}
+
+\end{document}

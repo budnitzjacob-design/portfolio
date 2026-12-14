@@ -1,0 +1,40 @@
+Optimal activity selection with binary preferences and weights
+
+Lean 4.36.0 checks Mstar_is_optimal and Mstar_is_NOM for binary reports with at least one activity, the existence theorem, the best-case proposition, optimality of both alternative rules and their failures at four and five agents with two activities. The extrema interpretation is explained in prose.
+
+Unzip in a clean folder with elan installed. Run
+shasum -a 256 -c SHA256SUMS
+lean BinaryASGASP.lean
+tectonic binary-asgasp-nom.tex
+Compare types and axiom dependencies with replay.txt. Editorial and historical claims are outside Lean.
+
+'BinaryASGASP.Mstar_is_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryASGASP.Mstar_is_NOM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryASGASP.exists_optimal_NOM_binary_ASGASP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryASGASP.lex_not_nom_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryASGASP.max_pairs_not_nom_5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryASGASP.Mstar_is_optimal {n m : Nat} : BinaryASGASP.IsOptimal BinaryASGASP.Mstar
+BinaryASGASP.Mstar_is_NOM {n m : Nat} (hm : 0 < m) : BinaryASGASP.IsNOM BinaryASGASP.Mstar
+BinaryASGASP.exists_optimal_NOM_binary_ASGASP (n m : Nat) (hm : 0 < m) :
+  ∃ M, BinaryASGASP.IsOptimal M ∧ BinaryASGASP.IsNOM M
+BinaryASGASP.lex_not_nom_4_2 : ¬BinaryASGASP.IsNOM BinaryASGASP.Mlex
+BinaryASGASP.max_pairs_not_nom_5_2 : ¬BinaryASGASP.IsNOM BinaryASGASP.Mmax
+BinaryASGASP.optimal_nom_cond1 {n m : Nat} (M : BinaryASGASP.Profile n m → BinaryASGASP.Assign n m)
+  (hopt : BinaryASGASP.IsOptimal M) (i : Fin n) (v_t d_i : BinaryASGASP.Valuation n m)
+  (d_minus : BinaryASGASP.Profile n m) :
+  ∃ d_minus',
+    BinaryASGASP.util v_t i (M (BinaryASGASP.updateProfile d_minus i d_i)) ≤
+      BinaryASGASP.util v_t i (M (BinaryASGASP.updateProfile d_minus' i v_t))
+'BinaryASGASP.optimal_nom_cond1' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryASGASP.Mlex_optimal {n m : Nat} (d : BinaryASGASP.Profile n m) (z : BinaryASGASP.Assign n m) :
+  BinaryASGASP.SW d z ≤ BinaryASGASP.SW d (BinaryASGASP.Mlex d)
+'BinaryASGASP.Mlex_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryASGASP.Mmax_optimal {n m : Nat} (d : BinaryASGASP.Profile n m) (z : BinaryASGASP.Assign n m) :
+  BinaryASGASP.SW d z ≤ BinaryASGASP.SW d (BinaryASGASP.Mmax d)
+'BinaryASGASP.Mmax_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+cec1f1a739fc0b022c3dd0040c02b39b00e3830d88a9a0bd1512aa33e1dbcc2a  BinaryASGASP.lean
+5959526e419a8340d1b06adcf45b62a6d3c25d6a2f5dafce75bcac19a657d212  binary-asgasp-nom.tex
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+8086c07de2f1f17e33ce2445fb30e54e883ffdce3657162feede984ea6fac175  binary-asgasp-nom.pdf
+436fdfd03c8e929ae38158a375037b094fcf416da5a10135b7ddd2340b3e0de8  binary-asgasp-nom-verification.zip

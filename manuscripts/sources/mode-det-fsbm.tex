@@ -1,0 +1,265 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\usepackage{booktabs,mathtools,microtype}
+\setlength{\emergencystretch}{3em}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\FSBM}{\mathrm{FSBM}}
+\newcommand{\RCL}{\mathrm{RCL}}
+\newcommand{\vdashM}{\vdash_M}
+\newcommand{\vdashMs}{\vdash_M^*}
+\title{\LARGE\bfseries Copying requires a choice of buffer mode}
+\author{Jacob Budnitz}
+\date{December 14, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Wang and Hunter asked whether a finite-state buffered machine can recognize doubled words while choosing its mode deterministically. We prove that no such machine over a binary alphabet recognizes even the squares with root length at least two. The argument works for any language of squares containing every power $u^{2\cdot4^r}$ with $|u|\ge2$ and $r\ge0$. Two runs on different words must reach the same state with empty buffers at the same cut. Exchanging their suffixes produces a nonsquare.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+\section{Introduction}
+
+Finite-State Buffered Machines (FSBMs) were introduced by Wang~\cite{Wang2021} and developed systematically by Wang and Hunter~\cite{WangHunter2023} to capture the class of \emph{Regular Copying Languages} (RCLs): regular languages enriched with an unbounded copying operation modeling morphological reduplication without admitting unattested mirror-image or nested dependencies. An FSBM augments a finite-state automaton with two disjoint distinguished state sets $G$ (enter buffering mode) and $H$ (match and empty buffer) and a FIFO buffer. In normal mode ($\mathrm{n}$), transitions read input without modifying the empty buffer; upon entering a $G$-state the machine switches to buffering mode ($\mathrm{b}$), appending read symbols to the buffer; upon reaching an $H$-state it matches the entire buffer against a prefix of the remaining input in one step and returns to normal mode.
+
+In Section~6.2 of~\cite{WangHunter2023} (and Section~3.6.1 of Wang's dissertation~\cite{Wang2024}), Wang and Hunter examine whether nondeterminism in FSBMs is essential. While ordinary state-nondeterminism can be analyzed via the subset construction, FSBMs exhibit a distinct form of \emph{mode-nondeterminism}: the same input prefix may lead both to a configuration in buffering mode and to a configuration in normal mode. To isolate this phenomenon, Wang and Hunter~\cite[Definition~11]{WangHunter2023} define an FSBM $M$ to be \emph{mode-deterministic} if there do not exist configurations $C = (w, q, v, m)$, $C_1 = (\eps, q_1, v_1, m_1)$, and $C_2 = (\eps, q_2, v_2, m_2)$ such that $C \vdashMs C_1$, $C \vdashMs C_2$, $C_1 \not\vdashMs C_2$, $C_2 \not\vdashMs C_1$, and $m_1 \neq m_2$. They observe that the three-state FSBM $M_{19}$ in Figure~19 of~\cite{WangHunter2023} (Figure~3.19 of~\cite{Wang2024}), which recognizes $L_{19} = \{uu \mid u \in \{a,b\}^*, |u| \ge 2\}$, is not mode-deterministic, and pose the following open conjecture:
+\begin{quote}
+Can a mode-deterministic machine recognize the language of Figure~19? A negative answer would separate the two classes.
+\end{quote}
+
+\subsection*{Main results}
+We prove this conjecture in full generality, allowing arbitrary finite state sets, $\eps$-transitions, state-nondeterminism, and multiple initial states.
+
+\begin{theorem}[General Separation Theorem]\label{thm:main}
+Let $\Sigma = \{a,b\}$ and let $L \subseteq \Sigma^*$ be any language such that
+\begin{enumerate}
+\item $u^{2 \cdot 4^r} \in L$ for every $u \in \Sigma^*$ with $|u| \ge 2$ and every integer $r \ge 0$, and
+\item $L \subseteq \{ww \mid w \in \Sigma^*\}$.
+\end{enumerate}
+Then no mode-deterministic FSBM recognizes $L$.
+\end{theorem}
+
+\begin{corollary}[Resolution of the Wang--Hunter Conjecture]\label{cor:wh}
+Neither $L_{19} = \{uu \mid u \in \{a,b\}^*, |u| \ge 2\}$ nor $L_{ww} = \{ww \mid w \in \{a,b\}^*\}$ is recognized by any mode-deterministic FSBM. Since $M_{19}$ is an FSBM recognizing $L_{19}$, mode-deterministic FSBMs are strictly less expressive than general FSBMs.
+\end{corollary}
+
+The proof is completely elementary and self-contained. Three structural observations drive it:
+\begin{enumerate}
+\item \textbf{Mode-Determinism Obstruction (Lemma~\ref{lem:obstruction}):} Because empty-input transitions cannot create a nonempty buffer from an empty buffer, nor switch from mode $\mathrm{b}$ to mode $\mathrm{n}$ while the buffer is nonempty, a mode-deterministic FSBM cannot take a single configuration $(x, q_0, \eps, \mathrm{n})$ to both $(\eps, q_1, \eps, \mathrm{n})$ and $(\eps, q_2, v_2, \mathrm{b})$ with $v_2 \neq \eps$.
+\item \textbf{Forced Empty-Buffer Cut (Lemma~\ref{lem:cut}):} If a mode-deterministic FSBM accepts both a prefix $w[0{:}L)$ ($L \ge 1$) and $w$ itself from the \emph{same} initial state $q_0$, then at the first step where the accepting run on $w$ consumes at least $L$ symbols, either it lands exactly at position $L$ (forcing an empty buffer by Lemma~\ref{lem:obstruction} if it is in mode $\mathrm{b}$), or it jumps across position $L$ via a single buffer-matching step $\vdash_{\mathrm{b}\to\mathrm{n}}$. In the latter case, because the buffer length never exceeds the number of symbols consumed prior to the jump ($< L$), the jump lands in mode $\mathrm{n}$ with empty buffer at some position $t \in (L, 2L)$. Thus, in all cases, the run passes through an empty-buffer configuration at some position $t \in [L, 2L)$.
+\item \textbf{Iterated-Copy Pigeonhole Cut-and-Paste:} For each $u \in \{a,b\}^n$, consider the $N+1$ words $W_r(u) = u^{2 \cdot 4^r} \in L$ ($0 \le r \le N = |Q|$). By the pigeonhole principle, two distinct indices $i < j$ share the same initial state $q_0$. Applying Lemma~\ref{lem:cut} to $W_j(u)$ at prefix length $L_i = 2 \cdot 4^i n$ yields an empty-buffer cut at position $t \in [L_i, 2L_i)$. Crucially, since $j \ge i+1$, we have $2L_i = 4 \cdot 4^i n \le 4^j n = |W_j(u)|/2$, so $n \le t < |W_j(u)|/2$: the cut lies strictly inside the first half of $W_j(u)$ after the first copy of $u$. The number of possible cut signatures $(i, j, t - L_i, p, m)$ grows only linearly in $n$ (at most $2N(N+1)^2 \cdot 2 \cdot 4^N \cdot n$), whereas there are $2^n$ binary words $u$. For sufficiently large $n$, two distinct words $u_1 \neq u_2$ share the same signature, and splicing the prefix of $W_j(u_1)$ of length $t$ with the suffix of $W_j(u_2)$ from position $t$ produces a word accepted by $M$ whose first half begins with $u_1$ and whose second half begins with $u_2$, contradicting $L \subseteq \{ww\}$.
+\end{enumerate}
+
+\section{Preliminaries}
+
+We recall Definitions~1--5 and~11 of Wang and Hunter~\cite{WangHunter2023}.
+
+\begin{definition}[FSBM]
+A \emph{Finite-State Buffered Machine} is a tuple $M = \langle \Sigma, Q, I, F, G, H, \delta \rangle$, where $\Sigma$ is a finite alphabet, $Q$ is a finite set of states, $I, F, G, H \subseteq Q$ with $G \cap H = \emptyset$, and $\delta \subseteq Q \times (\Sigma \cup \{\eps\}) \times Q$.
+\end{definition}
+
+A \emph{configuration} of $M$ is a tuple $(u, q, v, m) \in \Sigma^* \times Q \times \Sigma^* \times \{\mathrm{n}, \mathrm{b}\}$, consisting of the remaining input $u$, current state $q$, buffer contents $v$, and mode $m$. The one-step yield relation $\vdashM$ is the union of four rule families:
+\begin{align*}
+(xu, q_1, \eps, \mathrm{n}) &\vdash_{\mathrm{n}} (u, q_2, \eps, \mathrm{n}) && \text{if } (q_1, x, q_2) \in \delta,\; q_1 \notin G,\; q_2 \notin H, \\
+(xu, q_1, v, \mathrm{b}) &\vdash_{\mathrm{b}} (u, q_2, vx, \mathrm{b}) && \text{if } (q_1, x, q_2) \in \delta,\; q_1 \notin H,\; q_2 \notin G, \\
+(u, q, \eps, \mathrm{n}) &\vdash_{\mathrm{n}\to\mathrm{b}} (u, q, \eps, \mathrm{b}) && \text{if } q \in G, \\
+(vw, q, v, \mathrm{b}) &\vdash_{\mathrm{b}\to\mathrm{n}} (w, q, \eps, \mathrm{n}) && \text{if } q \in H.
+\end{align*}
+Let $\vdashMs$ be the reflexive-transitive closure of $\vdashM$. A word $w \in \Sigma^*$ is \emph{accepted from $q_0 \in I$} if $(w, q_0, \eps, \mathrm{n}) \vdashMs (\eps, q_f, \eps, \mathrm{n})$ for some $q_f \in F$, and the language $L(M)$ consists of all $w \in \Sigma^*$ accepted from some $q_0 \in I$.
+
+Definition~2 of Wang and Hunter orders the buffer before the mode. Definition~11 prints the variables in the opposite order. We compare modes, as in their discussion of (7) on pp.~45--46. In fact the two endpoints used below differ in both mode and buffer content, so the same contradiction works if the comparison is read literally on the third coordinate.
+
+\begin{definition}[Mode-determinism, {\cite[Definition~11]{WangHunter2023}}]
+An FSBM $M$ is \emph{mode-deterministic} if there do not exist configurations $C = (w, q, v, m)$, $C_1 = (\eps, q_1, v_1, m_1)$, and $C_2 = (\eps, q_2, v_2, m_2)$ such that $C \vdashMs C_1$, $C \vdashMs C_2$, $C_1 \not\vdashMs C_2$, $C_2 \not\vdashMs C_1$, and $m_1 \neq m_2$.
+\end{definition}
+
+\section{Structural Lemmas}
+
+\begin{lemma}[Basic invariants and right-invariance]\label{lem:invariants}
+Let $M$ be an FSBM.
+\begin{enumerate}
+\item \emph{Input monotonicity and suffix invariant:} If $(u_1, q_1, v_1, m_1) \vdashMs (u_2, q_2, v_2, m_2)$, then $u_2$ is a suffix of $u_1$, and $|u_2| \le |u_1|$.
+\item \emph{Buffer-plus-input bound:} If $(u_1, q_1, v_1, m_1) \vdashMs (u_2, q_2, v_2, m_2)$, then $|v_2| + |u_2| \le |v_1| + |u_1|$. In particular, if $(w, q_0, \eps, \mathrm{n}) \vdashMs (u, q, v, m)$, then $|v| \le |w| - |u|$.
+\item \emph{Forward right-invariance:} If $(u_1, q_1, v_1, m_1) \vdashMs (u_2, q_2, v_2, m_2)$, then $(u_1 y, q_1, v_1, m_1) \vdashMs (u_2 y, q_2, v_2, m_2)$ for every $y \in \Sigma^*$.
+\item \emph{Backward right-invariance:} If $(r_1 y, q_1, v_1, m_1) \vdashMs (y, q_2, v_2, m_2)$, then $(r_1, q_1, v_1, m_1) \vdashMs (\eps, q_2, v_2, m_2)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Parts~(1)--(3) hold for every single transition rule of $\vdashM$ by direct inspection and lift immediately by induction on derivation length. For~(4), along any derivation from $(r_1 y, q_1, v_1, m_1)$ to $(y, q_2, v_2, m_2)$, part~(1) ensures every intermediate configuration has remaining input of length at least $|y|$ and is a suffix of $r_1 y$, hence of the form $r y$ for a suffix $r$ of $r_1$. Stripping the common suffix $y$ from each single step preserves all four transition rules.
+\end{proof}
+
+\begin{lemma}[Mode-Determinism Obstruction]\label{lem:obstruction}
+Let $M$ be a mode-deterministic FSBM. If $(x, q_0, \eps, \mathrm{n}) \vdashMs (\eps, q_1, \eps, \mathrm{n})$ and $(x, q_0, \eps, \mathrm{n}) \vdashMs (\eps, q_2, v_2, \mathrm{b})$, then $v_2 = \eps$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $v_2 \neq \eps$, and set $C = (x, q_0, \eps, \mathrm{n})$, $C_1 = (\eps, q_1, \eps, \mathrm{n})$, and $C_2 = (\eps, q_2, v_2, \mathrm{b})$. Clearly $C \vdashMs C_1$, $C \vdashMs C_2$, and the modes differ ($\mathrm{n} \neq \mathrm{b}$).
+\begin{itemize}
+\item From any configuration $(\eps, q, \eps, m)$ with empty input and empty buffer, every applicable rule of $\vdashM$ reads $x = \eps$ (or switches mode without changing input) and leaves both input and buffer empty. By induction, any configuration reachable from $C_1$ has buffer $\eps \neq v_2$, so $C_1 \not\vdashMs C_2$.
+\item From any configuration $(\eps, q, v, \mathrm{b})$ with empty input, mode $\mathrm{b}$, and $v \neq \eps$, rules $\vdash_{\mathrm{n}}$ and $\vdash_{\mathrm{n}\to\mathrm{b}}$ do not apply, $\vdash_{\mathrm{b}\to\mathrm{n}}$ cannot apply because $v \neq \eps$ is not a prefix of $\eps$, and $\vdash_{\mathrm{b}}$ can only read $x = \eps$, preserving input $\eps$, buffer $v$, and mode $\mathrm{b}$. By induction, every configuration reachable from $C_2$ remains in mode $\mathrm{b} \neq \mathrm{n}$, so $C_2 \not\vdashMs C_1$.
+\end{itemize}
+Thus $(C, C_1, C_2)$ violates Definition~11, contradicting mode-determinism of $M$.
+\end{proof}
+
+\begin{lemma}[Forced Empty-Buffer Cut]\label{lem:cut}
+Let $M$ be a mode-deterministic FSBM, $q_0 \in I$, $w \in \Sigma^*$, and $1 \le L \le |w|$. Suppose $M$ accepts both the length-$L$ prefix $w[0{:}L)$ and the full word $w$ from the same initial state $q_0$. Then there exist $t \in \mathbb{N}$, $p \in Q$, and $m \in \{\mathrm{n}, \mathrm{b}\}$ such that $L \le t < 2L$, $t \le |w|$,
+\[
+(w[0{:}t), q_0, \eps, \mathrm{n}) \vdashMs (\eps, p, \eps, m), \qquad \text{and} \qquad (w[t{:}|w|), p, \eps, m) \vdashMs (\eps, q_f, \eps, \mathrm{n})
+\]
+for some $q_f \in F$.
+\end{lemma}
+
+\begin{proof}
+Let $(w, q_0, \eps, \mathrm{n}) \vdashMs (\eps, q_f, \eps, \mathrm{n})$ be an accepting run on $w$. Since $|w| > |w| - L \ge 0 = |\eps|$, there is a single step $c_{\mathrm{prev}} \vdashM c_{\mathrm{next}}$ along this run with $|c_{\mathrm{prev}}.\mathrm{input}| > |w| - L \ge |c_{\mathrm{next}}.\mathrm{input}|$. By Lemma~\ref{lem:invariants}(1), $c_{\mathrm{next}}.\mathrm{input} = w[t{:}|w|)$ where $t = |w| - |c_{\mathrm{next}}.\mathrm{input}| \ge L$. We examine the rule used in $c_{\mathrm{prev}} \vdashM c_{\mathrm{next}}$:
+\begin{itemize}
+\item $\vdash_{\mathrm{n}\to\mathrm{b}}$ is impossible, as it leaves the input length unchanged.
+\item If the step is $\vdash_{\mathrm{n}}$, it consumes at most one symbol, so $|c_{\mathrm{next}}.\mathrm{input}| = |w| - L$, i.e., $t = L < 2L$. Its target configuration has empty buffer and mode $\mathrm{n}$; Lemma~\ref{lem:invariants}(4) yields $(w[0{:}L), q_0, \eps, \mathrm{n}) \vdashMs (\eps, p, \eps, \mathrm{n})$.
+\item If the step is $\vdash_{\mathrm{b}}$, again $t = L < 2L$, and Lemma~\ref{lem:invariants}(4) gives $(w[0{:}L), q_0, \eps, \mathrm{n}) \vdashMs (\eps, p, v, \mathrm{b})$. Since $w[0{:}L)$ is also accepted from $q_0$, we have $(w[0{:}L), q_0, \eps, \mathrm{n}) \vdashMs (\eps, q_f', \eps, \mathrm{n})$, whence Lemma~\ref{lem:obstruction} forces $v = \eps$.
+\item If the step is $\vdash_{\mathrm{b}\to\mathrm{n}}$, then $c_{\mathrm{prev}} = (v u, p, v, \mathrm{b})$ and $c_{\mathrm{next}} = (u, p, \eps, \mathrm{n})$. By Lemma~\ref{lem:invariants}(2) applied to $(w, q_0, \eps, \mathrm{n}) \vdashMs c_{\mathrm{prev}}$, we have $|v| + |vu| \le |w|$, so $|v| \le |w| - |vu| < L$. Therefore
+\[
+t = |w| - |u| = (|w| - |vu|) + |v| < L + L = 2L,
+\]
+and $c_{\mathrm{next}}$ has empty buffer and mode $\mathrm{n}$. Lemma~\ref{lem:invariants}(4) again strips the suffix $w[t{:}|w|)$ from the prefix run. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:wh}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose for contradiction that a mode-deterministic FSBM $M$ with $|Q| = N$ recognizes $L$. Since $L$ is nonempty, $N \ge 1$. Set $C = 2 N (N+1)^2 \cdot 2 \cdot 4^N$, and choose $n \ge 2$ large enough that $C n < 2^n$ (for instance $n = 2(C+2)$).
+
+For each binary word $u \in \{a,b\}^n$ and each $r \in \{0, 1, \dots, N\}$, the word $W_r(u) = u^{2 \cdot 4^r}$ lies in $L$ by hypothesis~(1), so it is accepted from some initial state $q_0(u, r) \in I \subseteq Q$. By the pigeonhole principle applied to $r \in \{0, \dots, N\}$ and the $N$ states of $Q$, there exist indices $0 \le i(u) < j(u) \le N$ such that $q_0(u, i(u)) = q_0(u, j(u))$.
+
+Let $L_i = |W_{i(u)}(u)| = 2 \cdot 4^{i(u)} n$. Because $W_{i(u)}(u)$ is the length-$L_i$ prefix of $W_{j(u)}(u)$ and both are accepted from the same initial state $q_0(u, j(u))$, Lemma~\ref{lem:cut} produces a cut position $t(u) \in [L_i, 2L_i)$, a state $p(u) \in Q$, and a mode $m(u) \in \{\mathrm{n}, \mathrm{b}\}$ such that
+\[
+(W_{j(u)}(u)[0{:}t(u)), q_0(u, j(u)), \eps, \mathrm{n}) \vdashMs (\eps, p(u), \eps, m(u))
+\]
+and $(W_{j(u)}(u)[t(u){:}|W_{j(u)}(u)|), p(u), \eps, m(u)) \vdashMs (\eps, q_f(u), \eps, \mathrm{n})$ for some $q_f(u) \in F$.
+
+Consider the signature tuple
+\[
+\sigma(u) = (i(u),\; j(u),\; t(u) - L_{i(u)},\; p(u),\; m(u)).
+\]
+Since $0 \le i(u), j(u) \le N$, $0 \le t(u) - L_{i(u)} < L_{i(u)} \le 2 \cdot 4^N n$, $p(u) \in Q$, and $m(u) \in \{\mathrm{n}, \mathrm{b}\}$, the number of distinct signatures is at most $(N+1)^2 \cdot (2 \cdot 4^N n) \cdot N \cdot 2 = C n < 2^n = |\{a,b\}^n|$. By the pigeonhole principle, there exist two distinct words $u_1 \neq u_2 \in \{a,b\}^n$ with $\sigma(u_1) = \sigma(u_2) = (i, j, t - L_i, p, m)$.
+
+Let $P_1 = W_j(u_1)[0{:}t)$ and $S_2 = W_j(u_2)[t{:}2 \cdot 4^j n)$, and form the spliced word $W = P_1 S_2$. By Lemma~\ref{lem:invariants}(3),
+\[
+(P_1 S_2, q_0(u_1, j), \eps, \mathrm{n}) \vdashMs (S_2, p, \eps, m) \vdashMs (\eps, q_f(u_2), \eps, \mathrm{n}),
+\]
+so $W \in L(M) = L$. By hypothesis~(2), $W = vv$ for some $v \in \{a,b\}^*$ of length $|v| = |W|/2 = 4^j n$. However:
+\begin{itemize}
+\item Since $t \ge L_i = 2 \cdot 4^i n \ge n$, the first $n$ symbols of $W$ lie inside $P_1$, so $v[0{:}n) = W[0{:}n) = W_j(u_1)[0{:}n) = u_1$.
+\item Since $i < j$, we have $4^{i+1} \le 4^j$, hence $t < 2 L_i = 4 \cdot 4^i n \le 4^j n = |v|$. Thus the second half of $W$ lies entirely inside $S_2$, so $v[0{:}n) = W[4^j n {:} 4^j n + n) = W_j(u_2)[4^j n {:} 4^j n + n) = u_2$.
+\end{itemize}
+The splice can be read from left to right in the following diagram. Vertical lines mark the cut and the midpoint. The two marked blocks would have to agree.
+\[
+\begin{array}{c|c|c}
+  [0,t) & [t,4^jn) & [4^jn,2\cdot4^jn)\\
+  \underbrace{u_1}_{n}\ \cdots & \text{from the second run} &
+  \underbrace{u_2}_{n}\ \cdots
+\end{array}
+\]
+Therefore $u_1 = u_2$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:wh}]
+Both $L_{19}$ and $L_{ww}$ satisfy hypotheses~(1) and~(2) of Theorem~\ref{thm:main}, since $u^{2 \cdot 4^r} = (u^{4^r})(u^{4^r})$ has half-length $4^r |u| \ge |u| \ge 2$ whenever $|u| \ge 2$. The three-state FSBM $M_{19}$ of~\cite[Figure~19]{WangHunter2023} ($Q = \{q_1, q_2, q_3\}$, $I = G = \{q_1\}$, $F = H = \{q_3\}$, transitions $q_1 \xrightarrow{a,b} q_2$, $q_2 \xrightarrow{a,b} q_2$, $q_2 \xrightarrow{a,b} q_3$) recognizes $L_{19}$: from $q_1$ it enters mode $\mathrm{b}$, buffers an arbitrary string $u \in \{a,b\}^{\ge 2}$ along $q_1 \to q_2^* \to q_3$, and matches $u$ at $q_3 \in H$ (with no outgoing transitions from $q_3$ in mode $\mathrm{n}$). Thus $L_{19}$ witnesses the strict separation between mode-deterministic and general FSBMs.
+\end{proof}
+
+\clearpage\section{Verification and scope}
+The six declarations in the audit for \texttt{ModeDetFSBM.lean} check the power criterion, the language and mode conflict of Figure~19, both impossibility statements and strict separation. The alphabet is encoded by Booleans. The alternative reading of the coordinates is a prose observation. We found no earlier proof of the conjecture in the sources reviewed. Priority remains uncertain.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz directed the research and requested the review and revision. Gemini assisted with the proof strategy, the Lean formalization and the draft. OpenAI Codex compared the claims with primary sources, revised the exposition and replayed the Lean proofs. The source comparisons and judgments about priority are editorial assessments.
+ 
+\begin{thebibliography}{9}
+
+\bibitem{Wang2021}
+Y.~Wang, \emph{Recognizing reduplicated forms: Finite-state buffered machines},
+in Proceedings of the 18th SIGMORPHON Workshop on Computational Research in Phonetics, Phonology, and Morphology, pp.~177--187, Association for Computational Linguistics, 2021.
+
+\bibitem{WangHunter2023}
+Y.~Wang and T.~Hunter, \emph{On regular copying languages},
+Journal of Language Modelling \textbf{11} (2023), no.~1, 1--66.
+\url{https://doi.org/10.15398/jlm.v11i1.342}
+
+\bibitem{Wang2024}
+Y.~Wang, \emph{Computational and Cognitive Foundations of Reduplication},
+PhD dissertation, University of California, Los Angeles, 2024.
+Available at \url{https://escholarship.org/content/qt0cx5g7zq/qt0cx5g7zq.pdf}.
+
+\end{thebibliography}
+
+\end{document}

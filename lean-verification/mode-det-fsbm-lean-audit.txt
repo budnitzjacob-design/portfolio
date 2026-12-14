@@ -1,0 +1,37 @@
+Copying requires a choice of buffer mode
+
+Lean 4.36.0 checks no_mode_det_fsbm_for_copy_between over a binary alphabet, the language and mode conflict of Figure 19, both copying impossibilities and strict separation. Definition 11 is read as comparing modes, following example (7). The observation about comparing buffer contents is in prose.
+
+Unzip in a clean folder with elan installed. Run
+shasum -a 256 -c SHA256SUMS
+lean ModeDetFSBM.lean
+tectonic mode-det-fsbm.tex
+Compare types and axiom dependencies with replay.txt. Editorial and historical claims are outside Lean.
+
+'ModeDetFSBM.no_mode_det_fsbm_for_copy_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModeDetFSBM.M_fig19_lang' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModeDetFSBM.M_fig19_not_mode_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModeDetFSBM.no_mode_det_fsbm_for_L_fig19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModeDetFSBM.no_mode_det_fsbm_for_L_ww' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModeDetFSBM.mode_det_strictly_weaker_than_FSBM' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModeDetFSBM.no_mode_det_fsbm_for_copy_between (L : List Bool → Prop)
+  (h_has_powers : ∀ (u : List Bool) (r : Nat), 2 ≤ u.length → L (ModeDetFSBM.repeatList (2 * 4 ^ r) u))
+  (h_only_squares : ∀ (w : List Bool), L w → ∃ v, w = v ++ v) (N : Nat) (M : ModeDetFSBM.FSBM Bool N)
+  (hmd : ModeDetFSBM.ModeDeterministic M) (hlang : ∀ (w : List Bool), ModeDetFSBM.Accepts M w ↔ L w) : False
+ModeDetFSBM.M_fig19_lang (w : List Bool) : ModeDetFSBM.Accepts ModeDetFSBM.M_fig19 w ↔ ModeDetFSBM.L_fig19 w
+ModeDetFSBM.M_fig19_not_mode_det : ¬ModeDetFSBM.ModeDeterministic ModeDetFSBM.M_fig19
+ModeDetFSBM.no_mode_det_fsbm_for_L_fig19 (N : Nat) (M : ModeDetFSBM.FSBM Bool N)
+  (hmd : ModeDetFSBM.ModeDeterministic M) : ¬∀ (w : List Bool), ModeDetFSBM.Accepts M w ↔ ModeDetFSBM.L_fig19 w
+ModeDetFSBM.no_mode_det_fsbm_for_L_ww (N : Nat) (M : ModeDetFSBM.FSBM Bool N) (hmd : ModeDetFSBM.ModeDeterministic M) :
+  ¬∀ (w : List Bool), ModeDetFSBM.Accepts M w ↔ ModeDetFSBM.L_ww w
+ModeDetFSBM.mode_det_strictly_weaker_than_FSBM :
+  ∃ L,
+    (∃ N M, ∀ (w : List Bool), ModeDetFSBM.Accepts M w ↔ L w) ∧
+      ∀ (N : Nat) (M : ModeDetFSBM.FSBM Bool N),
+        ModeDetFSBM.ModeDeterministic M → ¬∀ (w : List Bool), ModeDetFSBM.Accepts M w ↔ L w
+
+9f2aacf11a4c62c46d07fe5cceabefcf6eb551a286a9c70b85b8f589185dd113  ModeDetFSBM.lean
+db5cd1808854aeffef7fb918fd71eb475f28a25112038c565da8f55eabab03af  mode-det-fsbm.tex
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+25886d9d4fe122749e8ca2143366f70ddd648a47dfb08a24308f58db8a46d087  mode-det-fsbm.pdf
+1752e93712c98b89b2245187c8ce4dfe4ba07b6b384594ea73c6711992078334  mode-det-fsbm-verification.zip

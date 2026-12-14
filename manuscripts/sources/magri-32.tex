@@ -1,0 +1,145 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\usepackage{booktabs}
+\title[Magri's no-makeable-contract conjecture]{\LARGE\bfseries A 32-Point Counterexample to Magri's\\No-Makeable-Contract Conjecture}
+\author{Jacob Budnitz}
+\date{December 13, 2026}
+\begin{document}
+\setlength{\footskip}{30pt}
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+East and West hold 32 of the 40 high-card points in a bridge deal, yet neither partnership can take seven tricks as declarer in any strain against best defense. The point difference of 24 exceeds the maximum of 20 proposed by Carl'Alberto Magri. We give the deal, the twenty double-dummy values and a reproducible minimax check.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
+\section{The question}
+In double-dummy bridge all hands are visible. For each declarer and strain (trump suit or no trump), the player to declarer's left leads and both sides play optimally. Every contract requires at least seven tricks.
+
+Count an ace as four high-card points, a king as three, a queen as two and a jack as one. In 2015 Peter asked how many points one partnership could hold if every contract fails, and posted examples through 29 points \cite{peter}. Magri gave a 30--10 deal and proposed that the point difference could be at most 20 \cite{magri}.
+
+\section{The deal}
+\begin{theorem}
+A partnership can hold 32 high-card points on a deal in which no declarer can make any contract against best defense.
+\end{theorem}
+\begin{proof}
+Consider the following hands. A dash denotes a void and T denotes ten.
+\[
+\begin{array}{lccccr}
+\toprule
+ &\spadesuit&\heartsuit&\diamondsuit&\clubsuit&\text{Points}\\
+\midrule
+\text{North}&\mathrm{QT9872}&\mathrm{JT9874}&\text{---}&2&3\\
+\text{East}&\mathrm{AK6543}&\mathrm{AKQ532}&\mathrm K&\text{---}&19\\
+\text{South}&\text{---}&6&\mathrm{AT9875}&\mathrm{JT9876}&5\\
+\text{West}&\mathrm J&\text{---}&\mathrm{QJ6432}&\mathrm{AKQ543}&13\\
+\bottomrule
+\end{array}
+\]
+Each suit contains every rank once. Here are the tricks each declarer can guarantee.
+\[
+\begin{array}{lcccc}
+\toprule
+\text{Strain}&\text{North}&\text{East}&\text{South}&\text{West}\\
+\midrule
+\text{Spades}&4&6&4&6\\
+\text{Hearts}&6&6&6&5\\
+\text{Diamonds}&4&6&5&6\\
+\text{Clubs}&6&6&6&6\\
+\text{No trump}&6&6&4&6\\
+\bottomrule
+\end{array}
+\]
+Every entry is at most six, yet $(19+13)-(3+5)=24>20$.
+\end{proof}
+\newpage
+\section{How to check the calculation}
+Let $F(P,k)$ mean that the defenders can force at least $k$ more tricks from position $P$. The position records the remaining hands, the partial trick, the player to act and the strain. Return true for $k\leq 0$ and false if fewer than $k$ tricks remain, counting the current trick if incomplete.
+
+For each legal card, follow suit if possible. When a trick ends, the highest trump wins, or the highest card of the led suit if no trump was played. The winner leads next. Subtract one from $k$ exactly when the defense wins the trick. Take the disjunction of the resulting truth values on a defender's turn and their conjunction on a declarer or dummy turn. Induction on the number of cards left proves this test.
+
+The standalone C++ checker stores completed-trick positions by leader, threshold and the ordered sequence of owners in each suit. Absolute ranks no longer matter because play uses only comparisons within a suit. The cache is cleared between searches. Within a trick, consecutive ranks held by the same hand give equivalent plays by interchanging their names. A rank already on the table breaks such a run.
+
+For each reported value $v$, the checker verifies that the opening position satisfies $F(P,13-v)$ and fails $F(P,14-v)$. It also checks $F(P,7)$ directly. The accompanying script \texttt{replay.py} runs these tests against the table obtained from Double Dummy Solver \cite{dds}. The separate Lean file checks the deck, the point counts and the six-trick ceiling on the supplied table. The game-tree computation is in C++.
+
+\section{Scope and priority}
+The deal refutes the proposed ceiling. The exact maximum remains open here. A review of the Curios collection, the earlier discussion \cite{peter}, Andrews's examples \cite{andrews} and Pavlicek's solved deals \cite{rp} found no prior example above 30 points. Private submissions and unindexed periodicals could change that assessment.
+
+\section{Author contributions and use of AI}
+Jacob Budnitz selected the problem, requested a compute-efficient search and chose to publish the counterexample separately from the optimization question. OpenAI's Codex generated and tested the construction, implemented the independent checker, prepared the Lean checks, reviewed prior examples and drafted the manuscript.
+
+\begin{thebibliography}{5}
+\bibitem{andrews} T. Andrews, \href{https://www.thomasoandrews.com/bridge/deals/parzero/toc.html}{\emph{Par Zero Deals}}, Thomas's Bridge Fantasia.
+\bibitem{dds} Double Dummy Solver project, \href{https://github.com/dds-bridge/dds}{\emph{DDS}}, accessed through endplay 0.5.12.
+\bibitem{magri} C. Magri, \href{https://www.doubledummy.net/Curio09.html}{\emph{No Makeable Contract}}, Double Dummy Corner, Curio 9 (2017).
+\bibitem{rp} R. Pavlicek, \href{https://www.rpbridge.net/d/rpdd.txt}{\emph{Random Solved Deals}}, RPDD (2007).
+\bibitem{peter} Peter, \href{https://boardgames.stackexchange.com/questions/23788/}{\emph{Par-zero deal with many points for N/S}}, Board \& Card Games Stack Exchange (2015).
+\end{thebibliography}
+\end{document}

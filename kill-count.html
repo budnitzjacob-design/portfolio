@@ -403,12 +403,12 @@
 <div class="wrap">
   <header class="hud">
     <div><span class="label">PLAYER 1</span><span class="value">J. BUDNITZ</span></div>
-    <div><span class="label">LAST UPDATE</span><span class="value" id="updated">06 DEC 2026</span></div>
+    <div><span class="label">LAST UPDATE</span><span class="value" id="updated">13 DEC 2026</span></div>
   </header>
 
   <div class="title">
     <!-- When priority changes, update the fallback count here and in the proof archive title bar. -->
-    <h1 id="kill-title" aria-label="Kill count: 4">KILL COUNT: <span class="num" id="count" aria-hidden="true">4</span></h1>
+    <h1 id="kill-title" aria-label="Kill count: 5">KILL COUNT: <span class="num" id="count" aria-hidden="true">5</span></h1>
     <p class="tagline">
       <svg class="sprite" viewBox="0 0 11 8" aria-hidden="true"></svg>
       <span>CONJECTURES, THEOREMS AND OPEN QUESTIONS SHOT DOWN</span>
@@ -427,7 +427,7 @@
     </div>
     <ol class="list" id="list" tabindex="0" aria-label="Disproved claims. Scrollable list."></ol>
     <div class="board-foot">
-      <span id="tally" aria-live="polite">4 LIKELY PRIORITY</span>
+      <span id="tally" aria-live="polite">5 LIKELY PRIORITY</span>
       <span class="hint" id="hint">SCROLL FOR MORE</span>
     </div>
     <noscript><p>This list needs JavaScript. Public proofs are linked from the <a href="/mathematics" style="color:#35e6ff">proof archive</a>.</p></noscript>
@@ -478,6 +478,10 @@ const KILLS = [
   { group: "priority", who: "Hampe", claim: "Figure 2 - simultaneous insertion rules",
     kill: "Two simultaneous insertion rules classified as non-star-free have star-free ranges outside strict locality.",
     links: [{ slug: "epenthesis-star-free" }] },
+
+  { group: "priority", who: "Magri", claim: "Curio 9 – no makeable contract",
+    kill: "A 32–8 bridge deal defeats every contract. Its 24-point gap exceeds the proposed maximum of 20.",
+    links: [{ slug: "magri-32" }] },
 
   { group: "novel", who: "Peca-Medlin", claim: "Conjecture 2 - GreedyComb",
     kill: "A comb with three 36-vertex teeth burns in ten rounds. Every GreedyComb starting offset needs eleven.",

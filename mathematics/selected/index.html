@@ -21,7 +21,7 @@
         <span aria-hidden="true" class="pixel archive-icon"></span>
         <span>Selected Results</span>
       </h1>
-      <a class="kill-count-link" href="/kill-count.html">KILL COUNT: 4</a>
+      <a class="kill-count-link" href="/kill-count.html">KILL COUNT: 5</a>
       <div class="titlebar-controls">
         <a class="directory-control" href="/mathematics/">Directory</a>
         <button aria-label="Maximize window" aria-pressed="false" class="window-control" id="expand" title="Maximize" type="button">
@@ -46,9 +46,9 @@
 
     <div class="explorer-chrome">
       <div class="xp-toolbar" role="toolbar" aria-label="Explorer toolbar">
-        <a class="xp-tool-btn" href="/mathematics/" title="Return to full 168-entry Proof Archive">
+        <a class="xp-tool-btn" href="/mathematics/" title="Return to full 198-entry Proof Archive">
           <span aria-hidden="true" class="pixel folder-icon"></span>
-          <span>All 168 Proofs</span>
+          <span>All 198 Proofs</span>
         </a>
         <span aria-hidden="true" class="toolbar-sep"></span>
         <button aria-pressed="false" class="xp-tool-btn" data-view="tiles" type="button">Tiles</button>
@@ -146,7 +146,7 @@
           <div class="xp-task-body">
             <a class="xp-task-item" href="/mathematics/">
               <span aria-hidden="true" class="pixel folder-icon"></span>
-              <span>Proof Archive (168)</span>
+              <span>Proof Archive (198)</span>
             </a>
             <a class="xp-task-item" href="/mathematics/daily-progress/">
               <span aria-hidden="true" class="pixel folder-icon"></span>
@@ -162,7 +162,7 @@
             </a>
             <a class="xp-task-item" href="/kill-count.html">
               <span aria-hidden="true" class="pixel work-icon"></span>
-              <span>Kill Count (4)</span>
+              <span>Kill Count (5)</span>
             </a>
             <a class="xp-task-item" href="https://github.com/budnitzjacob-design/math-proofs-record/tree/main/public-archive">
               <span aria-hidden="true" class="pixel archive-icon"></span>
@@ -180,7 +180,7 @@
     </div>
 
     <footer>
-      <span id="file-status" role="status">58 objects (from 168 in archive)</span>
+      <span id="file-status" role="status">58 objects (from 198 in archive)</span>
       <a aria-current="page" href="/mathematics/selected/">Selected Results</a>
       <a href="/mathematics/daily-progress/">Daily Progress</a>
       <a href="/mathematics">Proof Archive</a>
@@ -699,6 +699,18 @@
       summary: "Corrects two entries in Hampe’s Figure 2 classification of simultaneous insertion rules, proving both yield star-free output ranges outside strict locality and extending the result to longer repeated runs."
     },
     {
+      slug: "magri-32",
+      title: "A 32-Point Counterexample to Magri’s No-Makeable-Contract Conjecture",
+      subfield: "Combinatorial game theory",
+      category: "refutations",
+      flagship: false,
+      priority: true,
+      novel: true,
+      lean: false,
+      kill: "Kill Count #5",
+      summary: "East and West hold 32 of the 40 high-card points, yet no player can make a contract. The 24-point gap refutes Magri’s proposed maximum of 20. The exact maximum remains open."
+    },
+    {
       slug: "additive-simplicial-plane",
       title: "No additive simplicial approximation of the Euclidean plane by inclusion",
       subfield: "Metric geometry",
@@ -1150,7 +1162,7 @@
     const shownLean = visible.filter(r => r.lean).length;
     statusEl.textContent =
       visible.length + " object" + (visible.length === 1 ? "" : "s") +
-      " (from 168 in archive) · " +
+      " (from 198 in archive) · " +
       shownPriority + " likely priority · " + shownLean + " Lean verified";
   }
 

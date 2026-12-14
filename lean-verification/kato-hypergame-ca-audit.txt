@@ -1,0 +1,58 @@
+Equilibrium transfer in four-valued hypergames
+Lean checks the four conditional transfers, the truth-order criterion and the examples on a shared state space. The interpretation as restriction to the common safe core is in prose.
+11fa53dfbdcf5a2a9a9fab526d1d40b54a57d82c36d22426196af1dab4447e77  manuscripts/kato-hypergame-ca.pdf
+c4c9833f786ed3cac0b1d001cf87b9397b946a1949d2616f098a40889108ba5c  manuscripts/sources/kato-hypergame-ca-verification.zip
+e220af6b7e18dfc4cf377811bd1ae6b782b996ba4346246fca9fb287317fe50b  KatoHypergameCA.lean
+'KatoHypergameCA.hypergame_nash_iff_composite' does not depend on any axioms
+'KatoHypergameCA.sanction_visibility_preserves_gmr' does not depend on any axioms
+'KatoHypergameCA.sanction_visibility_preserves_smr' does not depend on any axioms
+'KatoHypergameCA.improvement_visibility_preserves_seq' does not depend on any axioms
+'KatoHypergameCA.kato_theorem_8_3' depends on axioms: [Quot.sound]
+'KatoHypergameCA.canonical_red_order' depends on axioms: [propext]
+'KatoHypergameCA.four_truth_dominance_gives_sanction_visibility' depends on axioms: [propext]
+'KatoHypergameCA.kato_remark_8_2' does not depend on any axioms
+'KatoHypergameCA.gmr_smr_seq_epistemic_separation' depends on axioms: [propext]
+'KatoHypergameCA.phantom_moves_strict_expansion' depends on axioms: [propext]
+KatoHypergameCA.hypergame_nash_iff_composite {DM S : Type} (H : KatoHypergameCA.Hypergame DM S) (s : S) :
+  KatoHypergameCA.HyperNashEq H s ↔ KatoHypergameCA.NashEq (KatoHypergameCA.compositeGame H) s
+KatoHypergameCA.sanction_visibility_preserves_gmr {DM S : Type} (H : KatoHypergameCA.Hypergame DM S)
+  (hvis : KatoHypergameCA.SanctionVisible H) {s : S} (hEq : KatoHypergameCA.GMREq (KatoHypergameCA.compositeGame H) s) :
+  KatoHypergameCA.HyperGMREq H s
+KatoHypergameCA.sanction_visibility_preserves_smr {DM S : Type} (H : KatoHypergameCA.Hypergame DM S)
+  (hvis : KatoHypergameCA.SanctionVisible H) {s : S} (hEq : KatoHypergameCA.SMREq (KatoHypergameCA.compositeGame H) s) :
+  KatoHypergameCA.HyperSMREq H s
+KatoHypergameCA.improvement_visibility_preserves_seq {DM S : Type} (H : KatoHypergameCA.Hypergame DM S)
+  (hvis : KatoHypergameCA.ImprovementVisible H) {s : S}
+  (hEq : KatoHypergameCA.SEQEq (KatoHypergameCA.compositeGame H) s) : KatoHypergameCA.HyperSEQEq H s
+KatoHypergameCA.kato_theorem_8_3 {DM S : Type} (H : KatoHypergameCA.Hypergame DM S)
+  (Gtilde : KatoHypergameCA.GraphModel DM S) (hagree : KatoHypergameCA.CoreAgreement H Gtilde) {s : S} :
+  (KatoHypergameCA.NashEq Gtilde s → KatoHypergameCA.HyperNashEq H s) ∧
+    (KatoHypergameCA.GMREq Gtilde s → KatoHypergameCA.HyperGMREq H s) ∧
+      (KatoHypergameCA.SMREq Gtilde s → KatoHypergameCA.HyperSMREq H s) ∧
+        (KatoHypergameCA.SEQEq Gtilde s → KatoHypergameCA.HyperSEQEq H s)
+KatoHypergameCA.canonical_red_order :
+  KatoHypergameCA.RedLe KatoHypergameCA.deltaCons KatoHypergameCA.deltaPrec ∧
+    KatoHypergameCA.RedLe KatoHypergameCA.deltaCons KatoHypergameCA.deltaCont ∧
+      KatoHypergameCA.RedLe KatoHypergameCA.deltaPrec KatoHypergameCA.deltaOpt ∧
+        KatoHypergameCA.RedLe KatoHypergameCA.deltaCont KatoHypergameCA.deltaOpt
+KatoHypergameCA.four_truth_dominance_gives_sanction_visibility {DM S : Type}
+  (w : DM → DM → S → S → KatoHypergameCA.Four) (δ : DM → KatoHypergameCA.AdmissibleRed) (pref : DM → DM → S → S → Prop)
+  (hw : ∀ (i j : DM), j ≠ i → ∀ (u v : S), (w j j u v).leT (w i j u v))
+  (hδ : ∀ (i j : DM), j ≠ i → KatoHypergameCA.RedLe (δ j) (δ i)) :
+  KatoHypergameCA.SanctionVisible (KatoHypergameCA.fourHypergame w δ pref)
+KatoHypergameCA.kato_remark_8_2 :
+  (KatoHypergameCA.NashEq (KatoHypergameCA.remark82H.subj KatoHypergameCA.DM2.dm1) KatoHypergameCA.St2.sb ∧
+      KatoHypergameCA.NashEq (KatoHypergameCA.remark82H.subj KatoHypergameCA.DM2.dm2) KatoHypergameCA.St2.sa) ∧
+    (∀ (s : KatoHypergameCA.St2), ¬KatoHypergameCA.HyperNashEq KatoHypergameCA.remark82H s) ∧
+      (∀ (s : KatoHypergameCA.St2), ¬KatoHypergameCA.HyperGMREq KatoHypergameCA.remark82H s) ∧
+        (∀ (s : KatoHypergameCA.St2), ¬KatoHypergameCA.HyperSMREq KatoHypergameCA.remark82H s) ∧
+          ∀ (s : KatoHypergameCA.St2), ¬KatoHypergameCA.HyperSEQEq KatoHypergameCA.remark82H s
+KatoHypergameCA.gmr_smr_seq_epistemic_separation :
+  (∀ (i j : KatoHypergameCA.DM2), (KatoHypergameCA.seqSep3H.subj i).move = (KatoHypergameCA.seqSep3H.subj j).move) ∧
+    (KatoHypergameCA.HyperSMREq KatoHypergameCA.seqSep3H KatoHypergameCA.St3.sa ∧
+        KatoHypergameCA.HyperGMREq KatoHypergameCA.seqSep3H KatoHypergameCA.St3.sa) ∧
+      ∀ (s : KatoHypergameCA.St3), ¬KatoHypergameCA.HyperSEQEq KatoHypergameCA.seqSep3H s
+KatoHypergameCA.phantom_moves_strict_expansion :
+  KatoHypergameCA.SanctionVisible KatoHypergameCA.phantomH ∧
+    KatoHypergameCA.HyperGMREq KatoHypergameCA.phantomH KatoHypergameCA.St2.sa ∧
+      ¬KatoHypergameCA.GMREq (KatoHypergameCA.compositeGame KatoHypergameCA.phantomH) KatoHypergameCA.St2.sa

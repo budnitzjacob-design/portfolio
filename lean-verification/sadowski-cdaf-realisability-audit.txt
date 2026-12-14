@@ -1,0 +1,49 @@
+Single-context realisability in argumentation frameworks
+Lean checks the context, reduction equivalence, acyclic criterion and example properties. Size, cycle count, the complexity conclusions and the translation from a context to a target are written arguments.
+6c875db89caf958e28edb43e7c96f1869f5128275305be6a74682903e3a31838  manuscripts/sadowski-cdaf-realisability.pdf
+33975adf320ebf976f88c87f4e7a05335e5ebe8574dd5ba9fbddaa0821136e70  manuscripts/sources/sadowski-cdaf-realisability-verification.zip
+2fb6be4528273ef4c945abcb26bbe27870ea4f3cd19e290f821a438b60c65996  SadowskiCDAF.lean
+'SadowskiCDAF.redR_loopless' depends on axioms: [propext]
+'SadowskiCDAF.redR_G_independent' depends on axioms: [propext]
+'SadowskiCDAF.redRc_semantics' depends on axioms: [propext]
+'SadowskiCDAF.unified_realisability_iff_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SadowskiCDAF.acyclic_outside_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SadowskiCDAF.acyclic_outside_grounded_realisable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SadowskiCDAF.obs3_G_acyclic' depends on axioms: [propext]
+'SadowskiCDAF.obs3_not_grounded_realisable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SadowskiCDAF.nonMono_monotone_fails' depends on axioms: [propext]
+'SadowskiCDAF.nonMono_realisable' depends on axioms: [propext]
+SadowskiCDAF.redR_loopless {nv nc : Nat} (φ : SadowskiCDAF.CNF nv nc) (x : SadowskiCDAF.RedNode nv nc) :
+  ¬SadowskiCDAF.redR φ x x
+SadowskiCDAF.redR_G_independent {nv nc : Nat} (φ : SadowskiCDAF.CNF nv nc) (x y : SadowskiCDAF.RedNode nv nc) :
+  SadowskiCDAF.redG x → SadowskiCDAF.redG y → ¬SadowskiCDAF.redR φ x y
+SadowskiCDAF.redRc_semantics {nv nc : Nat} (φ : SadowskiCDAF.CNF nv nc) (hne : SadowskiCDAF.NonEmptyClauses φ) :
+  SadowskiCDAF.Grounded (SadowskiCDAF.redRc φ) SadowskiCDAF.redG ∧
+    (∀ (E : SadowskiCDAF.RedNode nv nc → Prop),
+        SadowskiCDAF.Complete (SadowskiCDAF.redRc φ) E ↔
+          ∀ (x : SadowskiCDAF.RedNode nv nc), E x ↔ SadowskiCDAF.redG x) ∧
+      ∀ (E : SadowskiCDAF.RedNode nv nc → Prop),
+        SadowskiCDAF.Preferred (SadowskiCDAF.redRc φ) E ↔ ∀ (x : SadowskiCDAF.RedNode nv nc), E x ↔ SadowskiCDAF.redG x
+SadowskiCDAF.unified_realisability_iff_sat {nv nc : Nat} (φ : SadowskiCDAF.CNF nv nc) :
+  (SadowskiCDAF.Satisfiable φ ↔ SadowskiCDAF.GroundedRealisable (SadowskiCDAF.redR φ) SadowskiCDAF.redG) ∧
+    (SadowskiCDAF.Satisfiable φ ↔ SadowskiCDAF.GroundedRealisableK 5 (SadowskiCDAF.redR φ) SadowskiCDAF.redG) ∧
+      (SadowskiCDAF.Satisfiable φ ↔ SadowskiCDAF.CompleteSingletonRealisable (SadowskiCDAF.redR φ) SadowskiCDAF.redG) ∧
+        (SadowskiCDAF.Satisfiable φ ↔
+            SadowskiCDAF.CompleteSingletonRealisableK 5 (SadowskiCDAF.redR φ) SadowskiCDAF.redG) ∧
+          (SadowskiCDAF.Satisfiable φ ↔
+              SadowskiCDAF.PreferredSingletonRealisable (SadowskiCDAF.redR φ) SadowskiCDAF.redG) ∧
+            (SadowskiCDAF.Satisfiable φ ↔
+              SadowskiCDAF.PreferredSingletonRealisableK 5 (SadowskiCDAF.redR φ) SadowskiCDAF.redG)
+SadowskiCDAF.acyclic_outside_necessity {α : Type} (R : α → α → Prop) (G : α → Prop)
+  (h_out_acyc : SadowskiCDAF.HasTopoOrder R fun x => ¬G x) (h_real : SadowskiCDAF.GroundedRealisable R G) (b : α) :
+  ¬G b → ∃ a, G a ∧ R a b
+SadowskiCDAF.acyclic_outside_grounded_realisable_iff {α : Type} (R : α → α → Prop) (G : α → Prop)
+  (h_out_acyc : SadowskiCDAF.HasTopoOrder R fun x => ¬G x) :
+  SadowskiCDAF.GroundedRealisableNat R G ↔ SadowskiCDAF.HasTopoOrder R G ∧ ∀ (b : α), ¬G b → ∃ a, G a ∧ R a b
+SadowskiCDAF.obs3_G_acyclic : SadowskiCDAF.HasTopoOrder SadowskiCDAF.obs3R SadowskiCDAF.obs3G
+SadowskiCDAF.obs3_not_grounded_realisable : ¬SadowskiCDAF.GroundedRealisable SadowskiCDAF.obs3R SadowskiCDAF.obs3G
+SadowskiCDAF.nonMono_monotone_fails (r : Fin 3 → Nat) (h20 : r ⟨2, ⋯⟩ ≥ r ⟨0, ⋯⟩) :
+  ¬SadowskiCDAF.Grounded (SadowskiCDAF.VAFDefeat SadowskiCDAF.nonMonoR r fun x1 x2 => x1 > x2) SadowskiCDAF.nonMonoG
+SadowskiCDAF.nonMono_realisable :
+  SadowskiCDAF.Grounded (SadowskiCDAF.VAFDefeat SadowskiCDAF.nonMonoR SadowskiCDAF.nonMonoRank fun a b => ↑a > ↑b)
+    SadowskiCDAF.nonMonoG

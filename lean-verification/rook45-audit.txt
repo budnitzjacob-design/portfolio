@@ -1,0 +1,60 @@
+48ba616004c84dee9a6973f084d5f8ad1f5405a77687f925433d7779abc08afc  manuscripts/sources/rook45-certificate.zip
+'ChessboardRepNumber.rook_rep_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessboardRepNumber.rook_rep_number_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessboardRepNumber.rook_3_n_rep_number_eq_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessboardRepNumber.bishop_rep_number_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessboardRepNumber.bishop_4_n_rep_number_eq_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessboardRepNumber.bishop_rep_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessboardRepNumber.knight_rep_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessboardRepNumber.knight_3_n_four_representable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessboardRepNumber.king_rep_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessboardRepNumber.rook_square_rep_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessboardRepNumber.rook_4_4_rep_number_eq_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessboardRepNumber.rook_4_5_rep_number_eq_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessboardRepNumber.rook_4_n_rep_number_eq_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessboardRepNumber.rook_5_5_rep_number_eq_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessboardRepNumber.bishop_rep_number_ge_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessboardRepNumber.rook_rep_number_ge_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChessboardRepNumber.hasYoung_of_normalized (rep : ChessboardRepNumber.PosRep (ChessboardRepNumber.RookGraph 4 5) 4)
+  (hnorm : ChessboardRepNumber.Normalized45 rep) : ∃ s1 s2 s3, ChessboardRepNumber.HasYoung45 rep s1 s2 s3
+ChessboardRepNumber.not_posRep_rook_4_5_four :
+  ¬Nonempty (ChessboardRepNumber.PosRep (ChessboardRepNumber.RookGraph 4 5) 4)
+'ChessboardRepNumber.not_posRep_rook_4_5_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChessboardRepNumber.rook_rep_upper_bound (m n : Nat) (hm : 1 ≤ m) (hn : 1 ≤ n) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.RookGraph m n) (min m n + 1)
+ChessboardRepNumber.rook_rep_number_ge_four (m n : Nat) (hm : 3 ≤ m) (hn : 4 ≤ n) {k : Nat} (hk : k < 4) :
+  ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.RookGraph m n) k
+ChessboardRepNumber.rook_3_n_rep_number_eq_four (n : Nat) (hn : 4 ≤ n) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.RookGraph 3 n) 4 ∧
+    ∀ (k : Nat), k < 4 → ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.RookGraph 3 n) k
+ChessboardRepNumber.bishop_rep_number_ge_four (m n : Nat) (hm : 6 ≤ m) (hn : 6 ≤ n) {k : Nat} (hk : k < 4) :
+  ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.BishopGraph m n) k
+ChessboardRepNumber.bishop_4_n_rep_number_eq_three (n : Nat) (hn : 4 ≤ n) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.BishopGraph 4 n) 3 ∧
+    ∀ (k : Nat), k < 3 → ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.BishopGraph 4 n) k
+ChessboardRepNumber.bishop_rep_upper_bound (m n : Nat) (hm : 1 ≤ m) (hn : 1 ≤ n) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.BishopGraph m n) (min m n + 1)
+ChessboardRepNumber.knight_rep_upper_bound (m n : Nat) (hm : 1 ≤ m) (hn : 1 ≤ n) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.KnightGraph m n) 10
+ChessboardRepNumber.knight_3_n_four_representable (n : Nat) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.KnightGraph 3 n) 4
+ChessboardRepNumber.king_rep_upper_bound (m n : Nat) (hm : 1 ≤ m) (hn : 1 ≤ n) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.KingGraph m n) 4
+ChessboardRepNumber.rook_square_rep_upper_bound (m : Nat) (hm : 1 ≤ m) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.RookGraph m m) m
+ChessboardRepNumber.rook_4_4_rep_number_eq_four :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.RookGraph 4 4) 4 ∧
+    ∀ (k : Nat), k < 4 → ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.RookGraph 4 4) k
+ChessboardRepNumber.rook_4_5_rep_number_eq_five :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.RookGraph 4 5) 5 ∧
+    ∀ (k : Nat), k < 5 → ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.RookGraph 4 5) k
+ChessboardRepNumber.rook_4_n_rep_number_eq_five (n : Nat) (hn : 5 ≤ n) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.RookGraph 4 n) 5 ∧
+    ∀ (k : Nat), k < 5 → ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.RookGraph 4 n) k
+ChessboardRepNumber.rook_5_5_rep_number_eq_five :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.RookGraph 5 5) 5 ∧
+    ∀ (k : Nat), k < 5 → ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.RookGraph 5 5) k
+ChessboardRepNumber.bishop_rep_number_ge_five (m n : Nat) (hm : 8 ≤ m) (hn : 8 ≤ n) {k : Nat} (hk : k < 5) :
+  ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.BishopGraph m n) k
+ChessboardRepNumber.rook_rep_number_ge_five (m n : Nat) (hm : 4 ≤ m) (hn : 5 ≤ n) {k : Nat} (hk : k < 5) :
+  ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.RookGraph m n) k

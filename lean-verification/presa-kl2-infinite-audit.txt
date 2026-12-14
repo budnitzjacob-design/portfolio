@@ -1,0 +1,37 @@
+Incompleteness of KL2 and noncompactness of KL1
+Lean checks operational entailment and nonderivability for the four rules, the infinite family and the finite-support impossibility theorem. The comparison of calculi is in prose.
+7939a84b274a12193e7fb4b2ee49423aea4aa875a7dec91918fb881e8a7a0a34  manuscripts/presa-kl2-infinite.pdf
+41ec8910d8cff1a4088d755f4267cd22f5b17dc03a7a6f949193ee7754296895  manuscripts/sources/presa-kl2-infinite-verification.zip
+95107f0436d73502c0fd684367782fe5be3e1180ee73de395126bb6fd270b914  PresaKL2Infinite.lean
+'PresaKL2Infinite.R0_entails_r0_KL2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PresaKL2Infinite.kl2_imperative_valid_M0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PresaKL2Infinite.kl2_derivation_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PresaKL2Infinite.original_KL2_incomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PresaKL2Infinite.RStar_entails_rStar_arb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PresaKL2Infinite.finite_subset_RStar_not_entails_rStar' depends on axioms: [propext, Quot.sound]
+'PresaKL2Infinite.no_finitary_sound_calculus_complete_arb' depends on axioms: [propext, Classical.choice, Quot.sound]
+PresaKL2Infinite.R0_entails_r0_KL2 : PresaKL2Infinite.EntailsKL2 PresaKL2Infinite.R0 PresaKL2Infinite.r0
+PresaKL2Infinite.kl2_imperative_valid_M0 {r : PresaKL2Infinite.Rule}
+  (hd : PresaKL2Infinite.DerivKL2 PresaKL2Infinite.R0 r) :
+  r.kind = PresaKL2Infinite.Kind.must →
+    ∀ (X : PresaKL2Infinite.Lit → Prop),
+      PresaKL2Infinite.InM0 X → PresaKL2Infinite.ListSubSet r.body X → ∃ h, h ∈ r.head ∧ X h
+PresaKL2Infinite.kl2_derivation_invariant {r : PresaKL2Infinite.Rule}
+  (hd : PresaKL2Infinite.DerivKL2 PresaKL2Infinite.R0 r) :
+  PresaKL2Infinite.Clean r.body → ¬PresaKL2Infinite.litC ∈ r.head
+PresaKL2Infinite.original_KL2_incomplete :
+  PresaKL2Infinite.EntailsKL2 PresaKL2Infinite.R0 PresaKL2Infinite.r0 ∧
+    ¬PresaKL2Infinite.DerivKL2 PresaKL2Infinite.R0 PresaKL2Infinite.r0
+PresaKL2Infinite.RStar_entails_rStar_arb : PresaKL2Infinite.KL1EntailsArb PresaKL2Infinite.RStar PresaKL2Infinite.rStar
+PresaKL2Infinite.finite_subset_RStar_not_entails_rStar (L : List PresaKL2Infinite.KL1Rule)
+  (hL : ∀ (r : PresaKL2Infinite.KL1Rule), r ∈ L → PresaKL2Infinite.RStar r) :
+  ¬PresaKL2Infinite.KL1EntailsArb (fun r => r ∈ L) PresaKL2Infinite.rStar
+PresaKL2Infinite.no_finitary_sound_calculus_complete_arb
+  (D : (PresaKL2Infinite.KL1Rule → Prop) → PresaKL2Infinite.KL1Rule → Prop)
+  (h_finitary :
+    ∀ (R : PresaKL2Infinite.KL1Rule → Prop) (r : PresaKL2Infinite.KL1Rule),
+      D R r → ∃ L, (∀ (x : PresaKL2Infinite.KL1Rule), x ∈ L → R x) ∧ D (fun x => x ∈ L) r)
+  (h_sound_fin :
+    ∀ (L : List PresaKL2Infinite.KL1Rule) (r : PresaKL2Infinite.KL1Rule),
+      D (fun x => x ∈ L) r → PresaKL2Infinite.KL1EntailsArb (fun x => x ∈ L) r) :
+  ¬∀ (R : PresaKL2Infinite.KL1Rule → Prop) (r : PresaKL2Infinite.KL1Rule), PresaKL2Infinite.KL1EntailsArb R r → D R r

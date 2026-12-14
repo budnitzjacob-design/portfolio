@@ -1,0 +1,33 @@
+A majority obstruction for preference-incomplete argumentation
+Lean checks majority closure, the ASPIC+ counterexample, the abstract encoding and its unique-target case, and the ASPIC+ encoding. The correspondence with the published syntax is explained in prose.
+6fb807aa185d95a9a9f8b79cac2a9e2422c961685d1d61d50c5455fa40a88405  manuscripts/yuste-ginel-pref-isaf.pdf
+46a2095c734cb07c283a1fc8d85c9cd195ffc35826f40d438e5feaf41f1832e0  manuscripts/sources/yuste-ginel-pref-isaf-verification.zip
+b77e2a33b3fad92764618082da92e4ef995567f36787ff1e05cd893ffda61a5d  YusteGinelPrefISAF.lean
+'YusteGinelPrefISAF.disImpIAF_majority_closed' does not depend on any axioms
+'YusteGinelPrefISAF.conjecture1_refuted' depends on axioms: [propext, Quot.sound]
+'YusteGinelPrefISAF.AbstractPrefISAF.prefISAF_exact_disGImpIAF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YusteGinelPrefISAF.AbstractPrefISAF.unique_target_prefISAF_in_disImpIAF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'YusteGinelPrefISAF.ASPICTheory.aspic_prefISAF_exact_disGImpIAF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+YusteGinelPrefISAF.disImpIAF_majority_closed {A : Type} (I : YusteGinelPrefISAF.DisImpIAF A) :
+  YusteGinelPrefISAF.MajorityClosed I.com
+YusteGinelPrefISAF.conjecture1_refuted :
+  ¬∃ B I,
+      Nonempty
+        (YusteGinelPrefISAF.FamilyEquiv
+          (YusteGinelPrefISAF.ASPICTheory.PrefISAF.toAbstract YusteGinelPrefISAF.AT_star YusteGinelPrefISAF.IS_star).com
+          I.com)
+YusteGinelPrefISAF.AbstractPrefISAF.prefISAF_exact_disGImpIAF {A : Type} (IS : YusteGinelPrefISAF.AbstractPrefISAF A)
+  (D : YusteGinelPrefISAF.DefeatRel A) : IS.com D ↔ IS.toDisGImpIAF.com D
+YusteGinelPrefISAF.AbstractPrefISAF.unique_target_prefISAF_in_disImpIAF {A : Type}
+  (IS : YusteGinelPrefISAF.AbstractPrefISAF A) (hUT : IS.UniqueTarget) (D : YusteGinelPrefISAF.DefeatRel A) :
+  IS.com D ↔ IS.toDisImpIAF.com D
+YusteGinelPrefISAF.ASPICTheory.aspic_prefISAF_exact_disGImpIAF {L : Type} (AT : YusteGinelPrefISAF.ASPICTheory L)
+  (IS : AT.PrefISAF) (D : YusteGinelPrefISAF.DefeatRel AT.Arg) :
+  (YusteGinelPrefISAF.ASPICTheory.PrefISAF.toAbstract AT IS).com D ↔
+    (YusteGinelPrefISAF.ASPICTheory.PrefISAF.toAbstract AT IS).toDisGImpIAF.com D

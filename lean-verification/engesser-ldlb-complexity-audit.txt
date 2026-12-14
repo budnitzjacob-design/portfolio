@@ -1,0 +1,24 @@
+The complexity of belief and deontic detachment
+Lean checks conservativity, the model bound, tree equivalence, a two-agent QBF equivalence and the core zero-cost reduction. The polynomial formula encoding, vocabulary completion, algorithms and complexity classifications are written proofs.
+a22a12cd2a79322231bb2c8dc6cf8381ce5a1a600f68b4167abc8d1a084b0848  manuscripts/engesser-ldlb-complexity.pdf
+39ce9dad0232eff125124f509e1a2da53bbdd03a6052e69037a9fbe744e3575e  manuscripts/sources/engesser-ldlb-complexity-verification.zip
+dd2f97bea7ce2199891f5c789323a515022699ca97487beb81afd6fc47956bd8  EngesserLDLB.lean
+'EngesserLDLB.ldlb_conservative_over_kd45' depends on axioms: [propext]
+'EngesserLDLB.ldlb1_small_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EngesserLDLB.ldlbSat_iff_hintikkaTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EngesserLDLB.tqbf_iff_ldlb2_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EngesserLDLB.dncopOfEF_decisionSound' depends on axioms: [propext, Quot.sound]
+'EngesserLDLB.existsForall_iff_nonlocal_dncop_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+EngesserLDLB.ldlb_conservative_over_kd45 {Ag : Type} (φ : EngesserLDLB.Formula Ag) (hp : EngesserLDLB.isPureKD45 φ) :
+  EngesserLDLB.LDLBSat Ag φ ↔ EngesserLDLB.KD45Sat Ag φ
+EngesserLDLB.ldlb1_small_model (ψ : EngesserLDLB.Formula Unit) : EngesserLDLB.LDLBSat Unit ψ ↔ ∃ n x M w, M.eval w ψ
+EngesserLDLB.ldlbSat_iff_hintikkaTree {Ag : Type} (ψ : EngesserLDLB.Formula Ag) :
+  EngesserLDLB.LDLBSat Ag ψ ↔
+    ∃ L, Nonempty (EngesserLDLB.HintikkaTree (EngesserLDLB.subforms ψ) ψ.mdepth none L) ∧ L ψ = true
+EngesserLDLB.tqbf_iff_ldlb2_sat (q : EngesserLDLB.QBF) (hcl : EngesserLDLB.PropForm.Closed q.quants.length q.matrix) :
+  q.eval ↔ EngesserLDLB.LDLBSat Bool (EngesserLDLB.qbfToLDLB2 q)
+EngesserLDLB.dncopOfEF_decisionSound (p q : Nat) (Φ : EngesserLDLB.PropForm) :
+  EngesserLDLB.DecisionSound (EngesserLDLB.dncopOfEF p q Φ)
+EngesserLDLB.existsForall_iff_nonlocal_dncop_zero (p q : Nat) (Φ : EngesserLDLB.PropForm)
+  (hcl : EngesserLDLB.PropForm.Closed (p + q) Φ) :
+  EngesserLDLB.ExistsForallSat p q Φ ↔ EngesserLDLB.SubjOptZero (EngesserLDLB.dncopOfEF p q Φ)

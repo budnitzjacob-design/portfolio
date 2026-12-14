@@ -1,0 +1,113 @@
+Lean 4.36.0
+a601ee38c6d7d8bb216cacb0112023c5ac39e169b1e8b137a4c0155e80d8e2ae  manuscripts/octal-game-fa-insolubility.pdf
+18fbc8d63315fe7544066478659bd38f522359bbff965478484f57e94ef10d1c  manuscripts/sources/octal-game-fa-insolubility.tex
+39d1dcc2657f0e138f9e7fcb571cc15998f9e0d94642ce0015da60397266b9fd  manuscripts/sources/octal-game-fa-insolubility-verification.zip
+OctalGameFAInsolubility.not_regular_of_distinguishing_family {α : Type} {L : List α → Prop} (u : Nat → List α)
+  (hdist : ∀ (i j : Nat), i < j → ∃ w, ¬(L (u i ++ w) ↔ L (u j ++ w))) : ¬Regular L
+'OctalGameFAInsolubility.not_regular_of_distinguishing_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OctalGameFAInsolubility.not_hasFiniteQuotient_of_distinguishing {U V : Type} {act : U → V → U} {out : U → Prop}
+  (u : Nat → U) (hdist : ∀ (i j : Nat), i < j → ∃ v, ¬(out (act (u i) v) ↔ out (act (u j) v))) :
+  ¬HasFiniteQuotient act out
+'OctalGameFAInsolubility.not_hasFiniteQuotient_of_distinguishing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OctalGameFAInsolubility.counterBalance_not_normal_fa_soluble {g : PartizanOctalCode} {hL hR : Nat}
+  (cb : CounterBalancePair g hL hR) : ¬NormalPartizanFASoluble g ∧ ¬Regular (NormalPartizanNLang g)
+'OctalGameFAInsolubility.counterBalance_not_normal_fa_soluble' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OctalGameFAInsolubility.counterBalance_not_misere_fa_soluble {g : PartizanOctalCode} {hL hR : Nat}
+  (cb : CounterBalancePair g hL hR) : ¬MiserePartizanFASoluble g ∧ ¬Regular (MiserePartizanNLang g)
+'OctalGameFAInsolubility.counterBalance_not_misere_fa_soluble' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OctalGameFAInsolubility.counterBalance_infinite_quotient {g : PartizanOctalCode} {hL hR : Nat}
+  (cb : CounterBalancePair g hL hR) :
+  ¬HasFiniteQuotient partizanAct (PartizanNormalP g) ∧ ¬HasFiniteQuotient partizanAct (PartizanMisereP g)
+'OctalGameFAInsolubility.counterBalance_infinite_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+OctalGameFAInsolubility.refutation_of_problem_3_1 :
+  ∃ g,
+    List.length g.leftCode = 2 ∧
+      List.length g.rightCode = 2 ∧
+        ¬NormalPartizanFASoluble g ∧
+          ¬Regular (NormalPartizanNLang g) ∧
+            ¬MiserePartizanFASoluble g ∧
+              ¬Regular (MiserePartizanNLang g) ∧
+                ¬HasFiniteQuotient partizanAct (PartizanNormalP g) ∧ ¬HasFiniteQuotient partizanAct (PartizanMisereP g)
+'OctalGameFAInsolubility.refutation_of_problem_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+OctalGameFAInsolubility.game_01_001_single_heap_periodic (n : Nat) (hn : n ≥ 3) :
+  PartizanNormalP game_01_001 (Player.L, [n]) ∧ PartizanNormalP game_01_001 (Player.R, [n])
+'OctalGameFAInsolubility.game_01_001_single_heap_periodic' depends on axioms: [propext, Quot.sound]
+OctalGameFAInsolubility.misereP_0734_iff (u : List Nat) : MisereP code0734 u ↔ exactP0734 u
+'OctalGameFAInsolubility.misereP_0734_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+OctalGameFAInsolubility.misereP_0735_iff (u : List Nat) : MisereP code0735 u ↔ exactP0734 u
+'OctalGameFAInsolubility.misereP_0735_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+OctalGameFAInsolubility.misereP_0734_eq_0735 (u : List Nat) : MisereP code0734 u ↔ MisereP code0735 u
+'OctalGameFAInsolubility.misereP_0734_eq_0735' depends on axioms: [propext, Classical.choice, Quot.sound]
+OctalGameFAInsolubility.algebraic_periodicity_0734_single (a₁ : Nat) (rest : List Nat) (ha₁ : a₁ ≥ 8)
+  (hrest : maxHeap rest < 2) : MisereP code0734 (a₁ :: rest) ↔ MisereP code0734 ((a₁ - 4) :: rest)
+'OctalGameFAInsolubility.algebraic_periodicity_0734_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+OctalGameFAInsolubility.algebraic_periodicity_0734_double (a₁ a₂ : Nat) (tail : List Nat) (ha₁ : a₁ ≥ 8)
+  (ha₁₂ : a₁ ≥ a₂) (ha₂ : a₂ ≥ 2) (htail : maxHeap tail ≤ a₂) :
+  MisereP code0734 (a₁ :: a₂ :: tail) ↔ MisereP code0734 ((a₁ - 2) :: (a₂ - 2) :: tail)
+'OctalGameFAInsolubility.algebraic_periodicity_0734_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+OctalGameFAInsolubility.misere_0734_not_fa_soluble : ¬MisereImpartialFASoluble code0734
+'OctalGameFAInsolubility.misere_0734_not_fa_soluble' depends on axioms: [propext, Classical.choice, Quot.sound]
+OctalGameFAInsolubility.misere_0735_not_fa_soluble : ¬MisereImpartialFASoluble code0735
+'OctalGameFAInsolubility.misere_0735_not_fa_soluble' depends on axioms: [propext, Classical.choice, Quot.sound]
+OctalGameFAInsolubility.misere_0734_infinite_quotient : ¬HasFiniteQuotient List.append (MisereP code0734)
+'OctalGameFAInsolubility.misere_0734_infinite_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+OctalGameFAInsolubility.misere_0735_infinite_quotient : ¬HasFiniteQuotient List.append (MisereP code0735)
+'OctalGameFAInsolubility.misere_0735_infinite_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+OctalGameFAInsolubility.eventually_periodic_sg_implies_fa_soluble {c : OctalCode} (h : EventuallyPeriodicSG c) :
+  NormalImpartialFASoluble c
+'OctalGameFAInsolubility.eventually_periodic_sg_implies_fa_soluble' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OctalGameFAInsolubility.fa_insoluble_refutes_guys_conjecture {c : OctalCode} (h : ¬NormalImpartialFASoluble c) :
+  ¬EventuallyPeriodicSG c
+'OctalGameFAInsolubility.fa_insoluble_refutes_guys_conjecture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OctalGameFAInsolubility.exactP0734_stable_0735 (u v : List Nat) : OctalStep code0735 u v → exactP0734 u → ¬exactP0734 v
+'OctalGameFAInsolubility.exactP0734_stable_0735' depends on axioms: [propext, Classical.choice, Quot.sound]
+OctalGameFAInsolubility.exactP0734_reachable_0734 (u : List Nat) :
+  (∃ v, OctalStep code0734 u v) → ¬exactP0734 u → ∃ v, OctalStep code0734 u v ∧ exactP0734 v
+'OctalGameFAInsolubility.exactP0734_reachable_0734' depends on axioms: [propext, Classical.choice, Quot.sound]
+OctalGameFAInsolubility.exactP0734_non_terminal_0734 (u : List Nat) : exactP0734 u → ∃ v, OctalStep code0734 u v
+'OctalGameFAInsolubility.exactP0734_non_terminal_0734' depends on axioms: [propext, Quot.sound]
+OctalGameFAInsolubility.exactP0734_distinguishing_grid (m k : Nat) (hm : m ≥ 1) :
+  exactP0734 ([4 * m + 1] ++ List.replicate (2 * k) 2 ++ [3]) ↔ m ≥ k + 2
+'OctalGameFAInsolubility.exactP0734_distinguishing_grid' depends on axioms: [propext, Quot.sound]
+OctalGameFAInsolubility.family_64_counterBalance (g : PartizanOctalCode)
+  (hL1_b0 : hasBit (octalDigit g.leftCode 1) 0 = true) (hL1_b1 : hasBit (octalDigit g.leftCode 1) 1 = false)
+  (hL2_b0 : hasBit (octalDigit g.leftCode 2) 0 = false) (hR1_b0 : hasBit (octalDigit g.rightCode 1) 0 = false)
+  (hR1_b1 : hasBit (octalDigit g.rightCode 1) 1 = false) (hR2_b0 : hasBit (octalDigit g.rightCode 2) 0 = true) :
+  CounterBalancePair g 1 2
+'OctalGameFAInsolubility.family_64_counterBalance' depends on axioms: [propext, Quot.sound]
+OctalGameFAInsolubility.cb_normalP_iff {g : PartizanOctalCode} {hL hR : Nat} (cb : CounterBalancePair g hL hR)
+  (n a b : Nat) :
+  a + b = n →
+    (PartizanNormalP g (Player.L, cbPos hL hR a b) ↔ a ≤ b) ∧ (PartizanNormalP g (Player.R, cbPos hL hR a b) ↔ b ≤ a)
+'OctalGameFAInsolubility.cb_normalP_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+OctalGameFAInsolubility.cb_misereP_iff {g : PartizanOctalCode} {hL hR : Nat} (cb : CounterBalancePair g hL hR)
+  (n a b : Nat) :
+  a + b = n →
+    (PartizanMisereP g (Player.L, cbPos hL hR a b) ↔ b < a) ∧ (PartizanMisereP g (Player.R, cbPos hL hR a b) ↔ a < b)
+'OctalGameFAInsolubility.cb_misereP_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+OctalGameFAInsolubility.game_01_001_counterBalance : CounterBalancePair game_01_001 1 2
+'OctalGameFAInsolubility.game_01_001_counterBalance' depends on axioms: [propext, Quot.sound]
+OctalGameFAInsolubility.parameter_lower_bounds (c : OctalCode) (hc : c = code0734 ∨ c = code0735) (p t q s : Nat)
+  (ht : t > 0) (hs : s > 0) (one : ∀ (n : Nat), n ≥ p + t → (MisereP c [n] ↔ MisereP c [n - t]))
+  (small : ∀ (n : Nat), n ≥ p + t → 1 < q + s → (MisereP c [n, 1] ↔ MisereP c [n - t, 1]))
+  (large : ∀ (n : Nat), n ≥ p + t → 1 ≥ q + s → (MisereP c [n, 1] ↔ MisereP c [n - s, 1 - s])) :
+  4 ≤ p ∧ 4 ≤ t ∧ t % 4 = 0 ∧ 2 ≤ q + s
+'OctalGameFAInsolubility.parameter_lower_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+OctalGameFAInsolubility.least_parameters (c : OctalCode) (hc : c = code0734 ∨ c = code0735) :
+  Reductions c 4 4 0 2 ∧
+    ∀ (p t q s : Nat), Reductions c p t q s → 4 < p ∨ 4 = p ∧ (4 < t ∨ 4 = t ∧ (0 < q ∨ 0 = q ∧ 2 ≤ s))
+'OctalGameFAInsolubility.least_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+(7, 3, 4) 28629 positions through 30 tokens, 16665 eligible reductions, no mismatch
+(7, 3, 5) 28629 positions through 30 tokens, 16665 eligible reductions, no mismatch

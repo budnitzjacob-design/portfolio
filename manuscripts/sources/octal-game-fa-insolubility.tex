@@ -1,0 +1,226 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+
+\title[Two misère octal games]{\LARGE\bfseries Algebraic periodicity and\\ infinite quotients in misère octal games}
+\author{Jacob Budnitz}
+\date{December 13, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+We characterize the losing positions of misère octal games $0.734$ and $0.735$. Both games obey Liang's proposed reductions, and $(4,4,0,2)$ is the lexicographically least valid tuple. Yet no finite automaton recognizes their losing positions in the heap encoding. The proof uses the largest heap and the sum of the heap sizes rounded down individually to even integers. A family of positions with a variable number of heaps separates infinitely many quotient classes.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace*{-31pt}
+
+\section{The two games}
+In misère play the player with no legal move wins. A position is a finite list of heaps. Order and empty heaps have no effect on play. In $0.734$ a move takes tokens from one heap, subject to the following rules.
+\begin{itemize}
+\item Take one and leave zero, one or two nonempty heaps.
+\item Take two and leave zero or one nonempty heap.
+\item Take three and leave two nonempty heaps.
+\end{itemize}
+The remaining tokens must all go into the indicated heaps. Game $0.735$ also permits taking a heap of three outright. Write $P$ for a position in which the player to move loses and $N$ for one in which that player wins.
+
+Plambeck and Siegel \cite{ps} identified $0.734$ as a candidate for algebraic periodicity. Liang \cite[Definition~3.4 and p.~27]{liang} proposed a specific reduction for both games. The computational study \cite{pinho} reports agreement for all $3{,}187{,}615$ eligible partitions through 56 tokens per game. It also records failures of the proposed outcome formula. For example, $(2,2)$ is $P$ but falls outside all three printed classes. We give a replacement formula and prove the reductions for arbitrary positions.
+
+\section{An outcome test}
+Let $S$ be the total, $M$ the largest heap (zero on the empty list), and $O$ the number of odd heaps. Put
+\[
+ E=S-O=\sum_h 2\lfloor h/2\rfloor,\qquad D=2M-E,\qquad W=(S+O)\bmod 4.
+\]
+Thus $D$ is even. Each heap contributes 2 to $W$ if its residue modulo 4 is 1 or 2, and zero otherwise.
+
+\clearpage
+\begin{theorem}\label{rule}
+Both games have the same $P$-positions. For $M\le1$ they are exactly the positions with odd total. For $M\ge2$ the total must be even and the following table gives the remaining necessary and sufficient condition.
+\[
+\begin{array}{c|cccc}
+ & M\text{ even} & M\text{ odd},\ D\le2 & M\text{ odd},\ D=4 & M\text{ odd},\ D\ge6\\ \hline
+ W\text{ required} &0&0&\text{none possible}&2
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+Call positions passing the test marked. None is terminal. It suffices to show that no move in the larger game joins two marked positions and that every unmarked nonterminal position has a move in the smaller game to a marked position. Induction on $S$ then proves the result.
+
+An odd removal changes total parity. To join two marked positions it must leave only units, starting with just one nonunit heap. That heap can only be 2, 3 or 5. With even total, a lone 2 among units gives $W=2$, a 3 gives $D=4$, and a 5 gives $D=6$ with $W=0$. All fail the test.
+
+Taking two toggles $W$ and decreases $E$ by two. A marked position with $M\ge2$ has even total, so a marked target must still have maximum at least two. If $W=2$ initially, then $M$ is odd and $D\ge6$. The remaining heaps contribute at most $M-5$ to $E$, so none exceeds $M-4$. The new maximum stays odd and the new difference is at least four. This precludes a marked target with $W=0$. If $W=0$ initially, an odd maximum starts with $D\le2$, so the new difference is at most four. An even maximum can become odd only if another heap has size $M-1$. In that case $E\ge2M-2$, and the new difference is at most two. Neither case permits a marked target with $W=2$.
+
+For the converse, discard zero heaps. If only units remain, remove one. Otherwise fix a largest heap $M$ and write $R=E-2\lfloor M/2\rfloor$ for the contribution of the rest. If $M=2$ and $R=0$, leave one token of that heap for even total and remove the heap for odd total. This leaves an odd number of units. In all other cases use the following tables. A zero replacement is discarded. The symbol $h$ denotes a heap of size at least two in the rest.
+
+\[
+\begin{array}{ll|l}
+\multicolumn{3}{c}{S\text{ even, unmarked}}\\
+M & \text{condition} & \text{replacement}\\ \hline
+\text{even}& & M\to M-2\\
+\text{odd}& D\le2 & M\to M-2\\
+3 & D=4 & 3\to(1,1)\\
+\text{odd},\ M\ge5 & D=4,\ W=2 & M\to M-2\\
+\text{odd},\ M\ge5 & D=4,\ W=0 & h\to h-2\\
+5 & D=6 & 5\to(1,1)\\
+\text{odd},\ M\ge7 & D=6 & h\to h-2\\
+\text{odd}& D\ge8 & M\to M-2
+\end{array}
+\]
+For odd $M$, $R=M+1-D$, so the indicated $h$ exists. Reducing $h$ raises $D$ by two. Reducing $M$ by two lowers $D$ by two unless another heap takes over. A new maximum $M-1$ reverses parity. If a tied odd maximum remains, the new difference is at most two for $M\ge5$. For a tie at 3 with initial $D\le2$ and $W=2$, two threes alone with an even number of units would give $W=0$, so $E\ge6$. These observations and the toggle of $W$ verify the table. Both exceptional splits leave odd totals of units.
+
+\[
+\begin{array}{ll|l}
+\multicolumn{3}{c}{S\text{ odd, unmarked}}\\
+M & \text{condition} & \text{replacement}\\ \hline
+\text{even}&W=2& j\to j-1\quad(j\text{ odd})\\
+2&W=0&2\to1\\
+\text{even},\ M\ge4&W=0&M\to(M-2,1)\\
+\text{odd}&W=2&M\to M-1\\
+3&W=0,\ R=0&3\to1\\
+3&W=0,\ R>0&3\to(1,1)\\
+\text{odd},\ M\ge5&W=0,\ D\le4&M\to(M-2,1)\\
+\text{odd},\ M\ge7&W=0,\ D\ge6&M\to(M-5,2)
+\end{array}
+\]
+An odd heap exists for odd total. Reducing one by one toggles $W$. The splits in this table preserve $W$. The case $M=5$, $D\ge6$ forces $R=0$ and hence $W=2$ for odd total. In the last row $R\le M-5$, so the new maximum is either even or an odd heap $b$ in the rest with $b\le M-4$. In the latter case the new even sum is at least $(b-1)+(M-5)+2\ge2b$. For the other rows a surviving odd maximum has difference at most two by the same tie bounds as above. At $M=3$, a second 3 with only units besides would force $W=2$ for odd total. The replacement $3\to1$ when $R=0$ leaves an odd number of units. This completes the check.
+\end{proof}
+
+\section{The least reduction parameters}
+Sort the heaps in decreasing order, allowing ties. Write $a,b$ for the largest two, taking $b=0$ if missing. A tuple $(p,t,q,s)$ with $p,q\ge0$ and $t,s>0$ is valid if, whenever $a\ge p+t$, the following operation preserves the outcome. For $b<q+s$ subtract $t$ from $a$. Otherwise subtract $s$ from both $a$ and $b$. Reorder afterwards if needed.
+
+\begin{theorem}\label{least}
+For either game the lexicographically least valid tuple is $(4,4,0,2)$.
+\end{theorem}
+\begin{proof}
+Suppose $a\ge8$. If $b<2$, subtracting four preserves total parity and $W$. An even maximum remains even. For odd $a\ge9$ the difference changes from $a+1$ to $a-3$, both at least six. Thus the outcome is unchanged.
+
+If $b\ge2$, reducing both by two preserves total parity and $W$ and lowers $E$ by four. When the maximum falls by two, $D$ is unchanged. Otherwise a third heap is at least $a-1$, so $E\ge3(a-2)$. Even after the reduction the difference is at most $2a-3(a-2)+4\le2$. The test on both sides requires even total and $W=0$.
+
+For minimality, single heaps of size at least two are $P$ exactly at multiples of four. Applying the first rule to a sufficiently large multiple of four forces $4\mid t$. If $q+s=1$, then $s=1$ and $(4k+1,1)$ would reduce to $(4k,0)$ for large $k$, changing $N$ to $P$. Hence $q+s\ge2$. If $p\le3$, the first rule would take $(t+3,1)$ from $P$ to $(3,1)$, which is $N$. Thus $p\ge4$ and $t\ge4$. With $q=0$ we need $s\ge2$, proving minimality.
+\end{proof}
+
+\section{Infinitely many distinguishable positions}
+Encode heaps as $x o^{a_1}x\cdots o^{a_n}x$, with just $x$ for the empty list. Two positions represent the same quotient class if every appended list of heaps gives them the same outcome. For labelled games the turn label precedes the initial $x$ and is unaffected by appending heaps.
+
+\begin{theorem}
+Each game has infinite misère quotient and its misère $P$-language is not regular.
+\end{theorem}
+\begin{proof}
+Start with one heap $4m+1$, where $m\ge1$. Append $2k$ heaps of size two and one heap of size three, where $k\ge0$. The total is even, $W=2$ and $D=4(m-k)$. By Theorem~\ref{rule} the result is $P$ exactly when $m\ge k+2$.
+
+\begin{figure}[h]
+\centering
+\begin{tabular}{c|ccccc}
+ & $k=0$ & $1$ & $2$ & $3$ & $4$\\ \hline
+$m=1$ & N & N & N & N & N\\
+$2$ & P & N & N & N & N\\
+$3$ & P & P & N & N & N\\
+$4$ & P & P & P & N & N\\
+$5$ & P & P & P & P & N
+\end{tabular}
+\caption{Each new starting heap adds a distinguishing continuation. At the diagonal the difference is four and the outcome is $N$.}
+\end{figure}
+
+For $i<j$, choose $k=i-1$ to separate rows $i$ and $j$. This proves quotient infinitude. A deterministic finite automaton would need a different state after each prefix $xo^{4m+1}x$, since the common continuation $(oox)^{2k}ooox$ separates the two rows. This is the Myhill--Nerode argument.
+\end{proof}
+
+\section{Scope and related results}
+Theorems~\ref{rule} and~\ref{least} address two codes in Liang's Problem~3.2. The distinguishing continuations illustrate a method for Problem~5.4. Liang's later work \cite{quat} treats other games without splitting. These results leave the general periodicity question open.
+
+\clearpage
+\section{Companion formalizations}
+Liang's repository \cite{repo} already gives $0.1:0.01$ for Problem~3.1. The accompanying Lean files formalize the counting argument. If a heap can only be taken whole by Left and is dead for Right, and a second heap has the reverse property, then with $a,b$ copies respectively and Left to move the losing condition is $a\le b$ in normal play and $a>b$ in misère play. Each player simply exhausts their own supply. Appending $i$ Right heaps separates $i$ from $j>i$ Left heaps in either convention. For the example all single heaps of size at least three are inert.
+
+The same argument covers 64 ordered pairs of two-digit codes. In a digit the bits of weights 1, 2 and 4 allow zero, one and two remaining heaps, respectively. For codes with zero integer part choose the digits independently as follows.
+\[
+\begin{array}{c|cc}
+ & \text{first digit} & \text{second digit}\\ \hline
+\text{Left} & \{1,5\} & \{0,2,4,6\}\\
+\text{Right} & \{0,4\} & \{1,3,5,7\}
+\end{array}
+\]
+On heaps of sizes one and two there is no room to split after a removal. Neither first digit permits leaving one heap. Hence only Left can take the unit and only Right can take the pair. The count $2\cdot4\cdot2\cdot4$ counts rule pairs, without a claim of inequivalence.
+
+For normal impartial play the supplement assumes bounded heap values below $2^B$, period $T>0$ from index $p$, and the usual zero xor criterion. It implements the known periodicity implication \cite[Theorem~3]{wald} with $2+2^B(p+1+T)$ states. Besides start and failure states it stores the completed xor and a current length reduced modulo $T$ above $p+1$. This does not settle Guy's conjecture.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz selected the questions, set the review and verification standards and directed revision and publication. Gemini assisted with the outcome test, move analysis, automata arguments, initial Lean development and draft. Codex reviewed the literature, revised the proofs and attribution, proved minimality in Lean and independently checked the recurrence. The source bundle includes the Lean 4.36.0 theorem statements and axiom audit.
+
+\begin{thebibliography}{9}
+\bibitem{ps} T. E. Plambeck and A. N. Siegel, \emph{Misère quotients for impartial games}, J. Combin. Theory Ser. A 115 (2008), 593--622.
+\bibitem{liang} K. Liang, \emph{A finite automaton approach to combinatorial games}, \href{https://arxiv.org/abs/2608.13273v2}{arXiv:2608.13273v2} (2026).
+\bibitem{pinho} rpinho and contributors, \emph{Misère octal periodicity in Liang's preprint}, \href{https://github.com/rpinho/math-certificates/tree/main/games/liang-2608-13273-misere}{computational study and RULES.tsv} (2026).
+\bibitem{quat} K. Liang, \emph{Quaternary games with infinite misère quotients}, \href{https://arxiv.org/abs/2611.29198v2}{arXiv:2611.29198v2} (2026).
+\bibitem{repo} K. Liang, \emph{Automata and games}, \href{https://github.com/liang-kai-ruqi/automata_and_games/blob/0cc3937dadbe2f82000752adbeb673c764097f65/article_fa_approach_of_games/READ_ME.txt}{companion repository, note on Problem 3.1} (2026).
+\bibitem{wald} E. Duchêne, V. Marsault, A. Parreau and M. Rigo, \emph{Taking-and-merging games as rewrite games}, Discrete Math. Theor. Comput. Sci. 22 (2020), no.~4, paper 5.
+\end{thebibliography}
+\end{document}

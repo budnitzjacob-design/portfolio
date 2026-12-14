@@ -1,0 +1,194 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Modal logic of finite Henkin extensions}
+\author{Jacob Budnitz}
+\date{December 13, 2026}
+\newcommand{\FinHenkin}{\mathsf{FinHenkin}}
+\newcommand{\FinStd}{\mathsf{FinStd}}
+\newcommand{\FinWO}{\mathsf{FinWOHenkin}}
+\newcommand{\Sfour}{\mathbf{S4}}
+\newcommand{\Sfourtwo}{\mathbf{S4.2}}
+\newcommand{\Sfive}{\mathbf{S5}}
+\newcommand{\FO}{\mathsf{FO}}
+\newcommand{\ISOM}{\mathsf{ISOM}}
+\newcommand{\Qsplit}{Q_{\mathsf{split}}}
+\newcommand{\Qmost}{Q_{\mathsf{most}}}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\emergencystretch=2em
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+A direct bounded morphism gives S4.2 as the propositional logic of finite monadic Henkin worlds under inclusion. A two-point example separates upward preservation from invariance. We also formalize the classical first-order counting criterion for finite standard models.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+
+\section{The finite setting}
+Walsh \cite[\S19]{W} asks which modal principles govern Henkin extensions and what they imply for definability. We treat a finite fragment with arbitrary propositional valuations and no comprehension axioms. Infinite worlds, quantified completeness and definability over Walsh's background theories remain outside our results.
+
+A world $(D,S)$ consists of a finite nonempty subset $D$ of $\mathbb N$ and a nonempty family $S$ of subsets of $D$. Extension means inclusion in both coordinates. Standard worlds have $S=\mathcal P(D)$. Lean uses duplicate-free lists for domains. The proof works for sets as well, since every larger set admits a listing and the map ignores order.
+
+\begin{theorem}
+On either frame the valid propositional formulas are exactly S4.2, obtained by adjoining $\Diamond\Box p\to\Box\Diamond p$ to S4.
+\end{theorem}
+\begin{proof}
+Inclusion is reflexive and transitive. Two worlds extend to the full powerset on the union of their domains, giving the additional axiom. By the finite model property proved as \texttt{fmp\_S42} in the supplement, every non-theorem fails at the root $r$ of some finite rooted directed preorder $(W,R)$. Label its points from $0$ to $m-1$. Mutually accessible points form clusters ordered by accessibility. Repeated directedness above the root gives a greatest cluster.
+
+Ignore zero in $D$. Each positive $x$ contributes the label $(x-1)\bmod m$. Let $n$ count contributions with multiplicity. With no contributions put $f(D)=r$. Otherwise, if the occupied clusters form a chain, choose its greatest cluster. In every other case choose the greatest cluster of the whole frame. From the chosen cluster of size $s$ take the point at index $n\bmod s$ in increasing label order, starting at zero.
+
+Enlargement can only raise the selected cluster, since incomparable labels persist. Thus $f$ preserves accessibility. Given $f(D)Rv$, add fresh numbers labelled $v$. If the occupied clusters were a chain, the new greatest occupied cluster is that of $v$. This includes the empty case. If two clusters were incomparable, $v$ already belongs to the greatest cluster. As the number added ranges from one to the size of the cluster of $v$, every index occurs. Choose the index of $v$ and use the full powerset on the enlarged domain.
+
+This proves the back condition. Pull valuations back along $f$. Induction preserves truth, with the two accessibility conditions giving the box step. The domain $\{0\}$ maps to $r$, so the counterexample lifts to either frame.
+\end{proof}
+
+The upper bound also follows from Hamkins and Linnebo \cite[Theorem 5]{H}. Membership of finitely many designated positive integers gives independent buttons. Counting other positive integers modulo any chosen positive integer gives a dial. Starting at $\{0\}$ one can add any chosen buttons and adjust the residue independently.
+
+\begin{proposition}
+On the Henkin frame both $\Box\Diamond p\to\Diamond\Box p$ and $\Diamond p\to\Box\Diamond p$ fail. Adding a linear order preserved on old elements keeps S4 sound and invalidates the S4.2 axiom.
+\end{proposition}
+\begin{proof}
+For the first formula use even domain size. Both parities remain possible everywhere. For the second let $p$ mean that $1$ is absent and start at $\{0\}$. Ordered extension remains reflexive and transitive. The singleton has two extensions on $\{0,1\}$ with opposite orders. Let $p$ hold exactly above the first. It is permanently true there and impossible above the second.
+\end{proof}
+
+\section{What the box preserves}
+Write $Q(X,Y)$ for a truth value depending on the world and two members of $S$. Modal operators keep the sets fixed. Require each schema at every world for all available arguments.
+
+\begin{theorem}
+Walsh's (19.1), $Q\leftrightarrow\Box Q$, expresses upward preservation. Its dual $\Diamond Q\leftrightarrow Q$ expresses downward preservation. The equivalence $\Diamond Q\leftrightarrow\Box Q$ expresses both together. Under (19.1), $\Diamond Q$ implies $\Box\Diamond Q$.
+\end{theorem}
+\begin{proof}
+Reflexivity gives $\Box Q\to Q$ and $Q\to\Diamond Q$. The reverse implications say respectively that truth persists to extensions and reflects to smaller worlds containing the arguments. For the final assertion join a witnessing extension with any given extension and use persistence.
+\end{proof}
+
+For either sort $\Box\forall u\,P(u)\to\forall u\,\Box P(u)$ holds because old objects remain available. The reverse fails for arbitrary predicates. Take $P$ to mean membership in the initial sort and extend to a world with a new individual and a new subset.
+
+\begin{proposition}
+A conservative quantifier satisfying (19.1) with a bounded existential second-order definition can lack a bounded universal second-order definition.
+\end{proposition}
+\begin{proof}
+Allow equality, unary membership, Boolean operations and individual quantification over $X$. Prefix such a matrix by a block of existential or universal set quantifiers over available subsets of $X$. With old parameters the matrix has unchanged truth by induction since $X$ stays fixed. Universal blocks therefore reflect truth downward, including the empty block.
+
+Define $Q$ by
+\[
+   \exists Z\in S\quad \varnothing\ne Z\subsetneq X\cap Y .
+\]
+This uses only tests on $X$ and is unchanged on replacing $Y$ by $X\cap Y$ whenever available. A witness persists. Take $D=X=Y=\{0,1\}$. With only $\varnothing$ and $D$ available there is no witness. Passing to the powerset makes $\{0\}$ a witness. Downward preservation fails, excluding bounded universal, bounded first-order and simultaneous bounded existential and universal definitions.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{ccc}
+$S=\{\varnothing,D\}$ & $\longrightarrow$ & $S=\mathcal P(D)$\\
+no singleton & same individuals & $\{0\}$ now available\\
+$Q$ false && $Q$ true
+\end{tabular}
+\end{center}
+
+\section{Counting on standard worlds}
+We recall the number triangle criterion of van Benthem \cite{V}. Individual quantifiers now range over the whole domain. Write $\FinStd$ for the standard worlds, $\ISOM$ for invariance under bijections, and $\FO_{11}$ for first-order logic with equality and unary predicates $A,B$. Domain independence requires invariance under extension with arguments fixed. Conservativity permits replacing $B$ by $A\cap B$.
+\begin{theorem}[Finite-Model First-Order Collapse Without $\preceq$]\label{thm:fo-collapse}
+Let $Q$ be a conservative, domain-independent, $\ISOM$ Type $\langle 1,1\rangle$ quantifier on $\FinStd$.
+\begin{enumerate}
+  \item \emph{van Benthem number triangle:} There exists a predicate $T_Q\colon\mathbb{N}\times\mathbb{N}\to\mathrm{Prop}$ such that for every $M\in\FinStd$ and $A,B\subseteq M$,
+  \[
+    Q(M,A,B) \;\iff\; T_Q\bigl(|A\setminus B|,\, |A\cap B|\bigr).
+  \]
+  \item \emph{Exact $\FO_{11}$ characterization:} $Q$ is definable by a sentence of pure-equality first-order logic $\FO_{11}$ on $\FinStd$ if and only if $T_Q$ is \emph{eventually constant} in each coordinate—that is, there exists $k\in\mathbb{N}$ such that for all $a,b\in\mathbb{N}$,
+  \[
+    T_Q(a,b) \;\iff\; T_Q\bigl(\min(a,k),\, \min(b,k)\bigr).
+  \]
+  \item \emph{Non-$\FO$-definability of $\Qmost$:} The proportional quantifier $\Qmost(M,A,B) :\iff |A\cap B| > |A\setminus B|$ is conservative, domain-independent, and $\ISOM$, yet is not definable in $\FO_{11}$ on $\FinStd$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $M_{a,b,t}=[0,a+b+t)$ for $t\ge1$. Define $T_Q(a,b) := Q(M_{a,b,1}, A_{a,b}, B_{a,b})$ on the canonical padded model $M_{a,b,1} = \{0,\dots,a+b\}$ with $A_{a,b} = [0,a+b)$ and $B_{a,b} = [a,a+b)$. With $c=|M\setminus A|$, conservativity replaces $B$ with $B'=A\cap B$, domain independence pads $M$ with one fresh element outside $A$ (ensuring nonemptiness of $M\setminus A$), and an explicit index bijection maps $(M\cup\{\mathrm{fresh}\}, A, B')$ isomorphically onto $(M_{a,b,c+1}, A_{a,b}, B_{a,b})$, after which domain independence removes the extra $c$ elements outside $A$ to land on $M_{a,b,1}$.
+
+For~(2) ($\Rightarrow$), suppose $\varphi\in\FO_{11}$ defines $Q$ and has quantifier rank $r = \mathrm{qr}(\varphi)$. We prove by induction on $q\in\mathbb{N}$ an Ehrenfeucht--Fraïssé invariance theorem (\texttt{ef\_invariance\_FO11}): if two finite standard models $(M_1,A_1,B_1)$ and $(M_2,A_2,B_2)$ agree up to threshold $q + |\vec{x}|$ on the cardinalities of all four Venn regions ($A\setminus B$, $A\cap B$, $B\setminus A$, $\overline{A\cup B}$), and $\vec{x}_1,\vec{x}_2$ form a partial isomorphism, then $(M_1,\vec{x}_1)\models\psi \iff (M_2,\vec{x}_2)\models\psi$ for all $\psi$ with $\mathrm{qr}(\psi)\le q$. Applying this at $q=r$ with $k=r$ to the padded models $M_{a,b,r+1}$ and $M_{\min(a,r),\min(b,r),r+1}$ yields $T_Q(a,b) \iff T_Q(\min(a,r),\min(b,r))$.
+
+For~(2) ($\Leftarrow$), given $k$ witnessing coordinatewise truncation of $T_Q$, each truncated cell $(i,j)\in\{0,\dots,k\}^2$ is definable in $\FO_{11}$ using standard counting formulas $\exists^{\ge n} x\,(A(x)\land\neg B(x))$ and $\exists^{\ge n} x\,(A(x)\land B(x))$ (exact count $=i$ when $i<k$, threshold $\ge k$ when $i=k$). Taking the finite disjunction of these cell formulas over all $(i,j)\in\{0,\dots,k\}^2$ for which $T_Q(i,j)$ holds yields a single $\FO_{11}$ sentence defining $Q$.
+
+For~(3), $\Qmost$ is immediately conservative, domain-independent, and $\ISOM$. If $\Qmost$ were $\FO_{11}$-definable, Part~(2) would give $k\in\mathbb{N}$ with $T_{\Qmost}(k+1,k) \iff T_{\Qmost}(k,k) \iff T_{\Qmost}(k,k+1)$, contradicting $k \not> k+1$ versus $k+1 > k$.
+\end{proof}
+
+\section{Verification and scope}
+Lean 4.36.0 checks the frame results, preservation laws, separation and counting criterion. The supplement lists the declarations and axioms. The literature comparison and passage from lists to sets are written arguments. We claim no priority for the general bounds or counting criterion.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz directed the project and set its verification and editorial standards. Google Gemini assisted with problem selection, proof design, Lean formalization and drafting. OpenAI Codex reviewed the source statements, replayed the proofs, corrected the scope and counting criterion, and revised the exposition.
+\begin{thebibliography}{9}
+\bibitem{H} J. D. Hamkins and Ø. Linnebo, The modal logic of set-theoretic potentialism and the potentialist maximality principles, \href{https://arxiv.org/abs/1708.01644}{arXiv:1708.01644}.
+\bibitem{V} J. van Benthem, \emph{Essays in Logical Semantics}, Reidel, 1986, discussion of first-order quantifiers on finite models.
+\bibitem{W} S. Walsh, The generalized quantifiers of natural language are predicatively definable, \href{https://arxiv.org/abs/2606.22236}{arXiv:2606.22236}, \S19.
+\end{thebibliography}
+\end{document}

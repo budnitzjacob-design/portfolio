@@ -1,0 +1,124 @@
+f7e79705fc0e983a5bd3dae821cd589be97d4256dc236f61a737d2866426cacd  manuscripts/walsh-gq.pdf
+ed99a66ee7bb5f973fb416f7e497a2c7aab70098a3438b2d605d12fdb3e5f0fb  manuscripts/sources/walsh-gq-verification.zip
+947adef2ef82d6e26d49d34e98e3c8f2d281dc8a21a11c548ea0ad45126c96fc  manuscripts/sources/walsh-gq.tex
+
+# Modal logic of finite Henkin extensions
+
+Run lake build, lake env lean Types.lean and lake env lean Audit.lean with Lean 4.36.0. Compare types.txt and replay.log. Source module comments use the original numbering. The reading edition has the following mapping.
+
+1. exact_modal_logic_henkin and exact_modal_logic_std use fmp_S42 and the two pmorphism_to_S42 results for finite domains listed without duplicates. The passage to sets and alternative application of Hamkins and Linnebo are in prose.
+2. henkin_not_valid_mckinsey, henkin_not_valid_S5, wo_valid_S4 and wo_not_valid_dot2 cover arbitrary valuations and order restriction.
+3. walsh191_iff_upward, dual191_iff_downward, modalRigid_iff_domainIndep and s42_confluence_from_walsh191 concern fixed predicates. The cbf and bf results use arbitrary semantic predicates for both sorts.
+4. qSplit_* and bounded preservation results use available subsets of X and individual quantification in X. The small family contains the empty and full predicates. No comprehension or unrestricted definability result follows.
+5. van_benthem_triangle_equiv, ef_invariance_FO11, fo11_iff_eventually_constant, qMost_* and most_not_fo11_def concern standard worlds. Both counts are capped separately.
+
+No claim of priority or resolution of unrestricted Walsh semantics. Rebuild the reading edition with tectonic in manuscript/.
+GQDefinability.soundness_S4.{u} {W : Type u} {F : KripkeFrame W} (hrefl : IsRefl F.rel) (htrans : IsTrans F.rel)
+  {φ : ModalForm} (h : S4Prov φ) : ValidOnFrame F φ
+GQDefinability.soundness_S42.{u} {W : Type u} {F : KripkeFrame W} (hrefl : IsRefl F.rel) (htrans : IsTrans F.rel)
+  (hdir : IsDirected F.rel) {φ : ModalForm} (h : S42Prov φ) : ValidOnFrame F φ
+GQDefinability.fmp_S42 {φ : ModalForm} (hnprov : ¬S42Prov φ) :
+  ∃ m x F r V, IsRefl F.rel ∧ IsTrans F.rel ∧ IsDirected F.rel ∧ IsRooted F.rel r ∧ ¬eval { frame := F, val := V } r φ
+GQDefinability.henkin_pmorphism_to_S42 {m : Nat} (hm : m > 0) (F : KripkeFrame (Fin m)) (r : Fin m)
+  (hrefl : IsRefl F.rel) (htrans : IsTrans F.rel) (hdir : IsDirected F.rel) (hroot : IsRooted F.rel r) :
+  ∃ f, IsPMorphism henkinFrame F f ∧ f baseHenkin = r
+GQDefinability.std_pmorphism_to_S42 {m : Nat} (hm : m > 0) (F : KripkeFrame (Fin m)) (r : Fin m) (hrefl : IsRefl F.rel)
+  (htrans : IsTrans F.rel) (hdir : IsDirected F.rel) (hroot : IsRooted F.rel r) :
+  ∃ f, IsPMorphism stdFrame F f ∧ f baseStd = r
+GQDefinability.exact_modal_logic_henkin (φ : ModalForm) : S42Prov φ ↔ ValidOnFrame henkinFrame φ
+GQDefinability.exact_modal_logic_std (φ : ModalForm) : S42Prov φ ↔ ValidOnFrame stdFrame φ
+GQDefinability.henkin_not_valid_mckinsey :
+  ¬ValidOnFrame henkinFrame ((ModalForm.var 0).dia.box.imp (ModalForm.var 0).box.dia)
+GQDefinability.henkin_not_valid_S5 : ¬ValidOnFrame henkinFrame ((ModalForm.var 0).dia.imp (ModalForm.var 0).dia.box)
+GQDefinability.wo_valid_S4 {φ : ModalForm} (h : S4Prov φ) : ValidOnFrame woFrame φ
+GQDefinability.wo_not_valid_dot2 : ¬ValidOnFrame woFrame ((ModalForm.var 0).box.dia.imp (ModalForm.var 0).dia.box)
+GQDefinability.cbf_first_order (φ : FinHenkin → Nat → Prop) (A : FinHenkin) :
+  ModBox (fun B => ∀ (x : Nat), x ∈ B.dom → φ B x) A → ∀ (x : Nat), x ∈ A.dom → ModBox (fun B => φ B x) A
+GQDefinability.cbf_second_order (φ : FinHenkin → (Nat → Bool) → Prop) (A : FinHenkin) :
+  ModBox (fun B => ∀ (X : Nat → Bool), B.s1 X → φ B X) A → ∀ (X : Nat → Bool), A.s1 X → ModBox (fun B => φ B X) A
+GQDefinability.bf_first_order_fails :
+  ∃ φ A, (∀ (x : Nat), x ∈ A.dom → ModBox (fun B => φ B x) A) ∧ ¬ModBox (fun B => ∀ (x : Nat), x ∈ B.dom → φ B x) A
+GQDefinability.bf_second_order_fails :
+  ∃ φ A,
+    (∀ (X : Nat → Bool), A.s1 X → ModBox (fun B => φ B X) A) ∧ ¬ModBox (fun B => ∀ (X : Nat → Bool), B.s1 X → φ B X) A
+GQDefinability.walsh191_iff_upward (Q : GQ11) : Walsh191 Q ↔ IsHenkinUpward Q
+GQDefinability.dual191_iff_downward (Q : GQ11) : Dual191 Q ↔ IsHenkinDownward Q
+GQDefinability.modalRigid_iff_domainIndep (Q : GQ11) : ModalRigid Q ↔ IsHenkinDomainIndep Q
+GQDefinability.s42_confluence_from_walsh191 {Q : GQ11} (h191 : Walsh191 Q) (A : FinHenkin) (X Y : Nat → Bool) :
+  A.s1 X → A.s1 Y → ModDia (fun B => Q B X Y) A → ModBox (fun B => ModDia (fun C => Q C X Y) B) A
+GQDefinability.bfo_absolute {A B : FinHenkin} (hAB : HenkinSub A B) {X Y : Nat → Bool} (hX : A.s1 X) (φ : BoundedFO)
+  (zs : List (Nat → Bool)) (xs : List Nat) : evalBFOIn A X Y zs xs φ ↔ evalBFOIn B X Y zs xs φ
+GQDefinability.boundedSigma11_implies_upward {Q : GQ11} (h : IsBoundedSigma11Def Q) : IsHenkinUpward Q
+GQDefinability.boundedPi11_implies_downward {Q : GQ11} (h : IsBoundedPi11Def Q) : IsHenkinDownward Q
+GQDefinability.boundedDelta11_implies_modalRigid {Q : GQ11} (h : IsBoundedDelta11Def Q) : ModalRigid Q
+GQDefinability.qSplit_conservative : IsHenkinConservative Q_split
+GQDefinability.qSplit_bounded_sigma11 : IsBoundedSigma11Def Q_split
+GQDefinability.qSplit_satisfies_walsh191 : Walsh191 Q_split
+GQDefinability.qSplit_not_downward : ¬IsHenkinDownward Q_split
+GQDefinability.qSplit_not_modalRigid : ¬ModalRigid Q_split
+GQDefinability.qSplit_not_bounded_pi11 : ¬IsBoundedPi11Def Q_split
+GQDefinability.qSplit_not_bounded_delta11 : ¬IsBoundedDelta11Def Q_split
+GQDefinability.qSplit_not_bounded_fo : ¬IsBoundedFODef Q_split
+GQDefinability.van_benthem_triangle_equiv {Q : StdGQ11} (hcons : StdConservative Q) (hdi : StdDomainIndep Q)
+  (hisom : StdISOM Q) (M : FinStd) (A B : Nat → Bool) (hA : fullS1 M.dom A) (hB : fullS1 M.dom B) :
+  Q M A B ↔ triangleOf Q (countAminusB M A B) (countAinterB M A B)
+GQDefinability.ef_invariance_FO11 {M1 M2 : FinStd} {A1 B1 A2 B2 : Nat → Bool} (φ : FO11) (k : Nat) :
+  φ.qr ≤ k →
+    ∀ (xs1 xs2 : List Nat),
+      FO11.closedAt xs1.length φ →
+        PartialIso M1 M2 A1 B1 A2 B2 xs1 xs2 →
+          (∀ (r : Bool × Bool),
+              min (regionCount M1 A1 B1 r) (k + xs1.length) = min (regionCount M2 A2 B2 r) (k + xs1.length)) →
+            (evalFO11 M1 A1 B1 xs1 φ ↔ evalFO11 M2 A2 B2 xs2 φ)
+GQDefinability.fo11_iff_eventually_constant {Q : StdGQ11} (hcons : StdConservative Q) (hdi : StdDomainIndep Q)
+  (hisom : StdISOM Q) : IsFO11SentenceDef Q ↔ ∃ k, ∀ (a b : Nat), triangleOf Q a b ↔ triangleOf Q (min a k) (min b k)
+GQDefinability.qMost_conservative : StdConservative Q_most
+GQDefinability.qMost_domainIndep : StdDomainIndep Q_most
+GQDefinability.qMost_isom : StdISOM Q_most
+GQDefinability.most_not_fo11_def : ¬IsFO11SentenceDef Q_most
+info: GQDefinability: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [2/12] Built GQDefinability.ModalS42 (673ms)
+✔ [4/12] Built GQDefinability.HenkinFrame (516ms)
+✔ [6/12] Built GQDefinability.ModalQuantifiers (352ms)
+✔ [8/12] Built GQDefinability.FiniteFOCollapse (934ms)
+✔ [10/12] Built GQDefinability (162ms)
+Build completed successfully (12 jobs).
+'GQDefinability.soundness_S4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQDefinability.soundness_S42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQDefinability.fmp_S42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQDefinability.henkin_pmorphism_to_S42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQDefinability.std_pmorphism_to_S42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQDefinability.exact_modal_logic_henkin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQDefinability.exact_modal_logic_std' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQDefinability.henkin_not_valid_mckinsey' depends on axioms: [propext, Quot.sound]
+'GQDefinability.henkin_not_valid_S5' depends on axioms: [propext, Quot.sound]
+'GQDefinability.wo_valid_S4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQDefinability.wo_not_valid_dot2' depends on axioms: [propext, Quot.sound]
+'GQDefinability.cbf_first_order' does not depend on any axioms
+'GQDefinability.cbf_second_order' does not depend on any axioms
+'GQDefinability.bf_first_order_fails' depends on axioms: [propext, Quot.sound]
+'GQDefinability.bf_second_order_fails' depends on axioms: [propext, Quot.sound]
+'GQDefinability.walsh191_iff_upward' does not depend on any axioms
+'GQDefinability.dual191_iff_downward' does not depend on any axioms
+'GQDefinability.modalRigid_iff_domainIndep' does not depend on any axioms
+'GQDefinability.s42_confluence_from_walsh191' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQDefinability.bfo_absolute' depends on axioms: [propext]
+'GQDefinability.boundedSigma11_implies_upward' depends on axioms: [propext]
+'GQDefinability.boundedPi11_implies_downward' depends on axioms: [propext]
+'GQDefinability.boundedDelta11_implies_modalRigid' depends on axioms: [propext]
+'GQDefinability.qSplit_conservative' depends on axioms: [propext]
+'GQDefinability.qSplit_bounded_sigma11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQDefinability.qSplit_satisfies_walsh191' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQDefinability.qSplit_not_downward' depends on axioms: [propext]
+'GQDefinability.qSplit_not_modalRigid' depends on axioms: [propext]
+'GQDefinability.qSplit_not_bounded_pi11' depends on axioms: [propext]
+'GQDefinability.qSplit_not_bounded_delta11' depends on axioms: [propext]
+'GQDefinability.qSplit_not_bounded_fo' depends on axioms: [propext]
+'GQDefinability.van_benthem_triangle_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQDefinability.ef_invariance_FO11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQDefinability.fo11_iff_eventually_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQDefinability.qMost_conservative' depends on axioms: [propext]
+'GQDefinability.qMost_domainIndep' depends on axioms: [propext, Quot.sound]
+'GQDefinability.qMost_isom' depends on axioms: [propext, Quot.sound]
+'GQDefinability.most_not_fo11_def' depends on axioms: [propext, Classical.choice, Quot.sound]

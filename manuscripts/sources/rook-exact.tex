@@ -1,0 +1,450 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\Rook}{\mathrm{Rook}}
+\newcommand{\Bishop}{\mathrm{Bishop}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\ind}[1]{\mathbf{1}[#1]}
+
+\emergencystretch=2em
+\title{\LARGE\bfseries Word representations of rook graphs\\and bishop graphs}
+\author{Jacob Budnitz}
+\date{December 13, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+A word represents a graph when two distinct letters alternate precisely for adjacent vertices. For a rook graph with $2\le m\le n$, the least common multiplicity is $m$ on a square and $m+1$ on a strict rectangle. The lower bound comes from counting row and column descents in a cyclic ordering forced by the word. A construction with rotated rows attains the square bound. The resulting bishop bounds are $\lfloor m/2\rfloor+1$ and $n$ for $4\le m\le n$.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+\section{The two board problems}
+
+Place a letter on each square of a board. How many times must each letter occur in a word if alternation is to encode exactly the moves of a rook? Adding a single column to a square board forces one extra copy of every letter. Further columns cost nothing in multiplicity.
+
+A simple undirected graph $G = (V, E)$ is \emph{word-representable} if there exists a finite word $w$ over the alphabet $V$ such that distinct vertices $u, v \in V$ are adjacent in $G$ if and only if they \emph{alternate} in $w$, meaning that the subword of $w$ restricted to $\{u, v\}$ contains no consecutive identical letters ($uu$ or $vv$). A word $w$ is \emph{$k$-uniform} ($k \ge 1$) if every vertex $v \in V$ appears exactly $k$ times in $w$. Every word-representable graph admits a $k$-uniform representation for some $k \ge 1$, and the \emph{representation number} $\R(G)$ is the minimum positive integer $k$ for which $G$ admits a $k$-uniform word-representation. See Kitaev and Lozin~\cite{KL15} for a comprehensive introduction.
+
+Kitaev and Pyatkin~\cite[Sections 2.3 and 3]{KP26} determined the cases of at most two rows and the $3\times3$ square. They asked for the remaining rook values and, separately, the bishop values. Theorem~\ref{thm:rook} answers the rook question. Theorem~\ref{thm:bishop} gives partial bounds for bishops.
+
+\begin{theorem}[Exact representation number of rook's graphs]\label{thm:rook}
+For all integers $1 \le m \le n$,
+\[
+  \R(\Rook_{m,n}) =
+  \begin{cases}
+    1 & \text{if } m = 1,\\
+    m & \text{if } 2 \le m = n,\\
+    m + 1 & \text{if } 2 \le m < n.
+  \end{cases}
+\]
+\end{theorem}
+
+\begin{theorem}[Linear bounds for bishop's graphs]\label{thm:bishop}
+For all integers $4 \le m \le n$,
+\[
+  \lfloor m/2 \rfloor + 1 \le \R(\Bishop_{m,n}) \le n.
+\]
+In particular, $\R(\Bishop_{m,n}) \ge 4$ for all $6 \le m \le n$, and for the standard $8 \times 8$ chessboard, $\R(\Rook_{8,8}) = 8$ and $5 \le \R(\Bishop_{8,8}) \le 8$.
+\end{theorem}
+
+Broere and Zantema~\cite[Theorem 10]{BZ} already give the rectangular upper bound. Our earlier three-row note~\cite{three} excluded multiplicity three on $3\times4$ by a finite proof. The argument here replaces that search with a lower bound for every dimension. The proposed new contributions are this bound and the matching construction on squares. The bishop inequalities follow by substituting the formula into Proposition 9 of~\cite{KP26}. Priority for the general rook result remains open.
+
+\section{Preliminaries and Periodic Occurrence Positions}
+
+We identify the vertex set of $\Rook_{m,n}$ and $\Bishop_{m,n}$ with $\{0, \dots, m-1\} \times \{0, \dots, n-1\}$. In $\Rook_{m,n}$, distinct pairs $(r_1, c_1)$ and $(r_2, c_2)$ are adjacent if and only if $r_1 = r_2$ or $c_1 = c_2$. In $\Bishop_{m,n}$, distinct pairs $(r_1, c_1)$ and $(r_2, c_2)$ are adjacent if and only if $r_1 + c_1 = r_2 + c_2$ or $r_1 - c_1 = r_2 - c_2$.
+
+Let $w$ be a $k$-uniform word over a finite vertex set $V$ ($k \ge 1$) of length $L = |w| = k|V| > 0$. For each $v \in V$ and $0 \le t < k$, let $\mathrm{occ}(v, t) \in \{0, 1, \dots, L-1\}$ denote the $0$-indexed position of the $(t+1)$-th occurrence of $v$ in $w$. Extend $\mathrm{occ}(v, \cdot)$ to $E_v : \Z \to \Z$ via Euclidean division: writing $t = qk + r$ with $q = \lfloor t/k \rfloor \in \Z$ and $r = t \bmod k \in \{0, \dots, k-1\}$, set
+\[
+  E_v(t) := \mathrm{occ}(v, r) + qL.
+\]
+Then $E_v$ satisfies:
+\begin{enumerate}
+  \item \emph{Periodicity:} $E_v(t + k) = E_v(t) + L$ for all $t \in \Z$.
+  \item \emph{Strict monotonicity:} $t_1 < t_2 \implies E_v(t_1) < E_v(t_2)$.
+  \item \emph{Disjointness:} $u \ne v \implies E_u(t_1) \ne E_v(t_2)$ for all $t_1, t_2 \in \Z$.
+\end{enumerate}
+
+The bridge between alternation in $w$ and the periodic extension $E$ is the following interlacing criterion.
+
+\begin{lemma}[Interlacing]\label{lem:sandwich}
+Let $w$ be a $k$-uniform word ($k \ge 1$) over $V$, and let $u \ne v \in V$.
+\begin{enumerate}
+  \item If $u$ and $v$ alternate in $w$ with $\mathrm{occ}(u, 0) < \mathrm{occ}(v, 0)$, then $E_u(t) < E_v(t) < E_u(t+1)$ for all $t \in \Z$.
+  \item Conversely, if there exists \emph{any} integer $d \in \Z$ such that
+  \[
+    E_u(t) < E_v(t + d) < E_u(t + 1) \qquad \text{for all } t \in \Z,
+  \]
+  then $d \in \{0, 1\}$ and $u, v$ alternate in $w$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) follows immediately from the definition of $E$ and the bound $\mathrm{occ}(v, k-1) < L \le \mathrm{occ}(u, 0) + L$.
+
+For Part~(2), suppose $E_u(t) < E_v(t+d) < E_u(t+1)$ for all $t \in \Z$.
+If $d \le -1$, then at $t = 0$ we obtain
+\[
+  0 \le \mathrm{occ}(u, 0) = E_u(0) < E_v(d) \le E_v(-1) = \mathrm{occ}(v, k-1) - L < 0,
+\]
+a contradiction.
+If $d \ge 2$, then at $t = k - 2$ we have $t + 1 = k - 1$ and $t + d \ge k$, so
+\[
+  L \le \mathrm{occ}(v, 0) + L = E_v(k) \le E_v(t+d) < E_u(k-1) = \mathrm{occ}(u, k-1) < L,
+\]
+again a contradiction. Thus $d \in \{0, 1\}$. If $d = 0$, restricting to $t \in \{0, \dots, k-1\}$ gives $\mathrm{occ}(u, 0) < \mathrm{occ}(v, 0) < \dots < \mathrm{occ}(u, k-1) < \mathrm{occ}(v, k-1)$. if $d = 1$, replacing $t$ by $t - 1$ gives $\mathrm{occ}(v, 0) < \mathrm{occ}(u, 0) < \dots < \mathrm{occ}(v, k-1) < \mathrm{occ}(u, k-1)$. In either case $u$ and $v$ alternate in $w$.
+\end{proof}
+
+\section{Upper Bounds for Rook's Graphs}
+
+When $m = 1$, $\Rook_{1,n} \cong K_n$ is represented by the $1$-uniform word $(0,0)(0,1)\cdots(0,n-1)$, so $\R(\Rook_{1,n}) = 1$.
+
+\subsection*{Rectangular boards}
+The graph is $K_n\square K_m$. Apply~\cite[Theorem 10]{BZ} to the word consisting of two copies of the same permutation of the $n$ columns. Relabel layer $j$ as row $m-j$. The factor $f_j$ gives exactly the following block $B_{m-j}$, first listing that row and then sweeping each column. Products denote concatenation in increasing index order.
+
+For $m \ge 1$ and $n \ge 1$, define for each $r \in \{0, \dots, m-1\}$ the block
+\[
+  B_r := \Bigl(\prod_{j=0}^{n-1} (r, j)\Bigr) \cdot \prod_{j=0}^{n-1} \Bigl(\prod_{t=0}^{m-1} ((r + 1 + t) \bmod m,\; j)\Bigr),
+\]
+and set $W_{\mathrm{rect}}(m, n) := B_0 B_1 \cdots B_{m-1}$.
+
+\begin{proposition}\label{prop:rect-upper}
+For all integers $m \ge 1$ and $n \ge 1$, the word $W_{\mathrm{rect}}(m, n)$ is an $(m+1)$-uniform representation of $\Rook_{m,n}$. Consequently, $\R(\Rook_{m,n}) \le m + 1$.
+\end{proposition}
+
+\begin{proof}
+In each block $B_r$, the column sweep contains every vertex $(r', j)$ exactly once, while the row prefix contains $(r', j)$ once if $r' = r$ and zero times otherwise. Summing over $r = 0, \dots, m-1$, every vertex appears $m + 1$ times.
+
+Let $a = (r_a, c_a)$ and $b = (r_b, c_b)$ be distinct vertices.
+\begin{itemize}
+  \item \emph{Same row ($r_a = r_b$, $c_a < c_b$):} In block $B_{r_a}$, the row prefix contributes $a b$ and the column sweep contributes $a b$. In every other block $B_r$ ($r \ne r_a$), the row prefix contributes nothing and the column sweep contributes $a b$. Thus $W_{\mathrm{rect}}|_{\{a,b\}} = (ab)^{m+1}$, so $a$ and $b$ alternate.
+  \item \emph{Same column ($c_a = c_b$, $r_a < r_b$):} In block $B_r$, the column sweep of column $c_a$ lists rows cyclically starting at $(r+1) \bmod m$. Hence $a$ precedes $b$ in the column sweep of $B_r$ if and only if $r < r_a$ or $r \ge r_b$, and $b$ precedes $a$ if and only if $r_a \le r < r_b$. Meanwhile, the row prefix contributes $a$ in $B_{r_a}$, $b$ in $B_{r_b}$, and nothing elsewhere. Therefore the contribution of $B_r$ to $W_{\mathrm{rect}}|_{\{a,b\}}$ is:
+  \[
+    \begin{cases}
+      ab & \text{if } r < r_a \text{ or } r > r_b,\\
+      aba & \text{if } r = r_a,\\
+      ba & \text{if } r_a < r < r_b,\\
+      bab & \text{if } r = r_b.
+    \end{cases}
+  \]
+  Concatenating over $r = 0, \dots, m-1$ produces $(ab)^{m+1}$, so $a$ and $b$ alternate.
+  \item For different rows and columns, take $c_a<c_b$. The block $B_{r_a}$ restricts to $aab$, so alternation fails. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection*{Square boards}
+For $m \ge 2$ and each $j \in \{0, \dots, m-1\}$, define the rotated column word and the $m - 1$ rotated row words
+\begin{align*}
+  C'_j &:= \prod_{t=0}^{m-1} ((m - j + t) \bmod m,\; j), \\
+  R'_{j, d} &:= \prod_{s=0}^{m-1} ((m - j + d) \bmod m,\; (j + 1 + s) \bmod m) \qquad (0 \le d \le m - 2),
+\end{align*}
+and define the $j$-th block $Q_j := C'_j \cdot \prod_{d=0}^{m-2} R'_{j, d}$ and the full word
+\[
+  W_{\mathrm{sq}}(m) := Q_0 Q_1 \cdots Q_{m-1}.
+\]
+
+\begin{proposition}\label{prop:sq-upper}
+For every integer $m \ge 2$, the word $W_{\mathrm{sq}}(m)$ is an $m$-uniform representation of $\Rook_{m,m}$. Consequently, $\R(\Rook_{m,m}) \le m$.
+\end{proposition}
+
+\begin{proof}
+In block $Q_j$, each vertex $(r, c)$ occurs once in $C'_j$ if $c = j$ (and $0$ times if $c \ne j$), and once in $\prod_{d=0}^{m-2} R'_{j,d}$ unless $(r + j) \bmod m = m - 1$ (the single omitted row $d = m - 1$). Over $j = 0, \dots, m-1$, every vertex occurs once in the column prefix and $m - 1$ times in the row sweeps, for a total of $m$ occurrences.
+
+
+Here is a prefix argument that handles all pairs. For letters $a,b$ let $D$ be the number of copies of $a$ minus the number of copies of $b$ read so far. They alternate precisely when $D$ stays in $\{0,1\}$ or stays in $\{-1,0\}$, since each of these letters changes $D$ by one.
+
+Split $D=X+Y$ into contributions from column prefixes and row sweeps respectively. For distinct columns label the pair so that $c_a<c_b$. Immediately after the column prefix of block $j$, and throughout its row sweep,
+\[
+ X=\ind{c_a\le j<c_b}.
+\]
+For equal columns $X$ returns to zero after every column prefix.
+
+First suppose that the rows are distinct. Put $s_u=m-1-r_u$ for $u=a,b$. The row of $u$ is omitted exactly in block $s_u$. Immediately before the sweep in block $j$ we have
+\[
+ Y=\ind{s_b<j}-\ind{s_a<j}.
+\]
+If $r_a<r_b$, then $s_b<s_a$. For $j<s_b$ or $j>s_a$ the sweep reads $ab$ on this pair. At $s_b$ it reads $a$ alone, between $s_b$ and $s_a$ it reads $ba$, and at $s_a$ it reads $b$ alone. This follows by sorting the rows by $(r+j)\bmod m$ and skipping the last. Thus every sweep, including its initial cut, visits both $0$ and $1$ for $Y$ and no other value. Swapping the rows gives the two values $0,-1$ when $r_a>r_b$.
+
+For different columns, $X$ takes both values $0,1$ on whole sweeps. Consequently $D$ reaches either $2$ or both signs, excluding alternation. For equal columns choose $r_a<r_b$. The one column prefix containing both letters reads $ba$ precisely when $s_b<j\le s_a$, that is, when $Y=1$. Otherwise it reads $ab$ with $Y=0$. Hence $D$ stays in $\{0,1\}$ throughout.
+
+Finally, for equal rows and $c_a<c_b$, each sweep either omits both letters or reads $ba$ when $X=1$ and $ab$ when $X=0$. Again $D$ stays in $\{0,1\}$.
+\end{proof}
+
+\section{Lower Bounds for Rook's Graphs}
+
+We now prove the matching lower bounds $\R(\Rook_{m,m}) \ge m$ and $\R(\Rook_{m,n}) \ge m + 1$ for all $2 \le m < n$.
+
+\begin{theorem}\label{thm:rook-lower}
+Let $2 \le m \le n$, and suppose $\Rook_{m,n}$ admits a $k$-uniform word-representation $w$. Then:
+\begin{enumerate}
+  \item $k \ge m$.
+  \item if $m < n$, then $k \ge m + 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $m, n \ge 2$, the vertices $(0,0)$ and $(1,1)$ are non-adjacent, which forces $k \ge 2$ (for $k = 1$, every pair of distinct vertices alternates). Let $L = |w| > 0$.
+
+
+\noindent\textbf{Step 1: Ordering the first row and column.}
+Let $(r^*, c^*)$ be the first letter of $w$, so $\mathrm{occ}((r^*, c^*), 0) = 0 < \mathrm{occ}((r, c), 0)$ for all $(r, c) \ne (r^*, c^*)$. Permute the columns by the unique bijection $\sigma$ sorting row $r^*$ in strictly increasing order of $\mathrm{occ}((r^*, \cdot), 0)$, and permute the rows by the unique bijection $\rho$ sorting column $c^*$ in strictly increasing order of $\mathrm{occ}((\cdot, c^*), 0)$. Because $(r^*, c^*)$ attains the global minimum $0$, we have $\sigma(0) = c^*$ and $\rho(0) = r^*$. Relabeling $w$ by $(\rho^{-1}, \sigma^{-1})$ is an automorphism of $\Rook_{m,n}$ yielding a $k$-uniform representation (still denoted $w$) in which:
+\begin{align*}
+  \mathrm{occ}((0, c_1), 0) &< \mathrm{occ}((0, c_2), 0) \qquad \text{for all } 0 \le c_1 < c_2 < n,\\
+  \mathrm{occ}((r_1, 0), 0) &< \mathrm{occ}((r_2, 0), 0) \qquad \text{for all } 0 \le r_1 < r_2 < m.
+\end{align*}
+
+
+\noindent\textbf{Step 2: Periodic array $\Theta : \Z^3 \to \Z$.}
+For each $0 \le r < m$ and $0 \le c < n$, define $\delta(r, c) \in \{0, 1\}$ by
+\[
+  \delta(r, c) :=
+  \begin{cases}
+    0 & \text{if } r = 0 \text{ or } \mathrm{occ}((0, c), 0) < \mathrm{occ}((r, c), 0),\\
+    1 & \text{otherwise},
+  \end{cases}
+\]
+and set $\Theta_0(r, c, t) := E_{(r, c)}(t + \delta(r, c))$. Note that $\delta(0, c) = 0$ for all $c$ and $\delta(r, 0) = 0$ for all $r$ (by Step~1). Moreover, for every $r \ge 1$, $c$, and $t \in \Z$, Lemma~\ref{lem:sandwich}(1) applied to the adjacent pair $(0, c), (r, c)$ gives
+\begin{equation}\label{eq:col0}
+  \Theta_0(0, c, t) < \Theta_0(r, c, t) < \Theta_0(0, c, t + 1).
+\end{equation}
+
+We claim that $\Theta_0$ is strictly monotone in both coordinates with unit-period wrap:
+\begin{itemize}
+  \item \emph{Horizontal monotonicity:} For all $0 \le r < m$, $0 \le c_1 < c_2 < n$, and $t \in \Z$,
+  \begin{equation}\label{eq:horiz}
+    \Theta_0(r, c_1, t) < \Theta_0(r, c_2, t) < \Theta_0(r, c_1, t + 1).
+  \end{equation}
+  For $r = 0$, this is immediate from Step~1 and Lemma~\ref{lem:sandwich}(1). For $r \ge 1$, since $(r, c_1)$ and $(r, c_2)$ are adjacent and $\delta(r, c_1), \delta(r, c_2) \in \{0, 1\}$, alternation orders the two periodic occurrence lists in the same way at every fixed index offset. Thus the sign of $\Theta_0(r, c_1, t) - \Theta_0(r, c_2, t)$ is independent of $t$. If $\Theta_0(r, c_2, t) < \Theta_0(r, c_1, t)$ for all $t$, then combining with~\eqref{eq:col0} and row~$0$ yields
+  \[
+    \Theta_0(0, c_1, t) < \Theta_0(0, c_2, t) < \Theta_0(r, c_2, t) < \Theta_0(r, c_1, t) < \Theta_0(0, c_1, t + 1)
+  \]
+  for all $t \in \Z$, so $E_{(0, c_1)}(t) < E_{(r, c_2)}(t + \delta(r, c_2)) < E_{(0, c_1)}(t + 1)$ for all $t$. By Lemma~\ref{lem:sandwich}(2), $(0, c_1)$ and $(r, c_2)$ would alternate, contradicting non-adjacency. Similarly, if $\Theta_0(r, c_1, t + 1) < \Theta_0(r, c_2, t)$ for all $t$, then replacing $t$ by $t - 1$ gives
+  \[
+    \Theta_0(0, c_1, t) < \Theta_0(r, c_1, t) < \Theta_0(r, c_2, t - 1) < \Theta_0(0, c_2, t) < \Theta_0(0, c_1, t + 1)
+  \]
+  for all $t \in \Z$, again contradicting Lemma~\ref{lem:sandwich}(2) for the non-adjacent pair $(0, c_1)$ and $(r, c_2)$. The comparison with the next occurrence also has constant sign by interlacing, so the two exclusions suffice.
+
+  \item \emph{Vertical monotonicity:} For all $0 \le r_1 < r_2 < m$, $0 \le c < n$, and $t \in \Z$,
+  \begin{equation}\label{eq:vert}
+    \Theta_0(r_1, c, t) < \Theta_0(r_2, c, t) < \Theta_0(r_1, c, t + 1).
+  \end{equation}
+  For $r_1 = 0$ this is~\eqref{eq:col0}, and for $c = 0$ it follows from Step~1. For $0 < r_1 < r_2$ and $c > 0$, the second inequality $\Theta_0(r_2, c, t) < \Theta_0(0, c, t+1) < \Theta_0(r_1, c, t+1)$ is immediate from~\eqref{eq:col0}. If $\Theta_0(r_2, c, t) < \Theta_0(r_1, c, t)$ for all $t$, then combining with~\eqref{eq:horiz} and column~$0$ gives
+  \[
+    \Theta_0(r_1, 0, t) < \Theta_0(r_2, 0, t) < \Theta_0(r_2, c, t) < \Theta_0(r_1, c, t) < \Theta_0(r_1, 0, t + 1)
+  \]
+  for all $t \in \Z$, contradicting Lemma~\ref{lem:sandwich}(2) for the non-adjacent pair $(r_1, 0)$ and $(r_2, c)$.
+\end{itemize}
+
+Now extend $\Theta_0$ to all $(r, c, t) \in \Z^3$ by Euclidean division:
+\[
+  \Theta(r, c, t) := \Theta_0(r \bmod m,\; c \bmod n,\; t + \lfloor r/m \rfloor + \lfloor c/n \rfloor).
+\]
+By~\eqref{eq:col0}, \eqref{eq:horiz}, and~\eqref{eq:vert}, $\Theta$ is strictly increasing in each of its three arguments $r, c, t \in \Z$ and satisfies the three shift laws
+\[
+  \Theta(r + m, c, t) = \Theta(r, c, t + 1), \quad
+  \Theta(r, c + n, t) = \Theta(r, c, t + 1), \quad
+  \Theta(r, c, t + k) = \Theta(r, c, t) + L.
+\]
+
+
+\noindent\textbf{Step 3: Pinch states on the fundamental domain.}
+For every $s, r, c \in \Z$, strict monotonicity and periodicity of $t \mapsto \Theta(r, c, t)$ yield a unique integer $T_s(r, c) \in \Z$ such that
+\[
+  \Theta(r, c, T_s(r, c)) \le s < \Theta(r, c, T_s(r, c) + 1).
+\]
+The function $T$ is non-decreasing in $s$, non-increasing in $r$ and $c$, and satisfies $T_{s+L}(r, c) = T_s(r, c) + k$, $T_s(r + m, c) = T_s(r, c) - 1$, and $T_s(r, c + n) = T_s(r, c) - 1$.
+
+Fix any $(r_0, c_0) \in \{0, \dots, m-1\} \times \{0, \dots, n-1\}$. Because $m, n \ge 2$, the vertices $(r_0, c_0)$ and $((r_0 + 1) \bmod m, (c_0 + 1) \bmod n)$ are non-adjacent in $\Rook_{m,n}$. On the other hand, $\Theta(r_0, c_0, t) < \Theta(r_0 + 1, c_0 + 1, t)$ for all $t \in \Z$. By Lemma~\ref{lem:sandwich}(2) and disjointness of $E$, we cannot have $\Theta(r_0 + 1, c_0 + 1, t) \le \Theta(r_0, c_0, t + 1)$ for all $t \in \Z$. Hence there exists $t_0 \in \Z$ with
+\[
+  \Theta(r_0, c_0, t_0 + 1) < \Theta(r_0 + 1, c_0 + 1, t_0).
+\]
+Set $s_0 := \Theta(r_0, c_0, t_0 + 1)$ and $v_0 := t_0 + 1$. Then $T_{s_0}(r_0, c_0) = v_0$, and $T_{s_0}(r_0 + 1, c_0 + 1) \le v_0 - 2$ while $T_{s_0}(r_0 + 1, c_0 + 1) \ge T_{s_0}(r_0 + m, c_0 + n) = v_0 - 2$, so $T_{s_0}(r_0 + 1, c_0 + 1) = v_0 - 2$. For every $(r', c') \in [r_0, r_0 + m - 1] \times [c_0, c_0 + n - 1]$:
+\begin{itemize}
+  \item if $r' > r_0$ and $c' > c_0$, then $v_0 - 2 = T_{s_0}(r_0 + m, c_0 + n) \le T_{s_0}(r', c') \le T_{s_0}(r_0 + 1, c_0 + 1) = v_0 - 2$.
+  \item if $r' > r_0$ and $c' = c_0$, then $\Theta(r', c_0, v_0) > \Theta(r_0, c_0, v_0) = s_0$ forces $T_{s_0}(r', c_0) \le v_0 - 1$, while $T_{s_0}(r', c_0) \ge T_{s_0}(r_0 + m, c_0) = v_0 - 1$.
+  \item symmetrically, if $r' = r_0$ and $c' > c_0$, then $T_{s_0}(r_0, c') = v_0 - 1$.
+\end{itemize}
+Translating back to the fundamental domain $[0, m-1] \times [0, n-1]$ via $T_{s_0}(r, c) = T_{s_0}(r + m, c) + 1$ (for $r < r_0$) and $T_{s_0}(r, c) = T_{s_0}(r, c + n) + 1$ (for $c < c_0$) collapses all four regions into the single closed formula
+\[
+  T_{s_0}(r, c) = v_0 - \ind{r_0 < r} - \ind{c_0 < c} \qquad \forall\, 0 \le r < m,\; 0 \le c < n.
+\]
+Finally, reducing $s_0$ modulo $L$ to $s = s_0 \bmod L \in [0, L)$ and setting $v := v_0 - \lfloor s_0 / L \rfloor k$ preserves the exact same formula:
+\begin{equation}\label{eq:pinch}
+  T_s(r, c) = v - \ind{r_0 < r} - \ind{c_0 < c} \qquad \forall\, 0 \le r < m,\; 0 \le c < n.
+\end{equation}
+
+
+
+\begin{figure}[ht]
+\centering
+$\begin{array}{cc|cc}
+v&v&v-1&v-1\\
+v&\boxed{v}&v-1&v-1\\ \hline
+v-1&v-1&v-2&v-2
+\end{array}$
+\caption{A cut at $(1,1)$ on a $3\times4$ board. The boxed entry marks the last row and column of the upper left rectangle. Crossing either line reduces the occurrence index by one.}
+\end{figure}
+
+\noindent\textbf{Step 4: Counting cyclic descents.}
+For each $(r_0, c_0) \in \{0, \dots, m-1\} \times \{0, \dots, n-1\}$, choose a pinch moment $s(r_0, c_0) \in [0, L)$ and integer $v(r_0, c_0)$ satisfying~\eqref{eq:pinch}. The $mn$ values $s(r_0, c_0)$ are pairwise distinct: if $s(r_1, c_1) = s(r_2, c_2)$, evaluating~\eqref{eq:pinch} at $(0, 0)$ gives $v_1 = v_2$, and evaluating at $(\max(r_1, r_2), 0)$ and $(0, \max(c_1, c_2))$ forces $r_1 = r_2$ and $c_1 = c_2$.
+
+Sort the $mn$ pairs in strictly increasing order of $s$:
+\[
+  0 \le s_0 < s_1 < \dots < s_{mn-1} < s_0 + L,
+\]
+with associated pairs $(r_i, c_i)$ and values $v_i$ ($0 \le i < mn$), and set $(r_{mn}, c_{mn}, v_{mn}) := (r_0, c_0, v_0 + k)$ and $s_{mn} := s_0 + L$. For each $0 \le i < mn$, monotonicity $T_{s_i}(r_i, c_i) \le T_{s_{i+1}}(r_i, c_i)$ evaluated at $(r, c) = (r_i, c_i)$ directly gives
+\[
+  v_i \le v_{i+1} - \ind{r_{i+1} < r_i} - \ind{c_{i+1} < c_i},
+\]
+and summing over $i = 0, \dots, mn - 1$ telescopes to
+\begin{equation}\label{eq:cost}
+  k = v_{mn} - v_0 = \sum_{i=0}^{mn-1} (v_{i+1} - v_i) \ge D_r + D_c,
+\end{equation}
+where $D_r := \sum_{i=0}^{mn-1} \ind{r_{i+1} < r_i}$ and $D_c := \sum_{i=0}^{mn-1} \ind{c_{i+1} < c_i}$.
+
+On the other hand, since $(r_i, c_i) \ne (r_{i+1}, c_{i+1})$ for every $0 \le i < mn$ (as $mn \ge 4 > 1$) and $0 \le r_i, r_{i+1} < m$, $0 \le c_i, c_{i+1} < n$, the sum of the two least nonnegative modular increments is positive, giving
+\[
+  (r_{i+1} - r_i) + (c_{i+1} - c_i) + m \cdot \ind{r_{i+1} < r_i} + n \cdot \ind{c_{i+1} < c_i} \ge 1.
+\]
+Summing over $i = 0, \dots, mn - 1$, both coordinate differences telescope to $0$, yielding
+\begin{equation}\label{eq:pot}
+  m D_r + n D_c \ge mn.
+\end{equation}
+Furthermore, $D_r \ge 1$: because $m \ge 2$, the sequence $r_0, \dots, r_{mn-1}$ attains both $0$ and $1$, so it cannot be cyclically non-decreasing.
+
+Combining~\eqref{eq:cost}, \eqref{eq:pot}, and $D_r \ge 1$:
+\begin{itemize}
+  \item If $m = n$, then $m(D_r + D_c) \ge m^2$, so $k \ge D_r + D_c \ge m$.
+  \item If $m < n$, suppose for contradiction that $D_r + D_c \le m$. Then
+  \[
+    m D_r + n D_c = n(D_r + D_c) - (n - m) D_r \le nm - (n - m) < mn,
+  \]
+  contradicting~\eqref{eq:pot}. Hence $k \ge D_r + D_c \ge m + 1$. \qedhere
+\end{itemize}
+\end{proof}
+
+Combining Propositions~\ref{prop:rect-upper} and~\ref{prop:sq-upper} with Theorem~\ref{thm:rook-lower} (and the trivial $m = 1$ case) completes the proof of Theorem~\ref{thm:rook}.
+
+\section{Bounds for Bishop's Graphs}
+
+We now deduce Theorem~\ref{thm:bishop} directly from Theorem~\ref{thm:rook}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:bishop}]
+Let $4 \le m \le n$.
+
+
+\noindent\emph{Lower bound ($\R(\Bishop_{m,n}) \ge \lfloor m/2 \rfloor + 1$).}
+For any positive integers $p, q$ with $p + q \le m + 1$ (hence $p + q \le n + 1$), the map
+\begin{align*}
+  f : \{0, \dots, p-1\} \times \{0, \dots, q-1\} &\longrightarrow \{0, \dots, m-1\} \times \{0, \dots, n-1\}, \\
+  f(i, j) &:= (i + j,\; p - 1 - i + j),
+\end{align*}
+is an induced embedding of $\Rook_{p,q}$ into $\Bishop_{m,n}$: indeed, $r + c = p - 1 + 2j$ depends only on $j$, while $r - c = 2i - (p - 1)$ depends only on $i$. Since word-representability is hereditary under induced subgraphs, $\R(\Bishop_{m,n}) \ge \R(\Rook_{p,q})$.
+\begin{itemize}
+  \item If $m = 2t$ is even ($t = \lfloor m/2 \rfloor \ge 2$), take $p = t$ and $q = t + 1$. Then $p + q = 2t + 1 = m + 1$, and Theorem~\ref{thm:rook} gives $\R(\Rook_{t, t+1}) = t + 1 = \lfloor m/2 \rfloor + 1$.
+  \item If $m = 2t + 1$ is odd ($t = \lfloor m/2 \rfloor \ge 2$), take $p = q = t + 1$. Then $p + q = 2t + 2 = m + 1$, and Theorem~\ref{thm:rook} gives $\R(\Rook_{t+1, t+1}) = t + 1 = \lfloor m/2 \rfloor + 1$.
+\end{itemize}
+
+
+\noindent\emph{Upper bound ($\R(\Bishop_{m,n}) \le n$).}
+Partition the squares of $\Bishop_{m,n}$ into white squares ($r + c$ even) and black squares ($r + c$ odd). no edge connects a white square to a black square. For each parity $b \in \{0, 1\}$, the map
+\[
+  (r, c) \longmapsto \Bigl(\Bigl\lfloor \frac{r + c}{2} \Bigr\rfloor,\; \Bigl\lfloor \frac{r + n - 1 - c}{2} \Bigr\rfloor\Bigr) \in \{0, \dots, n-1\}^2
+\]
+is an induced embedding of the parity-$b$ component of $\Bishop_{m,n}$ into $\Rook_{n,n}$. Indeed, both numerators have fixed parity on each component, so taking floors preserves and reflects equality of each diagonal index. Both indices together recover the square. Restricting the $n$-uniform word $W_{\mathrm{sq}}(n)$ from Proposition~\ref{prop:sq-upper} to the image of each component yields $n$-uniform representations $w_0, w_1$ of the white and black components, respectively. Since $n \ge 2$, the concatenation $w_0 w_1$ is an $n$-uniform representation of $\Bishop_{m,n}$ (any white vertex $u$ and black vertex $v$ restrict to $u^n v^n$, which does not alternate for $n \ge 2$). Thus $\R(\Bishop_{m,n}) \le n$.
+\end{proof}
+
+
+\section{Verification}
+The accompanying Lean 4.36.0 project uses only the standard distribution. In the namespace \texttt{ChessboardRepNum}, the declaration \texttt{rook\_rep\_num\_exact} proves Theorem~\ref{thm:rook} with the minimum taken over positive multiplicities. The declarations \texttt{bishop\_lower\_bound} and \texttt{bishop\_upper\_bound} prove Theorem~\ref{thm:bishop}. The square construction is checked by a case analysis in Lean. The shorter prefix argument above is an independent exposition. The archive includes the theorem types, axiom reports and finite checks of the words.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz authored the manuscript and directed its review and publication. Gemini assisted with proof discovery, combinatorial checks, Lean formalization and drafting. OpenAI Codex reviewed the literature, checked the attribution of the rectangular word, replaced the square alternation argument, replayed the Lean proofs and revised the exposition.
+
+\begin{thebibliography}{9}
+\bibitem{BZ} B. Broere and H. Zantema, \emph{The $k$-cube is $k$-representable}, \href{https://arxiv.org/abs/1808.01800}{arXiv:1808.01800} (2018).
+\bibitem{three} J. Budnitz, \href{https://jacobbudnitz.com/mathematics/rook-representation/}{\emph{Representation numbers of rook graphs with three rows}}, December 13, 2026.
+\bibitem{KL15}
+S.~Kitaev and V.~Lozin,
+\emph{Words and Graphs},
+Monographs in Theoretical Computer Science, Springer, Cham, 2015.
+
+\bibitem{KP26}
+S.~Kitaev and A.~Pyatkin,
+\emph{On the representation number of chessboard graphs},
+Acta Informatica \textbf{63} (2026), no.~4, Art.~33,
+\href{https://doi.org/10.1007/s00236-026-00547-w}{\texttt{doi:10.1007/s00236-026-00547-w}},
+\href{https://arxiv.org/abs/2609.22311}{\texttt{arXiv:2609.22311}}.
+
+\end{thebibliography}
+\end{document}

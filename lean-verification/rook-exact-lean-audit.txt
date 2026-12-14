@@ -1,0 +1,53 @@
+572dd1f5f4c07e387efa8f4ee7037c8804db1a13d35d3e7375247ac55c8765b1  manuscripts/rook-exact.pdf
+e8fcad1eae390a6825412198d63e4e0ccdc4271f7e26311a51021c8ee85c6d52  manuscripts/sources/rook-exact-verification.zip
+58e65aced426c353d08f94aecdad512b89ebbd7794a676d1b57d2d652279cf60  manuscripts/sources/rook-exact.tex
+
+# Word representations of rook graphs and bishop graphs
+
+Jacob Budnitz, December 13, 2026
+
+Use Lean 4.36.0 via elan and the included toolchain. No external Lean packages.
+
+    lake build
+    lake env lean Audit.lean
+    python3 check.py
+    tectonic rook.tex
+
+Compare the second command with audit.txt. Python is optional for the finite cross-check. Tectonic rebuilds the paper.
+
+Theorem 1 is ChessboardRepNum.rook_rep_num_exact in Main.lean. HasRepNum asserts a positive uniform multiplicity, a representing word at that multiplicity and minimality among all positive multiplicities. WordRep.lean filters to each pair and requires precisely the two alternating patterns for adjacent pairs, excluding both for nonedges. RookUpper.lean and RookSquareUpper.lean supply the words. RookLower.lean proves both universal lower bounds via occurrence indices and cyclic descents. The shorter prefix proof in the paper explains the square construction independently of the Lean case analysis.
+
+Theorem 2 uses bishop_lower_bound and bishop_upper_bound. The 8 by 8 consequences and the threshold at six are also checked. No exact general bishop formula is claimed. Audit.lean prints nine declaration types and dependencies. Only propext, Classical.choice and Quot.sound occur.
+
+Kitaev and Pyatkin, Section 3, ask the rook question. Broere and Zantema, Theorem 10, give exactly the rectangular word after relabeling. The separate earlier three-row result is subsumed. The square construction and general lower bound appear original, with first publication unconfirmed. The bishop bounds specialize Kitaev and Pyatkin, Proposition 9. See the manuscript for links and attribution.
+
+check.py compares both constructions to the rook adjacency relation for dimensions through nine, and compares the rectangular word directly to Theorem 10 on two identical permutations. These checks supplement the proofs.
+ChessboardRepNum.rook_rep_num_exact {m n : Nat} (hm : 1 ≤ m) (hmn : m ≤ n) :
+  ChessboardRepNum.HasRepNum (ChessboardRepNum.RookGraph m n) (ChessboardRepNum.rookRepNum m n)
+'ChessboardRepNum.rook_rep_num_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChessboardRepNum.rook_lower_bound_square {m k : Nat} (hm : 2 ≤ m)
+  (hrep : ChessboardRepNum.IsKRepresentable (ChessboardRepNum.RookGraph m m) k) : m ≤ k
+'ChessboardRepNum.rook_lower_bound_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChessboardRepNum.rook_lower_bound_rect {m n k : Nat} (hm : 2 ≤ m) (hmn : m < n)
+  (hrep : ChessboardRepNum.IsKRepresentable (ChessboardRepNum.RookGraph m n) k) : m + 1 ≤ k
+'ChessboardRepNum.rook_lower_bound_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChessboardRepNum.rook_rect_rep (m n : Nat) (hm : 0 < m) :
+  ChessboardRepNum.IsKRepresentable (ChessboardRepNum.RookGraph m n) (m + 1)
+'ChessboardRepNum.rook_rect_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChessboardRepNum.rook_square_rep (m : Nat) (hm : 2 ≤ m) :
+  ChessboardRepNum.IsKRepresentable (ChessboardRepNum.RookGraph m m) m
+'ChessboardRepNum.rook_square_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChessboardRepNum.bishop_lower_bound {m n k : Nat} (hm : 4 ≤ m) (hmn : m ≤ n)
+  (hrep : ChessboardRepNum.IsKRepresentable (ChessboardRepNum.BishopGraph m n) k) : m / 2 + 1 ≤ k
+'ChessboardRepNum.bishop_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChessboardRepNum.bishop_upper_bound {m n : Nat} (hm : 2 ≤ m) (hmn : m ≤ n) :
+  ChessboardRepNum.IsKRepresentable (ChessboardRepNum.BishopGraph m n) n
+'ChessboardRepNum.bishop_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChessboardRepNum.bishop_ge_four {m n k : Nat} (hm : 6 ≤ m) (hmn : m ≤ n)
+  (hrep : ChessboardRepNum.IsKRepresentable (ChessboardRepNum.BishopGraph m n) k) : 4 ≤ k
+'ChessboardRepNum.bishop_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChessboardRepNum.chessboard_8x8_summary :
+  ChessboardRepNum.HasRepNum (ChessboardRepNum.RookGraph 8 8) 8 ∧
+    ChessboardRepNum.IsKRepresentable (ChessboardRepNum.BishopGraph 8 8) 8 ∧
+      ∀ (k : Nat), ChessboardRepNum.IsKRepresentable (ChessboardRepNum.BishopGraph 8 8) k → 5 ≤ k
+'ChessboardRepNum.chessboard_8x8_summary' depends on axioms: [propext, Classical.choice, Quot.sound]

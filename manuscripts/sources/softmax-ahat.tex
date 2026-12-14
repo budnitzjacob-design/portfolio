@@ -1,0 +1,264 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Attention without position signals\\and the role of a start token}
+\author{Jacob Budnitz}
+\date{December 13, 2026}
+\newcommand{\AHAT}{\mathsf{AHAT}}
+\newcommand{\SMAT}{\mathsf{SMAT}}
+\newcommand{\CRASP}{\mathsf{C\text{-}RASP}}
+\newcommand{\NoPE}{\mathsf{NoPE}}
+\newcommand{\BOS}{\mathsf{BOS}}
+\newcommand{\ReLU}{\mathrm{ReLU}}
+\newcommand{\LStar}{L_\star}
+\newcommand{\LQuad}{L_{\mathrm{quad}}}
+\newcommand{\Dyck}{\mathrm{DYCK}\text{-}2}
+\begin{document}
+\emergencystretch=3em
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Can a classifier detect a single exceptional token in an arbitrarily long constant tail? We give a language recognized by one averaging hard-attention head that defeats both threshold conventions for fixed-depth, single-head kernel attention without position signals or boundary markers. The proof needs no uniform classification margin. A single start token suffices for uniform attention. We also give a quadratic promise problem for prefix counting and a separate communication bound for two types of brackets.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+
+\section{Why the threshold convention matters}
+Hahn \cite[Lemma 5]{H} bounds the influence of changing one input symbol on the final activation of a soft-attention network. Small changes alone can cross a decision threshold. Our construction uses constant words whose scores are independent of length. One forces a strict gap for acceptance under $>$, the other for rejection under $\ge$. A single exceptional letter must reverse each decision.
+
+We use exact arithmetic, fixed parameters and one head per kernel layer. No positional signal or extra token is available unless explicitly supplied. The proof allows discontinuous kernels bounded above and away from zero on bounded intervals. It does not give a general comparison of transformer architectures.
+
+\section{Attention models}
+Let $K$ be any Archimedean linearly ordered field (for example, $\mathbb{R}$ or $\mathbb{Q}$), equipped with the $\ell_\infty$ norm $\|v\|_\infty = \max_{r \in \mathrm{Fin}\,d} |v_r|$ on $K^d$ (zero in dimension zero) and $\ReLU(x) = \max(0, x)$.
+
+\begin{definition}[Positive Locally-Bounded Attention Kernel]
+An \emph{attention kernel} over $K$ is a function $\phi : K \to K$ such that $\phi(x) > 0$ for all $x \in K$, and for every $B \ge 0$ there exist $m, M \in K$ with $m > 0$ such that $m \le \phi(x) \le M$ whenever $-B \le x \le B$. For any score vector $s \in K^m$ ($m > 0$), the normalized weights are $w_j = \phi(s_j) / \sum_{k=0}^{m-1} \phi(s_k)$.
+\end{definition}
+
+Every fixed-temperature softmax $\phi(s) = \exp(s/\tau)$ ($\tau > 0$) on $\mathbb{R}$ is a positive locally bounded attention kernel, with $m = \exp(-B/\tau)$ and $M = \exp(B/\tau)$.
+
+\begin{definition}[Uniform Kernel-Attention Transformer]
+A \emph{parameter-uniform, fixed-depth, $\NoPE$ kernel-attention transformer} $T$ of dimension $d$ over alphabet $\Sigma$ consists of: an attention kernel $\phi$; a bounded token embedding $e : \Sigma \to K^d$ ($\|e(\sigma)\|_\infty \le B_0$); a finite list of $L$ layers, each having a mask mode $\mathrm{mask} \in \{\mathrm{unmasked}, \mathrm{causal}\}$, weight matrices $W_Q, W_K, W_V \in K^{d \times d}$, and a Lipschitz position-wise map $f : K^d \to K^d$; and a Lipschitz scalar readout $\rho : K^d \to K$. On a nonempty input $w \in \Sigma^n$, layer $\ell$ updates $h_i^{(\ell)} = f_\ell(h_i^{(\ell-1)} + \sum_j w_{i,j} W_V h_j^{(\ell-1)})$, where $j$ ranges over $\{0,\dots,n-1\}$ (unmasked) or $\{0,\dots,i\}$ (causal) with scores $s_{i,j} = \langle W_Q h_i^{(\ell-1)}, W_K h_j^{(\ell-1)} \rangle$. The output is $T(w) = \rho(h_{n-1}^{(L)})$. Given a threshold $\theta \in K$, $T$ accepts $w$ under \emph{strict} mode iff $T(w) > \theta$, and under \emph{non-strict} mode iff $T(w) \ge \theta$.
+\end{definition}
+
+An \emph{averaging hard-attention transformer} ($\AHAT$) has the same layer interface, except each head computes averaging hardmax weights $w_j = \mathbf{1}[s_j = \max_k s_k] / |\{k : s_k = \max_{k'} s_{k'}\}|$ and multi-head layers sum head outputs before the residual and FFN.
+
+
+Here $\NoPE$ means that the embedding depends only on the token. We use zero-based indices, write $|w|_x$ for the count of symbol $x$, and take matrix size bounds using the largest absolute entry. The hard-attention constructions below use an identity or rectified linear map, with $\ReLU(t)=\max(0,t)$ applied to affine expressions.
+
+\section{A language with two threshold tests}
+Let $\Sigma_3 = \{a, b, c\}$ and define the language
+\[
+\LStar \;=\; \{\, w \in \Sigma_3^+ \;:\; (w_{|w|-1} = b \land |w|_a = 0) \;\lor\; (w_{|w|-1} = c \land |w|_a \ge 1) \,\}.
+\]
+
+\begin{theorem}[1-Layer NoPE-AHAT Witness for $\LStar$]
+\label{thm:ahat-lstar}
+For both $\mathrm{unmasked}$ and $\mathrm{causal}$ masking, there exists a 1-layer, 1-head, $d=4$ $\NoPE$-$\AHAT$ over any Archimedean ordered field $K$ with $\ReLU$ FFN that outputs exact $1$ on every $w \in \LStar$ and exact $0$ on every $w \notin \LStar$.
+\end{theorem}
+
+\begin{proof}
+Embed $\sigma \in \Sigma_3$ one-hot into $K^4$ as $(\mathbf{1}_a, \mathbf{1}_b, \mathbf{1}_c, 0)$. Set $W_Q$ to sum coordinates $0,1,2$ into coordinate $0$ (producing query $1$ at every position), $W_K$ to project coordinate $0$ to coordinate $0$, and $W_V$ to copy coordinate $0$ into coordinate $3$. Then the attention score between any query and key $\tau$ is $\mathbf{1}[\tau = a]$. At the final position $n-1$, both causal and unmasked averaging hardmax attend to all $a$-positions if any exist (yielding $\mathrm{has}_a = 1$ in coordinate $3$) and attend uniformly to all positions otherwise (yielding $\mathrm{has}_a = 0$). The $\ReLU$ FFN computes $\ReLU(\mathbf{1}_b - \mathrm{has}_a) + \ReLU(\mathbf{1}_c + \mathrm{has}_a - 1)$ in coordinate $3$, which equals $1$ iff $w \in \LStar$ and $0$ otherwise.
+\end{proof}
+
+\begin{lemma}[Constant-String Invariance and Uniform Activation Bound]
+\label{lem:const-bound}
+Let $T$ be a uniform kernel-attention transformer.
+\begin{enumerate}
+  \item For every symbol $u \in \Sigma$, there exists $v^{(L)}(u) \in K^d$ independent of $n$ such that on every constant string $u^n$ ($n \ge 1$) and every position $i$, $h_i^{(L)}(u^n) = v^{(L)}(u)$. In particular, $T(u^n) = \rho(v^{(L)}(u))$ is independent of $n$.
+  \item There exists $B \ge 0$ independent of $n$ such that $\|h_i^{(\ell)}(w)\|_\infty \le B$ for all $n \ge 1$, all $w \in \Sigma^n$, all $0 \le \ell \le L$, and all $i < n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+At a constant input every window averages identical values. Starting at $v^{(0)}=e(u)$, the next common state is $f(v+W_Vv)$, independent of the window. For arbitrary inputs bounded by $B$ at the current layer, the next bound is
+\[
+  \|f(0)\|_\infty+L_f(1+d\|W_V\|_\infty)B,
+\]
+by convexity of the average and the Lipschitz bound $L_f$. Iterate from the embedding bound and take the maximum over the finitely many layers.
+\end{proof}
+
+\begin{lemma}[Unified Single-Token Dilution]
+\label{lem:dilution}
+Let $T$ be any uniform kernel-attention transformer with any mixture of causal and unmasked layers. For any $a, u \in \Sigma$ and any $\varepsilon > 0$, there exists $N \in \mathbb{N}$ such that for all $n > N$,
+\[
+|\, T(a u^{n-1}) - \rho(v^{(L)}(u)) \,| < \varepsilon.
+\]
+\end{lemma}
+
+\begin{proof}
+We prove by induction on $\ell = 0, \dots, L$ that the activation family $h^{(\ell)}(a u^{n-1})$ is uniformly bounded by $B_\ell$ and \emph{asymptotically constant} at $v^{(\ell)}(u)$: for every $\varepsilon > 0$, there exists $N$ such that for all $n > N$ and all $i \ge N$, $\|h_i^{(\ell)}(a u^{n-1}) - v^{(\ell)}(u)\|_\infty < \varepsilon$. The base case $\ell = 0$ holds with $N = 1$ since $(a u^{n-1})_i = u$ for $i \ge 1$.
+
+For the inductive step across a layer with Lipschitz FFN ($L_f \ge 0$) and value bound $C_V = d \|W_V\|_\infty$, given $\varepsilon > 0$ set $\delta = \varepsilon / (2(L_f + 1))$ and $\eta = \delta / (2(C_V + 1))$. By the induction hypothesis, there exists $N_0$ such that $\|h_j - v\|_\infty < \eta$ for all $j \ge N_0$. Since $\|h_j\|_\infty \le B$, all attention scores lie in $[-S_B, S_B]$ where $S_B = d(d\|W_Q\|_\infty B)(d\|W_K\|_\infty B)$. The two interval bounds on $\phi$ yield $0 < m_{\mathrm{lo}} \le \phi(s) \le M_{\mathrm{hi}}$ on $[-S_B, S_B]$, so every attention weight over a window of size $m$ satisfies $w_j \le R / m$ with $R = M_{\mathrm{hi}}/m_{\mathrm{lo}}$. Splitting the weighted difference $\sum_{j=0}^{m-1} w_j (W_V h_j - W_V v)$ at $N_0$: the initial segment ($j < N_0$) contributes at most $N_0 (R/m) C_V (B + \|v\|_\infty)$, while the tail ($j \ge N_0$) contributes at most $C_V \eta < \delta/2$. By the Archimedean property, choose $N_1$ so that $N_0 R C_V (B + \|v\|_\infty) / m < \delta/2$ for all $m > N_1$, and set $N = \max(N_0, N_1)$. For any position $i \ge N$, the attention window size $m$ is $i + 1 > N_1$ (causal) or $n > i \ge N_1$ (unmasked), so both cases yield $\|\mathrm{att}_i - W_V v\|_\infty < \delta$ and $\|h_i' - v'\|_\infty \le L_f(\|h_i - v\|_\infty + \|\mathrm{att}_i - W_V v\|_\infty) < \varepsilon$. Applying the Lipschitz readout $\rho$ at $i = n - 1$ completes the proof.
+\end{proof}
+
+\begin{theorem}[Separation without a uniform margin]
+\label{thm:smat-sep}
+No uniform kernel-attention transformer $T$ over any Archimedean ordered field $K$, with any positive locally bounded attention kernel $\phi$, any depth $L$, any dimension $d$, any mixture of causal and unmasked layers, any Lipschitz FFNs and readout, any threshold $\theta \in K$, and either $\mathrm{strict}$ or $\mathrm{nonStrict}$ threshold acceptance recognizes $\LStar$.
+\end{theorem}
+
+\begin{proof}
+Suppose $T$ recognizes $\LStar$ with threshold $\theta$. Let $y_b = \rho(v^{(L)}(b)) = T(b)$ and $y_c = \rho(v^{(L)}(c)) = T(c)$ by Lemma~\ref{lem:const-bound}.
+\begin{itemize}
+  \item \emph{Strict mode ($>\theta$):} Since $b \in \LStar$, we have $y_b > \theta$. Applying Lemma~\ref{lem:dilution} to $a b^{n-1}$ with $\varepsilon = y_b - \theta > 0$ yields $n \ge 2$ with $|T(a b^{n-1}) - y_b| < y_b - \theta$, hence $T(a b^{n-1}) > \theta$. Thus $T$ accepts $a b^{n-1}$, contradicting $a b^{n-1} \notin \LStar$.
+  \item \emph{Non-strict mode ($\ge\theta$):} Since $c \notin \LStar$, we have $y_c < \theta$. Applying Lemma~\ref{lem:dilution} to $a c^{n-1}$ with $\varepsilon = \theta - y_c > 0$ yields $n \ge 2$ with $|T(a c^{n-1}) - y_c| < \theta - y_c$, hence $T(a c^{n-1}) < \theta$. Thus $T$ rejects $a c^{n-1}$, contradicting $a c^{n-1} \in \LStar$.
+\end{itemize}
+\end{proof}
+
+
+\begin{center}
+\begin{tabular}{cccc}
+Rule & Constant word & Perturbed word ($n\ge2$) & Required reversal\\
+\hline
+$>$ & $b^n$ & $ab^{n-1}$ & accept to reject\\
+$\ge$ & $c^n$ & $ac^{n-1}$ & reject to accept
+\end{tabular}
+\end{center}
+The constant score lies strictly on the indicated side of the threshold in each row. Convergence prevents the required reversal for large $n$.
+
+\section{A start token supplies a unit of count}
+\begin{proposition}[Recognition with a start token]
+\label{prop:bos}
+For every positive locally bounded attention kernel $\phi$ and both $\mathrm{unmasked}$ and $\mathrm{causal}$ masking, there exists an explicit 1-layer, $d=5$, uniform-attention ($W_Q = W_K = 0$) kernel transformer $T_{\BOS}$ with 5-Lipschitz $\ReLU$ FFN and strict threshold $>0$ that recognizes $\LStar$ on $\BOS \cdot w$ for all $w \in \Sigma_3^+$.
+\end{proposition}
+
+\begin{proof}
+Embed $\mathrm{Option}\,\Sigma_3$ into $K^5$ via $(\mathbf{1}_a, \mathbf{1}_b, \mathbf{1}_c, \mathbf{1}_{\BOS}, 0)$. With $W_Q = W_K = 0$, every attention score is $0$, so any positive kernel $\phi$ assigns uniform weight $1/(n+1)$ to all $n+1$ positions of $\BOS \cdot w$ (at the last position $n$, causal and unmasked windows coincide). Set $W_V$ to copy $\mathbf{1}_{\BOS}$ into coordinate $3$ and $\mathbf{1}_a$ into coordinate $4$; at position $n$ (where $\mathbf{1}_{\BOS} = 0$), the residual plus attention produces $(\mathbf{1}_a, \mathbf{1}_b, \mathbf{1}_c, \frac{1}{n+1}, \frac{|w|_a}{n+1})$. The $\ReLU$ FFN writes
+\[
+\ReLU(\mathbf{1}_b + (1-|w|_a)/(n+1) - 1) \;+\; \ReLU(\mathbf{1}_c + |w|_a/(n+1) - 1)
+\]
+into coordinate $4$. Because $0 \le |w|_a \le n$, the first term is strictly positive iff $w_{n-1} = b \land |w|_a = 0$ (where it equals $\frac{1}{n+1}$), and the second is strictly positive iff $w_{n-1} = c \land |w|_a \ge 1$ (where it equals $\frac{|w|_a}{n+1}$). Hence the output is strictly positive iff $w \in \LStar$.
+\end{proof}
+
+
+The two rectified expressions have Lipschitz constants at most three and two in the maximum norm. The other coordinates pass through unchanged. The positive score on $b^n$ tends to zero, illustrating why the construction does not give a uniform margin.
+
+\section{A quadratic test under a promise}
+Sälzer et al.\ \cite[\S5.2]{S} relate counting languages of C-RASP to semilinearity and discuss polynomial comparisons. We give a direct proof for a specified grammar and a restricted family of inputs. This comparison is independent of the kernel lower bound.
+
+Define $\LQuad = \{w \in \Sigma_3^+ : |w|_b \ge 1 \land |w|_a |w|_c > |w|_b^2\}$.
+
+We only require correctness on words containing at least one $b$. For example the hard-attention network below accepts $a$ alone, outside the promise.
+
+\begin{theorem}[Two heads under the promise]
+\label{thm:ahat-lquad}
+There exists an explicit 1-layer, 2-head, $d=5$ unmasked $\NoPE$-$\AHAT$ over any Archimedean ordered field $K$ such that for every $w \in \Sigma_3^+$ with $|w|_b \ge 1$, its readout equals $\frac{|w|_a}{|w|_a + |w|_b} - \frac{|w|_b}{|w|_b + |w|_c}$, which is strictly positive iff $|w|_b^2 < |w|_a |w|_c$.
+\end{theorem}
+
+\begin{proof}
+
+Use a one-hot embedding in the first three of five coordinates with two zeros. A constant unit query is obtained by summing the first three coordinates. Give the two heads binary key scores for membership in their respective sets. The position-wise map is the identity and the readout subtracts coordinate 4 from coordinate 3.
+
+Head~1 attends uniformly to $\{a, b\}$ positions and reads $\mathbf{1}_a$, producing $\frac{|w|_a}{|w|_a + |w|_b}$ in coordinate $3$; Head~2 attends uniformly to $\{b, c\}$ positions and reads $\mathbf{1}_b$, producing $\frac{|w|_b}{|w|_b + |w|_c}$ in coordinate $4$. Since $|w|_b \ge 1$, both denominators are positive, and clearing denominators gives $\frac{|w|_a}{|w|_a+|w|_b} > \frac{|w|_b}{|w|_b+|w|_c} \iff |w|_a(|w|_b + |w|_c) > |w|_b(|w|_a + |w|_b) \iff |w|_a |w|_c > |w|_b^2$.
+\end{proof}
+
+
+By causal $\CRASP$ we mean letter tests, Boolean operations and strict comparisons of integer terms built from constants, addition, subtraction and counts of formulas on the inclusive prefix. Recognition uses the last position. We use no numerical predicates on positions.
+
+\begin{theorem}[Upper-Wedge Rigidity and Separation from Causal $\CRASP$]
+\label{thm:crasp-sep}
+Let $w_q : \mathbb{N} \to \Sigma_3$ be the infinite word $a b^q c^\infty$. For every causal $\CRASP$ Boolean formula $\varphi$, there exist constants $Q, C, D \in \mathbb{N}$ and a function $\mathrm{val} : \mathbb{N} \to \mathrm{Bool}$ such that for all $q \ge Q$ and all $k \ge C q + D$,
+\[
+[\![ \varphi ]\!]_{w_q}(1 + q + k) \;=\; \mathrm{val}(q).
+\]
+Consequently, no causal $\CRASP$ formula of any depth recognizes $\LQuad$ (even when restricted to strings of the form $a b^q c^r$ with $q \ge 1, r \ge 1$).
+\end{theorem}
+
+\begin{proof}
+By mutual structural induction on causal $\CRASP$ formulas $\varphi$ and counting terms $t$, we prove simultaneously that (i) every formula $\varphi$ becomes independent of $k$ in an upper wedge $q \ge Q, k \ge Cq + D$, and (ii) every counting term $t$ evaluates in an upper wedge to an affine function $f(q) + \beta(q)\,k$ with $|f(q)| \le M q + K$ (and $\beta(q) \in \mathbb{Z}$). For $\mathrm{count}(\varphi)$, once $\varphi$ stabilizes to $\mathrm{val}(q)$ for $k \ge Cq + D$, each additional $c$-position adds $\mathbf{1}[\mathrm{val}(q)] \in \{0,1\}$, while the prefix strictly before $1 + q + (Cq + D)$ has length at most $(C+1)q + (D+1)$, bounding $|f(q)|$ linearly in $q$. For $t_1 < t_2$, comparing $f_1(q) + \beta_1(q) k$ and $f_2(q) + \beta_2(q) k$: if $\beta_1(q) = \beta_2(q)$ the inequality is already independent of $k$; if $\beta_1(q) \neq \beta_2(q)$, then $|f_1(q) - f_2(q)| \le (M_1 + M_2) q + (K_1 + K_2)$, so for $k > (M_1 + M_2)q + (K_1 + K_2)$ the sign is determined solely by $\beta_1(q) < \beta_2(q)$.
+
+Now suppose $\varphi$ recognizes $\LQuad$ on $a b^q c^r$. Pick $q = \max(Q, C + D + 1)$. Then $q^2 > C q + D$, so both $k_1 = q^2 - 1 \ge C q + D$ (representing $r = q^2$, where $q^2 < 1 \cdot r$ is false) and $k_2 = q^2 \ge C q + D$ (representing $r = q^2 + 1$, where $q^2 < 1 \cdot r$ is true) lie in the upper wedge, forcing $\mathrm{val}(q) = \mathrm{false}$ and $\mathrm{val}(q) = \mathrm{true}$, a contradiction.
+\end{proof}
+
+\section{A separate communication bound}
+A binary deterministic protocol branches on one party's input at each node, with a Boolean output at each leaf. The language $\Dyck$ consists of correctly nested brackets of two types. The following standard equality reduction serves as an independent check. No simulation of attention by protocols is assumed.
+
+\begin{theorem}[Fooling-Set Communication Lower Bound for $\Dyck$]
+\label{thm:dyck2}
+For every $m \ge 1$, every deterministic two-party communication protocol computing $\Dyck$ on length-$2m$ strings over $\{ (, ), [, ] \}$ (with Alice holding the first $m$ symbols and Bob holding the last $m$ symbols) has worst-case communication depth at least $m$.
+\end{theorem}
+
+\begin{proof}
+For each bitstring $x \in \mathrm{Fin}\,m \to \mathrm{Bool}$, let $\mathrm{open}(x) \in \{ (, [ \}^m$ map $\mathrm{false} \mapsto ($ and $\mathrm{true} \mapsto [$, and let $\mathrm{close}(x) \in \{ ), ] \}^m$ be the reversed matching string mapping index $i$ to the matching closer of $x_{m-1-i}$. We verify that $\mathrm{open}(x) \cdot \mathrm{close}(x) \in \Dyck$ for all $x$, whereas for $x \neq y$, $\mathrm{open}(x) \cdot \mathrm{close}(y) \notin \Dyck$ (at the first index from the center where $x$ and $y$ differ, the stack top mismatches the closing bracket). Thus $\{(\mathrm{open}(x), \mathrm{close}(x)) : x \in \mathrm{Bool}^m\}$ is a fooling set of accepted pairs of size $2^m$. At a leaf the inputs form a rectangle, since each branch restricts only one party. Two matched pairs at one leaf would therefore admit a mismatched pair there. Since a protocol tree of depth $d$ has at most $2^d$ leaves and each leaf can contain at most one fooling-set pair, $2^m \le 2^d$, hence $m \le d$.
+\end{proof}
+
+\section{Scope of the formal verification}
+Lean 4.36.0 checks the kernel lower bound, both constructions for $\LStar$, the sign test under the $b$ promise, stabilization for the stated grammar and the protocol lower bound. The field is an abstract interface. The real exponential instance and its interval bounds are justified in the text. The supplement maps statements to declarations.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz directed the research and set the standards for verification and publication. Google Gemini assisted with literature synthesis, proof development, Lean formalization and drafting. OpenAI Codex replayed the proofs, reviewed prior results, revised the model assumptions and promise condition, and edited the manuscript.
+\begin{thebibliography}{9}
+\bibitem{H} M. Hahn, \href{https://aclanthology.org/2020.tacl-1.11/}{Theoretical limitations of self-attention in neural sequence models}, TACL 8 (2020), 156--171.
+\bibitem{S} M. Sälzer et al., \href{https://people.mpi-sws.org/~ckoecher/files/conferences/iclr26/SaeKKZL26.pdf}{The counting power of transformers}, ICLR 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,56 @@
+5a719d69d81e7d5e2344bc64870db01cc17bff4aefc74fd87f71c159dc930005  manuscripts/softmax-ahat.pdf
+ba40bb000c8f960a1eecff29d103acf749a2c8103866e82a48048d713a77c727  manuscripts/sources/softmax-ahat-verification.zip
+238b52939aff9c806aa8fa399040d042e1ac6ad17524a70c2b2b6471ed29f60c  manuscripts/sources/softmax-ahat.tex
+
+# Attention without position signals and the role of a start token
+
+Run lake build and lake env lean Audit.lean in the extracted directory with Lean 4.36.0. Compare the theorem types and axiom sets with audit.txt. Compile the reading edition in paper/ with tectonic. Module comments may use earlier numbering. This is the release map.
+
+- Theorem 3. ahatLStar_recognizes gives exact binary outputs for either mask.
+- Lemma 4. runKernelLayers_const and evalKernelLayer_bounded give constant propagation and a one-step bound. The finite maximum argument is in prose.
+- Lemma 5 and Theorem 6. ukt_single_token_dilution and no_uniform_kernel_transformer_recognizes_LStar apply to one kernel head per layer, no boundary markers or positions, inclusive causal or full masks, both threshold conventions. The abstract field and kernel assumptions are in OrderedField and Models. The real exponential instance is explained in prose.
+- Proposition 7. bos_smat_recognizes_LStar is for a prepended marker, either mask and strict threshold zero.
+- Theorem 8. ahatLQuad_recognizes_LQuad checks positivity for unmasked attention on words containing b. The score formula follows by inspection of the two heads. No unrestricted classifier is asserted.
+- Theorem 9. crasp_upper_wedge_rigidity and no_crasp_recognizes_LQuad concern the inclusive prefix grammar in Models and the ordered block promise.
+- Theorem 10. dyck2_comm_lower_bound checks a deterministic binary protocol on equal halves. It makes no architectural simulation claim.
+SoftmaxVsAHAT.runKernelLayers_const {K : Type} [F : ArchimedeanOrderedField K] {d n : Nat} (hn : 0 < n)
+  (ker : AttentionKernel K) (layers : List (KernelLayer K d)) (v : Fin d → K) :
+  (runKernelLayers ker layers fun x => v) = fun x => constRun layers v
+'SoftmaxVsAHAT.runKernelLayers_const' depends on axioms: [propext, Quot.sound]
+SoftmaxVsAHAT.evalKernelLayer_bounded {K : Type} [F : ArchimedeanOrderedField K] {d n : Nat} (hn : 0 < n)
+  (ker : AttentionKernel K) (layer : KernelLayer K d) {B : K} (hB : 0 ≤ B) (h : Fin n → Fin d → K)
+  (hh : ∀ (j : Fin n), AOF.normInf (h j) ≤ B) (i : Fin n) :
+  AOF.normInf (evalKernelLayer ker layer h i) ≤ nextLayerBound layer B
+'SoftmaxVsAHAT.evalKernelLayer_bounded' depends on axioms: [propext, Quot.sound]
+SoftmaxVsAHAT.ukt_single_token_dilution {K : Type} [F : ArchimedeanOrderedField K] {Alph : Type} {d : Nat}
+  (T : UniformKernelTransformer K Alph d) (a u : Alph) (ε : K) :
+  0 < ε →
+    ∃ N,
+      ∀ (n : Nat) (hn : N < n), AOF.abs (evalUKT T ⋯ (pertStr a u n) - T.readout.fn (constRun T.layers (T.emb u))) < ε
+'SoftmaxVsAHAT.ukt_single_token_dilution' depends on axioms: [propext, Quot.sound]
+SoftmaxVsAHAT.ahatLStar_recognizes {K : Type} [F : ArchimedeanOrderedField K] (mask : MaskMode) {n : Nat} (hn : 0 < n)
+  (w : Fin n → Sym3) :
+  (LStar hn w → evalAHAT (ahatLStar mask) hn w = 1) ∧ (¬LStar hn w → evalAHAT (ahatLStar mask) hn w = 0)
+'SoftmaxVsAHAT.ahatLStar_recognizes' depends on axioms: [propext, Quot.sound]
+SoftmaxVsAHAT.no_uniform_kernel_transformer_recognizes_LStar {K : Type} [F : ArchimedeanOrderedField K] {d : Nat}
+  (T : UniformKernelTransformer K Sym3 d) (tm : ThresholdMode) (θ : K) :
+  ¬∀ (n : Nat) (hn : 0 < n) (w : Fin n → Sym3), acceptsUKT T tm θ hn w ↔ LStar hn w
+'SoftmaxVsAHAT.no_uniform_kernel_transformer_recognizes_LStar' depends on axioms: [propext, Quot.sound]
+SoftmaxVsAHAT.bos_smat_recognizes_LStar {K : Type} [F : ArchimedeanOrderedField K] (ker : AttentionKernel K)
+  (mask : MaskMode) {n : Nat} (hn : 0 < n) (w : Fin n → Sym3) :
+  acceptsUKT (bosSMAT ker mask) ThresholdMode.strict 0 ⋯ (prependBOS w) ↔ LStar hn w
+'SoftmaxVsAHAT.bos_smat_recognizes_LStar' depends on axioms: [propext, Quot.sound]
+SoftmaxVsAHAT.ahatLQuad_recognizes_LQuad {K : Type} [F : ArchimedeanOrderedField K] {n : Nat} (hn : 0 < n)
+  (w : Fin n → Sym3) (hhasB : ∃ j, w j = symB) :
+  0 < evalAHAT (ahatLQuad MaskMode.unmasked) hn w ↔
+    ((finCount fun j => decide (w j = symB)) * finCount fun j => decide (w j = symB)) <
+      (finCount fun j => decide (w j = symA)) * finCount fun j => decide (w j = symC)
+'SoftmaxVsAHAT.ahatLQuad_recognizes_LQuad' depends on axioms: [propext, Quot.sound]
+SoftmaxVsAHAT.crasp_upper_wedge_rigidity (φ : CRASPBool Sym3) : BoolUpperWedge φ
+'SoftmaxVsAHAT.crasp_upper_wedge_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+SoftmaxVsAHAT.no_crasp_recognizes_LQuad (φ : CRASPBool Sym3) :
+  ¬∀ (q r : Nat), 1 ≤ q → 1 ≤ r → evalCRASPBool (blockStr q) φ (q + r) = decide (q * q < r)
+'SoftmaxVsAHAT.no_crasp_recognizes_LQuad' depends on axioms: [propext, Classical.choice, Quot.sound]
+SoftmaxVsAHAT.dyck2_comm_lower_bound (m : Nat) (P : CommProtocol (List Bracket) (List Bracket))
+  (hP : ∀ (u v : List Bracket), u.length = m → v.length = m → P.eval u v = isDyck2 (u ++ v)) : m ≤ P.depth
+'SoftmaxVsAHAT.dyck2_comm_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

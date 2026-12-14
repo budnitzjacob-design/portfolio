@@ -1,0 +1,141 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title[Peaceable queens on odd tori]{\LARGE\bfseries A density bound for peaceable queens\\on odd tori}
+\author{Jacob Budnitz}
+\date{December 14, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+
+\begin{abstract}
+On a toroidal chessboard of odd side $n$, each of two mutually nonattacking armies of equal size has at most $7n^2/60$ queens. This lowers the upper bound $n^2/8$ of Clinch, Drescher, Huynh and Saffidine. The proof counts six squares at a time. Their line incidences cancel in pairs except for two rows, forcing a loss in a second moment estimate.
+\end{abstract}
+\maketitle
+\vspace{-2.3\baselineskip}
+
+\section{The odd torus}
+On $(\mathbb Z/n\mathbb Z)^2$ the four lines through $(i,j)$ have labels $i,j,i-j,i+j$ in their respective families. Queens of opposite colors may share no line. Within a color there is no restriction. Let $t(n)$ be the maximum of the smaller color count, equivalently the maximum common count after discarding surplus queens.
+
+\begin{theorem}
+For every odd positive integer $n$ and every peaceable placement with white and black counts $W,B$,
+\[
+  60\min(W,B)\le 7n^2 .
+\]
+\end{theorem}
+
+Clinch et al.\ \cite[Theorem 1.4]{cdhs} obtained $t(n)\le n^2/8$ for odd $n$. Harries \cite{h} determined the even case exactly and recorded the odd asymptotic problem as open. The improvement here is $n^2/120$ before rounding. It does not determine the optimal odd density. We know of no earlier bound this strong for all odd orders.
+
+\section{Six squares and two rows}
+Mark each line containing a white queen. Write $r,c,d,s$ for the four indicator functions and $R,C,D,S$ for their respective averages. At a uniformly chosen square put
+\[
+ K=r(i)+c(j)+d(i-j)+s(i+j),\qquad z=\Pr(K\text{ is odd}).
+\]
+White squares have $K=4$ and black squares have $K=0$. The crucial estimate is $3z\ge R(1-R)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tabular}{c|ccc}
+ & $j$ & $j+a$ & $j+2a$\\\hline
+$i$ & & $\bullet$ & \\
+$i+a$ & $\bullet$ & & $\bullet$\\
+$i+2a$ & & & \\
+$i+3a$ & $\bullet$ & & $\bullet$\\
+$i+4a$ & & $\bullet$ &
+\end{tabular}
+\caption{The six test squares. Each column and each diagonal label occurs in a pair. Only the first and last row contribute to the sum modulo two.}
+\end{figure}
+
+Choose $i,j,a$ independently and uniformly modulo $n$. Sum the six values of $K$ in Figure~1, counting repetitions. The difference labels relative to $i-j$ are $-a,a,-a,3a,a,3a$, and the sum labels relative to $i+j$ are $a,a,3a,3a,5a,5a$. Thus the sum has parity $r(i)+r(i+4a)$. If those two row indicators disagree, at least one of the six values is odd. Since multiplication by four permutes the residues, the two rows are independent and uniform. The expected number of odd values is $6z$, so $6z\ge2R(1-R)$.
+
+\section{The variance left for queens}
+Put $x=R-1/2$, and define $y,u,v$ similarly from $C,D,S$. Write $Q=x^2+y^2+u^2+v^2$, $e=|x+y+u+v|$ and $m=\min(W,B)/n^2$. Each pair of line labels is independent and uniform. Indeed the corresponding determinant is $\pm1$ or $\pm2$, a unit modulo odd $n$. Hence $\operatorname{Var}K=1-Q$.
+
+The two colors contribute at least $(8+2e^2)m$ to this variance, by adding their squared distances from the mean $R+C+D+S$. Every square of odd $K$ contributes squared distance at least $L=\max(0,1-2e)$, since $K$ is then one or three. These squares contain no queens. Using $L\le1$ and the six-square estimate gives
+\[
+ (8+2e^2)m\le 1-Q-Lz
+ \le \frac{11}{12}+\frac e6-\left(Q-\frac{x^2}3\right).
+\]
+Weighted Cauchy--Schwarz gives $e^2\le(3/2+1+1+1)(Q-x^2/3)$. Finally
+\[
+ \frac7{60}(8+2e^2)-\left(\frac{11}{12}+\frac e6-\frac{2e^2}9\right)
+ =\frac{(1-5e)^2}{60}+\frac{7e^2}{180}\ge0 .
+\]
+This proves the theorem. Oddness enters twice, in the distribution of the two endpoint rows and in the independence of the diagonal labels.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz supplied the initial manuscript and Lean development and directed the review, verification and publication. The supplied record credits Google Gemini with assistance on the initial analysis, formalization and draft. OpenAI Codex identified the prior even-order solution, developed the six-square argument and the improved density bound, formalized them in Lean, and rewrote the article.
+
+\begin{thebibliography}{9}
+\bibitem{cdhs} K. Clinch, M. Drescher, T. Huynh and A. Saffidine, \emph{Constructions, bounds, and algorithms for peaceable queens}, ALENEX 2025, \href{https://arxiv.org/abs/2406.06974}{arXiv:2406.06974}.
+\bibitem{h} J. P. Harries, \emph{Peaceable queens on even tori: an exact parity formula}, \href{https://github.com/jphme/math-problems/tree/2ba69eac9ae5d96e20f8ee4d68eb2f769128264e/peaceable-queens-even-torus}{September 6, 2026 revision}, main theorem and concluding discussion.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,334 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\newcommand{\Rook}{\mathrm{Rook}}
+\newcommand{\Bishop}{\mathrm{Bishop}}
+\newcommand{\Rep}{\mathcal{R}}
+\usepackage{booktabs}\emergencystretch=2em
+\title{\LARGE\bfseries Representation numbers of rook graphs\\with three rows}
+\author{Jacob Budnitz}
+\date{December 13, Year}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+A word represents a graph when two distinct letters alternate exactly when their vertices are adjacent. On a three-row rook board with at least four columns, four copies of each square suffice and three are impossible. We prove the lower bound suggested by Kitaev and Pyatkin by reducing the smallest board to ten cases. A construction for arbitrary rectangles uses one more copy than the shorter side. The lower bound also excludes three copies for bishop boards with both sides at least six.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+\section*{Introduction}
+
+A simple graph $G = (V, E)$ is \emph{word-representable} if there exists a finite word $w$ over the alphabet $V$ such that for every pair of distinct vertices $u, v \in V$, we have $uv \in E$ if and only if $u$ and $v$ \emph{alternate} in $w$---that is, the subword of $w$ restricted to $\{u, v\}$ contains no two consecutive equal letters. A word $w$ is \emph{$k$-uniform} if every vertex $v \in V$ appears exactly $k$ times in $w$. Every word-representable graph is $k$-representable for some $k \ge 1$, and its \emph{representation number} $\Rep(G)$ is the minimum $k$ such that $G$ is represented by a $k$-uniform word~\cite{KL15,HKP11}.
+
+In a recent paper, Kitaev and Pyatkin~\cite{KP26} initiated a systematic study of the representation numbers of chessboard graphs---king, queen, rook, bishop, and knight graphs on $m \times n$ boards. For the $m \times n$ rook graph $\Rook_{m,n} \cong K_m \mathbin{\square} K_n$, whose vertex set is $[m] \times [n]$ (with $[m] = \{0, 1, \dots, m-1\}$) and where distinct vertices $(r_1, c_1)$ and $(r_2, c_2)$ are adjacent if and only if $r_1 = r_2$ or $c_1 = c_2$, Kitaev and Pyatkin established:
+\[
+  \Rep(\Rook_{1,n}) = 1, \qquad
+  \Rep(\Rook_{2,2}) = 2, \qquad
+  \Rep(\Rook_{2,n}) = 3 \text{ for all } n \ge 3, \qquad
+  \Rep(\Rook_{3,3}) = 3.
+\]
+In Section~2.3 and Table~2(a) of~\cite{KP26}, the determination of $\Rep(\Rook_{3,n})$ for $n \ge 4$ was left open: the authors noted that a computer search found no $3$-uniform word representing $\Rook_{3,4}$, remarked that they did not regard that computation as a proof, and did not provide a general upper bound for $\Rep(\Rook_{3,n})$ beyond finiteness from Cartesian products.
+
+In this note we resolve the entire $m = 3$ row of Table~2(a) of~\cite{KP26} and establish a general linear upper bound for all rook graphs, together with a consequence for bishop graphs.
+
+\begin{theorem}\label{thm:upper}
+For all integers $m, n \ge 1$, the rook graph $\Rook_{m,n}$ is $(\min(m, n) + 1)$-representable; that is,
+\[
+  \Rep(\Rook_{m,n}) \le \min(m, n) + 1.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:lower}
+The rook graph $\Rook_{3,4}$ is not $k$-representable for any $k < 4$. Consequently, for all $m \ge 3$ and $n \ge 4$, $\Rep(\Rook_{m,n}) \ge 4$, and in particular
+\[
+  \Rep(\Rook_{3,n}) = 4 \quad \text{for all } n \ge 4.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:bishop}
+For all integers $m, n \ge 6$, the $m \times n$ bishop graph $\Bishop_{m,n}$ satisfies $\Rep(\Bishop_{m,n}) \ge 4$.
+\end{theorem}
+
+
+Kitaev and Pyatkin's Theorem~8 supplies the two-row construction. Their Proposition~9 already gives the diagonal reduction used below, and their discussion in Section~2.4 establishes finiteness for bishops. The new step for bishops is the numerical lower bound. We know of no earlier proof of the three-row result or of this general construction. Priority remains uncertain.
+\section*{Positional Representations and Preliminaries}
+
+For a simple graph $G = (V, E)$ and an integer $k \ge 1$, a $k$-uniform word $w$ representing $G$ is canonically encoded by its \emph{positional representation}: a map $p : V \times [k] \to \mathbb{N}$ such that
+\begin{enumerate}
+  \item $p(v, 0) < p(v, 1) < \dots < p(v, k-1)$ for every $v \in V$;
+  \item $p(u, i) \neq p(v, j)$ for all $u \neq v$ and all $i, j \in [k]$;
+  \item for all $u \neq v$, $uv \in E$ if and only if either
+  \[
+    p(u, 0) < p(v, 0) < p(u, 1) < p(v, 1) < \dots < p(u, k-1) < p(v, k-1)
+  \]
+  (written $u \prec_p v$) or $v \prec_p u$.
+\end{enumerate}
+
+Sorting the positions recovers a word. Restriction to an induced subgraph preserves representability with the same multiplicity.
+
+\begin{lemma}[Monotonicity in $k$]\label{lem:mono}
+If a finite graph $G$ admits a $k$-uniform positional representation with $k \ge 1$, then $G$ also admits a $(k+1)$-uniform positional representation.
+\end{lemma}
+
+\begin{proof}
+The empty graph is immediate. Let $p : V \times [k] \to \mathbb{N}$ be a positional representation of $G$, and set $M = 1 + \max_{v \in V} p(v, 0)$. Define $p' : V \times [k+1] \to \mathbb{N}$ by
+\[
+  p'(v, 0) = p(v, 0), \qquad p'(v, j + 1) = M + p(v, j) \quad (0 \le j < k).
+\]
+Then $p'(v, 0) < M \le p'(v, 1) < \dots < p'(v, k)$, and all values of $p'$ are pairwise distinct across distinct vertices. If $u \prec_p v$, then $p(u, 0) < p(v, 0) < M \le M + p(u, 0) < M + p(v, 0) < \dots < M + p(u, k-1) < M + p(v, k-1)$, so $u \prec_{p'} v$. Conversely, restricting $u \prec_{p'} v$ to indices $1, \dots, k$ yields $u \prec_p v$.
+\end{proof}
+
+Since $\Rook_{3,4}$ is non-complete (for example, $(0,0)$ and $(1,1)$ are non-adjacent), it is not $0$-representable, and Lemma~\ref{lem:mono} reduces Theorem~\ref{thm:lower} to proving that $\Rook_{3,4}$ has no $3$-uniform positional representation.
+
+\section*{Proof of Theorem~\ref{thm:upper}: General Rook Upper Bound}
+
+By transposing the board (swapping rows and columns), it suffices to construct an explicit $(m+1)$-uniform word $W_{m,n}$ of length $(m+1)mn$ representing $\Rook_{m,n}$ for all $m, n \ge 1$.
+
+\begin{definition}[The word $W_{m,n}$]
+Partition the length $(m+1)mn$ into $m$ rounds $t = 0, 1, \dots, m-1$, each of length $(m+1)n$. Round~$t$ consists of two consecutive sub-blocks $A_t$ and $B_t$:
+\begin{itemize}
+  \item $A_t$ (length $mn$): for $c = 0, \dots, n-1$ and $s = 0, \dots, m-1$ in lexicographic order, place the vertex $((t + s) \bmod m,\, c)$ at position $t(m+1)n + cm + s$.
+  \item $B_t$ (length $n$): for $c = 0, \dots, n-1$, place the vertex $(t, c)$ at position $t(m+1)n + mn + c$.
+\end{itemize}
+\end{definition}
+\begin{figure}[ht]
+\centering
+\begin{tabular}{c|ccc|c}
+Round & Column 0 & Column 1 & Column 2 & Extra row\\\midrule
+0 & $00\;10$ & $01\;11$ & $02\;12$ & $00\;01\;02$\\
+1 & $10\;00$ & $11\;01$ & $12\;02$ & $10\;11\;12$
+\end{tabular}
+\caption{Read each round from left to right to form $W_{2,3}$. Each two-digit label gives the row and column of one square. The extra row repeats the first square of each column in order.}
+\end{figure}
+
+For $m = 2$, $W_{2,n}$ coincides with the $3$-uniform construction of Kitaev and Pyatkin's Theorem~8~\cite{KP26}. In general, each vertex $(r, c) \in [m] \times [n]$ appears once in $A_t$ for every $t \in [m]$ (at $s = (r - t) \bmod m$) and once in $B_r$. Thus its $m+1$ occurrence positions $p((r,c), j)$ for $j \in \{0, 1, \dots, m\}$ are given in closed form by
+\[
+  p((r, c), j) = \begin{cases}
+    j(m+1)n + cm + (r - j) & \text{if } j \le r, \\
+    r(m+1)n + mn + c & \text{if } j = r + 1, \\
+    (j - 1)(m+1)n + cm + (m + r - (j - 1)) & \text{if } j > r + 1.
+  \end{cases}
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Clearly $p((r,c), j)$ is strictly increasing in $j$ (each $j \le r$ lies in $A_j$, $j = r + 1$ lies in $B_r$, and each $j > r + 1$ lies in $A_{j-1}$), and the formula is a bijection between $([m] \times [n]) \times [m+1]$ and $[(m+1)mn]$, so $W_{m,n}$ is $(m+1)$-uniform. We verify the alternation condition for every pair of distinct vertices $u = (r_1, c_1)$ and $v = (r_2, c_2)$:
+
+\textbf{Case 1: Same row ($r_1 = r_2 = r$, $c_1 < c_2$).}
+In every round $t$, $(r, c_1)$ precedes $(r, c_2)$ inside $A_t$ (since $c_1 m + s < c_2 m + s$) and inside $B_r$ (since $c_1 < c_2$). Because the $(m+1)$ occurrences of both vertices lie in the same sequence of sub-blocks $A_0, \dots, A_r, B_r, A_{r+1}, \dots, A_{m-1}$, we have $p(u, j) < p(v, j) < p(u, j+1)$ for $0\le j<m$, with the final pair in the same order, so $u \prec_p v$.
+
+\textbf{Case 2: Same column ($r_1 < r_2$, $c_1 = c_2 = c$).}
+For $j \le r_1$, both $p(u, j)$ and $p(v, j)$ lie in $A_j$ at offsets $r_1 - j < r_2 - j$, so $p(u, j) < p(v, j)$. At $j = r_1 + 1$, $p(u, r_1 + 1)$ lies in $B_{r_1}$ while $p(v, r_1 + 1)$ lies in $A_{r_1 + 1}$, so $p(u, r_1 + 1) < p(v, r_1 + 1)$. For $r_1 + 1 < j \le r_2$, $p(u, j)$ lies in $A_{j-1}$ while $p(v, j)$ lies in $A_j$. At $j = r_2 + 1$, $p(u, r_2 + 1)$ lies in $A_{r_2}$ while $p(v, r_2 + 1)$ lies in $B_{r_2}$. Finally, for $j > r_2 + 1$, both lie in $A_{j-1}$ with offsets $m + r_1 - (j-1) < m + r_2 - (j-1)$. Checking the reverse step $p(v, j) < p(u, j+1)$ for $0\le j<m$:
+\begin{itemize}
+  \item $j < r_1$: $A_j$ precedes $A_{j+1}$;
+  \item $j = r_1$: $A_{r_1}$ precedes $B_{r_1}$;
+  \item $r_1 < j \le r_2$: both lie in $A_j$ with offsets $r_2 - j < m + r_1 - j$ (since $r_2 - r_1 < m$);
+  \item $j = r_2 + 1$: $B_{r_2}$ precedes $A_{r_2 + 1}$;
+  \item $j > r_2 + 1$: $A_{j-1}$ precedes $A_j$.
+\end{itemize}
+Hence $u \prec_p v$.
+
+\textbf{Case 3: Non-adjacent ($r_1 < r_2$ and $c_1 \neq c_2$).}
+If $c_2 < c_1$, then at $j = r_1$ both lie in $A_{r_1}$ with $c_2 m + (r_2 - r_1) < c_1 m$ (since $r_2 - r_1 < m$), giving $p(v, r_1) < p(u, r_1)$; yet at $j = r_1 + 1$, $p(u, r_1 + 1) \in B_{r_1}$ precedes $p(v, r_1 + 1) \in A_{r_1 + 1}$, so $p(u, r_1 + 1) < p(v, r_1 + 1)$. Thus $u$ and $v$ do not alternate.
+
+If $c_1 < c_2$, then at $j = r_1$ both lie in $A_{r_1}$ with $c_1 m < c_2 m + (r_2 - r_1)$, so $p(u, r_1) < p(v, r_1)$ (ruling out $v \prec_p u$). On the other hand, at $j = r_1 + 1$, $p(u, r_1 + 2)$ and $p(v, r_1 + 1)$ both lie in $A_{r_1 + 1}$, with $c_1 m + (m + r_1 - (r_1 + 1)) = c_1 m + (m - 1) < c_2 m + (r_2 - (r_1 + 1))$, giving $p(u, r_1 + 2) < p(v, r_1 + 1)$ (ruling out $u \prec_p v$). Thus $u$ and $v$ do not alternate.
+\end{proof}
+
+\section*{Proof of Theorem~\ref{thm:lower}: \texorpdfstring{$\Rep(\Rook_{3,4}) \ge 4$}{R(Rook(3,4)) >= 4}}
+
+Suppose for contradiction that $p : ([3] \times [4]) \times [3] \to \mathbb{N}$ is a $3$-uniform positional representation of $\Rook_{3,4}$. For adjacent vertices $u, v$, write $u \to v$ if $p(u, 0) < p(v, 0)$ (equivalently, $u \prec_p v$).
+
+\subsection*{Step 1: WLOG Normalization}
+
+Choose the unique vertex $(r^*, c^*)$ minimizing $p(v, 0)$. Applying a row transposition and a column transposition moves $(r^*, c^*)$ to $(0, 0)$, so $p((0,0), 0) < p(v, 0)$ for all $v \neq (0,0)$. Sorting columns $1, 2, 3$ by $p((0, c), 0)$ and sorting rows $1, 2$ by $p((r, 0), 0)$ preserves $\Rook_{3,4}$ and yields a \emph{normalized} positional representation in which:
+\[
+  p((0,0), 0) < p((0,1), 0) < p((0,2), 0) < p((0,3), 0), \qquad
+  p((0,0), 0) < p((1,0), 0) < p((2,0), 0).
+\]
+
+\subsection*{Step 2: No-Shortcut \texorpdfstring{$C_4$}{C4} Lemma and Classification into 10 Orientations}
+
+\begin{lemma}[No-Shortcut $3$-Path Lemma]\label{lem:shortcut}
+For $k\ge1$, in any $k$-uniform positional representation $p$ of a graph $G$, there cannot exist vertices $u, v, w, x$ such that $u \to v \to w \to x$ and $u \to x$ are all directed edges while $u$ and $w$ are non-adjacent.
+\end{lemma}
+
+\begin{proof}
+Since $u \prec_p v \prec_p w \prec_p x$ and $u \prec_p x$, for every $j \in [k]$ we have $p(u, j) < p(v, j) < p(w, j)$, and for every $j < k - 1$ we have $p(w, j) < p(x, j) < p(u, j + 1)$. Hence $u \prec_p w$, contradicting $uw \notin E(G)$.
+\end{proof}
+
+Applying Lemma~\ref{lem:shortcut} to any $2 \times 2$ subgrid $\{(r_1, c_1), (r_1, c_2), (r_2, c_1), (r_2, c_2)\}$ with $(r_1, c_1) \to (r_1, c_2)$ yields four immediate rules:
+\begin{enumerate}
+  \item[(R1)] \emph{No up-then-down:} it is impossible that $(r_2, c_1) \to (r_1, c_1)$ and $(r_1, c_2) \to (r_2, c_2)$ (since $(r_2, c_1) \to (r_2, c_2)$ creates a $3$-path shortcut from $(r_2, c_1)$ to $(r_2, c_2)$, while $(r_2, c_2) \to (r_2, c_1)$ creates a directed $4$-cycle).
+  \item[(R2)] \emph{Down-down agrees:} if $(r_1, c_1) \to (r_2, c_1)$ and $(r_1, c_2) \to (r_2, c_2)$, then $(r_2, c_1) \to (r_2, c_2)$.
+  \item[(R3)] \emph{Up-up agrees:} if $(r_2, c_1) \to (r_1, c_1)$ and $(r_2, c_2) \to (r_1, c_2)$, then $(r_2, c_1) \to (r_2, c_2)$.
+  \item[(R4)] \emph{Down-up reverses:} if $(r_1, c_1) \to (r_2, c_1)$ and $(r_2, c_2) \to (r_1, c_2)$, then $(r_2, c_2) \to (r_2, c_1)$.
+\end{enumerate}
+
+\begin{proposition}[10-Orientation Classification]\label{prop:10orients}
+Every normalized positional representation of $\Rook_{3,4}$ induces one of $10$ candidate orientations determined by $1\le s_2\le s_1\le4$.
+\end{proposition}
+
+\begin{proof}
+For each row $r \in \{1, 2\}$, rule~(R1) applied to row~$0$ (ordered $0 < 1 < 2 < 3$) forbids having $(r, c) \to (0, c)$ to the left of $(0, c') \to (r, c')$. Since column~$0$ satisfies $(0, 0) \to (r, 0)$, there exists a unique split $s_r \in \{1, 2, 3, 4\}$ such that $(0, c) \to (r, c)$ if and only if $c < s_r$. By~(R2)--(R4), row~$r$ is uniquely forced to be the cyclic shift $\pi_r = (s_r, \dots, 3, 0, \dots, s_r - 1)$ (with $\pi_r = (0,1,2,3)$ when $s_r = 4$).
+
+Furthermore, for any column $c \in \{1, 2, 3\}$, the triple $(1, c) \to (0, c) \to (2, c)$ is impossible: it forces $(1, c) \to (1, 0)$ by~(R4) and $(2, 0) \to (2, c)$ by~(R2), creating the $3$-path $(1, c) \to (1, 0) \to (2, 0) \to (2, c)$ with shortcut $(1, c) \to (2, c)$, contradicting Lemma~\ref{lem:shortcut}. Consequently, whenever $s_1 < 4$ we must have $s_2 \le s_1$. For the remaining three regimes of column~$c$:
+\begin{itemize}
+  \item if $c < \min(s_1, s_2)$, then $(0,c) \to (1,c)$ and $(0,c) \to (2,c)$, and Lemma~\ref{lem:shortcut} with column~$0$ forces $(1,c) \to (2,c)$, so $\sigma_c = (0,1,2)$;
+  \item if $s_2 \le c < s_1$, then $(2,c) \to (0,c) \to (1,c)$, so $\sigma_c = (2,0,1)$;
+  \item if $s_1 \le c$ (hence $s_2 \le c$), then $(1,c) \to (0,c)$ and $(2,c) \to (0,c)$, and Lemma~\ref{lem:shortcut} with column~$0$ forces $(1,c) \to (2,c)$, so $\sigma_c = (1,2,0)$.
+\end{itemize}
+Thus the orientation is uniquely determined by the pair $(s_1, s_2)$ with either $s_1 = 4$ ($4$ choices for $s_2$) or $1 \le s_2 \le s_1 \le 3$ ($1 + 2 + 3 = 6$ choices), yielding exactly $10$ orientations.
+\end{proof}
+
+\subsection*{Eliminating the ten cases}
+For each pair $(s_1,s_2)$, use the row and column orders above. Write $x_u^j=p(u,j)$. Insert the five consecutive inequalities of the chain
+\[
+ x_u^0 < x_v^0 < x_u^1 < x_v^1 < x_u^2 < x_v^2
+\]
+for every directed edge $u\to v$. For each ordered nonadjacent pair $(u,v)$ require at least one of
+\[
+ x_v^0<x_u^0,\quad x_v^1<x_u^1,\quad x_v^2<x_u^2,\quad
+ x_u^1<x_v^0,\quad x_u^2<x_v^1 .
+\]
+These are the five ways the chain can fail because all positions are distinct. For example, in the $(4,4)$ case the path $(0,0)\to(0,1)\to(1,1)$ rules out the first three alternatives for its endpoints.
+
+The following finite check uses only comparisons on the 36 positions. Take the transitive closure of the strict inequalities. Close the branch if a position precedes itself. Discard each clause with a known true comparison and delete every comparison whose reverse is known. An empty clause closes the branch. An empty list of clauses would leave an open branch and fail the check.
+
+Choose a shortest remaining clause, breaking ties in lexicographic order of $(u,v)$ with squares in row-major order. For each surviving comparison in that clause, add it to a separate copy of the inequalities and repeat. Each child adds a previously undecided comparison, so the process terminates. Every possible representation must survive in at least one child.
+
+\[
+\begin{array}{c|rrrr}
+ &s_2=1&2&3&4\\\hline
+ s_1=1&8&&&\\
+ 2&2&2&&\\
+ 3&2&2&2&\\
+ 4&2&2&4&3
+\end{array}
+\]
+The entries count closed leaves. No branch remains open. The supplement gives the complete loop in \texttt{closure.py}. The Lean proof independently reduces the ten cases to four by relabelling rows and columns and reversing the word, then proves contradictions directly.
+
+All ten cases are refuted, proving that $\Rook_{3,4}$ has no $3$-uniform positional representation. Combined with Lemma~\ref{lem:mono}, induced subgraph monotonicity ($\Rook_{3,4} \hookrightarrow_{\mathrm{ind}} \Rook_{m,n}$ for $m \ge 3, n \ge 4$), and Theorem~\ref{thm:upper} for $m = 3$, this completes the proof of Theorem~\ref{thm:lower}. \qed
+
+\section*{Proof of Theorem~\ref{thm:bishop}: Bishop Graph Lower Bound}
+
+Recall that in the $m \times n$ bishop graph $\Bishop_{m,n}$, distinct squares $(r_1, c_1)$ and $(r_2, c_2)$ in $[m] \times [n]$ are adjacent if and only if they lie on the same diagonal: $r_1 + c_1 = r_2 + c_2$ or $r_1 + c_2 = r_2 + c_1$ (equivalently, $r_1 - c_1 = r_2 - c_2$).
+
+\begin{proof}[Proof of Theorem~\ref{thm:bishop}]
+For $m, n \ge 6$, define $\varphi : [3] \times [4] \to [m] \times [n]$ by
+\[
+  \varphi(r, c) = (r + c,\; 2 - r + c).
+\]
+Since $r \in \{0, 1, 2\}$ and $c \in \{0, 1, 2, 3\}$, we have $0 \le r + c \le 5 < m$ and $0 \le 2 - r + c \le 5 < n$, so $\varphi$ is well-defined. Moreover, for any $(r_1, c_1), (r_2, c_2) \in [3] \times [4]$:
+\begin{align*}
+  (r_1 + c_1) + (2 - r_1 + c_1) &= 2 + 2c_1, \\
+  (r_1 + c_1) - (2 - r_1 + c_1) &= 2r_1 - 2.
+\end{align*}
+Thus $\varphi$ is injective, and $\varphi(r_1, c_1)$ and $\varphi(r_2, c_2)$ are adjacent in $\Bishop_{m,n}$ if and only if $c_1 = c_2$ or $r_1 = r_2$ (with $(r_1, c_1) \neq (r_2, c_2)$), i.e., if and only if $(r_1, c_1)$ and $(r_2, c_2)$ are adjacent in $\Rook_{3,4}$. Therefore $\Rook_{3,4}$ is an induced subgraph of $\Bishop_{m,n}$, so $\Rep(\Bishop_{m,n}) \ge \Rep(\Rook_{3,4}) \ge 4$ by Theorem~\ref{thm:lower}.
+\end{proof}
+\section*{Formal Verification in Lean 4}
+
+The complete proof of Theorems~\ref{thm:upper}, \ref{thm:lower}, and~\ref{thm:bishop} has been formalized in zero-dependency Lean~4.36.0 (project \texttt{ChessboardRepNumber}, $5$ modules):
+\begin{itemize}
+  \item \texttt{WordRep.lean}: word-representability, $k$-uniformity, positional representations, equivalence with list-based words, and induced-subgraph pullbacks.
+  \item \texttt{Graphs.lean}: definitions of \texttt{RookGraph} and \texttt{BishopGraph}, subgrid monotonicity, transposition, and the induced embedding $\Rook_{3,4} \hookrightarrow_{\mathrm{ind}} \Bishop_{m,n}$ for $m, n \ge 6$.
+  \item \texttt{RookUpperBound.lean}: formal verification of $W_{m,n}$ (\texttt{rook\_\allowbreak representable\_\allowbreak min\_\allowbreak add\_\allowbreak one}).
+  \item \texttt{RookLowerBound.lean}: monotonicity in $k$, WLOG normalization, no-shortcut $3$-path lemma, $10$-orientation classification, $4$-orbit collapse, and the $9$-leaf refutation (\texttt{not\_\allowbreak isKRepresentable\_\allowbreak rook\_3\_4\_\allowbreak of\_\allowbreak lt\_\allowbreak four}).
+  \item \texttt{Main.lean}: exports \texttt{rook\_\allowbreak rep\_\allowbreak upper\_\allowbreak bound}, \texttt{rook\_\allowbreak rep\_\allowbreak number\_\allowbreak ge\_\allowbreak four}, \texttt{rook\_\allowbreak 3\_n\_\allowbreak rep\_\allowbreak number\_\allowbreak eq\_\allowbreak four}, and \texttt{bishop\_\allowbreak rep\_\allowbreak number\_\allowbreak ge\_\allowbreak four}.
+\end{itemize}
+Running \texttt{lake build} succeeds with zero errors and zero warnings, and \texttt{\#print axioms} confirms that all four flagship theorems depend strictly on the three standard axioms \texttt{[propext, Classical.choice, Quot.sound]} with no \texttt{sorryAx} and no \texttt{native\_decide}.
+
+\section*{Contributions and use of artificial intelligence}
+
+Jacob Budnitz set the research objective and the standards for verification and publication. Google Gemini explored constructions and obstructions with Python and CP-SAT, drafted the argument and manuscript, and developed the Lean formalization. OpenAI Codex reviewed the source comparison, replayed the Lean proofs, implemented the independent comparison check and revised the exposition.
+
+\begin{thebibliography}{9}
+
+\bibitem{HKP11}
+M.~M. Halld\'orsson, S.~Kitaev, and A.~Pyatkin,
+\emph{Alternation graphs},
+Lecture Notes in Computer Science \textbf{6986} (2011), 191--202.
+
+\bibitem{KL15}
+S.~Kitaev and V.~Lozin,
+\emph{Words and Graphs},
+Monographs in Theoretical Computer Science, Springer, 2015.
+
+\bibitem{KP26}
+S.~Kitaev and A.~Pyatkin,
+\emph{On the representation number of chessboard graphs},
+Acta Informatica \textbf{63}(4), Article 33 (2026),
+\href{https://doi.org/10.1007/s00236-026-00547-w}{doi:10.1007/s00236-026-00547-w},
+\href{https://arxiv.org/abs/2609.22311}{arXiv:2609.22311}.
+
+\end{thebibliography}
+
+\end{document}

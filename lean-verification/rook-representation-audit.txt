@@ -1,0 +1,35 @@
+# Representation numbers of rook graphs with three rows
+
+Release 1, December 13, 2026. From this directory run
+
+    python3 closure.py
+    cd ChessboardRepNumber
+    lake build
+    lake env lean Audit.lean
+
+Lean 4.36.0, no external packages. Compare with audit.log. All declarations below use namespace ChessboardRepNumber. Compile the reading edition with tectonic rook.tex.
+
+* Theorem 1, rook_rep_upper_bound. Positive dimensions, uniform multiplicity min(m,n)+1. Transposition and the round construction are in Graphs and RookUpperBound.
+* Theorem 2, rook_rep_number_ge_four and rook_3_n_rep_number_eq_four. The former excludes every natural k below four for at least three rows and four columns. The latter includes existence at four for exactly three rows.
+* Theorem 3, bishop_rep_number_ge_four. Both dimensions at least six. Lean proves exclusion below four via the diagonal embedding. Existence for bishops is cited from Kitaev and Pyatkin section 2.4.
+* Lemma 4 is proved in prose for finite graphs. posRep_succ handles the grid case used here. Lemma 5 uses no_shortcut_3path. Proposition 6 uses classify_10_orients. The refute_orient declarations discharge the cases in Lean.
+* The independent Python table reports s1, s2 and closed leaves. Number squares 4r+c and positions 12j+4r+c. Expected counts in order are 8,2,2,2,2,2,2,2,4,3. An open branch raises an exception. These counts, literature and priority are outside Lean.
+Input archive SHA-256 ba64b8bc08cc7eaba38d636844f27608432234151748ec85f5a2d56d3d0fb502
+
+ChessboardRepNumber.rook_rep_upper_bound (m n : Nat) (hm : 1 ≤ m) (hn : 1 ≤ n) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.RookGraph m n) (min m n + 1)
+'ChessboardRepNumber.rook_rep_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChessboardRepNumber.rook_rep_number_ge_four (m n : Nat) (hm : 3 ≤ m) (hn : 4 ≤ n) {k : Nat} (hk : k < 4) :
+  ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.RookGraph m n) k
+'ChessboardRepNumber.rook_rep_number_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChessboardRepNumber.rook_3_n_rep_number_eq_four (n : Nat) (hn : 4 ≤ n) :
+  ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.RookGraph 3 n) 4 ∧
+    ∀ (k : Nat), k < 4 → ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.RookGraph 3 n) k
+'ChessboardRepNumber.rook_3_n_rep_number_eq_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChessboardRepNumber.bishop_rep_number_ge_four (m n : Nat) (hm : 6 ≤ m) (hn : 6 ≤ n) {k : Nat} (hk : k < 4) :
+  ¬ChessboardRepNumber.IsKRepresentable (ChessboardRepNumber.BishopGraph m n) k
+'ChessboardRepNumber.bishop_rep_number_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+162010d6c627702cbfe955f9425a64c48246c902d57c30db5048526f35e7bdad  manuscripts/rook-representation.pdf
+d78f2fe0d1ce2b73aa9ef404dd6ed9210f574b8e9d571133598972799f9bd247  manuscripts/sources/rook-representation.tex
+aed41261de208a16ce2df5489c94482fe0899a7022667b6e9ed4ef31c699592b  manuscripts/sources/rook-representation-verification.zip

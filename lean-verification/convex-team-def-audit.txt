@@ -1,0 +1,38 @@
+3c59de5d8001c2b4c0be0ec0a3c3347ebf0282e18b13ce50ae5248bafba0a330  manuscripts/convex-team-def.pdf
+27e3466c3047ad86406ffa8cef1c19deb8d5da7a1cbaa87ac022832d749ac5a1  manuscripts/sources/convex-team-def-verification.zip
+
+Both local undefinability results and invariance for the encoded contexts. The reverse separation uses the original syntactic restrictions.
+
+'ConvexTeamDef.evalImpDownDia_convex' does not depend on any axioms
+ConvexTeamDef.evalImpDownDia_convex (φ : FormPLImpDownDia) : isConvex (evalImpDownDia φ)
+'ConvexTeamDef.evalImpDia_dep1' does not depend on any axioms
+ConvexTeamDef.evalImpDia_dep1 (p : Nat) : equivProp (evalImpDia (dep1Formula p)) (semDep1 p)
+'ConvexTeamDef.cxtBiModal_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexTeamDef.cxtBiModal_invariant {R : List Nat} {p q : Nat} (hp : ¬p ∈ R) (hq : ¬q ∈ R) (hpq : p ≠ q) (c : CxtBiModal)
+  (hvars : ∀ (r : Nat), r ∈ c.vars → r ∈ R) (t t' : Team) :
+  teamBisim R p q t t' →
+    (evalCxtBiModal c (semWitness R p) (semWitness R q) t ↔ evalCxtBiModal c (semWitness R p) (semWitness R q) t')
+'ConvexTeamDef.veedot_not_definable_in_biModal_over_DE' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexTeamDef.veedot_not_definable_in_biModal_over_DE :
+  ¬∃ c, ∀ (P₁ P₂ : TeamProp), isDE P₁ → isDE P₂ → equivProp (evalCxtBiModal c P₁ P₂) (semVeedot P₁ P₂)
+'ConvexTeamDef.veedot_not_locally_definable_in_PLImpDownDia' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexTeamDef.veedot_not_locally_definable_in_PLImpDownDia :
+  ¬∃ c,
+      ∀ (φ₁ φ₂ : FormPLImpDownDia),
+        equivProp (evalImpDownDia (substCxtImpDownDia c φ₁ φ₂)) (semVeedot (evalImpDownDia φ₁) (evalImpDownDia φ₂))
+'ConvexTeamDef.veedot_not_locally_definable_in_PLImpDia' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexTeamDef.veedot_not_locally_definable_in_PLImpDia :
+  ¬∃ c,
+      c.isDownjFree ∧
+        ∀ (φ₁ φ₂ : FormPLImpDia),
+          equivProp (evalCxtImpDownDia c (evalImpDia φ₁) (evalImpDia φ₂)) (semVeedot (evalImpDia φ₁) (evalImpDia φ₂))
+'ConvexTeamDef.vee_not_definable_in_PLImpDownDia_over_DE' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexTeamDef.vee_not_definable_in_PLImpDownDia_over_DE :
+  ¬∃ c, ∀ (P₁ P₂ : TeamProp), isDE P₁ → isDE P₂ → equivProp (evalCxtImpDownDia c P₁ P₂) (semVee P₁ P₂)
+'ConvexTeamDef.imp_not_definable_in_PLVeedotDepDia_over_DE' does not depend on any axioms
+ConvexTeamDef.imp_not_definable_in_PLVeedotDepDia_over_DE :
+  ¬∃ c, ∀ (P₁ P₂ : TeamProp), isDE P₁ → isDE P₂ → equivProp (evalCxtVeedot c P₁ P₂) (semImp P₁ P₂)
+'ConvexTeamDef.mutual_non_compositional_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexTeamDef.mutual_non_compositional_extension :
+  (¬∃ c, ∀ (P₁ P₂ : TeamProp), isConvex P₁ → isConvex P₂ → equivProp (evalCxtImpDownDia c P₁ P₂) (semVeedot P₁ P₂)) ∧
+    ¬∃ c, ∀ (P₁ P₂ : TeamProp), isConvex P₁ → isConvex P₂ → equivProp (evalCxtVeedot c P₁ P₂) (semImp P₁ P₂)

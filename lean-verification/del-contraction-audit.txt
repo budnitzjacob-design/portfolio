@@ -1,0 +1,111 @@
+b68cf3d91f493eed4573b5ec5c89e12ae1bb96d5a63c514499a4dbea630836ad  manuscripts/del-contraction.pdf
+a0796c0efa97d51eaebc9e0768440e195d34a39d077a94645131280991dd00e3  manuscripts/sources/del-contraction-verification.zip
+
+Soundness, reduction, incompleteness without both rules, frame tests and selected announcement results. Completeness and derivation of A6 assume static completeness.
+
+'DelContraction.gdel_re_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DelContraction.gdel_re_sound {φ : DelContraction.Formula} (h : DelContraction.ProvGDEL_RE φ) : DelContraction.Valid φ
+'DelContraction.gdel_re_static_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+DelContraction.gdel_re_static_reduction (φ : DelContraction.Formula) :
+  ∃ ψ, ψ.isStatic ∧ DelContraction.ProvGDEL_RE (φ.iff ψ)
+'DelContraction.gdel_re_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+DelContraction.gdel_re_complete
+  (hKAll_complete : ∀ (ψ : DelContraction.Formula), ψ.isStatic → DelContraction.Valid ψ → DelContraction.ProvKAll ψ)
+  {φ : DelContraction.Formula} (hvalid : DelContraction.Valid φ) : DelContraction.ProvGDEL_RE φ
+'DelContraction.gdel_re_derives_A6' depends on axioms: [propext, Classical.choice, Quot.sound]
+DelContraction.gdel_re_derives_A6
+  (hKAll_complete : ∀ (ψ : DelContraction.Formula), ψ.isStatic → DelContraction.Valid ψ → DelContraction.ProvKAll ψ)
+  (n₁ n₂ : Nat) (Q₁ Qp₁ : Nat → Fin n₁ → Fin n₁ → Bool) (pre₁ : Fin n₁ → DelContraction.Formula)
+  (Q₂ Qp₂ : Nat → Fin n₂ → Fin n₂ → Bool) (pre₂ : Fin n₂ → DelContraction.Formula) (e : Fin n₁) (f : Fin n₂)
+  (φ : DelContraction.Formula) :
+  DelContraction.ProvGDEL_RE
+    ((DelContraction.Formula.dyn n₁ Q₁ Qp₁ pre₁ e (DelContraction.Formula.dyn n₂ Q₂ Qp₂ pre₂ f φ)).iff
+      (DelContraction.Formula.dyn (n₁ * n₂) (DelContraction.composeQ Q₁ Q₂) (DelContraction.composeQp Qp₁ Q₂ Qp₂)
+        (DelContraction.composePre Q₁ Qp₁ pre₁ pre₂) (DelContraction.composePair e f) φ))
+'DelContraction.gdel_noA6_incomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+DelContraction.gdel_noA6_incomplete : ¬DelContraction.ProvGDEL_noA6 DelContraction.witnessFormula
+'DelContraction.preserves_trans_iff' does not depend on any axioms
+DelContraction.preserves_trans_iff {E : Type} (F : DelContraction.EventFrame E) :
+  (∀ (W : Type) (R : W → W → Prop), DelContraction.IsTrans R → DelContraction.IsTrans (DelContraction.fullUpdRel R F)) ↔
+    DelContraction.TransPresCond F
+'DelContraction.preserves_trans_arbitrary_pre' does not depend on any axioms
+DelContraction.preserves_trans_arbitrary_pre {E : Type} (F : DelContraction.EventFrame E)
+  (hF : DelContraction.TransPresCond F) {W : Type} (R : W → W → Prop) (hR : DelContraction.IsTrans R)
+  (pre : E → W → Prop) : DelContraction.IsTrans (DelContraction.updRel R F pre)
+'DelContraction.preserves_euclid_iff' does not depend on any axioms
+DelContraction.preserves_euclid_iff {E : Type} (F : DelContraction.EventFrame E) :
+  (∀ (W : Type) (R : W → W → Prop),
+      DelContraction.IsEuclid R → DelContraction.IsEuclid (DelContraction.fullUpdRel R F)) ↔
+    DelContraction.EuclidPresCond F
+'DelContraction.preserves_euclid_arbitrary_pre' does not depend on any axioms
+DelContraction.preserves_euclid_arbitrary_pre {E : Type} (F : DelContraction.EventFrame E)
+  (hF : DelContraction.EuclidPresCond F) {W : Type} (R : W → W → Prop) (hR : DelContraction.IsEuclid R)
+  (pre : E → W → Prop) : DelContraction.IsEuclid (DelContraction.updRel R F pre)
+'DelContraction.preserves_refl_iff' does not depend on any axioms
+DelContraction.preserves_refl_iff {E : Type} (F : DelContraction.EventFrame E) :
+  (∀ (W : Type) (R : W → W → Prop), DelContraction.IsRefl R → DelContraction.IsRefl (DelContraction.fullUpdRel R F)) ↔
+    DelContraction.IsRefl F.P
+'DelContraction.preserves_symm_iff' does not depend on any axioms
+DelContraction.preserves_symm_iff {E : Type} (F : DelContraction.EventFrame E) :
+  (∀ (W : Type) (R : W → W → Prop), DelContraction.IsSymm R → DelContraction.IsSymm (DelContraction.fullUpdRel R F)) ↔
+    DelContraction.IsSymm F.Qp ∧ DelContraction.IsSymm F.P
+'DelContraction.preserves_serial_iff' does not depend on any axioms
+DelContraction.preserves_serial_iff {E : Type} (F : DelContraction.EventFrame E) :
+  (∀ (W : Type) (R : W → W → Prop),
+      DelContraction.IsSerial R → DelContraction.IsSerial (DelContraction.fullUpdRel R F)) ↔
+    DelContraction.IsSerial F.P
+'DelContraction.kd45_basin_dichotomy' does not depend on any axioms
+DelContraction.kd45_basin_dichotomy {E : Type} (F : DelContraction.EventFrame E) :
+  (∀ (W : Type) (R : W → W → Prop), DelContraction.IsKD45 R → DelContraction.IsKD45 (DelContraction.fullUpdRel R F)) ↔
+    DelContraction.IsKD45 F.P ∧
+      ∀ (e₁ e₂ c : E), F.P e₁ c → F.P e₂ c → (∃ f, F.Qp e₁ f) → ∀ (g : E), F.P e₂ g → F.Qp e₂ g
+'DelContraction.s5_class_dichotomy' does not depend on any axioms
+DelContraction.s5_class_dichotomy {E : Type} (F : DelContraction.EventFrame E) :
+  (∀ (W : Type) (R : W → W → Prop), DelContraction.IsEquiv R → DelContraction.IsEquiv (DelContraction.fullUpdRel R F)) ↔
+    DelContraction.IsEquiv F.P ∧ ∀ (e₁ e₂ x y : E), F.P e₁ x → F.P e₁ y → F.Qp e₁ e₂ → F.Qp x y
+'DelContraction.equivEventCounterexample_breaks_4_and_5' does not depend on any axioms
+DelContraction.equivEventCounterexample_breaks_4_and_5 :
+  ¬DelContraction.IsTrans (DelContraction.fullUpdRel Eq DelContraction.equivEventCounterexample) ∧
+    ¬DelContraction.IsEuclid (DelContraction.fullUpdRel Eq DelContraction.equivEventCounterexample)
+'DelContraction.hpal_breaks_s5_introspection' depends on axioms: [propext]
+DelContraction.hpal_breaks_s5_introspection :
+  have M' := DelContraction.hpalUpdate DelContraction.s5ThreeWorld (DelContraction.Formula.atom 0);
+  ¬DelContraction.IsTrans (M'.R 0) ∧ ¬DelContraction.IsEuclid (M'.R 0) ∧ ¬DelContraction.IsSymm (M'.R 0)
+'DelContraction.self_guarded_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+DelContraction.self_guarded_preserved (φ : DelContraction.Formula) (α : DelContraction.NNF)
+  (heq : ∀ (M : DelContraction.KripkeModel) (w : M.W), DelContraction.sat φ M w ↔ DelContraction.sat α.toFormula M w)
+  (hsg : DelContraction.SelfGuarded φ α) : DelContraction.PreservedIn (fun x => True) φ
+'DelContraction.multiagent_s5_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+DelContraction.multiagent_s5_countermodel :
+  ∃ M,
+    DelContraction.IsEquiv (M.R 0) ∧
+      DelContraction.IsEquiv (M.R 1) ∧
+        ∃ w,
+          DelContraction.sat DelContraction.multiAgentS5WitnessFormula M w ∧
+            ¬DelContraction.sat DelContraction.multiAgentS5WitnessFormula
+                (DelContraction.hpalUpdate M DelContraction.multiAgentS5WitnessFormula.neg) w
+'DelContraction.Ba_p_preserved_in_KD4' does not depend on any axioms
+DelContraction.Ba_p_preserved_in_KD4 (p a : Nat) :
+  DelContraction.PreservedIn (fun M => DelContraction.IsSerial (M.R a) ∧ DelContraction.IsTrans (M.R a))
+    (DelContraction.Formula.bel a (DelContraction.Formula.atom p))
+'DelContraction.Ba_p_not_preserved_in_KD' depends on axioms: [propext]
+DelContraction.Ba_p_not_preserved_in_KD :
+  ¬DelContraction.PreservedIn (fun M => DelContraction.IsSerial (M.R 0))
+      (DelContraction.Formula.bel 0 (DelContraction.Formula.atom 0))
+'DelContraction.Ba_p_not_preserved_in_K45' does not depend on any axioms
+DelContraction.Ba_p_not_preserved_in_K45 :
+  ¬DelContraction.PreservedIn (fun M => DelContraction.IsTrans (M.R 0) ∧ DelContraction.IsEuclid (M.R 0))
+      (DelContraction.Formula.bel 0 (DelContraction.Formula.atom 0))
+'DelContraction.A6_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+DelContraction.A6_valid (n₁ n₂ : Nat) (Q₁ Qp₁ : Nat → Fin n₁ → Fin n₁ → Bool) (pre₁ : Fin n₁ → DelContraction.Formula)
+  (Q₂ Qp₂ : Nat → Fin n₂ → Fin n₂ → Bool) (pre₂ : Fin n₂ → DelContraction.Formula) (e : Fin n₁) (f : Fin n₂)
+  (φ : DelContraction.Formula) :
+  DelContraction.Valid
+    ((DelContraction.Formula.dyn n₁ Q₁ Qp₁ pre₁ e (DelContraction.Formula.dyn n₂ Q₂ Qp₂ pre₂ f φ)).iff
+      (DelContraction.Formula.dyn (n₁ * n₂) (DelContraction.composeQ Q₁ Q₂) (DelContraction.composeQp Qp₁ Q₂ Qp₂)
+        (DelContraction.composePre Q₁ Qp₁ pre₁ pre₂) (DelContraction.composePair e f) φ))
+'DelContraction.witnessFormula_valid' does not depend on any axioms
+DelContraction.witnessFormula_valid : DelContraction.Valid DelContraction.witnessFormula
+'DelContraction.multiagent_T_self_refuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+DelContraction.multiagent_T_self_refuting :
+  DelContraction.SelfRefutingIn (fun M => DelContraction.IsRefl (M.R 1)) DelContraction.multiAgentS5WitnessFormula

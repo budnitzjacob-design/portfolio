@@ -1,0 +1,40 @@
+06dc9961ee3dc8abf997067ad9ca4de62159ee964ca3ae91bac9a353bc899de8  manuscripts/weak-relevant-term.pdf
+97237830ca6928c5ee385d412a13ed474148f20dd6cca98b079f8cd988dc7893  manuscripts/sources/weak-relevant-term-verification.zip
+
+Boolean acceptance, single-output derivability and validity are equivalent. Occurrence counts and descent are checked. The space analysis is informal.
+
+'WeakRelevantTerm.forces_mono' does not depend on any axioms
+WeakRelevantTerm.forces_mono (M : BPlusModel) {a b : M.frame.K} (hle : M.frame.le a b) (A : Form) :
+  forces M a A → forces M b A
+'WeakRelevantTerm.verification_lemma' does not depend on any axioms
+WeakRelevantTerm.verification_lemma (M : BPlusModel) (A B : Form) :
+  (∀ (x : M.frame.K), M.frame.O x → forces M x (A.imp B)) ↔ ∀ (a : M.frame.K), forces M a A → forces M a B
+'WeakRelevantTerm.hilbert_sound' does not depend on any axioms
+WeakRelevantTerm.hilbert_sound {A : Form} (h : HilbertBPlus A) : validFormula A
+'WeakRelevantTerm.cbplus_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakRelevantTerm.cbplus_sound {Γ : FSeq} (h : CBPlus Γ) : validFSeq Γ
+'WeakRelevantTerm.provSat_depth_invar' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakRelevantTerm.provSat_depth_invar (k₁ k₂ : Nat) (Γ : List Form) (C : Form) :
+  listImpDepth Γ ≤ k₁ → C.impDepth ≤ k₁ → listImpDepth Γ ≤ k₂ → C.impDepth ≤ k₂ → provSat k₁ Γ C = provSat k₂ Γ C
+'WeakRelevantTerm.prov0_sound_cbplus' depends on axioms: [propext, Quot.sound]
+WeakRelevantTerm.prov0_sound_cbplus (F : Form) : prov0 F = true → CBPlus (FSeq.singleOut F)
+'WeakRelevantTerm.provExact_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakRelevantTerm.provExact_cut {Ω S : List Form} {C : Form} (hΩS : ∀ (F : Form), F ∈ S → provExact Ω F = true)
+  (hSC : provExact S C = true) : provExact Ω C = true
+'WeakRelevantTerm.canon_truth_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakRelevantTerm.canon_truth_set (C : Form) (Γ : List Form) (hp : ListPrime Γ) :
+  forces canonModel (CanonWorld.set Γ hp) C ↔ provExact Γ C = true
+'WeakRelevantTerm.prov0_complete_sem' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakRelevantTerm.prov0_complete_sem {F : Form} (h : validFormula F) : prov0 F = true
+'WeakRelevantTerm.bplus_grand_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakRelevantTerm.bplus_grand_equivalence (F : Form) :
+  (prov0 F = true ↔ CBPlus (FSeq.singleOut F)) ∧
+    (prov0 F = true ↔ validFormula F) ∧ (CBPlus (FSeq.singleOut F) ↔ validFormula F)
+'WeakRelevantTerm.strata_sum_eq_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakRelevantTerm.strata_sum_eq_size (F : Form) : sumOcc F.impDepth F = F.size
+'WeakRelevantTerm.stratum_step_imp' depends on axioms: [propext]
+WeakRelevantTerm.stratum_step_imp {d : Nat} {F A B : Form} (h : A.imp B ∈ stratum d F) :
+  A ∈ stratum (d + 1) F ∧ B ∈ stratum (d + 1) F
+'WeakRelevantTerm.stratum_closed_satForm' depends on axioms: [propext, Quot.sound]
+WeakRelevantTerm.stratum_closed_satForm {d : Nat} {F A : Form} (h : A ∈ stratum d F) (Φ : List Form) :
+  Φ ∈ satForm A → ∀ (G : Form), G ∈ Φ → G ∈ stratum d F

@@ -223,7 +223,7 @@
     }
   ];
 
-  const CANDIDATES = [
+  const RESULTS = [
     /* ---------- STRUCTURAL & GENERAL THEOREMS ---------- */
     {
       "slug": "erdos-778-ii",
@@ -797,7 +797,7 @@
   ];
 
   // Apply both limits before search, filtering and view counts.
-  const RESULTS = CANDIDATES.slice(0, 50);
+  RESULTS.splice(50);
   RESULTS.filter(item => item.flagship).slice(17).forEach(item => {
     item.flagship = false;
   });

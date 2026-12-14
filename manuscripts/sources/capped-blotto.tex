@@ -1,0 +1,145 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title[Capped allocations in Colonel Blotto]{\LARGE\bfseries The value of Colonel Blotto\\with capped marginal distributions}
+\author{Jacob Budnitz}
+\date{December 14, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+
+\begin{abstract}
+In the continuous Colonel Blotto game with common values, the usual General Lotto marginals can require bids above the smaller budget. We cap the support intervals at that budget and couple the larger player's shortfalls from their endpoints. A scalar equation and a support test then give the exact value. For three fields with one dominant value and two equal smaller values, we give the full range of the test. An atom at the cap makes the tie rule decisive for the proposed strategies.
+\end{abstract}
+\maketitle
+\vspace{-2.3\baselineskip}
+\section{A value formula}
+Players $A,B$ independently randomize over nonnegative vectors with sums $1,b$ respectively, where $0<b<1$. There are $n\ge3$ fields with common values $v_i>0$ summing to one. The higher bid takes the value of each field. Ties split the value equally unless specified otherwise. Payoffs add across fields.
+
+For $t>0$ set
+\[
+ u_i=\min\{b,v_i/t\},\qquad U=\sum_i u_i,\qquad H=\sum_i\frac{u_i^2}{2v_i}.
+\]
+\begin{theorem}
+Suppose $nb>1$. Take the unique $t>0$ solving $U-tH=1$. If $U\ge1+b$, the game has value $tb$ to $B$ and $1-tb$ to $A$. Player $B$ has an optimal strategy. For every $\epsilon>0$, player $A$ has a strategy within $\epsilon$ of the value. If ties at $b$ go to $A$, the constructions below give an exact equilibrium without perturbation.
+\end{theorem}
+
+Indeed each summand of $U-tH$ is $b-tb^2/(2v_i)$ up to $t=v_i/b$ and $v_i/(2t)$ thereafter. The two expressions agree at the transition. The sum decreases continuously from $nb$ to zero.
+
+When $\max_i v_i\le b/2$, the root is $1/2$ and $u_i=2v_i$. This is the familiar General Lotto range \cite{prg,bg}. Outside it, those intervals cannot all fit inside $B$'s budget. The point of the test is that shorter intervals can still certify an exact value. We make no claim of necessity for this test or of uniqueness for the marginals.
+
+\section{Coupling the shortfalls}
+Write $a=b/H$. The support test gives $0<a\le t$ since $tH=U-1\ge b$. Let $X_i,Y_i$ denote bids by $A,B$. Use the following marginal laws, where $L_i$ is uniform on $[0,u_i]$ and $\delta_0$ is unit mass at zero.
+\[
+ \begin{aligned}
+ u_i-X_i &\sim (1-tu_i/v_i)\delta_0+(tu_i/v_i)L_i,\\
+ Y_i &\sim (1-au_i/v_i)\delta_0+(au_i/v_i)L_i .
+ \end{aligned}
+\]
+The coefficients are probabilities because $au_i\le tu_i\le v_i$. By Perchet, Rigollet and Le Gouic \cite[Proposition 4]{prg}, zero-inflated uniforms on these intervals with positive uniform weights admit a constant-sum coupling if their total mean is at least the largest endpoint. For the shortfalls the total mean is $tH=U-1\ge b$, and for $Y$ it is $aH=b$. Both dominate every $u_i$. Subtracting the coupled shortfalls from the endpoints gives $\sum X_i=1$ on every draw up to null sets.
+
+\section{Deviation bounds and ties}
+Against $Y_i$, a bid $x\ge0$ earns $A$ at most $v_i-au_i+ax$. This affine bound counts a tie at zero as a full win and reaches $v_i$ at $u_i$. Thus $B$ guarantees at least $a(U-1)=tb$ by summation, for either convention.
+
+First give ties at $b$ to $A$. Against $X_i$, a bid $y\in[0,b]$ earns $B$ at most $ty$. Indeed the continuous part has density $t/v_i$ on the interval, and a positive endpoint atom requires $u_i=b$. Summing gives the opposite guarantee and proves equilibrium for this rule.
+
+With equal splitting, if $v_i>tb$, bidding all of $b$ on field $i$ against $X$ earns $B$ exactly $tb+(v_i-tb)/2$. All other bids are zero and each $X_j$ is positive almost surely. This strictly exceeds the value proved below. It rules out the unmodified strategy, leaving open whether a different optimal strategy for $A$ exists.
+
+Fix $0<\eta<1$. On each draw let $J=\{i:X_i=b\}$ and $k=|J|$. If $k=0$ leave the draw unchanged. Otherwise $kb<1$ almost surely, since $nb>1$ and every remaining coordinate is positive. Multiply all remaining bids by $1-\eta$ and add $\eta(1-kb)/k$ to each bid in $J$. The sum stays one. Every endpoint atom at $b$ now wins outright against all feasible bids. A win or tie for $B$ on another coordinate requires the original bid to be at most $y+\eta$, since no bid fell by more than $\eta$. On $X_i<b$ the original law has density bounded by $t/v_i$. Thus $B$ earns at most $t(y+\eta)$ per field and at most $tb+nt\eta$ overall. Pure deviation bounds extend to mixtures by averaging. Letting $\eta$ decrease to zero proves the value assertion.
+
+\newpage
+\section{Three fields with a dominant value}
+\begin{corollary}
+Let $v_3=v>1/2$, $v_1=v_2=w=(1-v)/2$, and $1/2\le b<1$. The support test holds precisely up to $b_c=1/(1+\sqrt{2-1/v})$. With $b_0=4v/(9v-1)$ the value to $B$ is $bt$, where
+\[
+ t=\begin{cases}
+ 2(3b-1)/[b^2(2/w+1/v)] & b\le b_0,\\
+ \dfrac{v}{b^2}\left(\sqrt{(1-b)^2+b^2(1-v)/v}-(1-b)\right)
+ & b_0<b\le b_c .
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+At $t=v/b$ the mean sum is $b/(2v)<1$, so the largest field is capped at the root. At $t=w/b$ the sum is $b(2-w/(2v))$, equal to one at $b_0>1/2$. Below this threshold all endpoints equal $b$, so $U=3b\ge1+b$ and the equation is linear. Above it the equation becomes $w/t+b-tb^2/(2v)=1$, giving the positive quadratic root displayed above. Now $U\ge1+b$ means $t\le2w$. At $2w$ the mean sum is $1/2+b-wb^2/v$, strictly increasing on $[1/2,1]$ and equal to one at $b_c$. At $b_0$ the root $w/b_0$ is strictly below $2w$, so $b_0<b_c$.
+\end{proof}
+
+For example, take $(v_1,v_2,v_3)=(1/5,1/5,3/5)$ and $b=1/2$. Then $t=12/35$, so the value to $B$ is $6/35$. Against the unperturbed allocation with split ties, bidding the full budget on the third field instead yields $27/70$. The discrepancy is exactly half the value of the atom there.
+
+The mixability criterion and the uncapped solution are prior work. We have not located the capped value test in the literature on common heterogeneous values. Priority for the test and the three-field specialization remains uncertain.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz supplied the three-field draft and verification files and directed the review and revision. OpenAI Codex identified the endpoint deviation and a gap in the original coupling argument, developed the shortfall construction and perturbation, generalized the value formula, wrote the revised paper and formalized parts of its algebra in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{bg} M. Bichler and A. Ghosh, \emph{Efficient equilibrium computation in Colonel Blotto games}, \href{https://arxiv.org/abs/2611.05221}{arXiv:2611.05221}, Theorems 4.1 and 5.1.
+\bibitem{prg} V. Perchet, P. Rigollet and T. Le Gouic, \emph{An algorithmic solution to the Blotto game using multi-marginal couplings}, \href{https://arxiv.org/abs/2202.07318v2}{arXiv:2202.07318v2}, Proposition 4 and Appendix B.3.
+\end{thebibliography}
+\end{document}

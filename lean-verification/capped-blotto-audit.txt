@@ -1,0 +1,25 @@
+The value of Colonel Blotto with capped marginal distributions
+
+Partial Lean proof with Lean 4.36.0 and mathlib v4.36.0. Capped.parameters and Capped.support check the scalar budget and probability conditions. Capped.security sums assumed payoff bounds. Capped.cap_gain checks the strict arithmetic gain. The coupling uses Perchet et al., Proposition 4. The marginal laws, perturbation, value argument, root and three-field corollary have written proofs.
+
+Extract into a clean directory with elan installed. Run
+lake exe cache get
+lake env lean Capped.lean
+Compare with audit.txt. To typeset run tectonic capped-blotto.tex.
+
+Capped.parameters {b t a U H : ℝ} (hb : 0 < b) (hh : 0 < H) (he : U - t * H = 1) (hc : 1 + b ≤ U) (ha : a = b / H) :
+  0 < a ∧ a ≤ t ∧ a * H = b ∧ b ≤ t * H ∧ a * (U - 1) = t * b
+'Capped.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Capped.support {b t a v u : ℝ} (hb : 0 < b) (ht : 0 < t) (hv : 0 < v) (hu : u = min b (v / t)) (ha : 0 < a)
+  (hat : a ≤ t) : 0 < u ∧ u ≤ b ∧ 0 < a * u / v ∧ a * u / v ≤ 1 ∧ 0 < t * u / v ∧ t * u / v ≤ 1 ∧ (u = b ∨ t * u = v)
+'Capped.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Capped.security {n : ℕ} {b t a : ℝ} (v u x y p q : Fin n → ℝ) (e : ℝ) (hv : ∑ i, v i = 1) (hx : ∑ i, x i = 1)
+  (hy : ∑ i, y i = b) (h : a * (∑ i, u i - 1) = t * b) (hp : ∀ (i : Fin n), p i ≤ v i - a * u i + a * x i)
+  (hq : ∀ (i : Fin n), q i ≤ t * (y i + e)) : ∑ i, p i ≤ 1 - t * b ∧ ∑ i, q i ≤ t * b + ↑n * t * e
+'Capped.security' depends on axioms: [propext, Classical.choice, Quot.sound]
+Capped.cap_gain {b t v : ℝ} (h : t * b < v) : t * b < t * b + (v - t * b) / 2
+'Capped.cap_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+d02f102eb1e4ab3b3049f5ca83d410dd7c80dbc86a14a8402ea1e729033017ef  manuscripts/capped-blotto.pdf
+c8db6ff527d1ee5aa7ec99cc79c856af9dbd45a1b530b450ae83aa0db557f82b  manuscripts/sources/capped-blotto.tex
+3da0495fc9e38cd6ebcd810e29ddabdc7f81cf7f67bf4a8aa500cb3ba7fbd423  manuscripts/sources/capped-blotto-verification.zip

@@ -1,0 +1,161 @@
+Conjunctive preimages of tier-based languages
+
+Lean 4.36.0 checks the source grammar, the exclusion of every MITSL language agreeing on nonempty words, the full-word preimage, fixed-width DFA test, tier-count hierarchy and incomparability witnesses. The extension from lists to sets and the implication for varieties are explained in prose. The DFA test takes the factor width as input.
+
+Unzip in a clean folder with elan installed. Run
+shasum -a 256 -c SHA256SUMS
+lake build
+lake env lean Audit.lean
+tectonic subregular-phonology.tex
+Compare types and axiom dependencies with replay.txt. The root module imports six files. Audit.lean is the full 35-declaration replay. The original AxiomAudit module lists a subset. Inspect positive_obstruction and positive_counter_not_mitsl for the positive-word statement. No external dependencies.
+
+SubregularPhonology.L_abc_isTSL3 : SubregularPhonology.IsTSL 3 SubregularPhonology.L_abc
+'SubregularPhonology.L_abc_isTSL3' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.mitsl_not_closed_conjPreimage : ¬SubregularPhonology.IsAnyMITSL SubregularPhonology.L_counter
+'SubregularPhonology.mitsl_not_closed_conjPreimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.mtsl_not_closed_conjPreimage : ¬SubregularPhonology.IsAnyMTSL SubregularPhonology.L_counter
+'SubregularPhonology.mtsl_not_closed_conjPreimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.itsl_not_closed_conjPreimage : ¬SubregularPhonology.IsAnyITSL SubregularPhonology.L_counter
+'SubregularPhonology.itsl_not_closed_conjPreimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.tsl_not_closed_conjPreimage : ¬SubregularPhonology.IsAnyTSL SubregularPhonology.L_counter
+'SubregularPhonology.tsl_not_closed_conjPreimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.mtsl_iff_canonical_closure {m : Nat} (k : Nat) (L : SubregularPhonology.Lang (Fin m)) :
+  SubregularPhonology.IsMTSL k L ↔ ∀ (w : List (Fin m)), (∀ (T : Fin m → Bool), SubregularPhonology.cl T k L w) → L w
+'SubregularPhonology.mtsl_iff_canonical_closure' depends on axioms: [propext, Quot.sound]
+SubregularPhonology.mtsl_tier_bound {m : Nat} (k : Nat) (L : SubregularPhonology.Lang (Fin m)) :
+  SubregularPhonology.IsMTSL k L → SubregularPhonology.IsMTSLCount k (2 ^ m) L
+'SubregularPhonology.mtsl_tier_bound' depends on axioms: [propext, Quot.sound]
+SubregularPhonology.decideMTSL_iff {n m : Nat} (A : SubregularPhonology.DFA n m) (k : Nat) (hk : k ≥ 1) :
+  SubregularPhonology.decideMTSL A k = true ↔ SubregularPhonology.IsMTSL k A.language
+'SubregularPhonology.decideMTSL_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.tier_count_hierarchy (m k : Nat) (hk : k ≥ 2) :
+  SubregularPhonology.IsMTSLCount k (m + 1) (SubregularPhonology.L_count m k) ∧
+    ¬SubregularPhonology.IsMTSLCount k m (SubregularPhonology.L_count m k)
+'SubregularPhonology.tier_count_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.L_FL_isITSL : SubregularPhonology.IsITSL 1 3 SubregularPhonology.L_FL
+'SubregularPhonology.L_FL_isITSL' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.L_FL_not_MTSL : ¬SubregularPhonology.IsAnyMTSL SubregularPhonology.L_FL
+'SubregularPhonology.L_FL_not_MTSL' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.L_FL_isMITSL : SubregularPhonology.IsAnyMITSL SubregularPhonology.L_FL
+'SubregularPhonology.L_FL_isMITSL' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.L_2T_isMTSL2 : SubregularPhonology.IsMTSLCount 2 2 SubregularPhonology.L_2T
+'SubregularPhonology.L_2T_isMTSL2' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.L_2T_not_ITSL : ¬SubregularPhonology.IsAnyITSL SubregularPhonology.L_2T
+'SubregularPhonology.L_2T_not_ITSL' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.L_2T_isMITSL : SubregularPhonology.IsAnyMITSL SubregularPhonology.L_2T
+'SubregularPhonology.L_2T_isMITSL' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.positive_obstruction (L : SubregularPhonology.Lang SubregularPhonology.Gamma4)
+  (agree : ∀ (w : List SubregularPhonology.Gamma4), w ≠ [] → (L w ↔ SubregularPhonology.L_counter w)) :
+  ¬SubregularPhonology.IsAnyMITSL L
+'SubregularPhonology.positive_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.positive_counter_not_mitsl :
+  ¬SubregularPhonology.IsAnyMITSL fun w =>
+      w ≠ [] ∧ SubregularPhonology.conjPreimage SubregularPhonology.psiCounter SubregularPhonology.L_abc w
+'SubregularPhonology.positive_counter_not_mitsl' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.liftWord_append {α β : Type} (ψ : SubregularPhonology.JoinSemigroupHom α β) (w₁ w₂ : List α)
+  (u : List β) : u ∈ ψ.liftWord (w₁ ++ w₂) ↔ ∃ u₁ u₂, u₁ ∈ ψ.liftWord w₁ ∧ u₂ ∈ ψ.liftWord w₂ ∧ u = u₁ ++ u₂
+'SubregularPhonology.liftWord_append' depends on axioms: [propext, Quot.sound]
+SubregularPhonology.itsl_block_dichotomy {α : Type} {m k : Nat} {L : SubregularPhonology.Lang α}
+  (h : SubregularPhonology.IsITSL m k L) (e x : α) :
+  (∀ (p q : List α) (r : Nat),
+      L
+          (p ++ List.replicate m e ++ SubregularPhonology.repeatList (SubregularPhonology.block m e x) r ++
+              List.replicate m e ++
+            q) ↔
+        L (p ++ List.replicate m e ++ List.replicate m e ++ q)) ∨
+    ∀ (r : Nat),
+      r ≥ k →
+        ∀ (p q p' q' : List α),
+          L
+              (p ++ List.replicate m e ++ SubregularPhonology.repeatList (SubregularPhonology.block m e x) r ++
+                  List.replicate m e ++
+                q') →
+            L
+                (p' ++ List.replicate m e ++ SubregularPhonology.repeatList (SubregularPhonology.block m e x) r ++
+                    List.replicate m e ++
+                  q) →
+              L
+                (p ++ List.replicate m e ++ SubregularPhonology.repeatList (SubregularPhonology.block m e x) r ++
+                    List.replicate m e ++
+                  q)
+'SubregularPhonology.itsl_block_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.itsl_block_factorization {α : Type} (m : Nat)
+  (P : List (SubregularPhonology.Sym α) → α → List (SubregularPhonology.Sym α) → Bool) (e x : α) (p q : List α)
+  (r : Nat) :
+  SubregularPhonology.itslProject m P
+      (p ++ List.replicate m e ++ SubregularPhonology.repeatList (SubregularPhonology.block m e x) r ++
+          List.replicate m e ++
+        q) =
+    SubregularPhonology.prefProj m P e p ++ SubregularPhonology.repeatList (SubregularPhonology.blockProj m P e x) r ++
+      SubregularPhonology.suffProj m P e q
+'SubregularPhonology.itsl_block_factorization' depends on axioms: [propext, Quot.sound]
+SubregularPhonology.itsl_mono_m {α : Type} {m₁ m₂ k : Nat} {L : SubregularPhonology.Lang α} (hle : m₁ ≤ m₂)
+  (h : SubregularPhonology.IsITSL m₁ k L) : SubregularPhonology.IsITSL m₂ k L
+'SubregularPhonology.itsl_mono_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.sl_ssc {α : Type} {k : Nat} {L : SubregularPhonology.Lang α} (hSL : SubregularPhonology.IsSL k L)
+  {a x b c d : List α} (hx : x.length ≥ k - 1) (h1 : L (a ++ x ++ b)) (h2 : L (c ++ x ++ d)) : L (a ++ x ++ d)
+'SubregularPhonology.sl_ssc' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.tsl_rel_ssc {α : Type} {k : Nat} {T : α → Bool} {L : SubregularPhonology.Lang α}
+  (h : SubregularPhonology.IsTSLOn k T L) {a x b c d : List α} (hx : (SubregularPhonology.project T x).length ≥ k - 1)
+  (h1 : L (a ++ x ++ b)) (h2 : L (c ++ x ++ d)) : L (a ++ x ++ d)
+'SubregularPhonology.tsl_rel_ssc' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.tsl_imp_itsl {α : Type} {k : Nat} {L : SubregularPhonology.Lang α}
+  (h : SubregularPhonology.IsTSL k L) : SubregularPhonology.IsITSL 0 k L
+'SubregularPhonology.tsl_imp_itsl' depends on axioms: [propext, Quot.sound]
+SubregularPhonology.mtsl_imp_mitsl {α : Type} {L : SubregularPhonology.Lang α} (h : SubregularPhonology.IsAnyMTSL L) :
+  SubregularPhonology.IsAnyMITSL L
+'SubregularPhonology.mtsl_imp_mitsl' depends on axioms: [propext, Quot.sound]
+SubregularPhonology.itsl_imp_mitsl {α : Type} {L : SubregularPhonology.Lang α} (h : SubregularPhonology.IsAnyITSL L) :
+  SubregularPhonology.IsAnyMITSL L
+'SubregularPhonology.itsl_imp_mitsl' depends on axioms: [propext]
+SubregularPhonology.subset_cl {α : Type} (T : α → Bool) (k : Nat) (L : SubregularPhonology.Lang α) (w : List α) :
+  L w → SubregularPhonology.cl T k L w
+'SubregularPhonology.subset_cl' does not depend on any axioms
+SubregularPhonology.cl_minimal {α : Type} (T : α → Bool) (k : Nat) (L K : SubregularPhonology.Lang α)
+  (hK : SubregularPhonology.IsTSLOn k T K) (hsub : ∀ (w : List α), L w → K w) (w : List α) :
+  SubregularPhonology.cl T k L w → K w
+'SubregularPhonology.cl_minimal' depends on axioms: [propext]
+SubregularPhonology.cl_isTSLOn {α : Type} (T : α → Bool) (k : Nat) (L : SubregularPhonology.Lang α) :
+  SubregularPhonology.IsTSLOn k T (SubregularPhonology.cl T k L)
+'SubregularPhonology.cl_isTSLOn' does not depend on any axioms
+SubregularPhonology.DFA.isEmpty_iff {n m : Nat} (A : SubregularPhonology.DFA n m) :
+  A.isEmpty = true ↔ ∀ (w : List (Fin m)), ¬A.language w
+'SubregularPhonology.DFA.isEmpty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.DFA.isSubset_iff {n₁ n₂ m : Nat} (A : SubregularPhonology.DFA n₁ m)
+  (B : SubregularPhonology.DFA n₂ m) : A.isSubset B = true ↔ ∀ (w : List (Fin m)), A.language w → B.language w
+'SubregularPhonology.DFA.isSubset_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.slTierDFA_language {m : Nat} (T : Fin m → Bool) (k : Nat) (hk : k ≥ 1)
+  (G : List (SubregularPhonology.Sym (Fin m)) → Bool) (w : List (Fin m)) :
+  (SubregularPhonology.slTierDFA T k G).language w ↔
+    ∀ (f : List (SubregularPhonology.Sym (Fin m))),
+      f ∈ SubregularPhonology.factors k (SubregularPhonology.project T w) → G f = true
+'SubregularPhonology.slTierDFA_language' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.factorOccurs_iff {n m : Nat} (A : SubregularPhonology.DFA n m) (T : Fin m → Bool) (k : Nat)
+  (hk : k ≥ 1) (f : List (SubregularPhonology.Sym (Fin m))) :
+  SubregularPhonology.factorOccurs A T k f = true ↔
+    ∃ u, A.language u ∧ f ∈ SubregularPhonology.factors k (SubregularPhonology.project T u)
+'SubregularPhonology.factorOccurs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.tierClosureDFA_language {n m : Nat} (A : SubregularPhonology.DFA n m) (T : Fin m → Bool) (k : Nat)
+  (hk : k ≥ 1) (w : List (Fin m)) :
+  (SubregularPhonology.tierClosureDFA A T k).language w ↔ SubregularPhonology.cl T k A.language w
+'SubregularPhonology.tierClosureDFA_language' depends on axioms: [propext, Classical.choice, Quot.sound]
+SubregularPhonology.allClosureDFA_language {n m : Nat} (A : SubregularPhonology.DFA n m) (k : Nat) (hk : k ≥ 1)
+  (w : List (Fin m)) :
+  (SubregularPhonology.allClosureDFA A k).snd.language w ↔ ∀ (T : Fin m → Bool), SubregularPhonology.cl T k A.language w
+'SubregularPhonology.allClosureDFA_language' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+5db093cdb7514ed6603a82514253e1b1353d12fbf7b8f77a636b34e84fd3894c  SubregularPhonology.lean
+ae408fd60a521856b72428183bca67b0e9afd1064d5c9cc654cadf6132c9064b  subregular-phonology.tex
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+be53c5d6dc2d59eb3f3dcc16e3c9142a4e20463bc6c8cf098245aee63202245b  lakefile.toml
+5cb081b80a0e9e7ffd91a76e61f48e1f4e3c976442741add03a9179a4f8f900c  lake-manifest.json
+1971db381c52769a58122cf9775b62054e98a9defc90ff1eea40e383112a6ca9  Audit.lean
+8a7525cbb63467ccb81fdda31589df8e54217f4e2aec2db2102a8a7c95d20dd4  SubregularPhonology/Automata.lean
+95aa549e64813b632c853fd8f99cf9db2e182739f4bb9eb3be1d9b6b48e4dabf  SubregularPhonology/AxiomAudit.lean
+b60dcdc3eea2f3076739ae55bc109a81465f8fa3e409d869095f8647effe1aa2  SubregularPhonology/Basic.lean
+7b2db1024555c45a4ba7be58ec1611b78c8632e9d30505b6e51e99e2e887833b  SubregularPhonology/Characterization.lean
+0fd426793569f9b5f064bf415d7d983fb8f81ee4235130ea2579ed477120539b  SubregularPhonology/ConjunctiveVariety.lean
+ae80a7c85d395836c6c30da8774e3899583a9fbdda730994c0ff8f1bde9a4f77  SubregularPhonology/Hierarchy.lean
+deb6cdbc853b73f074825fdc3527fda91bbf1cb7673daca82c7a51ac0152e224  SubregularPhonology/TierGrammars.lean
+7d902b0883dcf4fb72147b535c2335d4100e6102d0fff1fa7c70302cebe07a61  subregular-phonology.pdf
+c12ba789866b2f5ac2deb3b14caccdba51275456de0967a4ce20b04711f09d0a  subregular-phonology-verification.zip

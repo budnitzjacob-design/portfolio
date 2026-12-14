@@ -1,0 +1,6 @@
+import SubregularPhonology.Basic
+import SubregularPhonology.TierGrammars
+import SubregularPhonology.ConjunctiveVariety
+import SubregularPhonology.Hierarchy
+import SubregularPhonology.Automata
+import SubregularPhonology.Characterization

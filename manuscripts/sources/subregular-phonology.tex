@@ -1,0 +1,296 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SP}{\mathrm{SP}}
+\newcommand{\TSL}{\mathrm{TSL}}
+\newcommand{\MTSL}{\mathrm{MTSL}}
+\newcommand{\ITSL}{\mathrm{ITSL}}
+\newcommand{\MITSL}{\mathrm{MITSL}}
+\newcommand{\fac}{\mathrm{fac}}
+\newcommand{\cl}{\mathrm{cl}}
+
+\DeclareMathSizes{10.95}{10.95}{8}{7}
+\DeclareMathSizes{10}{10}{7}{7}
+\DeclareMathSizes{9}{9}{7}{7}
+\DeclareMathSizes{8}{8}{7}{7}
+\emergencystretch=3em
+\title{\LARGE\bfseries Conjunctive preimages of\\tier-based languages}
+\author{Jacob Budnitz}
+\date{December 13, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+A single forbidden triple on a tier gives a negative answer to the multiple-tier part of Lambert's conjunctive-variety question. We allow one input letter to stand for either an on-tier or an off-tier letter. Requiring every expansion to pass the test gives a language that no finite intersection of input-local tier grammars can describe, even on nonempty words. We also give a verified decision procedure for fixed factor width and show that the number of tiers required at each width above one is unbounded as the alphabet grows.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax} % First section: control the gap after the abstract.
+
+\section{One letter with two possible readings}
+
+A tier selects the letters on which a local constraint is evaluated. Suppose that we ignore $d$ and forbid $abc$ on the remaining string. If $x$ can stand for either $b$ or $d$, the word $axxc$ has the following expansions.
+\[
+\begin{array}{c|c|c}
+\text{Expansion}&\text{After deleting }d&\text{Result}\\\hline
+abbc&abbc&\text{pass}\\
+abdc&abc&\text{fail}\\
+adbc&abc&\text{fail}\\
+addc&ac&\text{pass}
+\end{array}
+\]
+The conjunctive preimage retains a word only when all its expansions pass. Thus two occurrences of $x$ can be treated differently even though they have the same set of possible readings. Our proof separates occurrences by long stretches of a filler, so a local projection cannot distinguish them by their surroundings.
+
+Lambert~\cite[Definition~2 and Section~7]{lam} asks whether several language classes are conjunctive varieties. We settle the multiple-tier strictly local case ($\MTSL$). The other classes mentioned there, including interval-based strictly piecewise and melody-local languages, are outside our result. Lambert's subsequent Boolean multitier construction~\cite[Definition~14]{multi} allows unions and complements as well as intersections.
+
+We use the tier framework of Heinz, Rawal and Tanner~\cite{hrt} and De Santo and Graf~\cite{dg}. The latter already establish incomparability of the multiple-tier and input-local classes. The new obstruction concerns a closure operation on languages. The distinction matters because a class can fail closure under intersection for reasons unrelated to the present construction. Priority for the precise obstruction and the tier-count witnesses remains open.
+
+\section{Tier grammars}
+
+We write $\TSL$ for tier-based strictly local languages and $\ITSL$ for their input-local extension. The prefix $\mathrm{M}$ permits multiple tiers, combined by intersection.
+
+Let $\Sigma$ be a finite alphabet, and let $\Sigma_\# = \Sigma \cup \{\rtimes, \ltimes\}$ be $\Sigma$ extended with distinct left and right boundary markers. For $k \ge 1$ and $w \in \Sigma^*$, the padded word is $\mathrm{pad}_k(w) = \rtimes^{k-1} w \ltimes^{k-1}$, and $\fac_k(w)$ denotes the set of contiguous length-$k$ substrings ($k$-factors) of $\mathrm{pad}_k(w)$.
+
+\begin{definition}[Strictly Local and Tier-Based Classes]
+A language $L \subseteq \Sigma^*$ is \emph{strictly $k$-local} ($L \in \SL_k$) if there exists a set of permitted $k$-factors $G \subseteq \Sigma_\#^k$ such that $w \in L \iff \fac_k(w) \subseteq G$. Given a tier predicate $T : \Sigma \to \{0,1\}$, let $\pi_T : \Sigma^* \to \Sigma^*$ be the erasing homomorphism keeping exactly the letters $a \in \Sigma$ with $T(a) = 1$.
+\begin{enumerate}
+  \item $L \in \TSL_k(T)$ if $L = \pi_T^{-1}(S)$ for some $S \in \SL_k$; $L \in \TSL_k$ if $L \in \TSL_k(T)$ for some $T$.
+  \item $L \in m\text{-}\MTSL_k$ if $L = \bigcap_{i=1}^m L_i$ with each $L_i \in \TSL_k$; $L \in \MTSL_k$ if $L \in m\text{-}\MTSL_k$ for some $m$, and $\MTSL = \bigcup_{k \ge 1} \MTSL_k$.
+  \item For $m \ge 0$, an \emph{$m$-local tier projection} is specified by a predicate $P : \Sigma_\#^m \times \Sigma \times \Sigma_\#^m \to \{0,1\}$. On $w = w_0 \cdots w_{n-1}$, define $\pi_{m,P}(w)$ by keeping $w_i$ iff $P(\ell_i, w_i, r_i) = 1$, where $\ell_i$ and $r_i$ are the length-$m$ substrings immediately to the left and right of position $i$ in $\rtimes^m w \ltimes^m$. Then $L \in \ITSL_{m,k}$ if $L = \pi_{m,P}^{-1}(S)$ for some $S \in \SL_k$, $\ITSL = \bigcup_{m \ge 0, k \ge 1} \ITSL_{m,k}$, and $\MITSL$ is the class of finite intersections of $\ITSL$ languages.
+\end{enumerate}
+\end{definition}
+
+We count at most $m$ components, allowing repetitions or an unrestricted component for padding. This differs from counting distinct languages in Definition~10 of~\cite{dg}. Equal tiers at the same width merge by intersection of the permitted factor sets. The context parameter here is a radius on each side, so it need not equal the context index of~\cite[Definitions~4--6]{dg}. A finite list of bounded left and right context tests can be evaluated in one window by ignoring unused positions. Conversely a predicate on a fixed window is a finite list of accepting contexts. We allow each component its own radius and width.
+
+If $u_1 v w_1,u_2 v w_2\in S\in\SL_k$ and $|v|\ge k-1$, then $u_1 v w_2\in S$. Indeed, every padded factor comes from one of the two old words since it cannot reach across $v$ to both sides. We call this suffix substitution ($k$-SSC). On a fixed tier it suffices that $|\pi_T(v)|\ge k-1$.
+
+For $\ITSL_{m,k}$, padding any letter $x$ by $m$ copies of a filler letter $e$ isolates its local context: define the block $B_{m,e,x} = e^m x e^m$. At corresponding positions in different copies of $B=B_{m,e,x}$ the windows agree. The last $m$ letters of the prefix $pe^m$ see only filler to their right within the middle part, and the symmetric statement holds for $e^m q$. This remains true when the two buffers meet at $r=0$. Thus for fixed $m,P,e,x$ there are functions $\alpha,\gamma$ and a word $\beta$ such that
+\[
+\pi_{m,P}(p e^m B^r e^m q)=\alpha(p)\beta^r\gamma(q).
+\]
+
+\begin{lemma}[ITSL Block Dichotomy]\label{lem:dichotomy}
+Let $L \in \ITSL_{m,k}$ over $\Sigma$ and fix $e, x \in \Sigma$. Writing $B = e^m x e^m$, either:
+\begin{enumerate}
+  \item \emph{(Block erasure)} For all $p, q \in \Sigma^*$ and $r \ge 0$, $p e^m B^r e^m q \in L \iff p e^m e^m q \in L$; or
+  \item \emph{(Block splicing)} For all $r \ge k$ and all $p, q, p', q' \in \Sigma^*$, if $p e^m B^r e^m q' \in L$ and $p' e^m B^r e^m q \in L$, then $p e^m B^r e^m q \in L$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In the factorization $\pi_{m,P}(p e^m B^r e^m q) = \alpha(p)\beta^r\gamma(q)$, if $\beta = \varepsilon$ then $\beta^r = \varepsilon$ for all $r$, giving~(1). If $|\beta| \ge 1$ and $r \ge k$, then $|\beta^r| \ge k > k - 1$, so $k$-SSC of the underlying $\SL_k$ language applies to $\alpha(p)\beta^r\gamma(q')$ and $\alpha(p')\beta^r\gamma(q)$ to yield $\alpha(p)\beta^r\gamma(q) \in S$, giving~(2).
+\end{proof}
+
+\section{Failure of closure under conjunctive preimages}
+
+Let $\Gamma^\boxplus$ be the finite nonempty subsets of $\Gamma^+$ under union and setwise concatenation. Assign to each letter $g$ a finite nonempty set $\psi(g)$ of nonempty words over $\Sigma$. On a word, multiply these sets in order. On a finite set of words, take the union of their images. Distributivity makes the resulting map a join-semigroup homomorphism. The same construction with $\psi(\varepsilon)=\{\varepsilon\}$ works on finite nonempty subsets of the free monoids. Write
+\[
+K=\{w\in\Gamma^*:\psi(w)\subseteq L\}.
+\]
+The positive-word preimage in~\cite[Definition~2]{lam} is $K\cap\Gamma^+$. A conjunctive $+$-variety must be closed under this operation, finite intersections and both quotients. The monoid version uses $K$.
+
+\begin{theorem}[Non-Variety of Tier-Based Classes]\label{thm:nonvariety}
+For $\Sigma=\{a,b,c,d\}$ and $\Gamma=\{a,c,x,y\}$ there exist $L_{abc}\in\TSL_3$ and a substitution by sets of single letters such that no language in $\MITSL$ agrees on $\Gamma^+$ with the conjunctive preimage of $L_{abc}$.
+\end{theorem}
+
+\begin{proof}
+Let $T = \{a, b, c\} \subseteq \Sigma$ (so $d$ is off-tier) and define
+\[
+  L_{abc} = \{ w \in \Sigma^* : \pi_T(w) \text{ does not contain } abc \text{ as a contiguous substring} \}.
+\]
+Since forbidding a single length-$3$ factor is $\SL_3$, we have $L_{abc} \in \TSL_3$. Define $\psi : \Gamma^\boxplus \to \Sigma^\boxplus$ on generators by
+\[
+  \psi(a) = \{a\}, \qquad \psi(c) = \{c\}, \qquad \psi(x) = \{b, d\}, \qquad \psi(y) = \{d\}.
+\]
+Write $K$ for the resulting language. For $u\in\{x,y\}^*$ the projections of expansions of $auc$ are precisely $ab^jc$ for $0\le j\le |u|_x$. Indeed we can select any $j$ occurrences to become $b$. Thus $auc\in K$ exactly when $u$ contains no $x$. Words missing $a$ or $c$ always belong to $K$.
+
+Suppose $H=\bigcap_{i=1}^t L_i$ agrees with $K$ on nonempty words, with $L_i\in\ITSL_{m_i,k_i}$. Let $m$ be the maximum of zero and the radii, and $k$ the maximum of one and the widths. Each component can use radius $m$ by inspecting only the original inner windows. Keep its own width $k_i$. Set $B=y^mxy^m$ and $D=y^m B^k y^m$. Since $aDc\notin K$, some component must reject it. Apply Lemma~\ref{lem:dichotomy} to that component.
+\begin{itemize}
+  \item If the block is erased, $aDc$ has the same status as $ay^{2m}c$. The latter belongs to $K$ and hence to every component.
+  \item Otherwise $aDa,cDc\in K$ and hence both are accepted by the component. Since $k\ge k_i$, the splicing alternative gives $aDc\in L_i$.
+\end{itemize}
+Both alternatives contradict rejection. Every test word here is nonempty.
+\end{proof}
+
+\begin{corollary}\label{cor:nonvariety}
+None of $\TSL$, $\MTSL$, $\ITSL$ and $\MITSL$ is a conjunctive $+$-variety or a conjunctive $*$-variety.
+\end{corollary}
+
+\begin{proof}
+The source belongs to all four classes because a fixed tier is a radius-zero projection and an intersection may have one component. All four classes lie in $\MITSL$. Neither choice of membership for the empty word repairs the failure just proved.
+\end{proof}
+
+\section{Testing a fixed factor width}
+
+Swanson~\cite{sw} studies learning tier bigrams, and Yi~\cite{yi} uses canonical grammars for two-tier examples. Here the input is an entire language given by a deterministic finite automaton (DFA). We test a specified $k$, without deciding whether some unspecified width works. The tier bound counts subsets of the alphabet and carries no optimality claim.
+
+\begin{definition}[Canonical Tier-$T$ $k$-Closure]
+For any language $L \subseteq \Sigma^*$, tier $T : \Sigma \to \{0,1\}$, and $k \ge 1$, the \emph{canonical tier-$T$ $k$-closure} of $L$ is
+\[
+  \cl_{T,k}(L) = \{ w \in \Sigma^* : \forall f \in \fac_k(\pi_T(w)),\; \exists u \in L,\; f \in \fac_k(\pi_T(u)) \}.
+\]
+\end{definition}
+
+Directly from the definition, $L \subseteq \cl_{T,k}(L)$, $\cl_{T,k}(L) \in \TSL_k(T)$, and $\cl_{T,k}(L)$ is the \emph{smallest} $\TSL_k(T)$ superset of $L$: if $L \subseteq K \in \TSL_k(T)$, then $\cl_{T,k}(L) \subseteq K$.
+
+\begin{theorem}[Canonical Closure, Universal Tier Bound, and Verified Decision Procedure]\label{thm:decision}
+Let $\Sigma = \mathrm{Fin}(m)$ and $k \ge 1$.
+\begin{enumerate}
+  \item \emph{(Exact Characterization)} For any $L \subseteq \Sigma^*$, $L \in \MTSL_k \iff L = \bigcap_{T \subseteq \Sigma} \cl_{T,k}(L)$.
+  \item \emph{(Universal Tier-Count Upper Bound)} Every $L \in \MTSL_k$ over $\mathrm{Fin}(m)$ satisfies $L \in 2^m\text{-}\MTSL_k$.
+  \item \emph{(Constructive Verified Decision Procedure)} Given any $n$-state deterministic finite automaton $A$ over $\mathrm{Fin}(m)$ and any $k \ge 1$, the computable procedure $\mathtt{decideMTSL}(A, k)$ returns $\mathtt{true}$ if and only if $L(A) \in \MTSL_k$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), if $L = \bigcap_{i=1}^r L_i$ with $L_i \in \TSL_k(T_i)$, then $L \subseteq \bigcap_{T \subseteq \Sigma} \cl_{T,k}(L) \subseteq \bigcap_{i=1}^r \cl_{T_i,k}(L) \subseteq \bigcap_{i=1}^r L_i = L$. Conversely, if $L = \bigcap_{T \subseteq \Sigma} \cl_{T,k}(L)$, enumerating all $2^m$ subsets $T \subseteq \mathrm{Fin}(m)$ exhibits $L$ as a $2^m$-fold intersection of $\TSL_k$ languages, proving both the converse of~(1) and~(2).
+
+For~(3), we construct a single sliding-window DFA engine $\mathtt{slTierDFA}(T, k, G)$ with $(m+2)^{k-1} \cdot 2$ states over $\mathrm{Fin}(m)$: each state stores the last $k-1$ symbols of $\rtimes^{k-1} \pi_T(w)$ (encoded in base $m+2$ over $\Sigma_\#$) together with a boolean flag recording whether every $k$-factor emitted so far satisfies $G : \Sigma_\#^k \to \{0,1\}$. On reading $a \in \Sigma$, if $T(a) = 0$ the state is unchanged; if $T(a) = 1$, the newly formed $k$-factor $\mathrm{buf} \cdot a$ is tested against $G$ and $\mathrm{buf}$ shifts left by one. Acceptance checks the flag together with all $k$-factors of $\mathrm{buf} \cdot \ltimes^{k-1}$. By sliding-window decomposition, $L(\mathtt{slTierDFA}(T,k,G)) = \{w : \forall f \in \fac_k(\pi_T(w)),\; G(f) = 1\}$.
+
+Using $\mathtt{slTierDFA}$ together with verified DFA complement, product, and $n$-step reachability emptiness (proved sound and complete via pigeonhole shortest-path compression to length $< n$):
+\begin{enumerate}
+  \item $\mathtt{hasFactorDFA}(T, k, f) = \overline{\mathtt{slTierDFA}(T, k, \lambda g.\, g \ne f)}$ accepts $u$ iff $f \in \fac_k(\pi_T(u))$.
+  \item $\mathtt{factorOccurs}(A, T, k, f) = \neg\,\mathtt{isEmpty}(A \times \mathtt{hasFactorDFA}(T, k, f))$ decides whether $\exists u \in L(A)$ with $f \in \fac_k(\pi_T(u))$.
+  \item $\mathtt{tierClosureDFA}(A, T, k) = \mathtt{slTierDFA}(T, k, \mathtt{factorOccurs}(A, T, k))$ accepts $\cl_{T,k}(L(A))$.
+  \item $\mathtt{allClosureDFA}(A, k)$ takes the product of $\mathtt{tierClosureDFA}(A, T, k)$ over all $2^m$ bitmask tiers $T \subseteq \mathrm{Fin}(m)$, accepting $\bigcap_{T} \cl_{T,k}(L(A))$.
+  \item $\mathtt{decideMTSL}(A, k) = \mathtt{isSubset}(\mathtt{allClosureDFA}(A, k), A)$.
+\end{enumerate}
+Since $L(A) \subseteq \bigcap_T \cl_{T,k}(L(A))$ always holds, $\mathtt{decideMTSL}(A, k) = \mathtt{true}$ iff $\bigcap_T \cl_{T,k}(L(A)) \subseteq L(A)$, which by~(1) holds iff $L(A) \in \MTSL_k$.
+\end{proof}
+
+\section{Separating tier counts}
+
+\begin{theorem}[Strict Tier-Count Hierarchy]\label{thm:hierarchy}
+For every $m \ge 1$ and $k \ge 2$, define over $\Sigma = \mathrm{Fin}(m+1)$ the language
+\[
+  L_{\mathrm{count}}(m, k) = \{ w \in \mathrm{Fin}(m+1)^* : \forall i \in \mathrm{Fin}(m+1),\; |w|_i < k \}.
+\]
+Then $L_{\mathrm{count}}(m, k) \in (m+1)\text{-}\MTSL_k \setminus m\text{-}\MTSL_k$.
+\end{theorem}
+
+\begin{proof}
+Upper bound: for each $i \in \mathrm{Fin}(m+1)$, let $T_i = \{i\}$ and forbid $i^k$ on $T_i$. Since $\pi_{T_i}(w) = i^{|w|_i}$ has no substring $i^k$ iff $|w|_i < k$, each component is $\TSL_k(T_i)$, so $L_{\mathrm{count}}(m, k) \in (m+1)\text{-}\MTSL_k$.
+
+Lower bound: suppose $L_{\mathrm{count}}(m, k) = \bigcap_{j=1}^m L_j$ with $L_j \in \TSL_k(T_j)$. For each $i \in \mathrm{Fin}(m+1)$, let $u_i$ be the concatenation of $r^{k-1}$ over all $r \ne i$, and set $w_i = i^{k-1} u_i i$. Clearly $|w_i|_i = k$, so $w_i \notin L_{\mathrm{count}}(m, k)$; hence some index $j(i) \in \mathrm{Fin}(m)$ satisfies $w_i \notin L_{j(i)}$. We claim that $T_{j(i)} = \{i\}$:
+\begin{itemize}
+  \item If $i \notin T_{j(i)}$, then $\pi_{T_{j(i)}}(w_i) = \pi_{T_{j(i)}}(u_i)$. Since $u_i \in L_{\mathrm{count}}(m, k) \subseteq L_{j(i)}$, projection congruence forces $w_i \in L_{j(i)}$, contradiction.
+  \item If some $r \ne i$ satisfies $r \in T_{j(i)}$, then $|\pi_{T_{j(i)}}(u_i)| \ge |u_i|_r = k - 1$. Both $i^{k-1} u_i$ and $u_i i$ belong to $L_{\mathrm{count}}(m, k) \subseteq L_{j(i)}$, so relativized $k$-SSC on $T_{j(i)}$ forces $i^{k-1} u_i i = w_i \in L_{j(i)}$, contradiction.
+\end{itemize}
+Thus $i\mapsto j(i)$ maps the $m+1$ letters into the $m$ component indices with $T_{j(i)} = \{i\}$, contradicting the pigeonhole principle since $T_{j(i_1)} = T_{j(i_2)}$ implies $i_1 = i_2$.
+\end{proof}
+
+\section{Two directions of incomparability}
+
+De Santo and Graf~\cite[Lemma~5 and Theorem~7]{dg} use the same first-and-last language below. Their reverse witness in Lemma~1 forbids the subsequences $ac$ and $bd$ over five letters. We give a four-letter alternative. Here $\mathrm{sub}$ denotes contiguous substrings.
+
+\begin{theorem}[Subregular Incomparability Diamond]\label{thm:diamond}
+Let $L_{\mathrm{FL}} = \{w \in \{0,1\}^+ : \mathrm{first}(w) \ne \mathrm{last}(w)\}$, and over $\Sigma_4 = \{a, b, c, e\}$ let
+\[
+  L_{\mathrm{2T}} = \{ w \in \Sigma_4^* : aa \notin \mathrm{sub}(\pi_{\{a,c\}}(w)) \text{ and } bb \notin \mathrm{sub}(\pi_{\{b\}}(w)) \}.
+\]
+Then:
+\begin{enumerate}
+  \item $L_{\mathrm{FL}} \in \ITSL_{1,3} \setminus \MTSL$ (hence $\ITSL \not\subseteq \MTSL$ and $\MTSL \subsetneq \MITSL$).
+  \item $L_{\mathrm{2T}} \in 2\text{-}\MTSL_2 \setminus \ITSL$ (hence $\MTSL \not\subseteq \ITSL$ and $\ITSL \subsetneq \MITSL$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), projecting only positions with left context $\rtimes$ or right context $\ltimes$ maps any word $w$ of length $\ge 2$ to $[\mathrm{first}(w), \mathrm{last}(w)]$, and $\{01,10\}\in\SL_3$ (the boundary triples fix the ordered pair and all internal triples are forbidden); hence $L_{\mathrm{FL}} \in \ITSL_{1,3}$. If $L_{\mathrm{FL}} = \bigcap_{i=1}^m L_i$ with $L_i \in \TSL_k(T_i)$, consider $w = 0^k 1^k 0 \notin L_{\mathrm{FL}}$. For any $T \subseteq \{0,1\}$: if $T = \emptyset$, $\pi_T(w) = \pi_T(01)$; if $T = \{1\}$, $\pi_T(w) = \pi_T(0 1^k)$; if $T = \{0\}$, $\pi_T(w) = \pi_T(0^{k+1} 1)$; and if $T = \{0,1\}$, relativized $k$-SSC on $1^k$ combines $0^k 1^k \in L_{\mathrm{FL}}$ and $1^k 0 \in L_{\mathrm{FL}}$ to yield $w \in L_i$. Thus every component accepts $w$, a contradiction.
+
+For~(2), $L_{\mathrm{2T}} \in 2\text{-}\MTSL_2$ directly from its definition. Suppose $L_{\mathrm{2T}} \in \ITSL_{m,k}$ and apply Lemma~\ref{lem:dichotomy} with filler $e$ and center $c$, letting $B = e^m c e^m$:
+\begin{itemize}
+  \item \emph{Case 1 (Block erasure):} $a e^m B e^m a \in L_{\mathrm{2T}}$ (its $\{a,c\}$-tier is $aca$ and its $\{b\}$-tier is $\varepsilon$), so erasure forces $a e^m e^m a \in L_{\mathrm{2T}}$, contradicting $\pi_{\{a,c\}}(a e^{2m} a) = aa$.
+  \item \emph{Case 2 (Block splicing):} Both $b e^m B^k e^m$ and $e^m B^k e^m b$ belong to $L_{\mathrm{2T}}$ (their $\{a,c\}$-tier is $c^k$ and their $\{b\}$-tier is $b$), so splicing at $r = k$ forces $b e^m B^k e^m b \in L_{\mathrm{2T}}$, contradicting $\pi_{\{b\}}(b e^m B^k e^m b) = bb$.
+\end{itemize}
+Thus $L_{\mathrm{2T}} \notin \ITSL$.
+\end{proof}
+
+\section{Verification and scope}
+
+The Lean~4.36.0 project represents the images of generators by lists. The theorem \texttt{liftWord\_append} checks concatenation at the level of membership. The passage to sets by union is given above. The declaration \texttt{positive\_obstruction} excludes every $\MITSL$ language agreeing on nonempty words. The supplement also checks \texttt{positive\_counter\_not\_mitsl} and the four exclusions on words including the empty word. The variety conclusion uses the published definition in prose.
+
+The equivalence \texttt{decideMTSL\_iff} checks the Boolean procedure for arbitrary finite automata and $k\ge1$. Its product construction can be very large. The tier hierarchy and both incomparability witnesses are checked separately. The package includes types and axiom reports for 35 declarations.
+
+\section{Contributions and use of artificial intelligence}
+
+Jacob Budnitz directed the research and set the standards for proof verification, literature review and publication. Gemini assisted with the mathematical arguments, initial Lean development, source review and draft. OpenAI Codex compared the definitions and earlier examples, extended the Lean proof to agreement on nonempty words, revised the exposition and replayed the verification package.
+
+\begin{thebibliography}{9}
+\bibitem{dg} A.~De Santo and T.~Graf, Structure sensitive tier projection: applications and formal properties, Formal Grammar, LNCS 11668 (2019), 35--50.
+\bibitem{hrt} J.~Heinz, C.~Rawal and H.~G.~Tanner, Tier-based strictly local constraints for phonology, ACL-HLT (2011), 58--64.
+\bibitem{lam} D.~Lambert, On the structure of sets testable in the strict sense, Mathematics of Language (2025), 59--72.
+\bibitem{multi} D.~Lambert, Multitier phonotactics with logic and algebra, Phonology 43 (2026), e9.
+\bibitem{sw} L.~Swanson, Learning multi tier-based strictly 2-local languages, Mathematics of Language (2025), 33--43.
+\bibitem{yi} H.~Yi, Exponential positive-evidence requirements for two-tier strictly local languages, Zenodo (2026), doi:10.5281/zenodo.23343529.
+\end{thebibliography}
+\end{document}

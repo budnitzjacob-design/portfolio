@@ -1,0 +1,32 @@
+7cbf6479a1157cf65381fef6a0fe9d3b97ebedfc1fda12ad8fa9f5511da5e9a4  manuscripts/grid-gram.pdf
+610380066077bcf06c4393dec4a8e490d9ceaf76764a644f0e7ee6c53b11e09a  manuscripts/sources/grid-gram-verification.zip
+
+Lean checks the six seeds on the four by three square-power example, width-two support and all width-three profile pairs. Rank, the weighted construction and general forcing orders are proved in prose. Python tests finite matrices and profile pairs.
+
+GridPowers.witness_432_size : popcount12 63 = 6
+'GridPowers.witness_432_size' depends on axioms: [propext]
+GridPowers.witness_432_forces : zfClosure12 6 63 = 4095
+'GridPowers.witness_432_forces' depends on axioms: [propext]
+GridPowers.C2_eq_zero_of_ge_k {l k a b : Nat} (hk : 1 ≤ k) (hfar : a + k ≤ b ∨ b + k ≤ a) : C2_twice l k a b = 0
+'GridPowers.C2_eq_zero_of_ge_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridPowers.B2_eq_zero_of_far {l k a b : Nat} (hfar : a + k < b ∨ b + k < a) : B2_twice l k a b = 0
+'GridPowers.B2_eq_zero_of_far' depends on axioms: [propext, Quot.sound]
+GridPowers.B2_pos_of_near {l k a b : Nat} (hl : k + 1 ≤ l) (ha : a < l) (hb : b < l) (hnear : a ≤ b + k ∧ b ≤ a + k) :
+  0 < B2_twice l k a b
+'GridPowers.B2_pos_of_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridPowers.C2_ne_zero_of_near {l k a b : Nat} (hk : 1 ≤ k) (hl : k + 1 ≤ l) (ha : a < l) (hb : b < l)
+  (hnear : a + 1 ≤ b + k ∧ b + 1 ≤ a + k) : C2_twice l k a b ≠ 0
+'GridPowers.C2_ne_zero_of_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridPowers.b3_k2_cancellation_C1 : 48 * 12 - 16 * 36 = 0
+'GridPowers.b3_k2_cancellation_C1' does not depend on any axioms
+GridPowers.b3_k3_cancellation_C2_dk1_b : 15 * 3 + 3 * 9 - 2 * (6 * 6) = 0
+'GridPowers.b3_k3_cancellation_C2_dk1_b' does not depend on any axioms
+Profile.allLarge (i j : Fin 5) :
+  i ≤ j → test (p i) (p j) 72 (i = 0 ∧ j = 4) (i = 0 ∧ j = 4 ∨ i = 0 ∧ j = 3 ∨ i = 1 ∧ j = 4)
+'Profile.allLarge' depends on axioms: [propext]
+Profile.small (i j : Fin 3) : i ≤ j → test (q i) (q j) 1152 (i = 0 ∧ j = 2) (i ≠ j)
+'Profile.small' depends on axioms: [propext]
+B4_T2 Part 1 (Literal Refutation at (4,3,2)): Z((P_4 □ P_3)^2) = 6 < 8 = b*k VERIFIED.
+B4_T2 Part 2 (b=2 Spectral Proof): 25/25 (k,l) instances PASS (M=Z=2k).
+B4_T2 Part 3 (b=3 Spectral Proof): 16/16 (k,l) instances PASS (M=Z=3k).
+Profile pairs through k=30 PASS

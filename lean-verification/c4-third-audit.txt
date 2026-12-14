@@ -1,0 +1,12 @@
+c50accd0c40a07d5b6c27aa6b743781118464717c6214697984cdf3726594178  manuscripts/c4-third.pdf
+df0b01e26459ab6c3ec606f83d6c8c443c1fa15b6d118a4f17b5834155fead31  manuscripts/sources/c4-third-verification.zip
+
+Lean proves the final uniform inequality over the rationals. SymPy checks the exact polynomial identities and minima. Real-variable concavity, strategy, counting and asymptotic estimates are proved in prose.
+
+MakerBreakerC4.max_M1_M2_pos (x g : ℚ) (_hx0 : 0 ≤ x) (hx1 : x ≤ 1) (hg0 : 0 ≤ g) (hg1 : g ≤ (1 - x) * δ) :
+  6443233 / 1342980000 ≤ max (M1 x g) (M2 x g)
+'MakerBreakerC4.max_M1_M2_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL SYMBOLIC IDENTITIES AND RATIONAL BOUNDS VERIFIED:
+  min_R M2(x, 0)          = 1351/60000 (0.02251667) > 0
+  min_R M2(x, 10/27(1-x)) = 6443233/1342980000 (0.00479771) > 0
+  M1(x, 9/10(1-x))        = 17/375 (0.04533333) > 0

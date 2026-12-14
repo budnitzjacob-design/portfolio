@@ -1,0 +1,20 @@
+51190d7753d00989329840efe3b2af30a7e0ae520220d547ed835bb5a4b88025  manuscripts/spider-gram.pdf
+dba68c431581ba3e032eb301b44a6442e1e2909242273d0d687d507286af8ef5  manuscripts/sources/spider-gram-verification.zip
+
+Lean checks forward differences, support within a leg and the kernel equations. Independence, the graph interpretation and the forcing bound are written arguments. Python tests 64 instances.
+
+SpiderPowers.binom_pos {n r : Nat} (h : r ≤ n) : 0 < binom n r
+'SpiderPowers.binom_pos' depends on axioms: [propext, Quot.sound]
+SpiderPowers.fwdDiff_eq_zero_of_polyDegLt {k : Nat} {f : Nat → Int} (hf : PolyDegLt k f) (j : Nat) : fwdDiff k f j = 0
+'SpiderPowers.fwdDiff_eq_zero_of_polyDegLt' depends on axioms: [propext, Quot.sound]
+SpiderPowers.D_entry_eq_zero_of_far {l k a b : Nat} (hfar : a + k < b ∨ b + k < a) : D_entry l k a b = 0
+'SpiderPowers.D_entry_eq_zero_of_far' depends on axioms: [propext, Quot.sound]
+SpiderPowers.B_entry_ne_zero_of_near {l k a b : Nat} (hl : k + 1 ≤ l) (ha : a < l) (hb : b < l)
+  (hnear : a ≤ b + k ∧ b ≤ a + k) : B_entry l k a b ≠ 0
+'SpiderPowers.B_entry_ne_zero_of_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpiderPowers.B_entry_eq_zero_of_far {l k a b : Nat} (hfar : a + k < b ∨ b + k < a) : B_entry l k a b = 0
+'SpiderPowers.B_entry_eq_zero_of_far' depends on axioms: [propext, Quot.sound]
+SpiderPowers.M_spider_mul_kernelVec_eq_zero {m l k i r u : Nat} (hl : k + 1 ≤ l) (hi1 : 1 ≤ i) (him : i < m)
+  (hr : r < k) : (sumInt (1 + m * l) fun v => M_spider m l k u v * kernelVec l i r v) = 0
+'SpiderPowers.M_spider_mul_kernelVec_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+B4_T1 VERIFIED: 64/64 (m,l,k) spider-power instances PASS (100%).

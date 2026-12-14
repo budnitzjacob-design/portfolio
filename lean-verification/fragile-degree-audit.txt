@@ -1,0 +1,17 @@
+9acb0ea6ce8844e80e43feabefb3a95d2edfba268f400471eab4698499e3836b  manuscripts/fragile-degree.pdf
+63cc7d45531e05f37b14ab2e16aa85f2f4da2c7a2b6ad3df3c9c60c8fbdfdc70  manuscripts/sources/fragile-degree-verification.zip
+
+Lean checks integer coefficient recovery, the closed formula, evaluation and the equivalence for vanishing higher coefficients. The degree interpretation and graph specialization are written arguments. Python tests coefficients and graphs.
+
+FragilePDS.evalBernstein_eq_evalUMonomial (s : Nat) (c : Nat → Int) (q : Int) :
+  (sumInt (s + 1) fun k => if 1 ≤ k then c k * q ^ (s - k) * (1 - q) ^ k else 0) =
+    sumInt (s + 1) fun m => if 1 ≤ m then uCoeff s c m * (1 - q) ^ m else 0
+'FragilePDS.evalBernstein_eq_evalUMonomial' depends on axioms: [propext, Quot.sound]
+FragilePDS.alphaRec_eq_alphaClosed (s l k i : Nat) (hil : i ≤ l) (hls : l ≤ s) : alphaRec s l k i = alphaClosed s l k i
+'FragilePDS.alphaRec_eq_alphaClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FragilePDS.conjecture_3_4_equiv (s l : Nat) (_hs : 1 ≤ s) (_hl1 : 1 ≤ l) (hls : l ≤ s) (c : Nat → Int) :
+  (∀ (m : Nat), l < m → m ≤ s → uCoeff s c m = 0) ↔
+    ∀ (k : Nat), 1 ≤ k → k ≤ s → c k = sumInt (l + 1) fun i => if 1 ≤ i then alphaRec s l k i * c i else 0
+'FragilePDS.conjecture_3_4_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+B4_T4 Part 1 (Algebraic Equivalence, s=2..10): 45/45 (s,l) pairs PASS.
+B4_T4 Part 2 (Graph Fragile PDS checks): 115/115 PASS.

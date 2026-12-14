@@ -1,0 +1,23 @@
+320b8ccce8bdf414ac4cb84de0cd34656b31d140eadd652837883effee49819d  manuscripts/temporal-times.pdf
+e7a97d31da7025006ae411cadab9992352e55c61411c22b51633f46a49ad3c94  manuscripts/sources/temporal-times-verification.zip
+
+Lean checks trajectory equivalence and uniqueness, summary algebra and numerical state bounds. The dynamic program, its correctness and running time are written proofs. Python compares small instances with enumeration.
+
+TemporalZFFPT.validAssignment_iff_isTemporalZFS {n : Nat} (G : TemporalGraph n) (T : Nat) (B0 : Fin n → Prop) :
+  IsTemporalZFS G T B0 ↔ ∃ τ, (∀ (v : Fin n), τ v = 0 ↔ B0 v) ∧ ValidAssignment G T τ
+'TemporalZFFPT.validAssignment_iff_isTemporalZFS' depends on axioms: [propext, Classical.choice, Quot.sound]
+TemporalZFFPT.validAssignment_unique {n : Nat} (G : TemporalGraph n) (T : Nat) (B0 : Fin n → Prop) (τ1 τ2 : Fin n → Nat)
+  (h01 : ∀ (v : Fin n), τ1 v = 0 ↔ B0 v) (hval1 : ValidAssignment G T τ1) (h02 : ∀ (v : Fin n), τ2 v = 0 ↔ B0 v)
+  (hval2 : ValidAssignment G T τ2) (v : Fin n) : τ1 v = τ2 v
+'TemporalZFFPT.validAssignment_unique' depends on axioms: [propext, Quot.sound]
+TemporalZFFPT.combine_comm (a b : FState) : combine a b = combine b a
+'TemporalZFFPT.combine_comm' depends on axioms: [propext]
+TemporalZFFPT.combine_assoc (a b c : FState) : combine (combine a b) c = combine a (combine b c)
+'TemporalZFFPT.combine_assoc' depends on axioms: [propext]
+TemporalZFFPT.summarize_append (xs ys : List FState) : summarize (xs ++ ys) = combine (summarize xs) (summarize ys)
+'TemporalZFFPT.summarize_append' depends on axioms: [propext]
+TemporalZFFPT.bagStateBound_mono_bag (k tw T : Nat) (hk : k ≤ tw + 1) : statesPerVertex T ^ k ≤ bagStateBound tw T
+'TemporalZFFPT.bagStateBound_mono_bag' depends on axioms: [propext, Quot.sound]
+TemporalZFFPT.statesPerVertex_le_exp (T : Nat) : statesPerVertex T ≤ 2 * 2 ^ T * 5 ^ T
+'TemporalZFFPT.statesPerVertex_le_exp' depends on axioms: [propext, Quot.sound]
+B4_T5 VERIFIED: 125/125 monoid checks + 150/150 random temporal graphs (tw<=3, T<=4) PASS (100%).

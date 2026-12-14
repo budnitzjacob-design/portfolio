@@ -1,0 +1,49 @@
+d865cba193efda526fd5d1750add3e080efeb05c7d1a9d75a7895787c17814f8  manuscripts/three-radii.pdf
+8c5fd75c29a3fb1daf256870cef79ff0756d8b302335c1352f2799094ee90148  manuscripts/sources/three-radii-verification.zip
+
+Budget.initial proves the count conditional on extraction and the final three-radius lemma. Budget.pairCases, triple, diameterCases and flank check case arithmetic. Budget.quarter, degreeFour, degreeThree and tree check the integer core bounds. Geometric covers, graph reductions and the real square-root comparison are in prose. Python tests are supplementary.
+
+Budget.bonusStep (m : Nat) : bonus (m + 1) = bonus m + (m + 2) / 2
+'Budget.bonusStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Budget.extraction (Bad : Nat → Nat → Nat → Prop) (last : ∀ (s n : Nat), Bad 3 s n → s + 6 < n)
+  (step : ∀ (m s n : Nat), 3 ≤ m → Bad (m + 1) s n → ∃ r t u, s = t + r ∧ u + r + (m + 2) / 2 ≤ n ∧ Bad m t u)
+  (m s n : Nat) (lo : 3 ≤ m) (bad : Bad m s n) : s + bonus m < n
+'Budget.extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Budget.lower (m : Nat) (hm : 1 ≤ m) : 3 * (m * m) + 8 ≤ 4 * cap m
+'Budget.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Budget.quarter (n k h : Nat) (hk : 4 ≤ k) (hn : n ≤ k * k) (core : 8 * h + 8 ≤ 5 * n) : h ≤ cap (k - 1)
+'Budget.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Budget.degreeFour (n k h : Nat) (hk : 4 ≤ k) (hn : n ≤ k * k) (core : 5 * h + 8 ≤ 3 * n) : h ≤ cap (k - 1)
+'Budget.degreeFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+Budget.degreeThree (n k h : Nat) (hk : 3 ≤ k) (hn : n ≤ k * k) (core : 4 * h + 8 ≤ 3 * n) : h ≤ cap k
+'Budget.degreeThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Budget.tree (n k h d : Nat) (hk : 4 ≤ k) (hn : n ≤ k * k) (core : 2 * h + 2 ≤ n + d)
+  (bound : d ≤ n / 4 ∨ n + d ≤ 2 * cap (k - 1) + 3) : h ≤ cap (k - 1)
+'Budget.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Budget.triple (a b c n : Nat) (ab : a < b) (_bc : b < c) (size : n ≤ a + b + c + 6) :
+  a = 0 ∧ b = 1 ∧ n ≤ c + 7 ∨
+    ∀ (x y r u : Nat), x < y → a ≤ x → b ≤ y → x + y + r = a + b + c → u + r + 2 ≤ n → u ≤ x + y + 4 ∧ 2 ≤ y
+'Budget.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Budget.pairCases (a b n : Nat) (ab : a < b) (hb : 2 ≤ b) (size : n ≤ a + b + 4) :
+  n ≤ 2 * b + 2 ∨ a = 1 ∧ b = 2 ∧ n ≤ 7 ∨ ∀ (r s u : Nat), a ≤ s → r + s = a + b → u + r + 1 ≤ n → u ≤ 2 * s + 1
+'Budget.pairCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Budget.diameterCases (c d t : Nat) (hc : 2 ≤ c) (size : d + 1 + t ≤ c + 7) :
+  d ≤ 2 * c ∨ d = 2 * c + 1 ∧ t ≤ 3 ∨ d = 2 * c + 2 ∧ t ≤ 2 ∨ d = 2 * c + 3 ∧ t ≤ 1 ∨ d = 2 * c + 4 ∧ t = 0
+'Budget.diameterCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Budget.flank (c d j h : Nat) (left : h ≤ j) (right : h + j ≤ d)
+  (small : d ≤ 2 * c + 1 ∨ d = 2 * c + 2 ∧ (j ≠ c + 1 ∨ h ≤ 1)) (hc : 2 ≤ c) :
+  j - c + (c - j) + h ≤ c ∨ d - c - j + (j - (d - c)) + h ≤ c
+'Budget.flank' depends on axioms: [propext, Quot.sound]
+Budget.initial (k : Nat) (hk : 3 ≤ k) (Bad : Nat → Nat → Nat → Prop) (last : ∀ (s n : Nat), Bad 3 s n → s + 6 < n)
+  (step : ∀ (m s n : Nat), 3 ≤ m → Bad (m + 1) s n → ∃ r t u, s = t + r ∧ u + r + (m + 2) / 2 ≤ n ∧ Bad m t u) (n : Nat)
+  (h : n ≤ cap k) : ¬Bad k (k * (k - 1) / 2) n
+'Budget.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Arithmetic bounds verified for all n = 5..10000 (0 exceptions).
+Verified all 2 non-isomorphic trees of order m=4 satisfy b(T) <= 2.
+Verified all 23 non-isomorphic trees of order m=8 satisfy b(T) <= 3.
+Verified all 1301 non-isomorphic trees of order m=13 satisfy b(T) <= 4.
+Verified all 3159 non-isomorphic trees of order m=14 satisfy b(T) <= 4.
+Direct unions 7 (1, 2) 11
+Direct unions 9 (0, 1, 2) 47
+Direct unions 10 (0, 1, 3) 106
+Path obstruction on 10 vertices and square endpoints k=4..10000 passed.

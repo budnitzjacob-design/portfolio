@@ -1,0 +1,25 @@
+December 14, 2026
+Lean v4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Partial Lean proof. Lean 4.36.0 checks Example24.failure24, the two-outsider lemma, restriction under smaller-order uniqueness and weight inequalities in the public files. A separate Lean development gives the lower bound of 21 and the 10 + 11 partition at 21. The exact minimum of 24 depends on external enumeration. Two final tests reject the same 60 assignments and share the enumeration.
+
+Theorem 1. Witness.lean checks the published two-block example on Fin 24 under recursive evaluation. PairBound.lower21, PairBound.residual23 and PairBound.boundary21 belong to the separate development, outside this download. They assume asymmetry and completeness on distinct vertices and distinct minimal sets. Boundary21 uses the ordering of sizes. 
+Theorem 2. Conditional computer-assisted result. See verification/README.md, runs.json, replay.py and the search sources. The 40-stage rerun used a checkpoint after 36 stages. The final neighborhood search shares the initial enumeration with the Boolean solver. Full replay requires external tournament data. No formal certification of completeness of the external search.
+Lemma 3. PairBound.restrict with k = 15 uses Yang, Corollary 1 for uniqueness below 15. That citation is a hypothesis in the Lean application.
+Lemma 4. PairBound.two applies to retentive sets through size eleven. The equality discussion at twelve is in prose. Weighted.lean checks the inequalities under their stated hypotheses. Catalog completeness, cut encodings, and use of the weights in the enumerations require the written arguments and external programs.
+
+Brandt and Seedig gave the 24-vertex example. Yang proved uniqueness through 14 vertices. The new computation rules out every smaller counterexample through 23, assuming the enumerations and tests are correct. This improvement appears original. First publication and independent novelty of the structural lemmas remain open.
+
+09bbb2d1630aae6f13b90dbd6d45d7ff599ee502348215a37738a317bb1c67d9  manuscripts/teq-minimum.pdf
+5e94b5674f2c2cacc3969417f13d49234333e4df3bc31143725adfabf7a98b8f  manuscripts/sources/teq-minimum.zip
+
+8fcb9e2186853f7b60f43a110e63abdd74ecb87b561d68d8338c7a6e3eefcb52  Weighted.lean
+'TEQBound.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TEQBound.two_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+810e055e9962694222519783618dda7ccf1069686d53c18de55109b9b435aa0f  Witness.lean
+'PairBound.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairBound.fullChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairBound.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Example24.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairBound.upper24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Example24.failure24' depends on axioms: [propext, Classical.choice, Quot.sound]

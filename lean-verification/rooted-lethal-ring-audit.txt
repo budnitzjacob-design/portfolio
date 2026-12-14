@@ -1,0 +1,114 @@
+cea92a1dda72e1d41d5d619004f18c0694313ea5fcf86a35bca0f2ea28167f97  manuscripts/rooted-lethal-ring.pdf
+db05fcb9840391340f5265c3517d9922d52b570b7c2b4e2da2a16879ae37dd38  manuscripts/sources/rooted-lethal-ring-verification.zip
+
+Lean checks the resource invariant, numerical descent and final-pair count. The strategy, adversary and tree classification are proved in prose.
+
+probes (q c : Nat) (h : Ready q c) : 4 ≤ c
+'probes' depends on axioms: [propext, Quot.sound]
+progress (q c lost : Nat) (h : Ready q c) (hl : lost ≤ 1) (hu : lost = 0 → 3 ≤ q) :
+  have q' := q - 2 + lost;
+  q' < q ∧ (q' = 1 ∨ Ready q' (c - lost))
+'progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+lastPair (left right intoLeft intoRight : Nat) (l : left > 0 ∧ intoRight > 0) (r : right > 0 ∧ intoLeft > 0) :
+  4 ≤ left + right + intoLeft + intoRight
+'lastPair' depends on axioms: [propext, Quot.sound]
+deficit (q c next survivors : Nat) (h : c < q + 2) (step : q ≤ next ∨ q ≤ next + 1 ∧ survivors < c)
+  (noGain : survivors ≤ c) : survivors < next + 2
+'deficit' depends on axioms: [propext, Quot.sound]
+4 4
+5 6
+6 9
+7 12
+8 16
+9 20
+10 25
+11 30
+12 36
+13 42
+14 49
+15 56
+16 64
+17 72
+18 81
+19 90
+20 100
+21 110
+22 121
+23 132
+24 144
+25 156
+26 169
+27 182
+28 196
+29 210
+30 225
+31 240
+32 256
+33 272
+34 289
+35 306
+36 324
+37 342
+38 361
+39 380
+40 400
+41 420
+42 441
+43 462
+44 484
+45 506
+46 529
+47 552
+48 576
+49 600
+50 625
+51 650
+52 676
+53 702
+54 729
+55 756
+56 784
+57 812
+58 841
+59 870
+60 900
+61 930
+62 961
+63 992
+64 1024
+65 1056
+66 1089
+67 1122
+68 1156
+69 1190
+70 1225
+71 1260
+72 1296
+73 1332
+74 1369
+75 1406
+76 1444
+77 1482
+78 1521
+79 1560
+80 1600
+81 1640
+82 1681
+83 1722
+84 1764
+85 1806
+86 1849
+87 1892
+88 1936
+89 1980
+90 2025
+91 2070
+92 2116
+93 2162
+94 2209
+95 2256
+96 2304
+97 2352
+98 2401
+99 2450
+100 2500

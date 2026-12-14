@@ -1,0 +1,76 @@
+9889c24c6d7d08e5f20f792564e24def7ca8eec5739c3b93c4e3bdd10d7f8b35  manuscripts/eternal-triples.pdf
+311b1193519b9dc88b80f76394aaddf6b89c64d8602ee6eb7f9375a581889549  manuscripts/sources/eternal-triples-verification.zip
+
+The equivalence, restricted order obstruction and 243-vertex example are checked. The change of coordinates and small graph scan are separate Python checks.
+
+'EternalDomination.theorem1_q3_complete_iff_D3Closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+EternalDomination.theorem1_q3_complete_iff_D3Closed {V : Type} (H : SimpleGraph V) (hdf : DiamondFree H) :
+  D3Closed H ↔ Q3Complete H
+'EternalDomination.eternal_dom_three_of_locallyLinear_q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+EternalDomination.eternal_dom_three_of_locallyLinear_q3 {V : Type} (H : SimpleGraph V) (hll : LocallyLinear H)
+  (hedge : ∃ a b, H.adj a b) (hmu : MuGe1 H) (hq3 : Q3Complete H) : NoDomLe2 H.compl ∧ HasEternalDom3 H.compl
+'EternalDomination.abelian_ll_order_three' does not depend on any axioms
+EternalDomination.abelian_ll_order_three {n : Nat} (G : FinAbGroup n) (S : Fin n → Bool) (h0 : S G.zero = false)
+  (hsym : ∀ (x : Fin n), S (G.neg x) = S x) (hll : LocallyLinear (CayleyGraph G S h0 hsym)) {s : Fin n}
+  (hs : S s = true) : G.add (G.add s s) s = G.zero ∧ G.neg s ≠ s
+'EternalDomination.abelian_ll_mu2_q3_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+EternalDomination.abelian_ll_mu2_q3_complete {n : Nat} (G : FinAbGroup n) (S : Fin n → Bool) (h0 : S G.zero = false)
+  (hsym : ∀ (x : Fin n), S (G.neg x) = S x) (hll : LocallyLinear (CayleyGraph G S h0 hsym))
+  (hmu2 : MuEq2 (cayleyAdjB G S)) : Q3Complete (CayleyGraph G S h0 hsym)
+'EternalDomination.elem_abelian_3group_order_pow3' depends on axioms: [propext, Classical.choice, Quot.sound]
+EternalDomination.elem_abelian_3group_order_pow3 {n : Nat} (G : FinAbGroup n)
+  (hexp : ∀ (x : Fin n), G.add (G.add x x) x = G.zero) : ∃ r, n = 3 ^ r
+'EternalDomination.abelian_ll_mu2_order_and_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+EternalDomination.abelian_ll_mu2_order_and_count {n : Nat} (G : FinAbGroup n) (S : Fin n → Bool) (h0 : S G.zero = false)
+  (hsym : ∀ (x : Fin n), S (G.neg x) = S x) (hnonempty : ∃ s, S s = true)
+  (hll : LocallyLinear (CayleyGraph G S h0 hsym)) (hmu2 : MuEq2 (cayleyAdjB G S)) :
+  (∀ (x : Fin n), G.add (G.add x x) x = G.zero) ∧
+    (∃ r, r ≥ 1 ∧ n = 3 ^ r) ∧ ∃ m, m ≥ 1 ∧ finCount S = 2 * m ∧ n = 1 + 2 * m * m
+'EternalDomination.diophantine_3pow_eq_1_plus_2sq_le_243' depends on axioms: [propext, Classical.choice, Quot.sound]
+EternalDomination.diophantine_3pow_eq_1_plus_2sq_le_243 (r m : Nat) (hle : 3 ^ r ≤ 243) (heq : 3 ^ r = 1 + 2 * m * m)
+  (hm : m ≥ 1) : r = 1 ∧ m = 1 ∨ r = 2 ∧ m = 2 ∨ r = 5 ∧ m = 11
+'EternalDomination.abelian_ll_mu2_three_colorable_of_order_3_or_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EternalDomination.abelian_ll_mu2_three_colorable_of_order_3_or_9 {n : Nat} (G : FinAbGroup n) (S : Fin n → Bool)
+  (h0 : S G.zero = false) (hsym : ∀ (x : Fin n), S (G.neg x) = S x) (hll : LocallyLinear (CayleyGraph G S h0 hsym))
+  (hmu2 : MuEq2 (cayleyAdjB G S)) (hn : n = 3 ∨ n = 9) : ∃ f, IsProperColoring (CayleyGraph G S h0 hsym) 3 f
+'EternalDomination.theorem2_abelian_ll_mu2_minimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+EternalDomination.theorem2_abelian_ll_mu2_minimality {n : Nat} (G : FinAbGroup n) (S : Fin n → Bool)
+  (h0 : S G.zero = false) (hsym : ∀ (x : Fin n), S (G.neg x) = S x) (hnonempty : ∃ s, S s = true)
+  (hll : LocallyLinear (CayleyGraph G S h0 hsym)) (hmu2 : MuEq2 (cayleyAdjB G S)) (hle : n ≤ 243)
+  (hno3 : ¬∃ f, IsCliqueCover (CayleyGraph G S h0 hsym).compl 3 f) : n = 243 ∧ finCount S = 22
+'EternalDomination.srg_hoffman_indep_bound' depends on axioms: [propext, Quot.sound]
+EternalDomination.srg_hoffman_indep_bound {n k μ : Nat} (adjB : Fin n → Fin n → Bool)
+  (hsymm : ∀ (u v : Fin n), adjB u v = adjB v u) (hreg : ∀ (u : Fin n), (finCount fun v => adjB u v) = k)
+  (hmu : ∀ (u v : Fin n), u ≠ v → adjB u v = false → (finCount fun w => adjB w u && adjB w v) = μ) (I : Fin n → Bool)
+  (hindep : ∀ (u v : Fin n), I u = true → I v = true → adjB u v = false) :
+  have t := finCount I;
+  k * t * (k * t) ≤ (n - t) * (k * t + μ * (t * t - t))
+'EternalDomination.bvls_indep_le_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+EternalDomination.bvls_indep_le_45 (I : Fin 243 → Bool)
+  (hindep : ∀ (u v : Fin 243), I u = true → I v = true → bvlsAdjB u v = false) : finCount I ≤ 45
+'EternalDomination.bvls_compl_clique_cover_ge_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+EternalDomination.bvls_compl_clique_cover_ge_6 (c : Nat) (f : Fin 243 → Fin c) (hcc : IsCliqueCover BvLS.compl c f) :
+  6 ≤ c
+'EternalDomination.theorem3_bvls_243_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+EternalDomination.theorem3_bvls_243_counterexample :
+  (∀ (u : Fin 243), (finCount fun v => bvlsAdjB u v) = 22) ∧
+    LocallyLinear BvLS ∧
+      MuEq2 bvlsAdjB ∧
+        Q3Complete BvLS ∧
+          D3Closed BvLS ∧
+            NoDomLe2 BvLS.compl ∧
+              HasEternalDom3 BvLS.compl ∧ ∀ (c : Nat) (f : Fin 243 → Fin c), IsCliqueCover BvLS.compl c f → 6 ≤ c
+isomorphism columns ((0, 0, 1, 0, 1), (0, 0, 1, 2, 1), (0, 1, 0, 1, 0), (1, 1, 2, 1, 0), (0, 1, 2, 0, 0))
+11 32
+12 64
+13 64
+14 128
+15 128
+16 256
+17 256
+18 512
+both special graphs excluded
+Paley(13): k=3 counterexample? False
+Paley(17): k=3 counterexample? False

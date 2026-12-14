@@ -1,0 +1,14 @@
+5e2d132a14310e74074a5557816a94f3d0ed9078fe875de68b041d25879e1d8b  manuscripts/cube-cooling-note.pdf
+2ba815ed189b0a84a0e071c9e052f077cecfdd63ca6e880540b49051420d8107  manuscripts/sources/cube-cooling-note-verification.zip
+
+Lean checks the antichain construction in every dimension and the separation inequality. The graph process and upper bound are in prose.
+
+rainbow (d : Nat) (hd : 2 ≤ d) : ∃ S, Good d S
+'rainbow' depends on axioms: [propext, Classical.choice, Quot.sound]
+separation (i j common : Nat) (h : common < i) (lt : i < j) : j - i + 2 ≤ i - common + (j - common)
+'separation' depends on axioms: [propext, Quot.sound]
+Exact DP: CL(Q_1) = 2
+Exact DP: CL(Q_2) = 2
+Exact DP: CL(Q_3) = 3
+Exact DP: CL(Q_4) = 4
+Inductive antichain verified for all d = 3..40.

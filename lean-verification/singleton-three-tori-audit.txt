@@ -1,0 +1,22 @@
+Lean 4.36.0
+362b5b19d9f497b5197be261c93a6eba8bbbd24b40959270f3c56187b83b66b4  manuscripts/singleton-three-tori.pdf
+e622e309890e732e2260d315cf0f8536bc1838ba05550b342b35e4aea0b517eb  manuscripts/sources/singleton-three-tori.tex
+15b82dd32acdfc524e5e79701ac2adc3bf345b5feb8889f79633ca893fd2b1ed  manuscripts/sources/singleton-three-tori-verification.zip
+Brezovnik2RainbowTori.prop45c_pos_family (q : Nat) (hq : q ≥ 1) :
+  ∃ f, Brezovnik2RainbowTori.IsSingleton2RDF (3 * q) 3 f ∧ Brezovnik2RainbowTori.totalWeight (3 * q) 3 f = 4 * q
+Brezovnik2RainbowTori.c3_c9_singleton_upper :
+  ∃ f, Brezovnik2RainbowTori.IsSingleton2RDF 3 9 f ∧ Brezovnik2RainbowTori.totalWeight 3 9 f = 11
+Brezovnik2RainbowTori.c3_c9_no_singleton_le_10 (f : Fin 3 × Fin 9 → Fin 4)
+  (h : Brezovnik2RainbowTori.IsSingleton2RDF 3 9 f) : Brezovnik2RainbowTori.totalWeight 3 9 f ≥ 11
+Brezovnik2RainbowTori.thm11b_seam_family (q r : Nat) (hq : q ≥ 1) (hr : r ≥ 1) :
+  ∃ f,
+    Brezovnik2RainbowTori.IsSingleton2RDF (6 * q + 1) (3 * r) f ∧
+      Brezovnik2RainbowTori.totalWeight (6 * q + 1) (3 * r) f = (6 * q + 2) * r
+Strip.noClose {R : Type} (r : Nat → R) (c : Nat → Bool) (a : Nat) (ha : 1 ≤ a)
+  (row : ∀ (i : Nat), i + 3 ≤ 6 * a + 1 → r (i + 3) = r i) (col : ∀ (i : Nat), i + 1 ≤ 6 * a + 1 → c (i + 1) = !c i)
+  (bridge : R → Bool) (left : bridge (r 2) = !c 0) (right : bridge (r (6 * a - 1)) = !c (6 * a + 1)) : False
+'Brezovnik2RainbowTori.prop45c_pos_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brezovnik2RainbowTori.c3_c9_singleton_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brezovnik2RainbowTori.c3_c9_no_singleton_le_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brezovnik2RainbowTori.thm11b_seam_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.noClose' depends on axioms: [propext, Quot.sound]

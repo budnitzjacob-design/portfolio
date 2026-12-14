@@ -1,0 +1,34 @@
+Lean 4.36.0
+0977cff7aaaf3005c33e0f4539995a605756605572bbd44f2a9bd5cd89f0c81e  manuscripts/blocked-strong-products.pdf
+220924d72a7c19301e16b34cebe01828c7bf1ded6ddf46eb72672a42b5d515df  manuscripts/sources/blocked-strong-products.tex
+06d04f6822ff4f6dfe3775a8b981dd4d4eadf8da38dec19bbc1bd485a8dcbb78  manuscripts/sources/blocked-strong-products-verification.zip
+BujtasStrongPacking.blocked_implies_infinite {V : Type} (G : BujtasStrongPacking.MetricGraph V) (d p : Nat) (v0 : V)
+  (hblk : BujtasStrongPacking.IsDPBlocked G d p) : ¬∃ S, BujtasStrongPacking.IsDPDomSet G d p S
+BujtasStrongPacking.blocked_strong_product_impossible {V1 V2 : Type} (G : BujtasStrongPacking.MetricGraph V1)
+  (H : BujtasStrongPacking.MetricGraph V2) (d p : Nat) (hdp : d < p) (v0 : V1) (h0 : V2)
+  (hblk : BujtasStrongPacking.IsDPBlocked G d p) :
+  ¬∃ S, BujtasStrongPacking.IsDPDomSet (BujtasStrongPacking.strongProd G H) d p S
+BujtasStrongPacking.diam_le_p_conjecture31 {V1 V2 : Type} (G : BujtasStrongPacking.MetricGraph V1)
+  (H : BujtasStrongPacking.MetricGraph V2) (d p : Nat) (hdp : d < p) (v0 : V1) (h0 : V2)
+  (hdiam : ∀ (x y : V1), G.dist x y ≤ p) (hrad : ∀ (x : V1), ∃ z, G.dist x z > d) :
+  ¬∃ S, BujtasStrongPacking.IsDPDomSet (BujtasStrongPacking.strongProd G H) d p S
+BujtasStrongPacking.blocked_closed_under_strong_product {V1 V2 : Type} (G : BujtasStrongPacking.MetricGraph V1)
+  (K : BujtasStrongPacking.MetricGraph V2) (d p : Nat) (hdp : d < p) (hblk : BujtasStrongPacking.IsDPBlocked G d p) :
+  BujtasStrongPacking.IsDPBlocked (BujtasStrongPacking.strongProd G K) d p
+BujtasStrongPacking.cycle6_cycle7_conjecture31 {V2 : Type} (H : BujtasStrongPacking.MetricGraph V2) (h0 : V2) :
+  (¬∃ S,
+        BujtasStrongPacking.IsDPDomSet (BujtasStrongPacking.strongProd (BujtasStrongPacking.cycleMetric 6 ⋯) H) 2 3 S) ∧
+    ¬∃ S, BujtasStrongPacking.IsDPDomSet (BujtasStrongPacking.strongProd (BujtasStrongPacking.cycleMetric 7 ⋯) H) 2 3 S
+BujtasStrongPacking.large_diam_family_conjecture31 (L : Nat) (hL : L ≥ 1) {V2 : Type}
+  (H : BujtasStrongPacking.MetricGraph V2) (h0 : V2) :
+  ¬∃ S,
+      BujtasStrongPacking.IsDPDomSet
+        (BujtasStrongPacking.strongProd
+          (BujtasStrongPacking.strongProd (BujtasStrongPacking.cycleMetric 6 ⋯) (BujtasStrongPacking.pathMetric L)) H)
+        2 3 S
+'BujtasStrongPacking.blocked_implies_infinite' depends on axioms: [propext, Quot.sound]
+'BujtasStrongPacking.blocked_strong_product_impossible' depends on axioms: [propext, Quot.sound]
+'BujtasStrongPacking.diam_le_p_conjecture31' depends on axioms: [propext, Quot.sound]
+'BujtasStrongPacking.blocked_closed_under_strong_product' depends on axioms: [propext, Quot.sound]
+'BujtasStrongPacking.cycle6_cycle7_conjecture31' depends on axioms: [propext, Quot.sound]
+'BujtasStrongPacking.large_diam_family_conjecture31' depends on axioms: [propext, Quot.sound]

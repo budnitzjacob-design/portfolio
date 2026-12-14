@@ -1,0 +1,27 @@
+Lean 4.36.0
+461872e59fd8a57ab67e32c3e07b1cba8f41076b73c4ee2682b5324697b9235b  manuscripts/clique-lollipop.pdf
+821a59251f2fb23f9eac39f7bf192af7009144db310fd9cffa770be8b572bdc8  manuscripts/sources/clique-lollipop.tex
+3489b086628c5fbece0ed0bd9d87f43a52c62988670dde7e3c5468aeee86ac5d  manuscripts/sources/clique-lollipop-verification.zip
+Tepeh1Limited.completeGraph_gamma1L_lower (m : Nat) (hm : m ≥ 2) (D : Fin m → Bool)
+  (hD : Tepeh1Limited.IsOneLimitedDom (Tepeh1Limited.completeGraph m) D) : Tepeh1Limited.countTrue D ≥ m - 1
+Tepeh1Limited.completeGraph_gamma1L_upper (m : Nat) (hm : m ≥ 2) :
+  ∃ D, Tepeh1Limited.IsOneLimitedDom (Tepeh1Limited.completeGraph m) D ∧ Tepeh1Limited.countTrue D = m - 1
+Tepeh1Limited.lollipop_gamma1L_lower (k : Nat) (hk : k ≥ 2) (D : Fin (k + 3) → Bool)
+  (hD : Tepeh1Limited.IsOneLimitedDom (Tepeh1Limited.lollipopGraph k) D) : Tepeh1Limited.countTrue D ≥ k + 1
+Tepeh1Limited.lollipop_gamma1L_upper (k : Nat) (hk : k ≥ 2) :
+  ∃ D, Tepeh1Limited.IsOneLimitedDom (Tepeh1Limited.lollipopGraph k) D ∧ Tepeh1Limited.countTrue D = k + 1
+Tepeh1Limited.tepeh_problem14_disproof (m k : Nat) (hm : m ≥ 4) (hk : k ≥ 2 * m - 3) :
+  ∃ D,
+    Tepeh1Limited.IsOneLimitedDomProd (Tepeh1Limited.completeGraph m) (Tepeh1Limited.lollipopGraph k) D ∧
+      Tepeh1Limited.countTrueProd D = (m - 1) * (k + 3) - (m - 3) ∧
+        Tepeh1Limited.countTrueProd D + (m - 3) ≤ min ((m - 1) * (k + 3)) ((k + 1) * m)
+Tepeh1Limited.tepeh_problem14_witness_32 :
+  ∃ D,
+    Tepeh1Limited.IsOneLimitedDomProd (Tepeh1Limited.completeGraph 4) (Tepeh1Limited.lollipopGraph 5) D ∧
+      Tepeh1Limited.countTrueProd D = 23 ∧ 23 < min (3 * 8) (6 * 4)
+'Tepeh1Limited.completeGraph_gamma1L_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tepeh1Limited.completeGraph_gamma1L_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tepeh1Limited.lollipop_gamma1L_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tepeh1Limited.lollipop_gamma1L_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tepeh1Limited.tepeh_problem14_disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tepeh1Limited.tepeh_problem14_witness_32' depends on axioms: [propext, Classical.choice, Quot.sound]

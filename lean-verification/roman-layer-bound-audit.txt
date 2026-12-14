@@ -1,0 +1,19 @@
+Lean 4.36.0
+b55a81bb98201d3df1af872adf2a14f43060e066fada35e6c501fa0f27789f1b  manuscripts/roman-layer-bound.pdf
+3142b173e98c7851fa617b80b8e5dbbf325429053bb80ed10635babe088de5ec  manuscripts/sources/roman-layer-bound.tex
+d9d7351a693c0ef1390089228e2e42a5a01d6d0bc39b294e873bd0a7f72690e4  manuscripts/sources/roman-layer-bound-verification.zip
+BrezovnikKRoman.layer_closedNbr_sum_ge {m n : Nat} (hm : m ≥ 3) (k : Nat) (hk : k ≥ 1) (f : Fin m × Fin n → Nat)
+  (hf : BrezovnikKRoman.IsKRoman hm k f) (j : Fin n) :
+  (List.map (fun i => BrezovnikKRoman.closedNbrWeight hm f i j) (List.finRange m)).sum ≥ m * (k + 1)
+BrezovnikKRoman.universal_kroman_lower_bound {m n : Nat} (hm : m ≥ 3) (hn : n ≥ 2) (k : Nat) (hk : k ≥ 1)
+  (f : Fin m × Fin n → Nat) (hf : BrezovnikKRoman.IsKRoman hm k f) :
+  10 * BrezovnikKRoman.totalWeight f ≥ (k + 1) * m * (2 * n + 1)
+BrezovnikKRoman.n3_sharp_lower_bound {m : Nat} (hm : m ≥ 3) (k : Nat) (hk : k ≥ 1) (f : Fin m × Fin 3 → Nat)
+  (hf : BrezovnikKRoman.IsKRoman hm k f) : 7 * BrezovnikKRoman.totalWeight f ≥ 5 * (k + 1) * m
+BrezovnikKRoman.exact_C4t_P2 (t k : Nat) (ht : t ≥ 1) (hk : k ≥ 1) :
+  (∃ f, BrezovnikKRoman.IsKRoman ⋯ k f ∧ BrezovnikKRoman.totalWeight f = 2 * t * (k + 1)) ∧
+    ∀ (f : Fin (4 * t) × Fin 2 → Nat), BrezovnikKRoman.IsKRoman ⋯ k f → BrezovnikKRoman.totalWeight f ≥ 2 * t * (k + 1)
+'BrezovnikKRoman.layer_closedNbr_sum_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrezovnikKRoman.universal_kroman_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrezovnikKRoman.n3_sharp_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrezovnikKRoman.exact_C4t_P2' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,123 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+
+\title[When packing domination fails in every strong product]{\LARGE\bfseries When packing domination fails in every strong product}
+\author{Jacob Budnitz}
+\date{December 14, 2026}
+\begin{document}\def\UrlBreaks{\do\/\do\-\do\.}\emergencystretch=2em
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}\def\UrlBreaks{\do\/\do\-\do\.}\emergencystretch=2em: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+A local containment between two balls can prevent any set of widely separated centers from covering a graph. We show that this containment survives every strong product. It explains why inheritance holds for some factors even though it fails in general.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace*{-31pt}
+
+\section{A condition on the first factor}
+Graphs are finite, nonempty and connected. A set of centers must cover the graph by closed balls of radius $d$ and have pairwise distances greater than $p$. We take integers $0\le d<p$. Bujt\'as et al.\ \cite{r0} asked in Conjecture 3.1 whether impossibility in $G$ implies impossibility in $G\boxtimes H$ for all $H$. Zhang and Zhang \cite{r1} refuted this for $(d,p)=(2,3)$ with the six-cube and a 608-vertex partner.
+
+Theorem 3.3 of \cite{r0} restricts the partner by requiring a radius-$d$ ball of diameter at most $p$ in its stated range. Their Theorem 3.6 treats pairs of cycles. Our test examines only $G$.
+
+\begin{definition}
+Call $G$ blocked at $(d,p)$ if for every $x$ there is a vertex $z$ with
+\[
+ z\notin B_d(x),\qquad B_d(z)\subseteq B_p(x).
+\]
+\end{definition}
+\begin{theorem}
+A blocked graph has no such set of centers. If $G$ is blocked then $G\boxtimes H$ is blocked for every $H$.
+\end{theorem}
+\begin{proof}
+Any cover contains a center $x$. Covering its witness $z$ requires a different center in $B_d(z)$, which violates separation.
+
+Strong product distance is the maximum of the coordinate distances. Each step changes either coordinate by at most one edge, and we may run shortest paths simultaneously, waiting at the earlier endpoint. For $(x,h)$ take $(z,h)$. Its distance from $(x,h)$ exceeds $d$, while
+\[
+ B_d(z)\times B_d(h)\subseteq B_p(x)\times B_p(h).
+\]
+Both sides are the corresponding product balls.
+\end{proof}
+\section{Examples and limits}
+If the radius exceeds $d$ and the diameter is at most $p$, every vertex has a distant witness and containment is automatic. Thus $C_6$ and $C_7$ are blocked at $(2,3)$. So is $C_6\boxtimes P_L$ for every $L\ge1$, even though its diameter $\max(3,L-1)$ grows without bound.
+
+In contrast, take any two six-cube vertices $x,z$ at distance greater than two. At distance at least four, $z$ itself violates containment. At distance three, flipping one coordinate where they agree gives a neighbor of $z$ at distance four from $x$. Thus the test correctly excludes the factor in \cite{r1}, Theorem 1.1.
+\section{Verification}
+Lean checks the obstruction, closure, diameter criterion and examples for the maximum metric. The graph distance identity and comparison with the six-cube are written proofs. The supplement gives exact types and dependencies.
+
+\section{Author contributions and use of AI}
+Jacob Budnitz supplied the manuscript and proof files, selected the question for review and directed the revision and publication. OpenAI Codex checked the literature, revised the arguments and exposition, and replayed the Lean files.
+
+\begin{thebibliography}{9}
+\bibitem{r0} Bujtás et al., Theorems 3.3 and 3.6. \url{https://doi.org/10.1007/s00026-026-00814-0}.
+\bibitem{r1} Zhang and Zhang, Theorem 1.1. \url{https://doi.org/10.5281/zenodo.23293087}.
+\end{thebibliography}
+\end{document}

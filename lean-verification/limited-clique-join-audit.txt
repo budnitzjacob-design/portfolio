@@ -1,0 +1,30 @@
+Lean 4.36.0
+41cfef5857c4fb339ae8c2dcaa58e085ef9cba8754c7eb60ddfc36edeac956a2  manuscripts/limited-clique-join.pdf
+d2425a1c4148283642c0d182b8bda700a0a6aa97269eb7bd4486b6dbb5ec1cb6  manuscripts/sources/limited-clique-join.tex
+2eac2cd326f751dedc313822836eb67a3739e9300aafda8ee12d0df9f0b50436  manuscripts/sources/limited-clique-join-verification.zip
+RadicKLimited.upper_bound_n_minus_k {n : Nat} (G : RadicKLimited.SimpleGraph n) (k : Nat) (u0 : Fin n)
+  (hdeg : RadicKLimited.deg G u0 ≥ k) : ∃ D, RadicKLimited.IsKLimitedDom G k D ∧ RadicKLimited.countTrue D = n - k
+RadicKLimited.extremal_iff_obstruction {n : Nat} (G : RadicKLimited.SimpleGraph n) (k : Nat) :
+  (∀ (D : Fin n → Bool), RadicKLimited.IsKLimitedDom G k D → RadicKLimited.countTrue D ≥ n - k) ↔
+    RadicKLimited.ExtremalObstruction G k
+RadicKLimited.universal_implies_gamma1L_extremal {n : Nat} (G : RadicKLimited.SimpleGraph n) (c : Fin n)
+  (huniv : RadicKLimited.IsUniversal G c) (D : Fin n → Bool) :
+  RadicKLimited.IsKLimitedDom G 1 D → RadicKLimited.countTrue D ≥ n - 1
+RadicKLimited.k1_intermediate_classification {n : Nat} (G : RadicKLimited.SimpleGraph n) (v c : Fin n)
+  (hleaf : RadicKLimited.IsLeaf G v c) (hconn : ∀ (w : Fin n), w ≠ v → w ≠ c → ∃ z, G.adj w z = true ∧ z ≠ v) :
+  (∀ (D : Fin n → Bool), RadicKLimited.IsKLimitedDom G 1 D → RadicKLimited.countTrue D ≥ n - 1) ↔
+    RadicKLimited.IsUniversal G c
+RadicKLimited.joinK1_extremal_iff {m : Nat} (H : RadicKLimited.SimpleGraph m) (k : Nat) (hk : k ≥ 1) :
+  (∀ (D : Fin (m + 1) → Bool),
+      RadicKLimited.IsKLimitedDom (RadicKLimited.joinK1 H) k D → RadicKLimited.countTrue D ≥ m + 1 - k) ↔
+    ∀ (DH : Fin m → Bool), RadicKLimited.IsKLimitedDom H (k - 1) DH → RadicKLimited.countTrue DH ≥ m - (k - 1)
+RadicKLimited.cliqueTest {m : Nat} (H : RadicKLimited.SimpleGraph m) (t k : Nat) (ht : t ≤ k) :
+  (∀ (D : Fin (m + t) → Bool),
+      RadicKLimited.IsKLimitedDom (RadicKLimited.cones H t) k D → RadicKLimited.countTrue D ≥ m + t - k) ↔
+    ∀ (D : Fin m → Bool), RadicKLimited.IsKLimitedDom H (k - t) D → RadicKLimited.countTrue D ≥ m - (k - t)
+'RadicKLimited.upper_bound_n_minus_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicKLimited.extremal_iff_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicKLimited.universal_implies_gamma1L_extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicKLimited.k1_intermediate_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicKLimited.joinK1_extremal_iff' depends on axioms: [propext, Quot.sound]
+'RadicKLimited.cliqueTest' depends on axioms: [propext, Quot.sound]

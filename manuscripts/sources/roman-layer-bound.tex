@@ -1,0 +1,130 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+
+\title[A boundary term for Roman domination on cylinders]{\LARGE\bfseries A boundary term for Roman domination on cylinders}
+\author{Jacob Budnitz}
+\date{December 14, 2026}
+\begin{document}\def\UrlBreaks{\do\/\do\-\do\.}\emergencystretch=2em
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}\def\UrlBreaks{\do\/\do\-\do\.}\emergencystretch=2em: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+For $[k]$-Roman domination on a cylinder of circumference $m$ and length $n\ge2$, we add $(k+1)m/10$ to the density lower bound $(k+1)mn/5$. We obtain the correction by balancing deficits within each cycle before weighting the layers near the ends.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace*{-31pt}
+
+\section{Balancing one layer}
+Take $m\ge3$, $n\ge2$, $k\ge1$ and $G=C_m\square P_n$. A $[k]$-Roman function assigns integers from 0 to $k+1$. Write $V_+$ for the positive vertices and $f(S)$ for the sum over $S$. Whenever $f(v)<k$ we require
+\[
+ f(N[v])\ge k+|N(v)\cap V_+|.
+\]
+Let $\gamma$ be the minimum total weight. Brezovnik and \v Zerovnik prove a strict density bound in Corollary 3 of \cite{r0} and ask in Section 5 how far it can be raised. Put $B=(k+1)m$ and let $W_j$ be the weight of cycle $j$, starting at zero. Set $W_{-1}=W_n=0$.
+\begin{lemma}
+For $0\le j<n$,
+\[
+ W_{j-1}+3W_j+W_{j+1}\ge B.
+\]
+\end{lemma}
+\begin{proof}
+The left side sums closed neighborhood weights over cycle $j$. A vertex with value below $k$ needs at least one positive neighbor, so its sum is at least $k+1$. The only possible deficit occurs at a vertex of value $k$ surrounded by zeros. Assign this deficit of one to its clockwise successor. That successor must see a second positive neighbor, since weight $k$ alone would violate its requirement. Its sum is therefore at least $k+2$. Distinct deficits use distinct successors in the same cycle.
+\end{proof}
+\section{Weighting the two ends}
+\begin{theorem}
+We have $10\gamma\ge(2n+1)B$. For three layers, $7\gamma\ge5B$.
+\end{theorem}
+\begin{proof}
+For two layers addition gives $4\sum W_j\ge2B$. For three, use multipliers $(2,1,2)$, giving coefficient 7 at each layer. Since $5/7>7/10$, this also proves the uniform bound.
+
+For $n\ge4$ give each end multiplier 11, its next layer 7, and every remaining layer 8. For example, at length seven the coefficients are
+\[
+\begin{array}{c|rrrrrrr}
+j&0&1&2&3&4&5&6\\\hline
+y_j&11&7&8&8&8&7&11\\
+y_{j-1}+3y_j+y_{j+1}&40&40&39&40&39&40&40
+\end{array}
+\]
+with zero exterior multipliers. In general the end coefficient is $33+7$. The next coefficient is at most $11+21+8$, even when the two 7s touch. Every other coefficient is at most $8+24+8$. The multipliers sum to $8n+4$, so $40\sum W_j\ge(8n+4)B$.
+\end{proof}
+
+Relative to $\lfloor nB/5\rfloor+1$, the gain is at least $\lceil B/10\rceil-1$. This need not determine the optimum. The uniform correction is attained when $n=2$ and $m=4t$, the known equality of \cite{r1}, Corollary 8. Give weight $k+1$ to residues 0 modulo 4 on the first cycle and 2 on the second, and zero elsewhere. Each zero sees exactly one positive neighbor. The weight is $2t(k+1)$.
+\section{Verification}
+Lean checks the layer sum, the uniform bound, the three-layer improvement and the two-layer equality. The comparison with the rounded bound is in prose. The supplement gives exact types and dependencies.
+
+\section{Author contributions and use of AI}
+Jacob Budnitz supplied the manuscript and proof files, selected the question for review and directed the revision and publication. OpenAI Codex checked the literature, revised the arguments and exposition, and replayed the Lean files.
+
+\begin{thebibliography}{9}
+\bibitem{r0} Brezovnik and Žerovnik, Corollary 3 and Section 5. \url{https://arxiv.org/abs/2603.25191}.
+\bibitem{r1} Brezovnik and Žerovnik, Corollary 8. \url{https://arxiv.org/abs/2603.02831}.
+\end{thebibliography}
+\end{document}

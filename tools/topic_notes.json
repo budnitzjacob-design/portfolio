@@ -1,0 +1,98 @@
+[
+  {
+    "date": "2026-12-14",
+    "folder": "Chess",
+    "id": "chessboard-graphs",
+    "title": "How many copies of each square does a word need?",
+    "paragraphs": [
+      "Label each square with a different letter. Erase all but two letters and ask whether they alternate. A word represents the board if this happens exactly for pairs joined by a legal move on an empty board. We want the fewest copies per letter, using the same number for every square.",
+      "For rooks, write m for the shorter side and n for the longer. One row needs one copy. Otherwise a square needs m copies and a rectangle with m < n needs m + 1. For example, the answer jumps from four on a 4 × 4 board to five on a 4 × 5 board. Broere and Zantema already gave the rectangular upper bound. The archive’s likely priority concerns the exact general formula.",
+      "Four-row bishop boards of width at least four need exactly three copies. This all-width result also appears to be a first. Four copies suffice for kings, and ten suffice for knights, reduced to four for knights on three rows. The review leaves priority for these upper bounds open."
+    ],
+    "sources": [["Kitaev and Pyatkin, §3","https://arxiv.org/pdf/2609.22311#page=17"],["Broere and Zantema, Theorem 10","https://arxiv.org/pdf/1808.01800#page=6"],["Rook formula and finite certificate","/mathematics/rook-exact"],["Bishops, knights and kings","/mathematics/chessboard-words"]]
+  },
+  {
+    "date": "2026-12-14",
+    "folder": "War",
+    "id": "war-cycles",
+    "title": "Which War cycles disprove a deck restriction?",
+    "paragraphs": [
+      "Two players turn up one card each. The higher card wins, and its owner puts both cards at the back of the queue, winner first. A run is a stretch of consecutive wins by one player. A cycle requires the actual queues to return in order.",
+      "In November, pblivin0x exhibited unequal runs on 34 cards, refuting a proposed restriction on deck sizes. A Lean refutation followed. In the archive’s 34-card example, the winners repeat in a block of 12 turns while the queues take 2,160 turns to return. The archive extends the construction to 34, 58, 82 and every subsequent size obtained by adding 24. Priority for the general construction remains open.",
+      "A separate question asks whether every cycle length is divisible by n plus the largest power of two dividing n. For 34 cards the divisor is 36, and 2,160 is exactly 60 times 36. The same example therefore supports this test. OEIS records the odd case as proved. The general even case remains unresolved in this review."
+    ],
+    "sources": [["OEIS A400411","https://oeis.org/A400411"],["November example","https://github.com/lefttosolve2/open-math-agents/pull/16063"],["Earlier Lean proof","https://github.com/lefttosolve2/open-math-agents/pull/62322"],["Unequal runs","/mathematics/war-cycle-divisibility"],["Other collection rules","/mathematics/war-return-orders"]]
+  },
+  {
+    "date": "2026-12-14",
+    "folder": "Combinatorial game theory",
+    "id": "subtraction",
+    "title": "When do three subtraction moves repeat from the start?",
+    "paragraphs": [
+      "Each turn removes a, b or c tokens from one heap without going below zero. Pure periodicity means that the sequence of game values repeats from the beginning.",
+      "Manabe’s third version, dated December 8, settles the non-additive classification posed in the first version. Assume 2 ≤ a < b < c, greatest common divisor one and c ≠ a + b. Definition 18 uses the residue of c modulo a + b to test the three candidates a + b, c + a and c + b. By Theorem 54 the sequence is purely periodic exactly when at least one candidate qualifies. The smallest qualifying candidate is the least period.",
+      "When c = a + b, one can compare ordinary play with a sink rule that allows a player to win by reaching or crossing zero. McBee proved the proposed reversal between the two sequences. The archive gives a separate proof by reversing the rule for the least missing value. Priority for the identity belongs to McBee."
+    ],
+    "sources": [["Manabe, Definition 18 and Theorem 54","https://arxiv.org/pdf/2609.05358v3"],["Original sink question","https://arxiv.org/pdf/2601.18715v3#page=3"],["McBee, Theorem 1.5","https://doi.org/10.5281/zenodo.25023543"],["Wall–sink proof","/mathematics/wall-sink"]]
+  },
+  {
+    "date": "2026-12-14",
+    "folder": "Solitaire",
+    "id": "solitaire-shapes",
+    "title": "Can a fixed pile pattern predict a cycle’s shape?",
+    "paragraphs": [
+      "In generalized Bulgarian solitaire a rule removes cards from each pile and collects them into a new pile. Compare a configuration unchanged by one move with one that returns after several moves. The answer depends on how the diagrams are scaled.",
+      "Davis already showed that the limiting shapes can differ using at most two piles. Davis also proved agreement under a shared diverging scale. The archive studies the convention of using each diagram’s own tallest pile as its height unit. Even when the scaled columns become arbitrarily narrow, a fixed state and the two phases of a cycle approach three different triangles.",
+      "The separate height units explain why the examples are compatible with the shared-scale theorem. The refinement appears original, with first publication uncertain."
+    ],
+    "sources": [["Eriksson, Jonsson and Sjöstrand, §7","https://arxiv.org/pdf/1703.07099#page=8"],["Davis, pp. 1–4","https://itsdavis.com/solved-conjectures/files/results/l-solitaire-limit-shapes/proof.pdf"],["Three limit shapes","/mathematics/bulgarian-solitaire"]]
+  },
+  {
+    "date": "2026-12-14",
+    "folder": "Void Expansion",
+    "id": "void-expansion",
+    "title": "Can one row have arbitrarily large atomic weight?",
+    "paragraphs": [
+      "In Expansion a player chooses a connected group of their stones and fills all empty squares next to it horizontally or vertically, adding at least one stone. Void Expansion also allows a single placement on an empty square with no neighbor of the moving player’s color.",
+      "Blue can expand into A or place a stone in B. Square B touches Red, which does not prevent Blue’s single placement.",
+      "Khambete asks whether the atomic weight, a numerical measure of advantage, can exceed every fixed bound on one-row boards. The result on dyadic rational values concerns ordinary Expansion. A numerical weight calculation alone would also leave the exact game value to prove. This review found no resolution of the row question."
+    ],
+    "sources": [["Khambete’s conference abstract","https://deguchikikaku.sakura.ne.jp/abstracts/"],["Move implementation, lines 63–91","https://github.com/adityak1729/Expansion/blob/99b51997e5eb3cfb56ee4075701ca200a936f09c/utils/gameUtils.ts#L63-L91"],["Author’s playable version","https://adityak1729.github.io/Expansion/"]]
+  },
+  {
+    "date": "2026-12-14",
+    "folder": "Extremal combinatorics",
+    "id": "peaceable-queens",
+    "title": "Does the peaceable queens formula fail at 49?",
+    "paragraphs": [
+      "On an ordinary n × n board let a(n) be the largest number of queens per color when opposite colors cannot share a row, column or diagonal. Same-color attacks are allowed.",
+      "Davies’s Theorem 1 reports a(49) = 349. Rounding 7 × 49² / 48 down gives 350. The paper also supplies placements meeting or exceeding the rounded value on all smaller boards. This review has not independently replayed the certificate excluding 350.",
+      "The shortfall contradicts equality at 49. It is consistent with the proposed upper bound a(n) ≤ ⌊7n²/48⌋ and leaves the limiting density undecided. The archive’s 7/60 upper bound concerns odd toroidal boards, where attacks wrap around the edges. It does not settle the ordinary board question."
+    ],
+    "sources": [["Davies, Theorem 1","https://hexagonmath.org/pdf/2612.00851v1#page=2"],["OEIS A250000","https://oeis.org/A250000"],["Clinch and coauthors","https://arxiv.org/abs/2406.06974"],["Odd toroidal boards","/mathematics/odd-torus"]]
+  },
+  {
+    "date": "2026-12-14",
+    "folder": "Combinatorial game theory",
+    "id": "octal-games",
+    "title": "Can an octal game repeat yet resist finite automata?",
+    "paragraphs": [
+      "In misère play, a player unable to move wins. In games 0.734 and 0.735, sort heaps from largest to smallest. When the largest reaches eight or more, inspect the second heap. If it is absent or smaller than two, subtract four from the largest. Otherwise subtract two from each of the largest two. The outcome stays the same.",
+      "Liang proposed the rules and earlier computations tested positions through 56 tokens. The archive proves both reductions for all positions and establishes the least parameter tuple (4, 4, 0, 2). Yet no finite automaton recognizes all losing positions in Liang’s encoding. Starting with a heap of size 4m + 1, append 2k heaps of size two and one heap of size three. For m ≥ 1 and k ≥ 0 the result is losing exactly when m ≥ k + 2.",
+      "The proofs for these two games appear original, with priority uncertain. Liang’s separate partizan example and results on non-splitting quaternary games address different questions. Guy’s normal-play conjecture remains outside this result."
+    ],
+    "sources": [["Liang, §3.5.3","https://arxiv.org/pdf/2608.13273v2#page=27"],["Earlier checks","https://github.com/rpinho/math-certificates/tree/main/games/liang-2608-13273-misere"],["Quaternary games","https://arxiv.org/abs/2611.29198"],["Proof for 0.734 and 0.735","/mathematics/octal-game-fa-insolubility"]]
+  },
+  {
+    "date": "2026-12-14",
+    "folder": "Cops and Robbers",
+    "id": "induced-paths",
+    "title": "How many cops suffice without long induced paths?",
+    "paragraphs": [
+      "Cops choose starting vertices on a connected graph, then the robber chooses a vertex. Each side can stay put or move its pieces one edge per turn. Capture occurs when a cop reaches the robber. An induced path has no edges between nonconsecutive vertices.",
+      "Sivaraman asks whether k − 3 cops suffice on every connected graph with no induced path on k vertices, for k ≥ 5. The archive proves capture within k − 2 cop turns under additional induced exclusions. For k = 6, three cops can capture the robber within four turns if the graph also excludes an induced square with a two-edge tail.",
+      "The restrictions matter. The proof leaves the general question for k ≥ 6 unresolved. Liu’s earlier path shift and later work on the robber’s escape overlap the argument closely enough that this review awards no priority."
+    ],
+    "sources": [["Sivaraman, Conjecture 0.1","https://arxiv.org/abs/1903.01338"],["Further path restrictions","https://arxiv.org/abs/2610.36290"],["Restricted theorem and source comparison","/mathematics/gyarfas-two-moves"]]
+  }
+]

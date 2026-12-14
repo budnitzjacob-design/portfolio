@@ -99,3 +99,16 @@
 .subfield ol { margin: 0 0 3px 8px; padding: 0; list-style: none; counter-reset: daily-item; }
 .subfield ol li { counter-increment: daily-item; }
 .subfield ol a::before { content: counter(daily-item) "."; flex: none; color: inherit; font-variant-numeric: tabular-nums; }
+
+/* Context and citations sit below the papers and have separate counts. */
+.topic-note { margin: 5px 4px 8px 24px; border-left: 3px solid #7794b7; background: #f7f9fc; color: #193553; }
+.topic-note[hidden] { display: none; }
+.topic-note > summary { cursor: pointer; padding: 7px 10px; font-size: 14px; line-height: 1.45; }
+.topic-note > summary:hover, .topic-note[open] > summary { background: #e4edf9; }
+.topic-note small, .topic-note time { color: #405b79; font-size: 12px; }
+.topic-note small { font-weight: bold; margin-right: .55em; }
+.topic-note > div { padding: 10px 14px 12px; font: 16px/1.5 Georgia, serif; }
+.topic-note p { margin: .65em 0; }
+.topic-note .note-sources { margin: 0; padding-top: 8px; border-top: 1px solid #ccd7e4; }
+.topic-note a { display: inline; color: #16478e; text-decoration: underline; line-height: 1.65; padding: 0; }
+@media (max-width: 760px) { .topic-note { margin-left: 10px; } }

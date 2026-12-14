@@ -38,13 +38,16 @@ function foldWithMap(text) {
 
 const groups = [...list.querySelectorAll('.subfield')].map(element => {
   const name = element.querySelector('.subfield-name').textContent;
-  const entries = [...element.querySelectorAll('a')].map(link => {
+  const notes = [...element.querySelectorAll('.topic-note')].map(note => ({
+    note, terms: fold(name + ' ' + note.textContent)
+  }));
+  const entries = [...element.querySelectorAll('li > a')].map(link => {
     const titleElement = link.querySelector('.entry-title');
     const title = titleElement.textContent;
     const {folded, map} = foldWithMap(title);
     return {link, item: link.parentElement, titleElement, title, folded, map, terms: folded + ' ' + fold(name), marked: false};
   });
-  return {element, name, entries, count: element.querySelector('.item-count'), wasOpen: element.open, shown: entries.length};
+  return {element, name, entries, notes, count: element.querySelector('.item-count'), wasOpen: element.open, shown: entries.length};
 });
 const total = groups.reduce((sum, group) => sum + group.entries.length, 0);
 const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
@@ -103,6 +106,7 @@ function apply() {
   const nowSearching = words.length > 0;
   if (nowSearching && !searching) for (const group of groups) group.wasOpen = group.element.open;
   let shown = 0;
+  let noteCount = 0;
   for (const group of groups) {
     group.shown = 0;
     let last;
@@ -119,8 +123,17 @@ function apply() {
     }
     // The tree line ends at the last file still showing.
     last?.item.setAttribute('data-last', '');
-    group.element.hidden = group.shown === 0;
-    group.count.textContent = `(${group.shown})`;
+    let visibleNotes = 0;
+    for (const {note, terms} of group.notes) {
+      note.hidden = activeFilters.size > 0 || !words.every(word => terms.includes(word));
+      if (!note.hidden) visibleNotes++;
+    }
+    noteCount += visibleNotes;
+    group.element.hidden = group.shown + visibleNotes === 0;
+    const counts = [];
+    if (group.shown) counts.push(group.shown);
+    if (visibleNotes) counts.push(plural(visibleNotes, 'note'));
+    group.count.textContent = '(' + counts.join(' + ') + ')';
     if (nowSearching) group.element.open = true;
     else if (searching) group.element.open = group.wasOpen;
     shown += group.shown;
@@ -132,12 +145,13 @@ function apply() {
   columns[0].append(...showing.slice(0, half).map(group => group.element));
   columns[1].append(...showing.slice(half).map(group => group.element));
   const narrowed = nowSearching || activeFilters.size > 0;
-  empty.hidden = shown > 0;
-  list.hidden = shown === 0;
+  empty.hidden = shown + noteCount > 0;
+  list.hidden = shown + noteCount === 0;
   const grouping = plural(visibleGroups().length, list.dataset.groupLabel || 'subfield');
-  status.textContent = !shown ? 'No matching titles'
+  status.textContent = !shown ? (noteCount ? plural(noteCount, 'research note') : 'No matching titles')
     : narrowed ? `${plural(shown, 'matching title')} of ${total} in ${grouping}`
     : `${plural(total, 'title')} in ${grouping}`;
+  if (shown && noteCount) status.textContent += ' · ' + plural(noteCount, 'research note');
   for (const button of filterButtons) button.setAttribute('aria-pressed', String(activeFilters.has(button.dataset.filter)));
   updateToggleLabel();
   syncAddress();
@@ -149,7 +163,7 @@ function reset() {
   apply();
 }
 function focusable() {
-  return [...list.querySelectorAll('.subfield:not([hidden]) > summary, .subfield[open]:not([hidden]) li:not([hidden]) > a')];
+  return [...list.querySelectorAll('.subfield:not([hidden]) > summary, .subfield[open]:not([hidden]) li:not([hidden]) > a, .subfield[open]:not([hidden]) .topic-note:not([hidden]) > summary')];
 }
 
 input.addEventListener('input', apply);
@@ -167,7 +181,11 @@ input.addEventListener('keydown', event => {
 // Enter opens the first match, as in the archive's own title search.
 form.addEventListener('submit', event => {
   event.preventDefault();
-  if (searching) list.querySelector('.subfield:not([hidden]) li:not([hidden]) > a')?.click();
+  if (searching) {
+    const match = list.querySelector('.subfield:not([hidden]) li:not([hidden]) > a')
+      || list.querySelector('.subfield:not([hidden]) .topic-note:not([hidden]) > summary');
+    match?.click();
+  }
 });
 for (const button of filterButtons) button.addEventListener('click', () => {
   const key = button.dataset.filter;
@@ -207,6 +225,15 @@ for (const key of (parameters.get('show') ?? '').split(',')) {
 }
 tools.hidden = false;
 apply();
+function revealNote() {
+  const note = document.getElementById(location.hash.slice(1));
+  if (!note?.matches('.topic-note') || note.hidden) return;
+  note.closest('.subfield').open = true;
+  note.open = true;
+  note.scrollIntoView({block: 'start'});
+}
+window.addEventListener('hashchange', revealNote);
+revealNote();
 // Browsers may refill the search box when the visitor returns from a proof.
 window.addEventListener('pageshow', apply);
 }

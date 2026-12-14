@@ -154,12 +154,39 @@ def entry_html(entry, *, last):
             f'<span class="entry-title">{html.escape(entry["title"])}</span>{marks}</a></li>')
 
 
+def topic_note(note):
+    links = ' · '.join(f'<a href="{html.escape(url)}">{html.escape(label)}</a>'
+                       for label, url in note['sources'])
+    body = ''.join(f'<p>{html.escape(p)}</p>' for p in note['paragraphs'])
+    if note['id'] == 'void-expansion':
+        board = ('<svg viewBox="0 0 280 70" role="img" width="100%" '
+                 'aria-label="Blue stone, gap A, gap B, red stone">'
+                 '<path d="M1 1H279V69H1Z M70 1V69 M140 1V69 M210 1V69" fill="white" stroke="#61758c"/>'
+                 '<circle cx="35" cy="35" r="23" fill="#215aa3"/><circle cx="245" cy="35" r="23" fill="#ac3436"/>'
+                 '<g text-anchor="middle" font-size="19"><text x="105" y="42">A</text>'
+                 '<text x="175" y="42">B</text></g></svg>')
+        body = body.replace('</p>', '</p>' + board, 1)
+    return (f'<details class="topic-note" id="note-{note["id"]}">'
+            f'<summary><small>Research note</small> {html.escape(note["title"])}</summary>'
+            f'<div><time datetime="{note["date"]}">{note["date"]}</time>{body}'
+            f'<p class="note-sources">{links}</p></div></details>')
+
+
 def directory_html(entries, publication_dates=None):
     daily = publication_dates is not None
     grouped = {}
     for entry in entries:
         key = publication_dates[entry['id']] if daily else entry['subfield']
         grouped.setdefault(key, []).append(entry)
+    notes = {}
+    if not daily:
+        seen = set()
+        for note in json.loads((HERE / 'tools/topic_notes.json').read_text(encoding='utf-8')):
+            if note['id'] in seen or not re.fullmatch('[a-z0-9-]+', note['id']):
+                raise ValueError(f'Invalid or duplicate topic note: {note["id"]}')
+            seen.add(note['id'])
+            grouped.setdefault(note['folder'], [])
+            notes.setdefault(note['folder'], []).append(topic_note(note))
     groups = []
     list_tag = 'ol' if daily else 'ul'
     for key in sorted(grouped, key=str.casefold, reverse=daily):
@@ -171,12 +198,17 @@ def directory_html(entries, publication_dates=None):
         members = sorted(grouped[key], key=lambda entry: title_key(entry['title']))
         rows = '\n'.join(entry_html(entry, last=index == len(members) - 1)
                          for index, entry in enumerate(members))
+        extra = notes.get(key, [])
+        count = str(len(members)) if members else ''
+        if extra:
+            count += (' + ' if count else '') + str(len(extra)) + (' note' if len(extra) == 1 else ' notes')
+        papers = f'<{list_tag}>\n{rows}\n</{list_tag}>\n' if rows else ''
         groups.append(
             f'<details class="subfield" id="{identifier}">\n'
             f'<summary><span aria-hidden="true" class="pixel folder-icon"></span>'
             f'<span class="subfield-name">{html.escape(name)}</span>'
-            f'<span class="item-count">({len(members)})</span></summary>\n'
-            f'<{list_tag}>\n{rows}\n</{list_tag}>\n</details>')
+            f'<span class="item-count">({count})</span></summary>\n'
+            + papers + ''.join(extra) + '</details>')
     half = (len(groups) + 1) // 2
     columns = ('\n'.join(groups[:half]), '\n'.join(groups[half:]))
     return '\n'.join(f'<div class="directory-column">\n{rows}\n</div>'
@@ -242,8 +274,8 @@ def build(source, archive, publication_dates=None):
         titlebar = titlebar.replace('Proof Archive</h1>', 'Daily Progress</h1>')
     head = (f'<link href="https://jacobbudnitz.com{path}" rel="canonical"/>'
             '<link href="images/favicon.ico" rel="icon"/>\n'
-            f'{stylesheet}\n<link href="css/math-directory.css?v=daily-progress-4" rel="stylesheet"/>')
-    scripts = f'<script defer="" src="math-directory.js?v=daily-progress"></script>\n{cursor}'
+            f'{stylesheet}\n<link href="css/math-directory.css?v=notes-1" rel="stylesheet"/>')
+    scripts = f'<script defer="" src="math-directory.js?v=notes-1"></script>\n{cursor}'
     if daily:
         head += '\n<link href="css/math-progress-charts.css?v=progress-charts-1" rel="stylesheet"/>'
         scripts = scripts.replace(cursor, f'<script defer="" src="math-progress-charts.js?v=progress-charts-1"></script>\n{cursor}')

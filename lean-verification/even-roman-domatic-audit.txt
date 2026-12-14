@@ -1,0 +1,36 @@
+7d16909757a20f8e08866e36feb25d47129eee3e5b3ba122e282a2d26f6bc59b  manuscripts/even-roman-domatic.pdf
+f0c885b2a91d73410e0ca4508e99f1c1e906f66ad05122fe2087001588404893  manuscripts/sources/even-roman-domatic-verification.zip
+
+The half-order bound, six-vertex exception, two balanced arrays and padding sums are checked. Distinctness, assembly and the degree bound are in prose.
+
+'KosterSTRD.domatic_upper_bound_half_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+KosterSTRD.domatic_upper_bound_half_n {n r d : Nat} (part : Fin n → Fin r) (fam : Fin d → Fin n → Int)
+  (hfam : IsSTRDFamily part fam) (hw : ∀ (t : Fin d), 2 ≤ sumInt n (fam t)) : 2 * d ≤ n
+'KosterSTRD.k222_weight_ge_two' depends on axioms: [propext, Quot.sound]
+KosterSTRD.k222_weight_ge_two (f : Fin 6 → Int) (hf : IsSTRDF k222Part f) : 2 ≤ sumInt 6 f
+'KosterSTRD.k222_no_three_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+KosterSTRD.k222_no_three_family (fam : Fin 3 → Fin 6 → Int) (hfam : IsSTRDFamily k222Part fam) : False
+'KosterSTRD.k222_two_family_valid' depends on axioms: [propext, Quot.sound]
+KosterSTRD.k222_two_family_valid : IsSTRDFamily k222Part k222Fam2
+'KosterSTRD.case1_even_balanced_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+KosterSTRD.case1_even_balanced_complete {A r a1 : Nat} (hA : 4 ≤ A) (heven : A % 2 = 0) (ha1 : a1 ≤ A / 2)
+  (pairPart : Fin A → Fin r) (hcontig : ContiguousParts a1 pairPart) :
+  (∀ (t j : Fin A) (side : Fin 2), evenFamily A t j side = -1 ∨ evenFamily A t j side = 1 ∨ evenFamily A t j side = 2) ∧
+    (∀ (t : Fin A) (c : Fin r),
+        1 ≤ sumInt A fun j => if pairPart j ≠ c then evenFamily A t j ⟨0, ⋯⟩ + evenFamily A t j ⟨1, ⋯⟩ else 0) ∧
+      (∀ (t : Fin A) (c : Fin r), ∃ j side, pairPart j ≠ c ∧ evenFamily A t j side = 2) ∧
+        ∀ (j : Fin A) (side : Fin 2), (sumInt A fun t => evenFamily A t j side) = 1
+'KosterSTRD.case2_odd_balanced_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+KosterSTRD.case2_odd_balanced_complete {A r a1 : Nat} (hA : 5 ≤ A) (hodd : A % 2 = 1) (ha1 : a1 ≤ (A - 1) / 2)
+  (pairPart : Fin A → Fin r) (hcontig : ContiguousParts a1 pairPart) :
+  (∀ (t j : Fin A) (side : Fin 2), oddFamily A t j side = -1 ∨ oddFamily A t j side = 1 ∨ oddFamily A t j side = 2) ∧
+    (∀ (t : Fin A) (c : Fin r),
+        1 ≤ sumInt A fun j => if pairPart j ≠ c then oddFamily A t j ⟨0, ⋯⟩ + oddFamily A t j ⟨1, ⋯⟩ else 0) ∧
+      (∀ (t : Fin A) (c : Fin r), ∃ j side, pairPart j ≠ c ∧ oddFamily A t j side = 2) ∧
+        ∀ (j : Fin A) (side : Fin 2), (sumInt A fun t => oddFamily A t j side) = 1
+'KosterSTRD.padVal_col_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+KosterSTRD.padVal_col_sum (B : Nat) (hB : 1 ≤ B) (side : Fin 2) : (sumInt (2 * B) fun t => padVal B t side) = 0
+Topic 3: Verifying Koster-Volkmann-Wehrmann (arXiv:2606.27175v2) Problem 2 exact STRD domatic numbers...
+  [K_{2,2,2} exception] exhaustively verified: 423 STRDFs, 24 of weight 2, NO 3-family exists; d_stR = 2.
+  [All-even multipartite A=4..14] verified 443 complete r-partite graphs (up to n=28): all match d_stR = min(2(A-a_1), A).
+ALL TOPIC 3 CHECKS PASSED (447/447 checks).

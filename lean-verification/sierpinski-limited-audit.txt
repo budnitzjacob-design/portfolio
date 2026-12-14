@@ -1,0 +1,30 @@
+0340ea33535a292a4369108f857c6953784f393d3555371975e587556b80d817  manuscripts/sierpinski-limited.pdf
+20674557460c9e59fe3e67eb6aa2460c88b50a7ace0127ee56c1307a566ea3b0  manuscripts/sources/sierpinski-limited-verification.zip
+
+One- and two-level lower bounds, domination, external edges and row counts are checked. Summation over prefixes is in prose.
+
+'BozovicSierpinski.s1_dom_ge' depends on axioms: [propext, Quot.sound]
+BozovicSierpinski.s1_dom_ge {m k : Nat} (hm : 1 ≤ m) (hkm : k ≤ m) (D : Fin m → Bool)
+  (hdom : ∀ (u : Fin m), D u = false → ∃ v, D v = true)
+  (hlim : ∀ (v : Fin m), D v = true → (countFin m fun u => !D u) ≤ k) : m - k ≤ countFin m D
+'BozovicSierpinski.s2_dom_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+BozovicSierpinski.s2_dom_ge {m k : Nat} (hk1 : 1 ≤ k) (hkm : k ≤ m) (D : Fin m → Fin m → Bool)
+  (hD : LocalS2KLimited m k D) : (m - k) * m ≤ sumFin m fun a => countFin m fun b => D a b
+'BozovicSierpinski.upperD_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+BozovicSierpinski.upperD_dominates {n m k : Nat} (hn : 2 ≤ n) (hk1 : 1 ≤ k) (hkm : k ≤ m - 1) (u : SVert n m)
+  (hu : upperD hn u = false) : ∃ v, sAdj u v ∧ upperD hn v = true
+'BozovicSierpinski.upperD_is_k_limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+BozovicSierpinski.upperD_is_k_limited {n m k : Nat} (hn : 2 ≤ n) (hk1 : 1 ≤ k) (hkm : k ≤ m - 1) (x : SVert n m)
+  (hx : upperD hn x = true) :
+  (∀ (y : SVert n m), sAdj x y → upperD hn y = false → ∀ (i : Fin n), ↑i < n - 1 → x i = y i) ∧
+    (countFin m fun b => circulantF m k (x ⟨n - 2, ⋯⟩) b) = k
+'BozovicSierpinski.bozovic_conjecture_12_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+BozovicSierpinski.bozovic_conjecture_12_complete {n m k : Nat} (hn : 2 ≤ n) (hk1 : 1 ≤ k) (hkm : k ≤ m - 1) :
+  (∀ (D : Fin m → Fin m → Bool), LocalS2KLimited m k D → (m - k) * m ≤ sumFin m fun a => countFin m fun b => D a b) ∧
+    (∀ (u : SVert n m), upperD hn u = false → ∃ v, sAdj u v ∧ upperD hn v = true) ∧
+      (∀ (x : SVert n m),
+          upperD hn x = true →
+            (∀ (y : SVert n m), sAdj x y → upperD hn y = false → ∀ (i : Fin n), ↑i < n - 1 → x i = y i) ∧
+              (countFin m fun b => circulantF m k (x ⟨n - 2, ⋯⟩) b) = k) ∧
+        ∀ (a : Fin m), (countFin m fun b => !circulantF m k a b) = m - k
+verify_t1_sierpinski.py: ALL 114/114 CHECKS PASSED!

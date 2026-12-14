@@ -1,0 +1,63 @@
+1b89afc72d95287473d5765fea2b6e9a5f0ac3fbe1c21d79540de7960e35ad74  manuscripts/balanced-layer-pair.pdf
+9a1bbf94d2f857d3c83684cdd6d10447e61d65de63101242e3aec4db81146c6a  manuscripts/sources/balanced-layer-pair-verification.zip
+
+The two finite graphs, kernel identities, six-vertex witness and path-block balance equations are checked. Optimality, enumeration and the tree recurrence use prose or Python.
+
+'NikolicBalanced.twins_simple_and_equitable' depends on axioms: [propext, Quot.sound]
+NikolicBalanced.twins_simple_and_equitable :
+  (∀ (u v : Fin 14), adjPlus u v = adjPlus v u) ∧
+    (∀ (u : Fin 14), adjPlus u u = false) ∧
+      (∀ (u v : Fin 14), adjZero u v = adjZero v u) ∧
+        (∀ (u : Fin 14), adjZero u u = false) ∧
+          (∀ (u : Fin 8),
+              List.countP (fun v => adjPlus ⟨↑u, ⋯⟩ ⟨↑v, ⋯⟩) (List.finRange 8) = 1 ∧
+                List.countP (fun w => adjPlus ⟨↑u, ⋯⟩ ⟨↑w + 8, ⋯⟩) (List.finRange 6) = 3) ∧
+            (∀ (w : Fin 6),
+                List.countP (fun u => adjPlus ⟨↑w + 8, ⋯⟩ ⟨↑u, ⋯⟩) (List.finRange 8) = 4 ∧
+                  List.countP (fun z => adjPlus ⟨↑w + 8, ⋯⟩ ⟨↑z + 8, ⋯⟩) (List.finRange 6) = 5) ∧
+              (∀ (u : Fin 8),
+                  List.countP (fun v => adjZero ⟨↑u, ⋯⟩ ⟨↑v, ⋯⟩) (List.finRange 8) = 1 ∧
+                    List.countP (fun w => adjZero ⟨↑u, ⋯⟩ ⟨↑w + 8, ⋯⟩) (List.finRange 6) = 3) ∧
+                ∀ (w : Fin 6),
+                  List.countP (fun u => adjZero ⟨↑w + 8, ⋯⟩ ⟨↑u, ⋯⟩) (List.finRange 8) = 4 ∧
+                    List.countP (fun z => adjZero ⟨↑w + 8, ⋯⟩ ⟨↑z + 8, ⋯⟩) (List.finRange 6) = 5
+'NikolicBalanced.twins_connected' depends on axioms: [propext, Quot.sound]
+NikolicBalanced.twins_connected :
+  (∀ (u : Fin 8), ∃ w, adjPlus ⟨↑u, ⋯⟩ ⟨↑w + 8, ⋯⟩ = true) ∧ ∀ (u : Fin 8), ∃ w, adjZero ⟨↑u, ⋯⟩ ⟨↑w + 8, ⋯⟩ = true
+'NikolicBalanced.g_plus_has_weight_4_bdf' depends on axioms: [propext, Quot.sound]
+NikolicBalanced.g_plus_has_weight_4_bdf : IsBDF adjPlus fPlus ∧ sumInt 14 fPlus = 4
+'NikolicBalanced.g_zero_kernel_1d' depends on axioms: [propext, Quot.sound]
+NikolicBalanced.g_zero_kernel_1d (f : Fin 14 → Int)
+  (heq : ∀ (v : Fin 14), (f v + sumInt 14 fun u => if adjZero v u = true then f u else 0) = 0) :
+  (∀ (i : Fin 14), ↑i < 8 → 2 * f i = -3 * f ⟨13, ⋯⟩) ∧ ∀ (j : Fin 14), 8 ≤ ↑j → f j = f ⟨13, ⋯⟩
+'NikolicBalanced.g_zero_is_d_balanced' depends on axioms: [propext, Quot.sound]
+NikolicBalanced.g_zero_is_d_balanced (f : Fin 14 → Int) (hf : IsBDF adjZero f) (v : Fin 14) : f v = 0
+'NikolicBalanced.t6_non_d_balanced' does not depend on any axioms
+NikolicBalanced.t6_non_d_balanced :
+  IsBDF (binTreeAdj 0) (binTreeF 0) ∧
+    sumInt 6 (binTreeF 0) = 2 ∧ ∀ (u : Fin 6), List.countP (fun v => binTreeAdj 0 u v) (List.finRange 6) ≤ 3
+'NikolicBalanced.binTree_local_balance_all_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+NikolicBalanced.binTree_local_balance_all_k (k : Nat) (v : Fin (6 + 3 * k)) :
+  (↑v = 0 → binTreeF k v + binTreeF k ⟨1, ⋯⟩ = 0) ∧
+    (↑v = 1 → binTreeF k v + binTreeF k ⟨0, ⋯⟩ + binTreeF k ⟨2, ⋯⟩ + binTreeF k ⟨4, ⋯⟩ = 0) ∧
+      (↑v = 2 → binTreeF k v + binTreeF k ⟨1, ⋯⟩ + binTreeF k ⟨3, ⋯⟩ + binTreeF k ⟨5, ⋯⟩ = 0) ∧
+        (↑v = 3 →
+            (k = 0 → binTreeF k v + binTreeF k ⟨2, ⋯⟩ = 0) ∧
+              ∀ (_hk : 1 ≤ k), binTreeF k v + binTreeF k ⟨2, ⋯⟩ + binTreeF k ⟨6, ⋯⟩ = 0) ∧
+          (↑v = 4 → binTreeF k v + binTreeF k ⟨1, ⋯⟩ = 0) ∧
+            (↑v = 5 → binTreeF k v + binTreeF k ⟨2, ⋯⟩ = 0) ∧
+              (6 ≤ ↑v →
+                  ∀ (hmod : (↑v - 6) % 3 = 0),
+                    (∀ (h6 : ↑v = 6), binTreeF k v + binTreeF k ⟨3, ⋯⟩ + binTreeF k ⟨7, ⋯⟩ = 0) ∧
+                      ∀ (hv9 : 9 ≤ ↑v), binTreeF k v + binTreeF k ⟨↑v - 1, ⋯⟩ + binTreeF k ⟨↑v + 1, ⋯⟩ = 0) ∧
+                (∀ (hv6 : 6 ≤ ↑v) (hmod : (↑v - 6) % 3 = 1),
+                    binTreeF k v + binTreeF k ⟨↑v - 1, ⋯⟩ + binTreeF k ⟨↑v + 1, ⋯⟩ = 0) ∧
+                  ∀ (hv6 : 6 ≤ ↑v),
+                    (↑v - 6) % 3 = 2 →
+                      (↑v + 1 = 6 + 3 * k → binTreeF k v + binTreeF k ⟨↑v - 1, ⋯⟩ = 0) ∧
+                        ∀ (hlt : ↑v + 1 < 6 + 3 * k),
+                          binTreeF k v + binTreeF k ⟨↑v - 1, ⋯⟩ + binTreeF k ⟨↑v + 1, hlt⟩ = 0
+Topic 4: Verifying Nikolic-Djukanovic (arXiv:2511.06539v3) Open Questions 1 & 2...
+  [Open Question 1] verified 14-vertex connected twins (G^+, G^0): identical equitable quotient, gamma_b(G^+)=4, rank(A(G^0)+I)=13, gamma_b(G^0)=0.
+  [Open Question 2] exhaustively checked all binary trees n=1..10: all n<=5 are d-balanced, unique smallest non-d-balanced is T_6 (gamma_b=2), and infinite P_3-extension family verified for k=0..10 (up to n=36).
+ALL TOPIC 4 CHECKS PASSED (34/34 checks).

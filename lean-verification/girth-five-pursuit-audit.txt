@@ -1,0 +1,16 @@
+5e6641b5021896d7b7d7703e3d2ef518ed4a26de24904254522bdaf2e4e9c66c  manuscripts/girth-five-pursuit.pdf
+762aafe8be5693d96e9af4d7ed0839eae70dbbb7220549fbe67b50aa45674a57  manuscripts/sources/girth-five-pursuit-verification.zip
+
+Lean checks isolation and the final move assuming the path cutoff and common-neighbor condition. The path strategy, turn count and sharpness argument are in prose.
+
+Girth.isolated {V : Type} (E : V → V → Prop) (A : V → Prop) (p x : V) (tri : TriangleFree E) (px : E p x)
+  (cutoff : ∀ (y : V), A y → E x y → E p y) (y : V) : A y → ¬E x y
+'Girth.isolated' does not depend on any axioms
+Girth.finish {V : Type} (E : V → V → Prop) (old : V → Prop) (w p x : V) (symm : ∀ (u v : V), E u v → E v u)
+  (tri : TriangleFree E) (unique : UniqueMiddle E) (wp : E w p) (px : E p x) (wx : ¬Near E w x)
+  (cutoff : ∀ (y : V), ¬old y ∧ ¬Near E w y → E x y → E p y) (y : V) : Near E x y → old y ∨ Near E p y
+'Girth.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+C_5 (k=5) verified paths: 10
+Petersen (k=6) verified paths: 60
+order 5 degree 2 maximum induced path order 4
+order 10 degree 3 maximum induced path order 5

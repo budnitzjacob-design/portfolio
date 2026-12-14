@@ -1,0 +1,20 @@
+bfb21d5f7e11ca80610c8899cb8e76e01c68687c9eb2b909865153dfcb5c1b53  manuscripts/rook-cutpoints.pdf
+c4de2194b460b7f56a18d54ddbcd5235363473da7d3a5d2610a2b393954b592f  manuscripts/sources/rook-cutpoints-verification.zip
+
+Lean checks the shifted word, three-copy exclusion and four-copy existence. The monotonicity step is in prose. The 40-board Python comparison is supplementary.
+
+'RookRep.rook_is_m_plus_1_representable' depends on axioms: [propext, Classical.choice, Quot.sound]
+RookRep.rook_is_m_plus_1_representable (m n : Nat) (hm : 2 ≤ m) (hn : 1 ≤ n) :
+  RookRep.IsKRepresentable (RookRep.RookAdj m n) (m + 1)
+'RookRep.rook_3_4_not_3_representable' depends on axioms: [propext, Classical.choice, Quot.sound]
+RookRep.rook_3_4_not_3_representable : ¬RookRep.IsKRepresentable (RookRep.RookAdj 3 4) 3
+'RookRep.rook_not_3_representable_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+RookRep.rook_not_3_representable_ge (m n : Nat) (hm : 3 ≤ m) (hn : 4 ≤ n) :
+  ¬RookRep.IsKRepresentable (RookRep.RookAdj m n) 3
+'RookRep.rook_3_n_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+RookRep.rook_3_n_exact (n : Nat) (hn : 4 ≤ n) :
+  RookRep.IsKRepresentable (RookRep.RookAdj 3 n) 4 ∧ ¬RookRep.IsKRepresentable (RookRep.RookAdj 3 n) 3
+[PASS] Universal (m+1)-representation W_{m,n} verified for all 40 boards (2<=m<=6, 1<=n<=8).
+[PASS] Closed-form position formula matches W_{m,n} for all 40 boards!
+[PASS] Exhaustive 2x2-coherence check confirms exactly 10 valid orientations of Rook_{3,4}.
+[PASS] Verified Kitaev & Pyatkin 3-representation of Rook_{3,3} (length 27).

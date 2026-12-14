@@ -1,0 +1,49 @@
+3e5d1c49bae0e916cd977d6a3097c9c74c70371db178ecb89d8f2732aa914e97  manuscripts/grid-three-overlap.pdf
+c7dbf4db829d446653c6830802ab8491ee603529d39abd5918424484dde4cd61  manuscripts/sources/grid-three-overlap-verification.zip
+
+Geometry, conditional transfer bounds and the periodic residue test are checked. Donor conditions use Python enumeration. Periodization is in prose.
+
+'DasExactDist.single_witness_overlap_ge_2' does not depend on any axioms
+DasExactDist.single_witness_overlap_ge_2 :
+  ((N1 (0, 0)).all fun w =>
+      (S3 w).all fun v => decide (2 ≤ (List.filter (fun z => decide (l1Dist z v = 3)) (S3 (0, 0))).length)) =
+    true
+'DasExactDist.deg0_overlap_ge_3_check' does not depend on any axioms
+DasExactDist.deg0_overlap_ge_3_check :
+  ((S3 (1, 0)).all fun vE =>
+      (S3 (-1, 0)).all fun vW =>
+        if 3 ≤ overlapCount2 vE vW then true
+        else
+          (S3 (0, 1)).all fun vN =>
+            if 3 ≤ overlapCount3 vE vW vN then true
+            else (S3 (0, -1)).all fun vS => decide (3 ≤ overlapCount4 vE vW vN vS)) =
+    true
+'DasExactDist.full_deg_sibling_overlap_11' does not depend on any axioms
+DasExactDist.full_deg_sibling_overlap_11 :
+  ((N1 (0, 0)).all fun v =>
+      have sibs := List.filter (fun s => decide (s ≠ v)) (N1 (0, 0));
+      decide ((List.filter (fun z => sibs.any fun s => decide (l1Dist z s = 3)) (S3 v)).length = 11)) =
+    true
+'DasExactDist.finalCharge_ge_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+DasExactDist.finalCharge_ge_5 {m : Nat} (adj : Fin m → Fin m → Bool) (h : Fin m → Nat)
+  (inv : LocalDischargingInvariants m adj h) (u : Fin m) : 5 ≤ finalCharge adj h u
+'DasExactDist.global_discharging_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DasExactDist.global_discharging_bound {m : Nat} (adj : Fin m → Fin m → Bool) (h : Fin m → Nat)
+  (inv : LocalDischargingInvariants m adj h) : 5 * ↑m ≤ sumInt m fun u => 2 * ↑(h u)
+'DasExactDist.density_lower_bound_4_47' depends on axioms: [propext, Quot.sound]
+DasExactDist.density_lower_bound_4_47 (n D D_int H E : Nat) (h_sub : D_int ≤ D) (h_disch : 5 * D_int ≤ 2 * H)
+  (h_overlap : H ≤ 2 * E) (h_cover : n * n + E ≤ 13 * D) : 4 * (n * n) ≤ 47 * D + 5 * (D - D_int)
+'DasExactDist.upper_bound_2_23_periodic_valid' does not depend on any axioms
+DasExactDist.upper_bound_2_23_periodic_valid :
+  ((List.range 46).all fun r =>
+      bar46.contains r || bar46.any fun b => S3Offsets.any fun d => decide ((b + offsetMod46 d) % 46 = r)) =
+    true
+Topic 2: Verifying Das-Das-Sadhukhan (arXiv:2607.29648v2) exact-distance-3 grid lower bound delta_3 >= 4/47...
+  [deg_D=0] verified 74 covering pairs and 155 minimal covers (all have h(u) >= 3)
+  [h<=1 => deg_D=4] every D-neighbor v has h(v) >= 11 (exact sibling overlap = 11)
+  [Invariant (c)] verified: h(u) = 2 & all D-neighbors h <= 2 is INFEASIBLE (all 15 D-neighbor masks)
+  [Invariant (d)] verified: h(v) = 3 => at most 1 D-neighbors with h <= 2
+  [Invariant (d)] verified: h(v) = 4 => at most 2 D-neighbors with h <= 2
+  [Invariant (d)] verified: h(v) = 5 => at most 3 D-neighbors with h <= 2
+  [Upper bound 2/23] verified periodic vertical-bar tiling (x + 7y) mod 46 in {0, 7, 14, 21} (density 4/46 = 2/23)
+ALL TOPIC 2 CHECKS PASSED (373/373 checks).

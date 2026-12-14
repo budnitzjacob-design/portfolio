@@ -1,0 +1,40 @@
+85c6089f4196290a304b8139cd57e48dc2d05d30433eccfed4e6a5159de02d8a  manuscripts/strong-stability-parts.pdf
+9978969fa2e5a06a4c0de25bc163e358a35dd31037ef95562e54d623fabc658d  manuscripts/sources/strong-stability-parts-verification.zip
+
+Lean checks degree and domination lemmas, selected deletion cases and the universal-vertex arguments. The complete deletion count is in prose.
+
+'AlikhaniStrongStab.has_size_one_strong_dom_iff_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlikhaniStrongStab.has_size_one_strong_dom_iff_universal {n : Nat} (G : SimpleGraph n) :
+  (∃ D, IsStrongDomSet G D ∧ countFin n D = 1) ↔ ∃ u, IsUniversal G u
+'AlikhaniStrongStab.keep_universal_preserves_gamma_one' does not depend on any axioms
+AlikhaniStrongStab.keep_universal_preserves_gamma_one {n m : Nat} (G : SimpleGraph n) (keep : Fin m → Fin n)
+  (hinj : ∀ (i j : Fin m), keep i = keep j → i = j) (i0 : Fin m) (hu : IsUniversal G (keep i0)) :
+  IsUniversal (inducedSubgraph G keep) i0
+'AlikhaniStrongStab.delete_all_universals_destroys_gamma_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlikhaniStrongStab.delete_all_universals_destroys_gamma_one {n m : Nat} (G : SimpleGraph n) (keep : Fin m → Fin n)
+  (hsurj_nonuniv : ∀ (v : Fin n), ¬IsUniversal G v → ∃ i, keep i = v)
+  (hno_univ : ∀ (i : Fin m), ¬IsUniversal G (keep i)) : ¬∃ i, IsUniversal (inducedSubgraph G keep) i
+'AlikhaniStrongStab.unique_smallest_part_lower_bound' depends on axioms: [propext, Quot.sound]
+AlikhaniStrongStab.unique_smallest_part_lower_bound {n r : Nat} (part : Fin n → Fin r) (c0 : Fin r)
+  (hmin : ∀ (c : Fin r), c ≠ c0 → partSize part c0 < partSize part c) (D : Fin n → Bool)
+  (hD : IsStrongDomSet (completeMultipartite part) D) : partSize part c0 ≤ countFin n D
+'AlikhaniStrongStab.two_smallest_parts_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlikhaniStrongStab.two_smallest_parts_upper_bound {n r : Nat} (part : Fin n → Fin r) (u1 u2 : Fin n)
+  (hdiff : part u1 ≠ part u2) (hmin1 : ∀ (c : Fin r), partSize part (part u1) ≤ partSize part c)
+  (hmin2 : ∀ (c : Fin r), partSize part (part u2) ≤ partSize part c) :
+  (IsStrongDomSet (completeMultipartite part) fun v => decide (v = u1 ∨ v = u2)) ∧
+    (countFin n fun v => decide (v = u1 ∨ v = u2)) = 2
+'AlikhaniStrongStab.refutation_prop_2_12_large_p' depends on axioms: [propext, Quot.sound]
+AlikhaniStrongStab.refutation_prop_2_12_large_p {n r p : Nat} (part : Fin n → Fin r) (c0 : Fin r) (hp4 : 4 ≤ p)
+  (hc0 : partSize part c0 = p - 1) (hother : ∀ (c : Fin r), c ≠ c0 → partSize part c = p) (D : Fin n → Bool) :
+  IsStrongDomSet (completeMultipartite part) D → 3 ≤ countFin n D
+'AlikhaniStrongStab.refutation_thm_4_2_k333_after_one_del' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlikhaniStrongStab.refutation_thm_4_2_k333_after_one_del {n r : Nat} (part : Fin n → Fin r) (c0 : Fin r)
+  (hc0 : partSize part c0 = 2) (hother : ∀ (c : Fin r), c ≠ c0 → partSize part c = 3)
+  (hge2 : ∀ (u : Fin n), ∃ v, v ≠ u ∧ part v = part u) (hnonempty : ∃ u0, part u0 = c0) :
+  (¬∃ D, IsStrongDomSet (completeMultipartite part) D ∧ countFin n D = 1) ∧
+    ∃ D, IsStrongDomSet (completeMultipartite part) D ∧ countFin n D = 2
+Topic 5: Verifying Alikhani et al. (arXiv:2601.03891v2) deletion checks...
+  [Prop 2.12 & Thm 4.2 refutation] verified exact gamma_st(K_{p_1,...,p_r}) and st_{gamma_st}(K_{p,...,p}) = (2 if p=3 else 1) across r in {2..5}, p in {2..5}.
+  [universal vertices] exhaustively verified 280 non-complete labeled graphs on n in {3,4,5}: gamma_st(G)=1 <=> U(G)!=empty and st_{gamma_st}(G) = |U(G)|.
+ALL TOPIC 5 CHECKS PASSED (432/432 checks).

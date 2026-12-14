@@ -1,0 +1,163 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+
+\title[Damage on paths and the three-robber threshold]{\LARGE\bfseries Damage on paths and the three-robber threshold}
+\author{Jacob Budnitz}
+\date{December 14, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+How many vertices can two robbers damage on a path while two cops pursue them? We give the exact answer by tracking the gap between a pursuing cop and a retreating robber. For one cop against three robbers we also show that maximum degree seven is the sharp threshold for saving three vertices.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace*{-31pt}
+
+\section{Rules and results}
+Use the rules of Stojaković and Wulf \cite{SW}. Cops choose positions first, then robbers. Each round the cops move, then the robbers. A move is a step along an edge or a pass. Teammates may coincide. Contact with a cop removes a robber immediately. A robber's position before a cop turn becomes permanently damaged if that robber survives the cop turn. The cops minimize the number of distinct damaged vertices and the robbers maximize it.
+
+\begin{theorem}
+With two players on each side, the value on the path of $N$ vertices is zero for $1\le N\le5$ and $\lfloor(2N-8)/3\rfloor$ for $N\ge6$.
+\end{theorem}
+
+Theorem 1.6 of \cite{SW} gives an additive-constant estimate. We refine the three strategies of its Lemma 3.9, in particular the strategy that follows a cop at distance two. We count vertices in the gaps, excluding cop positions.
+
+\section{A guard who can step back}
+For $N\le5$ take the two neighbors of the center on the five-vertex path, the middle pair for four vertices, and occupy the first and last vertices for three or fewer. In the five-vertex case the middle vertex can be handled by either cop, so two robbers can always be captured immediately.
+
+For $N\ge6$ number vertices from zero and place the cops at $x<y$ so the gaps $a=x$, $b=y-x-1$, $c=N-1-y$ differ by at most one, with $b\ge2$. Put
+\[
+ k=N-4-\lfloor(N-2)/3\rfloor=\lfloor(2N-8)/3\rfloor.
+\]
+Each pair of gaps has total size at most $k+2$. Robbers together in an outer gap face a sweep from the near cop, losing at least the first vertex. In the middle gap an inward sweep saves both boundary vertices. Opposite outer gaps can be swept independently, saving one vertex in each. These bounds are at most $k$ since every gap is nonempty.
+
+For a left and a middle robber, both cops step left. The right cop continues toward $x$. The left cop guards $x-1$ until the middle robber is caught or enters $x$. In the latter case the guard catches it there on the next turn and immediately returns on the following turn. The left robber could have advanced at most to $x-1$ in the meantime and is then caught if there. Afterward the guard sweeps left. Thus $x-1,x$ and all vertices from $y-1$ onward are saved. Damage is at most $a+b-2$. Reflection handles the remaining case.
+
+\section{Counting the retreat}
+Suppose $N\ge8$. If the cops coincide the two outside runs away from them force at least $N-3$ damage. Otherwise reflect so $a\ge c$. Starting two steps from either outside cop and running to the nearer endpoint forces at least $a+c-2$ in total, ignoring gaps of size below two. In the middle, start second from each end and run toward the center. Each position except the two ends is reached from the nearer boundary before a cop can arrive, giving at least $b-2$.
+
+When $a,b\ge2$ we claim a further guarantee
+\[
+ \min\{a+b-2,\ 2a+\lceil b/2\rceil-2\}.
+\]
+The diagram shows initial positions, with each dot denoting one vertex in an example with $a=4,b=5$.
+\[
+\underbrace{\cdot\ \cdot\ R\ \cdot}_{a}\quad X\quad
+\underbrace{\cdot\ \cdot\ \cdot\ S\ \cdot}_{b}\quad Y
+\]
+Start $R$ at $a-2$ and $S$ at $a+b-1$. Let $x_t$ be the smaller cop position after cop turn $t$. It changes by at most one. Before turn $t$, the leftward run of $S$ puts it at $z_t=a+b-t$. The larger cop position is at least $z_t+1$. Stop at the first turn $T$ with $x_T\ge z_T-1$. Until then $S$ survives and can step left, and $R$ follows at $\max(0,x_t-2)$ after each turn while alive. This is feasible by the unit speed bound. Only a capture at zero can interrupt it.
+
+Write $z=z_T$ and $x=x_T$. By first contact $x=z$ or $x=z-1$. The interval damaged by $S$ ends at $a+b-1$ and begins at $x+1$ in either case, since only in the second case does it survive turn $T$.
+
+If $R$ survived up to turn $T$, it can secure $[0,x-2]$ whenever $x\ge2$. Indeed its previous position lies between $\max(0,x-3)$ and $x-1$. It survives the turn and can move to $x-2$ and then run left, always at least two steps ahead before each cop turn. For $x<2$ the required interval is empty. Thus at most two positions of $[0,a+b-1]$ are missing.
+
+If $R$ was caught earlier, the cop reached zero no earlier than turn $a$. The preceding two cop positions were one and at most two, so zero was already damaged. The walk of $R$ secured $[0,a-2]$. Now $x\le T-a$ and $x\le a+b-T$, hence $x\le\lfloor b/2\rfloor$. The two damaged intervals together have size at least
+\[
+ \min\{a+b,\ (a-1)+(a+b-1-x)\}.
+\]
+The first term handles overlap. This proves the guarantee.
+
+If both $b-2$ and $a+c-2$ are below $k$, then $b,a+c\le k+1$. Thus $b\ge N-k-3\ge2$, and $a\ge2$ since otherwise $b-2\ge N-6\ge k$. If $a+b-2<k$, then $k+1\ge a+c\ge2c\ge2(N-k-3)$, contradicting $3k\le2N-8$. Finally
+\[
+ 2a+\lceil b/2\rceil-2\ge N-4-\lfloor(k+1)/2\rfloor\ge k,
+\]
+where the last inequality follows from $3k+1\le2N-7$ and integrality. This completes the large cases.
+
+\section{A sharp degree threshold}
+\begin{theorem}
+The least $d$ such that every graph with maximum degree at least $d$ allows one cop to save three vertices against three robbers is seven.
+\end{theorem}
+
+Theorem 1.4 of \cite{SW} gives the upper bound seven. Join two nonadjacent vertices $0,7$ to all six vertices of a triangular prism with triangles $123,456$ and matching $14,25,36$. The degrees are six at the apices and five elsewhere. This graph occurs as \texttt{GUxv\textasciitilde{}w} in McKay's \texttt{graph8.g6} \cite{M}. The contribution here is its use as a threshold witness. The wheels and fans of \cite[Theorem 4.3]{G} at order eight have maximum degree seven.
+
+Here is the finite proof for both the prism example and the outstanding short paths. Let $F(C,R,D,h)$ mean the robbers can reach the target within $h$ cop turns, given team positions $C,R$ and damage set $D$. Return true at the target and false at zero remaining turns below target. Otherwise for every legal cop move to $C'$ delete captured robbers to get $S$ and put $D'=D\cup S$, using the occupied vertices. Require at least one legal move of $S$ to $R'$ avoiding $C'$ with $F(C',R',D',h-1)$ true. Passing is available. Induction proves that success suffices, and $|D|+h|R|$ bounds possible damage from above.
+
+The included \texttt{force.py} checks each unordered cop start with repetition and finds a successful initial robber placement. The last column counts successful cop starts from the robbers' perspective.
+\[
+\begin{array}{c|rrr}
+ &\text{target}&h&\text{starts}\\\hline
+ P_6&1&4&21/21\\
+ P_7&2&4&28/28\\
+ \text{prism with apices}&6&5&8/8
+\end{array}
+\]
+For instance, against cop $0$ start all three at $7$, and against cop $1$ start at $5,5,6$. Hence at most two vertices can be saved on this degree-six example. The two path rows supply the matching lower bounds. Lean checks the arithmetic case split for $N\ge8$ in \texttt{PathDamage22.algebraic\_minimax}. The strategy argument is written and the finite checks use Python.
+
+\section{Author contributions and use of AI}
+Jacob Budnitz supplied the mathematical manuscript and verification materials, requested independent priority review and directed the revision and publication.
+OpenAI Codex revised the interval argument, checked sources and graph data, repaired the Lean arithmetic proof and wrote and ran the finite verifier.
+\begin{thebibliography}{9}
+\bibitem{G} S. Gagarova, Exploring the multi-robber damage number of a graph, SIURO 19 (2026), doi:10.1137/24S1699371.
+\bibitem{M} B. McKay, Graphs of order eight, \url{https://users.cecs.anu.edu.au/~bdm/data/graph8.g6}.
+\bibitem{SW} M. Stojaković and L. Wulf, On the multi-robber damage number, DMTCS (2026), arXiv:2209.10965.
+\end{thebibliography}\end{document}

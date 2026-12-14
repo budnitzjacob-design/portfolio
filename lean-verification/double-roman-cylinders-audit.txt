@@ -1,0 +1,49 @@
+Lean 4.36.0
+0d499f484a76aa63411f91cb3faaaa7f84eeb307834f4f0895959423b67d1f24  manuscripts/double-roman-cylinders.pdf
+7fe2dc797eeaf1c0c74e9e646714261b6a55c49f1b8514cde070d960a46789a9  manuscripts/sources/double-roman-cylinders.tex
+d16b92b6dfe1dd0bbb4a4ab2a6c7f9322237959d2fc170f1b9c36ec7ba6aa8f6  manuscripts/sources/double-roman-cylinders-verification.zip
+DoubleRomanCylinders.isDRDF_iff_supply (m n : Nat) (hm : 3 ≤ m) (f : Fin n → Fin m → Nat) :
+  DoubleRomanCylinders.IsDRDF m n hm f ↔
+    (∀ (i : Fin n) (j : Fin m), f i j ≤ 3) ∧
+      ∀ (i : Fin n) (j : Fin m), f i j + DoubleRomanCylinders.nbrSupply m n ⋯ f i j ≥ 2
+DoubleRomanCylinders.bf_potential_lower_bound (m n : Nat) (hm : 3 ≤ m) (α β : Int) (Φ : Nat → (Fin m → Nat) → Int)
+  (h_init : Φ 0 (DoubleRomanCylinders.initState m) = 0)
+  (h_step :
+    ∀ (k : Nat) (s c : Fin m → Nat),
+      (∀ (j : Fin m), s j < 5) →
+        Φ k s < 50000 →
+          DoubleRomanCylinders.stepValid m s c →
+            Φ (k + 1) (DoubleRomanCylinders.stepState m ⋯ s c) < 50000 ∧
+              Φ k s + β * ↑(DoubleRomanCylinders.layerWeight m c) - α ≥
+                Φ (k + 1) (DoubleRomanCylinders.stepState m ⋯ s c))
+  (f : Fin n → Fin m → Nat) (hf : DoubleRomanCylinders.IsDRDF m n hm f) :
+  β * ↑(DoubleRomanCylinders.totalWeight m n f) ≥ α * ↑n + Φ n (DoubleRomanCylinders.runState m n ⋯ f n ⋯)
+DoubleRomanCylinders.C3.gamma_dR_C3 (n : Nat) (hn : 1 ≤ n) :
+  (∀ (f : Fin n → Fin 3 → Nat),
+      DoubleRomanCylinders.IsDRDF 3 n ⋯ f → DoubleRomanCylinders.totalWeight 3 n f ≥ if n = 1 then 3 else 2 * n + 2) ∧
+    ∃ f, DoubleRomanCylinders.IsDRDF 3 n ⋯ f ∧ DoubleRomanCylinders.totalWeight 3 n f = if n = 1 then 3 else 2 * n + 2
+DoubleRomanCylinders.C4.gamma_dR_C4 (n : Nat) (hn : 1 ≤ n) :
+  (∀ (f : Fin n → Fin 4 → Nat),
+      DoubleRomanCylinders.IsDRDF 4 n ⋯ f →
+        DoubleRomanCylinders.totalWeight 4 n f ≥ DoubleRomanCylinders.C4.targetC4 n) ∧
+    ∃ f,
+      DoubleRomanCylinders.IsDRDF 4 n ⋯ f ∧ DoubleRomanCylinders.totalWeight 4 n f = DoubleRomanCylinders.C4.targetC4 n
+DoubleRomanCylinders.C4.upper_bound_C4t (t n : Nat) (ht : 1 ≤ t) (hn : 1 ≤ n) :
+  ∃ f,
+    DoubleRomanCylinders.IsDRDF (4 * t) n ⋯ f ∧
+      DoubleRomanCylinders.totalWeight (4 * t) n f = t * DoubleRomanCylinders.C4.targetC4 n
+DoubleRomanCylinders.C5.gamma_dR_C5 (n : Nat) (hn : 1 ≤ n) :
+  (∀ (f : Fin n → Fin 5 → Nat),
+      DoubleRomanCylinders.IsDRDF 5 n ⋯ f →
+        DoubleRomanCylinders.totalWeight 5 n f ≥ DoubleRomanCylinders.C5.targetC5 n) ∧
+    ∃ f,
+      DoubleRomanCylinders.IsDRDF 5 n ⋯ f ∧ DoubleRomanCylinders.totalWeight 5 n f = DoubleRomanCylinders.C5.targetC5 n
+DoubleRomanCylinders.C6.upper_bound_C6 (n : Nat) (hn : 1 ≤ n) :
+  ∃ f, DoubleRomanCylinders.IsDRDF 6 n ⋯ f ∧ DoubleRomanCylinders.totalWeight 6 n f = DoubleRomanCylinders.C6.targetC6 n
+'DoubleRomanCylinders.isDRDF_iff_supply' depends on axioms: [propext, Quot.sound]
+'DoubleRomanCylinders.bf_potential_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleRomanCylinders.C3.gamma_dR_C3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleRomanCylinders.C4.gamma_dR_C4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleRomanCylinders.C4.upper_bound_C4t' depends on axioms: [propext, Quot.sound]
+'DoubleRomanCylinders.C5.gamma_dR_C5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleRomanCylinders.C6.upper_bound_C6' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,80 @@
+Lean 4.36.0
+427ad7e89edd4123b0277c30b256679ab91b0c104a410129b6963bbb79506a8c  manuscripts/one-move-scrabble.pdf
+4bd82733345ef3f54f9d71ee36d91b02741272708e728addd9a491868efc19b2  manuscripts/sources/one-move-scrabble.tex
+81c44ca4b86b81bbe5eba00fa062998bb19e94485e6ed1bdbdeaffa233d45913  manuscripts/sources/one-move-scrabble-verification.zip
+OneMoveScrabble.lineScore_add_blankLoss {k : Nat} (val : OneMoveScrabble.Letter k → Nat) (W : Nat)
+  (lcs : List (OneMoveScrabble.LineCell k)) (cs : List (OneMoveScrabble.TileChoice k)) :
+  lcs.length = cs.length →
+    (∀ (i : Nat) (h1 : i < lcs.length) (h2 : i < cs.length), OneMoveScrabble.cellCompatible lcs[i] cs[i]) →
+      OneMoveScrabble.lineScore val W lcs cs + OneMoveScrabble.blankLoss val W lcs cs =
+        OneMoveScrabble.fullRegularScore val W lcs (List.map OneMoveScrabble.TileChoice.letter cs)
+OneMoveScrabble.fitsRack_totalDeficit_le {k : Nat} (r : OneMoveScrabble.Rack k)
+  (cs : List (OneMoveScrabble.TileChoice k)) (hfit : OneMoveScrabble.FitsRack r cs) :
+  (OneMoveScrabble.totalDeficit r fun a => OneMoveScrabble.countNewLetter a cs) ≤ r.blanks
+OneMoveScrabble.greedy_blank_loss_lower_bound {k : Nat} (val : OneMoveScrabble.Letter k → Nat) (W : Nat)
+  (r : OneMoveScrabble.Rack k) (lcs : List (OneMoveScrabble.LineCell k)) (cs : List (OneMoveScrabble.TileChoice k))
+  (hlen : lcs.length = cs.length)
+  (hcomp : ∀ (i : Nat) (h1 : i < lcs.length) (h2 : i < cs.length), OneMoveScrabble.cellCompatible lcs[i] cs[i])
+  (hfit : OneMoveScrabble.FitsRack r cs) :
+  OneMoveScrabble.greedyBlankLoss val W r lcs (List.map OneMoveScrabble.TileChoice.letter cs) ≤
+    OneMoveScrabble.blankLoss val W lcs cs
+OneMoveScrabble.greedy_score_upper_bound {k : Nat} (val : OneMoveScrabble.Letter k → Nat) (W : Nat)
+  (r : OneMoveScrabble.Rack k) (lcs : List (OneMoveScrabble.LineCell k)) (cs : List (OneMoveScrabble.TileChoice k))
+  (hlen : lcs.length = cs.length)
+  (hcomp : ∀ (i : Nat) (h1 : i < lcs.length) (h2 : i < cs.length), OneMoveScrabble.cellCompatible lcs[i] cs[i])
+  (hfit : OneMoveScrabble.FitsRack r cs) :
+  OneMoveScrabble.lineScore val W lcs cs ≤
+    OneMoveScrabble.fullRegularScore val W lcs (List.map OneMoveScrabble.TileChoice.letter cs) -
+      OneMoveScrabble.greedyBlankLoss val W r lcs (List.map OneMoveScrabble.TileChoice.letter cs)
+OneMoveScrabble.prefixMask_maskCount (d : Nat) (ws : List Nat) (h : d ≤ ws.length) :
+  OneMoveScrabble.maskCount (OneMoveScrabble.prefixMask d ws) = d
+OneMoveScrabble.prefixMask_maskSum (d : Nat) (ws : List Nat) :
+  OneMoveScrabble.maskSum (OneMoveScrabble.prefixMask d ws) = (List.take d ws).sum
+OneMoveScrabble.explicit_candidate_bound (H W : Nat) {k : Nat} (Δ : List (OneMoveScrabble.Word k)) :
+  (List.finRange 2).length * (List.finRange H).length * (List.finRange W).length * Δ.length = 2 * H * W * Δ.length
+OneMoveScrabble.dpRun_sound {m k : Nat} (D : OneMoveScrabble.DFA m k) (val : OneMoveScrabble.Letter k → Nat) (W : Nat)
+  (cap : OneMoveScrabble.Letter k → Nat) (b : Nat) (scs : List (OneMoveScrabble.SpanCell k)) (q : Fin m)
+  (u : OneMoveScrabble.UsedVec cap) (bu : Fin (b + 1)) (s : Nat) :
+  OneMoveScrabble.dpRun D val W cap b scs q u bu = some s →
+    ∃ cs,
+      OneMoveScrabble.ValidSpanChoices scs cs ∧
+        D.run D.start (List.map OneMoveScrabble.TileChoice.letter cs) = some q ∧
+          (∀ (a : OneMoveScrabble.Letter k), OneMoveScrabble.countRegular a cs = ↑(u a)) ∧
+            OneMoveScrabble.countBlanks cs = ↑bu ∧ OneMoveScrabble.spanScore val W scs cs = s
+OneMoveScrabble.dpRun_complete {m k : Nat} (D : OneMoveScrabble.DFA m k) (val : OneMoveScrabble.Letter k → Nat)
+  (W : Nat) (cap : OneMoveScrabble.Letter k → Nat) (b : Nat) (scs : List (OneMoveScrabble.SpanCell k))
+  (cs : List (OneMoveScrabble.TileChoice k)) (q : Fin m) (u : OneMoveScrabble.UsedVec cap) (bu : Fin (b + 1)) :
+  OneMoveScrabble.ValidSpanChoices scs cs →
+    D.run D.start (List.map OneMoveScrabble.TileChoice.letter cs) = some q →
+      (∀ (a : OneMoveScrabble.Letter k), OneMoveScrabble.countRegular a cs = ↑(u a)) →
+        OneMoveScrabble.countBlanks cs = ↑bu →
+          ∃ t, OneMoveScrabble.dpRun D val W cap b scs q u bu = some t ∧ OneMoveScrabble.spanScore val W scs cs ≤ t
+OneMoveScrabble.dp_state_space_bound (m k b n : Nat) (cap : OneMoveScrabble.Letter k → Nat)
+  (hcap : ∀ (a : OneMoveScrabble.Letter k), cap a ≤ n) :
+  (m * (b + 1) * OneMoveScrabble.prodFin fun a => cap a + 1) ≤ m * (b + 1) * (n + 1) ^ k
+OneMoveScrabble.hamDAWG_acyclic {n : Nat} (hn : 0 < n) (G : OneMoveScrabble.DiGraph n) (q q' : Fin (n * n + 1))
+  (v : OneMoveScrabble.Letter n) (h : (OneMoveScrabble.hamDAWG hn G).delta q v = some q') :
+  OneMoveScrabble.stateLayer n q < OneMoveScrabble.stateLayer n q'
+OneMoveScrabble.hamDAWG_accepts_iff {n : Nat} (hn : 0 < n) (G : OneMoveScrabble.DiGraph n)
+  (w : OneMoveScrabble.Word n) :
+  (OneMoveScrabble.hamDAWG hn G).accepts w = true ↔ List.length w = n ∧ OneMoveScrabble.IsWalk G w
+OneMoveScrabble.hampath_iff_scrabble {n : Nat} (hn : 0 < n) (G : OneMoveScrabble.DiGraph n) :
+  OneMoveScrabble.HasHamPath G ↔
+    ∃ cs,
+      OneMoveScrabble.ValidSpanChoices (OneMoveScrabble.unitSpan n) cs ∧
+        OneMoveScrabble.FitsRack (OneMoveScrabble.unitRack n) cs ∧
+          (OneMoveScrabble.hamDAWG hn G).accepts (List.map OneMoveScrabble.TileChoice.letter cs) = true ∧
+            n ≤ OneMoveScrabble.spanScore (fun x => 1) 1 (OneMoveScrabble.unitSpan n) cs
+'OneMoveScrabble.lineScore_add_blankLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneMoveScrabble.fitsRack_totalDeficit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneMoveScrabble.greedy_blank_loss_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneMoveScrabble.greedy_score_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneMoveScrabble.prefixMask_maskCount' depends on axioms: [propext, Quot.sound]
+'OneMoveScrabble.prefixMask_maskSum' depends on axioms: [propext]
+'OneMoveScrabble.explicit_candidate_bound' depends on axioms: [propext]
+'OneMoveScrabble.dpRun_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneMoveScrabble.dpRun_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneMoveScrabble.dp_state_space_bound' depends on axioms: [propext, Quot.sound]
+'OneMoveScrabble.hamDAWG_acyclic' depends on axioms: [propext, Quot.sound]
+'OneMoveScrabble.hamDAWG_accepts_iff' depends on axioms: [propext, Quot.sound]
+'OneMoveScrabble.hampath_iff_scrabble' depends on axioms: [propext, Classical.choice, Quot.sound]

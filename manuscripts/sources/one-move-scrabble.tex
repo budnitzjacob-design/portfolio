@@ -1,0 +1,150 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+
+\title[The dictionary in one-move Scrabble]{\LARGE\bfseries The dictionary in one-move Scrabble}
+\author{Jacob Budnitz}
+\date{December 14, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+A player may hold arbitrarily many tiles, including blanks. With a listed dictionary the best legal move can be found in polynomial time. A finite automaton also permits polynomial time over a fixed alphabet. With a growing alphabet even an acyclic automaton makes the score threshold problem NP-complete on an empty row. The distinction is how many words the input can describe and how many tile counts the algorithm must track.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace*{-31pt}
+
+\section{Which dictionary is given?}
+Demaine and Hearn \cite[Section 5.3]{DH} asked how to maximize a single move and suggested hardness. Lampis, Mitsou and Sołtys \cite[Section 5]{L} returned to the question for a growing rack. Their hardness results concern play over multiple turns. The distinction below concerns three explicit input models. Classical move generators already use automata and perpendicular letter tests \cite{A,G}. The count constraint also has a direct precedent in the commutative membership problem of Kopczyński \cite[Theorem 9.1]{K}.
+
+The rectangular board is given cell by cell. Each occupied cell has a letter and a fixed score, possibly zero for an old blank. Each empty cell $j$ has letter and word multipliers $\ell_j,m_j$. A rack specifies counts $r_a$ of regular tiles of value $v_a$ for each letter $a$, and $b$ blanks worth zero that may represent any letter. All numbers are nonnegative integers in binary. The alphabet is listed.
+
+A move fills at least one empty cell along a row or column. The resulting maximal main word must have no gaps, include all newly placed tiles and belong to the dictionary. The move touches the old board by overlap or orthogonal adjacency, or covers a designated starting cell on an empty board. Each perpendicular word of length at least two through a new tile must also belong to the dictionary. We require a main word of length at least two. A single tile making just one word uses that word's orientation. If isolated one-letter openings are allowed, test them separately.
+
+Score each formed word by summing old scores and new scores with letter multipliers, then multiplying by the product of new word multipliers. Add a specified bonus if the number placed reaches a specified threshold. A move forming two words through one tile scores both words once.
+
+\section{The price of using a blank}
+Fix a maximal span and orientation. Check its ends, connectivity and whether it uses a tile. Let $M$ be the product of new word multipliers. A perpendicular word at a new square contains no other new square. Consequently its old letters and their scores are already known. If $I_j$ indicates such a word, the total for any legal spelling is
+\[
+ K+\sum_{j\ \mathrm{new}}\ell_j(M+I_jm_j)t_j,
+\]
+where $t_j$ is the actual tile score. The constant $K$ includes the bonus, the old main scores times $M$ and the old perpendicular sums times their respective $m_j$. A blank still activates the word multipliers.
+
+\begin{theorem}
+For a dictionary given as a list of words, a highest scoring move or a report of infeasibility can be computed in polynomial time, even with a growing alphabet.
+\end{theorem}
+\begin{proof}
+Enumerate each word at each board cell in both orientations. Check the geometry, old letters and all perpendicular words by direct lookup. If the spelling needs $n_a$ new copies of letter $a$, it needs at least $d_a=\max(0,n_a-r_a)$ blanks for that letter. Reject if $\sum_a d_a>b$. Otherwise assign blanks to the $d_a$ positions of $a$ with the smallest losses $\ell_j(M+I_jm_j)v_a$. Fill the others with regular tiles. This fits the rack. Replacing surplus blanks by regular tiles never hurts, and exchanging a larger blank loss for a smaller one preserves legality. Thus the assignment is optimal.
+
+On an $H$ by $W$ board with $D$ listed words, at most $2HWD$ placements require testing. Sorting losses and even scanning the whole dictionary for each lookup take polynomial time. Retain the best feasible placement.
+\end{proof}
+
+For example, two new copies of a letter worth four on a span with $M=2$ and unit letter multipliers cost eight and sixteen points to blank if only the second forms a cross with multiplier two. A single regular copy belongs on the second square.
+
+\section{Reading a dictionary one letter at a time}
+\begin{theorem}
+For a deterministic finite automaton over a fixed alphabet the same optimization problem is polynomial-time solvable.
+\end{theorem}
+\begin{proof}
+Enumerate all horizontal and vertical intervals, at most $HW(H+W)$. For each geometrically eligible span of length $n$, test each letter at each new position against its perpendicular context by running the automaton. Cap every rack count at $n$.
+
+After each prefix store the maximum variable score for each automaton state, vector of regular counts used and blank count used. Initially only the starting state with zero counts and score zero is reachable. An old tile advances on its fixed letter without charge. At a new position advance on each allowed letter with a defined transition, using either an available regular copy or an available blank. Increment the corresponding count and add the term above. Keep only the largest score per resulting state.
+
+All continuations depend only on these data and the prefix length. Induction gives the optimum for each reachable entry, since every legal next choice is tried and every update is legal. Add $K$ at accepting entries and use predecessor pointers to recover the move. With $q$ states and $k$ letters each layer has at most $q(n+1)^{k+1}$ entries. Products have bit length bounded by the sum of factor bit lengths plus a constant, and summation adds only logarithmic overhead. This also justifies binary arithmetic in the preceding proof.
+\end{proof}
+
+\section{One row can encode a path}
+\begin{theorem}
+For a variable alphabet and an acyclic partial deterministic automaton, reaching a given score is NP-complete even with unit values and multipliers, no blanks and no bonus.
+\end{theorem}
+\begin{proof}
+A placement with tile choices is a polynomial certificate. For hardness take a directed graph with $n\ge2$ vertices. Give each vertex its own letter and one tile, and use an empty row of length $n$. A start state reads $v$ into $(1,v)$. From $(i,u)$ for $i<n$, letter $v$ leads to $(i+1,v)$ exactly when $uv$ is an arc. Only layer $n$ accepts. Thus the dictionary consists of walks with $n$ vertex occurrences. It uses $1+n^2$ states and at most $n+(n-1)|E|$ transitions.
+
+Every accepted placement fills the row, covers the start and scores $n$. The rack forbids repetitions, so the word is a directed Hamiltonian path. Conversely such a path gives a legal move reaching threshold $n$. Directed Hamiltonian path is NP-complete \cite{J}. All numerical quantities in the reduction are polynomially bounded.
+\end{proof}
+
+Kopczyński already used Hamiltonian circuits and all-one letter counts for commutative regular grammars. Layering the walk and imposing its counts through the rack transfer that idea to an acyclic game dictionary. We claim no priority for the underlying count reduction. The compact dictionary can describe exponentially many words, so the hardness statement has no implication of hardness for a listed dictionary.
+
+\section{Verification}
+Lean 4.36.0 checks the blank-loss bound and prefix selection lemmas, candidate count, span recurrence soundness and completeness, state bound, layered automaton and Hamiltonian equivalence on the unit span. The board reduction, assembly of the greedy assignment, complexity analysis and source comparison are written arguments. The Python tests compare 150 listed cases, 120 automaton cases and 200 graph cases against exhaustive checks.
+
+\section{Author contributions and use of AI}
+Jacob Budnitz supplied the mathematical manuscript and verification materials, requested independent priority review and directed the revision and publication.
+The original manuscript credits Google Gemini with assistance on the proofs, programs, Lean formalization and text. OpenAI Codex revised the model and proofs, compared earlier work and replayed the code and Lean audit.
+\begin{thebibliography}{9}
+\bibitem{A} A. Appel and G. Jacobson, The world's fastest Scrabble program, Commun. ACM 31 (1988), 572--578.
+\bibitem{DH} E. Demaine and R. Hearn, Playing games with algorithms, Games of No Chance III (2009), Section 5.3, p. 26.
+\bibitem{J} M. Garey and D. Johnson, Computers and Intractability, Freeman, 1979.
+\bibitem{G} S. Gordon, A faster Scrabble move generation algorithm, Software: Practice and Experience 24 (1994), 219--232.
+\bibitem{K} E. Kopczyński, Complexity of problems for commutative grammars, arXiv:1003.4105.
+\bibitem{L} M. Lampis, V. Mitsou and K. Sołtys, Scrabble is PSPACE-complete, arXiv:1201.5298.
+\end{thebibliography}\end{document}

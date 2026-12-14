@@ -1,0 +1,172 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and author-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\pretocmd{\@setabstract}{\vspace*{-14pt}}{}{\PackageError{reading-edition}{Cannot position abstract}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+
+\title[Double Roman domination on narrow cylinders]{\LARGE\bfseries Double Roman domination on narrow cylinders}
+\author{Jacob Budnitz}
+\date{December 14, 2026}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set these after \begin{document}: amsart resets preamble display skips.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+A double Roman labeling protects each zero by one neighboring three or two neighboring twos. We determine the minimum weight on cylinders of circumference three through six, for every positive length. At circumference four a block of four layers costs eleven instead of twelve. A finite table of inequalities proves optimality for all lengths.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace*{-31pt}
+
+\section{Four exact values}
+Write $g_m(n)$ for the minimum weight on $C_m\square P_n$, with $n$ cycle layers. Labels belong to $\{0,1,2,3\}$ and weight is their sum. A vertex labeled one needs a neighbor labeled at least two. Together with the rule for zero in the abstract, this gives the definition of Beeler, Haynes and Hedetniemi \cite{B}.
+
+\begin{theorem}
+For positive $n$ the values are as follows. Entries in the middle column are listed in order from $n=1$ up to the start of the formula.
+\[
+\begin{array}{c|c|l|c}
+m&\text{initial values}&g_m(n)&\text{range}\\ \hline
+3&3&2n+2&n\ge2\\
+4&4,6&\lfloor(11n+6)/4\rfloor&n\ge3\\
+5&6,9,12&3n+4&n\ge4\\
+6&6&4n+3-{\bf1}_{n\equiv1\pmod3}&n\ge2
+\end{array}
+\]
+Moreover $g_{4t}(n)\le t g_4(n)$ for every positive integer $t$.
+\end{theorem}
+
+Anu and Lakshmanan \cite[Theorem 3.3]{A} bounded $g_3(n)$ by $2n+3$ for $n\ge4$. Brezovnik and Žerovnik obtained $2n+2$ and $3n$ for widths three and four \cite[Corollaries 13 and 19]{C}. Their Theorem 5 in \cite{F} gives the last two upper formulas at $k=2$. Our contribution there is optimality. For $n\ge3$ the repeated width-four construction saves $t\lfloor(n-3)/4\rfloor$ against the $3tn$ option of \cite[Corollary 12]{U}. Other available options can be better for some multiples.
+
+\section{Why a finite certificate suffices}
+Put $s(x)=\max(0,x-1)$. The condition on a vertex is precisely that its label plus the sum of neighboring supplies $s(x)$ is at least two. Indeed a zero needs two units and a one needs one. The last processed layer can therefore be stored as a vector of pairs (supply, outstanding demand), each in
+\[
+(2,0),\ (1,0),\ (0,0),\ (0,1),\ (0,2).
+\]
+Encode these pairs by $0$ through $4$ in order. Start with all pairs zero. From pairs $(p_j,d_j)$ allow a new layer $x$ exactly when $s(x_j)\ge d_j$ everywhere. Its new pairs are
+\[
+\left(s(x_j),\ \max\{0,2-x_j-p_j-s(x_{j-1})-s(x_{j+1})\}\right),
+\]
+with cyclic subscripts. Charge the sum of $x$. This discharges the old demands and records precisely what remains. Thus terminal walks, those ending with zero demands, encode feasible labelings in both directions. Rotations and reflections preserve this rule and weight. Taking a canonical representative after each step loses no continuation since the same permutation can be applied to every remaining layer.
+
+For each ordered pair of states retain the cheapest edge. Let $D_i(v)$ be the minimum cost to reach $v$ in $i$ steps, initially zero at the start and infinite elsewhere. Compute $D_{i+1}(v)$ by minimizing $D_i(u)+w(u,v)$ over incoming edges. The following table gives the certificate parameters, starting length $b$, period $p$, state count, number of inequalities and minimum terminal potential in residue order starting at zero.
+\[
+\begin{array}{c|rr|rr|rr|c}
+m&\alpha&\beta&b&p&\#V&\#\text{checks}&L\\ \hline
+3&2&1&2&1&21&193&2\\
+4&11&4&3&1&54&1100&3\\
+5&3&1&4&1&126&5387&4\\
+6&4&1&2&3&378&122655&3,2,3
+\end{array}
+\]
+The accompanying \texttt{verify\_drd.py} enumerates every layer at each listed state and requires the canonical successor to be present for each legal transition. It checks the initial values before $b$ by the recurrence and the following inequalities for the supplied integer tables $F$:
+\[
+ F_{b\bmod p}(v)\le\beta D_b(v)-\alpha b,\qquad
+ F_{r+1}(v)\le F_r(u)+\beta w(u,v)-\alpha .
+\]
+Residues wrap modulo $p$. The second check covers every edge and residue. Induction along any terminal walk of cost $W$ now gives $\beta W\ge\alpha n+L_{n\bmod p}$ for $n\ge b$. For width four, rounding up $(11n+3)/4$ gives the stated floor. This proves all lower bounds.
+
+\section{Attaining the bounds}
+Strings denote layers in cyclic order from position zero. At width three use a single nonzero at $i\bmod3$ in layer $i$ starting at zero, with value three at either end and two elsewhere. In each internal layer the other two positions receive one unit internally and at least one from an adjoining layer.
+
+At width four use $2020$ for length one and $3000,0030$ for length two. Otherwise set
+\[
+ A=0003,\quad B=0300,\quad C=0002,\quad D=2020.
+\]
+Begin with $A$, append $q=\lfloor(n-3)/4\rfloor$ copies of $BCDC$, then alternate $B,A$ to fill the remaining two to five layers. For instance the first saving occurs at length seven:
+\[
+\begin{array}{c|cccc|cc}
+ A&B&C&D&C&B&A\\ \hline
+0&0&0&2&0&0&0\\
+0&3&0&0&0&3&0\\
+0&0&0&2&0&0&0\\
+3&0&2&0&2&0&3
+\end{array}
+\]
+Each $C$ receives two units opposite its two from $B$, and one at both adjacent positions from $D$. Each $B$ has an adjacent $A$ or two flanking $C$ layers. Every $A$ touches $B$ and $D$ suffices internally. This costs $3n-q$. Repeating each layer around a longer cycle preserves both cyclic neighbors locally and multiplies the cost by $t$.
+
+At width five the first three examples are $30210$, $(30000,00330)$ and $(00300,30003,00300)$. For $n\ge4$ place a three at $3i+3\bmod5$ in layer $i$. Its own position and its two neighbors, together with the positions of the previous and next threes, cover all residues. Replace each missing external contribution by a two at the uncovered position in the corresponding end layer.
+
+At width six use $300300$ for length one. Otherwise take the first $n$ layers of the periodic list
+\[
+303000,\ 000030,\ 030000,\ 000303,\ 030000,\ 000030.
+\]
+If $3\mid n$, replace the last layer by $030030$. If $n\equiv2\bmod3$, add a two opposite the last three in its layer. A double-three layer lacks only the position supplied by its neighboring single three. Between double layers the two single threes are opposite, and the adjacent double supplies the two positions still missing from each single layer. The end corrections cover the corresponding omissions. Each triple costs twelve before correction, giving the claimed totals.
+
+\section{Verification}
+Lean 4.36.0 checks the exact statements for widths three through five, the lift and the upper bound at six. The width-six lower bound uses the independent integer certificate above. The bundle includes declaration types, axiom checks and direct tests through length sixty.
+
+\section{Author contributions and use of AI}
+Jacob Budnitz supplied the mathematical manuscript and verification materials, requested independent priority review and directed the revision and publication.
+OpenAI Codex rewrote the proofs, checked the literature and Lean statements, strengthened the certificate verifier and replayed the computations.
+\begin{thebibliography}{9}
+\bibitem{A} V. Anu and S. A. Lakshmanan, Double Roman domination in Cartesian product, Creative Math. Inform. 33 (2024), 1--6.
+\bibitem{B} R. Beeler, T. Haynes and S. Hedetniemi, Double Roman domination, Discrete Appl. Math. 211 (2016), 23--29.
+\bibitem{C} S. Brezovnik and J. Žerovnik, $[k]$-Roman domination on cylindrical grids, arXiv:2603.02831.
+\bibitem{U} S. Brezovnik and J. Žerovnik, Upper bounds for double Roman domination and $[k]$-Roman domination of cylindrical graphs, arXiv:2604.12029.
+\bibitem{F} S. Brezovnik and J. Žerovnik, Further results on $[k]$-Roman domination on cylindrical grids, arXiv:2603.25191.
+\end{thebibliography}\end{document}

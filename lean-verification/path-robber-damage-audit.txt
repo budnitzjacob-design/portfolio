@@ -1,0 +1,12 @@
+Lean 4.36.0
+d8904e43507f73fc0d6128b110d12b9e98b189d2c0960c69db561b2f25cff3a9  manuscripts/path-robber-damage.pdf
+13e46f28d42efa04a36330e4c84dc9d9fd45939e13d1863e4543f73c64a50050  manuscripts/sources/path-robber-damage.tex
+4434a309012014d948f539a49672eca785579f13934df5d0f6741b69f9f1af54  manuscripts/sources/path-robber-damage-verification.zip
+PathDamage22.algebraic_minimax (N a b c : Nat) (hN : 8 ≤ N) (hsum : a + b + c = N - 2) (hac : c ≤ a) :
+  have k := (2 * N - 8) / 3;
+  k ≤ b - 2 ∨ k ≤ a + c - 2 ∨ 2 ≤ a ∧ 2 ≤ b ∧ k ≤ min (a + b - 2) (2 * a + (b + 1) / 2 - 2)
+'PathDamage22.algebraic_minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+PathDamage22.algebraic_minimax (N a b c : Nat) (hN : 8 ≤ N) (hsum : a + b + c = N - 2) (hac : c ≤ a) :
+  have k := (2 * N - 8) / 3;
+  k ≤ b - 2 ∨ k ≤ a + c - 2 ∨ 2 ≤ a ∧ 2 ≤ b ∧ k ≤ min (a + b - 2) (2 * a + (b + 1) / 2 - 2)
+'PathDamage22.algebraic_minimax' depends on axioms: [propext, Classical.choice, Quot.sound]

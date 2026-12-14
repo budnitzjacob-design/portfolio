@@ -274,7 +274,7 @@ def build(source, archive, publication_dates=None):
         titlebar = titlebar.replace('Proof Archive</h1>', 'Daily Progress</h1>')
     head = (f'<link href="https://jacobbudnitz.com{path}" rel="canonical"/>'
             '<link href="images/favicon.ico" rel="icon"/>\n'
-            f'{stylesheet}\n<link href="css/math-directory.css?v=notes-1" rel="stylesheet"/>')
+            f'{stylesheet}\n<link href="css/math-directory.css?v=notes-3" rel="stylesheet"/>')
     scripts = f'<script defer="" src="math-directory.js?v=notes-1"></script>\n{cursor}'
     if daily:
         head += '\n<link href="css/math-progress-charts.css?v=progress-charts-1" rel="stylesheet"/>'

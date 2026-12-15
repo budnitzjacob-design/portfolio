@@ -1,0 +1,10 @@
+6c8ab51def0345f756536d10adc71f5ab6ba328118d5645e813b34f2219aac75  manuscripts/bpe-three-merges.pdf
+879e8df2f19205c07cf07950d4ec7449c1cb640523c56329dc6687613ff69cdb  manuscripts/sources/bpe-three-merges-verification.zip
+
+Lean checks integer telescoping under edge and price assumptions. Independent Python certificates cover 136,005 patterns and 56,574,729 transitions. The reduction, weighted argument, sharpness and fixed-budget procedure are proved in writing.
+
+Compression.telescope {v w u a : ℤ} (h : Trace v w u a) : 7 * u + v ≤ a + w
+'Compression.telescope' depends on axioms: [propext, Quot.sound]
+Compression.path_bound {v u a g₁ g₂ g₃ m : ℤ} (hm : 0 < m) (h : Trace v v (m * u) a)
+  (hc : a ≤ 12 * m * (g₁ + g₂ + g₃)) : 7 * u ≤ 12 * (g₁ + g₂ + g₃)
+'Compression.path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

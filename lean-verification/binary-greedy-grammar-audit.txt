@@ -1,0 +1,12 @@
+f1b6169684618febe79ba06d50de5974a4dd13a346a6b461780f0508f94091f3  manuscripts/binary-greedy-grammar.pdf
+3dd87427bee3a205fb585bc30c9223b0ed0221f7fda69c4dc7e4efb957a2ac03  manuscripts/sources/binary-greedy-grammar-verification.zip
+
+Lean checks the unary driver comparison and two numerical margins. The binary encoding, shared marker invariant, forced substitutions and asymptotic conclusion are proved in writing using the cited factor lemmas.
+
+Compression.square_driver (D d q : ℤ) (hd : 0 < d) (hne : D ≠ d) (h : q * d ≤ D * D) : q * (d - 1) - d < D * (D - 1) - D
+'Compression.square_driver' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compression.reused_marker_bound (S M : ℤ) (hs : 64 * M ≤ S) (hm : 100 ≤ M) :
+  64 * (2 * S + 15 * 46 * M) < 15 * (63 * S - 64)
+'Compression.reused_marker_bound' depends on axioms: [propext, Quot.sound]
+Compression.later_aux_bound (M : ℤ) (hm : 0 < M) : 64 * M < (361 - 64) * M
+'Compression.later_aux_bound' depends on axioms: [propext, Quot.sound]

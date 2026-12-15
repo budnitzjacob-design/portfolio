@@ -1,0 +1,17 @@
+433c7f53b6ee88f745a662149a45e7f3267e004374a043f8d8a260acf42ab3b7  manuscripts/crossing-ties.pdf
+2af4343d3e2837aaeafb44763b96fea4d33d751c804d7890f2dbaa8dfc33c0fe  manuscripts/sources/crossing-ties-verification.zip
+
+Lean checks deletion of inactive vertices from the crossing sum, the single-pass counting identity and a numerical implication. The crossing interpretation, optimization and complexity argument are written proofs. A separate subset calculation checks all shortest orders of the published example.
+
+Ties.preserve {V : Type} (hits future : V → ℕ) (active : V → Bool)
+  (dormant : ∀ (a : V), active a = false → hits a = 0 ∧ future a = 0) (xs : List V) :
+  (List.map future (List.filter active xs)).sum = (List.map future xs).sum ∧
+    increment hits future (List.filter active xs) = increment hits future xs
+'Ties.preserve' depends on axioms: [propext]
+Ties.scan_eq {V : Type} (hits future : V → ℕ) (xs : List V) (k : ℕ) :
+  scan hits future k xs = k * (List.map future xs).sum + increment hits future xs
+'Ties.scan_eq' depends on axioms: [propext]
+Ties.bound (w D B : ℕ) (h : w * (w + 1) ≤ 2 * D * B) : w ^ 2 ≤ 2 * D * B
+'Ties.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Figure 3.5 (22, 2, (5, 4, 3, 2, 1, 13, 12, 0, 11, 14, 15, 6, 7, 10, 8, 9))
+Crossing histogram [(2, 16)]

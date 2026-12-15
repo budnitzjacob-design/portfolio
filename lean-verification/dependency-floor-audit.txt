@@ -1,0 +1,39 @@
+85cd1fb066d8969bf3a3385ace16f6c065d067d5f6593edef827b3cf95330866  manuscripts/dependency-floor.pdf
+94ad4b94fc28091654391a1858bf27a0110c4a180a3fd878f440b97d06a794fc  manuscripts/sources/dependency-floor-verification.zip
+
+Lean checks the rectangle and cell bounds, the excess sum, the two parity estimates, the hub displacement inequality and score algebra under explicit hypotheses. The graph constructions, shape identities and the application of known bistar formulas are written proofs. Python checks partitions through 45 and bistar choices through 500.
+
+DependencyFloor.rectangle {α β : Type} (I : Finset α) (J : Finset β) (E : Finset (α × β)) (sub : E ⊆ I ×ˢ J) (r : α → ℝ)
+  (c : β → ℝ) (hr : ∀ (i : α), 0 ≤ r i) (hc : ∀ (j : β), 0 ≤ c j) (sr : ∑ i ∈ I, r i = ↑(#E))
+  (sc : ∑ j ∈ J, c j = ↑(#E)) : ∑ p ∈ E, r p.1 * c p.2 ≤ ↑(#E) ^ 2
+'DependencyFloor.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+DependencyFloor.shortSide (a b N Q : ℝ) (ha : 0 < a) (hab : a ≤ b) (hn : N ≤ a ^ 2) (h : a * Q ≤ N * a ^ 2 + N ^ 2)
+  (hN : 0 ≤ N) : b * Q ≤ N * b ^ 2 + N ^ 2
+'DependencyFloor.shortSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+DependencyFloor.smallEven (b Q : ℝ) (hb : 3 ≤ b) (h : b * Q ≤ (2 * b + 1) * b ^ 2 + (2 * b + 1) ^ 2) :
+  Q + 2 * b < 2 * b ^ 2 + 8 * b + 2
+'DependencyFloor.smallEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+DependencyFloor.smallOdd (b Q : ℝ) (hb : 3 ≤ b) (h : b * Q ≤ (2 * b + 2) * b ^ 2 + (2 * b + 2) ^ 2) :
+  Q + 2 * b < 2 * b ^ 2 + 10 * b + 7
+'DependencyFloor.smallOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+DependencyFloor.excess (ts : List ℕ) (h : List.Pairwise (fun x1 x2 => x1 ≥ x2) ts) : extra ts ≤ ts.sum ^ 2 + 4 * ts.sum
+'DependencyFloor.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+DependencyFloor.bistarGap (n k m M o : ℝ) (hm : 4 * m = k ^ 2 + (n - k) ^ 2 + 2 * n + o - 4)
+  (hM : M = n * (n - 1) / 2 + (k - 1) * (n - k - 1)) : n ^ 2 - 1 - M - 2 * m = (n - o) / 2
+'DependencyFloor.bistarGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+DependencyFloor.parityChoice (h : ℝ) (hh : 2 ≤ h) : h ≤ (4 * h ^ 2 - 1) / 3 - (h ^ 2 / 2 + h - 1)
+'DependencyFloor.parityChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+DependencyFloor.cells {α : Type} (E : Finset α) (r c : α → ℝ) (h : ℝ) (hr : ∀ i ∈ E, r i ≤ h) (hc : ∀ i ∈ E, c i ≤ h)
+  (hprod : ∑ i ∈ E, r i * c i ≤ ↑(#E) ^ 2) : h * ∑ i ∈ E, (r i + c i) ≤ ↑(#E) * h ^ 2 + ↑(#E) ^ 2
+'DependencyFloor.cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+DependencyFloor.moveHub (t d : ℝ) (ht : 0 ≤ t) (hd : t + 1 ≤ d) : t - d * t + t ^ 2 ≤ 0
+'DependencyFloor.moveHub' depends on axioms: [propext, Classical.choice, Quot.sound]
+DependencyFloor.score (n m M D : ℝ) (hm : m < (n ^ 2 - 1) / 3) (h : M + 2 * m < n ^ 2 - 1) (hD : D ≤ M) :
+  -2 < ((n ^ 2 - 1) / 3 - D) / ((n ^ 2 - 1) / 3 - m)
+'DependencyFloor.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+DependencyFloor.starGap (n : ℝ) (hn : 3 ≤ n) :
+  ((n ^ 2 - 1) / 3 - n * (n - 1) / 2) / ((n ^ 2 - 1) / 3 - n ^ 2 / 4) = -2 + 6 / (n + 2)
+'DependencyFloor.starGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+426033 centroid partitions and all large hub placements through 45 PASS
+Permutation checks through order seven PASS
+Fixed-order bistar comparison through n=500 PASS

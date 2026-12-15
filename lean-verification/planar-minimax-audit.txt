@@ -1,0 +1,36 @@
+56d907a768954a9531d128a53bcc53176d6dbe4ee13cf4d3ad01c36f34c9348c  manuscripts/planar-minimax.pdf
+4148b8d3075aa37a6786287aca56a926d923666ecccbb73522fd4ffdd0fac0e0  manuscripts/sources/planar-minimax-verification.zip
+
+Lean checks the arithmetic of rerooting, maximization over branch gains and dominance of partial scores. The graph interpretation, exhaustive construction and polynomial bound are written proofs. Python checks small orders independently and reproduces Table 5.1.
+
+Planar.reroot (a b s p l j n m outside : ℤ) (e : outside = n - m) :
+  a + b + (j + 1) * (n - s) - (a + b + p + l * s + outside) = (j + 1) * (n - s) - p - l * s - (n - m)
+'Planar.reroot' depends on axioms: [propext, Quot.sound]
+Planar.dominance (u v u' v' : Scores) (w d : ℤ) (hu : u ≤ u') (hv : v ≤ v') : step u v w d ≤ step u' v' w d
+'Planar.dominance' depends on axioms: [propext]
+Planar.branch (xs : List ℤ) (d t : ℤ) : best xs + d ≤ t ↔ d ≤ t ∧ ∀ x ∈ xs, x + d ≤ t
+'Planar.branch' depends on axioms: [propext, Quot.sound]
+1 0 0
+2 1 1
+3 3 3
+4 6 6
+5 8 10
+6 12 15
+7 15 19
+8 20 26
+9 24 30
+10 27 38
+11 31 43
+12 37 53
+13 42 58
+14 47 69
+15 51 75
+16 54 84
+17 61 94
+18 67 104
+19 72 111
+20 78 124
+21 82 128
+22 87 141
+23 95 153
+24 102 161

@@ -1,0 +1,109 @@
+Exponential constant windows in minimum-time firing squads
+Jacob Budnitz
+In Partnership with Luminal (https://www.luminal.com/)
+
+Lean 4.36.0 checks timing inequalities, marker catches, clock identities and interval coverage. The written proof supplies the local rule, isolation of the segment simulations, application of Mazoyer’s theorem and the asymptotic conclusion. Python checks 15 lengths and a blank window. The full theorem has no end-to-end Lean proof.
+See page 6 for the statement map. Earlier auxiliary lemmas are included in the audit for reproducibility.
+
+c677086bd5025bf6a7eb3a8e89d3fe2778f2a7912678936ddea2664cc6ba50a0  manuscripts/firing-squad-windows.pdf
+0c273a65ffb8c130abde6c645fa7cd4763e0f293b75d9c994f8a9cfd2458d360  manuscripts/sources/firing-squad-windows-verification.zip
+c677086bd5025bf6a7eb3a8e89d3fe2778f2a7912678936ddea2664cc6ba50a0  Windows.pdf
+cc3cd0b0544a528002e110a5bae3fc6162c02e1dd589b555bc0121cb4aa8f7b7  Windows.tex
+d20632fb4a069b876ffcc5cf6ba9d3472fde7d9d70ab82d560ab2efc1d8672c8  README.md
+8e9d7bcbdc74164d7122a412422422451554183ae1d86d5023776da1c3fb8c15  expected.txt
+f234b70179adec1882e0291df4867665ca251b568a0db966e88656cb97944197  universalwindow.py
+4b0717ea7319957c1fdcc887fe09c1074cf338e8b849cdd32b4307d0083f417e  mazoyer6.txt
+3f33835dcb449edd261dae51d9a5b27a14042a80eb41fea6ecbbfa24a2bc7d8e  windowtests.py
+18a78e4ca469b2ec83de08e14d29675bbcada37726eca238ccbe0055d1cd6c4b  AllTiming.lean
+a06a76066d5d0c90cd452d843b03d29c0c5f80c2e6bc84381a9f236f8315dfb9  LocalTiming.lean
+8f0b8cb9908f347662b8929d59215aa014fdbf522a776d1085819b57e732383f  Ripple.lean
+efc70cdeaf2fd6f56c82bc816761ed41d7c0eb1f92872e948285966439d79e34  Lean-checks.txt
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+AllTiming.tail (N : Nat) (big : 256 ≤ N) :
+  have d := N / 4;
+  have r := N % 4;
+  have j := N - d;
+  have h := N - 2 * d;
+  N + r + 2 * (N - j) = 2 * j ∧
+    N + 2 * r + (N - h) = 3 * h ∧
+      3 * h < 2 * j + d ∧
+        h + d = j ∧
+          j + d = N ∧
+            2 * j + 2 * d = 2 * N ∧
+              (∀ (i : Nat), i ≤ N → (N + r + 2 * (N - i) = 2 * i ↔ i = j)) ∧
+                ∀ (i : Nat), i ≤ N → (N + 2 * r + (N - i) = 3 * i ↔ i = h)
+'AllTiming.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllTiming.seam (N P : Nat) (enough : 8 ≤ P) (lo : P ≤ N) (hi : N < 2 * P) :
+  N - 2 * (N / 4) ≤ P + 1 ∧
+    (∀ (i : Nat), i ≤ N → i ≤ P ∨ N - 2 * (N / 4) ≤ i) ∧
+      (7 * P ≤ 4 * N → 2 * N - 7 * P / 4 + 3 * (7 * P / 4 - P) > 2 * N)
+'AllTiming.seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllTiming.markers (j u c : Nat) (choice : c = 2 ∨ c = 14 ∨ c = 16) (le : u ≤ c * j) :
+  have a := j + ((c - 1) * (j + u) + c) / (c + 1);
+  u ≤ a ∧ (u = a ↔ u = c * j)
+'AllTiming.markers' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllTiming.spacing (j : Nat) (lo : 8 ≤ j) : 18 * j < 2 ^ j
+'AllTiming.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllTiming.early (m j N : Nat) (hj : 8 ≤ j) (old : j < m) (lo : 2 ^ m ≤ N) :
+  2 ^ j + 18 * j < 2 * N - 16 * j ∧ 2 ^ j + 16 * j < 2 * N - 14 * j
+'AllTiming.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllTiming.cover (m i : Nat) (lo : 4 < i) (hi : i ≤ 2 ^ (m + 2)) : ∃ k, k ≤ m ∧ 0 < k ∧ 2 ^ (k + 1) ≤ i ∧ i ≤ 2 ^ (k + 2)
+'AllTiming.cover' depends on axioms: [propext, Quot.sound]
+AllTiming.window (m N i : Nat) (big : 128 * m + 8 ≤ N) (hm : 11 ≤ m) (lo : 32 * m + 2 ≤ i + 1) (hi : 4 * (i + 1) ≤ N) :
+  255 < i ∧ 16 * (m + 1) < i ∧ 3 * i + 2 < 2 * N - 2 - i ∧ i + 2 * m + 2 < 2 * N - 2 - i
+'AllTiming.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+LocalTiming.mark (m u : Nat) (lt : u < 8 * m) : u < m + (7 * (m + u) + 8) / 9
+'LocalTiming.mark' depends on axioms: [propext, Quot.sound]
+LocalTiming.stop (m : Nat) : 8 * m = m + (7 * (m + 8 * m) + 8) / 9
+'LocalTiming.stop' depends on axioms: [propext, Quot.sound]
+LocalTiming.borrow (r b : Nat) (rx : r ≤ 1) (bx : b ≤ 18) :
+  have v := (b + 1 - r) / 2;
+  v ≤ 18 ∧ r + 2 * v ≥ b ∧ r + 2 * v ≤ b + 1
+'LocalTiming.borrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+LocalTiming.size (m : Nat) (hm : 8 ≤ m) : 26 * m < 2 ^ m
+'LocalTiming.size' depends on axioms: [propext, Quot.sound]
+LocalTiming.prepare (m N : Nat) (_hm : 0 < m) (big : 26 * m < N) :
+  N + 3 * m < 2 * N - 18 * m ∧
+    N + 10 * m < 2 * N - 16 * m ∧ 2 * N - 18 * m + m + m = 2 * N - 16 * m ∧ 2 * N - 16 * m + 16 * m = 2 * N
+'LocalTiming.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+LocalTiming.first (m u : Nat) (bound : u < 2 * m) : u < (2 * (m + u) + 2) / 3
+'LocalTiming.first' depends on axioms: [propext, Quot.sound]
+LocalTiming.second (m u : Nat) (bound : u < m) : u < (m + u + 1) / 2
+'LocalTiming.second' depends on axioms: [propext, Quot.sound]
+LocalTiming.both (m : Nat) : (2 * (m + 2 * m) + 2) / 3 = 2 * m ∧ (m + m + 1) / 2 = m
+'LocalTiming.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+LocalTiming.segments (d m T : Nat) (big : 8 * m ≤ 4 * d) (pos : 0 < m) (range : 16 * d ≤ T) :
+  6 * d < 8 * d - 2 * m ∧
+    6 * d < 7 * d - m ∧
+      T - 8 * d + 4 * m + 2 * (8 * d - 2 * m - 6 * d) = T - 4 * d ∧
+        T - 7 * d + 3 * m + 3 * (7 * d - m - 6 * d) = T - 4 * d ∧
+          T - 4 * d + 2 * m < T - 4 * d + 2 * d ∧
+            T - 4 * d + 2 * (8 * d - 6 * d) = T ∧ T - 4 * d + 2 * (6 * d - 4 * d) = T
+'LocalTiming.segments' depends on axioms: [propext, Classical.choice, Quot.sound]
+LocalTiming.half (m N i : Nat) (big : 26 * m < N) (hm : m ≥ 8) (small : 2 * i ≤ N) : i + 2 * m + 2 < 2 * N - 2 - i
+'LocalTiming.half' depends on axioms: [propext, Quot.sound]
+Ripple.next (j u : Nat) : Ripple.count (j + 1) u = Ripple.count j u / 2
+'Ripple.next' depends on axioms: [propext]
+Ripple.step (j u : Nat) : Ripple.count j u ≤ Ripple.count j (u + 1) ∧ Ripple.count j (u + 1) ≤ Ripple.count j u + 1
+'Ripple.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ripple.localStep (j u : Nat) :
+  Ripple.digit j (u + 1) = (Ripple.digit j u + Ripple.inc j u) % 2 ∧
+    Ripple.inc (j + 1) u = (Ripple.digit j u + Ripple.inc j u) / 2
+'Ripple.localStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ripple.source (u : Nat) : Ripple.inc 0 u = 1
+'Ripple.source' depends on axioms: [propext]
+Ripple.first (j u : Nat) : 0 < Ripple.count j u ↔ 2 ^ j ≤ u
+'Ripple.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ripple.transducer (w a b : Nat) (small : a < 2 ^ w) :
+  Ripple.sub w a b < 2 ^ w ∧ ∃ c, Ripple.sub w a b + b = a + 2 ^ w * c
+'Ripple.transducer' depends on axioms: [propext, Quot.sound]
+Ripple.series (w m : Nat) : Ripple.target w m < 2 ^ w ∧ ∃ c, Ripple.target w m + 18 * m = 2 ^ w * c
+'Ripple.series' depends on axioms: [propext, Quot.sound]
+Ripple.alarm (m : Nat) (pos : 0 < m) (room : 26 * m < 2 ^ m) : Ripple.target (m + 1) m = 2 * 2 ^ m - 18 * m
+'Ripple.alarm' depends on axioms: [propext, Quot.sound]
+Ripple.exactMatch (w u v : Nat) (hu : u < 2 ^ w) (hv : v < 2 ^ w) : Ripple.matchBits w u v ↔ u = v
+'Ripple.exactMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ripple.unique (m u : Nat) (pos : 0 < m) (room : 26 * m < 2 ^ m) (hu : u < 2 * 2 ^ m) :
+  Ripple.matchBits (m + 1) u (Ripple.target (m + 1) m) ↔ u = 2 * 2 ^ m - 18 * m
+'Ripple.unique' depends on axioms: [propext, Classical.choice, Quot.sound]

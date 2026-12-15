@@ -1,5 +1,5 @@
-3584300fbaa6c4feb78bcd35640a1bc082846273cb1c5b5c50534b6e212f3f73  manuscripts/dependency-floor.pdf
-13672532525c236287d8b5c1c94a6f1bff1be4761031ed9e42120f2b1b60a750  manuscripts/sources/dependency-floor-verification.zip
+d22b20c444d113eddc41199724786d1e536d427363ffe9a22c1afed8dd25b556  manuscripts/dependency-floor.pdf
+0934407a5a4322ed8012b41d70b0e9b62261b0d41045c261dc0ba8b2fa6ecdc4  manuscripts/sources/dependency-floor-verification.zip
 
 Lean checks the rectangle and cell bounds, the excess sum, the two parity estimates, the hub displacement inequality and score algebra under explicit hypotheses. The graph constructions, shape identities and the application of known bistar formulas are written proofs. Python checks partitions through 45 and bistar choices through 500.
 

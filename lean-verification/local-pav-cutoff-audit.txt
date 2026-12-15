@@ -1,0 +1,17 @@
+b3d7845eda62a1aac2567d61412bb12619e8118fbb150b30e5d914ec3b6cb1fc  manuscripts/local-pav-cutoff.pdf
+aabbebad74b78e7a05dd998239268ea52da3930751572e56b47d3888d6ba26e5  manuscripts/sources/local-pav-cutoff-verification.zip
+
+Lean checks the affine endpoint identity, square-root comparison after substitution and boundary equality. The voting argument and construction are written proofs.
+
+Swap.endpoints (a b c k l : ℝ) (ha : 0 < a) (hl : 0 < l) :
+  a * Swap.gap a b c c k l =
+    (a - c) * (b * (k + 1) / (a + 1) - k) + c * ((b - a) * (k - a) / (a + 1) - (l - a) * (k - l) / l)
+'Swap.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+Swap.threshold (m x y : ℝ) (hm : 2 ≤ m) (hx : 0 < x) (hy : x ≤ y) (he : x * x = m) :
+  (2 * m + 1) * x * y ≤ (2 * m - 1) * y * y + 2 * m
+'Swap.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Swap.binding (m : ℝ) (hm : 2 ≤ m) :
+  have k := m * (2 * m + 1) ^ 2;
+  have l := m * (2 * m + 1);
+  Swap.gap m (2 * m) m m k l = 0
+'Swap.binding' depends on axioms: [propext, Classical.choice, Quot.sound]

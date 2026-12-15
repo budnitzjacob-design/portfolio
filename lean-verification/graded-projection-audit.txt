@@ -1,0 +1,98 @@
+c63149922bb70657a383bfbb5537fb31a50e40bc49ef6ebf6ff83794186bf9dc  manuscripts/graded-projection.pdf
+0646e785abe0e0e391c3d607290c202091f8c9590f8104ce37db3b1326296ab2  manuscripts/sources/graded-projection-verification.zip
+
+Lean checks cut admissibility, projection, left uniform interpolation and split interpolation for the specified derivation system.
+
+PolymodalQrc.cut_admissible {G : PolymodalQrc.GradedCtx} {w : Nat} {A C : PolymodalQrc.Formula} (hG : G.WF)
+  (hw : w < G.worlds.length) (hL : PolymodalQrc.Provable G w A) (hR : PolymodalQrc.Provable (G.addCtx w [A]) w C) :
+  PolymodalQrc.Provable G w C
+'PolymodalQrc.cut_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolymodalQrc.root_cut_admissible {Γ Δ : PolymodalQrc.Ctx} {A C : PolymodalQrc.Formula}
+  (hL : PolymodalQrc.RootProvable Γ A) (hR : PolymodalQrc.RootProvable (A :: Δ) C) :
+  PolymodalQrc.RootProvable (Γ ++ Δ) C
+'PolymodalQrc.root_cut_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolymodalQrc.hilbert_to_sequent {φ ψ : PolymodalQrc.Formula} (h : PolymodalQrc.HilbertProv φ ψ) :
+  PolymodalQrc.RootProvable [φ] ψ
+'PolymodalQrc.hilbert_to_sequent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolymodalQrc.kripke_sound (M : PolymodalQrc.ExpKripkeModel) {h : Nat} {G : PolymodalQrc.GradedCtx} {w : Nat}
+  {C : PolymodalQrc.Formula} :
+  ∀ (a : PolymodalQrc.Derives h G w C),
+    G.WF →
+      ∀ (ρ : Nat → M.W) (val : Nat → M.Dom),
+        (∀ (x : Nat), M.inDom (ρ w) (val x)) →
+          (∀ (u : Nat),
+              u < G.worlds.length → ∀ (F : PolymodalQrc.Formula), F ∈ G.ctx u → PolymodalQrc.expSat M (ρ u) val [] F) →
+            (∀ (x y k : Nat), (x, y, k) ∈ G.edges → M.R k (ρ x) (ρ y)) → PolymodalQrc.expSat M (ρ w) val [] C
+'PolymodalQrc.kripke_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolymodalQrc.root_kripke_sound {Γ : PolymodalQrc.Ctx} {C : PolymodalQrc.Formula} (hp : PolymodalQrc.RootProvable Γ C)
+  (M : PolymodalQrc.ExpKripkeModel) (w0 : M.W) (val : Nat → M.Dom) (hdom : ∀ (x : Nat), M.inDom w0 (val x))
+  (hsat : ∀ (F : PolymodalQrc.Formula), F ∈ Γ → PolymodalQrc.expSat M w0 val [] F) : PolymodalQrc.expSat M w0 val [] C
+'PolymodalQrc.root_kripke_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolymodalQrc.hilbert_kripke_sound {φ ψ : PolymodalQrc.Formula} (h : PolymodalQrc.HilbertProv φ ψ)
+  (M : PolymodalQrc.ExpKripkeModel) (w0 : M.W) (val : Nat → M.Dom) (hdom : ∀ (x : Nat), M.inDom w0 (val x))
+  (hsat : PolymodalQrc.expSat M w0 val [] φ) : PolymodalQrc.expSat M w0 val [] ψ
+'PolymodalQrc.hilbert_kripke_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolymodalQrc.prop_hilbert_iff_sequent {φ ψ : PolymodalQrc.Formula} (hφ : PolymodalQrc.IsProp φ)
+  (hψ : PolymodalQrc.IsProp ψ) : PolymodalQrc.HilbertProv φ ψ ↔ PolymodalQrc.RootProvable [φ] ψ
+'PolymodalQrc.prop_hilbert_iff_sequent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolymodalQrc.unimodal_reachGt_eq {G : PolymodalQrc.GradedCtx} (huni : ∀ (x y k : Nat), (x, y, k) ∈ G.edges → k = 0)
+  {u v : Nat} : PolymodalQrc.ReachGt 0 G u v ↔ u = v
+'PolymodalQrc.unimodal_reachGt_eq' depends on axioms: [propext, Quot.sound]
+PolymodalQrc.barcan_unprovable :
+  ¬PolymodalQrc.RootProvable
+      [(PolymodalQrc.Formula.dia 0 (PolymodalQrc.Formula.atom 0 [PolymodalQrc.Term.bvar 0])).all,
+        PolymodalQrc.Formula.dia 1 PolymodalQrc.Formula.top]
+      (PolymodalQrc.Formula.dia 1
+        (PolymodalQrc.Formula.dia 0 (PolymodalQrc.Formula.atom 0 [PolymodalQrc.Term.bvar 0])).all)
+'PolymodalQrc.barcan_unprovable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolymodalQrc.barcan_shifted_provable :
+  PolymodalQrc.RootProvable
+    [PolymodalQrc.Formula.dia 2 (PolymodalQrc.Formula.atom 0 [PolymodalQrc.Term.bvar 0]).all,
+      PolymodalQrc.Formula.dia 1 PolymodalQrc.Formula.top]
+    (PolymodalQrc.Formula.dia 1
+      (PolymodalQrc.Formula.dia 0 (PolymodalQrc.Formula.atom 0 [PolymodalQrc.Term.bvar 0])).all)
+'PolymodalQrc.barcan_shifted_provable' depends on axioms: [propext, Quot.sound]
+PolymodalQrc.commuting_square_provable (γ χ δ β : PolymodalQrc.Formula) :
+  PolymodalQrc.RootProvable
+    [PolymodalQrc.Formula.dia 2 γ, PolymodalQrc.Formula.dia 1 χ,
+      PolymodalQrc.Formula.dia 1 ((PolymodalQrc.Formula.dia 3 δ).and (PolymodalQrc.Formula.dia 2 β))]
+    (PolymodalQrc.Formula.dia 1
+      (PolymodalQrc.Formula.dia 0
+        (γ.and
+          ((PolymodalQrc.Formula.dia 1 χ).and (PolymodalQrc.Formula.dia 0 (δ.and (PolymodalQrc.Formula.dia 2 β)))))))
+'PolymodalQrc.commuting_square_provable' depends on axioms: [propext, Quot.sound]
+PolymodalQrc.subformula_modal_bound {h : Nat} {G : PolymodalQrc.GradedCtx} {w : Nat} {C : PolymodalQrc.Formula}
+  (d : PolymodalQrc.Derives h G w C) :
+  PolymodalQrc.derivesMaxMod d ≤ max (PolymodalQrc.maxModGraded G) (PolymodalQrc.maxMod C)
+'PolymodalQrc.subformula_modal_bound' depends on axioms: [propext, Quot.sound]
+PolymodalQrc.proj_derives {h : Nat} {G : PolymodalQrc.GradedCtx} {w : Nat} {C : PolymodalQrc.Formula} :
+  ∀ (a : PolymodalQrc.Derives h G w C),
+    G.WF →
+      ∀ (Λ : PolymodalQrc.RetainedLang),
+        PolymodalQrc.Provable (PolymodalQrc.projGraded Λ G) w (PolymodalQrc.projFormula Λ C)
+'PolymodalQrc.proj_derives' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolymodalQrc.left_uniform_interpolation (Γ : PolymodalQrc.Ctx) (Λ : PolymodalQrc.RetainedLang) :
+  ∃ I,
+    PolymodalQrc.inLangFormula Λ I = true ∧
+      PolymodalQrc.RootProvable Γ I ∧
+        ∀ (C : PolymodalQrc.Formula),
+          PolymodalQrc.inLangFormula Λ C = true → PolymodalQrc.RootProvable Γ C → PolymodalQrc.RootProvable [I] C
+'PolymodalQrc.left_uniform_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolymodalQrc.split_craig_interpolation (Γ1 Γ2 : PolymodalQrc.Ctx) (C : PolymodalQrc.Formula)
+  (Λ : PolymodalQrc.RetainedLang) (hΓ2 : ∀ (F : PolymodalQrc.Formula), F ∈ Γ2 → PolymodalQrc.inLangFormula Λ F = true)
+  (hC : PolymodalQrc.inLangFormula Λ C = true) (hp : PolymodalQrc.RootProvable (Γ1 ++ Γ2) C) :
+  ∃ I, PolymodalQrc.inLangFormula Λ I = true ∧ PolymodalQrc.RootProvable Γ1 I ∧ PolymodalQrc.RootProvable (I :: Γ2) C
+'PolymodalQrc.split_craig_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolymodalQrc.complete_partition_iff_provable (H : PolymodalQrc.SimpleGraph) (k a : Nat) (hk : 0 < k) :
+  PolymodalQrc.HasCompletePartition H k ↔
+    PolymodalQrc.RootProvable [PolymodalQrc.encodeGraph a H] (PolymodalQrc.encodeClique a k)
+'PolymodalQrc.complete_partition_iff_provable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolymodalQrc.checkCert_sound (c : PolymodalQrc.Cert) (G : PolymodalQrc.GradedCtx) (w : Nat) (C : PolymodalQrc.Formula) :
+  PolymodalQrc.checkCert c G w C = true → PolymodalQrc.Provable G w C
+'PolymodalQrc.checkCert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolymodalQrc.derives_to_cert {h : Nat} {G : PolymodalQrc.GradedCtx} {w : Nat} {C : PolymodalQrc.Formula} :
+  ∀ (a : PolymodalQrc.Derives h G w C), ∃ c, PolymodalQrc.checkCert c G w C = true
+'PolymodalQrc.derives_to_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolymodalQrc.right_rule_count_le_size {h : Nat} {G : PolymodalQrc.GradedCtx} {w : Nat} {C : PolymodalQrc.Formula}
+  (d : PolymodalQrc.Derives h G w C) : PolymodalQrc.structuralRightCount d ≤ C.size
+'PolymodalQrc.right_rule_count_le_size' depends on axioms: [propext, Quot.sound]

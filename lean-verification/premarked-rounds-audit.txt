@@ -1,0 +1,25 @@
+1d6c465c3224efd34082f2ca27511744d6a179ec819ea5145db21ede40c64f05  manuscripts/premarked-rounds.pdf
+14dc21acd310e4f9d4df119ace07abf80052ad00bb29e73fdae6edaba502920c  manuscripts/sources/premarked-rounds-verification.zip
+
+Lean checks the marking rule, selected timing implications and the untouched-copy count. The two parameterized reductions are written proofs.
+
+B5_T2.forceStep_mono {n : Nat} (G : Graph n) (k : Nat) (M : Fin n → Bool) (v : Fin n) :
+  M v = true → forceStep G k M v = true
+'B5_T2.forceStep_mono' depends on axioms: [propext]
+B5_T2.forceStep_true_iff {n : Nat} (G : Graph n) (k : Nat) (M : Fin n → Bool) (v : Fin n) :
+  forceStep G k M v = true ↔ M v = true ∨ ∃ u, G.adj u v = true ∧ M u = true ∧ unmarkedDeg G M u ≤ k
+'B5_T2.forceStep_true_iff' depends on axioms: [propext, Quot.sound]
+B5_T2.upper_bound_collapse (ell : Nat) (h : ell ≥ 2) :
+  preMarkedCircuitDepth ell = 2 * ell - 1 ∧ collapsedWLevel ell = 2 * (ell - 1)
+'B5_T2.upper_bound_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+B5_T2.layered_min_round (markedAt : Nat → Nat → Prop) (hInit : ∀ (j : Nat), j ≥ 1 → ¬markedAt 0 (2 * j))
+  (hStep :
+    ∀ (r j : Nat),
+      j ≥ 1 → markedAt (r + 1) (2 * j) → markedAt r (2 * j) ∨ markedAt r (2 * (j - 1)) ∨ markedAt r (2 * (j + 1)))
+  (r j : Nat) : r < j → ¬markedAt r (2 * j)
+'B5_T2.layered_min_round' depends on axioms: [propext, Quot.sound]
+B5_T2.backforcing_misses_deadline (ell j r_back : Nat) (hj : j ≤ ell - 1) (hback : r_back ≥ j + 2) :
+  r_back + (ell - 1 - j) > ell - 1
+'B5_T2.backforcing_misses_deadline' depends on axioms: [propext, Quot.sound]
+B5_T2.pigeonhole_untouched_copy (d : Nat) (touched : List (Fin (d + 1))) (hlen : touched.length ≤ d) : ∃ j, ¬j ∈ touched
+'B5_T2.pigeonhole_untouched_copy' depends on axioms: [propext, Classical.choice, Quot.sound]

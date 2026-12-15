@@ -1,0 +1,35 @@
+e563bff95eb2cd92f0b052a0362f5735ed30a35ecc143e2facddecb64afe7b1f  manuscripts/almost-circular-triples.pdf
+e6e39b69f84cc30222d5ff8d51d80ab77db1a740c4d6d413ea461cb8b48327cb  manuscripts/sources/almost-circular-triples-verification.zip
+
+Lean checks the upper bound, its consequence from six states on, and exact times and synchronization for the displayed families. No even-order maximum is claimed.
+
+TripleRendezvous.circular_T3_le {m : Nat} (hm : 3 ≤ m) (A : TripleRendezvous.BinaryDFA (Fin m))
+  (hb : ∀ (x : Fin m), A.stepB x = TripleRendezvous.nextFin x) (R : TripleRendezvous.RankDeficitOne A.stepA)
+  (hsync : TripleRendezvous.IsSynchronizing A) : TripleRendezvous.T3Le A (m + 1)
+'TripleRendezvous.circular_T3_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+TripleRendezvous.almostCircular_T3_le {m : Nat} (hm : 3 ≤ m)
+  (A : TripleRendezvous.BinaryDFA (TripleRendezvous.ACState m))
+  (hb : ∀ (x : TripleRendezvous.ACState m), A.stepB x = TripleRendezvous.acStepB x)
+  (R : TripleRendezvous.RankDeficitOne A.stepA) (hsync : TripleRendezvous.IsSynchronizing A) :
+  TripleRendezvous.T3Le A (m + 3)
+'TripleRendezvous.almostCircular_T3_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+TripleRendezvous.almostCircular_conjecture71 {m : Nat} (hm : 5 ≤ m)
+  (A : TripleRendezvous.BinaryDFA (TripleRendezvous.ACState m))
+  (hb : ∀ (x : TripleRendezvous.ACState m), A.stepB x = TripleRendezvous.acStepB x)
+  (R : TripleRendezvous.RankDeficitOne A.stepA) (hsync : TripleRendezvous.IsSynchronizing A) :
+  TripleRendezvous.T3Le A (4 * (m + 1) / 3)
+'TripleRendezvous.almostCircular_conjecture71' depends on axioms: [propext, Classical.choice, Quot.sound]
+TripleRendezvous.eEven_T3_eq (m : Nat) (hm : 3 ≤ m) : TripleRendezvous.T3Eq (TripleRendezvous.eEven m hm) (m + 2)
+'TripleRendezvous.eEven_T3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+TripleRendezvous.eEven_isSynchronizing (m : Nat) (hm : 3 ≤ m) :
+  TripleRendezvous.IsSynchronizing (TripleRendezvous.eEven m hm)
+'TripleRendezvous.eEven_isSynchronizing' depends on axioms: [propext, Quot.sound]
+TripleRendezvous.eOdd_T3_eq (r : Nat) (hr : 3 ≤ r) : TripleRendezvous.T3Eq (TripleRendezvous.eOdd r hr) (2 * r + 3)
+'TripleRendezvous.eOdd_T3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+TripleRendezvous.eOdd_isSynchronizing (r : Nat) (hr : 3 ≤ r) :
+  TripleRendezvous.IsSynchronizing (TripleRendezvous.eOdd r hr)
+'TripleRendezvous.eOdd_isSynchronizing' depends on axioms: [propext, Quot.sound]
+TripleRendezvous.eFive_T3_eq : TripleRendezvous.T3Eq TripleRendezvous.eFive 7
+'TripleRendezvous.eFive_T3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+TripleRendezvous.eFive_isSynchronizing : TripleRendezvous.IsSynchronizing TripleRendezvous.eFive
+'TripleRendezvous.eFive_isSynchronizing' depends on axioms: [propext, Quot.sound]

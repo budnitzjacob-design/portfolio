@@ -1,0 +1,32 @@
+f2e4d163c4765650325012f364444e806dfa21f5f662b7cff5ae2dc05d9a595c  manuscripts/cograph-multiplicity.pdf
+d6e6fe44be6104377e9d27b5dd331980010fda72181f389f1798bddd485666b6  manuscripts/sources/cograph-multiplicity-verification.zip
+
+Lean checks the two-block construction and its quadratic identities. The arbitrary number of blocks and the dimension argument are written proofs.
+
+B5_T5.same_copy_of_non_edge (m u v : Nat) (hne : u ≠ v) (h : adjGm m u v = false) : u < 2 * m + 1 ↔ v < 2 * m + 1
+'B5_T5.same_copy_of_non_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+B5_T5.Gm_diam_le_2 (m u v : Nat) (hu : u < 4 * m + 2) (hv : v < 4 * m + 2) (hne : u ≠ v) (hnadj : adjGm m u v = false) :
+  ∃ w, w < 4 * m + 2 ∧ adjGm m u w = true ∧ adjGm m w v = true
+'B5_T5.Gm_diam_le_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+B5_T5.Gm_no_induced_P4 (m a b c d : Nat) (hab_ne : a ≠ b) (hbc_ne : b ≠ c) (hac_ne : a ≠ c) (had_ne : a ≠ d)
+  (hbd_ne : b ≠ d) (hab : adjGm m a b = true) (hbc : adjGm m b c = true) (hac : adjGm m a c = false)
+  (had : adjGm m a d = false) (hbd : adjGm m b d = false) : False
+'B5_T5.Gm_no_induced_P4' depends on axioms: [propext, Classical.choice, Quot.sound]
+B5_T5.exact_eigenvector_block0 (m : Nat) :
+  have w0 := { a := 2 * ↑m, b := 0 };
+  have w1 := muM m;
+  have lhs := (Quad.smul (4 * ↑m) w1).add ((Quad.smul 1 w0.neg).add (Quad.smul (2 * ↑m) w1.neg));
+  lhs = (lambdaM m).mul w0
+'B5_T5.exact_eigenvector_block0' depends on axioms: [propext, Quot.sound]
+B5_T5.exact_eigenvector_block1 (m : Nat) :
+  have w0 := { a := 2 * ↑m, b := 0 };
+  have w1 := muM m;
+  have lhs :=
+    (Quad.smul 2 w0).add ((Quad.smul (4 * ↑m - 3) w1).add ((Quad.smul 1 w0.neg).add (Quad.smul (2 * ↑m) w1.neg)));
+  lhs = (lambdaM m).mul w1
+'B5_T5.exact_eigenvector_block1' depends on axioms: [propext, Quot.sound]
+B5_T5.sqrt_bounds_exact (m : Nat) (hm : m ≥ 1) : m * m < m * m + 1 ∧ m * m * (m * m + 1) < (m * m + 1) * (m * m + 1)
+'B5_T5.sqrt_bounds_exact' depends on axioms: [propext, Quot.sound]
+B5_T5.refute_open_problem_14_2_i (p q : Nat) (hp : p ≥ 1) (hq : q ≥ 1) :
+  ∃ m, m ≥ 1 ∧ m * q * (m * q) < q * q * (m * m + 1) ∧ q * q * (m * m + 1) < (m * q + p) * (m * q + p)
+'B5_T5.refute_open_problem_14_2_i' depends on axioms: [propext, Quot.sound]

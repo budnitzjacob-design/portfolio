@@ -1,0 +1,56 @@
+1090e18707e70d4887ee8a323883e4537f867a6d069497088eca114a47012b8e  manuscripts/strong-seymour-21.pdf
+f0058b6a450da8160f7e73730fe60c665b9e3fc95c08e48b9312fac224ecf379  manuscripts/sources/strong-seymour-21-verification.zip
+
+Lean checks both families and the 21-vertex instances including the tournament condition and degree bounds. The lower bound on order cites Theorem 1.5.
+
+StrongSeymour.hall_obstruction_not_strong_seymour {n : Nat} (D : StrongSeymour.OrientedGraph n) (x : Fin n)
+  (S T : List (Fin n)) (hndS : S.Nodup) (hS_sub : ∀ (y : Fin n), y ∈ S → D.inFirstNbr x y)
+  (hT_cov : ∀ (y : Fin n), y ∈ S → ∀ (z : Fin n), D.inSecondNbr x z → D.adj y z = true → z ∈ T)
+  (hcard : T.length < S.length) : ¬D.IsStrongSeymour x
+'StrongSeymour.hall_obstruction_not_strong_seymour' depends on axioms: [propext, Quot.sound]
+StrongSeymour.blowupInd_not_strong_seymour {m N : Nat} (Q : StrongSeymour.OrientedGraph m) (cls : Fin N → Fin m)
+  (w : Fin m → Nat) (hw : ∀ (c : Fin m), StrongSeymour.classCard cls c = w c) (u : Fin N) (S T : List (Fin m))
+  (hndS : S.Nodup) (hndT : T.Nodup) (hS_sub : ∀ (y : Fin m), y ∈ S → Q.adj (cls u) y = true)
+  (hT_cov : ∀ (y : Fin m), y ∈ S → ∀ (z : Fin m), Q.inSecondNbr (cls u) z → Q.adj y z = true → z ∈ T)
+  (hcard : StrongSeymour.weightSum w T < StrongSeymour.weightSum w S) :
+  ¬(StrongSeymour.blowupInd Q cls).IsStrongSeymour u
+'StrongSeymour.blowupInd_not_strong_seymour' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongSeymour.blowupTour_not_strong_seymour {m N : Nat} (Q : StrongSeymour.OrientedGraph m) (cls : Fin N → Fin m)
+  (w : Fin m → Nat) (hw : ∀ (c : Fin m), StrongSeymour.classCard cls c = w c) (u : Fin N) (S T : List (Fin m))
+  (hndS : S.Nodup) (hndT : T.Nodup) (hS_sub : ∀ (y : Fin m), y ∈ S → Q.adj (cls u) y = true)
+  (hT_cov : ∀ (y : Fin m), y ∈ S → ∀ (z : Fin m), Q.inSecondNbr (cls u) z → Q.adj y z = true → z ∈ T)
+  (hcard : StrongSeymour.weightSum w T < StrongSeymour.weightSum w S) :
+  ¬(StrongSeymour.blowupTour Q cls).IsStrongSeymour u
+'StrongSeymour.blowupTour_not_strong_seymour' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongSeymour.D_family_no_strong_seymour (a b c d : Nat) (ha : 2 * b + c < a) (hbd : c < b + d) (hb : 0 < b)
+  (hc : 0 < c) (u : Fin (3 * (a + b + c + d))) : ¬(StrongSeymour.D_family a b c d).IsStrongSeymour u
+'StrongSeymour.D_family_no_strong_seymour' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongSeymour.T_family_no_strong_seymour (a b c d : Nat) (ha : 2 * b + c < a) (hbd : c < b + d) (hb : 0 < b)
+  (hc : 0 < c) (u : Fin (3 * (a + b + c + d))) : ¬(StrongSeymour.T_family a b c d).IsStrongSeymour u
+'StrongSeymour.T_family_no_strong_seymour' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongSeymour.D21_no_strong_seymour (u : Fin 21) : ¬StrongSeymour.D21.IsStrongSeymour u
+'StrongSeymour.D21_no_strong_seymour' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongSeymour.T21_isTournament : StrongSeymour.T21.IsTournament
+'StrongSeymour.T21_isTournament' depends on axioms: [propext, Quot.sound]
+StrongSeymour.T21_no_strong_seymour (u : Fin 21) : ¬StrongSeymour.T21.IsStrongSeymour u
+'StrongSeymour.T21_no_strong_seymour' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongSeymour.D21_outDeg_bounds :
+  (∀ (u : Fin 21), 9 ≤ StrongSeymour.D21.outDeg u) ∧
+    (∃ u, StrongSeymour.D21.outDeg u = 9) ∧
+      (∀ (u : Fin 21), StrongSeymour.D21.outDeg u ≤ 10) ∧ ∃ u, StrongSeymour.D21.outDeg u = 10
+'StrongSeymour.D21_outDeg_bounds' depends on axioms: [propext, Quot.sound]
+StrongSeymour.T21_outDeg_bounds :
+  (∀ (u : Fin 21), 9 ≤ StrongSeymour.T21.outDeg u) ∧
+    (∃ u, StrongSeymour.T21.outDeg u = 9) ∧
+      (∀ (u : Fin 21), StrongSeymour.T21.outDeg u ≤ 12) ∧ ∃ u, StrongSeymour.T21.outDeg u = 12
+'StrongSeymour.T21_outDeg_bounds' depends on axioms: [propext, Quot.sound]
+StrongSeymour.Q12_canonical_minimality (w : Fin 12 → Nat) (hpos : ∀ (x : Fin 12), 1 ≤ w x)
+  (hhall :
+    ∀ (x : Fin 12),
+      StrongSeymour.weightSum w (StrongSeymour.q12HallT x) < StrongSeymour.weightSum w (StrongSeymour.q12HallS x)) :
+  21 ≤ StrongSeymour.finSum w (List.finRange 12) ∧
+    (StrongSeymour.finSum w (List.finRange 12) = 21 → ∀ (x : Fin 12), w x = StrongSeymour.z3Weights 4 1 1 1 x)
+'StrongSeymour.Q12_canonical_minimality' depends on axioms: [propext, Quot.sound]
+StrongSeymour.tournament_le_12_exists_outDeg_le_5 {n : Nat} (T : StrongSeymour.OrientedGraph n) (hT : T.IsTournament)
+  (hpos : 1 ≤ n) (hle : n ≤ 12) : ∃ x, T.outDeg x ≤ 5
+'StrongSeymour.tournament_le_12_exists_outDeg_le_5' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,71 @@
+99ca183725b6f4d337c66682bbff08a8778582715ea5cb921ba98bce71733526  manuscripts/word-density.pdf
+2a73882f3a6664e735ae0a9fa4a486283de7082bad9809d470f20524aad21057  manuscripts/sources/word-density-verification.zip
+
+Lean checks the decision equivalence and the modal K reduction. The space analysis and complexity classification use written arguments.
+
+MultimodalNDense.density_axiom_sound {k : Nat} (spec : MultimodalNDense.DensitySpec k)
+  (M : MultimodalNDense.KripkeModel k) (hDense : MultimodalNDense.IsRhoDense spec M) (a : Fin k)
+  (ha : spec.isDense a = true) (φ : MultimodalNDense.Form k) (w : M.W) :
+  MultimodalNDense.sat M w (MultimodalNDense.Form.boxWord (spec.word a) φ) →
+    MultimodalNDense.sat M w (MultimodalNDense.Form.box a φ)
+'MultimodalNDense.density_axiom_sound' does not depend on any axioms
+MultimodalNDense.state_pigeonhole {k m : Nat} (f : Nat → Fin k × MultimodalNDense.Mask m) :
+  ∃ h δ, δ ≥ 1 ∧ h + δ ≤ k * 2 ^ m ∧ f h = f (h + δ)
+'MultimodalNDense.state_pigeonhole' depends on axioms: [propext, Classical.choice, Quot.sound]
+MultimodalNDense.rhoDenseSat_implies_winSat {k : Nat} (spec : MultimodalNDense.DensitySpec k)
+  (φ : MultimodalNDense.Form k) :
+  MultimodalNDense.RhoDenseSat spec φ →
+    ∃ u, φ ∈ MultimodalNDense.maskToList φ.closure u ∧ MultimodalNDense.WinSat spec φ.closure φ.depth u
+'MultimodalNDense.rhoDenseSat_implies_winSat' depends on axioms: [propext, Classical.choice, Quot.sound]
+MultimodalNDense.winSat_implies_rhoDenseSat {k : Nat} (spec : MultimodalNDense.DensitySpec k)
+  (φ : MultimodalNDense.Form k) :
+  (∃ u, φ ∈ MultimodalNDense.maskToList φ.closure u ∧ MultimodalNDense.WinSat spec φ.closure φ.depth u) →
+    MultimodalNDense.RhoDenseSat spec φ
+'MultimodalNDense.winSat_implies_rhoDenseSat' depends on axioms: [propext, Classical.choice, Quot.sound]
+MultimodalNDense.multimodal_ndense_iff_winSat {k : Nat} (spec : MultimodalNDense.DensitySpec k)
+  (φ : MultimodalNDense.Form k) :
+  MultimodalNDense.RhoDenseSat spec φ ↔
+    ∃ u, φ ∈ MultimodalNDense.maskToList φ.closure u ∧ MultimodalNDense.WinSat spec φ.closure φ.depth u
+'MultimodalNDense.multimodal_ndense_iff_winSat' depends on axioms: [propext, Classical.choice, Quot.sound]
+MultimodalNDense.decideRhoDenseSat_iff {k : Nat} (spec : MultimodalNDense.DensitySpec k) (φ : MultimodalNDense.Form k) :
+  MultimodalNDense.decideRhoDenseSat spec φ = true ↔ MultimodalNDense.RhoDenseSat spec φ
+'MultimodalNDense.decideRhoDenseSat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MultimodalNDense.multimodal_ndense_decidable {k : Nat} (spec : MultimodalNDense.DensitySpec k)
+  (φ : MultimodalNDense.Form k) : Decidable (MultimodalNDense.RhoDenseSat spec φ)
+'MultimodalNDense.multimodal_ndense_decidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+MultimodalNDense.nspaceBound_explicit (d U_len k_size max_tail : Nat) :
+  MultimodalNDense.nspaceBound d U_len k_size max_tail ≤
+    (d + 1) * (5 * U_len + 2 * MultimodalNDense.bitWidth k_size + MultimodalNDense.bitWidth max_tail + 1)
+'MultimodalNDense.nspaceBound_explicit' depends on axioms: [propext, Quot.sound]
+MultimodalNDense.nspaceBound_formula {k : Nat} (φ : MultimodalNDense.Form k) (k_size max_tail : Nat) :
+  MultimodalNDense.nspaceBound φ.depth φ.closure.length k_size max_tail ≤
+    (φ.depth + 1) * (10 * φ.size + 2 * MultimodalNDense.bitWidth k_size + MultimodalNDense.bitWidth max_tail + 1)
+'MultimodalNDense.nspaceBound_formula' depends on axioms: [propext, Quot.sound]
+MultimodalNDense.tau_size_linear {k : Nat} (a : Fin k) (p : Nat) (φ : MultimodalNDense.Form 1) :
+  (MultimodalNDense.tau a p φ).size ≤ 5 * φ.size
+'MultimodalNDense.tau_size_linear' depends on axioms: [propext, Quot.sound]
+MultimodalNDense.tau_depth_eq {k : Nat} (a : Fin k) (p : Nat) (φ : MultimodalNDense.Form 1) :
+  (MultimodalNDense.tau a p φ).depth = φ.depth
+'MultimodalNDense.tau_depth_eq' depends on axioms: [propext]
+MultimodalNDense.tau_sat_iff {k : Nat} (spec : MultimodalNDense.DensitySpec k) (a : Fin k) (p : Nat)
+  (φ : MultimodalNDense.Form 1) (hfree : MultimodalNDense.AtomFree p φ) :
+  MultimodalNDense.KSat φ ↔ MultimodalNDense.RhoDenseSat spec (MultimodalNDense.tau a p φ)
+'MultimodalNDense.tau_sat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MultimodalNDense.indep_ndense_iff_winSat {k : Nat} (ns : Fin k → Nat) (hge : ∀ (a : Fin k), ns a ≥ 2)
+  (φ : MultimodalNDense.Form k) :
+  MultimodalNDense.RhoDenseSat (MultimodalNDense.DensitySpec.indep ns hge) φ ↔
+    ∃ u,
+      φ ∈ MultimodalNDense.maskToList φ.closure u ∧
+        MultimodalNDense.WinSat (MultimodalNDense.DensitySpec.indep ns hge) φ.closure φ.depth u
+'MultimodalNDense.indep_ndense_iff_winSat' depends on axioms: [propext, Classical.choice, Quot.sound]
+MultimodalNDense.cyclicCrossModal_iff_winSat (φ : MultimodalNDense.Form 2) :
+  MultimodalNDense.RhoDenseSat MultimodalNDense.cyclicCrossModalSpec φ ↔
+    ∃ u,
+      φ ∈ MultimodalNDense.maskToList φ.closure u ∧
+        MultimodalNDense.WinSat MultimodalNDense.cyclicCrossModalSpec φ.closure φ.depth u
+'MultimodalNDense.cyclicCrossModal_iff_winSat' depends on axioms: [propext, Classical.choice, Quot.sound]
+MultimodalNDense.lengthOne_inclusion_collapse {k : Nat} (M : MultimodalNDense.KripkeModel k) (a b : Fin k)
+  (w : List (Fin k)) (hInc : ∀ (x y : M.W), M.R a x y → M.R b x y)
+  (hDenseB : ∀ (x y : M.W), M.R b x y → MultimodalNDense.RelPath M.R w x y) (x y : M.W) :
+  M.R a x y → MultimodalNDense.RelPath M.R w x y
+'MultimodalNDense.lengthOne_inclusion_collapse' does not depend on any axioms

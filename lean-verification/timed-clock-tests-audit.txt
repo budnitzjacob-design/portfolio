@@ -1,0 +1,98 @@
+17af6430d4394f1f6c162f486517d6c3506270a6ec0d7e419ff5d8809c21817f  manuscripts/timed-clock-tests.pdf
+93ec3971123d62f60cab44df56caf159bd9782a552b2c766a510fe89c9cba33f  manuscripts/sources/timed-clock-tests-verification.zip
+
+Lean checks the forbidden-pair formula and automaton separation, both alternating and deterministic witnesses for the second test and its one-clock lower bound in the supplied time-domain interface. The real-time specialization is written.
+
+TlinTba.Term.dual_sound {Act T : Type} [TlinTba.TimeDom T] [DecidableEq Act] (allActs : List Act)
+  (hAll : ∀ (a : Act), a ∈ allActs) (φ : TlinTba.Term Act) (ρ : Nat → TlinTba.TimedWord Act T → Prop) (v : Nat → T)
+  (π : TlinTba.TimedWord Act T) : (TlinTba.Term.dual allActs φ).eval (fun X w => ¬ρ X w) v π ↔ ¬φ.eval ρ v π
+'TlinTba.Term.dual_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TlinTba.Term.dual_isTlin {Act : Type} [DecidableEq Act] (allActs : List Act) (φ : TlinTba.Term Act) (h : φ.isTlin) :
+  (TlinTba.Term.dual allActs φ).isTlin
+'TlinTba.Term.dual_isTlin' depends on axioms: [propext]
+TlinTba.eval_phi_notAD {Act T : Type} [TlinTba.TimeDom T] (allActs : List Act) (hAll : ∀ (a : Act), a ∈ allActs)
+  (ρ : Nat → TlinTba.TimedWord Act T → Prop) (v : Nat → T) (π : TlinTba.TimedWord Act T) :
+  (TlinTba.phi_notAD allActs).eval ρ v π ↔ TlinTba.L_notAD π
+'TlinTba.eval_phi_notAD' depends on axioms: [propext, Classical.choice, Quot.sound]
+TlinTba.isTlin_phi_notAD {Act : Type} (allActs : List Act) : (TlinTba.phi_notAD allActs).isTlin
+'TlinTba.isTlin_phi_notAD' depends on axioms: [propext, Classical.choice, Quot.sound]
+TlinTba.tba_cannot_recognize_notAD {Act T : Type} [TlinTba.TimeDom T] (a0 : Act) (k : Nat) (A : TlinTba.TBA Act k) :
+  ∃ π, π.strictMono ∧ π.divergent ∧ (A.Lang π ↔ ¬TlinTba.L_notAD π)
+'TlinTba.tba_cannot_recognize_notAD' depends on axioms: [propext, Classical.choice, Quot.sound]
+TlinTba.dtpa_cannot_recognize_AD {Act T : Type} [TlinTba.TimeDom T] (a0 : Act) (k : Nat) (D : TlinTba.TBA.DTA Act T k)
+  (hTotal : ∀ (π : TlinTba.TimedWord Act T), Nonempty (D.base.ValidRun π)) :
+  ∃ π, π.strictMono ∧ π.divergent ∧ (D.Lang π ↔ ¬TlinTba.L_AD π)
+'TlinTba.dtpa_cannot_recognize_AD' depends on axioms: [propext, Classical.choice, Quot.sound]
+TlinTba.A_AD_recognizes_L_AD {Act T : Type} [TlinTba.TimeDom T] (π : TlinTba.TimedWord Act T) :
+  (TlinTba.A_AD Act).Lang π ↔ TlinTba.L_AD π
+'TlinTba.A_AD_recognizes_L_AD' depends on axioms: [propext, Classical.choice, Quot.sound]
+TlinTba.ATBA1.B_notAD_recognizes_L_notAD {Act T : Type} [TlinTba.TimeDom T] (π : TlinTba.TimedWord Act T) :
+  (TlinTba.ATBA1.B_notAD Act).Lang π ↔ TlinTba.L_notAD π
+'TlinTba.ATBA1.B_notAD_recognizes_L_notAD' depends on axioms: [propext, Classical.choice, Quot.sound]
+TlinTba.ATBA1.compileATBA1_sound_and_isTlin {Act T : Type} [TlinTba.TimeDom T] {m_a : Nat} (allActs : Fin m_a → Act)
+  (hm : 0 < m_a) (hsurj : ∀ (a : Act), ∃ ai, allActs ai = a) (A : TlinTba.ATBA1 Act) :
+  have φ := TlinTba.ATBA1.compileATBA1 allActs hm A;
+  φ.isTlin ∧
+    ∀ (ρ : Nat → TlinTba.TimedWord Act T → Prop) (v : Nat → T) (π : TlinTba.TimedWord Act T), φ.eval ρ v π ↔ A.Lang π
+'TlinTba.ATBA1.compileATBA1_sound_and_isTlin' depends on axioms: [propext, Classical.choice, Quot.sound]
+TlinTba.atba1_conj_in_tlin {Act T : Type} [TlinTba.TimeDom T] {m_a : Nat} (allActs : Fin m_a → Act) (hm : 0 < m_a)
+  (hsurj : ∀ (a : Act), ∃ ai, allActs ai = a) (A1 A2 : TlinTba.ATBA1 Act) :
+  ∃ φ,
+    φ.isTlin ∧
+      ∀ (ρ : Nat → TlinTba.TimedWord Act T → Prop) (v : Nat → T) (π : TlinTba.TimedWord Act T),
+        φ.eval ρ v π ↔ A1.Lang π ∧ A2.Lang π
+'TlinTba.atba1_conj_in_tlin' depends on axioms: [propext, Classical.choice, Quot.sound]
+TlinTba.atba1_compl_in_tlin {Act T : Type} [TlinTba.TimeDom T] [DecidableEq Act] {m_a : Nat} (allActs : Fin m_a → Act)
+  (hm : 0 < m_a) (hsurj : ∀ (a : Act), ∃ ai, allActs ai = a) (A : TlinTba.ATBA1 Act) :
+  ∃ φ,
+    φ.isTlin ∧
+      ∀ (ρ : Nat → TlinTba.TimedWord Act T → Prop) (v : Nat → T) (π : TlinTba.TimedWord Act T), φ.eval ρ v π ↔ ¬A.Lang π
+'TlinTba.atba1_compl_in_tlin' depends on axioms: [propext, Classical.choice, Quot.sound]
+TlinTba.A_leap2_isDeterministic {T : Type} [TlinTba.TimeDom T] : TlinTba.A_leap2.isDeterministic
+'TlinTba.A_leap2_isDeterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+TlinTba.A_leap2_recognizes_leap2 {T : Type} [TlinTba.TimeDom T] (π : TlinTba.TimedWord Bool T) :
+  TlinTba.A_leap2.Lang π ↔ TlinTba.L_leap2 π
+'TlinTba.A_leap2_recognizes_leap2' depends on axioms: [propext, Classical.choice, Quot.sound]
+TlinTba.B_leap2_recognizes_leap2 {T : Type} [TlinTba.TimeDom T] (π : TlinTba.TimedWord Bool T) :
+  TlinTba.B_leap2.Lang π ↔ TlinTba.L_leap2 π
+'TlinTba.B_leap2_recognizes_leap2' depends on axioms: [propext, Classical.choice, Quot.sound]
+TlinTba.tba1_cannot_recognize_leap2 {T : Type} [TlinTba.TimeDom T] (A : TlinTba.TBA Bool 1) :
+  ¬∀ (π : TlinTba.TimedWord Bool T), A.Lang π ↔ TlinTba.L_leap2 π
+'TlinTba.tba1_cannot_recognize_leap2' depends on axioms: [propext, Classical.choice, Quot.sound]
+TlinTba.NRBlock.nratpa_to_tlin {Act T : Type} [TlinTba.TimeDom T] (B : TlinTba.NRBlock Act) (hB : B.isValid) :
+  B.toTerm.isTlin ∧
+    ∀ (ρ : Nat → TlinTba.TimedWord Act T → Prop) (v : Nat → T) (π : TlinTba.TimedWord Act T),
+      B.toTerm.eval ρ v π ↔ B.eval ρ v π
+'TlinTba.NRBlock.nratpa_to_tlin' depends on axioms: [propext, Classical.choice, Quot.sound]
+TlinTba.tlin_to_nratpa {Act T : Type} [TlinTba.TimeDom T] (φ : TlinTba.Term Act) (hφ : φ.isTlin) :
+  φ.toNRBlock.isValid ∧
+    ∀ (ρ : Nat → TlinTba.TimedWord Act T → Prop) (v : Nat → T) (π : TlinTba.TimedWord Act T),
+      φ.toNRBlock.eval ρ v π ↔ φ.eval ρ v π
+'TlinTba.tlin_to_nratpa' depends on axioms: [propext, Classical.choice, Quot.sound]
+TlinTba.tlin_iff_nratpa {Act T : Type} [TlinTba.TimeDom T] (L : TlinTba.TimedWord Act T → Prop) :
+  (∃ φ,
+      φ.isTlin ∧ ∀ (π : TlinTba.TimedWord Act T), φ.eval (fun x x_1 => False) (fun x => TlinTba.TimeDom.zero) π ↔ L π) ↔
+    ∃ B, B.isValid ∧ ∀ (π : TlinTba.TimedWord Act T), B.Lang π ↔ L π
+'TlinTba.tlin_iff_nratpa' depends on axioms: [propext, Classical.choice, Quot.sound]
+TlinTba.Term.eval_congr_time {Act T : Type} [TlinTba.TimeDom T] (φ : TlinTba.Term Act)
+  (ρ : Nat → TlinTba.TimedWord Act T → Prop) (v1 v2 : Nat → T) (π : TlinTba.TimedWord Act T) :
+  (∀ (z : Nat), z ∈ φ.fvTime → v1 z = v2 z) → (φ.eval ρ v1 π ↔ φ.eval ρ v2 π)
+'TlinTba.Term.eval_congr_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+TlinTba.guard_stabilizes_past_maxConst {T : Type} [TlinTba.TimeDom T] (g : TlinTba.Guard) (z_now : Nat) (v : Nat → T)
+  (t1 t2 : T) (ht1 : TlinTba.TimeDom.lt (TlinTba.TimeDom.ofNat g.maxConst) t1)
+  (ht2 : TlinTba.TimeDom.lt (TlinTba.TimeDom.ofNat g.maxConst) t2)
+  (hdiff1 :
+    ∀ (y : Nat),
+      y ∈ g.fvTime →
+        y ≠ z_now →
+          TlinTba.TimeDom.lt (TlinTba.TimeDom.ofNat g.maxConst) (TlinTba.TimeDom.sub t1 (v y)) ∧
+            TlinTba.TimeDom.lt (TlinTba.TimeDom.sub (v y) t1) TlinTba.TimeDom.zero)
+  (hdiff2 :
+    ∀ (y : Nat),
+      y ∈ g.fvTime →
+        y ≠ z_now →
+          TlinTba.TimeDom.lt (TlinTba.TimeDom.ofNat g.maxConst) (TlinTba.TimeDom.sub t2 (v y)) ∧
+            TlinTba.TimeDom.lt (TlinTba.TimeDom.sub (v y) t2) TlinTba.TimeDom.zero) :
+  TlinTba.Guard.eval (fun z => if z = z_now then t1 else v z) g ↔
+    TlinTba.Guard.eval (fun z => if z = z_now then t2 else v z) g
+'TlinTba.guard_stabilizes_past_maxConst' depends on axioms: [propext, Quot.sound]

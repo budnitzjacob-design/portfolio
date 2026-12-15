@@ -1,0 +1,29 @@
+d0cf3301f0cc64f43e810ee879b2800a9b632248e3b8e1d8dd6f9b24b62b6e17  manuscripts/spider-crossings.pdf
+7b8b69f791c7bea927bac3aeefd9ad02cd9505326b1867a8c92e2a64c4acc1f0  manuscripts/sources/spider-crossings-verification.zip
+
+Lean checks the three coefficients and failure of both orders for the prefix counts. The correspondence with connected forcing is proved in the paper.
+
+B5_T4.direct_eq_m2 :
+  ((List.range 11).all fun r => zcSpider 5 2 2 r == zcSpiderDirect 5 2 2 r) = true ∧
+    ((List.range 11).all fun r => zcSpider 4 4 1 r == zcSpiderDirect 4 4 1 r) = true
+'B5_T4.direct_eq_m2' does not depend on any axioms
+B5_T4.direct_eq_m3 :
+  ((List.range 13).all fun r => zcSpider 7 2 2 r == zcSpiderDirect 7 2 2 r) = true ∧
+    ((List.range 13).all fun r => zcSpider 5 5 1 r == zcSpiderDirect 5 5 1 r) = true
+'B5_T4.direct_eq_m3' does not depend on any axioms
+B5_T4.coeff_at_4 (m : Nat) (hm : m ≥ 2) : zcSpider (2 * m + 1) 2 2 4 = 7 ∧ zcSpider (m + 2) (m + 2) 1 4 = 5
+'B5_T4.coeff_at_4' depends on axioms: [propext, Quot.sound]
+B5_T4.coeff_at_mid (m : Nat) (hm : m ≥ 2) :
+  zcSpider (2 * m + 1) 2 2 (m + 4) = 8 ∧ zcSpider (m + 2) (m + 2) 1 (m + 4) = 2 * m + 5
+'B5_T4.coeff_at_mid' depends on axioms: [propext, Quot.sound]
+B5_T4.coeff_at_hi (m : Nat) (hm : m ≥ 2) :
+  zcSpider (2 * m + 1) 2 2 (2 * m + 4) = 6 ∧ zcSpider (m + 2) (m + 2) 1 (2 * m + 4) = 5
+'B5_T4.coeff_at_hi' depends on axioms: [propext, Quot.sound]
+B5_T4.refute_problem_6_3_all_m (m : Nat) (hm : m ≥ 2) :
+  (¬∃ l,
+        (∀ (i : Nat), 1 ≤ i → i ≤ l → zcSpider (2 * m + 1) 2 2 i ≤ zcSpider (m + 2) (m + 2) 1 i) ∧
+          ∀ (i : Nat), l + 1 ≤ i → i ≤ 2 * m + 6 → zcSpider (2 * m + 1) 2 2 i ≥ zcSpider (m + 2) (m + 2) 1 i) ∧
+    ¬∃ l,
+        (∀ (i : Nat), 1 ≤ i → i ≤ l → zcSpider (m + 2) (m + 2) 1 i ≤ zcSpider (2 * m + 1) 2 2 i) ∧
+          ∀ (i : Nat), l + 1 ≤ i → i ≤ 2 * m + 6 → zcSpider (m + 2) (m + 2) 1 i ≥ zcSpider (2 * m + 1) 2 2 i
+'B5_T4.refute_problem_6_3_all_m' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,81 @@
+16b8f502c930160a96de60677168092210ca21235c0f142a4313a2929e550463  manuscripts/peak-inventory.pdf
+557164f8f7a00262167272a27f070404f9336aedc58f473fb44ce9ce79a8313e  manuscripts/sources/peak-inventory-verification.zip
+
+Lean checks cyclic arithmetic, Chinese remaindering and a target-level correspondence given a valid encoding. The construction, counting correction, complexity results and real-time extension use written proofs.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+StaggeringPeakEval.lean:554:5: warning: Variable name `hb0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'StaggeringPeakEval.gadgetScaled_gap_drop' depends on axioms: [propext, Quot.sound]
+'StaggeringPeakEval.gadgetScaled_gap_restore' depends on axioms: [propext, Quot.sound]
+'StaggeringPeakEval.boolVar_gadget_valid' depends on axioms: [propext, Quot.sound]
+'StaggeringPeakEval.cyclic_gadget_valid' depends on axioms: [propext, Quot.sound]
+'StaggeringPeakEval.crt_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaggeringPeakEval.crt_list_unique' depends on axioms: [propext, Quot.sound]
+'StaggeringPeakEval.sat_iff_peak_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaggeringPeakEval.unsat_implies_gap_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaggeringPeakEval.parsimonious_peak_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaggeringPeakEval.continuous_item_le_discrete' depends on axioms: [propext, Quot.sound]
+StaggeringPeakEval.gadgetScaled_gap_drop (T : Nat) (hT : 0 < T) (items : List (Nat × Nat)) (a δ : Nat)
+  (hbound : ∀ (p : Nat × Nat), p ∈ items → p.snd < T) (hsum : StaggeringPeakEval.gadgetWeightSum items = T)
+  (hclear : ∀ (k : Nat), k < δ → ∀ (p : Nat × Nat), p ∈ items → (a + k + 1) % T ≠ p.snd) :
+  StaggeringPeakEval.gadgetScaled T items (a + δ) + δ * T = StaggeringPeakEval.gadgetScaled T items a
+StaggeringPeakEval.gadgetScaled_gap_restore (T : Nat) (hT : 0 < T) (items : List (Nat × Nat)) (a H0 tau0 : Nat)
+  (hH0 : 0 < H0) (hbound : ∀ (p : Nat × Nat), p ∈ items → p.snd < T)
+  (hsum : StaggeringPeakEval.gadgetWeightSum items = T) (hmem : (H0, tau0) ∈ items)
+  (huniq : (List.map Prod.snd items).Nodup)
+  (hclear : ∀ (k : Nat), k < H0 - 1 → ∀ (p : Nat × Nat), p ∈ items → (a + k + 1) % T ≠ p.snd)
+  (hhit : (a + H0) % T = tau0) :
+  StaggeringPeakEval.gadgetScaled T items (a + H0) = StaggeringPeakEval.gadgetScaled T items a
+StaggeringPeakEval.boolVar_gadget_valid (p : Nat) (hp : 2 ≤ p) :
+  ∃ g, g.items = StaggeringPeakEval.boolVarItems p ∧ List.map Prod.snd g.items = [0, 1] ∧ g.peakScaled = p * (p - 1) + 1
+StaggeringPeakEval.cyclic_gadget_valid (T : Nat) (hT : 0 < T) (items : List (Nat × Nat)) (hnonempty : items ≠ [])
+  (hbound : ∀ (p : Nat × Nat), p ∈ items → p.snd < T) (hsum : StaggeringPeakEval.gadgetWeightSum items = T)
+  (hreach :
+    ∀ (t : Nat),
+      ∃ p,
+        p ∈ items ∧
+          ∃ δ,
+            δ < T ∧
+              (p.snd + δ) % T = t % T ∧
+                (δ = 0 → t % T ∈ List.map Prod.snd items) ∧
+                  (0 < δ → ∀ (k : Nat), k < δ → ∀ (r : Nat × Nat), r ∈ items → (p.snd + k + 1) % T ≠ r.snd))
+  (hconn :
+    ∀ (p : Nat × Nat),
+      p ∈ items →
+        ∀ (q : Nat × Nat),
+          q ∈ items → StaggeringPeakEval.gadgetScaled T items p.snd = StaggeringPeakEval.gadgetScaled T items q.snd) :
+  ∃ g, g.items = items ∧ g.peakScaled = StaggeringPeakEval.gadgetScaled T items (items.head hnonempty).snd
+StaggeringPeakEval.crt_list (ps rs : List Nat) (hlen : ps.length = rs.length) (hpos : ∀ (p : Nat), p ∈ ps → 0 < p)
+  (hcop : List.Pairwise (fun a b => a.gcd b = 1) ps) :
+  ∃ t, t < StaggeringPeakEval.listProd ps ∧ ∀ (i : Nat) (hi : i < ps.length), t % ps[i] = rs[i] % ps[i]
+StaggeringPeakEval.crt_list_unique (ps : List Nat) (t1 t2 : Nat) (hcop : List.Pairwise (fun a b => a.gcd b = 1) ps)
+  (ht1 : t1 < StaggeringPeakEval.listProd ps) (ht2 : t2 < StaggeringPeakEval.listProd ps)
+  (hmod : ∀ (i : Nat) (hi : i < ps.length), t1 % ps[i] = t2 % ps[i]) : t1 = t2
+StaggeringPeakEval.sat_iff_peak_attained {v : Nat} {Φ : StaggeringPeakEval.Formula3 v}
+  (enc : StaggeringPeakEval.SatPeakEncoding Φ) :
+  Φ.Satisfiable ↔ ∃ t, t < StaggeringPeakEval.listProd enc.ps ∧ (enc.inst.eval t).eqv enc.inst.peakTarget
+StaggeringPeakEval.unsat_implies_gap_one {v : Nat} {Φ : StaggeringPeakEval.Formula3 v}
+  (enc : StaggeringPeakEval.SatPeakEncoding Φ) (hunsat : ¬Φ.Satisfiable) (t : Nat) :
+  (enc.inst.eval t).le (enc.inst.peakTarget.sub StaggeringPeakEval.Q.one)
+StaggeringPeakEval.parsimonious_peak_bijection {v : Nat} {Φ : StaggeringPeakEval.Formula3 v}
+  (enc : StaggeringPeakEval.SatPeakEncoding Φ) :
+  (∀ (α : Fin v → Bool),
+      Φ.satisfies α →
+        ∃ t,
+          (t < StaggeringPeakEval.listProd enc.ps ∧
+              (enc.inst.eval t).eqv enc.inst.peakTarget ∧ (fun j => decide (t % enc.ps[↑j] = 1)) = α) ∧
+            ∀ (t' : Nat),
+              t' < StaggeringPeakEval.listProd enc.ps ∧
+                  (enc.inst.eval t').eqv enc.inst.peakTarget ∧ (fun j => decide (t' % enc.ps[↑j] = 1)) = α →
+                t' = t) ∧
+    ∀ (t : Nat),
+      t < StaggeringPeakEval.listProd enc.ps →
+        (enc.inst.eval t).eqv enc.inst.peakTarget → Φ.satisfies fun j => decide (t % enc.ps[↑j] = 1)
+StaggeringPeakEval.continuous_item_le_discrete (T : Nat) (hT : 0 < T) (H tau n : Nat) (θ : StaggeringPeakEval.Q)
+  (hθ0 : 0 ≤ θ.num) : (StaggeringPeakEval.itemInvCont T hT H tau n θ).le (StaggeringPeakEval.itemInv T hT H tau n)
+16 truth tables, 105 epochs each, including the unsatisfiable case, passed

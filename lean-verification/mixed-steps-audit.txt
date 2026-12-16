@@ -1,0 +1,44 @@
+06334b63d667eec9b98aeb10be189d37741a4ee31f25de9e73071944677ef645  manuscripts/mixed-steps.pdf
+5d9fa2528940c0b560296d1f387e0289c19dcff7ee8f12376dcae9aa078329e8  manuscripts/sources/mixed-steps-verification.zip
+
+Lean checks the tournament embedding, a weaker exponential lower bound and the consecutive-zero upper bound. The arbitrary-word upper bound for oriented graphs is proved in prose. The stronger lower estimate uses Bonato and colleagues’ Theorem 41.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'ILMTChromatic.step1_lift_coloring' depends on axioms: [propext, Quot.sound]
+'ILMTChromatic.step_restrict_coloring' depends on axioms: [propext, Quot.sound]
+'ILMTChromatic.step0_double_coloring' depends on axioms: [propext, Quot.sound]
+'ILMTChromatic.f2_ortho_bound' depends on axioms: [propext, Quot.sound]
+'ILMTChromatic.f2_const_dot_bound' depends on axioms: [propext, Quot.sound]
+'ILMTChromatic.ilmtSeq_embeds_Q' depends on axioms: [propext, Quot.sound]
+'ILMTChromatic.Q_split_cross_bound' depends on axioms: [propext, Quot.sound]
+'ILMTChromatic.Qz_transitive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ILMTChromatic.Qz_chromatic_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ILMTChromatic.ilmt_chromatic_exponential_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ILMTChromatic.ilmt_0step_upper_bound' depends on axioms: [propext, Quot.sound]
+ILMTChromatic.step1_lift_coloring {V : Type} [DecidableEq V] {T : Tournament V} {c : Nat} (col : AcyclicColoring T c) :
+  AcyclicColoring (ilmtStep T true) c
+ILMTChromatic.step_restrict_coloring {V : Type} [DecidableEq V] {T : Tournament V} {b : Bool} {c : Nat}
+  (col : AcyclicColoring (ilmtStep T b) c) : AcyclicColoring T c
+ILMTChromatic.step0_double_coloring {V : Type} [DecidableEq V] {T : Tournament V} {c : Nat}
+  (col : AcyclicColoring T c) : AcyclicColoring (ilmtStep T false) (2 * c)
+ILMTChromatic.f2_ortho_bound {m : Nat} (S T : List (Vec2 m)) (hS : S.Nodup) (hT : T.Nodup)
+  (hortho : ∀ (a : Vec2 m), a ∈ S → ∀ (b : Vec2 m), b ∈ T → vecDot a b = false) : S.length * T.length ≤ 2 ^ m
+ILMTChromatic.f2_const_dot_bound {m : Nat} (c : Bool) (S T : List (Vec2 m)) (hS : S.Nodup) (hT : T.Nodup)
+  (hconst : ∀ (a : Vec2 m), a ∈ S → ∀ (b : Vec2 m), b ∈ T → vecDot a b = c) : S.length * T.length ≤ 2 ^ m
+ILMTChromatic.ilmtSeq_embeds_Q {V : Type} [DecidableEq V] (T : Tournament V) (v₀ : V) (s : List Bool) :
+  ∃ f,
+    (∀ (x y : Vec2 (List.count false s)), f x = f y → x = y) ∧
+      ∀ (x y : Vec2 (List.count false s)), (ilmtSeq T s).arc (f x) (f y) = (Q_tour (List.count false s)).arc x y
+ILMTChromatic.Q_split_cross_bound {m : Nat} (A : List (Vec2 (m + 1))) (hA : IsTransitiveOrder (Q_tour (m + 1)) A) :
+  ((List.filter (fun v => !firstBit v) A).length - 1) * (List.filter (fun v => firstBit v) A).length ≤ 2 ^ (m + 2) ∧
+    ((List.filter (fun v => firstBit v) A).length - 1) * (List.filter (fun v => !firstBit v) A).length ≤ 2 ^ (m + 2)
+ILMTChromatic.Qz_transitive_bound (z : Nat) (A : List (Vec2 z)) (hA : IsTransitiveOrder (Q_tour z) A) :
+  A.length ≤ boundQ z
+ILMTChromatic.Qz_chromatic_lower_bound (z c : Nat) (col : AcyclicColoring (Q_tour z) c) : 2 ^ z ≤ c * boundQ z
+ILMTChromatic.ilmt_chromatic_exponential_lower_bound {V : Type} [DecidableEq V] (T : Tournament V) (v₀ : V)
+  (s : List Bool) (c : Nat) (col : AcyclicColoring (ilmtSeq T s) c) :
+  have z := List.count false s;
+  2 ^ z ≤ c * boundQ z ∧ (z % 2 = 0 → 2 ^ (z / 2) ≤ 5 * c) ∧ (z % 2 = 1 → 2 ^ (z / 2 + 1) ≤ 7 * c)
+ILMTChromatic.ilmt_0step_upper_bound {V : Type} [DecidableEq V] {T : Tournament V} {c : Nat} (col : AcyclicColoring T c)
+  (k : Nat) : AcyclicColoring (iterStep0 T (2 * k)) (c * (2 ^ (k + 1) - 1))
+Acyclic base and word checks 504

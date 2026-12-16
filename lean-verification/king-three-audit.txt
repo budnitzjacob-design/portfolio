@@ -1,0 +1,20 @@
+fb1641fc34f3266bb883be023e9dd991377067c30f041eb334d01626381318bb  manuscripts/king-three.pdf
+d9b620c7049fe73d677612c938871ad20aea5d080d72585b25ce4e35c9de319d  manuscripts/sources/king-three-verification.zip
+
+Lean constructs finite words, proves exact alternation and rules out fewer than three copies for boards with both dimensions at least three.
+
+KingRep.keyV_represents_kingZ (r1 r2 : Int) (c1 c2 : Nat) (hne : r1 ≠ r2 ∨ c1 ≠ c2) :
+  KingRep.KeyAlt3 (KingRep.keyV r1 c1) (KingRep.keyV r2 c2) ↔ KingRep.KingAdjZ r1 c1 r2 c2
+'KingRep.keyV_represents_kingZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+KingRep.king_three_representable (m n : Nat) : ∃ w, KingRep.IsKRep 3 w
+'KingRep.king_three_representable' depends on axioms: [propext, Classical.choice, Quot.sound]
+KingRep.king_not_zero_rep {m n : Nat} (hm : 3 ≤ m) (hn : 3 ≤ n) : ¬∃ w, KingRep.IsKRep 0 w
+'KingRep.king_not_zero_rep' depends on axioms: [propext, Quot.sound]
+KingRep.king_not_one_rep {m n : Nat} (hm : 3 ≤ m) (hn : 3 ≤ n) : ¬∃ w, KingRep.IsKRep 1 w
+'KingRep.king_not_one_rep' depends on axioms: [propext, Quot.sound]
+KingRep.king_not_two_rep {m n : Nat} (hm : 3 ≤ m) (hn : 3 ≤ n) : ¬∃ w, KingRep.IsKRep 2 w
+'KingRep.king_not_two_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+KingRep.king_rep_number_eq_three (m n : Nat) (hm : 3 ≤ m) (hn : 3 ≤ n) : KingRep.IsRepNumber 3
+'KingRep.king_rep_number_eq_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+KingRep.king_rep_number_le_three (m n : Nat) : ∃ w, KingRep.IsKRep 3 w
+'KingRep.king_rep_number_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]

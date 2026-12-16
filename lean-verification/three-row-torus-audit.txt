@@ -1,0 +1,23 @@
+90c529b78e06c7cc473cc98708b38be3aae59f7a392620328c4dfe6163ff97a6  manuscripts/three-row-torus.pdf
+8fb2653bed13820e0c19d985949f03ab8e6416f6708d4c27a87034ae2eb60960  manuscripts/sources/three-row-torus-verification.zip
+
+Lean checks the position construction, conversion to a uniform word, lower bound, coordinate swap and infinite family of counterexamples.
+
+ToroidalGridRep.tgr3n_three_rep (n : Nat) (hn : n ≥ 3) : ToroidalGridRep.IsKRep (ToroidalGridRep.TGrAdj 3 n) 3
+'ToroidalGridRep.tgr3n_three_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+ToroidalGridRep.tgr3n_not_one_rep (n : Nat) (hn : n ≥ 3) : ¬ToroidalGridRep.IsKRep (ToroidalGridRep.TGrAdj 3 n) 1
+'ToroidalGridRep.tgr3n_not_one_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+ToroidalGridRep.tgr3n_not_two_rep (n : Nat) (hn : n ≥ 3) : ¬ToroidalGridRep.IsKRep (ToroidalGridRep.TGrAdj 3 n) 2
+'ToroidalGridRep.tgr3n_not_two_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+ToroidalGridRep.tgr3n_exact_rep_number (n : Nat) (hn : n ≥ 3) :
+  ToroidalGridRep.HasRepNumber (ToroidalGridRep.TGrAdj 3 n) 3
+'ToroidalGridRep.tgr3n_exact_rep_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+ToroidalGridRep.tgrn3_exact_rep_number (n : Nat) (hn : n ≥ 3) :
+  ToroidalGridRep.HasRepNumber (ToroidalGridRep.TGrAdj n 3) 3
+'ToroidalGridRep.tgrn3_exact_rep_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+ToroidalGridRep.infinite_counterexamples_conj1 (n : Nat) (hn : n ≥ 5) :
+  3 ≥ 3 ∧ n ≥ 3 ∧ 3 + n ≥ 8 ∧ ToroidalGridRep.HasRepNumber (ToroidalGridRep.TGrAdj 3 n) 3
+'ToroidalGridRep.infinite_counterexamples_conj1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ToroidalGridRep.refute_alshammari_kitaev_pyatkin_conj1 :
+  ¬∀ (m n : Nat), m ≥ 3 → n ≥ 3 → m + n ≥ 8 → ¬ToroidalGridRep.IsKRep (ToroidalGridRep.TGrAdj m n) 3
+'ToroidalGridRep.refute_alshammari_kitaev_pyatkin_conj1' depends on axioms: [propext, Classical.choice, Quot.sound]

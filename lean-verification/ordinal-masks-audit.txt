@@ -1,0 +1,59 @@
+825f74de8d9b3d57479efc5cbd1863055198783c402014fbe425b24ec2e47758  manuscripts/ordinal-masks.pdf
+f570053eee7cf90b15d94ce82a189076d4e9abd70a8dbef455f8f825eb5dc2de  manuscripts/sources/ordinal-masks-verification.zip
+
+Lean checks the rank conditions, decrease of the potential on opinion changes, the move bound and the three-agent synchronous cycle. The continuum argument is in the manuscript.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+OrdinalHK.lean:225:17: warning: This simp argument is unused:
+  hfx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hix]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'OrdinalHK.maskSelector_valid' depends on axioms: [propext, Quot.sound]
+'OrdinalHK.maskSelector_two_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinalHK.maskSelector_strictly_two_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinalHK.singleJump_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinalHK.singleJump_strictly_two_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinalHK.evenJump_valid' depends on axioms: [propext, Quot.sound]
+'OrdinalHK.evenJump_strictly_two_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinalHK.evenJump_infinitely_many_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinalHK.maskSelector_injective' depends on axioms: [propext, Quot.sound]
+'OrdinalHK.rightward_forces_singleton' depends on axioms: [propext, Quot.sound]
+'OrdinalHK.potential_strict_decrease' depends on axioms: [propext, Quot.sound]
+'OrdinalHK.no_async_cycle' depends on axioms: [propext, Quot.sound]
+'OrdinalHK.async_convergence_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinalHK.sync_two_cycle_separation' depends on axioms: [propext, Quot.sound]
+OrdinalHK.maskSelector_valid (δ : Nat → Bool) (h1 : δ 1 = false) :
+  OrdinalHK.ValidRankSelector (OrdinalHK.maskSelector δ)
+OrdinalHK.maskSelector_two_lipschitz (δ : Nat → Bool) : OrdinalHK.Lipschitz 2 (OrdinalHK.maskSelector δ)
+OrdinalHK.maskSelector_strictly_two_lipschitz (δ : Nat → Bool) (hjump : ∃ m, 1 ≤ m ∧ δ m = true ∧ δ (m + 1) = false) :
+  OrdinalHK.StrictlyLipschitz 2 (OrdinalHK.maskSelector δ)
+OrdinalHK.singleJump_valid (k : Nat) (hk : 2 ≤ k) :
+  OrdinalHK.ValidRankSelector (OrdinalHK.maskSelector (OrdinalHK.singleJumpMask k))
+OrdinalHK.singleJump_strictly_two_lipschitz (k : Nat) (hk : 2 ≤ k) :
+  OrdinalHK.StrictlyLipschitz 2 (OrdinalHK.maskSelector (OrdinalHK.singleJumpMask k))
+OrdinalHK.evenJump_valid : OrdinalHK.ValidRankSelector (OrdinalHK.maskSelector OrdinalHK.evenJumpMask)
+OrdinalHK.evenJump_strictly_two_lipschitz :
+  OrdinalHK.StrictlyLipschitz 2 (OrdinalHK.maskSelector OrdinalHK.evenJumpMask)
+OrdinalHK.evenJump_infinitely_many_jumps (N : Nat) :
+  ∃ m,
+    N ≤ m ∧ OrdinalHK.maskSelector OrdinalHK.evenJumpMask (m + 1) = OrdinalHK.maskSelector OrdinalHK.evenJumpMask m + 2
+OrdinalHK.maskSelector_injective (δ₁ δ₂ : Nat → Bool)
+  (h : ∀ (m : Nat), 1 ≤ m → OrdinalHK.maskSelector δ₁ m = OrdinalHK.maskSelector δ₂ m) (m : Nat) : 1 ≤ m → δ₁ m = δ₂ m
+OrdinalHK.rightward_forces_singleton {L : Nat} (G : OrdinalHK.OpinionGraph L) (δ : Nat → Bool)
+  (cfg : OrdinalHK.Config L) (v w : Fin L) (hv : 0 < cfg v) (hlt : ↑v < ↑w)
+  (htgt : OrdinalHK.IsAggTarget G (OrdinalHK.maskSelector δ) cfg v w) : cfg v = 1
+OrdinalHK.potential_strict_decrease {L : Nat} (G : OrdinalHK.OpinionGraph L) (δ : Nat → Bool)
+  {cfg cfg' : OrdinalHK.Config L} (hstep : OrdinalHK.AsyncStep G (OrdinalHK.maskSelector δ) cfg cfg') :
+  OrdinalHK.potential cfg' + 1 ≤ OrdinalHK.potential cfg
+OrdinalHK.no_async_cycle {L : Nat} (G : OrdinalHK.OpinionGraph L) (δ : Nat → Bool) (cfg : OrdinalHK.Config L) (t : Nat)
+  (ht : 0 < t) : ¬OrdinalHK.AsyncSteps G (OrdinalHK.maskSelector δ) t cfg cfg
+OrdinalHK.async_convergence_bound {L : Nat} (G : OrdinalHK.OpinionGraph L) (δ : Nat → Bool) {t : Nat}
+  {c₀ cₜ : OrdinalHK.Config L} (hpos : 0 < OrdinalHK.totalAgents c₀)
+  (hsteps : OrdinalHK.AsyncSteps G (OrdinalHK.maskSelector δ) t c₀ cₜ) : t ≤ (OrdinalHK.totalAgents c₀ + L) * (L - 1)
+OrdinalHK.sync_two_cycle_separation (δ : Nat → Bool) (h2 : δ 2 = true) (h3 : δ 3 = false) :
+  OrdinalHK.stateA ≠ OrdinalHK.stateB ∧
+    OrdinalHK.IsSyncStep3 (OrdinalHK.maskSelector δ) OrdinalHK.stateA OrdinalHK.stateB ∧
+      OrdinalHK.IsSyncStep3 (OrdinalHK.maskSelector δ) OrdinalHK.stateB OrdinalHK.stateA

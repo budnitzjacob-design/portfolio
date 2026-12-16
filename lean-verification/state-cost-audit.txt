@@ -1,0 +1,47 @@
+72910f837d6d4533e316472d47253eb41a58fb41c5bf0b47be2d9361bc734368  manuscripts/state-cost.pdf
+e5803ad01d02ca6cf427fa36d8856e94ffc9f876cb3c8e65c8a1e651bf3762fd  manuscripts/sources/state-cost-verification.zip
+
+Lean checks the exact semi-perfect threshold for integer payoffs and positive rational state costs, including both upper bounds and the alternator. The real-valued result is proved in the paper.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'RPDSPEThreshold.always_defect_is_spe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RPDSPEThreshold.alternator_is_spe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RPDSPEThreshold.spe_equal_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RPDSPEThreshold.spe_size_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RPDSPEThreshold.spe_hamiltonian_off_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RPDSPEThreshold.spe_upper_bound_half_TR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RPDSPEThreshold.spe_upper_bound_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RPDSPEThreshold.spe_upper_bound_lambdaAlt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RPDSPEThreshold.spe_threshold_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RPDSPEThreshold.spe_threshold_regular_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RPDSPEThreshold.spe_threshold_zero_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+RPDSPEThreshold.always_defect_is_spe (g : PDParams) (lam : Q) (hnonneg : 0 ≤ lam.num) : IsSPE g lam M_D M_D
+RPDSPEThreshold.alternator_is_spe (g : PDParams) (lam : Q) (hTS : 2 * g.P < g.T + g.S) (hpos : lam.pos)
+  (hle : lam.le (lambdaAlt g)) : IsSPE g lam (M_alt ⟨0, ⋯⟩) (M_alt ⟨1, ⋯⟩)
+RPDSPEThreshold.spe_equal_size (g : PDParams) (lam : Q) (hpos : lam.pos) {n1 n2 : Nat} (M1 : Moore n1) (M2 : Moore n2)
+  (hspe : IsSPE g lam M1 M2) : n1 = n2
+RPDSPEThreshold.spe_size_ge_two (g : PDParams) (lam : Q) (_hpos : lam.pos) {n : Nat} (M1 M2 : Moore n)
+  (hspe : IsSPE g lam M1 M2) (hneq : ¬((payoff1 g M1 M2).eqv (Q.ofInt g.P) ∧ (payoff2 g M1 M2).eqv (Q.ofInt g.P))) :
+  2 ≤ n
+RPDSPEThreshold.spe_hamiltonian_off_diagonal (g : PDParams) (lam : Q) (hpos : lam.pos) {n : Nat} (hn : 2 ≤ n)
+  (M1 M2 : Moore n) (hspe : IsSPE g lam M1 M2) {c : List (Fin n × Action)} (hsc : IsSimpleCycle M2 c)
+  (hclen : c.length = n) (hreach_all : ∀ (k : Fin n), ∃ t, (run M1 M2 (M1.init, M2.init) t).snd = (c.get ⟨↑k, ⋯⟩).fst)
+  (hmean : { num := walkWeight g M2 c, den := n, den_pos := ⋯ }.eqv (payoff1 g M1 M2)) :
+  (∀ (k : Fin n), M2.out (c.get ⟨↑k, ⋯⟩).fst = (c.get ⟨↑k, ⋯⟩).snd.flip) ∧
+    (∃ k, (c.get ⟨↑k, ⋯⟩).snd = Action.C) ∧ ∃ k, (c.get ⟨↑k, ⋯⟩).snd = Action.D
+RPDSPEThreshold.spe_upper_bound_half_TR (g : PDParams) (lam : Q) (hpos : lam.pos) {n : Nat} (hn : 2 ≤ n)
+  (M1 M2 : Moore n) (hspe : IsSPE g lam M1 M2) : lam.le { num := g.T - g.R, den := 2, den_pos := ⋯ }
+RPDSPEThreshold.spe_upper_bound_sum (g : PDParams) (lam : Q) (hpos : lam.pos) {n : Nat} (hn : 2 ≤ n) (M1 M2 : Moore n)
+  (hspe : IsSPE g lam M1 M2) : 2 * g.P < g.T + g.S ∧ lam.le { num := g.T + g.S - 2 * g.P, den := 2, den_pos := ⋯ }
+RPDSPEThreshold.spe_upper_bound_lambdaAlt (g : PDParams) (lam : Q) (hpos : lam.pos) {n1 n2 : Nat} (M1 : Moore n1)
+  (M2 : Moore n2) (hspe : IsSPE g lam M1 M2)
+  (hneq : ¬((payoff1 g M1 M2).eqv (Q.ofInt g.P) ∧ (payoff2 g M1 M2).eqv (Q.ofInt g.P))) :
+  2 * g.P < g.T + g.S ∧ lam.le (lambdaAlt g)
+RPDSPEThreshold.spe_threshold_exact (g : PDParams) (lam : Q) (hpos : lam.pos) :
+  (∃ n1 n2 M1 M2, IsSPE g lam M1 M2 ∧ ¬((payoff1 g M1 M2).eqv (Q.ofInt g.P) ∧ (payoff2 g M1 M2).eqv (Q.ofInt g.P))) ↔
+    2 * g.P < g.T + g.S ∧ lam.le (lambdaAlt g)
+RPDSPEThreshold.spe_threshold_regular_regime (g : PDParams) (hreg : 2 * g.P ≤ g.R + g.S) (lam : Q) (hpos : lam.pos) :
+  (∃ n1 n2 M1 M2, IsSPE g lam M1 M2 ∧ ¬((payoff1 g M1 M2).eqv (Q.ofInt g.P) ∧ (payoff2 g M1 M2).eqv (Q.ofInt g.P))) ↔
+    lam.le { num := g.T - g.R, den := 2, den_pos := ⋯ }
+RPDSPEThreshold.spe_threshold_zero_regime (g : PDParams) (hsub : g.T + g.S ≤ 2 * g.P) (lam : Q) (hpos : lam.pos) :
+  ¬∃ n1 n2 M1 M2, IsSPE g lam M1 M2 ∧ ¬((payoff1 g M1 M2).eqv (Q.ofInt g.P) ∧ (payoff2 g M1 M2).eqv (Q.ofInt g.P))

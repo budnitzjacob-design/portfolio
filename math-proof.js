@@ -321,6 +321,7 @@ function selectProof(proofId = proofIdFromLocation(), revealInIndex = false) {
   const selectedRecord = document.getElementById(selectedId);
   if (selectedRecord === record) return;
   requestAnimationFrame(() => window.scrollTo({top: 0, behavior: 'instant'}));
+  document.getElementById('luminal-credit').hidden = selectedRecord.dataset.partnership !== 'luminal';
   record = selectedRecord;
   picker.value = selectedId;
   for (const choice of choices) {

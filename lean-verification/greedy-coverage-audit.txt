@@ -1,0 +1,48 @@
+6365a1a72edc4e4097e8e60f89135cb9815fc967e4b6555b4658b041ba718277  manuscripts/greedy-coverage.pdf
+fe72aebae34100bb52ad99aaac76b8145f4aa2d76abcf3b52edcdf09efadce18  manuscripts/sources/greedy-coverage-verification.zip
+
+Lean checks the integer identities and inequalities for tier sizes, durations and deadlines. The geometry and scheduling argument are written proofs. Numerical simulations cover fleet sizes one through four.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+TruckMultiDroneTightness.tierSize_eq_k_mul_optShare (k t : Nat) (ht : 1 ≤ t) :
+  TruckMultiDroneTightness.tierSize k t = k * TruckMultiDroneTightness.optShare k t
+'TruckMultiDroneTightness.tierSize_eq_k_mul_optShare' depends on axioms: [propext, Quot.sound]
+TruckMultiDroneTightness.greedy_total_eq (k : Nat) :
+  TruckMultiDroneTightness.sumRange (TruckMultiDroneTightness.tierSize k) k + k ^ (k + 1) = k * (k + 1) ^ k
+'TruckMultiDroneTightness.greedy_total_eq' depends on axioms: [propext, Quot.sound]
+TruckMultiDroneTightness.total_deliveries_eq (k : Nat) :
+  TruckMultiDroneTightness.sumRange (TruckMultiDroneTightness.tierSize k) (k + 1) = k * (k + 1) ^ k
+'TruckMultiDroneTightness.total_deliveries_eq' depends on axioms: [propext, Quot.sound]
+TruckMultiDroneTightness.exact_ratio_identity (k : Nat) :
+  TruckMultiDroneTightness.sumRange (TruckMultiDroneTightness.tierSize k) k * (k + 1) ^ k =
+    TruckMultiDroneTightness.sumRange (TruckMultiDroneTightness.tierSize k) (k + 1) * ((k + 1) ^ k - k ^ k)
+'TruckMultiDroneTightness.exact_ratio_identity' depends on axioms: [propext, Quot.sound]
+TruckMultiDroneTightness.opt_reverse_prefix_sum (k r : Nat) (hr1 : 1 ≤ r) (hrk : r ≤ k) :
+  TruckMultiDroneTightness.sumSlice (TruckMultiDroneTightness.optShare k) r (k + 1 - r) =
+    TruckMultiDroneTightness.tierSize k r
+'TruckMultiDroneTightness.opt_reverse_prefix_sum' depends on axioms: [propext, Quot.sound]
+TruckMultiDroneTightness.opt_total_per_drone (k : Nat) (hk : 1 ≤ k) :
+  TruckMultiDroneTightness.sumSlice (TruckMultiDroneTightness.optShare k) 0 (k + 1) = (k + 1) ^ k
+'TruckMultiDroneTightness.opt_total_per_drone' depends on axioms: [propext, Quot.sound]
+TruckMultiDroneTightness.Lparam_strict_decreasing (k r : Nat) (hk : 1 ≤ k) (hr1 : 1 ≤ r) (hrk : r ≤ k) :
+  TruckMultiDroneTightness.Lparam k (r + 1) < TruckMultiDroneTightness.Lparam k r
+'TruckMultiDroneTightness.Lparam_strict_decreasing' depends on axioms: [propext, Quot.sound]
+TruckMultiDroneTightness.duration_lower_bound_poly (k : Nat) (hk : 1 ≤ k) :
+  have N1 := TruckMultiDroneTightness.tierSize k 1;
+  have L1 := TruckMultiDroneTightness.Lparam k 1;
+  have v := TruckMultiDroneTightness.vParam k;
+  (2 * N1 * v ^ 2 - (v ^ 2 - 1)) ^ 2 < 4 * N1 ^ 2 * (v ^ 2 - 1) * (v ^ 2 - L1 ^ 2)
+'TruckMultiDroneTightness.duration_lower_bound_poly' depends on axioms: [propext, Quot.sound]
+TruckMultiDroneTightness.opt_launch_strictly_feasible (k r : Nat) (hk : 1 ≤ k) (hr2 : 2 ≤ r) (hrk : r ≤ k + 1) :
+  2 * (TruckMultiDroneTightness.sumSlice (TruckMultiDroneTightness.optShare k) (r - 1) (k + 1 - (r - 1)) - 1) <
+    TruckMultiDroneTightness.Lparam k r
+'TruckMultiDroneTightness.opt_launch_strictly_feasible' depends on axioms: [propext, Quot.sound]
+TruckMultiDroneTightness.greedy_pass_expires_remaining (k t : Nat) (hk : 1 ≤ k) (ht1 : 1 ≤ t) (htk : t ≤ k) :
+  TruckMultiDroneTightness.tierSize k 1 * TruckMultiDroneTightness.Lparam k (t + 1) ≤
+    TruckMultiDroneTightness.tierSize k t * (2 * TruckMultiDroneTightness.tierSize k 1 - 1)
+'TruckMultiDroneTightness.greedy_pass_expires_remaining' depends on axioms: [propext, Quot.sound]
+k=1: M_k=2, OPT=2, Greedy=1 (passes=[1]), ratio=1/2 == 1-(k/(k+1))^k [PASS]
+k=2: M_k=18, OPT=18, Greedy=10 (passes=[6, 4]), ratio=5/9 == 1-(k/(k+1))^k [PASS]
+k=3: M_k=192, OPT=192, Greedy=111 (passes=[48, 36, 27]), ratio=37/64 == 1-(k/(k+1))^k [PASS]
+k=4: M_k=2500, OPT=2500, Greedy=1476 (passes=[500, 400, 320, 256]), ratio=369/625 == 1-(k/(k+1))^k [PASS]
+ALL VERIFICATIONS PASSED (80-digit simulation for k=1..4, exact identities for k=1..20).

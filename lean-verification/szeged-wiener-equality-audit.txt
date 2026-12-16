@@ -1,0 +1,13 @@
+76582197fefd612428ab9b5ca6a8717cc8e4a89b04a8c2d0f63e74f2336d9b18  manuscripts/szeged-wiener-equality.pdf
+7d73427033d772aeb73e205d9bb48994dc36ee35dc2e58e2dcdbe180728b409c  manuscripts/sources/szeged-wiener-equality-verification.zip
+
+Lean checks the scalar arithmetic. The graph constructions and distance counts are written proofs.
+
+SzegedWienerEquality.eta_Hab_eq_two_n (a b : ℤ) :
+  SzegedWienerEquality.twoSz_Hab a b - SzegedWienerEquality.twoW_Hab a b = 4 * (a + b)
+'SzegedWienerEquality.eta_Hab_eq_two_n' depends on axioms: [propext, Quot.sound]
+SzegedWienerEquality.eta_capped_path_eq (r k s : ℤ) :
+  SzegedWienerEquality.eta_capped_path r k s = 3 * (r + s + k - 1) - 10
+'SzegedWienerEquality.eta_capped_path_eq' depends on axioms: [propext, Quot.sound]
+SzegedWienerEquality.eta_capped_path_boundary_n10 (n : ℤ) : 3 * n - 10 = 2 * n ↔ n = 10
+'SzegedWienerEquality.eta_capped_path_boundary_n10' depends on axioms: [propext, Classical.choice, Quot.sound]

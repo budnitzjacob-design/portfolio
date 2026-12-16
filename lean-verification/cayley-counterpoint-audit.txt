@@ -1,0 +1,100 @@
+3f2df0412b8705f10f31aea77de7d203e34d665be680e9e723a62f049d9d4888  manuscripts/cayley-counterpoint.pdf
+b248cd95563cd6cb4d285b70fc6538106892a28d3d66613f817bb6139298852f  manuscripts/sources/cayley-counterpoint-verification.zip
+
+Lean checks the maximum size for an involution, the reflection parity classification and the finite boundary cases.
+
+CayleyCounterpoint.disjoint_card_bound (n : Nat) (T : Fin n → Fin n) (hinvol : ∀ (x : Fin n), T (T x) = x)
+  (K : Fin n → Bool) (hdisj : CayleyCounterpoint.IsTDisjoint T K) :
+  2 * CayleyCounterpoint.countTrue n K + CayleyCounterpoint.countTrue n (CayleyCounterpoint.isFix T) ≤ n
+'CayleyCounterpoint.disjoint_card_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CayleyCounterpoint.canonExt_card_exact (n : Nat) (T : Fin n → Fin n) (hinvol : ∀ (x : Fin n), T (T x) = x)
+  (Kp : Fin n → Bool) (hdisj : CayleyCounterpoint.IsTDisjoint T Kp) :
+  2 * CayleyCounterpoint.countTrue n (CayleyCounterpoint.canonExt T Kp) +
+      CayleyCounterpoint.countTrue n (CayleyCounterpoint.isFix T) =
+    n
+'CayleyCounterpoint.canonExt_card_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+CayleyCounterpoint.half_floor_iff_fix (n : Nat) (T : Fin n → Fin n) (hinvol : ∀ (x : Fin n), T (T x) = x)
+  (Kp : Fin n → Bool) (hdisj : CayleyCounterpoint.IsTDisjoint T Kp) :
+  (∃ K,
+      (∀ (x : Fin n), Kp x = true → K x = true) ∧
+        CayleyCounterpoint.IsTDisjoint T K ∧ CayleyCounterpoint.countTrue n K = n / 2) ↔
+    CayleyCounterpoint.countTrue n (CayleyCounterpoint.isFix T) = n % 2
+'CayleyCounterpoint.half_floor_iff_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+CayleyCounterpoint.reflT_fix_odd_n (n : Nat) (hn : 0 < n) (hodd : n % 2 = 1) (w : Nat) :
+  CayleyCounterpoint.countTrue n (CayleyCounterpoint.isFix (CayleyCounterpoint.reflT n hn w)) = 1
+'CayleyCounterpoint.reflT_fix_odd_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+CayleyCounterpoint.reflT_fix_even_n_odd_w (n : Nat) (hn : 0 < n) (heven : n % 2 = 0) (w : Nat) (hw : w % 2 = 1) :
+  CayleyCounterpoint.countTrue n (CayleyCounterpoint.isFix (CayleyCounterpoint.reflT n hn w)) = 0
+'CayleyCounterpoint.reflT_fix_even_n_odd_w' depends on axioms: [propext, Quot.sound]
+CayleyCounterpoint.reflT_fix_even_n_even_w (n : Nat) (hn : 0 < n) (heven : n % 2 = 0) (w : Nat) (hw : w % 2 = 0) :
+  CayleyCounterpoint.countTrue n (CayleyCounterpoint.isFix (CayleyCounterpoint.reflT n hn w)) = 2
+'CayleyCounterpoint.reflT_fix_even_n_even_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+CayleyCounterpoint.reflT_odd_n_extends_half (n : Nat) (hn : 0 < n) (hodd : n % 2 = 1) (w : Nat) (Kp : Fin n → Bool)
+  (hdisj : CayleyCounterpoint.IsTDisjoint (CayleyCounterpoint.reflT n hn w) Kp) :
+  ∃ K,
+    (∀ (x : Fin n), Kp x = true → K x = true) ∧
+      CayleyCounterpoint.IsTDisjoint (CayleyCounterpoint.reflT n hn w) K ∧ CayleyCounterpoint.countTrue n K = n / 2
+'CayleyCounterpoint.reflT_odd_n_extends_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+CayleyCounterpoint.reflT_even_n_partition_iff_odd_w (n : Nat) (hn : 0 < n) (heven : n % 2 = 0) (w : Nat)
+  (Kp : Fin n → Bool) (hdisj : CayleyCounterpoint.IsTDisjoint (CayleyCounterpoint.reflT n hn w) Kp) :
+  (∃ K,
+      (∀ (x : Fin n), Kp x = true → K x = true) ∧
+        CayleyCounterpoint.IsTDisjoint (CayleyCounterpoint.reflT n hn w) K ∧ CayleyCounterpoint.countTrue n K = n / 2) ↔
+    w % 2 = 1
+'CayleyCounterpoint.reflT_even_n_partition_iff_odd_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+CayleyCounterpoint.reflT_even_n_even_w_obstruction (n : Nat) (hn : 0 < n) (heven : n % 2 = 0) (w : Nat) (hw : w % 2 = 0)
+  (K : Fin n → Bool) (hdisj : CayleyCounterpoint.IsTDisjoint (CayleyCounterpoint.reflT n hn w) K) :
+  CayleyCounterpoint.countTrue n K ≤ n / 2 - 1
+'CayleyCounterpoint.reflT_even_n_even_w_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CayleyCounterpoint.reflT_disjoint_iff_not_sumset (p q : Nat) (hn : 0 < p * q) (w : Nat) :
+  CayleyCounterpoint.IsTDisjoint (CayleyCounterpoint.reflT (p * q) hn w) (CayleyCounterpoint.KpMem p q) ↔
+    ¬CayleyCounterpoint.InSumset p q w
+'CayleyCounterpoint.reflT_disjoint_iff_not_sumset' depends on axioms: [propext, Quot.sound]
+CayleyCounterpoint.odd_pq_always_has_maximal_extension (p q : Nat) (hp : 3 ≤ p) (hpq : p < q) (hpodd : p % 2 = 1)
+  (hqodd : q % 2 = 1) :
+  ∃ w hn,
+    w < p * q ∧
+      CayleyCounterpoint.IsTDisjoint (CayleyCounterpoint.reflT (p * q) hn w) (CayleyCounterpoint.KpMem p q) ∧
+        ∃ K,
+          (∀ (x : Fin (p * q)), CayleyCounterpoint.KpMem p q x = true → K x = true) ∧
+            CayleyCounterpoint.IsTDisjoint (CayleyCounterpoint.reflT (p * q) hn w) K ∧
+              CayleyCounterpoint.countTrue (p * q) K = p * q / 2
+'CayleyCounterpoint.odd_pq_always_has_maximal_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CayleyCounterpoint.even_pq_has_refl_partition (p q : Nat) (hp : 2 ≤ p) (hpq : p < q) (hcop : p.gcd q = 1)
+  (heven : p * q % 2 = 0) (hne23 : ¬(p = 2 ∧ q = 3)) (hne34 : ¬(p = 3 ∧ q = 4)) :
+  ∃ w hn,
+    w < p * q ∧
+      w % 2 = 1 ∧
+        CayleyCounterpoint.IsTDisjoint (CayleyCounterpoint.reflT (p * q) hn w) (CayleyCounterpoint.KpMem p q) ∧
+          ∃ K,
+            (∀ (x : Fin (p * q)), CayleyCounterpoint.KpMem p q x = true → K x = true) ∧
+              CayleyCounterpoint.IsTDisjoint (CayleyCounterpoint.reflT (p * q) hn w) K ∧
+                CayleyCounterpoint.countTrue (p * q) K = p * q / 2
+'CayleyCounterpoint.even_pq_has_refl_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+CayleyCounterpoint.even_pq_has_obstruction_counterexample (p q : Nat) (hp : 2 ≤ p) (hpq : p < q) (hcop : p.gcd q = 1)
+  (heven : p * q % 2 = 0) (hne23 : ¬(p = 2 ∧ q = 3)) (hne25 : ¬(p = 2 ∧ q = 5)) :
+  ∃ w hn,
+    w < p * q ∧
+      w % 2 = 0 ∧
+        CayleyCounterpoint.IsTDisjoint (CayleyCounterpoint.reflT (p * q) hn w) (CayleyCounterpoint.KpMem p q) ∧
+          ∀ (K : Fin (p * q) → Bool),
+            CayleyCounterpoint.IsTDisjoint (CayleyCounterpoint.reflT (p * q) hn w) K →
+              CayleyCounterpoint.countTrue (p * q) K ≤ p * q / 2 - 1
+'CayleyCounterpoint.even_pq_has_obstruction_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+CayleyCounterpoint.n6_no_weak_counterpoint (T : Fin 6 → Fin 6) (hinvol : ∀ (x : Fin 6), T (T x) = x) :
+  ¬CayleyCounterpoint.IsTDisjoint T (CayleyCounterpoint.KpMem 2 3)
+'CayleyCounterpoint.n6_no_weak_counterpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+CayleyCounterpoint.n12_no_refl_partition (w : Nat) :
+  ¬(CayleyCounterpoint.IsTDisjoint (CayleyCounterpoint.reflT 12 ⋯ w) (CayleyCounterpoint.KpMem 3 4) ∧
+      ∃ K,
+        (∀ (x : Fin (3 * 4)), CayleyCounterpoint.KpMem 3 4 x = true → K x = true) ∧
+          CayleyCounterpoint.IsTDisjoint (CayleyCounterpoint.reflT 12 ⋯ w) K ∧ CayleyCounterpoint.countTrue 12 K = 6)
+'CayleyCounterpoint.n12_no_refl_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+CayleyCounterpoint.n12_crt_full_partition :
+  (∀ (x : Fin 12), CayleyCounterpoint.crtT12 (CayleyCounterpoint.crtT12 x) = x) ∧
+    CayleyCounterpoint.IsTDisjoint CayleyCounterpoint.crtT12 (CayleyCounterpoint.KpMem 3 4) ∧
+      CayleyCounterpoint.countTrue 12 (CayleyCounterpoint.isFix CayleyCounterpoint.crtT12) = 0 ∧
+        ∃ K,
+          (∀ (x : Fin (3 * 4)), CayleyCounterpoint.KpMem 3 4 x = true → K x = true) ∧
+            CayleyCounterpoint.IsTDisjoint CayleyCounterpoint.crtT12 K ∧ CayleyCounterpoint.countTrue 12 K = 6
+'CayleyCounterpoint.n12_crt_full_partition' depends on axioms: [propext, Classical.choice, Quot.sound]

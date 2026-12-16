@@ -1,0 +1,20 @@
+5af2d49df1200752005506228607308d9a3555bc068c545f9d55ba60f7e9d73b  manuscripts/strict-variety-four.pdf
+5d0f2bef1ea8191dd2597016b35657eb39e61d951c4aa0c1079c9f8afd881ef5  manuscripts/sources/strict-variety-four-verification.zip
+
+Lean proves the length bound for circular words on four letters with four Parikh vectors at every proper span.
+
+'SV4Bound.sv4_length_le_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SV4Bound.sv4_relabel_to_six_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SV4Bound.no_000_in_G1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SV4Bound.sv4_sharp_at_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SV4Bound.sv4_two_distinct_10_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SV4Bound.w4_isSV4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SV4Bound.w5_isSV4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SV4Bound.w7a_isSV4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SV4Bound.w7b_isSV4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SV4Bound.w8a_isSV4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SV4Bound.w8b_isSV4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SV4Bound.w10a_isSV4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SV4Bound.w10b_isSV4' depends on axioms: [propext, Classical.choice, Quot.sound]
+SV4Bound.sv4_length_le_10 {N : Nat} (hN : 0 < N) (w : Fin N → SV4Bound.Letter) (hsv : SV4Bound.IsSV4 N hN w) : N ≤ 10
+'SV4Bound.sv4_length_le_10' depends on axioms: [propext, Classical.choice, Quot.sound]

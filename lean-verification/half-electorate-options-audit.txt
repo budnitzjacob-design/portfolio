@@ -1,0 +1,38 @@
+26eabe14a1565fdc705968b8b4eb1b5bcf8d0ef1a0ac05b4add298c6e924faaa  manuscripts/half-electorate-options.pdf
+3456e978e0f1a6a837dd93774219947473723e2806aa41d46b0fac5c44b515e4  manuscripts/sources/half-electorate-options-verification.zip
+
+Lean checks anonymity, Condorcet consistency, the full option set and the immunity implication for the parity rule.
+
+CondorcetHalfNOMG.majority_no_typeB_ogm {h m : Nat} (hm : m > 0) (f : CondorcetHalfNOMG.Profile (2 * h) m → Fin m)
+  (hMaj : CondorcetHalfNOMG.SatisfiesMajority hm f) (C : Fin (2 * h) → Bool) (hPos : CondorcetHalfNOMG.countFin C > 0)
+  (hSize : CondorcetHalfNOMG.countFin C ≤ h) (Q Q' : CondorcetHalfNOMG.Profile (2 * h) m) :
+  ¬CondorcetHalfNOMG.HasTypeB_OGM f C Q Q'
+'CondorcetHalfNOMG.majority_no_typeB_ogm' depends on axioms: [propext, Classical.choice, Quot.sound]
+CondorcetHalfNOMG.nomg_of_full_option_set {n m : Nat} (k : Nat) (f : CondorcetHalfNOMG.Profile n m → Fin m)
+  (hFull :
+    ∀ (C : Fin n → Bool),
+      CondorcetHalfNOMG.countFin C ≤ k →
+        ∀ (Q : CondorcetHalfNOMG.Profile n m) (x : Fin m), CondorcetHalfNOMG.inOptionSet f C Q x) :
+  CondorcetHalfNOMG.IsKNOMG k f
+'CondorcetHalfNOMG.nomg_of_full_option_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+CondorcetHalfNOMG.fStar_anonymous {h m : Nat} (hm : m > 0) : CondorcetHalfNOMG.IsAnonymous (CondorcetHalfNOMG.fStar hm)
+'CondorcetHalfNOMG.fStar_anonymous' depends on axioms: [propext, Quot.sound]
+CondorcetHalfNOMG.fStar_condorcet {h m : Nat} (hm : m > 0) :
+  CondorcetHalfNOMG.SatisfiesCondorcet (CondorcetHalfNOMG.fStar hm)
+'CondorcetHalfNOMG.fStar_condorcet' depends on axioms: [propext, Classical.choice, Quot.sound]
+CondorcetHalfNOMG.fStar_majority {h m : Nat} (hm : m > 0) :
+  CondorcetHalfNOMG.SatisfiesMajority hm (CondorcetHalfNOMG.fStar hm)
+'CondorcetHalfNOMG.fStar_majority' depends on axioms: [propext, Classical.choice, Quot.sound]
+CondorcetHalfNOMG.fStar_full_option_set {h m : Nat} (hh : h ≥ 2) (hm : m ≥ 3) (C : Fin (2 * h) → Bool)
+  (hSize : CondorcetHalfNOMG.countFin C ≤ h) (Q : CondorcetHalfNOMG.Profile (2 * h) m) (x : Fin m) :
+  CondorcetHalfNOMG.inOptionSet (CondorcetHalfNOMG.fStar ⋯) C Q x
+'CondorcetHalfNOMG.fStar_full_option_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+CondorcetHalfNOMG.fStar_half_nomg {h m : Nat} (hh : h ≥ 2) (hm : m ≥ 3) :
+  CondorcetHalfNOMG.IsAnonymous (CondorcetHalfNOMG.fStar ⋯) ∧
+    CondorcetHalfNOMG.SatisfiesCondorcet (CondorcetHalfNOMG.fStar ⋯) ∧
+      CondorcetHalfNOMG.SatisfiesMajority ⋯ (CondorcetHalfNOMG.fStar ⋯) ∧
+        CondorcetHalfNOMG.IsKNOMG h (CondorcetHalfNOMG.fStar ⋯)
+'CondorcetHalfNOMG.fStar_half_nomg' depends on axioms: [propext, Classical.choice, Quot.sound]
+CondorcetHalfNOMG.exists_anon_condorcet_half_nomg_4_4 :
+  ∃ f, CondorcetHalfNOMG.IsAnonymous f ∧ CondorcetHalfNOMG.SatisfiesCondorcet f ∧ CondorcetHalfNOMG.IsKNOMG 2 f
+'CondorcetHalfNOMG.exists_anon_condorcet_half_nomg_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]

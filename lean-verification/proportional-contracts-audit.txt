@@ -1,0 +1,73 @@
+272e3a678fe6950deedaefb44627470e4c03241fb93624519dad684367a90e47  manuscripts/proportional-contracts.pdf
+c7a3044bd5d109cecd80c0c10bb3091072b9eecc89cfe1307d68f5ee8b6c8dfe  manuscripts/sources/proportional-contracts-verification.zip
+
+Lean checks rational existence and equal shares for symmetric rational games. The paper proves the extension to real data.
+
+StableMultiPrincipalContracts.RatQ.bernoulli (x : StableMultiPrincipalContracts.RatQ)
+  (hx : (StableMultiPrincipalContracts.RatQ.ofInt (-1)).qLe x) (k : Nat) :
+  (StableMultiPrincipalContracts.RatQ.one.qAdd ((StableMultiPrincipalContracts.RatQ.ofNat k).qMul x)).qLe
+    ((StableMultiPrincipalContracts.RatQ.one.qAdd x).qPow k)
+'StableMultiPrincipalContracts.RatQ.bernoulli' depends on axioms: [propext, Classical.choice, Quot.sound]
+StableMultiPrincipalContracts.RatQ.am_gm_pow (ys : List StableMultiPrincipalContracts.RatQ) :
+  (∀ (y : StableMultiPrincipalContracts.RatQ), y ∈ ys → StableMultiPrincipalContracts.RatQ.zero.qLe y) →
+    ((StableMultiPrincipalContracts.RatQ.qProd ys).qMul
+          ((StableMultiPrincipalContracts.RatQ.ofNat ys.length).qPow ys.length)).qLe
+      ((StableMultiPrincipalContracts.RatQ.qSum ys).qPow ys.length)
+'StableMultiPrincipalContracts.RatQ.am_gm_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+StableMultiPrincipalContracts.RatQ.waterfill_optimal {n : Nat} (hn : 0 < n)
+  (w : Fin n → StableMultiPrincipalContracts.RatQ)
+  (hw : ∀ (i : Fin n), StableMultiPrincipalContracts.RatQ.zero.qLt (w i)) (B : StableMultiPrincipalContracts.RatQ)
+  (hB0 : StableMultiPrincipalContracts.RatQ.zero.qLe B) (hBW : B.qLe (StableMultiPrincipalContracts.RatQ.sumFin w)) :
+  ∃ xstar,
+    (∀ (i : Fin n),
+        StableMultiPrincipalContracts.RatQ.zero.qLe (xstar i) ∧ (xstar i).qLe StableMultiPrincipalContracts.RatQ.one) ∧
+      (StableMultiPrincipalContracts.RatQ.sumFin fun i => (w i).qMul (xstar i)).qEq B ∧
+        ∀ (x : Fin n → StableMultiPrincipalContracts.RatQ),
+          (∀ (i : Fin n),
+              StableMultiPrincipalContracts.RatQ.zero.qLe (x i) ∧ (x i).qLe StableMultiPrincipalContracts.RatQ.one) →
+            (StableMultiPrincipalContracts.RatQ.sumFin fun i => (w i).qMul (x i)).qLe B →
+              (StableMultiPrincipalContracts.RatQ.prodFin x).qLe (StableMultiPrincipalContracts.RatQ.prodFin xstar)
+'StableMultiPrincipalContracts.RatQ.waterfill_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+StableMultiPrincipalContracts.RatQ.waterfill_symmetric_equal {n : Nat} (hn : 0 < n)
+  (B : StableMultiPrincipalContracts.RatQ) (hB0 : StableMultiPrincipalContracts.RatQ.zero.qLe B)
+  (hBn : B.qLe (StableMultiPrincipalContracts.RatQ.ofNat n)) :
+  have hn_qpos := ⋯;
+  have xeq := fun x => B.qDiv (StableMultiPrincipalContracts.RatQ.ofNat n) hn_qpos;
+  (∀ (i : Fin n),
+      StableMultiPrincipalContracts.RatQ.zero.qLe (xeq i) ∧ (xeq i).qLe StableMultiPrincipalContracts.RatQ.one) ∧
+    (StableMultiPrincipalContracts.RatQ.sumFin xeq).qEq B ∧
+      ∀ (x : Fin n → StableMultiPrincipalContracts.RatQ),
+        (∀ (i : Fin n),
+            StableMultiPrincipalContracts.RatQ.zero.qLe (x i) ∧ (x i).qLe StableMultiPrincipalContracts.RatQ.one) →
+          (StableMultiPrincipalContracts.RatQ.sumFin x).qLe B →
+            (StableMultiPrincipalContracts.RatQ.prodFin x).qLe (StableMultiPrincipalContracts.RatQ.prodFin xeq)
+'StableMultiPrincipalContracts.RatQ.waterfill_symmetric_equal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StableMultiPrincipalContracts.RatQ.proportional_stable_outcome_exists {n m : Nat}
+  (P : StableMultiPrincipalContracts.RatQ.ProportionalContractGame n m) :
+  ∃ αs sstar, StableMultiPrincipalContracts.RatQ.IsStableOutcome P.toGeneral αs sstar
+'StableMultiPrincipalContracts.RatQ.proportional_stable_outcome_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StableMultiPrincipalContracts.RatQ.symmetric_equal_share_stable_outcome_exists {n m : Nat}
+  (P : StableMultiPrincipalContracts.RatQ.ProportionalContractGame n m)
+  (hsym : ∀ (i : Fin n), (P.w i).qEq StableMultiPrincipalContracts.RatQ.one) :
+  ∃ αs sstar,
+    (∀ (i j : Fin n), (αs i).qEq (αs j)) ∧ StableMultiPrincipalContracts.RatQ.IsStableOutcome P.toGeneral αs sstar
+'StableMultiPrincipalContracts.RatQ.symmetric_equal_share_stable_outcome_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+StableMultiPrincipalContracts.RatQ.prop21_no_stable_outcome :
+  ¬∃ α s, StableMultiPrincipalContracts.RatQ.IsStableOutcome StableMultiPrincipalContracts.RatQ.prop21Game α s
+'StableMultiPrincipalContracts.RatQ.prop21_no_stable_outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+StableMultiPrincipalContracts.RatQ.t13_master_theorem :
+  (∀ {n m : Nat} (P : StableMultiPrincipalContracts.RatQ.ProportionalContractGame n m),
+      ∃ αs sstar, StableMultiPrincipalContracts.RatQ.IsStableOutcome P.toGeneral αs sstar) ∧
+    (∀ {n m : Nat} (P : StableMultiPrincipalContracts.RatQ.ProportionalContractGame n m),
+        (∀ (i : Fin n), (P.w i).qEq StableMultiPrincipalContracts.RatQ.one) →
+          ∃ αs sstar,
+            (∀ (i j : Fin n), (αs i).qEq (αs j)) ∧
+              StableMultiPrincipalContracts.RatQ.IsStableOutcome P.toGeneral αs sstar) ∧
+      ¬∃ α s, StableMultiPrincipalContracts.RatQ.IsStableOutcome StableMultiPrincipalContracts.RatQ.prop21Game α s
+'StableMultiPrincipalContracts.RatQ.t13_master_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]

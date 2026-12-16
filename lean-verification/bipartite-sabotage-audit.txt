@@ -1,0 +1,43 @@
+13d8e698fd9bb45664e9709dacb7f10d122bdd962436794f281ab0d343c1f700  manuscripts/bipartite-sabotage.pdf
+ec90fbd4b92360971eef47e1119fcd9d6fe808429770ca0c0647ffe6774b6fc1  manuscripts/sources/bipartite-sabotage-verification.zip
+
+Lean verifies the visit bound for every reachable state of the stated strategy. The paper relates the state model to the graph game.
+
+SabotageCompleteBipartite.degree2_trap_upper_bound {m n : Nat} (hm : n ≤ m) (hn : 3 ≤ n) (u0 : Fin m) (v0 : Fin n)
+  (endInB : Bool) {st : SabotageCompleteBipartite.State m n}
+  (hr :
+    SabotageCompleteBipartite.Reachable (SabotageCompleteBipartite.trapStrategy m n)
+      (SabotageCompleteBipartite.initState u0 v0 endInB) st) :
+  SabotageCompleteBipartite.visitedCount st ≤ SabotageCompleteBipartite.trapBound m n
+'SabotageCompleteBipartite.degree2_trap_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SabotageCompleteBipartite.strict_improvement_over_cor53 (m n : Nat) (hn : 3 ≤ n) (hm : (n * n + 7 * n + 11) / 4 ≤ m) :
+  SabotageCompleteBipartite.trapBound m n < SabotageCompleteBipartite.cor53Bound m n
+'SabotageCompleteBipartite.strict_improvement_over_cor53' depends on axioms: [propext, Quot.sound]
+SabotageCompleteBipartite.explicit_counterexample_K10_3 (u0 : Fin 10) (v0 : Fin 3) (endInB : Bool)
+  {st : SabotageCompleteBipartite.State 10 3}
+  (hr :
+    SabotageCompleteBipartite.Reachable (SabotageCompleteBipartite.trapStrategy 10 3)
+      (SabotageCompleteBipartite.initState u0 v0 endInB) st) :
+  SabotageCompleteBipartite.visitedCount st ≤ 8 ∧ 8 < SabotageCompleteBipartite.cor53Bound 10 3
+'SabotageCompleteBipartite.explicit_counterexample_K10_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+SabotageCompleteBipartite.explicit_counterexample_K12_4 (u0 : Fin 12) (v0 : Fin 4) (endInB : Bool)
+  {st : SabotageCompleteBipartite.State 12 4}
+  (hr :
+    SabotageCompleteBipartite.Reachable (SabotageCompleteBipartite.trapStrategy 12 4)
+      (SabotageCompleteBipartite.initState u0 v0 endInB) st) :
+  SabotageCompleteBipartite.visitedCount st ≤ 11 ∧ 11 < SabotageCompleteBipartite.cor53Bound 12 4
+'SabotageCompleteBipartite.explicit_counterexample_K12_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+SabotageCompleteBipartite.explicit_counterexample_K15_5 (u0 : Fin 15) (v0 : Fin 5) (endInB : Bool)
+  {st : SabotageCompleteBipartite.State 15 5}
+  (hr :
+    SabotageCompleteBipartite.Reachable (SabotageCompleteBipartite.trapStrategy 15 5)
+      (SabotageCompleteBipartite.initState u0 v0 endInB) st) :
+  SabotageCompleteBipartite.visitedCount st ≤ 15 ∧ 15 < SabotageCompleteBipartite.cor53Bound 15 5
+'SabotageCompleteBipartite.explicit_counterexample_K15_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+SabotageCompleteBipartite.explicit_counterexample_K17_6 (u0 : Fin 17) (v0 : Fin 6) (endInB : Bool)
+  {st : SabotageCompleteBipartite.State 17 6}
+  (hr :
+    SabotageCompleteBipartite.Reachable (SabotageCompleteBipartite.trapStrategy 17 6)
+      (SabotageCompleteBipartite.initState u0 v0 endInB) st) :
+  SabotageCompleteBipartite.visitedCount st ≤ 18 ∧ 18 < SabotageCompleteBipartite.cor53Bound 17 6
+'SabotageCompleteBipartite.explicit_counterexample_K17_6' depends on axioms: [propext, Classical.choice, Quot.sound]

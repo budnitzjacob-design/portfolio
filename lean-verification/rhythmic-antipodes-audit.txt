@@ -1,0 +1,33 @@
+0b545d8e02a35fd3e2ce6c6239a6b627600fda0f51f22daca3f0285b72a94556  manuscripts/rhythmic-antipodes.pdf
+fe4ee521365040712946bb97a6b97dd437c894f74dff536273f328c64640fce8  manuscripts/sources/rhythmic-antipodes-verification.zip
+
+Lean checks the labeled counts and rotation fixed-point formulas. The reflection and bracelet counts use written proofs and a separate finite check.
+
+RhythmicOddity.labeledCount_eq_LFormula (m k p : Nat) :
+  RhythmicOddity.labeledCount m k p = RhythmicOddity.LFormula m k p
+'RhythmicOddity.labeledCount_eq_LFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+RhythmicOddity.existence_iff (m k p : Nat) :
+  (∃ r, r.length = m ∧ RhythmicOddity.onsetCount r = k ∧ RhythmicOddity.biPartCount r = p) ↔ 2 * p ≤ k ∧ k ≤ m + p
+'RhythmicOddity.existence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RhythmicOddity.bitRhythms_length_eq_LFormula (m k p : Nat) :
+  (RhythmicOddity.bitRhythms m k p).length = RhythmicOddity.LFormula m k p
+'RhythmicOddity.bitRhythms_length_eq_LFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+RhythmicOddity.burnside_lemma {G X : Type} [DecidableEq G] [DecidableEq X] (A : RhythmicOddity.FinGroupAction G X)
+  (xs : List X) (hnd : xs.Nodup) (hinv : ∀ (g : G) (x : X), x ∈ xs → A.act g x ∈ xs) :
+  RhythmicOddity.listSum (List.map (fun g => (RhythmicOddity.fixSet A xs g).length) A.elems) =
+    A.elems.length * (RhythmicOddity.orbitReps A xs).length
+'RhythmicOddity.burnside_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+RhythmicOddity.rot_fix_count_eq (m k p : Nat) (hm : 1 ≤ m) (r : Fin (2 * m)) :
+  (RhythmicOddity.fixSet (RhythmicOddity.cyclicAction m hm) (RhythmicOddity.bitRhythms m k p) r).length =
+    RhythmicOddity.fixRotFormula m k p ↑r
+'RhythmicOddity.rot_fix_count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+RhythmicOddity.burnside_necklace_formula (m k p : Nat) (hm : 1 ≤ m) :
+  2 * m * RhythmicOddity.necklaceCount m k p hm =
+    RhythmicOddity.listSum (List.map (fun r => RhythmicOddity.fixRotFormula m k p r) (List.range (2 * m)))
+'RhythmicOddity.burnside_necklace_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+RhythmicOddity.chemillier_truchet_specialization (m k r : Nat) (hm : 1 ≤ m) (hk : 1 ≤ k) :
+  have d := r.gcd (2 * m);
+  have q := 2 * m / d;
+  RhythmicOddity.fixRotFormula m k 0 r =
+    if q % 2 = 1 ∧ k % q = 0 ∧ k / q ≤ m / q then RhythmicOddity.choose (m / q) (k / q) * 2 ^ (k / q) else 0
+'RhythmicOddity.chemillier_truchet_specialization' depends on axioms: [propext, Classical.choice, Quot.sound]

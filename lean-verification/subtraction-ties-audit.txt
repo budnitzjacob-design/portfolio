@@ -1,0 +1,39 @@
+4d8a846edea48c4692220c4d42afcca648c7e6dc95fe7fb735620b2e3c629dfa  manuscripts/subtraction-ties.pdf
+a2d5eb5dacd9bc59ca67217cd521e3683d7f7f3978f8edbbd7670ee74894035d  manuscripts/sources/subtraction-ties-verification.zip
+
+Lean checks the outcome recurrence, the agreement criterion and the first differing heap.
+
+CumulativeSubtractionTiebreak.outcome_scale (g s2 s1 : Nat) (hg : 0 < g) (hs2 : 0 < s2) (hs1 : 0 < s1) (friendly : Bool)
+  (h : Nat) :
+  CumulativeSubtractionTiebreak.outcome (g * s2) (g * s1) friendly h =
+    have p := CumulativeSubtractionTiebreak.outcome s2 s1 friendly (h / g);
+    (g * p.fst, g * p.snd)
+'CumulativeSubtractionTiebreak.outcome_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+CumulativeSubtractionTiebreak.outcome_eq_fStair (s2 s1 : Nat) (hs2 : 0 < s2) (h12 : s2 < s1) (hnd : s1 < 2 * s2)
+  (friendly : Bool) (h : Nat) :
+  (h < s2 / (s1 - s2) * (s1 + s2) + s2 + if s2 % (s1 - s2) = 0 then 0 else s2) →
+    CumulativeSubtractionTiebreak.outcome s2 s1 friendly h = CumulativeSubtractionTiebreak.fStair s2 s1 h
+'CumulativeSubtractionTiebreak.outcome_eq_fStair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CumulativeSubtractionTiebreak.conjecture_11 (g k : Nat) (hg : 1 ≤ g) (hk : 1 ≤ k) (h : Nat) :
+  CumulativeSubtractionTiebreak.outcomeFvF (g * k) (g * (k + 1)) h =
+    CumulativeSubtractionTiebreak.outcomeAvA (g * k) (g * (k + 1)) h
+'CumulativeSubtractionTiebreak.conjecture_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+CumulativeSubtractionTiebreak.conjecture_12_exact (s2 s1 : Nat) (hs2 : 0 < s2) (h12 : s2 < s1) (hnd : s1 < 2 * s2)
+  (hndiv : ¬s1 - s2 ∣ s2) :
+  have d := s1 - s2;
+  have n := s2 / d;
+  have hStar := (n + 2) * s2 + n * s1;
+  CumulativeSubtractionTiebreak.outcomeFvF s2 s1 hStar = (n * s1 + s2, (n + 1) * s2) ∧
+    CumulativeSubtractionTiebreak.outcomeAvA s2 s1 hStar = (n * s1 + s2, n * s1) ∧
+      CumulativeSubtractionTiebreak.outcomeFvF s2 s1 hStar ≠ CumulativeSubtractionTiebreak.outcomeAvA s2 s1 hStar ∧
+        ∀ (h : Nat),
+          h < hStar →
+            CumulativeSubtractionTiebreak.outcomeFvF s2 s1 h = CumulativeSubtractionTiebreak.outcomeAvA s2 s1 h
+'CumulativeSubtractionTiebreak.conjecture_12_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+CumulativeSubtractionTiebreak.complete_non_dominant_dichotomy (s2 s1 : Nat) (hs2 : 0 < s2) (h12 : s2 < s1)
+  (hnd : s1 < 2 * s2) :
+  (∃ h, CumulativeSubtractionTiebreak.outcomeFvF s2 s1 h ≠ CumulativeSubtractionTiebreak.outcomeAvA s2 s1 h) ↔
+    ¬s1 - s2 ∣ s2
+'CumulativeSubtractionTiebreak.complete_non_dominant_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

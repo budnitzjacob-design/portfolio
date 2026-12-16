@@ -24,7 +24,7 @@
 <section aria-label="Proof directory" id="directory">
 <div class="directory-tools" hidden>
 <form id="directory-search" role="search"><label class="visually-hidden" for="directory-query">Search titles</label><input autocomplete="off" id="directory-query" placeholder="Search titles" spellcheck="false" type="search"/></form>
-<div aria-label="Filter proofs" class="index-filters" role="group"><button aria-pressed="false" class="index-filter directory-button" data-filter="priority" title="Likely first public result for the claim described in the entry" type="button"><span aria-hidden="true" class="priority-badge">🏆</span> Priority (94)</button><button aria-pressed="false" class="index-filter directory-button" data-filter="novel" title="Likely original result, proof or construction described in the entry" type="button"><span aria-hidden="true">★</span> Novel (248)</button><button aria-pressed="false" class="index-filter directory-button" data-filter="lean" title="All stated results or main theorem checked in Lean, including exact native replay" type="button">Lean Verified (170)</button></div>
+<div aria-label="Filter proofs" class="index-filters" role="group"><button aria-pressed="false" class="index-filter directory-button" data-filter="priority" title="Likely first public result for the claim described in the entry" type="button"><span aria-hidden="true" class="priority-badge">🏆</span> Priority (96)</button><button aria-pressed="false" class="index-filter directory-button" data-filter="novel" title="Likely original result, proof or construction described in the entry" type="button"><span aria-hidden="true">★</span> Novel (251)</button><button aria-pressed="false" class="index-filter directory-button" data-filter="lean" title="All stated results or main theorem checked in Lean, including exact native replay" type="button">Lean Verified (171)</button></div>
 <button class="directory-button" id="directory-toggle" type="button">Expand all</button>
 </div>
 <nav aria-label="Proofs by subfield" class="directory-list" data-group-label="subfield">
@@ -261,6 +261,12 @@
 <li data-lean data-last><a href="/mathematics/gyarfas-two-moves" title="Liu used a forward shift to force a cycle. AFTD later studied how a robber survives two turns on that cycle. This paper compares two possible moves before committing to either. It gives three cops a four-turn guarantee on connected graphs with no induced six-vertex path or four-cycle with a two-edge tail. The earlier arguments overlap closely, so originality and priority remain uncertain."><span aria-hidden="true" class="pixel paper-icon"></span><span class="entry-title">Two moves at the end of a Gyárfás path</span></a></li>
 </ul>
 <details class="topic-note" id="note-induced-paths"><summary><small>Research note</small> How many cops suffice without long induced paths?</summary><div><time datetime="2026-12-14">2026-12-14</time><p>Cops choose starting vertices on a connected graph, then the robber chooses a vertex. Each side can stay put or move its pieces one edge per turn. Capture occurs when a cop reaches the robber. An induced path has no edges between nonconsecutive vertices.</p><p>Sivaraman asks whether k − 3 cops suffice on every connected graph with no induced path on k vertices, for k ≥ 5. The archive proves capture within k − 2 cop turns under additional induced exclusions. For k = 6, three cops can capture the robber within four turns if the graph also excludes an induced square with a two-edge tail.</p><p>The restrictions matter. The proof leaves the general question for k ≥ 6 unresolved. Liu’s earlier path shift and later work on the robber’s escape overlap the argument closely enough that this review awards no priority.</p><p class="note-sources"><a href="https://arxiv.org/abs/1903.01338">Sivaraman, Conjecture 0.1</a> · <a href="https://arxiv.org/abs/2610.36290">Further path restrictions</a> · <a href="/mathematics/gyarfas-two-moves">Restricted theorem and source comparison</a></p></div></details></details>
+<details class="subfield" id="subfield-cumulative-subtraction">
+<summary><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Cumulative subtraction</span><span class="item-count">(1)</span></summary>
+<ul>
+<li data-priority data-novel data-lean data-last><a href="/mathematics/subtraction-ties" title="The source conjectures which rules show a difference and predicts the first heap. This gives a proof of the predicted threshold and exact scores."><span aria-hidden="true" class="pixel paper-icon"></span><span class="entry-title">When tie breaking changes a cumulative subtraction game</span><span class="entry-marks"><span aria-label="Likely priority" class="priority-badge" role="img" title="Likely priority">🏆</span><span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span></a></li>
+</ul>
+</details>
 <details class="subfield" id="subfield-data-compression">
 <summary><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Data compression</span><span class="item-count">(1)</span></summary>
 <ul>
@@ -443,14 +449,14 @@
 <li data-novel data-lean data-last><a href="/mathematics/strong-seymour-21" title="Dzitsoev already gave a 36-vertex obstruction. This family gives 21 vertices for both oriented graphs and tournaments. Minimality and record priority remain open."><span aria-hidden="true" class="pixel paper-icon"></span><span class="entry-title">Strong Seymour obstructions on twenty-one vertices</span><span class="entry-marks"><span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span></a></li>
 </ul>
 </details>
-</div>
-<div class="directory-column">
 <details class="subfield" id="subfield-group-theory">
 <summary><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Group theory</span><span class="item-count">(1)</span></summary>
 <ul>
 <li data-lean data-last><a href="/mathematics/sun-distinct-powers" title="This independent proof uses a directed graph. The September 2026 Kourovka Notebook already covers torsion-free groups and gives an explicit order bound. The full conjecture remains open."><span aria-hidden="true" class="pixel paper-icon"></span><span class="entry-title">Distinct powers in groups with large element orders</span></a></li>
 </ul>
 </details>
+</div>
+<div class="directory-column">
 <details class="subfield" id="subfield-hypergames">
 <summary><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Hypergames</span><span class="item-count">(1)</span></summary>
 <ul>
@@ -504,6 +510,12 @@
 <li data-priority data-novel data-last><a href="/mathematics/c4-third" title="The earlier degree strategy gives constants below 0.16. Counting available pairs by endpoint class gives one third for large boards. Likely priority concerns this quantitative guarantee. The optimal constant is unknown."><span aria-hidden="true" class="pixel paper-icon"></span><span class="entry-title">A one-third lower bound for the Maker–Breaker four-cycle game</span><span class="entry-marks"><span aria-label="Likely priority" class="priority-badge" role="img" title="Likely priority">🏆</span><span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span></a></li>
 </ul>
 </details>
+<details class="subfield" id="subfield-maker-breaker-sabotage-game">
+<summary><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Maker–Breaker sabotage game</span><span class="item-count">(1)</span></summary>
+<ul>
+<li data-priority data-novel data-last><a href="/mathematics/bipartite-sabotage" title="The source asks whether its upper bound is exact. The trap strategy gives a strictly smaller bound for large parts and specific counterexamples."><span aria-hidden="true" class="pixel paper-icon"></span><span class="entry-title">A smaller sabotage bound for complete bipartite graphs</span><span class="entry-marks"><span aria-label="Likely priority" class="priority-badge" role="img" title="Likely priority">🏆</span><span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span></a></li>
+</ul>
+</details>
 <details class="subfield" id="subfield-mathematical-linguistics">
 <summary><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Mathematical linguistics</span><span class="item-count">(1)</span></summary>
 <ul>
@@ -542,6 +554,12 @@
 <li data-priority data-novel data-lean><a href="/mathematics/weak-relevant-term" title="Likely priority for terminating search with derivation extraction for the binary-block calculus of De Martin Polo and Gao. Viganò already achieved the same space bound for the logic using a different calculus."><span aria-hidden="true" class="pixel paper-icon"></span><span class="entry-title">Terminating Nested Proof Search for Positive Basic Relevant Logic</span><span class="entry-marks"><span aria-label="Likely priority" class="priority-badge" role="img" title="Likely priority">🏆</span><span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span></a></li>
 <li data-priority data-novel data-lean><a href="/mathematics/onto-epistemic" title="How can a single calculus capture four or nine truth values? Grigoriev identified the corresponding frames. These two finite extensions appear to answer the remaining axiomatization question first. The underlying Boolean and Kleene results are classical. Priority for the separate weakened valuation conditions remains open."><span aria-hidden="true" class="pixel paper-icon"></span><span class="entry-title">Two finite calculi for onto-epistemic logic</span><span class="entry-marks"><span aria-label="Likely priority" class="priority-badge" role="img" title="Likely priority">🏆</span><span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span></a></li>
 <li data-priority data-novel data-lean data-last><a href="/mathematics/two-verb-syllogistic" title="Kruckman and Moss used arbitrarily many verbs. Iterating one of two fixed verbs gives a new bounded-premise obstruction with just two nouns. The one-verb case is separate."><span aria-hidden="true" class="pixel paper-icon"></span><span class="entry-title">Two verbs suffice for syllogistic incompleteness</span><span class="entry-marks"><span aria-label="Likely priority" class="priority-badge" role="img" title="Likely priority">🏆</span><span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span></a></li>
+</ul>
+</details>
+<details class="subfield" id="subfield-mathematical-music-theory">
+<summary><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Mathematical music theory</span><span class="item-count">(1)</span></summary>
+<ul>
+<li data-novel data-last><a href="/mathematics/rhythmic-antipodes" title="Chemillier and Truchet counted the zero-pair case. This gives joint counts by onsets and antipodal pairs for rotations and reflections. Priority for the positive-p formulas remains provisional."><span aria-hidden="true" class="pixel paper-icon"></span><span class="entry-title">Counting rhythms with a prescribed number of antipodal pairs</span><span class="entry-marks"><span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span></a></li>
 </ul>
 </details>
 <details class="subfield" id="subfield-mathematical-phylogenetics">
@@ -780,7 +798,7 @@
 </section>
 </div>
 </div>
-<footer><span id="file-status" role="status">315 titles in 86 subfields</span><a href="/mathematics/selected/">Selected Results</a><a href="/mathematics/daily-progress/">Daily Progress</a><a aria-current="page" href="/mathematics">Proof Archive</a><a href="/math-proof-priority.html">Priority review</a><a href="/manuscripts/sources/reading-editions-2026-12-07.zip">Reading-edition sources</a><a href="/math-proof-lean.html">Lean coverage</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/tree/main/public-archive">Verification archive</a></footer>
+<footer><span id="file-status" role="status">318 titles in 89 subfields</span><a href="/mathematics/selected/">Selected Results</a><a href="/mathematics/daily-progress/">Daily Progress</a><a aria-current="page" href="/mathematics">Proof Archive</a><a href="/math-proof-priority.html">Priority review</a><a href="/manuscripts/sources/reading-editions-2026-12-07.zip">Reading-edition sources</a><a href="/math-proof-lean.html">Lean coverage</a><a href="https://github.com/budnitzjacob-design/math-proofs-record/tree/main/public-archive">Verification archive</a></footer>
 </div>
 </main>
 <script defer="" src="/math-directory.js?v=notes-1"></script>

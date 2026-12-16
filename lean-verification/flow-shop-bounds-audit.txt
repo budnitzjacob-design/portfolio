@@ -1,0 +1,224 @@
+145e6158171a8ea068b1a68b53c0b3a20c271d05271ce40fda74f393bf318ed9  manuscripts/flow-shop-bounds.pdf
+5c77fa7abe1af71e19fc41f1b124964ed6c3a61ea3264732fc84a94a998efff2  manuscripts/sources/flow-shop-bounds-verification.zip
+
+Lean checks the two-job theorem and arithmetic lemmas for the ratio and rounding arguments. The improved first-fit bound, scheduling reductions, dynamic program and uniform running time have written proofs.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'DpfspTwoJobMf.ffAux_peel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DpfspTwoJobMf.ffSucceeds_peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DpfspTwoJobMf.peelAux_first_ge' depends on axioms: [propext, Quot.sound]
+'DpfspTwoJobMf.replaceOne_makespan_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DpfspTwoJobMf.twoJob_ff_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DpfspTwoJobMf.shop_card_le_two_of_lt' depends on axioms: [propext, Quot.sound]
+'DpfspTwoJobMf.ff_succeeds_in_twoJob_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DpfspTwoJobMf.mf_improved_threshold_contradiction' depends on axioms: [propext, Quot.sound]
+'DpfspTwoJobMf.mf_strict_improvement_all_k_m' depends on axioms: [propext, Quot.sound]
+'DpfspTwoJobMf.mf_branch_crossover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DpfspPtas.shopMakespan_scale' depends on axioms: [propext]
+'DpfspPtas.shopMakespan_append_le' depends on axioms: [propext, Quot.sound]
+'DpfspPtas.shopMakespan_split_large_small' depends on axioms: [propext, Quot.sound]
+'DpfspPtas.large_count_lt_D' depends on axioms: [propext, Quot.sound]
+'DpfspPtas.bucket_le_R' depends on axioms: [propext, Quot.sound]
+'DpfspPtas.shopMakespan_roundDown_le' depends on axioms: [propext, Quot.sound]
+'DpfspPtas.feasible_shop_residual_ge_small' depends on axioms: [propext, Quot.sound]
+'DpfspPtas.feasible_schedule_residual_ge_small' depends on axioms: [propext, Quot.sound]
+'DpfspPtas.greedyPack_complete' depends on axioms: [propext, Quot.sound]
+'DpfspPtas.greedyPack_shop_overshoot' depends on axioms: [propext, Quot.sound]
+'DpfspPtas.dual_shop_makespan_bound' depends on axioms: [propext, Quot.sound]
+'DpfspPtas.ptas_geometric_search_bound' depends on axioms: [propext, Quot.sound]
+FlowShop.lean:1984:5: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FlowShop.lean:1984:18: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FlowShop.lean:1984:31: warning: Variable name `hrk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hrk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FlowShop.lean:2091:5: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'DpfspH5Tight.opt_nonempty_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DpfspH5Tight.shop_nonlead_sum_le_opt' depends on axioms: [propext, Quot.sound]
+'DpfspH5Tight.concave_swap_strict' depends on axioms: [propext, Quot.sound]
+'DpfspH5Tight.secant_pointwise_le' depends on axioms: [propext, Quot.sound]
+'DpfspH5Tight.concave_balanced_bound' depends on axioms: [propext, Quot.sound]
+'DpfspH5Tight.balanced_num_eq_two_level' depends on axioms: [propext, Quot.sound]
+'DpfspH5Tight.cauchy_schwarz_recip' depends on axioms: [propext, Quot.sound]
+'DpfspH5Tight.concave_jensen_bound' depends on axioms: [propext, Quot.sound]
+'DpfspH5Tight.h5_general_upper_bound' depends on axioms: [propext, Quot.sound]
+'DpfspH5Tight.h5_exact_upper_m_ge_k' depends on axioms: [propext, Quot.sound]
+'DpfspH5Tight.r_eq_k_dominated_by_F1' depends on axioms: [propext, Quot.sound]
+'DpfspH5Tight.h5_lower_bound_instance' depends on axioms: [propext, Quot.sound]
+'DpfspH5Tight.F_star_ge_G_branch' depends on axioms: [propext, Quot.sound]
+'DpfspH5Tight.F_star_5_3_strict_gt_G' does not depend on any axioms
+'DpfspH5Tight.h5_strict_ub_improvement_all_k_m' depends on axioms: [propext, Quot.sound]
+'DpfspH5Tight.benchmark_k4_m2' does not depend on any axioms
+DpfspTwoJobMf.ffAux_peel_eq (m T k load1 lead1 : Nat) (restShops : List (Nat × Nat)) (ps : List Nat) :
+  DpfspTwoJobMf.ffAux m T (k + 1) ((load1, lead1) :: restShops) ps =
+    DpfspTwoJobMf.ffAux m T k restShops (DpfspTwoJobMf.peelAux m T load1 lead1 ps).snd
+DpfspTwoJobMf.ffSucceeds_peel (k m T p1 : Nat) (ps : List Nat) (hp1 : m * p1 ≤ T) :
+  DpfspTwoJobMf.ffSucceeds (k + 1) m T (p1 :: ps) =
+    DpfspTwoJobMf.ffSucceeds k m T (DpfspTwoJobMf.peelAux m T p1 p1 ps).snd
+DpfspTwoJobMf.peelAux_first_ge {m T load lead q : Nat} {ps : List Nat} (hs : DpfspTwoJobMf.IsSortedDesc ps)
+  (hq : q ∈ ps) (hfit : load + q + (m - 1) * lead ≤ T) :
+  ∃ r rs, (DpfspTwoJobMf.peelAux m T load lead ps).fst = r :: rs ∧ q ≤ r
+DpfspTwoJobMf.replaceOne_makespan_le {m r q : Nat} (hqr : q ≤ r) (s : List Nat) :
+  DpfspTwoJobMf.shopMakespan m (DpfspTwoJobMf.replaceOne r q s) ≤ DpfspTwoJobMf.shopMakespan m s
+DpfspTwoJobMf.twoJob_ff_exact (k m T : Nat) (hm : 1 ≤ m) (jobs : List Nat) :
+  DpfspTwoJobMf.IsSortedDesc jobs →
+    Nonempty (DpfspTwoJobMf.TwoJobSol k m T jobs) → DpfspTwoJobMf.ffSucceeds k m T jobs = true
+DpfspTwoJobMf.shop_card_le_two_of_lt {m pMin : Nat} (hm : 1 ≤ m) {s : List Nat} (hmin : ∀ (x : Nat), x ∈ s → pMin ≤ x)
+  (hlt : DpfspTwoJobMf.shopMakespan m s < (m + 2) * pMin) : s.length ≤ 2
+DpfspTwoJobMf.ff_succeeds_in_twoJob_regime {k m T opt pMin : Nat} (hm : 1 ≤ m) {jobs : List Nat}
+  (hsort : DpfspTwoJobMf.IsSortedDesc jobs) (hmin : ∀ (x : Nat), x ∈ jobs → pMin ≤ x) (shops : List (List Nat))
+  (hlen : shops.length ≤ k) (hmk : ∀ (s : List Nat), s ∈ shops → DpfspTwoJobMf.shopMakespan m s ≤ opt)
+  (hcnt : ∀ (x : Nat), DpfspTwoJobMf.countNat x shops.flatten = DpfspTwoJobMf.countNat x jobs)
+  (hopt_lt : opt < (m + 2) * pMin) (hT : opt ≤ T) : DpfspTwoJobMf.ffSucceeds k m T jobs = true
+DpfspTwoJobMf.mf_improved_threshold_contradiction {k m T opt pMin : Nat} (_hk : 3 ≤ k) (_hm : 1 ≤ m)
+  (hT_branch1 : (k * (m + 2) + (k - 1)) * opt ≤ k * (m + 2) * T)
+  (hT_branch2 : ((k - 1) * (m + 1) + (k - 2)) * opt ≤ (k - 1) * (m + 1) * T)
+  (hfail :
+    (k - 1) * (m + 1) * T < ((k - 1) * (m + 1) + (k - 2)) * opt ∨
+      k * T < k * opt + (k - 1) * pMin ∧ (m + 2) * pMin ≤ opt) :
+  False
+DpfspTwoJobMf.mf_strict_improvement_all_k_m {k m : Nat} (_hk : 3 ≤ k) (_hm : 1 ≤ m) :
+  (k - 1) * (k * (m + 1)) < (k - 1) * (k * (m + 2)) ∧ (k - 2) * (k * (m + 1)) < (k - 1) * ((k - 1) * (m + 1))
+DpfspTwoJobMf.mf_branch_crossover {k m : Nat} (hk : 3 ≤ k) :
+  (k - 2) * (k * (m + 2)) ≤ (k - 1) * ((k - 1) * (m + 1)) ↔ k * (k - 2) ≤ m + 1
+DpfspPtas.shopMakespan_scale (m R : Nat) (s : List Nat) :
+  DpfspPtas.shopMakespan m (List.map (fun x => R * x) s) = R * DpfspPtas.shopMakespan m s
+DpfspPtas.shopMakespan_append_le (m : Nat) (A B : List Nat) :
+  DpfspPtas.shopMakespan m (A ++ B) ≤ DpfspPtas.shopMakespan m A + DpfspPtas.sumList B + (m - 1) * DpfspPtas.maxList B
+DpfspPtas.shopMakespan_split_large_small (m D T : Nat) (s : List Nat) :
+  DpfspPtas.shopMakespan m (List.filter (DpfspPtas.isLarge D T) s) +
+      DpfspPtas.sumList (List.filter (DpfspPtas.isSmall D T) s) ≤
+    DpfspPtas.shopMakespan m s
+DpfspPtas.large_count_lt_D {m D T : Nat} (hD : 0 < D) (s : List Nat) (hmk : DpfspPtas.shopMakespan m s ≤ T)
+  (hlarge : ∀ (x : Nat), x ∈ s → T < D * x) : s.length < D
+DpfspPtas.bucket_le_R {m T R p : Nat} (hm : 1 ≤ m) (hT : 0 < T) (hfit : m * p ≤ T) : DpfspPtas.bucket T R p ≤ R
+DpfspPtas.shopMakespan_roundDown_le (m T R : Nat) (L : List Nat) :
+  DpfspPtas.shopMakespan m (List.map (DpfspPtas.roundDown T R) L) ≤ R * DpfspPtas.shopMakespan m L
+DpfspPtas.feasible_shop_residual_ge_small {m D T R : Nat} (s : List Nat) (hmk : DpfspPtas.shopMakespan m s ≤ T) :
+  DpfspPtas.shopMakespan m (List.map (DpfspPtas.roundDown T R) (List.filter (DpfspPtas.isLarge D T) s)) ≤ R * T ∧
+    DpfspPtas.sumList (List.map (fun x => R * x) (List.filter (DpfspPtas.isSmall D T) s)) ≤
+      R * T - DpfspPtas.shopMakespan m (List.map (DpfspPtas.roundDown T R) (List.filter (DpfspPtas.isLarge D T) s))
+DpfspPtas.feasible_schedule_residual_ge_small {m D T R : Nat} (shops : List (List Nat))
+  (hmk : ∀ (s : List Nat), s ∈ shops → DpfspPtas.shopMakespan m s ≤ T) :
+  DpfspPtas.sumList (List.map (fun x => R * x) (List.filter (DpfspPtas.isSmall D T) shops.flatten)) ≤
+    DpfspPtas.sumList
+      (List.map
+        (fun s =>
+          R * T - DpfspPtas.shopMakespan m (List.map (DpfspPtas.roundDown T R) (List.filter (DpfspPtas.isLarge D T) s)))
+        shops)
+DpfspPtas.greedyPack_complete (caps rem : List Nat) (hpos : ∀ (x : Nat), x ∈ rem → 0 < x)
+  (hvol : DpfspPtas.sumList rem ≤ DpfspPtas.sumList caps) : (DpfspPtas.greedyPack caps rem).snd = []
+DpfspPtas.greedyPack_shop_overshoot (caps rem : List Nat) (p : List Nat × Nat) :
+  p ∈ (DpfspPtas.greedyPack caps rem).fst.zip caps → DpfspPtas.sumList p.fst ≤ p.snd + DpfspPtas.maxList p.fst
+DpfspPtas.dual_shop_makespan_bound {m q T : Nat} (hm : 1 ≤ m) (hq : 1 ≤ q) (hT : 0 < T) (L M : List Nat)
+  (hL_len : L.length < 2 * m * q)
+  (hL_fit :
+    DpfspPtas.shopMakespan m (List.map (DpfspPtas.roundDown T (2 * q * (2 * m * q + m - 1))) L) ≤
+      2 * q * (2 * m * q + m - 1) * T)
+  (hM_small : ∀ (p : Nat), p ∈ M → 2 * m * q * p ≤ T)
+  (hM_pack :
+    DpfspPtas.sumList (List.map (fun x => 2 * q * (2 * m * q + m - 1) * x) M) ≤
+      2 * q * (2 * m * q + m - 1) * T -
+          DpfspPtas.shopMakespan m (List.map (DpfspPtas.roundDown T (2 * q * (2 * m * q + m - 1))) L) +
+        DpfspPtas.maxList (List.map (fun x => 2 * q * (2 * m * q + m - 1) * x) M)) :
+  q * DpfspPtas.shopMakespan m (L ++ M) ≤ (q + 1) * T
+DpfspPtas.ptas_geometric_search_bound {q : Nat} (hq : 1 ≤ q) :
+  (3 * q + 1) * (2 * q + 1) * q ≤ (q + 1) * (3 * q) * (2 * q)
+DpfspH5Tight.opt_nonempty_move (m a b restSum OPT : Nat) (hm : m ≥ 1) (hb_le_a : b ≤ a)
+  (hopt : a + b + restSum + (m - 1) * a ≤ OPT) : m * b ≤ OPT ∧ a + restSum + (m - 1) * a ≤ OPT
+DpfspH5Tight.shop_nonlead_sum_le_opt (m a OPT : Nat) (B : List Nat) (hle : ∀ (x : Nat), x ∈ B → x ≤ a)
+  (hopt : m * a + DpfspH5Tight.listSum B ≤ OPT) : (m + B.length) * DpfspH5Tight.listSum B ≤ B.length * OPT
+DpfspH5Tight.concave_swap_strict (m a b : Nat) (hm : m ≥ 2) (ha : a ≥ 1) (hab : a + 2 ≤ b) :
+  ((a - 1) * (m + b - 1) + (b - 1) * (m + a - 1)) * ((m + a) * (m + b - 2)) <
+    (a * (m + b - 2) + (b - 2) * (m + a)) * ((m + a - 1) * (m + b - 1))
+DpfspH5Tight.secant_pointwise_le (m q c : Nat) (hm : m ≥ 2) (hq : q ≥ 1) (hc : c ≥ 1) :
+  (c - 1) * ((m + q - 1) * (m + q)) ≤ (m * (c - 1) + q * (q - 1)) * (m + c - 1)
+DpfspH5Tight.concave_balanced_bound (m q : Nat) (hm : m ≥ 2) (hq : q ≥ 1) (cs : List Nat) :
+  (∀ (c : Nat), c ∈ cs → c ≥ 1) →
+    DpfspH5Tight.fracSumNum m cs * ((m + q - 1) * (m + q)) ≤
+      (m * (DpfspH5Tight.listSum cs - cs.length) + cs.length * (q * (q - 1))) * DpfspH5Tight.fracSumDen m cs
+DpfspH5Tight.balanced_num_eq_two_level (k m r : Nat) (hr : r ≥ 1) (hrk : r ≤ k) :
+  have q := k / r;
+  have rem := k % r;
+  rem * q * (m + q - 1) + (r - rem) * (q - 1) * (m + q) = m * (k - r) + r * (q * (q - 1))
+DpfspH5Tight.cauchy_schwarz_recip (xs : List Nat) :
+  (∀ (x : Nat), x ∈ xs → x ≥ 1) →
+    xs.length * xs.length * DpfspH5Tight.recipSumDen xs ≤ DpfspH5Tight.listSum xs * DpfspH5Tight.recipSumNum xs
+DpfspH5Tight.concave_jensen_bound (m : Nat) (hm : m ≥ 2) (cs : List Nat) (hcs : ∀ (c : Nat), c ∈ cs → c ≥ 1) :
+  DpfspH5Tight.fracSumNum m cs * (cs.length * (m - 1) + DpfspH5Tight.listSum cs) ≤
+    cs.length * (DpfspH5Tight.listSum cs - cs.length) * DpfspH5Tight.fracSumDen m cs
+DpfspH5Tight.h5_general_upper_bound (k m r C_H5 OPT P p_n sumLead sumNonLead : Nat) (hm : m ≥ 2) (hr : r ≥ 1)
+  (hrk : r < k) (hL9 : k * C_H5 ≤ P + (m - 1) * (sumLead + sumNonLead) + (k - 1) * p_n)
+  (hOpt : P + (m - 1) * (sumLead + (k - r) * p_n) ≤ k * OPT)
+  (hNonLead : (m + k / r - 1) * (m + k / r) * sumNonLead ≤ (m * (k - r) + r * (k / r * (k / r - 1))) * OPT) :
+  DpfspH5Tight.F_den k m r * C_H5 + (m - 1) * (k - r) * ((m + k / r - 1) * (m + k / r)) * p_n ≤
+    DpfspH5Tight.F_num k m r * OPT + (k - 1) * ((m + k / r - 1) * (m + k / r)) * p_n
+DpfspH5Tight.h5_exact_upper_m_ge_k (k m r C_H5 OPT P p_n sumLead sumNonLead : Nat) (hk : k ≥ 2) (hmk : m ≥ k)
+  (hr : r ≥ 1) (hrk : r < k) (hL9 : k * C_H5 ≤ P + (m - 1) * (sumLead + sumNonLead) + (k - 1) * p_n)
+  (hOpt : P + (m - 1) * (sumLead + (k - r) * p_n) ≤ k * OPT)
+  (hNonLead : (m + k / r - 1) * (m + k / r) * sumNonLead ≤ (m * (k - r) + r * (k / r * (k / r - 1))) * OPT) :
+  DpfspH5Tight.F_den k m r * C_H5 ≤ DpfspH5Tight.F_num k m r * OPT
+DpfspH5Tight.r_eq_k_dominated_by_F1 (k m : Nat) (hk : k ≥ 2) (hmk : m ≥ k) :
+  (k * (m + 2) + (k - 1)) * DpfspH5Tight.F_den k m 1 ≤ DpfspH5Tight.F_num k m 1 * (k * (m + 2))
+DpfspH5Tight.h5_lower_bound_instance (k m r N : Nat) (hk : k ≥ 2) (hm : m ≥ 2) (hr : r ≥ 1) (hrk : r < k)
+  (hN : N > m + k / r) :
+  have q := k / r;
+  have rem := k % r;
+  have T_star := (m + q) * (m + q - 1);
+  have x1 := N * (m + q - 1);
+  have x2 := N * (m + q);
+  x2 > x1 ∧
+    x1 > T_star ∧
+      rem * (q + 1) + (r - rem) * q = k ∧
+        (m + q) * x1 = N * T_star ∧
+          (m + q - 1) * x2 = N * T_star ∧
+            m * (rem * (q + 1) * x1 + (r - rem) * q * x2) + (k - r) * N * T_star = DpfspH5Tight.F_num k m r * N
+DpfspH5Tight.F_star_ge_G_branch (k m c : Nat) (hk : k ≥ 2) (hm : m ≥ 2) (hc : c ≥ 2) (hck : c ≤ k) :
+  have r := (k + c - 1) / c;
+  1 ≤ r ∧
+    r < k ∧
+      (k * (m + c - 1) + m * k - r * (m + c - 1)) * DpfspH5Tight.F_den k m r ≤
+        DpfspH5Tight.F_num k m r * (k * (m + c - 1))
+DpfspH5Tight.F_star_5_3_strict_gt_G : DpfspH5Tight.F_num 5 3 2 * 50 = DpfspH5Tight.F_den 5 3 2 * 63 ∧ 63 * 35 > 43 * 50
+DpfspH5Tight.h5_strict_ub_improvement_all_k_m (k m r : Nat) (hk : k ≥ 3) (hm : m ≥ 2) (hr : r ≥ 1) (hrk : r < k) :
+  (k - 1) * m < (m - 1) * (k - 1) * (m + 2) ∧
+    (m - 1) * (r * (k - r)) * m < (m - 1) * (k - 1) * (r * (m - 1) + k) ∧
+      (m - 1) * (r * (k - r)) * (m * (m + 2)) + (k - 1 - (m - 1) * (k - r)) * (m * (r * (m - 1) + k)) <
+        (m - 1) * (k - 1) * ((m + 2) * (r * (m - 1) + k))
+DpfspH5Tight.benchmark_k4_m2 :
+  DpfspH5Tight.F_num 4 2 1 * 48 ≤ DpfspH5Tight.F_den 4 2 1 * 59 ∧
+    (DpfspH5Tight.F_num 4 2 2 * 16 + DpfspH5Tight.F_den 4 2 2 * 1) * 48 = DpfspH5Tight.F_den 4 2 2 * 16 * 59 ∧
+      (DpfspH5Tight.F_num 4 2 3 * 16 + DpfspH5Tight.F_den 4 2 3 * 2) * 48 ≤ DpfspH5Tight.F_den 4 2 3 * 16 * 59 ∧
+        19 * 48 ≤ 16 * 59 ∧ 59 * 8 < 11 * 48
+2 1 17601
+2 2 17973
+2 3 18259
+2 4 18500
+2 8 19109
+3 1 21311
+3 2 21454
+3 3 21490
+3 4 21692
+3 8 21868
+4 1 22299
+4 2 22535
+4 3 22319
+4 4 22201
+4 8 21778

@@ -1,0 +1,35 @@
+52d356013cd57ca3876e52980e245adef2d0c0c33ef3180d207a196ab16baa76  manuscripts/tier-support.pdf
+ed7b7b69afe5636be16760c6c4b48cefc22cebc3c446a78b273e5338bb1f53ac  manuscripts/sources/tier-support-verification.zip
+
+Lean checks factor persistence, the equivalences and the all-width obstruction in a three-state projection model. The probability interpretation and fixed-alphabet counting argument are written proofs.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+MayerPTSL.maxProj_posProj {α : Type} (P : α → ProjProb) (w : List α) : PosProj P w (maxProj P w)
+'MayerPTSL.maxProj_posProj' does not depend on any axioms
+MayerPTSL.minProj_posProj {α : Type} (P : α → ProjProb) (w : List α) : PosProj P w (minProj P w)
+'MayerPTSL.minProj_posProj' depends on axioms: [propext]
+MayerPTSL.always_factor_persists {α : Type} {P : α → ProjProb} {w u : List α} {g : List (Sym α)} (hu : PosProj P w u)
+  (hg_all : factorAllAlways P g = true) (hfac : isFactor g (pad (maxProj P w))) : isFactor g (pad u)
+'MayerPTSL.always_factor_persists' depends on axioms: [propext, Quot.sound]
+MayerPTSL.mayer_conjecture_always_projected {α : Type} (P : α → ProjProb) (G : List (List (Sym α)))
+  (hG : ∀ (g : List (Sym α)), g ∈ G → factorAllAlways P g = true) (w : List α) :
+  ptslAccepts P G w ↔ tslAccepts (maxTier P) G w
+'MayerPTSL.mayer_conjecture_always_projected' depends on axioms: [propext, Quot.sound]
+MayerPTSL.extended_active_factor_equivalence {α : Type} (P : α → ProjProb) (G : List (List (Sym α)))
+  (hG : ∀ (g : List (Sym α)), g ∈ G → factorHasNever P g = false → factorAllAlways P g = true) (w : List α) :
+  ptslAccepts P G w ↔ tslAccepts (maxTier P) (List.filter (fun g => !factorHasNever P g) G) w
+'MayerPTSL.extended_active_factor_equivalence' depends on axioms: [propext, Quot.sound]
+MayerPTSL.strengthened_triviality_subclass {α : Type} (P : α → ProjProb) (G : List (List (Sym α)))
+  (hG : ∀ (g : List (Sym α)), g ∈ G → factorAllAlways P g = false) (w : List α) : ptslAccepts P G w
+'MayerPTSL.strengthened_triviality_subclass' depends on axioms: [propext, Quot.sound]
+MayerPTSL.unitary_always_mixed_tsl_equivalence {α : Type} (P : α → ProjProb) (G : List (List (Sym α)))
+  (hG : ∀ (g : List (Sym α)), g ∈ G → factorAllAlways P g = true → g.length = 1) (w : List α) :
+  ptslAccepts P G w ↔ tslAccepts (minTier P) (List.filter (factorAllAlways P) G) w
+'MayerPTSL.unitary_always_mixed_tsl_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+MayerPTSL.ptsl1_always_tsl1 {α : Type} (P : α → ProjProb) (G : List (List (Sym α)))
+  (h1 : ∀ (g : List (Sym α)), g ∈ G → g.length = 1) (w : List α) :
+  ptslAccepts P G w ↔ tslAccepts (minTier P) (List.filter (factorAllAlways P) G) w
+'MayerPTSL.ptsl1_always_tsl1' depends on axioms: [propext, Classical.choice, Quot.sound]
+MayerPTSL.mayer_witness_not_tsl_any_k (k : Nat) (T : ABC → Bool) (G' : List (List (Sym ABC)))
+  (hk : ∀ (g : List (Sym ABC)), g ∈ G' → g.length ≤ k) : ∃ w, ¬(ptslAccepts P_mayer G_mayer w ↔ tslAccepts T G' w)
+'MayerPTSL.mayer_witness_not_tsl_any_k' depends on axioms: [propext, Classical.choice, Quot.sound]

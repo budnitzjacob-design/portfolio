@@ -1,0 +1,177 @@
+60e696edb0650823bc10c36819ed4b81e0be8ea44a93f43b55f435b4cf9f5984  manuscripts/enum-mb.pdf
+b85c152e2407f2da87b1c7226288e8b813f480f67e4addef79768abf725e55e5  manuscripts/sources/enum-mb-verification.zip
+
+Lean verifies both families of anchor execution bounds, the candidate shop costs, and finite arithmetic. The manuscript links those checks to the scheduling model and derives the two-shop limit using the published upper bound.
+
+Audit.lean:484:47: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Audit.lean:806:68: warning: This simp argument is unused:
+  ite_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hP0, hQ0, Bool.false_eq_true, ite_false, Nat.zero_add] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit.lean:811:37: warning: This simp argument is unused:
+  Bool.false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hP0, hQ0, ite_false, ite_true, Nat.zero_add] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit.lean:811:57: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hP0, hQ0, Bool.false_eq_true, ite_true, Nat.zero_add] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit.lean:811:78: warning: This simp argument is unused:
+  Nat.zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hP0, hQ0, Bool.false_eq_true, ite_false, ite_true] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit.lean:1040:70: warning: This simp argument is unused:
+  ite_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hP0, hQ0, Bool.false_eq_true, ite_false, Nat.zero_add] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit.lean:1045:39: warning: This simp argument is unused:
+  Bool.false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hP0, hQ0, ite_false, ite_true, Nat.zero_add] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit.lean:1045:59: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hP0, hQ0, Bool.false_eq_true, ite_true, Nat.zero_add] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit.lean:1045:80: warning: This simp argument is unused:
+  Nat.zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hP0, hQ0, Bool.false_eq_true, ite_false, ite_true] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit.lean:1425:5: warning: Variable name `hs_lo` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs_lo
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Audit.lean:1477:60: warning: Variable name `hkr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hkr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Audit.lean:1599:59: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Audit.lean:1891:74: warning: This simp argument is unused:
+  Nat.zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.false_eq_true, ite_false, Nat.zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit.lean:1969:70: warning: This simp argument is unused:
+  ite_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hP0, hQ0, Bool.false_eq_true, ite_false, Nat.zero_add] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit.lean:1974:39: warning: This simp argument is unused:
+  Bool.false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hP0, hQ0, ite_false, ite_true, Nat.zero_add] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit.lean:1974:59: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hP0, hQ0, Bool.false_eq_true, ite_true, Nat.zero_add] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit.lean:1974:80: warning: This simp argument is unused:
+  Nat.zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hP0, hQ0, Bool.false_eq_true, ite_false, ite_true] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Audit.lean:2231:82: warning: This simp argument is unused:
+  Nat.zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.false_eq_true, ite_false, Nat.zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+DpfspEnumMB.familyI_opt_upper_bound (k m t : Nat) (hk : k ≥ 2) (hm : m ≥ 1) (ht : t ≥ 1) :
+  have shopBeta := [DpfspEnumMB.lenBeta m t];
+  have shopAlpha := DpfspEnumMB.lenAlpha m t :: List.replicate t (DpfspEnumMB.lenA m t);
+  have shopA := DpfspEnumMB.lenA m t :: List.replicate (2 * t) (DpfspEnumMB.lenB m t);
+  DpfspEnumMB.shopMakespan m shopBeta = DpfspEnumMB.optTargetI m t ∧
+    DpfspEnumMB.shopMakespan m shopAlpha = DpfspEnumMB.optTargetI m t ∧
+      DpfspEnumMB.shopMakespan m shopA = DpfspEnumMB.optTargetI m t
+'DpfspEnumMB.familyI_opt_upper_bound' depends on axioms: [propext, Quot.sound]
+DpfspEnumMB.familyI_enum_mb_lower_bound (k m t : Nat) (hk : k ≥ 2) (hm : m ≥ 1) (ht : t ≥ 1)
+  (va : DpfspEnumMB.ValidAnchorsI k m t) (finalMk : Fin k → Nat)
+  (hrun : DpfspEnumMB.EnumMBRun va.anchors (DpfspEnumMB.initMk m va.anchors) (DpfspEnumMB.remJobsI va) finalMk) :
+  DpfspEnumMB.enumTargetI m t ≤ DpfspEnumMB.maxFin finalMk
+'DpfspEnumMB.familyI_enum_mb_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DpfspEnumMB.familyI_ratio_bound (k m t : Nat) (hk : k ≥ 2) (hm : m ≥ 1) (ht : t ≥ 1)
+  (va : DpfspEnumMB.ValidAnchorsI k m t) (finalMk : Fin k → Nat)
+  (hrun : DpfspEnumMB.EnumMBRun va.anchors (DpfspEnumMB.initMk m va.anchors) (DpfspEnumMB.remJobsI va) finalMk) :
+  (m * (2 * t + 1) + 4 * t * t + t) * DpfspEnumMB.optTargetI m t ≤
+    (m * (2 * t + 1) + 4 * t * t) * DpfspEnumMB.maxFin finalMk
+'DpfspEnumMB.familyI_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DpfspEnumMB.familyI_tier_crossover (m t : Nat) :
+  (t + 1) * (m * (2 * t + 1) + 4 * t * t) > t * (m * (2 * (t + 1) + 1) + 4 * (t + 1) * (t + 1)) ↔ m > 4 * t * (t + 1)
+'DpfspEnumMB.familyI_tier_crossover' depends on axioms: [propext, Classical.choice, Quot.sound]
+DpfspEnumMB.familyI_beats_prop3_m_ge_9 (m : Nat) (hm : m ≥ 9) : 2 * (3 * m + 4) > 1 * (m * (2 * 2 + 1) + 4 * 2 * 2)
+'DpfspEnumMB.familyI_beats_prop3_m_ge_9' depends on axioms: [propext, Quot.sound]
+DpfspEnumMB.k2_asymptotic_tightness (m s : Nat) (hm : m ≥ 1) (hs_lo : s * s ≤ m) (hs_hi : m < (s + 1) * (s + 1)) :
+  have t := (s + 2) / 2;
+  t ≥ 1 ∧ m * (2 * t + 1) + 4 * t * t ≤ (2 * m + 4 * s + 8) * t
+'DpfspEnumMB.k2_asymptotic_tightness' depends on axioms: [propext, Quot.sound]
+DpfspEnumMB.familyJ_opt_upper_bound (k r m : Nat) (hr : r ≥ 3) (hkr : r ≤ k) (hm : m ≥ 1) :
+  have shopBeta := [DpfspEnumMB.lenBetaJ m r];
+  have shopAlpha := [DpfspEnumMB.lenAlphaJ m r, DpfspEnumMB.lenAJ m r];
+  have shopA := DpfspEnumMB.lenAJ m r :: List.replicate r (DpfspEnumMB.lenBJ m r);
+  DpfspEnumMB.shopMakespan m shopBeta = DpfspEnumMB.optTargetJ m r ∧
+    DpfspEnumMB.shopMakespan m shopAlpha = DpfspEnumMB.optTargetJ m r ∧
+      DpfspEnumMB.shopMakespan m shopA = DpfspEnumMB.optTargetJ m r
+'DpfspEnumMB.familyJ_opt_upper_bound' depends on axioms: [propext, Quot.sound]
+DpfspEnumMB.familyJ_enum_mb_lower_bound (k r m : Nat) (hr : r ≥ 3) (hkr : r ≤ k) (hm : m ≥ 1) (hmr : m ≤ r - 1)
+  (va : DpfspEnumMB.ValidAnchorsJ k r m) (finalMk : Fin k → Nat)
+  (hrun : DpfspEnumMB.EnumMBRun va.anchors (DpfspEnumMB.initMk m va.anchors) (DpfspEnumMB.remJobsJ va) finalMk) :
+  DpfspEnumMB.enumTargetJ m r ≤ DpfspEnumMB.maxFin finalMk
+'DpfspEnumMB.familyJ_enum_mb_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DpfspEnumMB.familyJ_beats_prop3 (r m : Nat) (hr : r ≥ 3) (h2m : 2 * m > r - 2) :
+  (r - 1) * (3 * m + 4) > 1 * (m * (r + 1) + r * r)
+'DpfspEnumMB.familyJ_beats_prop3' depends on axioms: [propext, Quot.sound]
+DpfspEnumMB.concrete_k3_m1_beats_prop3 : 15 * 7 > 13 * 8
+'DpfspEnumMB.concrete_k3_m1_beats_prop3' does not depend on any axioms
+DpfspEnumMB.concrete_k3_m2_beats_prop3 : 19 * 10 > 17 * 11
+'DpfspEnumMB.concrete_k3_m2_beats_prop3' does not depend on any axioms
+DpfspEnumMB.concrete_k2_m9_beats_prop3 : 63 * 31 > 61 * 32
+'DpfspEnumMB.concrete_k2_m9_beats_prop3' does not depend on any axioms

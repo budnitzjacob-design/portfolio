@@ -1,0 +1,21 @@
+db25b93799c5d6d3ad8c00ef13b1efddbf20e01b88ce349e77393206eb7a9fd7  manuscripts/missing-window-layer.pdf
+8e815f418e3b6ce59817e81712fa3d6a4a9340a371e8ef5c6a201120c3fee2be  manuscripts/sources/missing-window-layer-verification.zip
+
+Lean 4.37 proves the signed identity, recovery from the remaining multisets, the binary short-walk implication and the complete even family. Independent Python checks all binary words through length 13 and even witnesses through 48.
+
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Even.lean
+'Missing.even_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Two.lean
+'Missing.weights_two_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Missing.weights_skip_two_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Moments.lean
+'Missing.checksum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Recover.lean
+'Missing.recoverMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Walk.lean
+'Missing.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.lean
+'Missing.oddRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Missing.evenBinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+All binary words through 13, signed ternary length 7, even examples through 48 passed.

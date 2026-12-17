@@ -1,0 +1,51 @@
+de9dc41014e84f923d4c40982ee782a73f1ffbb8f80fd15c3f30fd107e8736be  manuscripts/seven-lattice-x-rays.pdf
+d0225ffd3c641e5513cebbae641e4271b07797ee6eed5eb424c4fc9459f2b1fe  manuscripts/sources/seven-lattice-x-rays-verification.zip
+
+Lean proves the minimum for arbitrary unbounded planar lattice sets and seven distinct lattice directions. Python compares the earlier examples, checks their projections, computes the evaluation rank and tests the residue bounds.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mom.lean
+PowerSums.lean
+'Seven.products_of_powerSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+Moments.lean
+'Seven.first_nonzero_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinearFactors.lean
+'Seven.factors_dvd_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.factored_first_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Balance.lean
+'Seven.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Primitive.lean
+Transport.lean
+'Seven.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+Minima.lean
+Grid.lean
+Rectangle.lean
+'Seven.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Score.lean
+Cases.lean
+'Seven.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+Example.lean
+'Seven.figure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cancel.lean
+'Seven.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Parity.lean
+'Seven.parity7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.parity8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.parity9' depends on axioms: [propext, Classical.choice, Quot.sound]
+SevenLines.lean
+'Seven.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.exact_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+[(0, 1), (1, 0), (1, 1), (1, 2), (1, 3), (2, 1), (2, 3)]
+Figure and expanded product agree up to shear, translation and color exchange: True
+witness first degree 7 mixed moments [0, -2880, -13440, -45360, -131040, -341040, -816480, -1814400] first minimizing index 3
+witness evaluation rank 20
+right class 2 degree 7 verified 32 products
+right class 2 degree 8 verified 192 products
+right class 2 degree 9 verified 896 products
+right class 3 degree 7 verified 32 products
+right class 3 degree 8 verified 192 products
+right class 3 degree 9 verified 896 products

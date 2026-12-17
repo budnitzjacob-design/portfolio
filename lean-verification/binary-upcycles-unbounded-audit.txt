@@ -1,0 +1,48 @@
+8ab1a3c4ac5b0d630cc9bc132ccd737d950099f74e1b13c704b1102562e9b1d3  manuscripts/binary-upcycles-unbounded.pdf
+8f6f0b416f552775fe1f364aab104289285a8c8556c3ea277bc873842f3a6b1f  manuscripts/sources/binary-upcycles-unbounded-verification.zip
+
+Lean verifies the full family, including the seed, synchronized walks, directed Euler circuit, cyclic readout, length and unique matching of every target. The Python replay checks the seed and constructs colorings through d = 16.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Column.lean
+Paint.lean
+Seed.lean
+Frame.lean
+Moves.lean
+Rounds.lean
+Bridge.lean
+Euler.lean
+'Up.euler_circuit_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Up.euler_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Up.EdgeWalk.indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Up.euler_circuit_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Up.euler_circuit_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Readout.lean
+'Up.cyclic_readout' depends on axioms: [propext, Quot.sound]
+Traverse.lean
+'Up.Tour.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+Window.lean
+'Up.assemble' depends on axioms: [propext, Quot.sound]
+Cover.lean
+'Up.Tour.oneHole' depends on axioms: [propext, Quot.sound]
+'Up.Tour.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+Count.lean
+'Up.edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Alternating.lean
+'Up.alternating_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Infinite.lean
+'Up.infinite_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+3 8
+4 16
+5 32
+6 64
+7 128
+8 256
+9 512
+10 1024
+11 2048
+12 4096
+13 8192
+14 16384
+15 32768
+16 65536

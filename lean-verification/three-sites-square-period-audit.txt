@@ -1,0 +1,24 @@
+7272ac72f54b58c18fee7494328ee68fcd579853b2d7cb4a66eb1a8317ea4e15  manuscripts/three-sites-square-period.pdf
+9155c271fe26db7ec21063906a920ac20c5eee1732d78c01c4782a067f721d32  manuscripts/sources/three-sites-square-period-verification.zip
+
+Lean 4.36 verifies reconstruction in wrapped real coordinates from truncated row multiplicities and the triangle sublevel test, up to a permutation of edges and a global axis swap. The paper gives the geometric interpretation for infinite sets, the eight-entry bound and the passage to isometry.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Glue.lean
+Edge.lean
+'Crystal.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Match.lean
+Perim.lean
+Reconstruction.lean
+'Crystal.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+period 2 orbits 1
+period 3 orbits 4
+period 4 orbits 10
+period 5 orbits 19
+period 6 orbits 40
+period 7 orbits 63
+period 8 orbits 109
+period 9 orbits 160
+period 10 orbits 247
+period 11 orbits 340
+period 12 orbits 490

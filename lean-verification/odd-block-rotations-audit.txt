@@ -1,0 +1,15 @@
+097f644466bfd8f3cba110ec44fbe9f92df7cbe05ed0a629d452f6148ebae662  manuscripts/odd-block-rotations.pdf
+72e1e7ba99a3afacb001eddd3d90b48bf71a4b444ef677abad9463a5e1474da7  manuscripts/sources/odd-block-rotations-verification.zip
+
+Lean 4.37 proves exact distance for all odd dimensions with arbitrary intermediate permutations. The independent replay checks 272 local cases and 2,809 constructions on distinct labels.
+
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Bounded.lean
+'BoundedRotation.even_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedRotation.even_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedRotation.three_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedRotation.one_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Odd.lean
+'BoundedRotation.odd_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 272 local binary moves with all prefix parities.
+Replayed 2809 shortest constructions on distinct labels.

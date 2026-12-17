@@ -1,0 +1,30 @@
+12edbd106db75701744d9739be07e0c1c83dc1feb5ae76b90968e3b75ef2be31  manuscripts/bakers-millers-full-participation.pdf
+649a77714725740e42524da1cbaa51a0935b9746fd9a9d97b46c09c2046c8865  manuscripts/sources/bakers-millers-full-participation-verification.zip
+
+Lean checks both directions of the exact-cover reduction, the two uniform inequalities and the two-location separation. The running-time and encoding analysis is proved in prose.
+
+'BakersMillersNoHome.x3c_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BakersMillersNoHome.x3c_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BakersMillersNoHome.x3c_iff_full_participation_pne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BakersMillersNoHome.ltu_full_participation_pne_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BakersMillersNoHome.luSepProfile_isFullPNE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BakersMillersNoHome.luSepGame_no_single_location_pne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BakersMillersNoHome.lu_two_location_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BakersMillersNoHome.t12_master_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+BakersMillersNoHome.x3c_iff_full_participation_pne (I : BakersMillersNoHome.X3CInstance) :
+  Nonempty (BakersMillersNoHome.ExactCover I) ↔ ∃ s, BakersMillersNoHome.IsFullPNE s
+BakersMillersNoHome.ltu_full_participation_pne_iff (nB nM m : Nat) (hm : 0 < m) (pB pM : BakersMillersNoHome.QNonneg) :
+  (∃ s, BakersMillersNoHome.IsFullPNE s) ↔ pB.num * nB ≤ nM * pB.den ∧ pM.num * nM ≤ nB * pM.den
+BakersMillersNoHome.lu_two_location_separation :
+  (∀ (i : Fin BakersMillersNoHome.luSepGame.nB) (l1 l2 : Fin BakersMillersNoHome.luSepGame.m),
+      BakersMillersNoHome.luSepGame.pB i l1 = BakersMillersNoHome.luSepGame.pB i l2) ∧
+    (∀ (j : Fin BakersMillersNoHome.luSepGame.nM) (l1 l2 : Fin BakersMillersNoHome.luSepGame.m),
+        BakersMillersNoHome.luSepGame.pM j l1 = BakersMillersNoHome.luSepGame.pM j l2) ∧
+      (∃ s, BakersMillersNoHome.IsFullPNE s) ∧
+        ∀ (s : BakersMillersNoHome.FullProfile BakersMillersNoHome.luSepGame),
+          BakersMillersNoHome.IsSingleLocation s → ¬BakersMillersNoHome.IsFullPNE s
+[1/3] X3C exhaustive equivalence (q=2, m=3..5): 150/150 passed (YES=39, NO=111)
+[2/3] LTU/LAU exhaustive O(1) characterization: 625/625 passed
+[3/3] LU 8-agent separation (256/256 profiles): single_loc_PNE=0, two_loc_PNE=20
+
+ALL 1031/1031 INDEPENDENT VERIFICATION CHECKS PASSED.

@@ -1,0 +1,104 @@
+a7e2e961fb3ec1cad600fdd7fe1fbde5e47f4afb6c40c10c23e01ffaf9c20c06  manuscripts/pinwheel-tail-periods.pdf
+05a9f4f02592cb9cee62b52a9936684dfec9ebceb3484f3942e08b2f49876ecd  manuscripts/sources/pinwheel-tail-periods-verification.zip
+
+Lean verifies the period bound in both directions, the minimum formula, feasibility and change of scale. The two-label table is a mathematical corollary proved in the manuscript.
+
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Setup.lean
+Transfer.lean
+Trajectory.lean
+Phase.lean
+Tight.lean
+'Tripling.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tripling.periodBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhaseSetup.lean
+Defs.lean
+Clock.lean
+Normalize.lean
+Flat.lean
+Free.lean
+'Tripling.Next.enumerate_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongGap.lean
+'Tripling.Next.gap3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lower.lean
+'Tripling.Next.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhaseTransfer.lean
+PhaseTransfer.lean:128:40: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+PhaseTransfer.lean:128:48: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+PhaseTransfer.lean:133:46: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+PhaseTransfer.lean:133:54: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+PhaseTransfer.lean:138:29: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+PhaseTransfer.lean:138:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+PhaseTransfer.lean:133:17: warning: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h1, h2, h3, Nat.reduceEqDiff, if_true, if_false, Fin.val_zero, Fin.val_one, phaseSlack_flip_both]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PhaseTransfer.lean:164:57: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+PhaseTransfer.lean:164:65: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+PhaseTransfer.lean:168:57: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+PhaseTransfer.lean:168:65: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+PhaseTransfer.lean:190:48: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+PhaseTransfer.lean:193:49: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+PhaseTransfer.lean:206:43: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+'Tripling.phaseExtend' depends on axioms: [propext, Classical.choice, Quot.sound]
+TileBase.lean
+'Tripling.Next.phaseStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Upper.lean
+'Tripling.Next.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+NormalForm.lean
+'Tripling.Next.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tripling.Next.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tripling.Next.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Periodic.lean
+Feasible.lean
+'Tripling.Next.feasibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+Scale.lean
+'Tripling.Next.feasible_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tripling.Next.fit_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked all four phases and separations through 30.
+D=27: 16 checked phase pairs, two-tail periods 162, 84, 54, singleton 30
+D=81: 16 checked phase pairs, two-tail periods 486, 246, 162, singleton 84
+D=243: 16 checked phase pairs, two-tail periods 1458, 732, 486, singleton 246
+D=729: 16 checked phase pairs, two-tail periods 4374, 2190, 1458, singleton 732

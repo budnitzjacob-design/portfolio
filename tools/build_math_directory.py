@@ -262,7 +262,7 @@ and generated <strong data-luminal="priority">{priority}</strong> likely first p
 </dialog>"""
 
 
-LUMINAL_STYLESHEET = '<link href="/css/luminal-popup.css?v=2" rel="stylesheet"/>'
+LUMINAL_STYLESHEET = '<link href="/css/luminal-popup.css?v=3" rel="stylesheet"/>'
 LUMINAL_SCRIPT = '<script defer="" src="/luminal-popup.js?v=2"></script>'
 
 

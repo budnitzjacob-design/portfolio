@@ -27,8 +27,8 @@
 .luminal-close:hover { filter: brightness(1.12); }
 
 .luminal-body {
-  --luminal-headline-gap: 30px;
-  padding: var(--luminal-headline-gap) 18px 28px;
+  --luminal-content-gap: 30px;
+  padding: var(--luminal-content-gap) 18px 28px;
 }
 #luminal-headline {
   display: flex;
@@ -62,7 +62,7 @@
   box-shadow: 0 0 0 .2em #a9d3b6;
   transform: translateY(calc(.31em - .5cap));
 }
-#luminal-copy { margin: var(--luminal-headline-gap) 4px 18px; text-align: center; }
+#luminal-copy { margin: var(--luminal-content-gap) 4px; text-align: center; }
 #luminal-copy strong { color: #0a2f7a; font-variant-numeric: tabular-nums; }
 
 .luminal-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }

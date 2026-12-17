@@ -1,7 +1,7 @@
-b89693c1591290a97882f7e502debd70e7ecde29b9c18be4facab149b320952e  manuscripts/wiener-coloring-majorization.pdf
-efe6d750b7b78ed775f6d63b14924b5ea3387cd55c464c963875c1d39dd04d1b  manuscripts/sources/wiener-coloring-majorization-verification.zip
+f8b596f3a2f8a509e9c0951cd8b79ba30243d197e20a0711ba3c3cf5847177d8  manuscripts/wiener-coloring-majorization.pdf
+69c54903be52e06f4562acaedf6e166eb9a456c4e34d42dd1f7798927f06bc28  manuscripts/sources/wiener-coloring-majorization-verification.zip
 
-Lean checks the stated family results. The source computations are included for finite cross-checks.
+Lean proves necessity in the complete bipartite classification and the equal-part reversal. Exhaustive Python checks establish sufficiency for the five remaining pairs.
 
 'WienerMaj.isWeakMax_of_isClasswiseMax' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WienerMaj.strict_schur_convex_chain' depends on axioms: [propext, Classical.choice, Quot.sound]

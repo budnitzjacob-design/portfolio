@@ -1,0 +1,20 @@
+220039fd8ac41ded8f0dcf4732a40e29bc670fac104a6c881613bb1ae25ca8a3  manuscripts/sombor-cut.pdf
+51eab3c41fb0150facf945a028ad0faf75ad1b5f51b4816a64d2f59bb2eeee0c  manuscripts/sources/sombor-cut-verification.zip
+
+Lean checks cut parity, the single-leaf degree budget and radical intervals. The graph characterization is proved in the paper. Python enumerates the two smallest boundary orders.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+cut_lower (b e t : Nat) (h : b + 2 * e = 2 * t) (hb : 0 < b) : 2 ≤ b
+'cut_lower' depends on axioms: [propext, Quot.sound]
+single_leaf (n l r extra : Nat) (hl : 3 ≤ l) (hn : 2 * l - 1 ≤ n) (count : n = r + 1) (sum : r + extra = 2 * l - 1) :
+  n = 2 * l ∧ extra = 0 ∨ n = 2 * l - 1 ∧ extra = 1
+'single_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+radical_intervals :
+  1414 ^ 2 < 2 * 1000 ^ 2 ∧
+    2 * 1000 ^ 2 < 1415 ^ 2 ∧
+      2236 ^ 2 < 5 * 1000 ^ 2 ∧
+        5 * 1000 ^ 2 < 2237 ^ 2 ∧
+          3162 ^ 2 < 10 * 1000 ^ 2 ∧ 10 * 1000 ^ 2 < 3163 ^ 2 ∧ 3605 ^ 2 < 13 * 1000 ^ 2 ∧ 13 * 1000 ^ 2 < 3606 ^ 2
+'radical_intervals' does not depend on any axioms
+5 3 120 30 30
+6 3 6165 180 180

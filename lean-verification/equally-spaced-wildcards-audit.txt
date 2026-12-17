@@ -1,0 +1,154 @@
+57c7d26ed2b8ccdad7744a4cb0a4c7c7078b10662ccae23e175ccaea12b5ff00  manuscripts/equally-spaced-wildcards.pdf
+cb58b59e4fa106cc8a80a5016e5e7c53d7e644ff6f46034e9a1527f52b1774ea  manuscripts/sources/equally-spaced-wildcards-verification.zip
+
+Lean proves both directions for arbitrary positive circumference, including the exceptional case by kernel reduction. The bundle credits and includes six Apache-licensed modules by Tomás Correia and a separate 512-symbol witness.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Column.lean
+Paint.lean
+Frame.lean
+Moves.lean
+Stages.lean
+Rounds.lean
+Bridge.lean
+'Up.Tour.connect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Euler.lean
+'Up.euler_circuit_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Up.euler_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Up.EdgeWalk.indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Up.euler_circuit_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Up.euler_circuit_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Readout.lean
+'Up.cyclic_readout' depends on axioms: [propext, Quot.sound]
+Cover.lean
+'Up.Tour.oneHole' depends on axioms: [propext, Quot.sound]
+'Up.Tour.coverage' depends on axioms: [propext, Quot.sound]
+Traverse.lean
+'Up.Tour.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+Window.lean
+'Up.assemble' depends on axioms: [propext, Quot.sound]
+Count.lean
+'Up.edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Alternating.lean
+'Up.alternating_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.lean
+Family.lean
+'Up.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Up.four_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Necessary.lean
+'Up.BinaryCycle.circumference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Up.BinaryCycle.spacing_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Up.no_spacing_two' depends on axioms: [propext, Quot.sound]
+Exclusion.lean
+Sound.lean
+Split.lean
+BlockCheck.lean
+'Up.Block.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+NoEight.lean
+'Up.Block.absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+UpcycleBasic.lean
+UpcycleMatching.lean
+UpcycleMatching.lean:73:2: warning: Unused tactic linter: `all_goals` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+UpcycleMatching.lean:145:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+UpcycleMatching.lean:170:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+UpcycleConnected.lean
+UpcycleConnected.lean:242:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+UpcycleConnected.lean:242:33: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:246:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+UpcycleConnected.lean:246:33: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:260:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:260:34: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:264:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:264:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:289:26: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:289:37: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:294:26: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:294:37: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:302:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:302:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+UpcycleConnected.lean:313:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+UpcycleConnected.lean:313:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleBase.lean
+OverlapTour.lean
+UpcycleEuler.lean
+UpcycleEuler.lean:87:44: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleEuler.lean:97:22: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+CorreiaBridge.lean
+'Wider.matching_at_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider.toSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wider.directionWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Parity.lean
+Two.lean
+'Wider.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Positive.lean
+'Up.at_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Up.only_if' depends on axioms: [propext, Classical.choice, Quot.sound]
+Classification.lean
+'Up.exact_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary check: connected width-8 matching with rank 6
+Width 8: 8 representatives, 128 patterns, 114 overlaps, voltage rank 7
+Width 16: 1024 representatives, 32768 patterns, 28160 overlaps, voltage rank 15
+d=3: 512 starts and 4096 distinct binary completions
+d=4: 4096 starts and 65536 distinct binary completions

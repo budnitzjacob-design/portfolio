@@ -1,0 +1,19 @@
+4ebf62ad2351a275f3581493b65901b8ba914742a360e861e70722b6008894df  manuscripts/sorting-span-six.pdf
+9558b4a176a296dcae171859ce5d687bdd2df5470e5fbad0cc0937fe4a5d8cd8  manuscripts/sources/sorting-span-six-verification.zip
+
+Lean verifies matching constructions and lower bounds over arbitrary intermediate permutations. Python replays 25 constructions and checks 17 small distances independently.
+
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Strip.lean
+Inventory.lean
+Lower.lean
+Seven.lean
+Witnesses.lean
+Upper.lean
+'SpanSix.five_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanSix.seven_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Width 5: 9 exact transfer types at loss at most 10
+Width 7: 15 exact transfer types at loss at most 10
+Width 5: replayed 12 finite constructions on distinct labels
+Width 7: replayed 13 finite constructions on distinct labels
+17 independent binary distances and the 12-move recursive split bound agree

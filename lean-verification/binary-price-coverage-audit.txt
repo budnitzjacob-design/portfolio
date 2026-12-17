@@ -1,0 +1,12 @@
+29e5c939a04684c9cc422bf8d6185e6996f978399d8dc2dd20b8dfd694496a3e  manuscripts/binary-price-coverage.pdf
+12660a3d22c4b4269c8f5549e9ba35f0712fba0b62e30ca14aab10caa8bf2277  manuscripts/sources/binary-price-coverage-verification.zip
+
+Lean checks pointwise inequalities and conditional revenue implications. The buyer response and the restricted guarantee are proved in the paper.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+BinaryPriceCoverage.case3a_theta_ge_half_two_fifths {A B C R_mod th2 Delta : BinaryPriceCoverage.Q}
+  (hDelta : Delta.eqv (A.add B)) (hC0 : BinaryPriceCoverage.Q.zero.le C) (hθ_half : BinaryPriceCoverage.Q.half.le th2)
+  (hA : A.le (((BinaryPriceCoverage.Q.one.sub th2).mul C).add R_mod)) :
+  (BinaryPriceCoverage.Q.twoFifths.mul Delta).le ((B.maxQ C).maxQ R_mod)
+'BinaryPriceCoverage.case3a_theta_ge_half_two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exact pricing instances: 1678

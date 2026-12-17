@@ -1,0 +1,31 @@
+1494083fe602ad024df82a7a414b30438a4fdcb32cee43f5528ccba59bb391fe  manuscripts/appointment-rounding.pdf
+6b63afe27e0668e322d143f584a6abb074a320384c7cd5059cde9891f83b12e9  manuscripts/sources/appointment-rounding-verification.zip
+
+Lean checks components of the reduction and rounding inequalities under their stated hypotheses. The rational grid, bit complexity and final algorithm are written proofs.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'RasoConstApprox.raso_to_lp1_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RasoConstApprox.lp1_to_mowct_upper_bound' depends on axioms: [propext, Quot.sound]
+'RasoConstApprox.mowct_block_to_raso_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RasoConstApprox.mowct_to_raso_global_bound' does not depend on any axioms
+'RasoConstApprox.smith_quadratic_telescoping' depends on axioms: [propext, Quot.sound]
+'RasoConstApprox.smith_quadratic_exact_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RasoConstApprox.weighted_cauchy_schwarz_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RasoConstApprox.perspective_Q_cauchy_schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RasoConstApprox.opening_cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RasoConstApprox.expected_mowct_socp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RasoConstApprox.conditional_expectation_derandomize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RasoConstApprox.raso_const_approx_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RasoConstApprox.raso_const_approx_twenty_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RasoConstApprox.raso_const_approx_golden13' depends on axioms: [propext, Classical.choice, Quot.sound]
+RasoConstApprox.raso_const_approx_twenty_thirds {α : Type} [F : RasoConstApprox.OrdField α]
+  {W_raso C_mowct V_socp OPT_mowct OPT_raso : α} (h1 : W_raso ≤ C_mowct)
+  (h2 :
+    C_mowct ≤
+      RasoConstApprox.approxFactor (RasoConstApprox.ofNatF 3 / RasoConstApprox.ofNatF 10)
+          (RasoConstApprox.ofNatF 3 / RasoConstApprox.ofNatF 10) *
+        V_socp)
+  (h3 : V_socp ≤ OPT_mowct) (h4 : OPT_mowct ≤ RasoConstApprox.ofNatF 2 * OPT_raso) :
+  W_raso ≤ RasoConstApprox.ofNatF 20 / RasoConstApprox.ofNatF 3 * OPT_raso
+'RasoConstApprox.raso_const_approx_twenty_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exact factor, 303 grid samples and 13824 profile comparisons passed

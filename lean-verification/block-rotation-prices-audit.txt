@@ -1,0 +1,24 @@
+c5650866f0f932c8b66576d72ed0c6dc5447a48002d5710ca4d16095a31c9917  manuscripts/block-rotation-prices.pdf
+621ab71ecd7b00aa018bf473eafddb7da28d8831f8f65be20b6f014e81329a73  manuscripts/sources/block-rotation-prices-verification.zip
+
+Lean 4.37 proves the general lower bound with scaled integer costs, both exact constructions, full-span pure moves at equality, and the complete span-five theorem. Separate Python checks cover labeled shortest paths, constructions and split costs.
+
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Strip.lean
+Price.lean
+'Strip.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exact.lean
+'Strip.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selected.lean
+'Strip.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.lean
+'Strip.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Core.lean
+Lower.lean
+Upper.lean
+'SpanFive.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanFive.one_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanFive.other_one_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+1216 labeled constructions and all shortest rotation paths through size seven at spans 2 through 8 passed.
+Checked the exact set of local crossing changes.
+Checked 64 binary distances and 1600 recursive split bounds.

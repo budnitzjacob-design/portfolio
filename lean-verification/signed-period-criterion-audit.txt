@@ -1,0 +1,217 @@
+d703a54b1de0a0c1ac322b7d67865f0637fee813f1afc4e048f6ff34f6a8844e  manuscripts/signed-period-criterion.pdf
+f9dab5de1198116d4c9f44eb9970aa901b488ff1d01efb9e25674a992fd12c14  manuscripts/sources/signed-period-criterion-verification.zip
+
+Lean checks the complete equivalence, including symbolic nontranslate examples for every intermediate exponent. Independent finite replays check oriented counts and compare the published examples.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Fourier.lean
+Prime.lean
+Phases.lean
+Fibres.lean
+'CyclicFibres.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicFibres.classify_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Decompose.lean
+Construction.lean
+Construction.lean:22:8: warning: automatically included section variable(s) unused in theorem `_private.Construction.0.PowerFibres.nat_add_period`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Construction.lean:26:8: warning: automatically included section variable(s) unused in theorem `_private.Construction.0.PowerFibres.marker_spec`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Construction.lean:34:8: warning: automatically included section variable(s) unused in theorem `_private.Construction.0.PowerFibres.residue_shift`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Construction.lean:38:8: warning: automatically included section variable(s) unused in theorem `_private.Construction.0.PowerFibres.nat_cast_residue`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Construction.lean:47:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Construction.lean:83:27: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Construction.lean:89:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Construction.lean:102:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Construction.lean:104:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Construction.lean:117:43: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Construction.lean:138:8: warning: automatically included section variable(s) unused in theorem `_private.Construction.0.PowerFibres.diff_midpoint`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Construction.lean:147:10: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Construction.lean:209:21: warning: This simp argument is unused:
+  ← add_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [translated]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Construction.lean:233:8: warning: automatically included section variable(s) unused in theorem `_private.Construction.0.PowerFibres.total_shift_any`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Construction.lean:236:8: warning: automatically included section variable(s) unused in theorem `_private.Construction.0.PowerFibres.diff_shift_any`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PowerSpectrum.lean
+PowerSpectrum.lean:71:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Roots.lean
+Intermediate.lean
+'PowerFibres.intermediate_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerAlign.lean
+PowerAlign.lean:56:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PowerAlign.lean:91:43: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+MixedPower.lean
+MixedPower.lean:91:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+MixedPower.lean:97:45: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+MixedPower.lean:102:25: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+MixedPower.lean:102:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+SmallAverage.lean
+SmallAverage.lean:16:8: warning: automatically included section variable(s) unused in theorem `_private.SmallAverage.0.PowerFibres.char_row`:
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PowerReconstruct.lean
+PowerReconstruct.lean:16:8: warning: automatically included section variable(s) unused in theorem `PowerFibres.embed_sum`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PowerReconstruct.lean:21:8: warning: automatically included section variable(s) unused in theorem `PowerFibres.embed_diff`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PowerReconstruct.lean:26:8: warning: automatically included section variable(s) unused in theorem `_private.PowerReconstruct.0.PowerFibres.period_iter`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PowerReconstruct.lean:33:8: warning: automatically included section variable(s) unused in theorem `_private.PowerReconstruct.0.PowerFibres.total_one`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PowerReconstruct.lean:38:8: warning: automatically included section variable(s) unused in theorem `_private.PowerReconstruct.0.PowerFibres.total_even`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Sharp.lean
+Sharp.lean:12:8: warning: automatically included section variable(s) unused in theorem `_private.Sharp.0.PowerFibres.period_shift`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Sharp.lean:20:8: warning: automatically included section variable(s) unused in theorem `_private.Sharp.0.PowerFibres.diff_translate`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Sharp.lean:72:8: warning: automatically included section variable(s) unused in theorem `_private.Sharp.0.PowerFibres.small_period`:
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'PowerFibres.reconstruct_outer_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFibres.sharp_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Construction: p=3, a=3, b=2, size=15
+Construction: p=3, a=4, b=2, size=33
+Construction: p=3, a=4, b=3, size=45
+Construction: p=5, a=3, b=2, size=35
+Construction: p=7, a=3, b=2, size=63
+Keleti–Kolountzakis: p=3, a=3, b=2, size=15
+Keleti–Kolountzakis: p=3, a=4, b=3, size=45
+Keleti–Kolountzakis: p=5, a=3, b=2, size=35
+Coprime-composite substitution: p=3, a=4, b=2, size=33
+Order 54 antecedent comparison: one constituent overlaps under a dihedral map

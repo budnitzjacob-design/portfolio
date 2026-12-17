@@ -1,7 +1,9 @@
 {
   const dialog = document.getElementById('luminal-announcement');
   const clock = document.getElementById('luminal-clock');
-  const sessionKey = 'luminal-announcement-seen';
+  const selected = document.getElementById('search-input');
+  const search = selected ?? document.getElementById('directory-query');
+  const sessionKey = selected ? 'luminal-announcement-seen-selected' : 'luminal-announcement-seen';
   const start = Date.UTC(2026, 11, 15, 2, 10, 0);
   const labels = {
     disproved: ['conjecture or theorem', 'conjectures and theorems'],
@@ -70,7 +72,7 @@
     clearTimeout(timer);
     clearInterval(refresh);
     request?.abort();
-    document.getElementById('directory-query').focus({ preventScroll: true });
+    search.focus({ preventScroll: true });
   });
 
   showAnnouncement();

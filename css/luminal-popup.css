@@ -48,7 +48,10 @@
   color: #3c9a5f;
   font: bold 1em/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   letter-spacing: .12em;
+  text-decoration: none;
 }
+.luminal-wordmark:hover { text-decoration: underline; }
+.luminal-wordmark:focus-visible { outline: 1px dotted currentColor; outline-offset: 3px; }
 .luminal-dot {
   display: inline-block;
   width: .62em;

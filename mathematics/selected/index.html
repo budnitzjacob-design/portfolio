@@ -12,6 +12,9 @@
 <meta property="og:type" content="website"/>
 <link rel="icon" href="/images/favicon.ico"/>
 <link rel="stylesheet" href="/css/math-selected.css?v=selected-6"/>
+<!-- Luminal announcement stylesheet: start -->
+<link href="/css/luminal-popup.css?v=2" rel="stylesheet"/>
+<!-- Luminal announcement stylesheet: end -->
 </head>
 <body>
 <main class="desktop" id="desktop">
@@ -1176,5 +1179,20 @@
 })();
 </script>
 <script defer="" src="/math-proof-cursor.js?v=cursor-3"></script>
+<!-- Luminal announcement dialog: start -->
+<dialog class="window" id="luminal-announcement" aria-labelledby="luminal-headline" aria-describedby="luminal-copy">
+<div class="titlebar"><span>Announcement</span><button class="luminal-close" type="button" aria-label="Close">✕</button></div>
+<div class="luminal-body">
+<h2 id="luminal-headline"><span>Now partnered with</span><span class="luminal-brand"><a class="luminal-wordmark" href="https://www.luminal.com/" target="_blank" rel="noopener" aria-label="Luminal"><span class="luminal-dot" aria-hidden="true"></span>LUMINAL</a>!</span></h2>
+<p id="luminal-copy">Luminal's compute grant has disproved <strong data-luminal="disproved">4</strong> published <span data-luminal-label="disproved">conjectures and theorems</span><br/>
+and generated <strong data-luminal="priority">53</strong> likely first priority <span data-luminal-label="priority">proofs</span> across <strong data-luminal="subfields">20</strong> <span data-luminal-label="subfields">subfields</span> <span class="luminal-elapsed">in <strong id="luminal-clock">00:00:00:00</strong></span></p>
+<div class="luminal-buttons">
+<a href="https://www.luminal.com/" target="_blank" rel="noopener">Learn more about Luminal!</a>
+<button type="button" autofocus>Done</button>
+</div>
+</div>
+</dialog>
+<script defer="" src="/luminal-popup.js?v=2"></script>
+<!-- Luminal announcement dialog: end -->
 </body>
 </html>

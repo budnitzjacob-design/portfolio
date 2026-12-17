@@ -251,7 +251,7 @@ def directory_html(entries, publication_dates=None):
 LUMINAL_DIALOG = """<dialog class="window" id="luminal-announcement" aria-labelledby="luminal-headline" aria-describedby="luminal-copy">
 <div class="titlebar"><span>Announcement</span><button class="luminal-close" type="button" aria-label="Close">✕</button></div>
 <div class="luminal-body">
-<h2 id="luminal-headline"><span>Now partnered with</span><span class="luminal-brand"><span class="luminal-wordmark" role="img" aria-label="Luminal"><span class="luminal-dot" aria-hidden="true"></span>LUMINAL</span>!</span></h2>
+<h2 id="luminal-headline"><span>Now partnered with</span><span class="luminal-brand"><a class="luminal-wordmark" href="https://www.luminal.com/" target="_blank" rel="noopener" aria-label="Luminal"><span class="luminal-dot" aria-hidden="true"></span>LUMINAL</a>!</span></h2>
 <p id="luminal-copy">Luminal's compute grant has disproved <strong data-luminal="disproved">{disproved}</strong> published <span data-luminal-label="disproved">{claim_label}</span><br/>
 and generated <strong data-luminal="priority">{priority}</strong> likely first priority <span data-luminal-label="priority">{proof_label}</span> across <strong data-luminal="subfields">{subfields}</strong> <span data-luminal-label="subfields">{field_label}</span> <span class="luminal-elapsed">in <strong id="luminal-clock">00:00:00:00</strong></span></p>
 <div class="luminal-buttons">
@@ -260,6 +260,36 @@ and generated <strong data-luminal="priority">{priority}</strong> likely first p
 </div>
 </div>
 </dialog>"""
+
+
+LUMINAL_STYLESHEET = '<link href="/css/luminal-popup.css?v=2" rel="stylesheet"/>'
+LUMINAL_SCRIPT = '<script defer="" src="/luminal-popup.js?v=2"></script>'
+
+
+def luminal_dialog(stats):
+    return LUMINAL_DIALOG.format(
+        **stats,
+        claim_label='conjecture or theorem' if stats['disproved'] == 1 else 'conjectures and theorems',
+        proof_label='proof' if stats['priority'] == 1 else 'proofs',
+        field_label='subfield' if stats['subfields'] == 1 else 'subfields',
+    ) + '\n'
+
+
+def build_selected_popup(page, stats):
+    """Update only the managed announcement regions in Selected Results."""
+    for region, content in (
+        ('stylesheet', LUMINAL_STYLESHEET),
+        ('dialog', luminal_dialog(stats) + LUMINAL_SCRIPT),
+    ):
+        start = f'<!-- Luminal announcement {region}: start -->'
+        end = f'<!-- Luminal announcement {region}: end -->'
+        page, replaced = re.subn(
+            re.escape(start) + r'.*?' + re.escape(end),
+            lambda _: f'{start}\n{content}\n{end}', page, flags=re.S,
+        )
+        if replaced != 1:
+            raise SystemExit(f'Selected Results must have one Luminal announcement {region} region')
+    return page
 
 
 PAGE = '''<!DOCTYPE html>
@@ -328,14 +358,9 @@ def build(source, archive, publication_dates=None, *, stats=None):
         scripts = scripts.replace(cursor, f'<script defer="" src="math-progress-charts.js?v=progress-charts-1"></script>\n{cursor}')
     announcement = ''
     if stats is not None and not daily:
-        head += '\n<link href="/css/luminal-popup.css?v=1" rel="stylesheet"/>'
-        scripts += '\n<script defer="" src="/luminal-popup.js?v=1"></script>'
-        announcement = LUMINAL_DIALOG.format(
-            **stats,
-            claim_label='conjecture or theorem' if stats['disproved'] == 1 else 'conjectures and theorems',
-            proof_label='proof' if stats['priority'] == 1 else 'proofs',
-            field_label='subfield' if stats['subfields'] == 1 else 'subfields',
-        ) + '\n'
+        head += '\n' + LUMINAL_STYLESHEET
+        scripts += '\n' + LUMINAL_SCRIPT
+        announcement = luminal_dialog(stats)
     counts = {key: sum(entry[key] for entry in entries) for key in ('priority', 'novel', 'lean')}
     page = PAGE.format(head=head, titlebar=titlebar, footer=footer, directory=directory,
                        scripts=scripts, announcement=announcement, page_title=page_title, group_label=group_label, **counts)
@@ -389,8 +414,9 @@ def main():
     arguments = parser.parse_args()
     source = arguments.source.read_text(encoding='utf-8')
     archive = read_archive(source)
-    check_review(archive[2], (HERE / 'math-proof-priority.html').read_text(encoding='utf-8'),
-                 (HERE / 'mathematics/selected/index.html').read_text(encoding='utf-8'))
+    selected_path = HERE / 'mathematics/selected/index.html'
+    selected = selected_path.read_text(encoding='utf-8')
+    check_review(archive[2], (HERE / 'math-proof-priority.html').read_text(encoding='utf-8'), selected)
     dates = json.loads(PUBLICATION_DATES.read_text(encoding='utf-8'))
     new_ids = {entry['id'] for entry in archive[2]} - dates.keys()
     if new_ids:
@@ -403,6 +429,9 @@ def main():
     stats = luminal_stats(archive[2], (HERE / 'kill-count.html').read_text(encoding='utf-8'))
     stats_path = HERE / 'mathematics/luminal-stats.json'
     stats_content = json.dumps(stats, indent=2) + '\n'
+    updated_selected = build_selected_popup(selected, stats)
+    if arguments.check and updated_selected != selected:
+        raise SystemExit('Selected Results announcement is stale. Run python3 tools/build_math_directory.py math-proof.html')
     if arguments.check:
         if not stats_path.exists() or stats_path.read_text(encoding='utf-8') != stats_content:
             raise SystemExit('mathematics/luminal-stats.json is stale. Run python3 tools/build_math_directory.py math-proof.html')
@@ -423,6 +452,8 @@ def main():
 
     if not arguments.check:
         stats_path.write_text(stats_content, encoding='utf-8')
+        if updated_selected != selected:
+            selected_path.write_text(updated_selected, encoding='utf-8')
 
     entries = archive[2]
     expected_subdirs = {'daily-progress', 'selected'} | {entry['id'] for entry in entries}

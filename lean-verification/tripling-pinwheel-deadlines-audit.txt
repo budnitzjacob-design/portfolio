@@ -1,0 +1,29 @@
+df19852bee3306ef5d5dff370c850f49ebe1d5a0f11b55334e9d2b0b068a2762  manuscripts/tripling-pinwheel-deadlines.pdf
+dc28a95a46ddf441509810825e29e64343338952c017702fa929235c347c192c  manuscripts/sources/tripling-pinwheel-deadlines-verification.zip
+
+Lean 4.37 proves the exact feasibility threshold and shortest cycle for all nonnegative numbers of extensions. It checks the age transitions, transfer of the separation inequality and recursive construction on infinite schedules. A separate program checks the finite graph and constructs examples through fourteen tasks.
+
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Setup.lean
+Transfer.lean
+Trajectory.lean
+Phase.lean
+Tight.lean
+'Tripling.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tripling.periodBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tiles.lean
+Build.lean
+'Tripling.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tripling.lean
+'Tripling.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tripling.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked four states and all service separations through 28.
+6 tasks, deadline 27 period 54
+7 tasks, deadline 81 period 162
+8 tasks, deadline 243 period 486
+9 tasks, deadline 729 period 1458
+10 tasks, deadline 2187 period 4374
+11 tasks, deadline 6561 period 13122
+12 tasks, deadline 19683 period 39366
+13 tasks, deadline 59049 period 118098
+14 tasks, deadline 177147 period 354294

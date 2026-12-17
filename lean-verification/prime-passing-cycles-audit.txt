@@ -1,0 +1,58 @@
+4562eae54d37cd1000eddbb3f4f55652a55c3c12ac661a8080ddbf2493eb5900  manuscripts/prime-passing-cycles.pdf
+c37b8aab901690421a1159ad6e076be994613dd8163c1e69bf56d28286085ba3  manuscripts/sources/prime-passing-cycles-verification.zip
+
+Lean verifies the construction, weighted upper bound and limit for all positive ball and hand counts. Independent Python checks compare the two counting conventions and replay the encoding on small cases.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ManyModel.lean
+Budget.lean
+Flags.lean
+Rank.lean
+Words.lean
+Asym.lean
+'Many.eventually_power_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Many.root_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Weights.lean
+LowerSteps.lean
+Lower.lean
+'Many.Lower.lower_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Growth.lean
+'Many.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Many.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+b=1, k=1: 32 local encoding and flag checks
+b=2, k=1: 120 local encoding and flag checks
+b=3, k=2: 1400 local encoding and flag checks
+b=2, k=3: 840 local encoding and flag checks
+b=1, k=1, n=1: 1 distinct lower-family cycles
+b=1, k=1, n=6: 1 distinct lower-family cycles
+b=2, k=1, n=5: 8 distinct lower-family cycles
+b=3, k=2, n=3: 1 distinct lower-family cycles
+b=3, k=2, n=5: 36 distinct lower-family cycles
+b=3, k=2, n=7: 1296 distinct lower-family cycles
+b=2, k=3, n=6: 256 distinct lower-family cycles
+balls hands period all_state_roots all_edge_roots prime_states prime_edges
+1 2 1 2 2 2 2
+1 2 2 8 8 3 3
+1 2 3 26 26 4 4
+1 2 4 80 80 5 5
+2 1 1 1 1 1 1
+2 1 2 5 5 2 2
+2 1 3 19 19 5 5
+2 1 4 65 65 10 10
+2 1 5 211 211 23 23
+2 2 1 3 4 3 4
+2 2 2 27 40 12 17
+2 2 3 189 316 53 76
+2 2 4 1215 2320 215 322
+3 1 1 1 1 1 1
+3 1 2 7 7 3 3
+3 1 3 37 37 11 11
+3 1 4 175 175 36 36
+3 1 5 781 781 127 127
+3 2 1 4 6 4 6
+3 2 2 64 120 30 55
+3 2 3 784 1854 246 550
+4 1 1 1 1 1 1
+4 1 2 9 9 4 4
+4 1 3 61 61 19 19
+4 1 4 369 369 83 83

@@ -1,0 +1,14 @@
+16df5b9acc8b658ace65d70e7f102caae755617095b1a7fd830480e2b785d488  manuscripts/sorting-span-four.pdf
+dc94f1f14d77172664bcd40ca8af202588d45d61e936c1a0ee1e9588126f81c3  manuscripts/sources/sorting-span-four-verification.zip
+
+Lean 4.37 verifies both constructions and lower bounds for unrestricted legal intermediate moves on lists of distinct labels. It covers both parities with an even side and the exact formulas for widths one, three and five, including the marked-symbol obstruction.
+
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Bounded.lean
+'BoundedRotation.even_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedRotation.even_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedRotation.three_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedRotation.one_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Five.lean
+'BoundedRotation.five_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 62 positive cases, the distinct-symbol witness, and the 5×15 saturation failure.

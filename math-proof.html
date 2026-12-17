@@ -159,6 +159,7 @@
 </details>
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Combinatorial optimization</span></summary>
+<a href="#sorting-span-four"><span><span class="proof-title">Sorting a block rotation with moves of span four<span aria-label="Likely priority for the stated result" class="priority-badge" role="img" title="Likely priority for the stated result">🏆</span><span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">Likely priority for the mixed-parity rotation formula and the width-five residue correction. Heath and Vergara treat the smaller span-three bound. The published span-four example of Cunha, Sau and Souza uses decreasing intervals. No separate priority claim for the even-even capacity or singleton cases.</small></span></a>
 <a href="#ern-sayson-bridge-torch"><span><span class="proof-title">Bridge and torch crossing times for capacities four and five<span aria-label="Likely priority" class="priority-badge" role="img" title="Likely priority for both formulas and recurrences">🏆</span><span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">Likely first publication of the formulas for capacities four and five from 15 and 20 people, respectively, and their recurrences. Ern and Sayson proposed the weight method and tabulated capacity four through 20. Earlier algorithms compute individual instances.</small></span></a>
 </details>
 <details>
@@ -1573,6 +1574,13 @@
 </aside>
 <div class="workspace">
 <fieldset class="files"><legend>Research record</legend>
+<section class="proof" id="sorting-span-four" data-title="Sorting a block rotation with moves of span four" data-partnership="luminal" data-pdf="manuscripts/sorting-span-four.pdf" data-source="manuscripts/sources/sorting-span-four-verification.zip" data-lean-status="Main theorem checked" data-lean-scope="Lean 4.37 verifies both constructions and lower bounds for unrestricted legal intermediate moves on lists of distinct labels. It covers both parities with an even side and the exact formulas for widths one, three and five, including the marked-symbol obstruction.">
+<h2>Sorting a block rotation with moves of span four</h2>
+<div class="status">December 17, 2026</div>
+<p>For two exchanged increasing intervals, the exact sorting distance under adjacent block swaps spanning at most four positions is determined whenever either length is even or at most six. At width five an extra move is necessary when the other length is three modulo six.</p>
+<p>Likely priority for the mixed-parity rotation formula and the width-five residue correction. Heath and Vergara treat the smaller span-three bound. The published span-four example of Cunha, Sau and Souza uses decreasing intervals. No separate priority claim for the even-even capacity or singleton cases. <a href="https://eprints.cs.vt.edu/archive/00000466/">Heath and Vergara</a> · <a href="https://doi.org/10.1186/s13015-024-00269-z">Cunha, Sau and Souza</a>.</p>
+<p><a href="lean-verification/sorting-span-four-audit.txt">Lean audit and hashes</a></p>
+</section>
 <section class="proof" id="tripling-pinwheel-deadlines" data-title="Tripling the necessary deadline in pinwheel scheduling" data-partnership="luminal" data-pdf="manuscripts/tripling-pinwheel-deadlines.pdf" data-source="manuscripts/sources/tripling-pinwheel-deadlines-verification.zip" data-lean-status="Main theorem checked" data-lean-scope="Lean 4.37 proves the exact feasibility threshold and shortest cycle for all nonnegative numbers of extensions. It checks the age transitions, transfer of the separation inequality and recursive construction on infinite schedules. A separate program checks the finite graph and constructs examples through fourteen tasks.">
 <h2>Tripling the necessary deadline in pinwheel scheduling</h2>
 <div class="status">December 17, 2026</div>

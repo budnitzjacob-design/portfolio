@@ -1,0 +1,117 @@
+00336f4f550bdddfe20ed7d0b6c7426406abb2a999284655c74fbe3452dcfe33  manuscripts/first-ambiguous-squares.pdf
+79f7e1cd0dc71da3d5fa8b1174c5dfba3ec5996cf6152166562172233520a4bb  manuscripts/sources/first-ambiguous-squares-verification.zip
+
+Lean 4.37 checks the six representative thresholds, the orbit partition and the finite label counts. The paper gives the geometric transfer by square symmetry. A separate polynomial search reproduces the three new thresholds.
+
+Lean 4.37.0. Module-by-module kernel checks. Earlier certificates carried forward with identical source bytes. Run bash verify.sh for a clean rebuild.
+Append.lean compiled
+Assembly.lean compiled
+Binary.lean prior audit
+Blocks.lean compiled
+Bounds.lean prior audit
+Bridge.lean compiled
+Case24.lean compiled
+Center.lean compiled
+Certificate.lean prior audit
+Data.lean prior audit
+Data24.lean compiled
+Early.lean prior audit
+Embed.lean prior audit
+Exact.lean prior audit
+Exhaust.lean compiled
+Family.lean prior audit
+Fast.lean prior audit
+FastPack.lean compiled
+Finish.lean compiled
+Lanes.lean compiled
+Lines.lean compiled
+Match24.lean compiled
+OrbitLabels.lean prior audit
+Part0.lean compiled
+Part1.lean compiled
+Part10.lean compiled
+Part11.lean compiled
+Part12.lean compiled
+Part13.lean compiled
+Part14.lean compiled
+Part15.lean compiled
+Part16.lean compiled
+Part17.lean compiled
+Part2.lean compiled
+Part3.lean compiled
+Part4.lean compiled
+Part5.lean compiled
+Part6.lean compiled
+Part7.lean compiled
+Part8.lean compiled
+Part9.lean compiled
+PlanCert.lean prior audit
+PriceRows.lean compiled
+Projection.lean prior audit
+Result.lean prior audit
+Result24.lean compiled
+RunDeep0.lean compiled
+RunDeep1.lean compiled
+RunDeep10.lean compiled
+RunDeep11.lean compiled
+RunDeep12.lean compiled
+RunDeep2.lean compiled
+RunDeep3.lean compiled
+RunDeep4.lean compiled
+RunDeep5.lean compiled
+RunDeep6.lean compiled
+RunDeep7.lean compiled
+RunDeep8.lean compiled
+RunDeep9.lean compiled
+RunNode0.lean compiled
+RunNode1.lean compiled
+RunNode10.lean compiled
+RunNode11.lean compiled
+RunNode12.lean compiled
+RunNode13.lean compiled
+RunNode14.lean compiled
+RunNode15.lean compiled
+RunNode16.lean compiled
+RunNode17.lean compiled
+RunNode18.lean compiled
+RunNode19.lean compiled
+RunNode2.lean compiled
+RunNode3.lean compiled
+RunNode4.lean compiled
+RunNode5.lean compiled
+RunNode6.lean compiled
+RunNode7.lean compiled
+RunNode8.lean compiled
+RunNode9.lean compiled
+SeedModel.lean prior audit
+SmallCases.lean prior audit
+Sparse.lean prior audit
+TestCert.lean prior audit
+Upper.lean prior audit
+Walk.lean compiled
+Witness.lean prior audit
+'Tomography.balanced_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.first_at_twenty_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.binary_family_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.binary_first_at_twenty_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.Bounds.exclude1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.Bounds.exclude2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.Bounds.first22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.Bounds.first23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.Bounds.found25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.Bounds.labeled_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.Bounds.labeled_histogram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.Bounds.first22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.Bounds.first23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.Bounds.found25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packed.excludePacked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.Bounds.plan0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.Bounds.rows0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.Bounds.first25' depends on axioms: [propext, Classical.choice, Quot.sound]
+0 24 0 roots 2529706
+1 21 0 roots 41
+2 22 0 roots 735
+case 0: side 25, 76 sites per picture, orbit size 4
+case 1: side 22, 76 sites per picture, orbit size 2
+case 2: side 23, 90 sites per picture, orbit size 2
+{19: 4, 21: 4, 22: 2, 23: 2, 25: 4}

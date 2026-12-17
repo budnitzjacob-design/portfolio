@@ -1,0 +1,64 @@
+3138fdb43550a511296e752bcd57bfab24f8dbc9dc48a1b7a6982d411e4786a5  manuscripts/assigned-throws.pdf
+b7719395414b4bdbc7fff22f2675baec4ba2e412332e520c7e8f84b745ec4ea5  manuscripts/sources/assigned-throws-verification.zip
+
+Lean checks the assignment bijections, finite lower bound, weighted upper bound and nth-root limit for all positive ball and hand counts. Python independently enumerates matchings and replays the construction.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ManyModel.lean
+Budget.lean
+Flags.lean
+Rank.lean
+LowerSteps.lean
+Lower.lean
+'Many.Lower.lower_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Alphabet.lean
+'Many.Assigned.card_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+AssignedModel.lean
+Anchor.lean
+'Many.Assigned.liftTransition_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Narrow.lean
+EdgeRank.lean
+EdgeWords.lean
+EdgeAsym.lean
+'Many.Assigned.eventually_power_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Many.Assigned.root_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+EdgeWeights.lean
+'Many.Assigned.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+EdgeLowerSteps.lean
+EdgeLower.lean
+'Many.Assigned.Lower.lower_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+EdgeGrowth.lean
+'Many.Assigned.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+anchor removal and explicit assignment sets agree
+1 1 5 1 2 1
+1 3 2 1 4 1
+2 1 6 2 3 16
+3 2 7 7 13 2401
+4 2 6 13 21 169
+3 3 5 13 34 169
+balls hands period all_state_roots all_edge_roots prime_states prime_edges
+1 2 1 2 2 2 2
+1 2 2 8 8 3 3
+1 2 3 26 26 4 4
+1 2 4 80 80 5 5
+2 1 1 1 1 1 1
+2 1 2 5 5 2 2
+2 1 3 19 19 5 5
+2 1 4 65 65 10 10
+2 1 5 211 211 23 23
+2 2 1 3 4 3 4
+2 2 2 27 40 12 17
+2 2 3 189 316 53 76
+2 2 4 1215 2320 215 322
+3 1 1 1 1 1 1
+3 1 2 7 7 3 3
+3 1 3 37 37 11 11
+3 1 4 175 175 36 36
+3 1 5 781 781 127 127
+3 2 1 4 6 4 6
+3 2 2 64 120 30 55
+3 2 3 784 1854 246 550
+4 1 1 1 1 1 1
+4 1 2 9 9 4 4
+4 1 3 61 61 19 19
+4 1 4 369 369 83 83

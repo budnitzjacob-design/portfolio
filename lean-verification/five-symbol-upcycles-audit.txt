@@ -1,0 +1,18 @@
+83ae1134d8652c83bc879d6cec291f5cde2c23ed2836a0bf1f397cb303f978a7  manuscripts/five-symbol-upcycles.pdf
+f6a1cb878ebef1576924ab71df7e4c859b89043c0422577bdea02eacd8178a49  manuscripts/sources/five-symbol-upcycles-verification.zip
+
+Lean proves the cyclic reduction and checker soundness conditional on acceptance. Executable Lean and independent Python replay verified all 50,825 derived clauses. Certificate acceptance itself is outside the kernel proof.
+
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+CyclicFive.lean
+ExportFive.lean
+FiveCNF.lean
+GraphFive.lean
+RUP.lean
+ReplayFive.lean
+'UpcycleRUP.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpcycleFive.no_graph_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpcycleFive.no_upcycle_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpcycleFive.no_cyclic_upcycle_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+Independent clause generation agrees. UNSAT verified: 7776 variables, 45276 input clauses, 50825 derived clauses, 1393524 checked hints
+Lean RUP replay accepted 50825 derived clauses.

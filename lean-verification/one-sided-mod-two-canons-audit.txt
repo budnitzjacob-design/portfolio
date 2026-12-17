@@ -1,0 +1,48 @@
+8dc409a0932d6fdbf7035fdf5b86db7d8feb6b7b267b7742392f420dc71cac81  manuscripts/one-sided-mod-two-canons.pdf
+759603d7eb7d851d553b34aeadfa181a9d78916eba6568a2af831400b4cf1f4b  manuscripts/sources/one-sided-mod-two-canons-verification.zip
+
+Lean checks the dihedral criterion and the one-sided example in the finite group table. The supplied Python check identifies that table with the even permutations on four letters.
+
+'NonAbelianMod2Canons.aug_ideal_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonAbelianMod2Canons.pow2_right_paves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonAbelianMod2Canons.pow2_left_paves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonAbelianMod2Canons.rightPaves_iff_pi_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonAbelianMod2Canons.leftPaves_iff_pi_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonAbelianMod2Canons.rightPaves_iff_leftPaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonAbelianMod2Canons.all_nonzero_pave_iff_odd_part_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonAbelianMod2Canons.a4mul_assoc' does not depend on any axioms
+'NonAbelianMod2Canons.a4_chiral_asymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+NonAbelianMod2Canons.aug_ideal_nilpotent (a : Nat) (X : NonAbelianMod2Canons.F2Alg (2 ^ a))
+  (L : List (NonAbelianMod2Canons.F2Alg (2 ^ a))) :
+  L.length = 2 ^ (a + 1) →
+    (∀ (Y : NonAbelianMod2Canons.F2Alg (2 ^ a)), Y ∈ L → NonAbelianMod2Canons.aug Y = false) →
+      NonAbelianMod2Canons.mulListRight X L = NonAbelianMod2Canons.fzero (2 ^ a)
+NonAbelianMod2Canons.pow2_right_paves (a : Nat) (X : NonAbelianMod2Canons.F2Alg (2 ^ a))
+  (hX : X ≠ NonAbelianMod2Canons.fzero (2 ^ a)) : NonAbelianMod2Canons.RightPaves X
+NonAbelianMod2Canons.pow2_left_paves (a : Nat) (X : NonAbelianMod2Canons.F2Alg (2 ^ a))
+  (hX : X ≠ NonAbelianMod2Canons.fzero (2 ^ a)) : NonAbelianMod2Canons.LeftPaves X
+NonAbelianMod2Canons.rightPaves_iff_pi_ne_zero (a m : Nat) (hm_odd : m % 2 = 1)
+  (A : NonAbelianMod2Canons.F2Alg (2 ^ a * m)) :
+  NonAbelianMod2Canons.RightPaves A ↔ NonAbelianMod2Canons.piQ (2 ^ a) m A ≠ NonAbelianMod2Canons.fzero (2 ^ a)
+NonAbelianMod2Canons.leftPaves_iff_pi_ne_zero (a m : Nat) (hm_odd : m % 2 = 1)
+  (A : NonAbelianMod2Canons.F2Alg (2 ^ a * m)) :
+  NonAbelianMod2Canons.LeftPaves A ↔ NonAbelianMod2Canons.piQ (2 ^ a) m A ≠ NonAbelianMod2Canons.fzero (2 ^ a)
+NonAbelianMod2Canons.rightPaves_iff_leftPaves (a m : Nat) (hm_odd : m % 2 = 1)
+  (A : NonAbelianMod2Canons.F2Alg (2 ^ a * m)) : NonAbelianMod2Canons.RightPaves A ↔ NonAbelianMod2Canons.LeftPaves A
+NonAbelianMod2Canons.all_nonzero_pave_iff_odd_part_one (a m : Nat) (hm_odd : m % 2 = 1) :
+  (∀ (A : NonAbelianMod2Canons.F2Alg (2 ^ a * m)),
+      A ≠ NonAbelianMod2Canons.fzero (2 ^ a * m) → NonAbelianMod2Canons.RightPaves A) ↔
+    m = 1
+NonAbelianMod2Canons.a4mul_assoc (a b c : Fin 12) :
+  NonAbelianMod2Canons.a4mul (NonAbelianMod2Canons.a4mul a b) c =
+    NonAbelianMod2Canons.a4mul a (NonAbelianMod2Canons.a4mul b c)
+NonAbelianMod2Canons.a4_chiral_asymmetry :
+  NonAbelianMod2Canons.A4RightPaves NonAbelianMod2Canons.A0 ∧ ¬NonAbelianMod2Canons.A4LeftPaves NonAbelianMod2Canons.A0
+D_ 4 (n=2): checked all   15 nonzero motifs ->   15 pave (exact formula   15), 0 mismatches
+D_ 6 (n=3): checked all   63 nonzero motifs ->   48 pave (exact formula   48), 0 mismatches
+D_ 8 (n=4): checked all  255 nonzero motifs ->  255 pave (exact formula  255), 0 mismatches
+D_10 (n=5): checked all 1023 nonzero motifs ->  768 pave (exact formula  768), 0 mismatches
+D_12 (n=6): checked all 4095 nonzero motifs -> 3840 pave (exact formula 3840), 0 mismatches
+A_4  (|G|=12): checked all 4095 nonzero motifs -> both=3120, right_only=96, left_only=96, neither=783
+ALL 9546 EXHAUSTIVE CHECKS PASSED!
+All 144 table products match even permutations of four letters.

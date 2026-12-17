@@ -1,0 +1,58 @@
+8d9bc3801fc03885b964384a6d62f345c6c420b072a9c6e508736a7bd5619ea9  manuscripts/voice-leading-edit-penalty.pdf
+43e274e6258918fef346ccabb3756b71b8256078ce790b43990b3b00e622b41d  manuscripts/sources/voice-leading-edit-penalty-verification.zip
+
+Lean checks the doubling obstruction, padded quotient metric and fixed-cardinality threshold for the stated model.
+
+'VoiceLeadingMetric.pitchClassMetric' depends on axioms: [propext, Quot.sound]
+'VoiceLeadingMetric.impossibility_doubling_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoiceLeadingMetric.impossibility_hausdorff_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoiceLeadingMetric.cemeteryMetric' depends on axioms: [propext, Quot.sound]
+'VoiceLeadingMetric.unbalancedDist_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoiceLeadingMetric.unbalancedDist_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoiceLeadingMetric.unbalancedDist_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoiceLeadingMetric.unbalancedDist_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoiceLeadingMetric.unbalancedDist_exact_restriction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoiceLeadingMetric.unbalancedDist_eq_projection_plus_penalty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+VoiceLeadingMetric.pitchClassMetric (N : Nat) (hN : 1 ≤ N) : VoiceLeadingMetric.PitchMetric (Fin N)
+VoiceLeadingMetric.impossibility_doubling_invariance {P : Type} (M : VoiceLeadingMetric.PitchMetric P) (x y : P)
+  (hne : x ≠ y) (D : List P → List P → Nat) (htri : ∀ (A B C : List P), D A C ≤ D A B + D B C)
+  (hext3 : ∀ (U V : List P), U.length = 3 → V.length = 3 → D U V = VoiceLeadingMetric.vlDist M.dist U V)
+  (hdup1 : D [x, x, y] [x, y] = 0) (hdup2 : D [x, y] [x, y, y] = 0) : False
+VoiceLeadingMetric.impossibility_hausdorff_extension {P : Type} (M : VoiceLeadingMetric.PitchMetric P) (n : Nat)
+  (x y : P) (D : List P → List P → Nat) (htri : ∀ (A B C : List P), D A C ≤ D A B + D B C)
+  (hext : ∀ (U V : List P), U.length = n → V.length = n → D U V = VoiceLeadingMetric.vlDist M.dist U V) (W : List P) :
+  n * M.dist x y ≤ D (List.replicate n x) W + D W (List.replicate n y)
+VoiceLeadingMetric.cemeteryMetric {P : Type} (M : VoiceLeadingMetric.PitchMetric P) (lam : Nat) (hlam_pos : 1 ≤ lam)
+  (h2lam : M.diam ≤ 2 * lam) : VoiceLeadingMetric.PitchMetric (Option P)
+VoiceLeadingMetric.unbalancedDist_self {P : Type} (M : VoiceLeadingMetric.PitchMetric P) (lam : Nat) (hlam : 1 ≤ lam)
+  (h2lam : M.diam ≤ 2 * lam) (U : List P) : VoiceLeadingMetric.unbalancedDist M lam U U = 0
+VoiceLeadingMetric.unbalancedDist_symm {P : Type} (M : VoiceLeadingMetric.PitchMetric P) (lam : Nat) (hlam : 1 ≤ lam)
+  (h2lam : M.diam ≤ 2 * lam) (U V : List P) :
+  VoiceLeadingMetric.unbalancedDist M lam U V = VoiceLeadingMetric.unbalancedDist M lam V U
+VoiceLeadingMetric.unbalancedDist_eq_zero_iff {P : Type} (M : VoiceLeadingMetric.PitchMetric P) (lam : Nat)
+  (hlam : 1 ≤ lam) (h2lam : M.diam ≤ 2 * lam) (U V : List P) :
+  VoiceLeadingMetric.unbalancedDist M lam U V = 0 ↔ U.Perm V
+VoiceLeadingMetric.unbalancedDist_tri {P : Type} (M : VoiceLeadingMetric.PitchMetric P) (lam : Nat) (hlam : 1 ≤ lam)
+  (h2lam : M.diam ≤ 2 * lam) (U V W : List P) :
+  VoiceLeadingMetric.unbalancedDist M lam U W ≤
+    VoiceLeadingMetric.unbalancedDist M lam U V + VoiceLeadingMetric.unbalancedDist M lam V W
+VoiceLeadingMetric.unbalancedDist_exact_restriction_iff {P : Type} (M : VoiceLeadingMetric.PitchMetric P) (lam : Nat)
+  (hdiam : ∃ x y, M.dist x y = M.diam) :
+  (∀ (U V : List P),
+      U.length = V.length → VoiceLeadingMetric.unbalancedDist M lam U V = VoiceLeadingMetric.vlDist M.dist U V) ↔
+    M.diam ≤ 2 * lam
+VoiceLeadingMetric.unbalancedDist_eq_projection_plus_penalty {P : Type} (M : VoiceLeadingMetric.PitchMetric P)
+  (lam : Nat) (h2lam : M.diam ≤ 2 * lam) (U V : List P) (hle_len : U.length ≤ V.length) :
+  (∃ V₁ V₂,
+      V.Perm (V₁ ++ V₂) ∧
+        V₁.length = U.length ∧
+          VoiceLeadingMetric.unbalancedDist M lam U V =
+            VoiceLeadingMetric.vlDist M.dist U V₁ + lam * (V.length - U.length)) ∧
+    ∀ (V₁ V₂ : List P),
+      V.Perm (V₁ ++ V₂) →
+        V₁.length = U.length →
+          VoiceLeadingMetric.unbalancedDist M lam U V ≤
+            VoiceLeadingMetric.vlDist M.dist U V₁ + lam * (V.length - U.length)
+ALL 10376 CHECKS PASSED (100% PASS)!

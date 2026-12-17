@@ -1,0 +1,58 @@
+61a277f240fc7b6af1cd0ef688b2f1db420a7241574973a7387a2f6698d3426d  manuscripts/semitone-trichord-cycles.pdf
+12ac6093d9e9bc171ffebe379f1e342221f091eec62183df4dc5b78c4ac0b75d  manuscripts/sources/semitone-trichord-cycles-verification.zip
+
+Lean checks the transfer recurrence and closed forms, the scalar constructions, and the finite exclusions under the stated model.
+
+'FeldmanTrichord.aEven_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeldmanTrichord.aOdd_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeldmanTrichord.aEven_eq_four_aOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeldmanTrichord.feldman_conj_9_3_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeldmanTrichord.feldman_conj_9_2_exact_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeldmanTrichord.hasScalarCycle_of_not_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeldmanTrichord.hasZigzag_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeldmanTrichord.noScalar_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeldmanTrichord.noScalar_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeldmanTrichord.noScalar_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeldmanTrichord.noScalar_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeldmanTrichord.noZigzag_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeldmanTrichord.noZigzag_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeldmanTrichord.noZigzag_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeldmanTrichord.scalar_cycle_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeldmanTrichord.cycle_free_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeldmanTrichord.unique_scalar_free_with_zigzag' depends on axioms: [propext, Classical.choice, Quot.sound]
+FeldmanTrichord.aEven_closed_form (k : Nat) : FeldmanTrichord.aEven k = 4 * 6 ^ k * ↑(FeldmanTrichord.centralBinom k)
+FeldmanTrichord.aOdd_closed_form (k : Nat) :
+  FeldmanTrichord.aOdd k = 6 ^ (k + 1) * ↑(FeldmanTrichord.centralBinom (k + 1))
+FeldmanTrichord.aEven_eq_four_aOdd (k : Nat) : FeldmanTrichord.aEven (k + 1) = 4 * FeldmanTrichord.aOdd k
+FeldmanTrichord.feldman_conj_9_3_odd (j : Nat) (hj : j ≥ 1) :
+  2 * ↑j * FeldmanTrichord.aOdd (j - 1) = 6 * (2 * ↑j - 1) * FeldmanTrichord.aEven (j - 1)
+FeldmanTrichord.feldman_conj_9_2_exact_ratio (j : Nat) (hj : j ≥ 1) :
+  2 * ↑j * FeldmanTrichord.aEven j = 24 * (2 * ↑j - 1) * FeldmanTrichord.aEven (j - 1)
+FeldmanTrichord.hasScalarCycle_of_not_exceptional (n : Nat) (hn : n ≥ 6) (h6 : n ≠ 6) (h7 : n ≠ 7) (h9 : n ≠ 9)
+  (h11 : n ≠ 11) : FeldmanTrichord.HasScalarCycle n
+FeldmanTrichord.hasZigzag_9 : FeldmanTrichord.HasZigzagCycle 9
+FeldmanTrichord.noScalar_6 : ¬FeldmanTrichord.HasScalarCycle 6
+FeldmanTrichord.noScalar_7 : ¬FeldmanTrichord.HasScalarCycle 7
+FeldmanTrichord.noScalar_9 : ¬FeldmanTrichord.HasScalarCycle 9
+FeldmanTrichord.noScalar_11 : ¬FeldmanTrichord.HasScalarCycle 11
+FeldmanTrichord.noZigzag_6 : ¬FeldmanTrichord.HasZigzagCycle 6
+FeldmanTrichord.noZigzag_7 : ¬FeldmanTrichord.HasZigzagCycle 7
+FeldmanTrichord.noZigzag_11 : ¬FeldmanTrichord.HasZigzagCycle 11
+FeldmanTrichord.scalar_cycle_classification (n : Nat) (hn : n ≥ 6) :
+  FeldmanTrichord.HasScalarCycle n ↔ n ≠ 6 ∧ n ≠ 7 ∧ n ≠ 9 ∧ n ≠ 11
+FeldmanTrichord.cycle_free_classification (n : Nat) (hn : n ≥ 6) :
+  ¬FeldmanTrichord.HasScalarCycle n ∧ ¬FeldmanTrichord.HasZigzagCycle n ↔ n = 6 ∨ n = 7 ∨ n = 11
+FeldmanTrichord.unique_scalar_free_with_zigzag (n : Nat) (hn : n ≥ 6) :
+  ¬FeldmanTrichord.HasScalarCycle n ∧ FeldmanTrichord.HasZigzagCycle n ↔ n = 9
+=== Verifying Feldman (2026) Open Problems 13.1 & 13.2 ===
+[PASS] Closed forms & Conjecture 9.3 verified for j=1..19; matches Feldman Table (k=2..12).
+[PASS] Conjecture 9.2 exact ratios at j=15: even=23.200000, odd=23.250000 -> 24.
+[PASS] Constructive scalar cycles verified for all 91 values n in [6..100]\{6,7,9,11} + 9-TET zigzag.
+  n= 6: scalar_starts=   0 (Feldman A=0), zigzag_starts=   0 (Feldman B=0)
+  n= 7: scalar_starts=   0 (Feldman A=0), zigzag_starts=   0 (Feldman B=0)
+  n= 8: scalar_starts=   6 (Feldman A=30), zigzag_starts=   0 (Feldman B=0)
+  n= 9: scalar_starts=   0 (Feldman A=0), zigzag_starts=   4 (Feldman B=24)
+  n=10: scalar_starts=  12 (Feldman A=84), zigzag_starts=   0 (Feldman B=0)
+  n=11: scalar_starts=   0 (Feldman A=0), zigzag_starts=   0 (Feldman B=0)
+[PASS] Exhaustive impossibility verified for n in {6, 7, 9, 11} (scalar) and {6, 7, 11} (zigzag).
+ALL CHECKS PASSED!

@@ -1,0 +1,15 @@
+308fa59eb3c6c357584cf3a62a03306a4d4b6ca048513eb04dd5c184cd3f24f9  manuscripts/five-column-covering-schemes.pdf
+be144863417d81b1e8bc63be57d1243b9dbbab695521e3c79eba96002ce8cba0  manuscripts/sources/five-column-covering-schemes-verification.zip
+
+Lean checks each explicit array against all ten column pairs and proves both lower bounds, including a complete enumeration of 225 normalized orthomorphisms at order nine. Python independently verifies the arrays and enumeration.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Schemes.lean
+'DifferenceSchemes.exact8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DifferenceSchemes.exact9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Z/8: all ten column pairs cover all 8 residues
+Z/9: all ten column pairs cover all 9 residues
+Z/9: 225 normalized orthomorphisms and no orthogonal pair
+Tectonic: paper.pdf compiled without layout warnings.
+Shared manuscript layout checker: PASS (2 letter-sized pages).
+Visual check: inspected both pages after final title and footer corrections.

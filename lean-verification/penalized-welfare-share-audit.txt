@@ -2,8 +2,8 @@ A maximin share obstruction for penalized Nash welfare
 Lean 4.36.0. Lean checks one execution and a partition giving a lower bound on the maximin share. This defeats a guarantee over all executions. The limiting construction is a separate written argument.
 Run sh verify.sh in the extracted source directory.
 
-d5de994669b5a6bdb4615df85d5c3bbfb0a4284364277ec9c325d0c41ea93d3d  manuscripts/penalized-welfare-share.pdf
-acfcc4cf11fb0e8ede94822269d29318599625825282aeefc84817157a63b537  manuscripts/sources/penalized-welfare-share-verification.zip
+02a295313924edcf52adb5200c06728f051baee5fb07c2ed046c0ca5d1922716  manuscripts/penalized-welfare-share.pdf
+c9e48dbcab8cc3c012bc0a12da2e95b0f6fb152799e4ab3d5e866ab9a7e7b9c5  manuscripts/sources/penalized-welfare-share-verification.zip
 
 PNWK2GMMS.minimal_poly_shift (x : Int) : 2 * (x + 1) * (x + 1) - (x + 1) - 2 = 2 * x * x + 3 * x - 1
 PNWK2GMMS.gtGamma2_pos_root {a b : Nat} (hb : b > 0) (h : PNWK2GMMS.gtGamma2 a b) : 4 * a > b

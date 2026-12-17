@@ -2,8 +2,8 @@ Reflexive subtraction sets need not be least
 Lean 4.36.0. Lean checks the family and its coordinate lift. Maki proves inclusion minimality. Our example rules out the stronger property of being contained in every equivalent set.
 Run sh verify.sh in the extracted source directory.
 
-841b04ea846097c10fa75902d72930f0529cb458233425eac559459e42a25fd3  manuscripts/reflexive-subtraction.pdf
-e0b552ffb8fe849d3b58aeb6d673686435a7fbfb87015e9501b0b117036307e5  manuscripts/sources/reflexive-subtraction-verification.zip
+256ec6e82a433df83e5d7c32afa8129847e27c6788bee8464d08e7071ca8b47d  manuscripts/reflexive-subtraction.pdf
+67fb5bbff4e98773f3dfef7bc315a564640c779174231013a70d97618fc84a6f  manuscripts/sources/reflexive-subtraction-verification.zip
 
 ReflexiveMinSub.isP1_iff (S : Nat → Prop) (x : Nat) :
   ReflexiveMinSub.isP1 S x ↔ ∀ (s : Nat), S s → 0 < s → s ≤ x → ¬ReflexiveMinSub.isP1 S (x - s)

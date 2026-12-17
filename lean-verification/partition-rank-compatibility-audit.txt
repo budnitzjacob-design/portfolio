@@ -2,8 +2,8 @@ Eleven goods do not suffice to test compatibility
 Lean 4.36.0. Lean checks incompatibility and every proper restriction for the principal twelve-good example. For the other examples the audited conclusions establish incompatibility alone.
 Run sh verify.sh in the extracted source directory.
 
-2b2dc0b9aa2dc7cdf808be14b5d0d552435411d98ff6197971caf3f8811933f1  manuscripts/partition-rank-compatibility.pdf
-3e3d16a67e206c79c06fdae66501f83e34c740cd13559b34e03b133b9a9f77f6  manuscripts/sources/partition-rank-compatibility-verification.zip
+1a6e8bea5e35ed7999700699e931bafcbcadc0d4e5e970b533a3576c4c329187  manuscripts/partition-rank-compatibility.pdf
+ca869affa0dbc1b7465a3457a0d73680c6de6832b5109bfb36e1738303d681a3  manuscripts/sources/partition-rank-compatibility-verification.zip
 
 PartitionMatroidCompat.incompat_implies_surplus_ge_two {m k₁ k₂ : Nat} {π₁ : Fin m → Fin k₁} {π₂ : Fin m → Fin k₂}
   {S P1 P2 Q1 Q2 : Fin m → Bool} (h : PartitionMatroidCompat.IsIncompatibleWitness π₁ π₂ S P1 P2 Q1 Q2) :

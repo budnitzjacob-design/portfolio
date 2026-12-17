@@ -2,8 +2,8 @@ Exponential growth of the dichromatic number in iterated tournaments
 Lean 4.36.0. Lean checks embedding, transitive-set bounds and coloring estimates. The asymptotic comparison fixes the initial tournament and counts zero steps.
 Run sh verify.sh in the extracted source directory.
 
-95eda1743a748e32416c4c8bb5566b70b36bf3e9d1dea0440220cff7087baa48  manuscripts/tournament-color-growth.pdf
-99b180a5a042a26b50dc52e356f6324dc0c05196e36fa9927a2f9af8b82b0736  manuscripts/sources/tournament-color-growth-verification.zip
+68d52e3b30607bc5fdf77b123e695104872f9b91c2b5e25fd5f632a9c80ddc79  manuscripts/tournament-color-growth.pdf
+6f425ca60486a4ffd39752a3f4f272b0db3129d39b537477e9c340c3e28320f2  manuscripts/sources/tournament-color-growth-verification.zip
 
 ILMTChromatic.step1_lift_coloring {V : Type} [DecidableEq V] {T : Tournament V} {c : Nat} (col : AcyclicColoring T c) :
   AcyclicColoring (ilmtStep T true) c

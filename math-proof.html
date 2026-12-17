@@ -163,6 +163,7 @@
 </details>
 <details>
 <summary class="tab"><span aria-hidden="true" class="pixel folder-icon"></span><span class="subfield-name">Combinatorics on words</span></summary>
+<a href="#binary-upcycles-eight"><span><span class="proof-title">Binary universal partial cycles of order eight with multiple wildcards</span><small class="novelty-note">There are no binary universal partial cycles of order eight whose windows each contain exactly two or exactly three wildcards.</small></span></a>
 <a href="#fourteen-bit-compositions"><span><span class="proof-title">Ten lengths determine the substring compositions of a fourteen-bit word</span><small class="novelty-note">For binary words of length fourteen, the minimum number of lengths whose substring-composition multisets determine the full composition data is ten. Lengths 1–7, 9, 10 and 12 suffice. Distinct words can share the full data.</small></span></a>
 <a href="#balanced-window-variety"><span><span class="proof-title">Mean window variety of balanced binary words</span><small class="novelty-note">For two balanced binary words of length N at least three, the sharp bound is 4 − 2/(N − 1). The longer-tuple bound uses the same model. Whether all intrinsic Fokker blocks admit this representation remains open.</small></span></a>
 <a href="#three-row-torus"><span><span class="proof-title">Three copies for toroidal grids with three rows<span aria-label="Likely priority for the claim described below" class="priority-badge" role="img" title="Likely priority for the claim described below">🏆</span><span aria-label="Likely novel contribution" class="novelty-star" role="img" title="Likely novel contribution">★</span></span><small class="novelty-note">The source gives words for lengths three and four. The formula works at every length, refuting the conjecture for all lengths from five on. Both dimensions at least four is a separate question.</small></span></a>
@@ -1565,6 +1566,13 @@
 </aside>
 <div class="workspace">
 <fieldset class="files"><legend>Research record</legend>
+<section class="proof" id="binary-upcycles-eight" data-title="Binary universal partial cycles of order eight with multiple wildcards" data-partnership="luminal" data-pdf="manuscripts/binary-upcycles-eight.pdf" data-source="manuscripts/sources/binary-upcycles-eight-verification.zip" data-lean-status="Partial Lean proof" data-lean-scope="Lean 4.37 proves the completion encoding and both directions of the path search. Compiled evaluations and a separate Python search verify the six exact linear bounds. The paper gives the reduction from cycles to linear paths.">
+<h2>Binary universal partial cycles of order eight with multiple wildcards</h2>
+<div class="status">December 17, 2026</div>
+<p>There are no binary universal partial cycles of order eight whose windows each contain exactly two or exactly three wildcards.</p>
+<p>Fillmore et al. list parameters for binary universal partial cycles in Table 4. Zixuan He reports a multidiamond construction for even alphabet sizes at least four in December 2026. The present result concerns the binary case. No priority is claimed. <a href="https://arxiv.org/abs/2310.13067">Fillmore et al., Table 4</a> · <a href="https://doi.org/10.5281/zenodo.25147450">Zixuan He</a>.</p>
+<p><a href="lean-verification/binary-upcycles-eight-audit.txt">Lean audit and hashes</a></p>
+</section>
 <section class="proof" id="fourteen-bit-compositions" data-title="Ten lengths determine the substring compositions of a fourteen-bit word" data-partnership="luminal" data-pdf="manuscripts/fourteen-bit-compositions.pdf" data-source="manuscripts/sources/fourteen-bit-compositions-verification.zip" data-lean-status="Partial Lean proof" data-lean-scope="Lean 4.37 proves that at least ten lengths are necessary, that sorted counts represent multisets and that the upper-bound checker is sound. Both exhaustive checks ran outside the kernel and Python independently verified sufficiency. The classification of all minimizers and the general even-length lemma are proved in the paper.">
 <h2>Ten lengths determine the substring compositions of a fourteen-bit word</h2>
 <div class="status">December 17, 2026</div>

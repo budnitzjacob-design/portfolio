@@ -1,0 +1,78 @@
+d4c3fbfc8026d131ab5ebb48e47e59a3916ec80fcf93d97f131a9038a02fbb1c  manuscripts/prime-juggling-constant.pdf
+a9dbc5b68219c0b1b4b74eb55a9456e7ff9756b522cb3475dcc0e0456616b752  manuscripts/sources/prime-juggling-constant-verification.zip
+
+Lean proves the positive limit and geometric error for cycles modulo rotation, including the two inverse operations and the exceptional count. A separate enumeration checks height codes on 10,157 cycles and tests exact insertion bijections.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ManyModel.lean
+Budget.lean
+Flags.lean
+Rank.lean
+Words.lean
+LowerSteps.lean
+Lower.lean
+'Many.Lower.lower_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Schedules.lean
+Entropy.lean
+Ranked.lean
+Reset.lean
+'Many.Ordinary.reset_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Many.Ordinary.reset_block_top_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Many.Ordinary.inner_walk_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compact.lean
+Gaps.lean
+Encoding.lean
+Packing.lean
+Collision.lean
+Blanks.lean
+High.lean
+'Many.Ordinary.long_blanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Many.Ordinary.high_drop_blanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Low.lean
+Good.lean
+Cycles.lean
+Mass.lean
+Dynamics.lean
+Profiles.lean
+'Many.Ordinary.long_ascent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.lean
+Exceptions.lean
+'Many.Ordinary.exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tail.lean
+Converge.lean
+'Many.Ordinary.converge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Defect.lean
+Splice.lean
+Edit.lean
+Insertion.lean
+'Many.Ordinary.insertionEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ordinary.lean
+'Many.Ordinary.splice_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Many.Ordinary.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+balls n n+1 count(n+1) good(n+1) signed_defect
+2 1 2 2 0 0
+2 2 3 5 2 1
+2 3 4 10 4 0
+2 4 5 23 12 3
+2 5 6 48 24 2
+3 1 2 3 0 0
+3 2 3 11 0 2
+3 3 4 36 0 3
+3 4 5 127 9 19
+3 5 6 405 30 24
+3 6 7 1409 162 194
+4 1 2 4 0 0
+4 2 3 19 0 3
+4 3 4 83 0 7
+4 4 5 391 0 59
+4 5 6 1663 0 99
+5 1 2 5 0 0
+5 2 3 29 0 4
+5 3 4 157 0 12
+5 4 5 901 0 116
+5 5 6 4822 0 317
+cycles with checked height codes 10157
+high profiles checked 0
+spliced cycles in exact bijections 243
+constructed high profiles checked 1050
+high drop intervals checked 15

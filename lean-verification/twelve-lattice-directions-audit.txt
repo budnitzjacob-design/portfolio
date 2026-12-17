@@ -1,0 +1,83 @@
+64b723e41396fcca4d39190144d7aa60ce780c8a8a080aec24966a9384af4615  manuscripts/twelve-lattice-directions.pdf
+4b394d87a658ba5c0c160d1a5225ce6d1b94162971a66329f1c980c0ffb57173  manuscripts/sources/twelve-lattice-directions-verification.zip
+
+Lean 4.37 checks all sixteen choices, line sums of the binary witnesses, the exclusions by forced cell values and the reductions to smaller squares. Separate integer polynomial and Cartesian checks reproduce the results.
+
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+positive53: side 19, 30 occupied cells per picture
+positive89: side 19, 48 occupied cells per picture
+positive166: side 19, 48 occupied cells per picture
+positive202: side 19, 30 occupied cells per picture
+witness21: side 21, 62 occupied cells per picture
+All 16 balanced direction sets classified at 19 and 20
+
+Projection.lean
+real 0.59
+user 0.10
+sys 0.19
+
+Fast.lean
+real 1.00
+user 0.23
+sys 0.19
+
+Family.lean
+real 0.63
+user 0.30
+sys 0.15
+
+Data.lean
+real 3.92
+user 5.12
+sys 0.19
+
+PlanCert.lean
+real 82.48
+user 80.58
+sys 1.61
+
+TestCert.lean
+real 62.20
+user 59.99
+sys 2.09
+
+Witness
+Witness.lean:32:42: warning: This simp argument is unused:
+  hh
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+real 0.60
+user 0.25
+sys 0.15
+
+Embed.lean
+real 0.54
+user 0.18
+sys 0.13
+
+Binary.lean
+real 0.43
+user 0.12
+sys 0.12
+
+Sparse.lean
+real 0.43
+user 0.15
+sys 0.12
+
+Result.lean
+'Tomography.balanced_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.first_at_twenty_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 15.93
+user 15.23
+sys 0.52
+
+Early.lean
+'Tomography.binary_family_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.binary_first_at_twenty_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 18.57
+user 18.20
+sys 0.51

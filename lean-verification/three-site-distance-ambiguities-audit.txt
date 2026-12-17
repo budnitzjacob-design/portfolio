@@ -1,0 +1,32 @@
+d1d2d55a766d7d7a264d8e8c8a48ffc6739af1c2858ad6fcc72e71603b1cc36f  manuscripts/three-site-distance-ambiguities.pdf
+020ad2674afbe042008d29fab46b0a157d6023e498ca09f10c9e724f7706367a  manuscripts/sources/three-site-distance-ambiguities-verification.zip
+
+Lean 4.37 verifies the normalized switch criterion, parameter identifications under all edge permutations, canonical representatives and exact enumeration. The paper gives the geometric reduction to this formulation. An independent grid check compares the paired orbits through period 18.
+
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Shapes.lean
+'Square.switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Census.lean
+'Square.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.exactIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2 0
+3 0
+4 0
+5 0
+6 1
+7 0
+8 3
+9 0
+10 6
+11 0
+12 9
+13 0
+14 15
+15 0
+16 20
+17 0
+18 28

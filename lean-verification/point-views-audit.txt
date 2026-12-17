@@ -1,0 +1,9 @@
+How many X-rays determine a point set? Views in arbitrary dimensions
+17 December 2026
+Lean verifies the explicit fixed-view upper bound in every dimension, the matching high-dimensional guarantee, the universal ambiguity construction with padding and the line-count interpretation. General position, adaptive imaging and small cases have written proofs.
+Lean 4.36.0, Mathlib v4.36.0. Clean replay from the extracted package, lake env lean Views.lean, exit 0.
+Views.fixed, Views.high, Views.necessary and Views.line_counts each depend on propext, Classical.choice and Quot.sound.
+SHA256
+77dbf9efb3c514ff8cad1d2512c1c89c22fcacfaf454406cf561f24121ade2cc  Views.lean
+3e89ab9443a30ca540e22a2eaaa636c49abdcf1fdc9aa1d256fae6b1c753aa64  manuscripts/point-views.pdf
+fae6c6df75be8bbb8a941b77d402fec04fcf858b7cbf2680315540064fbf39cb  manuscripts/sources/point-views-verification.zip

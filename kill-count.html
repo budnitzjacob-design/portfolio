@@ -408,7 +408,7 @@
 
   <div class="title">
     <!-- When priority changes, update the fallback count here and in the proof archive title bar. -->
-    <h1 id="kill-title" aria-label="Kill count: 24">KILL COUNT: <span class="num" id="count" aria-hidden="true">24</span></h1>
+    <h1 id="kill-title" aria-label="Kill count: 25">KILL COUNT: <span class="num" id="count" aria-hidden="true">25</span></h1>
     <p class="tagline">
       <svg class="sprite" viewBox="0 0 11 8" aria-hidden="true"></svg>
       <span>CONJECTURES, THEOREMS AND OPEN QUESTIONS SHOT DOWN</span>
@@ -427,7 +427,7 @@
     </div>
     <ol class="list" id="list" tabindex="0" aria-label="Disproved claims. Scrollable list."></ol>
     <div class="board-foot">
-      <span id="tally" aria-live="polite">24 LIKELY PRIORITY</span>
+      <span id="tally" aria-live="polite">25 LIKELY PRIORITY</span>
       <span class="hint" id="hint">SCROLL FOR MORE</span>
     </div>
     <noscript><p>This list needs JavaScript. Public proofs are linked from the <a href="/mathematics" style="color:#35e6ff">proof archive</a>.</p></noscript>
@@ -558,6 +558,10 @@ const KILLS = [
   { group: "priority", who: "AFTD", claim: "OP-2981 on penalized Nash welfare",
     kill: "One legal execution achieves at most 22,000/79,347 of the maximin share, below the proposed guarantee.",
     links: [{ slug: "penalized-welfare-share" }], lean: true },
+
+  { group: "priority", who: "Saarela–Vanhatalo", claim: "Conjecture 31 - four letters suffice",
+    kill: "At length 87, four letters allow at most 70 holes in an unbordered partial word. Five letters attain the unrestricted optimum of 71. The original question is due to Blanchet-Sadri and coauthors.",
+    links: [{ slug: "four-letters" }] },
 
   { group: "novel", who: "Peca-Medlin", claim: "Conjecture 2 - GreedyComb",
     kill: "A comb with three 36-vertex teeth burns in ten rounds. Every GreedyComb starting offset needs eleven.",

@@ -1,0 +1,27 @@
+058a351f0c7cadb836018801a39dd078e4bd10e9d7e82c386a725fd9322f6a2b  manuscripts/six-pinwheel-tasks.pdf
+d2b64a665c40912d5d1c0d6812d0521a911b2b8861e2220b5e8e548cda06ddce  manuscripts/sources/six-pinwheel-tasks-verification.zip
+
+Lean 4.37 proves the sharp bound for schedules on the natural numbers, including all exclusions, the covering partition, the explicit cycles, and the exact minimal frontier. The independent Python replay uses directed graphs and shortest return searches.
+
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Vectors.lean
+Cover.lean
+'Six.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Words.lean
+'Six.good_has_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transfer.lean
+Trajectory.lean
+Obstructions.lean
+Upper.lean
+'Six.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frontier.lean
+'Six.count' does not depend on any axioms
+'Six.minimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lower.lean
+'Six.Flow.period_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.lean
+'Six.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Minimal vectors, cyclic gaps and complement verified. 123 123
+All obstruction graphs verified.
+Extremal graph core 118 girth 54

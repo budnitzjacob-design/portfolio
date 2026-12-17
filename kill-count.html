@@ -403,12 +403,12 @@
 <div class="wrap">
   <header class="hud">
     <div><span class="label">PLAYER 1</span><span class="value">J. BUDNITZ</span></div>
-    <div><span class="label">LAST UPDATE</span><span class="value" id="updated">13 DEC 2026</span></div>
+    <div><span class="label">LAST UPDATE</span><span class="value" id="updated">17 DEC 2026</span></div>
   </header>
 
   <div class="title">
     <!-- When priority changes, update the fallback count here and in the proof archive title bar. -->
-    <h1 id="kill-title" aria-label="Kill count: 11">KILL COUNT: <span class="num" id="count" aria-hidden="true">11</span></h1>
+    <h1 id="kill-title" aria-label="Kill count: 24">KILL COUNT: <span class="num" id="count" aria-hidden="true">24</span></h1>
     <p class="tagline">
       <svg class="sprite" viewBox="0 0 11 8" aria-hidden="true"></svg>
       <span>CONJECTURES, THEOREMS AND OPEN QUESTIONS SHOT DOWN</span>
@@ -427,7 +427,7 @@
     </div>
     <ol class="list" id="list" tabindex="0" aria-label="Disproved claims. Scrollable list."></ol>
     <div class="board-foot">
-      <span id="tally" aria-live="polite">11 LIKELY PRIORITY</span>
+      <span id="tally" aria-live="polite">24 LIKELY PRIORITY</span>
       <span class="hint" id="hint">SCROLL FOR MORE</span>
     </div>
     <noscript><p>This list needs JavaScript. Public proofs are linked from the <a href="/mathematics" style="color:#35e6ff">proof archive</a>.</p></noscript>
@@ -507,6 +507,58 @@ const KILLS = [
     kill: "A two-state map tracks parity over a binary alphabet. No simultaneous pair of left and right tier-based output strictly local maps computes it in either priority order.",
     links: [{ slug: "weak-determinism-tosl" }], lean: true },
 
+  { group: "priority", who: "Graf-Mayer", claim: "Conjecture 3 - two class comparisons",
+    kill: "Piecewise-testable and strictly piecewise languages both sit properly inside the input-output tier class.",
+    links: [{ slug: "piecewise-output-tiers" }], lean: true },
+
+  { group: "priority", who: "Evans–Sergot–Stephenson", claim: "Completeness of the original KL2 calculus",
+    kill: "The known four-rule example for KL1 still works in KL2. Its added negation rules cannot derive the missing consequence.",
+    links: [{ slug: "presa-kl2-infinite" }], lean: true },
+
+  { group: "priority", who: "Ghosh–Schwarzentruber", claim: "Conjecture 38 on iterated majority limits",
+    kill: "A depth-two formula on uniform branching trees has true limiting probability one and iterated limiting probability zero.",
+    links: [{ slug: "majority-zero-one" }], lean: true },
+
+  { group: "priority", who: "Garcia-Casademont–Ferrer-i-Cancho", claim: "Property 2.4 on joint convexity",
+    kill: "A strict midpoint violation defeats joint convexity for both dependency costs. The obstruction extends to every size from seven on.",
+    links: [{ slug: "quasistar-cost" }], lean: true },
+
+  { group: "priority", who: "Brešar–Klavžar–Samadi", claim: "Conjecture 1 on total two-coalitions",
+    kill: "Regular graphs beat the conjectured bound in every even degree from six and every odd degree from nine.",
+    links: [{ slug: "regular-total-two" }] },
+
+  { group: "priority", who: "Alshammari–Kitaev–Pyatkin", claim: "Conjecture 1 on toroidal grid representations",
+    kill: "Three copies per vertex suffice on every three-row torus, including every length from five on covered by the proposed four-copy requirement.",
+    links: [{ slug: "three-row-torus" }], lean: true },
+
+  { group: "priority", who: "Kurz", claim: "Conjecture 1 on forbidden cluster patterns",
+    kill: "Connected profiles of 258 and 559 agents freeze into the two excluded patterns: four consecutive singletons, and a triple of singletons with two pairs on each side.",
+    links: [{ slug: "cluster-patterns" }], lean: true },
+
+  { group: "priority", who: "Jensen et al.", claim: "Ferrers rook graph gonality",
+    kill: "Four chips suffice on the published eight-cell board claimed to require five in Theorem 4.6. A family makes the overestimate in Conjecture 3.3 unbounded.",
+    links: [{ slug: "ferrers-rook-divisors" }], lean: true },
+
+  { group: "priority", who: "Jakovac et al.", claim: "Problem 3 on sharpness in graph sabotage",
+    kill: "A degree-two trap caps visits at eight on the complete bipartite graph with parts of size ten and three, below the proposed nine. The strict improvement extends to infinitely many graphs.",
+    links: [{ slug: "bipartite-sabotage" }] },
+
+  { group: "priority", who: "Dargad–Larsson", claim: "Conjecture 7.1 on atomic weight",
+    kill: "At parameters (1, 3, 1, 6), the atomic weight is −1 instead of zero. A corrected dichotomy identifies the whole exceptional family.",
+    links: [{ slug: "truncated-support-weights" }], lean: true },
+
+  { group: "priority", who: "Agustín-Aquino–Arias-Valero–Ruiz Hernández", claim: "Section 8 question on maximal quasidichotomies",
+    kill: "In the transitive two-point action, the empty subobject is externally maximal yet it and its partner fail to cover the object.",
+    links: [{ slug: "counterpoint-maximality" }] },
+
+  { group: "priority", who: "AFTD", claim: "OP-2654 on testing compatibility",
+    kill: "A twelve-good instance is incompatible although every proper restriction is compatible, so even testing every eleven-good subset can miss the obstruction.",
+    links: [{ slug: "partition-rank-compatibility" }], lean: true },
+
+  { group: "priority", who: "AFTD", claim: "OP-2981 on penalized Nash welfare",
+    kill: "One legal execution achieves at most 22,000/79,347 of the maximin share, below the proposed guarantee.",
+    links: [{ slug: "penalized-welfare-share" }], lean: true },
+
   { group: "novel", who: "Peca-Medlin", claim: "Conjecture 2 - GreedyComb",
     kill: "A comb with three 36-vertex teeth burns in ten rounds. Every GreedyComb starting offset needs eleven.",
     links: [{ slug: "greedy-combs" }], lean: true, top: true },
@@ -525,9 +577,6 @@ const KILLS = [
   { group: "novel", who: "Gawron-Miska-Ulas", claim: "Conjecture 5.10 - three-color clause",
     kill: "Earlier public data show equality at index 1, contradicting the strict sign. The classification puts the last reversal at index 23.",
     links: [{ slug: "radix-partitions" }] },
-  { group: "novel", who: "Graf-Mayer", claim: "Conjecture 3 - two class comparisons",
-    kill: "Piecewise-testable and strictly piecewise languages both sit properly inside the input-output tier class.",
-    links: [{ slug: "piecewise-output-tiers" }], lean: true },
   { group: "novel", who: "Dai-Futrell", claim: "Monotone predictive memory and efficiency",
     kill: "In the uniform reset model, both can fall as language support expands, even with alphabet, state count and mean word length matched.",
     links: [{ slug: "reset-memory-efficiency" }] },
@@ -567,6 +616,15 @@ const KILLS = [
   { group: "novel", who: "Yee", claim: "Linear threshold for adjacent hook counts",
     kill: "Ferudun disproved the linear threshold. The follow-up locates the last reversal within a bounded remainder and gives its quadratic growth in two classes.",
     links: [{ slug: "hook-threshold" }] },
+  { group: "novel", who: "Du–You–Liu–Huang", claim: "Conjecture 3.1 on the Sombor coindex",
+    kill: "Two-trees exceed the proposed path-square coindex bound at every order from 19 onward.",
+    links: [{ slug: "two-tree-coindex" }] },
+  { group: "novel", who: "van Benthem–Westerståhl", claim: "Fact 12 on the logic of enough",
+    kill: "Regrouping can count a world twice before the rule is applied and only once afterward. Comparing counts world by world gives a complete calculus.",
+    links: [{ slug: "modal-logic-enough" }] },
+  { group: "novel", who: "Carey et al.", claim: "Equal slices of binary partial cycles",
+    kill: "Zixuan He already refuted the general conjectures. For the fixed base here, doubling always leaves an equal cut and tripling is the least multiplier above one that prevents it.",
+    links: [{ slug: "least-slicing-multiplier" }] },
 ];
 
 /* ---------- Render ---------- */

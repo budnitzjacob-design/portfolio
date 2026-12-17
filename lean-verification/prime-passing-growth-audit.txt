@@ -1,0 +1,32 @@
+0c8e38b23f0b4d8cf1c38b3726478f361f7405721dcce05da868b233afb29f0b  manuscripts/prime-passing-growth.pdf
+3bf778ed6fe5073c328e03db76202637e58c56c82cd31b8d679d291f5912c621  manuscripts/sources/prime-passing-growth-verification.zip
+
+Lean 4.36 and mathlib verify the state model, a construction distinct modulo rotation, the upper encoding, finite counting bounds and real limit. Python independently enumerates small state cycles.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Model.lean
+PassingLower.lean
+Local.lean
+Count.lean
+Sparse.lean
+Upper.lean
+'Passing.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passing.lower_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Patterns.lean
+'Passing.finite_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passing.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Growth.lean
+'Passing.growth_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+1 1 1 1 0
+2 1 2 2 0
+3 1 5 4 0
+4 1 10 8 0
+5 1 23 16 0
+6 1 48 32 0
+1 2 3 2 1
+2 2 12 6 5
+3 2 53 18 17
+4 2 215 54 53
+1 3 6 3 3
+2 3 39 12 21
+3 3 274 48 93

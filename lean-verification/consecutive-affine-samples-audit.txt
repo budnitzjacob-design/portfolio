@@ -1,0 +1,52 @@
+977f1b29c2c7563de396b68c7138f8d0402917cddf01157f9ec3ac8c7a1d0872  manuscripts/consecutive-affine-samples.pdf
+27c53a72e18d1672fd3ff74abb52a8962e431ec19c030fb2117600aaa2a3a41b  manuscripts/sources/consecutive-affine-samples-verification.zip
+
+Lean verifies rational descent, the valuation and independence arguments, the finite inequality and the eventual floor bound. A separate Python replay checks Qiu’s examples at 12, 24 and 48 samples.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+HMixed.lean
+HFactors.lean
+Descent.lean
+'Holub.integer_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Problem.lean
+'Holub.determines_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+HSupport.lean
+'Holub.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+HRectangle.lean
+'Holub.support_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holub.support_of_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+ValWeight.lean
+Envelope.lean
+'Holub.consecutive_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holub.polynomial_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+HNormalize.lean
+'Holub.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+HProduct.lean
+HProduct.lean:19:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+HProduct.lean:22:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+HAsymptotic.lean
+'Holub.eventually_bound_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holub.eventually_exceeds_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+HBound.lean
+'Holub.determined_of_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+Holub.lean
+'Holub.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holub.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holub.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+m=12: extra span 4, 168 support sites, 93 affine functions per sign, maximum multiplicity 2
+m=24: extra span 5, 1908 support sites, 2778 affine functions per sign, maximum multiplicity 21
+m=48: extra span 8, 18129 support sites, 1708048 affine functions per sign, maximum multiplicity 4546
+Sharp.lean
+'Holub.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpLimit.lean
+'Holub.eventually_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteBound.lean
+'Holub.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpConclusion.lean
+'Holub.consecutive_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]

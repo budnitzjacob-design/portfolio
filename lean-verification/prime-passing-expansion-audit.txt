@@ -1,0 +1,149 @@
+343fc6a7bde0163b101914a31273769548521385ad8e29ae7ce432ee0d2236f9  manuscripts/prime-passing-expansion.pdf
+e2eee325c133696201359547f82f4a9461c8d67acccd238fdb782087d9793b9b  manuscripts/sources/prime-passing-expansion-verification.zip
+
+Lean checks the full expansion and positive finite limit for actual rotation classes. The proof includes the reversible insertion, uniform bounds at fixed hand totals, averaging over weak compositions and the earlier finite lower bound.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Model.lean
+PassingLower.lean
+Local.lean
+Count.lean
+Sparse.lean
+Upper.lean
+'Passing.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passing.lower_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Patterns.lean
+'Passing.finite_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passing.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mass.lean
+Sum.lean
+'Passing.Mass.summation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Savings.lean
+Overlap.lean
+'Passing.Overlap.overlap_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passing.Overlap.forced_blank_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passing.Overlap.overlap_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passing.Overlap.overlap_any_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passing.Overlap.forced_blank_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiberBound.lean
+'Passing.Overlap.fibre_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compress.lean
+'Passing.Mass.compress_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passing.Mass.short_compress_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seg.lean
+Cuts.lean
+Far.lean
+Group.lean
+Profile.lean
+Force.lean
+'Passing.Sharp.force_blank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Meta.lean
+'Passing.Sharp.flag_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passing.Sharp.rooted_data_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalCount.lean
+'Passing.Seg.sharp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpLower.lean
+'Passing.Sharp.sharp_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpLowerCount.lean
+'Passing.Sharp.sharp_finite_lower_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Order.lean
+'Passing.sharp_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+VectorDefs.lean
+VectorTail.lean
+'Passing.Limit.vector_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Orthant.lean
+'Passing.tendsto_orthant_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rise.lean
+Splice.lean
+Stable.lean
+Turn.lean
+High.lean
+Access.lean
+Classes.lean
+Density.lean
+Layers.lean
+Asymptotic.lean
+'Passing.Limit.leading_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+BigLoad.lean
+'Passing.Limit.bigLoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+LowerPeak.lean
+Delete.lean
+Recovery.lean
+BothWays.lean
+Exponential.lean
+'Passing.Limit.elastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Degree.lean
+Discrete.lean
+Difference.lean
+Series.lean
+'Passing.Limit.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+segment controls: k=1, n=1, cycles=1
+segment controls: k=1, n=2, cycles=2
+segment controls: k=1, n=3, cycles=5
+segment controls: k=1, n=4, cycles=10
+segment controls: k=1, n=5, cycles=23
+segment controls: k=1, n=6, cycles=48
+segment controls: k=2, n=1, cycles=3
+segment controls: k=2, n=2, cycles=12
+segment controls: k=2, n=3, cycles=53
+segment controls: k=2, n=4, cycles=215
+segment controls: k=3, n=1, cycles=6
+segment controls: k=3, n=2, cycles=39
+segment controls: k=3, n=3, cycles=274
+polynomial lower: k=2, n=4, cycles=4
+polynomial lower: k=2, n=5, cycles=24
+polynomial lower: k=2, n=6, cycles=108
+polynomial lower: k=2, n=7, cycles=432
+polynomial lower: k=2, n=8, cycles=1620
+polynomial lower: k=3, n=6, cycles=27
+polynomial lower: k=3, n=7, cycles=324
+polynomial lower: k=3, n=8, cycles=2592
+polynomial lower: k=4, n=8, cycles=256
+polynomial lower: k=4, n=9, cycles=5120
+n= 4 k= 2 exact lower family=    4
+n= 5 k= 2 exact lower family=   24
+n= 6 k= 2 exact lower family=  108
+n= 7 k= 2 exact lower family=  432
+n= 8 k= 2 exact lower family= 1620
+n= 6 k= 3 exact lower family=   27
+n= 7 k= 3 exact lower family=  324
+n= 8 k= 3 exact lower family= 2592
+n= 8 k= 4 exact lower family=  256
+n= 9 k= 4 exact lower family= 5120
+census k=1 n=1: 1 cycles, 0 good, 0 pumps (0 after double catches)
+census k=1 n=2: 2 cycles, 0 good, 0 pumps (0 after double catches)
+census k=1 n=3: 5 cycles, 2 good, 4 pumps (0 after double catches)
+census k=1 n=4: 10 cycles, 6 good, 12 pumps (0 after double catches)
+census k=1 n=5: 23 cycles, 16 good, 32 pumps (0 after double catches)
+census k=1 n=6: 48 cycles, 38 good, 76 pumps (0 after double catches)
+census k=2 n=1: 3 cycles, 0 good, 0 pumps (0 after double catches)
+census k=2 n=2: 12 cycles, 0 good, 0 pumps (0 after double catches)
+census k=2 n=3: 53 cycles, 0 good, 0 pumps (0 after double catches)
+census k=2 n=4: 215 cycles, 0 good, 0 pumps (0 after double catches)
+census k=2 n=5: 891 cycles, 18 good, 108 pumps (54 after double catches)
+census k=3 n=1: 6 cycles, 0 good, 0 pumps (0 after double catches)
+census k=3 n=2: 39 cycles, 0 good, 0 pumps (0 after double catches)
+census k=3 n=3: 274 cycles, 0 good, 0 pumps (0 after double catches)
+census k=3 n=4: 1875 cycles, 0 good, 0 pumps (0 after double catches)
+sharp family k=2 n=4: 0 good cycles, 0 pumps
+sharp family k=2 n=5: 0 good cycles, 0 pumps
+sharp family k=2 n=6: 36 good cycles, 216 pumps
+sharp family k=3 n=6: 0 good cycles, 0 pumps
+sharp family k=3 n=7: 0 good cycles, 0 pumps
+sharp family k=4 n=8: 0 good cycles, 0 pumps
+sharp family k=4 n=9: 0 good cycles, 0 pumps
+three-beat segments k=3: 8 good cycles, 96 pumps
+three-beat segments k=4: 16 good cycles, 320 pumps
+864 distinct fixed-hand pumping checks across the test strata.
+2 hands period 1 verified 0 deletions
+2 hands period 2 verified 0 deletions
+2 hands period 3 verified 9 deletions
+2 hands period 4 verified 81 deletions
+2 hands period 5 verified 423 deletions
+2 hands period 6 verified 1998 deletions
+3 hands period 1 verified 0 deletions
+3 hands period 2 verified 0 deletions
+3 hands period 3 verified 48 deletions
+3 hands period 4 verified 576 deletions
+3 hands period 5 verified 4912 deletions
+8047 deletions and all finite difference identities passed

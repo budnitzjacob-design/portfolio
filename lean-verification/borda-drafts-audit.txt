@@ -1,0 +1,32 @@
+04e9dc679875ff09d203fca8e47dfe4b74d477351ca61ff8795f687865dbf824  manuscripts/borda-drafts.pdf
+27976b4c8a9ddf395e56093b6ea1859eb03906429e5547e5fccc8259f7cbdcd4  manuscripts/sources/borda-drafts-verification.zip
+
+Lean verifies both characterizations and the count of normalized first halves. The paper counts relabellings.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'BordaEFXMaximalDrafts.chronological_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.prop43_is_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.odd_snake_is_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.universal_no_empty_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.universal_no_one_and_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.universal_singleton_before_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.universal_pair_sum_bound' depends on axioms: [propext, Quot.sound]
+'BordaEFXMaximalDrafts.conjecture44_even_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.conjecture44_odd_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.validFirstHalves_length' depends on axioms: [propext, Quot.sound]
+'BordaEFXMaximalDrafts.validFirstHalves_sound_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.t15_master_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+BordaEFXMaximalDrafts.t15_master_theorem (n : Nat) (hn : 3 ≤ n) :
+  (∀ (W : Fin (2 * n) → Fin n), BordaEFXMaximalDrafts.IsUniversal W ↔ BordaEFXMaximalDrafts.IsProp43Word W) ∧
+    (∀ (W : Fin (2 * n - 1) → Fin n), BordaEFXMaximalDrafts.IsUniversal W ↔ BordaEFXMaximalDrafts.IsOddSnakeWord W) ∧
+      (BordaEFXMaximalDrafts.validFirstHalves n).length = 2 ^ (n - 1) ∧
+        (BordaEFXMaximalDrafts.validFirstHalves n).Nodup ∧
+          ∀ (l : List Nat), l ∈ BordaEFXMaximalDrafts.validFirstHalves n ↔ BordaEFXMaximalDrafts.IsProp43FirstHalf n l
+'BordaEFXMaximalDrafts.t15_master_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS] Permutations with u_a <= a+1 equal 2^(n-1) for n=1..8 (8 checks)
+[PASS] Pair-pair adversarial Borda profile verified on all cases for m=5..8 (total checks: 212)
+[PASS] Size-1 vs Size-3 adversarial Borda profile verified for m=4..7 (total checks: 436)
+[PASS] Exhaustive n=3 check for m=5 (6/243) and m=6 (24/729) exact match (total checks: 1408)
+[PASS] Exhaustive canonical n=4 check for m=7 (1*4!=24) and m=8 (8*4!=192) exact match (total checks: 4918)
+
+ALL 4918/4918 CHECKS PASSED!

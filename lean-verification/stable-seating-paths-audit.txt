@@ -1,9 +1,9 @@
 Minimizing three-vertex paths in stable seating
-Lean 4.36.0. Lean bounds the number of odd cycles by the number of three-vertex paths in a stable bundle. Glitzner's construction supplies attainment.
+Lean 4.36.0. Lean bounds the number of odd cycles of length at least three by the asymmetric count. This count equals the number of three-vertex paths in a bijective stable bundle. Glitzner’s Theorem 3.6 supplies attainment.
 Run sh verify.sh in the extracted source directory.
 
-30200a8150007670f5ee462f4b9c52e76b706bfd65f159ab643f7d9d890b8d09  manuscripts/stable-seating-paths.pdf
-aaddb1208080df9e515dd9d76c6c7203b999a995801f2cbf919fcc5c23f98196  manuscripts/sources/stable-seating-paths-verification.zip
+1cf1dd3dae0e0f4c5172501ec2c723031b70bacd1322ae298f4f04e93759971f  manuscripts/stable-seating-paths.pdf
+cb4b9acb6ad1c233638402d5a155a324099b1d9c1ad2fce6c0c417a4f0cd5c4d  manuscripts/sources/stable-seating-paths-verification.zip
 
 StableSeating.pi_inv_in_BPlus_of_BMinus {n : Nat} {I : StableSeating.StrictPrefSystem n}
   (P : StableSeating.StablePartition I) (M : StableSeating.StableArrangement I) (v : Fin n)

@@ -67,6 +67,7 @@ def read_archive(source):
                 'subfield': subfield,
                 'title': text(title),
                 'priority': 'priority-badge' in inner,
+                'luminal': records[identifier].get('data-partnership') == 'luminal',
                 'novel': 'novelty-star' in inner,
                 'lean': records[identifier].get('data-lean-status') in LEAN_VERIFIED,
                 'status': text(status.group(1)) if status else '',
@@ -76,6 +77,38 @@ def read_archive(source):
     if len(indexed_ids) != len(entries) or indexed_ids != records.keys():
         raise SystemExit('The research index must link to every proof record exactly once')
     return titlebar, footer, entries
+
+
+def luminal_stats(entries, kill_page):
+    """Count archive proofs and Kill Count rows credited to Luminal."""
+    funded = {entry['id']: entry for entry in entries if entry['luminal']}
+    priority = {identifier for identifier, entry in funded.items() if entry['priority']}
+    literal = re.search(r'^const KILLS = \[\s*$(.*?)^\];', kill_page, re.S | re.M)
+    fallback = re.search(r'id="count"[^>]*>([0-9]+)</span>', kill_page)
+    if not literal or not fallback:
+        raise SystemExit('Cannot read the Kill Count rows or fallback total')
+    rows = re.split(r'^  \{ group: "([^"]+)",', literal[1], flags=re.M)
+    priority_rows = [body for group, body in zip(rows[1::2], rows[2::2]) if group == 'priority']
+    if not priority_rows or len(priority_rows) != int(fallback[1]):
+        raise SystemExit('Parsed priority rows disagree with the Kill Count fallback total')
+
+    disproved_entries = set()
+    disproved = 0
+    for row in priority_rows:
+        links = re.search(r'\blinks: \[([^\]]*)\]', row)
+        identifiers = set(re.findall(r'\bslug: "([^"]+)"', links[1])) if links else set()
+        if not identifiers:
+            raise SystemExit('A priority Kill Count row has no proof slug')
+        credited = identifiers & funded.keys()
+        if credited:
+            disproved += 1
+            disproved_entries.update(credited)
+
+    return {
+        'disproved': disproved,
+        'priority': len(priority),
+        'subfields': len({funded[identifier]['subfield'] for identifier in priority | disproved_entries}),
+    }
 
 
 def check_review(entries, review, selected):
@@ -215,6 +248,20 @@ def directory_html(entries, publication_dates=None):
                      for rows in columns), len(grouped)
 
 
+LUMINAL_DIALOG = """<dialog class="window" id="luminal-announcement" aria-labelledby="luminal-headline" aria-describedby="luminal-copy">
+<div class="titlebar"><span>Announcement</span><button class="luminal-close" type="button" aria-label="Close">✕</button></div>
+<div class="luminal-body">
+<h2 id="luminal-headline"><span>Now partnered with</span><span class="luminal-brand"><span class="luminal-wordmark" role="img" aria-label="Luminal"><span class="luminal-dot" aria-hidden="true"></span>LUMINAL</span>!</span></h2>
+<p id="luminal-copy">Luminal's compute grant has disproved <strong data-luminal="disproved">{disproved}</strong> published <span data-luminal-label="disproved">{claim_label}</span><br/>
+and generated <strong data-luminal="priority">{priority}</strong> likely first priority <span data-luminal-label="priority">{proof_label}</span> across <strong data-luminal="subfields">{subfields}</strong> <span data-luminal-label="subfields">{field_label}</span> <span class="luminal-elapsed">in <strong id="luminal-clock">00:00:00:00</strong></span></p>
+<div class="luminal-buttons">
+<a href="https://www.luminal.com/" target="_blank" rel="noopener">Learn more about Luminal!</a>
+<button type="button" autofocus>Done</button>
+</div>
+</div>
+</dialog>"""
+
+
 PAGE = '''<!DOCTYPE html>
 
 <html lang="en">
@@ -246,12 +293,12 @@ PAGE = '''<!DOCTYPE html>
 {footer}
 </div>
 </main>
-{scripts}
+{announcement}{scripts}
 </body></html>
 '''
 
 
-def build(source, archive, publication_dates=None):
+def build(source, archive, publication_dates=None, *, stats=None):
     titlebar, footer, entries = archive
     daily = publication_dates is not None
     group_label = 'day' if daily else 'subfield'
@@ -279,9 +326,19 @@ def build(source, archive, publication_dates=None):
     if daily:
         head += '\n<link href="css/math-progress-charts.css?v=progress-charts-1" rel="stylesheet"/>'
         scripts = scripts.replace(cursor, f'<script defer="" src="math-progress-charts.js?v=progress-charts-1"></script>\n{cursor}')
+    announcement = ''
+    if stats is not None and not daily:
+        head += '\n<link href="/css/luminal-popup.css?v=1" rel="stylesheet"/>'
+        scripts += '\n<script defer="" src="/luminal-popup.js?v=1"></script>'
+        announcement = LUMINAL_DIALOG.format(
+            **stats,
+            claim_label='conjecture or theorem' if stats['disproved'] == 1 else 'conjectures and theorems',
+            proof_label='proof' if stats['priority'] == 1 else 'proofs',
+            field_label='subfield' if stats['subfields'] == 1 else 'subfields',
+        ) + '\n'
     counts = {key: sum(entry[key] for entry in entries) for key in ('priority', 'novel', 'lean')}
     page = PAGE.format(head=head, titlebar=titlebar, footer=footer, directory=directory,
-                       scripts=scripts, page_title=page_title, group_label=group_label, **counts)
+                       scripts=scripts, announcement=announcement, page_title=page_title, group_label=group_label, **counts)
     page = re.sub(r'(\b(?:href|src)=")([\w.-]+(?:/|\.html|\.js))', r'\1/\2', page)
     return '<!-- Generated by tools/build_math_directory.py -->\n' + page, summary
 
@@ -343,11 +400,18 @@ def main():
         today = datetime.now(ZoneInfo('America/New_York')).date().isoformat()
         dates.update(dict.fromkeys(new_ids, today))
 
+    stats = luminal_stats(archive[2], (HERE / 'kill-count.html').read_text(encoding='utf-8'))
+    stats_path = HERE / 'mathematics/luminal-stats.json'
+    stats_content = json.dumps(stats, indent=2) + '\n'
+    if arguments.check:
+        if not stats_path.exists() or stats_path.read_text(encoding='utf-8') != stats_content:
+            raise SystemExit('mathematics/luminal-stats.json is stale. Run python3 tools/build_math_directory.py math-proof.html')
+
     for relative_path, grouping in (
         ('mathematics/index.html', None),
         ('mathematics/daily-progress/index.html', dates),
     ):
-        page, summary = build(source, archive, grouping)
+        page, summary = build(source, archive, grouping, stats=stats)
         output = HERE / relative_path
         if arguments.check:
             if not output.exists() or output.read_text(encoding='utf-8') != page:
@@ -356,6 +420,9 @@ def main():
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_text(page, encoding='utf-8')
         print(f'{relative_path}: {summary}')
+
+    if not arguments.check:
+        stats_path.write_text(stats_content, encoding='utf-8')
 
     entries = archive[2]
     expected_subdirs = {'daily-progress', 'selected'} | {entry['id'] for entry in entries}

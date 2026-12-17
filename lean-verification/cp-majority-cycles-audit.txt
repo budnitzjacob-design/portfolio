@@ -1,0 +1,58 @@
+af3823ce321e254dbc404ad049be8baf4983eba0bd93040ee1dc04e81b514156  manuscripts/cp-majority-cycles.pdf
+24548810d080563d1d0e594c481a0d7d0ade65f983ee507be8a390fd25831675  manuscripts/sources/cp-majority-cycles-verification.zip
+
+Lean checks the lower bounds, witnesses and incompatibility with triple acyclicity in the coalition-ranking model.
+
+'CPMajorityImpossibility.WeakOrder.triple_net_margin_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CPMajorityImpossibility.cp_acyclic_weak_n3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CPMajorityImpossibility.cp_acyclic_strict_n4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CPMajorityImpossibility.cp_cycle_weak_n4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CPMajorityImpossibility.strictRank5_injective' does not depend on any axioms
+'CPMajorityImpossibility.cp_cycle_strict_n5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CPMajorityImpossibility.no_srs_cpe_ta_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CPMajorityImpossibility.no_srs_cpe_ta_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPMajorityImpossibility.WeakOrder.triple_net_margin_le_one {α : Type} (W : CPMajorityImpossibility.WeakOrder α)
+  (a b c : α) : W.sign a b + W.sign b c + W.sign c a ≤ 1
+CPMajorityImpossibility.cp_acyclic_weak_n3 (W : CPMajorityImpossibility.WeakOrder CPMajorityImpossibility.Coal) :
+  ¬(CPMajorityImpossibility.cpStrict 3 W 0 1 ∧
+      CPMajorityImpossibility.cpStrict 3 W 1 2 ∧ CPMajorityImpossibility.cpStrict 3 W 2 0)
+CPMajorityImpossibility.cp_acyclic_strict_n4 (W : CPMajorityImpossibility.WeakOrder CPMajorityImpossibility.Coal)
+  (hStrict : W.isStrict) :
+  ¬(CPMajorityImpossibility.cpStrict 4 W 0 1 ∧
+      CPMajorityImpossibility.cpStrict 4 W 1 2 ∧ CPMajorityImpossibility.cpStrict 4 W 2 0)
+CPMajorityImpossibility.cp_cycle_weak_n4 :
+  CPMajorityImpossibility.cpMargin 4 (CPMajorityImpossibility.ofRank CPMajorityImpossibility.weakRank4) 0 1 = 1 ∧
+    CPMajorityImpossibility.cpMargin 4 (CPMajorityImpossibility.ofRank CPMajorityImpossibility.weakRank4) 1 2 = 1 ∧
+      CPMajorityImpossibility.cpMargin 4 (CPMajorityImpossibility.ofRank CPMajorityImpossibility.weakRank4) 2 0 = 1 ∧
+        CPMajorityImpossibility.cpStrict 4 (CPMajorityImpossibility.ofRank CPMajorityImpossibility.weakRank4) 0 1 ∧
+          CPMajorityImpossibility.cpStrict 4 (CPMajorityImpossibility.ofRank CPMajorityImpossibility.weakRank4) 1 2 ∧
+            CPMajorityImpossibility.cpStrict 4 (CPMajorityImpossibility.ofRank CPMajorityImpossibility.weakRank4) 2 0
+CPMajorityImpossibility.strictRank5_injective (a b : Fin 32) :
+  ↑a ≥ 1 → ↑b ≥ 1 → CPMajorityImpossibility.strictRank5 ↑a = CPMajorityImpossibility.strictRank5 ↑b → a = b
+CPMajorityImpossibility.cp_cycle_strict_n5 :
+  (∀ (a b : Fin 32),
+      ↑a ≥ 1 →
+        ↑b ≥ 1 →
+          (CPMajorityImpossibility.ofRank CPMajorityImpossibility.strictRank5).le ↑a ↑b →
+            (CPMajorityImpossibility.ofRank CPMajorityImpossibility.strictRank5).le ↑b ↑a → a = b) ∧
+    CPMajorityImpossibility.cpMargin 5 (CPMajorityImpossibility.ofRank CPMajorityImpossibility.strictRank5) 0 1 = 2 ∧
+      CPMajorityImpossibility.cpMargin 5 (CPMajorityImpossibility.ofRank CPMajorityImpossibility.strictRank5) 1 2 = 4 ∧
+        CPMajorityImpossibility.cpMargin 5 (CPMajorityImpossibility.ofRank CPMajorityImpossibility.strictRank5) 2 0 =
+            2 ∧
+          CPMajorityImpossibility.cpStrict 5 (CPMajorityImpossibility.ofRank CPMajorityImpossibility.strictRank5) 0 1 ∧
+            CPMajorityImpossibility.cpStrict 5 (CPMajorityImpossibility.ofRank CPMajorityImpossibility.strictRank5) 1
+                2 ∧
+              CPMajorityImpossibility.cpStrict 5 (CPMajorityImpossibility.ofRank CPMajorityImpossibility.strictRank5) 2
+                0
+CPMajorityImpossibility.no_srs_cpe_ta_weak {Profile : Type}
+  (Dom : CPMajorityImpossibility.WeakOrder CPMajorityImpossibility.Coal → Prop)
+  (hDom : Dom (CPMajorityImpossibility.ofRank CPMajorityImpossibility.weakRank4))
+  (singleton : (W : CPMajorityImpossibility.WeakOrder CPMajorityImpossibility.Coal) → Dom W → Profile)
+  (R : Profile → Fin 4 → Fin 4 → Prop) (hCPE : CPMajorityImpossibility.SatisfiesCPE Dom singleton R)
+  (hTA : CPMajorityImpossibility.SatisfiesTA R) : False
+CPMajorityImpossibility.no_srs_cpe_ta_strict {Profile : Type}
+  (Dom : CPMajorityImpossibility.WeakOrder CPMajorityImpossibility.Coal → Prop)
+  (hDom : Dom (CPMajorityImpossibility.ofRank CPMajorityImpossibility.strictRank5))
+  (singleton : (W : CPMajorityImpossibility.WeakOrder CPMajorityImpossibility.Coal) → Dom W → Profile)
+  (R : Profile → Fin 5 → Fin 5 → Prop) (hCPE : CPMajorityImpossibility.SatisfiesCPE Dom singleton R)
+  (hTA : CPMajorityImpossibility.SatisfiesTA R) : False

@@ -1,0 +1,41 @@
+e59fa83a6218fa1d7346276e7c3faa7f0c03f8ac4ed18c68ef3f2fab86d65228  manuscripts/balanced-window-variety.pdf
+e68164f512a5bf3dab433748b102493b2b4bcd5f22d73056195e2be67f848541  manuscripts/sources/balanced-window-variety-verification.zip
+
+Lean checks the coordinate-slicing bounds and sharp two-word constructions in the discrete model.
+
+'FokkerVariety.balanced_window_sum_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FokkerVariety.variety_le_slice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FokkerVariety.general_rank_mean_variety_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FokkerVariety.general_rank_coprime_sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FokkerVariety.rank3_mean_variety_sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FokkerVariety.rank3_mean_variety_strict_lt_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FokkerVariety.rank3_mean_variety_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+FokkerVariety.balanced_window_sum_counts (N m k : Nat) (w : Nat → Nat) (hb : FokkerVariety.IsBalanced N m w)
+  (hk1 : 1 ≤ k) (hk2 : k < N) :
+  (List.filter (fun i => FokkerVariety.windowSum N w i k == k * m / N + 1) (List.range N)).length = k * m % N ∧
+    (List.filter (fun i => FokkerVariety.windowSum N w i k == k * m / N) (List.range N)).length = N - k * m % N
+FokkerVariety.variety_le_slice_bound (N m0 k : Nat) (w0 : Nat → Nat) (rest : List (Nat → Nat))
+  (hb0 : FokkerVariety.IsBalanced N m0 w0) (hrest : FokkerVariety.IsFokkerBlock N rest) (hk1 : 1 ≤ k) (hk2 : k < N) :
+  FokkerVariety.variety N (w0 :: rest) k ≤ min (k * m0 % N) (2 ^ rest.length) + min (N - k * m0 % N) (2 ^ rest.length)
+FokkerVariety.general_rank_mean_variety_bound (N m0 : Nat) (w0 : Nat → Nat) (rest : List (Nat → Nat))
+  (hrest_ne : rest.length ≥ 1) (hb0 : FokkerVariety.IsBalanced N m0 w0) (hrest : FokkerVariety.IsFokkerBlock N rest) :
+  FokkerVariety.totalVariety N (w0 :: rest) + 2 ^ rest.length ≤ (N - 1) * 2 ^ (rest.length + 1)
+FokkerVariety.general_rank_coprime_sharp_bound (N m0 : Nat) (w0 : Nat → Nat) (rest : List (Nat → Nat)) (hN3 : N ≥ 3)
+  (hrest_ne : rest.length ≥ 1) (hcop : m0.gcd N = 1) (hb0 : FokkerVariety.IsBalanced N m0 w0)
+  (hrest : FokkerVariety.IsFokkerBlock N rest) :
+  FokkerVariety.totalVariety N (w0 :: rest) + (2 ^ (rest.length + 1) - 2) ≤ (N - 1) * 2 ^ (rest.length + 1)
+FokkerVariety.rank3_mean_variety_sharp_bound (N m0 m1 : Nat) (w0 w1 : Nat → Nat)
+  (hb0 : FokkerVariety.IsBalanced N m0 w0) (hb1 : FokkerVariety.IsBalanced N m1 w1) :
+  FokkerVariety.totalVariety N [w0, w1] + 2 ≤ 4 * (N - 1)
+FokkerVariety.rank3_mean_variety_strict_lt_4 (N m0 m1 : Nat) (w0 w1 : Nat → Nat)
+  (hb0 : FokkerVariety.IsBalanced N m0 w0) (hb1 : FokkerVariety.IsBalanced N m1 w1) :
+  FokkerVariety.totalVariety N [w0, w1] < 4 * (N - 1)
+FokkerVariety.rank3_mean_variety_tight (N : Nat) (hN : N ≥ 3) :
+  FokkerVariety.IsBalanced N 1 (FokkerVariety.unitWord N 0) ∧
+    FokkerVariety.IsBalanced N 1 (FokkerVariety.unitWord N 1) ∧
+      FokkerVariety.totalVariety N [FokkerVariety.unitWord N 0, FokkerVariety.unitWord N 1] = 4 * (N - 1) - 2
+[PASS] Balanced window-sum multiplicity counts: 2470 checks
+[PASS] Exhaustive rank-3 Fokker blocks (N=2..10): 2310 blocks, max V_bar=3.777778 < 4
+[PASS] Exact rank-3 tightness witness (N=3..30): 28 periods
+[PASS] General rank r=3,4,5 bounds: 1350 blocks
+ALL CHECKS PASSED.

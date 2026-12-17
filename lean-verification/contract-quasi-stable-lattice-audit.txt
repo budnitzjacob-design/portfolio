@@ -1,0 +1,92 @@
+472ca822caabbfc8a5d63659b9c7c19fd03002dcccb71da5ab782c32c2b842eb  manuscripts/contract-quasi-stable-lattice.pdf
+65032cae37f078e15d367602a9c36db9da7a63c9cd06a952f917466dfcce06cf  manuscripts/sources/contract-quasi-stable-lattice-verification.zip
+
+Lean checks join closure, the finite lattice construction and the re-equilibration operator in the stated choice model.
+
+'ContractLattice.ContractMarket.firm_subst_of_strong_subst' depends on axioms: [propext, Quot.sound]
+'ContractLattice.ContractMarket.choice_path_indep_firm' depends on axioms: [propext, Quot.sound]
+'ContractLattice.ContractMarket.geF_refl' does not depend on any axioms
+'ContractLattice.ContractMarket.geF_trans' does not depend on any axioms
+'ContractLattice.ContractMarket.geF_antisymm' depends on axioms: [propext, Quot.sound]
+'ContractLattice.ContractMarket.empty_wqs' depends on axioms: [propext, Quot.sound]
+'ContractLattice.ContractMarket.empty_le_wqs' depends on axioms: [propext, Quot.sound]
+'ContractLattice.ContractMarket.joinO_wqs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractLattice.ContractMarket.joinO_is_lub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractLattice.ContractMarket.meetO_is_glb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractLattice.ContractMarket.wqs_is_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractLattice.ContractMarket.tarskiF_wqs' depends on axioms: [propext, Quot.sound]
+'ContractLattice.ContractMarket.tarskiF_extensive' depends on axioms: [propext, Quot.sound]
+'ContractLattice.ContractMarket.tarskiF_isotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractLattice.ContractMarket.tarskiF_fixed_iff_stable' depends on axioms: [propext, Quot.sound]
+'ContractLattice.ContractMarket.stable_is_nonempty_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+ContractLattice.ContractMarket.firm_subst_of_strong_subst (M : ContractLattice.ContractMarket) (f : Fin M.nF)
+  (Y Z : ContractLattice.Outcome M.nX) (hYZ : ContractLattice.subO Y Z) (x : Fin M.nX) :
+  M.Cf f Z x = true → Y x = true → M.Cf f Y x = true
+ContractLattice.ContractMarket.choice_path_indep_firm (M : ContractLattice.ContractMarket) (f : Fin M.nF)
+  (A B : ContractLattice.Outcome M.nX) :
+  M.Cf f (ContractLattice.unionO (M.Cf f A) B) = M.Cf f (ContractLattice.unionO A B)
+ContractLattice.ContractMarket.geF_refl (M : ContractLattice.ContractMarket) (Y : ContractLattice.Outcome M.nX) :
+  M.geF Y Y
+ContractLattice.ContractMarket.geF_trans (M : ContractLattice.ContractMarket) {Y1 Y2 Y3 : ContractLattice.Outcome M.nX}
+  (h1 : M.geF Y1 Y2) (h2 : M.geF Y2 Y3) : M.geF Y1 Y3
+ContractLattice.ContractMarket.geF_antisymm (M : ContractLattice.ContractMarket) {Y1 Y2 : ContractLattice.Outcome M.nX}
+  (h1 : M.geF Y1 Y2) (h2 : M.geF Y2 Y1) : Y1 = Y2
+ContractLattice.ContractMarket.empty_wqs (M : ContractLattice.ContractMarket) : M.WQS (ContractLattice.emptyO M.nX)
+ContractLattice.ContractMarket.empty_le_wqs (M : ContractLattice.ContractMarket) {Y : ContractLattice.Outcome M.nX}
+  (hY : M.WQS Y) : M.geF Y (ContractLattice.emptyO M.nX)
+ContractLattice.ContractMarket.joinO_wqs (M : ContractLattice.ContractMarket) {Y Y' : ContractLattice.Outcome M.nX}
+  (hY : M.WQS Y) (hY' : M.WQS Y') : M.WQS (M.joinO Y Y')
+ContractLattice.ContractMarket.joinO_is_lub (M : ContractLattice.ContractMarket) {Y Y' : ContractLattice.Outcome M.nX}
+  (hY : M.WQS Y) (hY' : M.WQS Y') :
+  M.WQS (M.joinO Y Y') ∧
+    M.geF (M.joinO Y Y') Y ∧
+      M.geF (M.joinO Y Y') Y' ∧
+        ∀ (Z : ContractLattice.Outcome M.nX), M.WQS Z → M.geF Z Y → M.geF Z Y' → M.geF Z (M.joinO Y Y')
+ContractLattice.ContractMarket.meetO_is_glb (M : ContractLattice.ContractMarket) {Y Y' : ContractLattice.Outcome M.nX}
+  (hY : M.WQS Y) (hY' : M.WQS Y') :
+  M.WQS (M.meetO Y Y') ∧
+    M.geF Y (M.meetO Y Y') ∧
+      M.geF Y' (M.meetO Y Y') ∧
+        ∀ (Z : ContractLattice.Outcome M.nX), M.WQS Z → M.geF Y Z → M.geF Y' Z → M.geF (M.meetO Y Y') Z
+ContractLattice.ContractMarket.wqs_is_lattice (M : ContractLattice.ContractMarket) :
+  M.WQS (ContractLattice.emptyO M.nX) ∧
+    (∀ (Y : ContractLattice.Outcome M.nX), M.WQS Y → M.geF Y (ContractLattice.emptyO M.nX)) ∧
+      (∀ (Y Y' : ContractLattice.Outcome M.nX),
+          M.WQS Y →
+            M.WQS Y' →
+              ∃ J,
+                M.WQS J ∧
+                  M.geF J Y ∧
+                    M.geF J Y' ∧ ∀ (Z : ContractLattice.Outcome M.nX), M.WQS Z → M.geF Z Y → M.geF Z Y' → M.geF Z J) ∧
+        ∀ (Y Y' : ContractLattice.Outcome M.nX),
+          M.WQS Y →
+            M.WQS Y' →
+              ∃ G,
+                M.WQS G ∧
+                  M.geF Y G ∧
+                    M.geF Y' G ∧ ∀ (Z : ContractLattice.Outcome M.nX), M.WQS Z → M.geF Y Z → M.geF Y' Z → M.geF G Z
+ContractLattice.ContractMarket.tarskiF_wqs (M : ContractLattice.ContractMarket) {Y : ContractLattice.Outcome M.nX}
+  (hY : M.WQS Y) : M.WQS (M.tarskiF Y)
+ContractLattice.ContractMarket.tarskiF_extensive (M : ContractLattice.ContractMarket)
+  (Y : ContractLattice.Outcome M.nX) : M.geF (M.tarskiF Y) Y
+ContractLattice.ContractMarket.tarskiF_isotone (M : ContractLattice.ContractMarket)
+  {Y Y' : ContractLattice.Outcome M.nX} (hY : M.WQS Y) (hY' : M.WQS Y') (hge : M.geF Y' Y) :
+  M.geF (M.tarskiF Y') (M.tarskiF Y)
+ContractLattice.ContractMarket.tarskiF_fixed_iff_stable (M : ContractLattice.ContractMarket)
+  {Y : ContractLattice.Outcome M.nX} (hY : M.WQS Y) : M.tarskiF Y = Y ↔ M.Stable Y
+ContractLattice.ContractMarket.stable_is_nonempty_lattice (M : ContractLattice.ContractMarket) :
+  (∃ S, M.Stable S) ∧
+    (∀ (Y Y' : ContractLattice.Outcome M.nX),
+        M.Stable Y →
+          M.Stable Y' →
+            ∃ J,
+              M.Stable J ∧
+                M.geF J Y ∧
+                  M.geF J Y' ∧ ∀ (Z : ContractLattice.Outcome M.nX), M.Stable Z → M.geF Z Y → M.geF Z Y' → M.geF Z J) ∧
+      ∀ (Y Y' : ContractLattice.Outcome M.nX),
+        M.Stable Y →
+          M.Stable Y' →
+            ∃ G,
+              M.Stable G ∧
+                M.geF Y G ∧
+                  M.geF Y' G ∧ ∀ (Z : ContractLattice.Outcome M.nX), M.Stable Z → M.geF Y Z → M.geF Y' Z → M.geF G Z

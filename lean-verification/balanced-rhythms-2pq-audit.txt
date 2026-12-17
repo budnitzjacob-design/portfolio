@@ -1,0 +1,117 @@
+390a510fac4c11f7a2e6ac62255228566a4deb0bd33db5b9c79f2e68c72713c4  manuscripts/balanced-rhythms-2pq.pdf
+60b3c8a004dc50546055e98e73365055ed11b5de06d1a5ef0e73cbc96da99fd4  manuscripts/sources/balanced-rhythms-2pq-verification.zip
+
+Lean checks the stated distribution and integer-kernel results. The bundled script compares the source’s tables and verifies concrete decompositions.
+
+'Balanced2pq.mannCard_factorization' depends on axioms: [propext, Quot.sound]
+'Balanced2pq.achievable_iff_odd_factorization' depends on axioms: [propext, Quot.sound]
+'Balanced2pq.achievable_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced2pq.achievable_min_max' depends on axioms: [propext, Quot.sound]
+'Balanced2pq.first_gap_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced2pq.contiguity_iff_p_eq_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced2pq.labeledCount_symm' depends on axioms: [propext, Quot.sound]
+'Balanced2pq.rotCount_symm' depends on axioms: [propext, Quot.sound]
+'Balanced2pq.two_mul_pq_dvd_labeledCount' depends on axioms: [propext, Quot.sound]
+'Balanced2pq.labeledCount_central_one' depends on axioms: [propext, Quot.sound]
+'Balanced2pq.labeledCount_central_three' depends on axioms: [propext, Quot.sound]
+'Balanced2pq.central_non_unimodality_labeled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced2pq.central_non_unimodality_rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced2pq.labeledCount_three_eq' depends on axioms: [propext, Quot.sound]
+'Balanced2pq.unimodal_p_eq_three' depends on axioms: [propext, Quot.sound]
+'Balanced2pq.phi_psi_zero' depends on axioms: [propext, Quot.sound]
+'Balanced2pq.ker_phi_iff_im_psi' depends on axioms: [propext, Quot.sound]
+'Balanced2pq.ker_psi_iff_const' depends on axioms: [propext, Quot.sound]
+'Balanced2pq.ker_phi_unique_gauge' depends on axioms: [propext, Quot.sound]
+'Balanced2pq.im_phi_iff_cubeDiff_zero' depends on axioms: [propext, Quot.sound]
+'Balanced2pq.all_decompositions_affine' depends on axioms: [propext, Quot.sound]
+'Balanced2pq.mannIndicator_in_im_phi' depends on axioms: [propext, Quot.sound]
+'Balanced2pq.prop24_all_six_valid' depends on axioms: [propext, Quot.sound]
+'Balanced2pq.prop24_syzygy_related' depends on axioms: [propext, Quot.sound]
+'Balanced2pq.no_nonneg_decomposition' depends on axioms: [propext, Quot.sound]
+Balanced2pq.mannCard_factorization {p q a b : Nat} (ha : a ≤ p) (hb : b ≤ q) :
+  2 * ↑(Balanced2pq.mannCard p q a b) - ↑p * ↑q = (2 * ↑a - ↑p) * (2 * ↑b - ↑q)
+Balanced2pq.achievable_iff_odd_factorization {p q k : Nat} (hp : p % 2 = 1) (hq : q % 2 = 1) (hp3 : 3 ≤ p)
+  (hq3 : 3 ≤ q) :
+  Balanced2pq.Achievable p q k ↔
+    ∃ u v, u % 2 ≠ 0 ∧ v % 2 ≠ 0 ∧ u.natAbs ≤ p - 2 ∧ v.natAbs ≤ q - 2 ∧ u * v = 2 * ↑k - ↑p * ↑q
+Balanced2pq.achievable_bounds {p q k : Nat} (hp3 : 3 ≤ p) (hq3 : 3 ≤ q) (h : Balanced2pq.Achievable p q k) :
+  p + q - 2 ≤ k ∧ k ≤ p * q - p - q + 2
+Balanced2pq.achievable_min_max {p q : Nat} (hp3 : 3 ≤ p) (hq3 : 3 ≤ q) :
+  Balanced2pq.Achievable p q (p + q - 2) ∧ Balanced2pq.Achievable p q (p * q - p - q + 2)
+Balanced2pq.first_gap_exact {p q : Nat} (hp : p % 2 = 1) (hq : q % 2 = 1) (hp5 : 5 ≤ p) (hpq : p < q) :
+  Balanced2pq.Achievable p q (2 * p + q - 4) ∧
+    ∀ (k : Nat), p + q - 2 < k → k < 2 * p + q - 4 → ¬Balanced2pq.Achievable p q k
+Balanced2pq.contiguity_iff_p_eq_three {p q : Nat} (hp : p % 2 = 1) (hq : q % 2 = 1) (hp3 : 3 ≤ p) (hpq : p < q) :
+  (∀ (k : Nat), p + q - 2 ≤ k → k ≤ p * q - p - q + 2 → Balanced2pq.Achievable p q k) ↔ p = 3
+Balanced2pq.labeledCount_symm {p q k : Nat} (hk : k ≤ p * q) :
+  Balanced2pq.labeledCount p q (p * q - k) = Balanced2pq.labeledCount p q k
+Balanced2pq.rotCount_symm {p q k : Nat} (hk : k ≤ p * q) :
+  Balanced2pq.rotCount p q (p * q - k) = Balanced2pq.rotCount p q k
+Balanced2pq.two_mul_pq_dvd_labeledCount {p q k : Nat} (hp_prime : Balanced2pq.IsPrime p)
+  (hq_prime : Balanced2pq.IsPrime q) (hp_odd : p % 2 = 1) (hq_odd : q % 2 = 1) (hpq_ne : p ≠ q) :
+  2 * p * q ∣ Balanced2pq.labeledCount p q k
+Balanced2pq.labeledCount_central_one {p q : Nat} (hp : p % 2 = 1) (hq : q % 2 = 1) (hp3 : 3 ≤ p) (hq3 : 3 ≤ q) :
+  Balanced2pq.labeledCount p q ((p * q - 1) / 2) =
+    2 * Balanced2pq.choose p ((p - 1) / 2) * Balanced2pq.choose q ((q - 1) / 2)
+Balanced2pq.labeledCount_central_three {p q : Nat} (hp : p % 2 = 1) (hq : q % 2 = 1) (hp5 : 5 ≤ p) (hpq : p < q) :
+  Balanced2pq.labeledCount p q ((p * q - 3) / 2) =
+    2 *
+      (Balanced2pq.choose p ((p - 1) / 2) * Balanced2pq.choose q ((q - 3) / 2) +
+        Balanced2pq.choose p ((p - 3) / 2) * Balanced2pq.choose q ((q - 1) / 2))
+Balanced2pq.central_non_unimodality_labeled {p q : Nat} (hp : p % 2 = 1) (hq : q % 2 = 1) (hp5 : 5 ≤ p) (hpq : p < q) :
+  Balanced2pq.labeledCount p q ((p * q - 1) / 2) < Balanced2pq.labeledCount p q ((p * q - 3) / 2)
+Balanced2pq.central_non_unimodality_rot {p q : Nat} (hp_prime : Balanced2pq.IsPrime p)
+  (hq_prime : Balanced2pq.IsPrime q) (hp_odd : p % 2 = 1) (hq_odd : q % 2 = 1) (hp5 : 5 ≤ p) (hpq : p < q) :
+  Balanced2pq.rotCount p q ((p * q - 1) / 2) < Balanced2pq.rotCount p q ((p * q - 3) / 2) ∧
+    Balanced2pq.rotCount p q ((p * q - 1) / 2) = Balanced2pq.rotCount p q ((p * q + 1) / 2) ∧
+      Balanced2pq.rotCount p q ((p * q + 1) / 2) < Balanced2pq.rotCount p q ((p * q + 3) / 2)
+Balanced2pq.labeledCount_three_eq {q k : Nat} (hq5 : 5 ≤ q) (hlo : q + 1 ≤ k) (hhi : k ≤ 2 * q - 1) :
+  Balanced2pq.labeledCount 3 q k = 6 * Balanced2pq.choose q (2 * q - k)
+Balanced2pq.unimodal_p_eq_three {q : Nat} (hq_odd : q % 2 = 1) (hq5 : 5 ≤ q) :
+  (∀ (k : Nat), q + 1 ≤ k → k + 1 ≤ (3 * q - 1) / 2 → Balanced2pq.rotCount 3 q k ≤ Balanced2pq.rotCount 3 q (k + 1)) ∧
+    ∀ (k : Nat), (3 * q + 1) / 2 ≤ k → k + 1 ≤ 2 * q - 1 → Balanced2pq.rotCount 3 q (k + 1) ≤ Balanced2pq.rotCount 3 q k
+Balanced2pq.phi_psi_zero (p q : Nat) (α : Fin 2 → Int) (β : Fin p → Int) (γ : Fin q → Int) (i : Fin 2) (j : Fin p)
+  (k : Fin q) : Balanced2pq.phi p q (Balanced2pq.psi p q α β γ) i j k = 0
+Balanced2pq.ker_phi_iff_im_psi {p q : Nat} (hp : 0 < p) (hq : 0 < q) (d : Balanced2pq.PolyDecomp p q) :
+  (∀ (i : Fin 2) (j : Fin p) (k : Fin q), Balanced2pq.phi p q d i j k = 0) ↔ ∃ α β γ, d = Balanced2pq.psi p q α β γ
+Balanced2pq.ker_psi_iff_const {p q : Nat} (hp : 0 < p) (hq : 0 < q) (α : Fin 2 → Int) (β : Fin p → Int)
+  (γ : Fin q → Int) :
+  Balanced2pq.psi p q α β γ = Balanced2pq.zeroDecomp p q ↔
+    ∃ c, (∀ (i : Fin 2), α i = c) ∧ (∀ (j : Fin p), β j = c) ∧ ∀ (k : Fin q), γ k = c
+Balanced2pq.ker_phi_unique_gauge {p q : Nat} (hp : 0 < p) (hq : 0 < q) (d : Balanced2pq.PolyDecomp p q)
+  (hker : ∀ (i : Fin 2) (j : Fin p) (k : Fin q), Balanced2pq.phi p q d i j k = 0) :
+  ∃ α β γ,
+    α ⟨0, ⋯⟩ = 0 ∧
+      d = Balanced2pq.psi p q α β γ ∧
+        ∀ (α' : Fin 2 → Int) (β' : Fin p → Int) (γ' : Fin q → Int),
+          α' ⟨0, ⋯⟩ = 0 → d = Balanced2pq.psi p q α' β' γ' → α' = α ∧ β' = β ∧ γ' = γ
+Balanced2pq.im_phi_iff_cubeDiff_zero {p q : Nat} (hp : 0 < p) (hq : 0 < q) (A : Fin 2 → Fin p → Fin q → Int) :
+  (∃ d, ∀ (i : Fin 2) (j : Fin p) (k : Fin q), Balanced2pq.phi p q d i j k = A i j k) ↔
+    ∀ (i : Fin 2) (j : Fin p) (k : Fin q), Balanced2pq.cubeDiff p q hp hq A i j k = 0
+Balanced2pq.all_decompositions_affine {p q : Nat} (hp : 0 < p) (hq : 0 < q) (A : Fin 2 → Fin p → Fin q → Int)
+  (d0 d : Balanced2pq.PolyDecomp p q)
+  (hd0 : ∀ (i : Fin 2) (j : Fin p) (k : Fin q), Balanced2pq.phi p q d0 i j k = A i j k) :
+  (∀ (i : Fin 2) (j : Fin p) (k : Fin q), Balanced2pq.phi p q d i j k = A i j k) ↔
+    ∃ α β γ, Balanced2pq.subDecomp d d0 = Balanced2pq.psi p q α β γ
+Balanced2pq.mannIndicator_in_im_phi {p q : Nat} (hp : 0 < p) (hq : 0 < q) (P1 : Fin p → Bool) (Q1 : Fin q → Bool) :
+  ∃ d, ∀ (i : Fin 2) (j : Fin p) (k : Fin q), Balanced2pq.phi p q d i j k = Balanced2pq.mannIndicator p q P1 Q1 i j k
+Balanced2pq.prop24_all_six_valid (p q : Nat) (P1 : Fin p → Bool) (Q1 : Fin q → Bool) (idx : Fin 6) (i : Fin 2)
+  (j : Fin p) (k : Fin q) :
+  Balanced2pq.phi p q (Balanced2pq.prop24Decomp p q P1 Q1 idx) i j k = Balanced2pq.mannIndicator p q P1 Q1 i j k
+Balanced2pq.prop24_syzygy_related {p q : Nat} (hp : 0 < p) (hq : 0 < q) (P1 : Fin p → Bool) (Q1 : Fin q → Bool)
+  (idx1 idx2 : Fin 6) :
+  ∃ α β γ,
+    Balanced2pq.subDecomp (Balanced2pq.prop24Decomp p q P1 Q1 idx1) (Balanced2pq.prop24Decomp p q P1 Q1 idx2) =
+      Balanced2pq.psi p q α β γ
+Balanced2pq.no_nonneg_decomposition {p q : Nat} (P1 : Fin p → Bool) (Q1 : Fin q → Bool) (hP1_true : ∃ j1, P1 j1 = true)
+  (hP1_false : ∃ j2, P1 j2 = false) (hQ1_true : ∃ k1, Q1 k1 = true) (hQ1_false : ∃ k2, Q1 k2 = false)
+  (d : Balanced2pq.PolyDecomp p q)
+  (hd : ∀ (i : Fin 2) (j : Fin p) (k : Fin q), Balanced2pq.phi p q d i j k = Balanced2pq.mannIndicator p q P1 Q1 i j k)
+  (h2_nn : ∀ (j : Fin p) (k : Fin q), 0 ≤ d.l2 j k) (hp_nn : ∀ (i : Fin 2) (k : Fin q), 0 ≤ d.lp i k)
+  (hq_nn : ∀ (i : Fin 2) (j : Fin p), 0 ≤ d.lq i j) : False
+[PASS] All 11 columns of Table 3 (n=30..154) verified 100% identically!
+[PASS] Structural laws (gap, contiguity, symmetry, non-unimodality) verified on 36 prime pairs (p,q) up to (23,29)!
+[PASS] UNIVERSAL NON-UNIMODALITY THEOREM: N((pq-3)/2) > N((pq-1)/2) verified for ALL 5 <= p < q!
+[PASS] Exact syzygy kernel, 3D cubical image criterion, and all 6 Prop. 2.4 decompositions verified!
+
+ALL VERIFICATIONS PASSED 100%.

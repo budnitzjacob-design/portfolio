@@ -1,0 +1,95 @@
+b89693c1591290a97882f7e502debd70e7ecde29b9c18be4facab149b320952e  manuscripts/wiener-coloring-majorization.pdf
+efe6d750b7b78ed775f6d63b14924b5ea3387cd55c464c963875c1d39dd04d1b  manuscripts/sources/wiener-coloring-majorization-verification.zip
+
+Lean checks the stated family results. The source computations are included for finite cross-checks.
+
+'WienerMaj.isWeakMax_of_isClasswiseMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.strict_schur_convex_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.complete_hasClasswiseProperty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.complete_strict_majorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.star_strict_majorization_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.star_not_classwise_of_ge3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.wSet_kab_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.kmm_weak_majorization_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.kab_classwise_only_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.cycle_halfCut_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.wSet_cycleEven_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.wSet_cycleOdd_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.wSet_cycleCanonSet_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.wSet_cycleCanonSet_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.odd_cycle_strict_convex' depends on axioms: [propext, Quot.sound]
+'WienerMaj.odd_cycle_strict_majorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.even_cycle_strict_majorization_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.hypercube_strict_majorization_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.path_not_classwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+WienerMaj.isWeakMax_of_isClasswiseMax {n k : Nat} (D : DistSpace n) (f : Fin n → Fin k) (hsurj : IsSurj f)
+  (hcw : IsClasswiseMax D f) : IsWeakMax D f
+WienerMaj.strict_schur_convex_chain {k n : Nat} {g : Nat → Nat} (hcvx : StrictlyConvexOn g n) {t₁ t₂ : Fin k → Nat}
+  (hchain : RobinHoodChain t₁ t₂) (hsum : finSum t₁ = n) : (finSum fun c => g (t₁ c)) < finSum fun c => g (t₂ c)
+WienerMaj.complete_hasClasswiseProperty (n : Nat) : HasClasswiseProperty (completeDist n)
+WienerMaj.complete_strict_majorization {n k : Nat} (f g : Fin n → Fin k)
+  (hchain : RobinHoodChain (colorSize f) (colorSize g)) : wCol (completeDist n) f < wCol (completeDist n) g
+WienerMaj.star_strict_majorization_step {k : Nat} {t₁ t₂ : Fin k → Nat} (hstep : RobinHoodStep t₁ t₂)
+  (tMin₁ tMin₂ : Nat) (hmin₁_le : ∀ (c : Fin k), tMin₁ ≤ t₁ c) (hmin₁_ex : ∃ c, t₁ c = tMin₁)
+  (hmin₂_le : ∀ (c : Fin k), tMin₂ ≤ t₂ c) (hmin₂_ex : ∃ c, t₂ c = tMin₂) :
+  starMaxOfType t₁ tMin₁ + 2 ≤ starMaxOfType t₂ tMin₂
+WienerMaj.star_not_classwise_of_ge3 {b : Nat} (hb : 3 ≤ b) : ¬HasClasswiseProperty (starDist b)
+WienerMaj.wSet_kab_eq {a b : Nat} (A : Fin (a + b) → Bool) :
+  wSet (kabDist a b) A + leftCard a b A * rightCard a b A = cardSubset A * (cardSubset A - 1)
+WienerMaj.kmm_weak_majorization_fails {m : Nat} (hm : 3 ≤ m) :
+  ∃ f_eq,
+    colorSize f_eq ⟨0, ⋯⟩ = m ∧
+      colorSize f_eq ⟨1, ⋯⟩ = m ∧
+        wCol (kabDist m m) f_eq = 2 * m * (m - 1) ∧
+          ∀ (g : Fin (m + m) → Fin 2),
+            colorSize g ⟨0, ⋯⟩ = m - 1 ∧ colorSize g ⟨1, ⋯⟩ = m + 1 ∨
+                colorSize g ⟨0, ⋯⟩ = m + 1 ∧ colorSize g ⟨1, ⋯⟩ = m - 1 →
+              wCol (kabDist m m) g + (m - 2) ≤ wCol (kabDist m m) f_eq
+WienerMaj.kab_classwise_only_five {a b : Nat} (ha : 1 ≤ a) (hab : a ≤ b) (hcw : HasClasswiseProperty (kabDist a b)) :
+  a = 1 ∧ b = 1 ∨ a = 1 ∧ b = 2 ∨ a = 2 ∧ b = 2 ∨ a = 2 ∧ b = 3 ∨ a = 3 ∧ b = 4
+WienerMaj.cycle_halfCut_identity {n : Nat} (A : Fin n → Bool) :
+  (finSum fun i => halfCut n A i * (cardSubset A - halfCut n A i)) = 2 * wSet (cycleSpace n) A
+WienerMaj.wSet_cycleEven_le {r : Nat} (A : Fin (2 * r) → Bool) :
+  wSet (cycleSpace (2 * r)) A ≤ cycleMaxEven r (cardSubset A)
+WienerMaj.wSet_cycleOdd_le {r : Nat} (A : Fin (2 * r + 1) → Bool) :
+  wSet (cycleSpace (2 * r + 1)) A ≤ cycleMaxOdd r (cardSubset A)
+WienerMaj.wSet_cycleCanonSet_even {r m : Nat} (hm : m ≤ 2 * r) :
+  wSet (cycleSpace (2 * r)) (cycleCanonSet (2 * r) m) = cycleMaxEven r m
+WienerMaj.wSet_cycleCanonSet_odd {r m : Nat} (hm : m ≤ 2 * r + 1) :
+  wSet (cycleSpace (2 * r + 1)) (cycleCanonSet (2 * r + 1) m) = cycleMaxOdd r m
+WienerMaj.odd_cycle_strict_convex (r : Nat) (_hr : r ≥ 1) : StrictlyConvexOn (cycleMaxOdd r) (2 * r + 1)
+WienerMaj.odd_cycle_strict_majorization {r k : Nat} (hr : r ≥ 1) (f f' : Fin (2 * r + 1) → Fin k)
+  (hcw : IsClasswiseMax (cycleSpace (2 * r + 1)) f) (hcw' : IsClasswiseMax (cycleSpace (2 * r + 1)) f')
+  (hchain : RobinHoodChain (colorSize f) (colorSize f')) :
+  wCol (cycleSpace (2 * r + 1)) f < wCol (cycleSpace (2 * r + 1)) f'
+WienerMaj.even_cycle_strict_majorization_fails (r : Nat) (hr : r ≥ 2) :
+  ∃ f f',
+    IsSurj f ∧
+      IsSurj f' ∧
+        IsWeakMax (cycleSpace (2 * r)) f ∧
+          IsWeakMax (cycleSpace (2 * r)) f' ∧
+            RobinHoodStep (colorSize f) (colorSize f') ∧ wCol (cycleSpace (2 * r)) f = wCol (cycleSpace (2 * r)) f'
+WienerMaj.hypercube_strict_majorization_fails (d : Nat) (hd : d ≥ 2) :
+  ∃ f f',
+    IsSurj f ∧
+      IsSurj f' ∧
+        IsWeakMax (hypercubeSpace d) f ∧
+          IsWeakMax (hypercubeSpace d) f' ∧
+            RobinHoodStep (colorSize f) (colorSize f') ∧ wCol (hypercubeSpace d) f = wCol (hypercubeSpace d) f'
+WienerMaj.path_not_classwise (n : Nat) (hn : n ≥ 4) : ¬HasClasswiseProperty (pathSpace n)
+[1] Checking half-cycle identity & exact M_{C_n}(m) for n=3..12...
+    PASSED (8184 subset identity & formula checks across C_3..C_12)
+[2] Checking Delta^2 M_{C_n}(m) for odd n=3..51 and even n=4..50...
+    PASSED (exact odd/even strict-convexity dichotomy for C_3..C_51)
+[3] Checking K_{a,b} exact CW classification (a+b <= 11)...
+    PASSED (exact CW set = [(1, 1), (1, 2), (2, 2), (2, 3), (3, 4)])
+[4] Checking K_{m,m} weak-majorization failure gap (m-2) for m=2..25...
+    PASSED (exact gap m-2 verified for all m=2..25)
+[5] Checking Stars K_{1,b} exact closed formula & strict majorization for b=1..12...
+    PASSED (exact formula & strict majorization for K_1,1..K_1,12)
+[6] Checking Hypercubes Q_d (d=2..5) antipodal obstruction M(2)=d, M(3)=2d...
+    PASSED (Q_2..Q_5: M(2)=d, M(3)=2d, 2*M(2)=M(3))
+[7] Checking Paths P_n (n=1..10): CW holds iff n <= 3...
+    PASSED (Paths P_4..P_10 fail CW at type (2, n-2))
+
+ALL CHECKS PASSED!

@@ -1,0 +1,18 @@
+d3390728e83087b23ba5bc16ccc7abad8954ec5fbd5e10a504869b21917c6105  manuscripts/one-neighbor-square-grid.pdf
+6e0db9d79aa23d8ca7a3e2816df3afaa49ff69b5a7eeb1884d1c6e3c94a29e74  manuscripts/sources/one-neighbor-square-grid-verification.zip
+
+Lean 4.37 checks all canonical axis records for periods two through eight, the disjoint perimeter bounds at equal median, and the two witness calculations for all larger periods. The geometric reduction, interval interpretation and nonisometry proof are in the paper.
+
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Grid.lean
+'Grid.smallPeriods' does not depend on any axioms
+'Grid.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+2 1 overlaps 0
+3 4 overlaps 0
+4 10 overlaps 0
+5 19 overlaps 0
+6 40 overlaps 0
+7 63 overlaps 0
+8 109 overlaps 0
+9 160 overlaps 1
+Direct collision checks passed.

@@ -55,6 +55,7 @@ for (const original of subjectGroups) {
 const indexFilters = {
   priority: link => Boolean(link.querySelector('.priority-badge')),
   novel: link => Boolean(link.querySelector('.novelty-star')),
+  luminal: link => document.getElementById(link.dataset.proofId).dataset.partnership === 'luminal',
   lean: link => [
     'All stated results checked',
     'Main theorem checked',

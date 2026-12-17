@@ -183,7 +183,7 @@ def slug(name):
 
 
 def entry_html(entry, *, last):
-    flags = ''.join(f' data-{key}' for key in ('priority', 'novel', 'lean') if entry[key])
+    flags = ''.join(f' data-{key}' for key in ('priority', 'novel', 'luminal', 'lean') if entry[key])
     if last:
         flags += ' data-last'
     tooltip = f' title="{html.escape(entry["note"])}"' if entry['note'] else ''
@@ -264,14 +264,13 @@ def directory_html(entries, publication_dates=None):
 
 
 LUMINAL_DIALOG = """<dialog class="window" id="luminal-announcement" aria-labelledby="luminal-headline" aria-describedby="luminal-copy">
-<div class="titlebar"><span>Announcement</span><button class="luminal-close" type="button" aria-label="Close">✕</button></div>
+<div class="titlebar"><span>Announcement</span><button class="luminal-close" type="button" aria-label="Close" autofocus>✕</button></div>
 <div class="luminal-body">
 <h2 id="luminal-headline"><span>Now partnered with</span><span class="luminal-brand"><a class="luminal-wordmark" href="https://www.luminal.com/" target="_blank" rel="noopener" aria-label="Luminal"><span class="luminal-dot" aria-hidden="true"></span>LUMINAL</a>!</span></h2>
 <p id="luminal-copy">Luminal's compute grant has disproved <strong data-luminal="disproved">{disproved}</strong> published <span data-luminal-label="disproved">{claim_label}</span><br/>
 and generated <strong data-luminal="priority">{priority}</strong> likely first priority <span data-luminal-label="priority">{proof_label}</span> across <strong data-luminal="subfields">{subfields}</strong> <span data-luminal-label="subfields">{field_label}</span> <span class="luminal-elapsed">in <strong id="luminal-clock">00:00:00:00</strong></span></p>
 <div class="luminal-buttons">
-<a href="https://www.luminal.com/" target="_blank" rel="noopener">Learn more about Luminal!</a>
-<button type="button" autofocus>Done</button>
+<a href="https://www.luminal.com/" target="_blank" rel="noopener">Learn more about Luminal</a>
 </div>
 </div>
 </dialog>"""
@@ -325,7 +324,7 @@ PAGE = '''<!DOCTYPE html>
 <section aria-label="Proof directory" id="directory">
 <div class="directory-tools" hidden>
 <form id="directory-search" role="search"><label class="visually-hidden" for="directory-query">Search titles</label><input autocomplete="off" id="directory-query" placeholder="Search titles" spellcheck="false" type="search"/></form>
-<div aria-label="Filter proofs" class="index-filters" role="group"><button aria-pressed="false" class="index-filter directory-button" data-filter="priority" title="Likely first public result for the claim described in the entry" type="button"><span aria-hidden="true" class="priority-badge">🏆</span> Priority ({priority})</button><button aria-pressed="false" class="index-filter directory-button" data-filter="novel" title="Likely original result, proof or construction described in the entry" type="button"><span aria-hidden="true">★</span> Novel ({novel})</button><button aria-pressed="false" class="index-filter directory-button" data-filter="lean" title="All stated results or main theorem checked in Lean, including exact native replay" type="button">Lean Verified ({lean})</button></div>
+<div aria-label="Filter proofs" class="index-filters" role="group"><button aria-pressed="false" class="index-filter directory-button" data-filter="priority" title="Likely first public result for the claim described in the entry" type="button"><span aria-hidden="true" class="priority-badge">🏆</span> Priority ({priority})</button><button aria-pressed="false" class="index-filter directory-button" data-filter="novel" title="Likely original result, proof or construction described in the entry" type="button"><span aria-hidden="true">★</span> Novel ({novel})</button><button aria-pressed="false" class="index-filter directory-button" data-filter="luminal" title="Proofs assisted by Luminal compute" type="button"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 13 13"><circle cx="6.5" cy="6.5" r="5" fill="#3c9a5f" stroke="#a9d3b6" stroke-width="2"/></svg> Luminal ({luminal})</button><button aria-pressed="false" class="index-filter directory-button" data-filter="lean" title="All stated results or main theorem checked in Lean, including exact native replay" type="button">Lean Verified ({lean})</button></div>
 <button class="directory-button" id="directory-toggle" type="button">Expand all</button>
 </div>
 <nav aria-label="Proofs by {group_label}" class="directory-list" data-group-label="{group_label}">
@@ -366,7 +365,7 @@ def build(source, archive, publication_dates=None, *, stats=None):
         titlebar = titlebar.replace('Proof Archive</h1>', 'Daily Progress</h1>')
     head = (f'<link href="https://jacobbudnitz.com{path}" rel="canonical"/>'
             '<link href="images/favicon.ico" rel="icon"/>\n'
-            f'{stylesheet}\n<link href="css/math-directory.css?v=notes-3" rel="stylesheet"/>')
+            f'{stylesheet}\n<link href="css/math-directory.css?v=luminal-filter-1" rel="stylesheet"/>')
     scripts = f'<script defer="" src="math-directory.js?v=notes-1"></script>\n{cursor}'
     if daily:
         head += '\n<link href="css/math-progress-charts.css?v=progress-charts-1" rel="stylesheet"/>'
@@ -376,7 +375,7 @@ def build(source, archive, publication_dates=None, *, stats=None):
         head += '\n' + LUMINAL_STYLESHEET
         scripts += '\n' + LUMINAL_SCRIPT
         announcement = luminal_dialog(stats)
-    counts = {key: sum(entry[key] for entry in entries) for key in ('priority', 'novel', 'lean')}
+    counts = {key: sum(entry[key] for entry in entries) for key in ('priority', 'novel', 'luminal', 'lean')}
     page = PAGE.format(head=head, titlebar=titlebar, footer=footer, directory=directory,
                        scripts=scripts, announcement=announcement, page_title=page_title, group_label=group_label, **counts)
     page = re.sub(r'(\b(?:href|src)=")([\w.-]+(?:/|\.html|\.js))', r'\1/\2', page)

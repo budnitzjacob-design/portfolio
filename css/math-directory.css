@@ -81,11 +81,11 @@
   .directory-tools {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto repeat(2, var(--control-height));
+    grid-template-rows: auto repeat(3, var(--control-height));
     gap: 6px;
   }
   #directory-search { grid-column: 1 / -1; }
-  /* Keep the filters grouped and place the folder toggle in the empty fourth cell. */
+  /* Keep the four filters grouped on two rows above the folder toggle. */
   .directory-tools .index-filters {
     display: grid;
     grid-column: 1 / -1;
@@ -93,7 +93,7 @@
     grid-template-columns: inherit;
     gap: inherit;
   }
-  #directory-toggle { grid-area: 3 / 2; margin-left: 0; }
+  #directory-toggle { grid-area: 4 / 2; margin-left: 0; }
 }
 
 .subfield ol { margin: 0 0 3px 8px; padding: 0; list-style: none; counter-reset: daily-item; }

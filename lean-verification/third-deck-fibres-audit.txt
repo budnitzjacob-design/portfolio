@@ -1,0 +1,14 @@
+3e569d5775871344c1f93a762dad7bf633edd6dc5ee3b0180c94478a9ecb1138  manuscripts/third-deck-fibres.pdf
+983424b590509574dd387fa58c14ab92f429198e524ad504cf7203244670a879  manuscripts/sources/third-deck-fibres-verification.zip
+
+Lean 4.36 and mathlib verify the oriented third-deck classification on the product of the order-two and prime cyclic groups, including both signed and ordinary second-deck formulations. Independent replay checks every fibre at orders 6, 10 and 14 and the cited examples at 14 and 26.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Fourier.lean
+Prime.lean
+Phases.lean
+Fibres.lean
+'CyclicFibres.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicFibres.classify_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked all third-deck fibres at cyclic orders 6, 10 and 14.
+Replayed the cited order-14 reflection pair and the order-26 lift.

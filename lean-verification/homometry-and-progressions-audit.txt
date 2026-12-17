@@ -1,0 +1,9 @@
+c47b7e31b40d24b943a8ad55787540617bb47397bedd8892ce27f540decf64dd  manuscripts/homometry-and-progressions.pdf
+fe14c3d15180461d4a736fba869e367f4401b019f3d6c48b90974c05215b0fa4  manuscripts/sources/homometry-and-progressions-verification.zip
+
+Lean 4.37 kernel proof of the exact spectrum for six distinct residues, with equality of directed difference multisets and inequivalence under translation and reflection. A separate Python enumeration checks the small moduli.
+
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Progressions.lean
+'CyclicProgressions.residue_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Independent directed-difference replay passed.

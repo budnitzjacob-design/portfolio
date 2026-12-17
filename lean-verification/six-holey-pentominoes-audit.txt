@@ -1,0 +1,24 @@
+a2c9ec0b23dc13551fe728ba1ff4bb184aa2c928cef87592fe46a15188650dfe  manuscripts/six-holey-pentominoes.pdf
+9d81250a96e9f082e665bae0f377503a224a6b22988f7219ad6d33c1ef9f504f  manuscripts/sources/six-holey-pentominoes-verification.zip
+
+Lean 4.37 kernel proofs check both tilings for each pair, allowed orientations and translations, exact coverage, edge connectivity, the eight-by-eight bound and at most seven copies per side.
+
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Certificate.lean
+'Holey.every_pair_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holey.size_bounds' does not depend on any axioms
+(1, 2) area 25 verified
+(1, 3) area 20 verified
+(1, 4) area 20 verified
+(1, 5) area 30 verified
+(1, 6) area 20 verified
+(2, 3) area 20 verified
+(2, 4) area 20 verified
+(2, 5) area 20 verified
+(2, 6) area 20 verified
+(3, 4) area 35 verified
+(3, 5) area 20 verified
+(3, 6) area 20 verified
+(4, 5) area 30 verified
+(4, 6) area 20 verified
+(5, 6) area 20 verified

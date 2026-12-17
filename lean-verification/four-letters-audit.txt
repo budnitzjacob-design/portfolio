@@ -1,0 +1,25 @@
+8ff69c5caa73bef63f29951a68c5690601c605f7eeb3a306e84879e21f997e64  manuscripts/four-letters.pdf
+103eb9e40346b4bd0f3e6c373b712250f24107cad123d62f75cbad710c4bd46c  manuscripts/sources/four-letters-verification.zip
+
+Lean checks both explicit words, all four-color obstructions and the extremal implications given the published count of at most four oriented complete rulers of span 86 with at most 16 marks. An independent C++ search verifies that input outside Lean. Python checks the color constraints separately.
+
+Lean 4.37.0
+FourColors.lean
+CountBridge.lean
+Words.lean
+AtMostFour is a published input independently replayed in support.cpp.
+'SparseRulers.ruler86_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.ruler86Upper_colored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.no_four_color_ruler86_of_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.ruler86_minimum_of_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.ruler86Five_colored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.census_of_atMostFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.word86_lower_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.word86_lower_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.word86_witness_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.word86_witness_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+0 1 4 5 9 13 24 35 46 57 68 71 78 84 85 86
+0 1 2 8 15 18 29 40 51 62 73 77 81 82 85 86
+0 1 2 9 13 14 21 44 51 55 59 61 77 80 83 86
+Visited 198795356 nodes and found 3 completed branches.
+Verified four oriented optimal supports, no four-coloring of any, and both witness sizes.

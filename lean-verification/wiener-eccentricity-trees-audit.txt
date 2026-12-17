@@ -1,0 +1,7 @@
+a74bc55a78ec0ea9a337d54b6690da6d9e5f8dc40b881a8345c20c9617f7bf1d  manuscripts/wiener-eccentricity-trees.pdf
+14d71ccc3cc44847d29ee937077e56e2940375a69859d9fd70d291a654de2797  manuscripts/sources/wiener-eccentricity-trees-verification.zip
+
+Lean checks the final integer inequality in the leaf argument. The distance estimates and path formulas are proved in the paper.
+
+Lean 4.36.0 with Mathlib
+'leaf_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

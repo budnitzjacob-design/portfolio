@@ -1,0 +1,10 @@
+ab6f58235cb98c6f8127ba4ca346dd79491d107f8c734676bde852fb40997f63  manuscripts/bishop-odd-coloring.pdf
+5de1ecb478abe9fe952a570d9433dbc8061680933a4ccbe70e8b73995d4b7b15  manuscripts/sources/bishop-odd-coloring-verification.zip
+
+Lean verifies the maximum packing size and pairwise compatibility of the flip colors. The parity reduction and the sharp color count are written arguments.
+
+'BishopOddIndependence.exact_alpha_od_bishop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BishopOddIndependence.bishop_odd_indep_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BishopOddIndependence.witnessBishop_is_odd_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BishopOddIndependence.separation_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BishopOddIndependence.flipColorPair_valid' depends on axioms: [propext, Classical.choice, Quot.sound]

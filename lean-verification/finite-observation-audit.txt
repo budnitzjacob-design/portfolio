@@ -1,0 +1,14 @@
+2c38b3bc2b8eebf6a3d6cd96582859b82a79efe59aceb930ae0b96994adc3983  manuscripts/finite-observation.pdf
+13bf41607f4b3eaeb7d644b407f0d56d8153697d295786a5122ca23257f53ce4  manuscripts/sources/finite-observation-verification.zip
+
+Lean checks the cardinality equivalence, bounded automata construction and unary obstruction. The optimal observation count is derived in the paper.
+
+'FiniteObservability.finite_observability_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteObservability.infinite_class_not_finitely_observable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteObservability.unparameterized_subregular_not_finitely_observable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiniteObservability.bounded_dfa_finitely_observable_and_linearly_separable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiniteObservability.aperiodic_linear_separability_barrier' depends on axioms: [propext, Quot.sound]

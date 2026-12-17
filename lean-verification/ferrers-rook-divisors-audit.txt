@@ -1,0 +1,9 @@
+8b3bd7a2658e5798c26ac2ded48beeeef67c24aa65780389f8d1fbaa95ee94d6  manuscripts/ferrers-rook-divisors.pdf
+c0115a7fa92eba33869898f4d51883b760e1f8325c62d276603afd4c90b6f7e2  manuscripts/sources/ferrers-rook-divisors-verification.zip
+
+Lean verifies the case conditions, excluded-row counts and one-step firing certificate. The paper relates this certificate to divisorial gonality.
+
+'FerrersRookGonality.refute_jensen_morvai_welch_conj33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.witnessD_positive_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.degDxy_ge_2m_sub_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.degDxy_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]

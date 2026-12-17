@@ -1,0 +1,10 @@
+cc0eb7b0cfbd56d15ad4b23f2a2ebe5bb96e62feb495f1b37bdb87d86b74534f  manuscripts/sombor-energy-weights.pdf
+2c08bdadda440bc18a4794da0bd98e16ec17d9c8976a15f7a1473f1905d6bc58  manuscripts/sources/sombor-energy-weights-verification.zip
+
+Lean verifies the arithmetic of the two nonzero squared singular values and the split graph irrationality step. The Galois argument is a written proof.
+
+Lean 4.36.0 with Mathlib
+'DiminishedSomborEnergy.split_graph_irrational_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticSomborEnergy.spiro33_antisymmetric_eig_sq' depends on axioms: [propext]
+'EllipticSomborEnergy.spiro33_symmetric_eig_sq' depends on axioms: [propext]
+'EllipticSomborEnergy.spiro33_total_energy' depends on axioms: [propext]

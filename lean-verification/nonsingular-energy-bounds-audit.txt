@@ -1,0 +1,10 @@
+6e7674d404a3c42a7591fc2f5bae17535c1c52cc2e17773c13e34575dd55e3c1  manuscripts/nonsingular-energy-bounds.pdf
+c584f4bb56801633d633b9f2d1443ba8fd4b8ff4f4a987b591b8bb4a36deb30c  manuscripts/sources/nonsingular-energy-bounds-verification.zip
+
+Lean checks the scalar bounds after the determinant estimates. The accompanying rational arithmetic verifies the moment example.
+
+Lean 4.36.0 with Mathlib
+'NonSingularEnergy.bipartite_energy_sq_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonSingularEnergy.sparse_energy_sq_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonSingularEnergy.chemical_graph_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonSingularEnergy.planar_graph_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]

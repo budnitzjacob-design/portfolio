@@ -1,0 +1,13 @@
+0d2e18d99f07924f852eb7fcf9933ed75e394a25a261d4536c8d1c84e1aad206  manuscripts/wheeler-letter-maps.pdf
+c83ceb99d55cc99793d03421226fd769464e50d9491c72f1226e0ca88899b919  manuscripts/sources/wheeler-letter-maps-verification.zip
+
+Lean checks piecewise monotonicity exactly for strictly increasing letter maps. The Wheeler conclusion uses the published characterization in the text.
+
+'WheelerFSTRealizability.wheeler_letter_morphism_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelerFSTRealizability.strictlyIncreasing_implies_piecewiseMonotone' depends on axioms: [propext]
+'WheelerFSTRealizability.not_strictlyIncreasing_implies_not_piecewiseMonotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WheelerFSTRealizability.morph_zig_up_down' depends on axioms: [propext, Quot.sound]
+'WheelerFSTRealizability.swap_not_piecewise_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WheelerFSTRealizability.const_not_piecewise_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]

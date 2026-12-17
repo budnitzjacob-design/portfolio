@@ -1,0 +1,10 @@
+0a8e17d71a85b268c9cb92f21270705b46b165855094bc5d4578640a3906d3e9  manuscripts/line-signature-density.pdf
+8782014307e1dbeebcddba6acdaa0cee757e3e42613cb465ca7e96d348d64c6b  manuscripts/sources/line-signature-density-verification.zip
+
+Lean checks the counting identities and threshold arithmetic assuming the spectral counts. The matrix arguments are written proofs.
+
+Lean 4.36.0 with Mathlib
+'LineGraphSignature.sig_from_Q_eq' depends on axioms: [propext, Quot.sound]
+'LineGraphSignature.density_regime_general' depends on axioms: [propext, Quot.sound]
+'LineGraphSignature.density_regime_bipartite' depends on axioms: [propext, Quot.sound]
+'LineGraphSignature.small_cyclomatic_bound' depends on axioms: [propext, Quot.sound]

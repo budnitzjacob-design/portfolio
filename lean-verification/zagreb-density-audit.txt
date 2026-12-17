@@ -1,0 +1,10 @@
+5fdf254fa1d972e22e7f5ac9938802e6729b17115aa7a163656e4f39a5967d9d  manuscripts/zagreb-density.pdf
+f86524b46a8862c961398e1ad1ac1112ee62a537e64e7e72a8bb706da33c471e  manuscripts/sources/zagreb-density-verification.zip
+
+Lean verifies the positive-root and threshold inequalities. Sampling and the spectral estimate are written proofs.
+
+Lean 4.36.0 with Mathlib
+'Zagreb.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zagreb.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zagreb.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zagreb.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,65 @@
+Minimizing three-vertex paths in stable seating
+Lean 4.36.0. Lean bounds the number of odd cycles by the number of three-vertex paths in a stable bundle. Glitzner's construction supplies attainment.
+Run sh verify.sh in the extracted source directory.
+
+0228e1d44bb1479072df403b327d79c6fc0a6fc8fe770f43c2e34e7884741c1c  manuscripts/stable-seating-paths.pdf
+f0a77e6a771bab15333cc50c03a0b76efc64c2f51226fb55ae523294c071adea  manuscripts/sources/stable-seating-paths-verification.zip
+
+StableSeating.pi_inv_in_BPlus_of_BMinus {n : Nat} {I : StableSeating.StrictPrefSystem n}
+  (P : StableSeating.StablePartition I) (M : StableSeating.StableArrangement I) (v : Fin n)
+  (hv : StableSeating.isBMinus P M v = true) : StableSeating.isBPlus P M (P.pi_inv v) = true
+StableSeating.pi_inv_in_BPlus_of_C0Ge3 {n : Nat} {I : StableSeating.StrictPrefSystem n}
+  (P : StableSeating.StablePartition I) (M : StableSeating.StableArrangement I) (v : Fin n)
+  (hv : StableSeating.isC0Ge3 P M v = true) : StableSeating.isBPlus P M (P.pi_inv v) = true
+StableSeating.b_in_BMinus_or_C0Ge3 {n : Nat} {I : StableSeating.StrictPrefSystem n}
+  (P : StableSeating.StablePartition I) (M : StableSeating.StableArrangement I) (w : Fin n)
+  (hplus : StableSeating.isBPlus P M w = true) (hnot_asym : StableSeating.isAsym M w = false) :
+  M.b (M.b w) = w ∧ (StableSeating.isBMinus P M (M.b w) = true ∨ StableSeating.isC0Ge3 P M (M.b w) = true)
+StableSeating.upper_bound_BPlus {n : Nat} {I : StableSeating.StrictPrefSystem n} (P : StableSeating.StablePartition I)
+  (M : StableSeating.StableArrangement I) (l : List (Fin n)) (hnd : l.Nodup) (hmem_all : ∀ (v : Fin n), v ∈ l) :
+  StableSeating.countP (StableSeating.isBPlus P M) l ≤
+    StableSeating.countP (StableSeating.isBMinus P M) l + StableSeating.countP (StableSeating.isC0Ge3 P M) l +
+      StableSeating.countP (StableSeating.isAsym M) l
+StableSeating.cycle_balance {n : Nat} {I : StableSeating.StrictPrefSystem n} (P : StableSeating.StablePartition I)
+  (M : StableSeating.StableArrangement I) (C : StableSeating.CycleOf P) :
+  StableSeating.countP (StableSeating.isBMinus P M) C.verts + StableSeating.countP (StableSeating.isC0Ge3 P M) C.verts ≤
+    StableSeating.countP (StableSeating.isBPlus P M) C.verts
+StableSeating.odd_ge3_cycle_surplus {n : Nat} {I : StableSeating.StrictPrefSystem n}
+  (P : StableSeating.StablePartition I) (M : StableSeating.StableArrangement I) (C : StableSeating.CycleOf P)
+  (hlen : C.verts.length ≥ 3) (hodd : C.verts.length % 2 = 1) :
+  StableSeating.countP (StableSeating.isBMinus P M) C.verts + StableSeating.countP (StableSeating.isC0Ge3 P M) C.verts +
+      1 ≤
+    StableSeating.countP (StableSeating.isBPlus P M) C.verts
+StableSeating.flatten_cycle_lower_bound {n : Nat} {I : StableSeating.StrictPrefSystem n}
+  (P : StableSeating.StablePartition I) (M : StableSeating.StableArrangement I)
+  (cycles : List (StableSeating.CycleOf P)) :
+  StableSeating.numOddGe3 P cycles +
+        StableSeating.countP (StableSeating.isBMinus P M) (List.flatMap (fun C => C.verts) cycles) +
+      StableSeating.countP (StableSeating.isC0Ge3 P M) (List.flatMap (fun C => C.verts) cycles) ≤
+    StableSeating.countP (StableSeating.isBPlus P M) (List.flatMap (fun C => C.verts) cycles)
+StableSeating.master_asymmetric_lower_bound {n : Nat} {I : StableSeating.StrictPrefSystem n}
+  (P : StableSeating.StablePartition I) (M : StableSeating.StableArrangement I) (D : StableSeating.CycleDecomp P) :
+  StableSeating.numOddGe3 P D.cycles ≤
+    StableSeating.countP (StableSeating.isAsym M) (List.flatMap (fun C => C.verts) D.cycles)
+StableSeating.bundle_asym_count_eq_r3 {n : Nat} {I : StableSeating.StrictPrefSystem n}
+  (B : StableSeating.BundleArrangement I) :
+  StableSeating.countP (StableSeating.isAsym B.M)
+      (B.p1s ++ List.flatMap (fun p => [p.fst, p.snd]) B.p2s ++
+        List.flatMap (fun t => [t.fst, t.snd.fst, t.snd.snd]) B.p3s) =
+    B.p3s.length
+StableSeating.glitzner_conjecture_exact_min_P3 {n : Nat} {I : StableSeating.StrictPrefSystem n}
+  (P : StableSeating.StablePartition I) (D : StableSeating.CycleDecomp P) (B : StableSeating.BundleArrangement I) :
+  StableSeating.numOddGe3 P D.cycles ≤ B.p3s.length
+StableSeating.cycle3_requires_P3 (B : StableSeating.BundleArrangement StableSeating.cycle3Instance) : 1 ≤ B.p3s.length
+
+'StableSeating.pi_inv_in_BPlus_of_BMinus' depends on axioms: [propext, Quot.sound]
+'StableSeating.pi_inv_in_BPlus_of_C0Ge3' depends on axioms: [propext, Quot.sound]
+'StableSeating.b_in_BMinus_or_C0Ge3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableSeating.upper_bound_BPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableSeating.cycle_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableSeating.odd_ge3_cycle_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableSeating.flatten_cycle_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableSeating.master_asymmetric_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableSeating.bundle_asym_count_eq_r3' depends on axioms: [propext, Quot.sound]
+'StableSeating.glitzner_conjecture_exact_min_P3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StableSeating.cycle3_requires_P3' depends on axioms: [propext, Classical.choice, Quot.sound]

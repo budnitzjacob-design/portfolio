@@ -1,0 +1,68 @@
+Entropy bounds for coalitional value tensors
+Lean 4.36.0. Lean checks algebraic inequalities under explicit field, entropy and power assumptions. The spectral interpretation and the analytic facts about real entropy require the written proof.
+Run sh verify.sh in the extracted source directory.
+
+7c0a555fdb599add2fe6de2106da3833658db2eff53f9cd0fd6b76f5ea75cfa3  manuscripts/coalitional-entropy.pdf
+87ad85a0ddd977115a68fa65e0c2e288ffae863ee5f806ea7556e8eed9f5771d  manuscripts/sources/coalitional-entropy-verification.zip
+
+CoalitionalEntropy.OrdField.sq_nonneg {R : Type} (F : CoalitionalEntropy.OrdField R) (a : R) : F.le F.zero (F.sq a)
+CoalitionalEntropy.OrdField.sq_sum_le_two_sum_sq {R : Type} (F : CoalitionalEntropy.OrdField R) (a b : R) :
+  F.le (F.sq (F.add a b)) (F.mul F.two (F.add (F.sq a) (F.sq b)))
+CoalitionalEntropy.shannon_lower_bound {R : Type} (F : CoalitionalEntropy.OrdField R)
+  (H : CoalitionalEntropy.ConcaveEntropyKernel F) (d : Nat) (lam q : Nat → R) (γ : R) (hγ0 : F.le F.zero γ)
+  (hγ1 : F.le γ F.one) (hγ_lt : γ ≠ F.one) (hlam_sum : F.sumR lam d = F.one)
+  (hq_nonneg : ∀ (k : Nat), k < d → F.le F.zero (q k)) (hq_le1 : ∀ (k : Nat), k < d → F.le (q k) F.one)
+  (hq_sum : F.sumR q d = F.one) (hinterlace : ∀ (k : Nat), k < d → F.le (F.mul γ (q k)) (lam k)) :
+  F.le (F.mul γ (F.sumR (fun k => H.h (q k)) d)) (F.sumR (fun k => H.h (lam k)) d)
+CoalitionalEntropy.shannon_upper_bound {R : Type} (F : CoalitionalEntropy.OrdField R)
+  (S : CoalitionalEntropy.ShannonChainAlgebra F) (a b γ S_cut S_M S_C : R) (ha : F.le F.zero a) (hb : F.le F.zero b)
+  (hγ : F.le F.zero γ) (hsum : F.add a (F.add b γ) = F.one) (hag_ne : F.add a γ ≠ F.zero)
+  (hpinch : F.le S_cut (F.add (S.H2 b (F.add a γ)) (F.mul (F.add a γ) S_M)))
+  (hholevo : F.le S_M (F.add (S.H2 (F.div a (F.add a γ)) (F.div γ (F.add a γ))) (F.mul (F.div γ (F.add a γ)) S_C))) :
+  F.le S_cut (F.add (S.H3 a b γ) (F.mul γ S_C)) ∧ F.le S_cut (F.add S.ln3 (F.mul γ S_C))
+CoalitionalEntropy.quad_form_eq_norm_sq {R : Type} (F : CoalitionalEntropy.OrdField R) (C : Nat → Nat → R) (r : Nat → R)
+  (d1 d2 : Nat) :
+  F.sumR (fun j => F.sumR (fun k => F.mul (F.mul (r j) (r k)) (CoalitionalEntropy.gramCC F C d1 j k)) d2) d2 =
+    CoalitionalEntropy.vecNormSq F (CoalitionalEntropy.matVec F C r d2) d1
+CoalitionalEntropy.rank1_frob_sq {R : Type} (F : CoalitionalEntropy.OrdField R) (r : Nat → R) (d2 : Nat) :
+  F.sumR (fun j => F.sumR (fun k => F.sq (F.mul (r j) (r k))) d2) d2 = F.sq (CoalitionalEntropy.vecNormSq F r d2)
+CoalitionalEntropy.renyi2_bottom_right_identity {R : Type} (F : CoalitionalEntropy.OrdField R) (C : Nat → Nat → R)
+  (r : Nat → R) (d1 d2 : Nat) :
+  CoalitionalEntropy.frobSq F (fun j k => F.add (F.mul (r j) (r k)) (CoalitionalEntropy.gramCC F C d1 j k)) d2 d2 =
+    F.add (F.sq (CoalitionalEntropy.vecNormSq F r d2))
+      (F.add (F.mul F.two (CoalitionalEntropy.vecNormSq F (CoalitionalEntropy.matVec F C r d2) d1))
+        (CoalitionalEntropy.frobSq F (CoalitionalEntropy.gramCC F C d1) d2 d2))
+CoalitionalEntropy.renyi2_sharp_lower_bound {R : Type} (F : CoalitionalEntropy.OrdField R) (a b γ M_C cross1 cross2 : R)
+  (hsum : F.add a (F.add b γ) = F.one) (hc1 : F.le F.zero cross1) (hc2 : F.le F.zero cross2) :
+  F.le (F.add (F.sq (F.sub F.one γ)) (F.mul F.two (F.mul (F.sq γ) M_C)))
+    (F.mul F.two (F.add (F.sq a) (F.add (F.sq b) (F.add (F.mul (F.sq γ) M_C) (F.add cross1 cross2)))))
+CoalitionalEntropy.power_sum_le_phi_sum {R : Type} (F : CoalitionalEntropy.OrdField R)
+  (P : CoalitionalEntropy.PowerKernel F) (v : Nat → R) (d : Nat) (hv : ∀ (k : Nat), k < d → F.le F.zero (v k)) :
+  F.le (F.sumR (fun k => P.phi (v k)) d) (P.phi (F.sumR v d))
+CoalitionalEntropy.renyi_alpha_upper_purity {R : Type} (F : CoalitionalEntropy.OrdField R)
+  (P : CoalitionalEntropy.PowerKernel F) (d : Nat) (lam q : Nat → R) (γ : R) (hγ0 : F.le F.zero γ) (hγ1 : F.le γ F.one)
+  (hγ_lt : γ ≠ F.one) (hlam_sum : F.sumR lam d = F.one) (hq_nonneg : ∀ (k : Nat), k < d → F.le F.zero (q k))
+  (hq_sum : F.sumR q d = F.one) (hinterlace : ∀ (k : Nat), k < d → F.le (F.mul γ (q k)) (lam k)) :
+  F.le (F.sumR (fun k => P.phi (lam k)) d) (F.add (F.sub F.one γ) (F.mul γ (F.sumR (fun k => P.phi (q k)) d)))
+CoalitionalEntropy.renyi_alpha_lower_purity_part1 {R : Type} (F : CoalitionalEntropy.OrdField R)
+  (P : CoalitionalEntropy.PowerKernel F) (d : Nat) (lam q : Nat → R) (γ : R) (hγ0 : F.le F.zero γ)
+  (hq_nonneg : ∀ (k : Nat), k < d → F.le F.zero (q k))
+  (hinterlace : ∀ (k : Nat), k < d → F.le (F.mul γ (q k)) (lam k)) :
+  F.le (F.mul (P.phi γ) (F.sumR (fun k => P.phi (q k)) d)) (F.sumR (fun k => P.phi (lam k)) d)
+CoalitionalEntropy.renyi_alpha_lower_purity_part2 {R : Type} (F : CoalitionalEntropy.OrdField R)
+  (P : CoalitionalEntropy.PowerKernel F) (lam0 lam1 γ : R) (h2ne : F.two ≠ F.zero) (hγ1 : F.le γ F.one)
+  (h0 : F.le F.zero lam0) (h1 : F.le F.zero lam1) (hsum_ge : F.le (F.sub F.one γ) (F.add lam0 lam1)) :
+  F.le (F.mul F.two (P.phi (F.div (F.sub F.one γ) F.two))) (F.add (P.phi lam0) (P.phi lam1))
+
+'CoalitionalEntropy.OrdField.sq_nonneg' does not depend on any axioms
+'CoalitionalEntropy.OrdField.sq_sum_le_two_sum_sq' does not depend on any axioms
+'CoalitionalEntropy.shannon_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoalitionalEntropy.shannon_upper_bound' does not depend on any axioms
+'CoalitionalEntropy.quad_form_eq_norm_sq' depends on axioms: [propext, Quot.sound]
+'CoalitionalEntropy.rank1_frob_sq' depends on axioms: [propext, Quot.sound]
+'CoalitionalEntropy.renyi2_bottom_right_identity' depends on axioms: [propext, Quot.sound]
+'CoalitionalEntropy.renyi2_sharp_lower_bound' does not depend on any axioms
+'CoalitionalEntropy.power_sum_le_phi_sum' depends on axioms: [propext, Quot.sound]
+'CoalitionalEntropy.renyi_alpha_upper_purity' depends on axioms: [propext, Quot.sound]
+'CoalitionalEntropy.renyi_alpha_lower_purity_part1' depends on axioms: [propext, Quot.sound]
+'CoalitionalEntropy.renyi_alpha_lower_purity_part2' does not depend on any axioms

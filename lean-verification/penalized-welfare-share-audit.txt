@@ -1,0 +1,85 @@
+A maximin share obstruction for penalized Nash welfare
+Lean 4.36.0. Lean checks one execution and a partition giving a lower bound on the maximin share. This defeats a guarantee over all executions. The limiting construction is a separate written argument.
+Run sh verify.sh in the extracted source directory.
+
+d5de994669b5a6bdb4615df85d5c3bbfb0a4284364277ec9c325d0c41ea93d3d  manuscripts/penalized-welfare-share.pdf
+acfcc4cf11fb0e8ede94822269d29318599625825282aeefc84817157a63b537  manuscripts/sources/penalized-welfare-share-verification.zip
+
+PNWK2GMMS.minimal_poly_shift (x : Int) : 2 * (x + 1) * (x + 1) - (x + 1) - 2 = 2 * x * x + 3 * x - 1
+PNWK2GMMS.gtGamma2_pos_root {a b : Nat} (hb : b > 0) (h : PNWK2GMMS.gtGamma2 a b) : 4 * a > b
+PNWK2GMMS.not_gtGamma2_of_le {a b : Nat} (h : PNWK2GMMS.leGamma2 a b) : ¬PNWK2GMMS.gtGamma2 a b
+PNWK2GMMS.X_init_positive_singleton (i : PNWK2GMMS.Agent) :
+  PNWK2GMMS.bundleSize PNWK2GMMS.X_init i = 1 ∧ PNWK2GMMS.bundleVal PNWK2GMMS.X_init i i > 0
+PNWK2GMMS.phase1_step_valid (t : Fin 22) :
+  have ag := ⟨↑t + 2, ⋯⟩;
+  have gd := ⟨↑t + 47, ⋯⟩;
+  PNWK2GMMS.isImprovingAdd (PNWK2GMMS.phase1Alloc ↑t) ag gd ∧
+    ∀ (g : PNWK2GMMS.Good), PNWK2GMMS.phase1Alloc (↑t + 1) g = PNWK2GMMS.addGood (PNWK2GMMS.phase1Alloc ↑t) ag gd g
+PNWK2GMMS.X_opt_no_improving_add (i : PNWK2GMMS.Agent) (g : PNWK2GMMS.Good) :
+  ¬PNWK2GMMS.isImprovingAdd PNWK2GMMS.X_opt i g
+PNWK2GMMS.X_opt_no_improving_drop (i : PNWK2GMMS.Agent) (g : PNWK2GMMS.Good) :
+  ¬PNWK2GMMS.isImprovingDrop PNWK2GMMS.X_opt i g
+PNWK2GMMS.X_opt_no_improving_move (j i : PNWK2GMMS.Agent) (g : PNWK2GMMS.Good) :
+  ¬PNWK2GMMS.isImprovingMove PNWK2GMMS.X_opt j i g
+PNWK2GMMS.X_opt_local_optimum :
+  (∀ (i : PNWK2GMMS.Agent) (g : PNWK2GMMS.Good), ¬PNWK2GMMS.isImprovingAdd PNWK2GMMS.X_opt i g) ∧
+    (∀ (i : PNWK2GMMS.Agent) (g : PNWK2GMMS.Good), ¬PNWK2GMMS.isImprovingDrop PNWK2GMMS.X_opt i g) ∧
+      ∀ (j i : PNWK2GMMS.Agent) (g : PNWK2GMMS.Good), ¬PNWK2GMMS.isImprovingMove PNWK2GMMS.X_opt j i g
+PNWK2GMMS.phase2_ece_step_valid (s : Fin 23) :
+  have gd := ⟨↑s + 2, ⋯⟩;
+  have ag1 := ⟨1, ⋯⟩;
+  PNWK2GMMS.phase2Alloc (↑s) gd = none ∧
+    (∀ (i j : PNWK2GMMS.Agent), PNWK2GMMS.envies (PNWK2GMMS.phase2Alloc ↑s) i j → ↑i = 0) ∧
+      (∀ (i : PNWK2GMMS.Agent), ¬PNWK2GMMS.envies (PNWK2GMMS.phase2Alloc ↑s) i ag1) ∧
+        ∀ (g : PNWK2GMMS.Good), PNWK2GMMS.phase2Alloc (↑s + 1) g = PNWK2GMMS.addGood (PNWK2GMMS.phase2Alloc ↑s) ag1 gd g
+PNWK2GMMS.A_final_complete (g : PNWK2GMMS.Good) : (PNWK2GMMS.A_final g).isSome = true
+PNWK2GMMS.agent0_final_val : PNWK2GMMS.bundleVal PNWK2GMMS.A_final ⟨0, ⋯⟩ ⟨0, ⋯⟩ = 22000
+PNWK2GMMS.mmsPart_min_ge (b : PNWK2GMMS.Agent) : PNWK2GMMS.partVal0 b ≥ 79347
+PNWK2GMMS.agent0_violates_beta_mms : PNWK2GMMS.ltBetaMul (PNWK2GMMS.bundleVal PNWK2GMMS.A_final ⟨0, ⋯⟩ ⟨0, ⋯⟩) 79347
+PNWK2GMMS.refutation_2981 :
+  (∀ (i : PNWK2GMMS.Agent),
+      PNWK2GMMS.bundleSize PNWK2GMMS.X_init i = 1 ∧ PNWK2GMMS.bundleVal PNWK2GMMS.X_init i i > 0) ∧
+    (∀ (t : Fin 22),
+        have ag := ⟨↑t + 2, ⋯⟩;
+        have gd := ⟨↑t + 47, ⋯⟩;
+        PNWK2GMMS.isImprovingAdd (PNWK2GMMS.phase1Alloc ↑t) ag gd ∧
+          ∀ (g : PNWK2GMMS.Good),
+            PNWK2GMMS.phase1Alloc (↑t + 1) g = PNWK2GMMS.addGood (PNWK2GMMS.phase1Alloc ↑t) ag gd g) ∧
+      ((∀ (i : PNWK2GMMS.Agent) (g : PNWK2GMMS.Good), ¬PNWK2GMMS.isImprovingAdd PNWK2GMMS.X_opt i g) ∧
+          (∀ (i : PNWK2GMMS.Agent) (g : PNWK2GMMS.Good), ¬PNWK2GMMS.isImprovingDrop PNWK2GMMS.X_opt i g) ∧
+            ∀ (j i : PNWK2GMMS.Agent) (g : PNWK2GMMS.Good), ¬PNWK2GMMS.isImprovingMove PNWK2GMMS.X_opt j i g) ∧
+        (∀ (s : Fin 23),
+            have gd := ⟨↑s + 2, ⋯⟩;
+            have ag1 := ⟨1, ⋯⟩;
+            PNWK2GMMS.phase2Alloc (↑s) gd = none ∧
+              (∀ (i j : PNWK2GMMS.Agent), PNWK2GMMS.envies (PNWK2GMMS.phase2Alloc ↑s) i j → ↑i = 0) ∧
+                (∀ (i : PNWK2GMMS.Agent), ¬PNWK2GMMS.envies (PNWK2GMMS.phase2Alloc ↑s) i ag1) ∧
+                  ∀ (g : PNWK2GMMS.Good),
+                    PNWK2GMMS.phase2Alloc (↑s + 1) g = PNWK2GMMS.addGood (PNWK2GMMS.phase2Alloc ↑s) ag1 gd g) ∧
+          (∀ (g : PNWK2GMMS.Good), (PNWK2GMMS.A_final g).isSome = true) ∧
+            (∀ (b : PNWK2GMMS.Agent), PNWK2GMMS.partVal0 b ≥ 79347) ∧
+              PNWK2GMMS.ltBetaMul (PNWK2GMMS.bundleVal PNWK2GMMS.A_final ⟨0, ⋯⟩ ⟨0, ⋯⟩) 79347
+PNWK2GMMS.rho_star_minimal_poly (b r : Int) (h : r * (b + 12) = 12 * b) :
+  (251 * r * r + 456 * r - 144) * (b + 12) * (b + 12) = 20736 * (2 * b * b + 3 * b - 1)
+PNWK2GMMS.numerical_separation :
+  251 * 27435 * 27435 + 456 * 27435 * 100000 < 144 * 100000 * 100000 ∧
+    251 * 27436 * 27436 + 456 * 27436 * 100000 > 144 * 100000 * 100000 ∧
+      22000 * 100000 < 27727 * 79347 ∧ PNWK2GMMS.ltBetaMul 27727 100000
+
+'PNWK2GMMS.minimal_poly_shift' depends on axioms: [propext, Quot.sound]
+'PNWK2GMMS.gtGamma2_pos_root' depends on axioms: [propext, Quot.sound]
+'PNWK2GMMS.not_gtGamma2_of_le' depends on axioms: [propext, Quot.sound]
+'PNWK2GMMS.X_init_positive_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PNWK2GMMS.phase1_step_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PNWK2GMMS.X_opt_no_improving_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PNWK2GMMS.X_opt_no_improving_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PNWK2GMMS.X_opt_no_improving_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PNWK2GMMS.X_opt_local_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PNWK2GMMS.phase2_ece_step_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PNWK2GMMS.A_final_complete' depends on axioms: [propext, Quot.sound]
+'PNWK2GMMS.agent0_final_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PNWK2GMMS.mmsPart_min_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PNWK2GMMS.agent0_violates_beta_mms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PNWK2GMMS.refutation_2981' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PNWK2GMMS.rho_star_minimal_poly' depends on axioms: [propext, Quot.sound]
+'PNWK2GMMS.numerical_separation' does not depend on any axioms

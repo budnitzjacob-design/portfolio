@@ -1,0 +1,88 @@
+Eleven goods do not suffice to test compatibility
+Lean 4.36.0. Lean checks incompatibility and every proper restriction for the principal twelve-good example. For the other examples the audited conclusions establish incompatibility alone.
+Run sh verify.sh in the extracted source directory.
+
+2b2dc0b9aa2dc7cdf808be14b5d0d552435411d98ff6197971caf3f8811933f1  manuscripts/partition-rank-compatibility.pdf
+3e3d16a67e206c79c06fdae66501f83e34c740cd13559b34e03b133b9a9f77f6  manuscripts/sources/partition-rank-compatibility-verification.zip
+
+PartitionMatroidCompat.incompat_implies_surplus_ge_two {m k₁ k₂ : Nat} {π₁ : Fin m → Fin k₁} {π₂ : Fin m → Fin k₂}
+  {S P1 P2 Q1 Q2 : Fin m → Bool} (h : PartitionMatroidCompat.IsIncompatibleWitness π₁ π₂ S P1 P2 Q1 Q2) :
+  PartitionMatroidCompat.totalSurplus π₁ P1 P2 Q1 Q2 ≥ 2 ∧ PartitionMatroidCompat.totalSurplus π₂ Q1 Q2 P1 P2 ≥ 2
+PartitionMatroidCompat.blockSurplus_le_one {p1 p2 q1 q2 : Bool} (h : (p1 || p2) = (q1 || q2)) :
+  PartitionMatroidCompat.blockSurplus p1 p2 q1 q2 ≤ 1
+PartitionMatroidCompat.singleton_surplus_zero {m : Nat} {S P1 P2 Q1 Q2 : Fin m → Bool}
+  (hP : PartitionMatroidCompat.IsBipartition S P1 P2) (hQ : PartitionMatroidCompat.IsBipartition S Q1 Q2) (g : Fin m) :
+  PartitionMatroidCompat.blockSurplus (P1 g) (P2 g) (Q1 g) (Q2 g) = 0
+PartitionMatroidCompat.pair_surplus_le_one {m : Nat} {S P1 P2 Q1 Q2 : Fin m → Bool}
+  (hP : PartitionMatroidCompat.IsBipartition S P1 P2) (hQ : PartitionMatroidCompat.IsBipartition S Q1 Q2)
+  (x y : Fin m) : PartitionMatroidCompat.blockSurplus (P1 x || P1 y) (P2 x || P2 y) (Q1 x || Q1 y) (Q2 x || Q2 y) ≤ 1
+PartitionMatroidCompat.pair_surplus_zero_of_missing {m : Nat} {S P1 P2 Q1 Q2 : Fin m → Bool}
+  (hP : PartitionMatroidCompat.IsBipartition S P1 P2) (hQ : PartitionMatroidCompat.IsBipartition S Q1 Q2) (x y : Fin m)
+  (hmiss : S x = false ∨ S y = false) :
+  PartitionMatroidCompat.blockSurplus (P1 x || P1 y) (P2 x || P2 y) (Q1 x || Q1 y) (Q2 x || Q2 y) = 0
+PartitionMatroidCompat.incompat_requires_two_nonsingletons {m k₁ k₂ : Nat} {π₁ : Fin m → Fin k₁} {π₂ : Fin m → Fin k₂}
+  {S P1 P2 Q1 Q2 : Fin m → Bool} (h : PartitionMatroidCompat.IsIncompatibleWitness π₁ π₂ S P1 P2 Q1 Q2) :
+  PartitionMatroidCompat.nonSingletonCount π₁ (List.finRange k₁) ≥ 2 ∧
+    PartitionMatroidCompat.nonSingletonCount π₂ (List.finRange k₂) ≥ 2
+PartitionMatroidCompat.witness12_ranks :
+  PartitionMatroidCompat.rank PartitionMatroidCompat.pi1_12 PartitionMatroidCompat.P1_12 = 5 ∧
+    PartitionMatroidCompat.rank PartitionMatroidCompat.pi1_12 PartitionMatroidCompat.P2_12 = 5 ∧
+      PartitionMatroidCompat.rank PartitionMatroidCompat.pi1_12 PartitionMatroidCompat.Q1_12 = 6 ∧
+        PartitionMatroidCompat.rank PartitionMatroidCompat.pi1_12 PartitionMatroidCompat.Q2_12 = 6 ∧
+          PartitionMatroidCompat.rank PartitionMatroidCompat.pi2_12 PartitionMatroidCompat.Q1_12 = 4 ∧
+            PartitionMatroidCompat.rank PartitionMatroidCompat.pi2_12 PartitionMatroidCompat.Q2_12 = 4 ∧
+              PartitionMatroidCompat.rank PartitionMatroidCompat.pi2_12 PartitionMatroidCompat.P1_12 = 5 ∧
+                PartitionMatroidCompat.rank PartitionMatroidCompat.pi2_12 PartitionMatroidCompat.P2_12 = 5
+PartitionMatroidCompat.witness12_incompatible :
+  PartitionMatroidCompat.IsIncompatibleWitness PartitionMatroidCompat.pi1_12 PartitionMatroidCompat.pi2_12
+    PartitionMatroidCompat.S_12 PartitionMatroidCompat.P1_12 PartitionMatroidCompat.P2_12 PartitionMatroidCompat.Q1_12
+    PartitionMatroidCompat.Q2_12
+PartitionMatroidCompat.witness12_not_compatible :
+  ¬PartitionMatroidCompat.Compatible PartitionMatroidCompat.pi1_12 PartitionMatroidCompat.pi2_12
+PartitionMatroidCompat.witness12_must_use_all_goods {S P1 P2 Q1 Q2 : Fin 12 → Bool}
+  (h :
+    PartitionMatroidCompat.IsIncompatibleWitness PartitionMatroidCompat.pi1_12 PartitionMatroidCompat.pi2_12 S P1 P2 Q1
+      Q2)
+  (g : Fin 12) : S g = true
+PartitionMatroidCompat.witness12_proper_subset_compatible :
+  PartitionMatroidCompat.CompatibleOnSubsetsLe PartitionMatroidCompat.pi1_12 PartitionMatroidCompat.pi2_12 11
+PartitionMatroidCompat.witness12_compatible_on_le_10 :
+  PartitionMatroidCompat.CompatibleOnSubsetsLe PartitionMatroidCompat.pi1_12 PartitionMatroidCompat.pi2_12 10
+PartitionMatroidCompat.refutation_ten_good_conjecture :
+  ¬∀ (m k₁ k₂ : Nat) (π₁ : Fin m → Fin k₁) (π₂ : Fin m → Fin k₂),
+      PartitionMatroidCompat.CompatibleOnSubsetsLe π₁ π₂ 10 → PartitionMatroidCompat.Compatible π₁ π₂
+PartitionMatroidCompat.refutation_eleven_good_bound :
+  ¬∀ (m k₁ k₂ : Nat) (π₁ : Fin m → Fin k₁) (π₂ : Fin m → Fin k₂),
+      PartitionMatroidCompat.CompatibleOnSubsetsLe π₁ π₂ 11 → PartitionMatroidCompat.Compatible π₁ π₂
+PartitionMatroidCompat.witness4_incompatible :
+  PartitionMatroidCompat.IsIncompatibleWitness PartitionMatroidCompat.pi1_4 PartitionMatroidCompat.pi2_4 (fun x => true)
+    (fun g => decide (↑g < 2)) (fun g => !decide (↑g < 2)) (fun g => ↑g % 2 == 0) fun g => !↑g % 2 == 0
+PartitionMatroidCompat.witness6_incompatible :
+  PartitionMatroidCompat.IsIncompatibleWitness PartitionMatroidCompat.pi1_6 PartitionMatroidCompat.pi2_6 (fun x => true)
+    PartitionMatroidCompat.P1_6 PartitionMatroidCompat.P2_6 PartitionMatroidCompat.Q1_6 PartitionMatroidCompat.Q2_6
+PartitionMatroidCompat.witness8_incompatible :
+  PartitionMatroidCompat.IsIncompatibleWitness PartitionMatroidCompat.pi1_8 PartitionMatroidCompat.pi2_8 (fun x => true)
+    PartitionMatroidCompat.P1_8 PartitionMatroidCompat.P2_8 PartitionMatroidCompat.Q1_8 PartitionMatroidCompat.Q2_8
+PartitionMatroidCompat.witness12b_incompatible :
+  PartitionMatroidCompat.IsIncompatibleWitness PartitionMatroidCompat.pi1_12b PartitionMatroidCompat.pi2_12b
+    PartitionMatroidCompat.S_12 PartitionMatroidCompat.P1_12 PartitionMatroidCompat.P2_12 PartitionMatroidCompat.Q1_12
+    PartitionMatroidCompat.Q2_12
+
+'PartitionMatroidCompat.incompat_implies_surplus_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionMatroidCompat.blockSurplus_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionMatroidCompat.singleton_surplus_zero' depends on axioms: [propext]
+'PartitionMatroidCompat.pair_surplus_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionMatroidCompat.pair_surplus_zero_of_missing' depends on axioms: [propext]
+'PartitionMatroidCompat.incompat_requires_two_nonsingletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionMatroidCompat.witness12_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionMatroidCompat.witness12_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionMatroidCompat.witness12_not_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionMatroidCompat.witness12_must_use_all_goods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionMatroidCompat.witness12_proper_subset_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionMatroidCompat.witness12_compatible_on_le_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionMatroidCompat.refutation_ten_good_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionMatroidCompat.refutation_eleven_good_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionMatroidCompat.witness4_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionMatroidCompat.witness6_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionMatroidCompat.witness8_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionMatroidCompat.witness12b_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]

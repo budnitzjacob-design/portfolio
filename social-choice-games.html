@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social choice, networks and games | Proof archive</title><link rel="canonical" href="https://jacobbudnitz.com/social-choice-games.html"><link rel="icon" href="images/favicon.ico">
+<style>
+* {box-sizing:border-box}
+html {scroll-padding-top:1rem}
+body {margin:8px; background:#fff; color:#000; font:20px/1.35 "Times New Roman",Times,serif}
+main {width:100%}
+header, nav {margin:0 0 1em}
+header a, nav a {display:inline-block; border:1px solid #000; padding:.2em .5em}
+h1 {font-size:1.5em; margin:.7em 0 .3em}
+h2 {font-size:1.2em; margin:1.5em 0 .4em}
+p {margin:.5em 0}
+.date {font-size:.9em}
+a:link {color:blue; text-decoration:none}
+a:visited {color:green; text-decoration:none}
+a:hover {color:hotpink}
+a:active {color:blue}
+a:focus-visible {outline:2px solid blue; outline-offset:3px}
+table {width:100%; border-collapse:collapse; margin:.5em 0 1.5em}
+th,td {border:1px solid #000; padding:.35em .45em; text-align:left; vertical-align:top}
+th {font-weight:bold}
+td:first-child {width:27%}
+td:last-child {width:20%}
+td p {margin:0}
+tr:target {background:#ffffcc}
+@media(max-width:650px){body {font-size:18px}.table-scroll {overflow-x:auto} table {min-width:640px}}
+
+main{max-width:65rem;margin:auto;padding:1rem}td:first-child{width:33%}td:last-child{width:19%}th,td{vertical-align:top;padding:.55rem} @media(max-width:650px){main{padding:0}table{min-width:0;font-size:16px}td,th{padding:.3rem;overflow-wrap:anywhere}}
+</style></head><body><main><header><a href="/mathematics">Proof archive</a> <a href="/math-proof-priority.html">Novelty and priority</a></header>
+<h1>Social choice, networks and games</h1>
+<p>Jacob Budnitz · December 16, 2026<br><em>Compute sponsored by <a href="https://www.luminal.com/">Luminal</a></em></p>
+<p><a href="/social-choice-games.zip">Download all 15 revised papers and Lean sources</a> · <a href="https://github.com/budnitzjacob-design/math-proofs-record/releases/tag/social-choice-games-2026-12-16">Dated release</a></p>
+<p>Seven papers have a likely original contribution. For the other eight, novelty remains unresolved. None has a first-priority designation. The release establishes when this collection became public.</p>
+<p>The links below open the archive edition for each topic. Eight topics already had their own editions, some with stronger bounds. The download preserves the versions reviewed together here.</p>
+<table><thead><tr><th>Paper</th><th>Comparison</th><th>Novelty</th></tr></thead><tbody>
+<tr><td>1. <a href="/mathematics/ordinal-masks">Convergence and cycles in ordinal opinion dynamics</a></td><td>Must every strictly two-Lipschitz rank rule admit asynchronous cycles? No. A rule that always takes the smallest or second smallest neighboring opinion admits a decreasing potential. Some such rules also reproduce the published three-agent synchronous cycle. Priority for the asynchronous result remains unresolved.</td><td>Open</td></tr>
+<tr><td>2. <a href="/mathematics/coalitional-entropy">Entropy bounds for coalitional value tensors</a></td><td>Katar asks how much entropy can come from interactions across a cut. The paper bounds that contribution and gives an exact identity at order two. Comparison with earlier matrix inequalities remains open.</td><td>Open</td></tr>
+<tr><td>3. <a href="/mathematics/randomized-ejr-feedback">A randomized lower bound for learning EJR+ committees</a></td><td>Connor proved a deterministic lower bound. A random embedding transfers the same sequence lengths to randomized learners against one fixed hidden profile. Priority remains open.</td><td>Likely novel</td></tr>
+<tr><td>4. <a href="/mathematics/stable-seating-paths">Minimizing three-vertex paths in stable seating</a></td><td>Glitzner gave a seating algorithm and asked whether it uses the fewest three-vertex paths under strict preferences. Counting unreciprocated choices gives a matching lower bound. Priority remains open.</td><td>Likely novel</td></tr>
+<tr><td>5. <a href="/mathematics/cluster-patterns">Two forbidden patterns in bounded confidence dynamics</a></td><td>Kurz found three singleton clusters in a row. Here 258 agents produce four in a row, and 559 produce three flanked by two pairs on each side. Both patterns survive small independent changes to every starting opinion. No smaller-size record or first-publication claim is made.</td><td>Likely novel</td></tr>
+<tr><td>6. <a href="/mathematics/top-k-threshold">A linear threshold for exact metric distortion in top-k voting</a></td><td>Sun and Zhu proved exact distortion for two reported choices and asked about longer ballots. This rule reads one rank at a time. The known lower bound is exact once the candidate count reaches (2 + √2) times the ballot length. The smallest possible threshold for each length remains unsettled.</td><td>Likely novel</td></tr>
+<tr><td>7. <a href="/mathematics/tournament-color-growth">Exponential growth of the dichromatic number in iterated tournaments</a></td><td>Bonato and coauthors gave an exponential upper bound and a logarithmic lower bound. The new lower estimate matches the exponential growth rate for repeated zero steps. Priority remains open.</td><td>Likely novel</td></tr>
+<tr><td>8. <a href="/mathematics/matroid-envy">Sharp envy bounds for cyclic partition matroids</a></td><td>An earlier four-item example already showed that one deletion can fail. For a circle with m marked items and n agents, this paper gives the exact allowance. Divide m by n − 1 and round up. The answer stays the same even when each agent can imagine a different feasible assignment that preserves their bundle. Priority for this formula remains open.</td><td>Open</td></tr>
+<tr><td>9. <a href="/mathematics/state-cost">The semi-perfect threshold in the repeated prisoner’s dilemma</a></td><td>Earlier work settled part of the payoff range. This proof shows that no larger machine can survive a higher cost than the two-state alternator when players can replace their machines at every date on the path. Priority for the unrestricted result remains open.</td><td>Open</td></tr>
+<tr><td>10. <a href="/mathematics/contract-quasi-stable-lattice">A lattice of worker-quasi-stable contracts</a></td><td>The earlier theorem treats sets of partners. The extension allows parallel contracts and orders outcomes by the firms’ preferences over contract bundles. Priority is provisional.</td><td>Likely novel</td></tr>
+<tr><td>11. <a href="/mathematics/cp-majority-cycles">Sharp thresholds for ceteris paribus majority cycles</a></td><td>A ceteris paribus majority cycle first occurs at four individuals with ties and at five under strict coalition rankings. Priority remains unresolved because the exact scope of the closest earlier transitivity theorem could not be verified.</td><td>Open</td></tr>
+<tr><td>12. <a href="/mathematics/half-electorate-options">Full option sets in half-electorate voting</a></td><td>A December 6 proof already gives immunity using a default. The parity rule makes every candidate attainable after any fixed report from up to half the electorate. Priority for this stronger property remains provisional.</td><td>Likely novel</td></tr>
+<tr><td>13. <a href="/mathematics/penalized-welfare-share">A maximin share obstruction for penalized Nash welfare</a></td><td>A permitted run with 24 agents and 69 goods gives one agent 22,000 against a maximin share of at least 79,347. This tests a stronger guarantee than the cited paper proves. Priority remains open.</td><td>Open</td></tr>
+<tr><td>14. <a href="/mathematics/reflexive-subtraction">Reflexive subtraction sets need not be least</a></td><td>Maki proved inclusion minimality. Two finite subtraction sets with the same losing positions show why a reflexive set need not be contained in every equivalent set. Priority remains open.</td><td>Open</td></tr>
+<tr><td>15. <a href="/mathematics/partition-rank-compatibility">Eleven goods do not suffice to test compatibility</a></td><td>Two partition ranks are incompatible on twelve goods and compatible on every proper subset. This rules out any universal cutoff below twelve. Priority for the example and the bound remains open.</td><td>Open</td></tr>
+</tbody></table></main></body></html>

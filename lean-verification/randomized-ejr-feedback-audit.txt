@@ -1,0 +1,70 @@
+A randomized lower bound for learning EJR+ committees
+Lean 4.36.0. Lean checks the admissible sequence and a weighted averaging implication given per-step collision and rejection estimates. The argument connecting arbitrary learners to these estimates is in the text.
+Run sh verify.sh in the extracted source directory.
+
+e0d40eabc9dd061ed1ecfff313862862af9e71e590d01f66e6b63c7bf04c6635  manuscripts/randomized-ejr-feedback.pdf
+d4f8fe1d4b4e1d396c65109a1b42e17b1482f62b90beb22d353121595f30b90b  manuscripts/sources/randomized-ejr-feedback-verification.zip
+
+RandomizedEJRPlus.counting_lemma {k l : Nat} (_hl1 : 1 ≤ l) (hlk : l ≤ k) (d : Fin k → Nat)
+  (hsum : RandomizedEJRPlus.finSum d < l * (k - l + 1)) : (RandomizedEJRPlus.countTrue fun i => decide (d i < l)) ≥ l
+RandomizedEJRPlus.blockSeq_admissible (k : Nat) : RandomizedEJRPlus.Admissible k (RandomizedEJRPlus.blockSeq k)
+RandomizedEJRPlus.blockSeqAux_length_formula (k r : Nat) (hr : r * (r - 1) ≤ k) :
+  3 * (RandomizedEJRPlus.blockSeqAux k r).length = 3 * r * k - (r * r * r - r)
+RandomizedEJRPlus.blockSeq_quantitative_lower_bound (k r : Nat) (hr1 : 1 ≤ r) (hr2 : r * r ≤ k) :
+  3 * (RandomizedEJRPlus.blockSeq k).length ≥ 2 * r * k
+RandomizedEJRPlus.blockSeq_superlinear (C : Nat) (hC : 1 ≤ C) (k : Nat) :
+  k ≥ 2 * C * (2 * C) → (RandomizedEJRPlus.blockSeq k).length ≥ C * k
+RandomizedEJRPlus.finSum_revealedDeg {k m : Nat} (rev : List (Fin m × RandomizedEJRPlus.VoterSet k))
+  (W : RandomizedEJRPlus.CandSet m) :
+  (RandomizedEJRPlus.finSum fun i => RandomizedEJRPlus.revealedDeg rev W i) =
+    RandomizedEJRPlus.listSum (List.map (fun p => if W p.fst = true then RandomizedEJRPlus.countTrue p.snd else 0) rev)
+RandomizedEJRPlus.sublist_sum_le_tail {k : Nat} {xs : List Nat}
+  (hnd : ∀ (i j : Nat) (hi : i < xs.length) (hj : j < xs.length), i ≤ j → xs[i] ≤ xs[j]) (sel : List Bool)
+  (hlen : sel.length = xs.length) (hcnt : (List.filter (fun x => x == true) sel).length ≤ k) :
+  RandomizedEJRPlus.listSum (List.map (fun p => if p.snd = true then p.fst else 0) (xs.zip sel)) ≤
+    RandomizedEJRPlus.listSum (List.drop (xs.length - k) xs)
+RandomizedEJRPlus.idealized_step_is_ejr_plus_violation {k m : Nat} {lam : List Nat}
+  (hadm : RandomizedEJRPlus.Admissible k lam) (π : RandomizedEJRPlus.PlantIdx k lam → Fin m) (hπ : Function.Injective π)
+  (t : Nat) (ht : t < lam.length) (rev : List (Fin m × RandomizedEJRPlus.VoterSet k)) (hrev_len : rev.length = t)
+  (hrev_spec : ∀ (s : Nat) (hs : s < t), ∃ hsz, rev[s].fst = π ⟨(⟨s, ⋯⟩, rev[s].snd), hsz⟩)
+  (W : RandomizedEJRPlus.CandSet m) (hW_size : RandomizedEJRPlus.countTrue W ≤ k)
+  (hmiss : ∀ (u : RandomizedEJRPlus.PlantIdx k lam), W (π u) = true → ∃ hs, π u = rev[↑u.val.fst].fst) :
+  have d := fun i => RandomizedEJRPlus.revealedDeg rev W i;
+  let St := RandomizedEJRPlus.takeFirstAux (fun i => decide (d i < lam[t])) lam[t];
+  ∃ hSt,
+    RandomizedEJRPlus.IsEJRPlusViolation k m k (RandomizedEJRPlus.plantedProfile π) W lam[t] (π ⟨(⟨t, ht⟩, St), hSt⟩) St
+RandomizedEJRPlus.fallingFact_shift (a b : Nat) (hb : 1 ≤ b) (hab : b ≤ a) :
+  a * RandomizedEJRPlus.fallingFact (a - 1) (b - 1) = RandomizedEJRPlus.fallingFact a b
+RandomizedEJRPlus.union_bad_bound {T k M m N_tot : Nat} (hm : T < m) (badCount : Fin T → Nat)
+  (hstep : ∀ (t : Fin T), (m - ↑t) * badCount t ≤ k * (M - ↑t) * N_tot) :
+  (m - T) * RandomizedEJRPlus.finSum badCount ≤ T * k * M * N_tot
+RandomizedEJRPlus.det_avg_rejections {T k M m N_tot totalBad totalRej : Nat} (_hbad_le : totalBad ≤ N_tot)
+  (hbad_bound : (m - T) * totalBad ≤ T * k * M * N_tot) (hrej_good : T * (N_tot - totalBad) ≤ totalRej) :
+  (m - T) * totalRej ≥ T * (m - T - T * k * M) * N_tot
+RandomizedEJRPlus.yao_minimax_avg {s N D B : Nat} (hN : 0 < N) (w : Fin s → Nat) (tau : Fin s → Fin N → Nat)
+  (hdet : ∀ (j : Fin s), (D * RandomizedEJRPlus.finSum fun π => tau j π) ≥ B * N) :
+  ∃ π_star, (D * RandomizedEJRPlus.finSum fun j => w j * tau j π_star) ≥ B * RandomizedEJRPlus.finSum w
+RandomizedEJRPlus.randomized_ejr_plus_lifting {T k M ε s N : Nat} (hN : 0 < N) (hε : 1 ≤ ε) (hT : 1 ≤ T)
+  (w : Fin s → Nat) (tau : Fin s → Fin N → Nat) (badCount : Fin s → Fin T → Nat) (totalBad : Fin s → Nat) (m : Nat)
+  (hm_eq : m = T + T * (T * k * M) * ε + 1) (hbad_le : ∀ (j : Fin s), totalBad j ≤ N)
+  (hbad_union : ∀ (j : Fin s), totalBad j ≤ RandomizedEJRPlus.finSum (badCount j))
+  (hstep : ∀ (j : Fin s) (t : Fin T), (m - ↑t) * badCount j t ≤ k * (M - ↑t) * N)
+  (hrej : ∀ (j : Fin s), T * (N - totalBad j) ≤ RandomizedEJRPlus.finSum fun π => tau j π) :
+  ∃ π_star,
+    ((m - T) * RandomizedEJRPlus.finSum fun j => w j * tau j π_star) ≥
+        T * (m - T - T * k * M) * RandomizedEJRPlus.finSum w ∧
+      (ε * RandomizedEJRPlus.finSum fun j => w j * tau j π_star) ≥ (T * ε - 1) * RandomizedEJRPlus.finSum w
+
+'RandomizedEJRPlus.counting_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomizedEJRPlus.blockSeq_admissible' depends on axioms: [propext, Quot.sound]
+'RandomizedEJRPlus.blockSeqAux_length_formula' depends on axioms: [propext, Quot.sound]
+'RandomizedEJRPlus.blockSeq_quantitative_lower_bound' depends on axioms: [propext, Quot.sound]
+'RandomizedEJRPlus.blockSeq_superlinear' depends on axioms: [propext, Quot.sound]
+'RandomizedEJRPlus.finSum_revealedDeg' depends on axioms: [propext, Quot.sound]
+'RandomizedEJRPlus.sublist_sum_le_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomizedEJRPlus.idealized_step_is_ejr_plus_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomizedEJRPlus.fallingFact_shift' depends on axioms: [propext, Quot.sound]
+'RandomizedEJRPlus.union_bad_bound' depends on axioms: [propext, Quot.sound]
+'RandomizedEJRPlus.det_avg_rejections' depends on axioms: [propext, Quot.sound]
+'RandomizedEJRPlus.yao_minimax_avg' depends on axioms: [propext, Quot.sound]
+'RandomizedEJRPlus.randomized_ejr_plus_lifting' depends on axioms: [propext, Quot.sound]

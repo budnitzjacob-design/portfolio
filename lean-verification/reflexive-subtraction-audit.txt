@@ -1,0 +1,63 @@
+Reflexive subtraction sets need not be least
+Lean 4.36.0. Lean checks the family and its coordinate lift. Maki proves inclusion minimality. Our example rules out the stronger property of being contained in every equivalent set.
+Run sh verify.sh in the extracted source directory.
+
+841b04ea846097c10fa75902d72930f0529cb458233425eac559459e42a25fd3  manuscripts/reflexive-subtraction.pdf
+e0b552ffb8fe849d3b58aeb6d673686435a7fbfb87015e9501b0b117036307e5  manuscripts/sources/reflexive-subtraction-verification.zip
+
+ReflexiveMinSub.isP1_iff (S : Nat → Prop) (x : Nat) :
+  ReflexiveMinSub.isP1 S x ↔ ∀ (s : Nat), S s → 0 < s → s ≤ x → ¬ReflexiveMinSub.isP1 S (x - s)
+ReflexiveMinSub.isP1_zero (S : Nat → Prop) : ReflexiveMinSub.isP1 S 0
+ReflexiveMinSub.isP1_unique (S Q : Nat → Prop) (hQ : ∀ (x : Nat), Q x ↔ ∀ (s : Nat), S s → 0 < s → s ≤ x → ¬Q (x - s))
+  (x : Nat) : ReflexiveMinSub.isP1 S x ↔ Q x
+ReflexiveMinSub.isP1_Sk (k : Nat) (hk : k ≥ 2) (x : Nat) :
+  ReflexiveMinSub.isP1 (ReflexiveMinSub.Sk k) x ↔ ReflexiveMinSub.Qk k x
+ReflexiveMinSub.isP1_dual_Sk (k : Nat) (hk : k ≥ 2) (x : Nat) :
+  ReflexiveMinSub.isP1 (ReflexiveMinSub.dual1 (ReflexiveMinSub.Sk k)) x ↔ x = 0 ∨ ReflexiveMinSub.Sk k x
+ReflexiveMinSub.Sk_reflexive (k : Nat) (hk : k ≥ 2) : ReflexiveMinSub.isReflexive1 (ReflexiveMinSub.Sk k)
+ReflexiveMinSub.isP1_Tk_eq_Sk (k : Nat) (hk : k ≥ 2) (x : Nat) :
+  ReflexiveMinSub.isP1 (ReflexiveMinSub.Tk k) x ↔ ReflexiveMinSub.isP1 (ReflexiveMinSub.Sk k) x
+ReflexiveMinSub.not_Sk_subset_Tk (k : Nat) : ReflexiveMinSub.Sk k (2 * k + 1) ∧ ¬ReflexiveMinSub.Tk k (2 * k + 1)
+ReflexiveMinSub.vecSum_sub_lt {n : Nat} {v s : Fin n → Nat} (hpos : ¬ReflexiveMinSub.isZero s)
+  (hle : ReflexiveMinSub.vecLe s v) : ReflexiveMinSub.vecSum (ReflexiveMinSub.vecSub v s) < ReflexiveMinSub.vecSum v
+ReflexiveMinSub.isPn_iff {n : Nat} (S : (Fin n → Nat) → Prop) (v : Fin n → Nat) :
+  ReflexiveMinSub.isPn S v ↔
+    ∀ (s : Fin n → Nat),
+      S s → ¬ReflexiveMinSub.isZero s → ReflexiveMinSub.vecLe s v → ¬ReflexiveMinSub.isPn S (ReflexiveMinSub.vecSub v s)
+ReflexiveMinSub.isPn_unique {n : Nat} (S Q : (Fin n → Nat) → Prop)
+  (hQ :
+    ∀ (v : Fin n → Nat),
+      Q v ↔
+        ∀ (s : Fin n → Nat),
+          S s → ¬ReflexiveMinSub.isZero s → ReflexiveMinSub.vecLe s v → ¬Q (ReflexiveMinSub.vecSub v s))
+  (v : Fin n → Nat) : ReflexiveMinSub.isPn S v ↔ Q v
+ReflexiveMinSub.isPn_lift {n : Nat} (hn : n ≥ 1) (A : Nat → Prop) (v : Fin n → Nat) :
+  ReflexiveMinSub.isPn (ReflexiveMinSub.lift hn A) v ↔ ReflexiveMinSub.isP1 A (v ⟨0, hn⟩)
+ReflexiveMinSub.lift_reflexive {n : Nat} (hn : n ≥ 1) (A : Nat → Prop) (hRef : ReflexiveMinSub.isReflexive1 A) :
+  ReflexiveMinSub.isReflexiven (ReflexiveMinSub.lift hn A)
+ReflexiveMinSub.refutation_2920_all_dims (n : Nat) (hn : n ≥ 1) (k : Nat) (hk : k ≥ 2) :
+  have Sn := ReflexiveMinSub.lift hn (ReflexiveMinSub.Sk k);
+  have Tn := ReflexiveMinSub.lift hn (ReflexiveMinSub.Tk k);
+  ReflexiveMinSub.isReflexiven Sn ∧
+    (∀ (v : Fin n → Nat), ReflexiveMinSub.isPn Tn v ↔ ReflexiveMinSub.isPn Sn v) ∧
+      Sn (ReflexiveMinSub.e0 (2 * k + 1)) ∧ ¬Tn (ReflexiveMinSub.e0 (2 * k + 1))
+ReflexiveMinSub.refutation_2920_minimal_1d :
+  ReflexiveMinSub.isReflexive1 (ReflexiveMinSub.Sk 2) ∧
+    (∀ (x : Nat), ReflexiveMinSub.isP1 (ReflexiveMinSub.Tk 2) x ↔ ReflexiveMinSub.isP1 (ReflexiveMinSub.Sk 2) x) ∧
+      ReflexiveMinSub.Sk 2 5 ∧ ¬ReflexiveMinSub.Tk 2 5
+
+'ReflexiveMinSub.isP1_iff' depends on axioms: [propext, Quot.sound]
+'ReflexiveMinSub.isP1_zero' depends on axioms: [propext, Quot.sound]
+'ReflexiveMinSub.isP1_unique' depends on axioms: [propext, Quot.sound]
+'ReflexiveMinSub.isP1_Sk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflexiveMinSub.isP1_dual_Sk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflexiveMinSub.Sk_reflexive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflexiveMinSub.isP1_Tk_eq_Sk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflexiveMinSub.not_Sk_subset_Tk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflexiveMinSub.vecSum_sub_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflexiveMinSub.isPn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflexiveMinSub.isPn_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflexiveMinSub.isPn_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflexiveMinSub.lift_reflexive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflexiveMinSub.refutation_2920_all_dims' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflexiveMinSub.refutation_2920_minimal_1d' depends on axioms: [propext, Classical.choice, Quot.sound]

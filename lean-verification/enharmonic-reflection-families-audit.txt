@@ -1,0 +1,71 @@
+3dba26e30b0b1db49a228e9cabd6811b37038c317b299b2c819081dad4fb7e55  manuscripts/enharmonic-reflection-families.pdf
+70e8aac4dea8e92657a58e7b62142340583aa7d28606dd222d77e48ded693c04  manuscripts/sources/enharmonic-reflection-families-verification.zip
+
+Lean checks the families, prime-weight rigidity and the enumeration under the manuscript definitions.
+
+'RPMEEnharmonic.rp_first_entry_ge_two' depends on axioms: [propext, Quot.sound]
+'RPMEEnharmonic.no_nonvacuous_rp_le_two' depends on axioms: [propext, Quot.sound]
+'RPMEEnharmonic.n3_nonvacuous_rp_palindrome' depends on axioms: [propext, Quot.sound]
+'RPMEEnharmonic.palindrome_rp' depends on axioms: [propext, Quot.sound]
+'RPMEEnharmonic.palindrome_rp_me' depends on axioms: [propext, Quot.sound]
+'RPMEEnharmonic.universal_explicit_rp_me_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RPMEEnharmonic.infinitely_many_rp_me_for_all_ge_three' depends on axioms: [propext, Quot.sound]
+'RPMEEnharmonic.nonpalindromic_rp_me_all_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RPMEEnharmonic.prime_rp_e_last_ge_two_palindrome' depends on axioms: [propext, Quot.sound]
+'RPMEEnharmonic.ses_verified' does not depend on any axioms
+'RPMEEnharmonic.p19_me_not_rp' does not depend on any axioms
+'RPMEEnharmonic.example_438_neither' does not depend on any axioms
+'RPMEEnharmonic.d7_exact_counts' does not depend on any axioms
+RPMEEnharmonic.rp_first_entry_ge_two {e0 : Nat} {t : List Nat} (hpos : RPMEEnharmonic.PositiveTuple (e0 :: t))
+  (hlen : 1 ≤ t.length) (hN : 3 ≤ RPMEEnharmonic.weight (e0 :: t)) (hrp : RPMEEnharmonic.IsRP (e0 :: t)) : 2 ≤ e0
+RPMEEnharmonic.no_nonvacuous_rp_le_two {E : List Nat} (hpos : RPMEEnharmonic.PositiveTuple E) (hlen : E.length ≤ 2) :
+  ¬(RPMEEnharmonic.IsRP E ∧ RPMEEnharmonic.IsNonVacuous E)
+RPMEEnharmonic.n3_nonvacuous_rp_palindrome {e0 e1 e2 : Nat} (hpos : RPMEEnharmonic.PositiveTuple [e0, e1, e2])
+  (hrp : RPMEEnharmonic.IsRP [e0, e1, e2]) (hnv : RPMEEnharmonic.IsNonVacuous [e0, e1, e2]) :
+  e0 = e2 ∧ 2 ≤ e0 ∧ e0.gcd (2 * e0 + e1) = 1
+RPMEEnharmonic.palindrome_rp {e0 : Nat} {t : List Nat} (hpos : RPMEEnharmonic.PositiveTuple (e0 :: t)) (he0 : 2 ≤ e0)
+  (hpal : RPMEEnharmonic.IsPalindrome (e0 :: t)) : RPMEEnharmonic.IsRP (e0 :: t)
+RPMEEnharmonic.palindrome_rp_me {e0 : Nat} {t : List Nat} (hpos : RPMEEnharmonic.PositiveTuple (e0 :: t)) (he0 : 2 ≤ e0)
+  (hpal : RPMEEnharmonic.IsPalindrome (e0 :: t)) (hme : RPMEEnharmonic.IsME (e0 :: t)) : RPMEEnharmonic.IsRPME (e0 :: t)
+RPMEEnharmonic.universal_explicit_rp_me_family (n t : Nat) (hn : 3 ≤ n) (ht : 1 ≤ t) :
+  (RPMEEnharmonic.universalTuple n t).length = n ∧
+    RPMEEnharmonic.weight (RPMEEnharmonic.universalTuple n t) = n * (2 * t * (n - 2)) + 2 ∧
+      RPMEEnharmonic.IsRPME (RPMEEnharmonic.universalTuple n t) ∧
+        RPMEEnharmonic.IsNonVacuous (RPMEEnharmonic.universalTuple n t)
+RPMEEnharmonic.infinitely_many_rp_me_for_all_ge_three (n t1 t2 : Nat) (hn : 3 ≤ n) (h12 : t1 < t2) :
+  RPMEEnharmonic.weight (RPMEEnharmonic.universalTuple n t1) <
+    RPMEEnharmonic.weight (RPMEEnharmonic.universalTuple n t2)
+RPMEEnharmonic.nonpalindromic_rp_me_all_ge_four (n : Nat) (hn : 4 ≤ n) :
+  ∃ E, E.length = n ∧ ¬RPMEEnharmonic.IsPalindrome E ∧ RPMEEnharmonic.IsRPME E ∧ RPMEEnharmonic.IsNonVacuous E
+RPMEEnharmonic.prime_rp_e_last_ge_two_palindrome {E : List Nat} (hpos : RPMEEnharmonic.PositiveTuple E)
+  (hlen : 2 ≤ E.length) (hprime : RPMEEnharmonic.IsOddPrime (RPMEEnharmonic.weight E)) (hlast : 2 ≤ E[E.length - 1])
+  (hrp : RPMEEnharmonic.IsRP E) : RPMEEnharmonic.IsPalindrome E
+RPMEEnharmonic.ses_verified :
+  have E := [2, 2, 1, 2, 2, 2, 1];
+  RPMEEnharmonic.weight E = 12 ∧
+    RPMEEnharmonic.isMEBool E = true ∧
+      RPMEEnharmonic.isRPBool E = true ∧ RPMEEnharmonic.isNonVacuousBool E = true ∧ (E.reverse == E) = false
+RPMEEnharmonic.p19_me_not_rp :
+  have E := [3, 3, 2, 3, 3, 3, 2];
+  RPMEEnharmonic.weight E = 19 ∧
+    RPMEEnharmonic.isMEBool E = true ∧ RPMEEnharmonic.isRPBool E = false ∧ RPMEEnharmonic.isNonVacuousBool E = true
+RPMEEnharmonic.example_438_neither :
+  have E := [3, 1, 2, 4, 1];
+  RPMEEnharmonic.weight E = 11 ∧ RPMEEnharmonic.isMEBool E = false ∧ RPMEEnharmonic.isRPBool E = false
+RPMEEnharmonic.d7_exact_counts :
+  have all7 :=
+    List.filter (fun E => RPMEEnharmonic.isRPBool E && RPMEEnharmonic.isNonVacuousBool E)
+      (RPMEEnharmonic.binaryTuples 7);
+  all7.length = 20 ∧
+    (List.filter (fun E => E.reverse == E) all7).length = 7 ∧
+      (List.filter (fun E => !E.reverse == E) all7).length = 13 ∧
+        (List.filter (fun E => RPMEEnharmonic.weight E == 12) all7).length = 6
+[PASS] Theorem 1 (e_0 >= 2): verified on 278 RP tuples (n=2..5, e in 1..4)
+[PASS] Theorem 2 (n=2 non-vacuous RP impossible): verified on 900 pairs
+[PASS] Theorem 3 (n=3 non-vacuous RP => palindrome): verified on 128 triples
+[PASS] Theorem 4 (palindrome with e_0 >= 2 => RP): verified on 104 palindromes
+[PASS] Theorem 5 (Universal family E_{n,t}): verified on 280 systems (n=3..30, t=1..10)
+[PASS] Theorem 6 (Non-palindromic non-vacuous RP-ME for all n >= 4): verified on 97 sizes (n=4..100)
+[PASS] Theorem 7 (Prime N >= 3, e_{n-1} >= 2 => RP iff palindrome & e_0 >= 2): verified on 711 prime-weight tuples
+[PASS] Theorem 8 (Alons examples + D_7 classification): 20 non-vacuous RP-ME (7 pal, 13 non-pal, 6 at N=12)
+ALL VERIFICATION CHECKS PASSED 100%!

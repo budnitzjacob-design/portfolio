@@ -1,0 +1,105 @@
+cab9f03cbab660863b41e6b752b98bebd877a175166b2dd6e1f0944c426b57c2  manuscripts/even-dichotomy-defect.pdf
+0c3e8264568c1655f4ac4b157b83c55cd135b5fac94c770681693dee44be7b83  manuscripts/sources/even-dichotomy-defect-verification.zip
+
+Lean checks the defect and parity theorems and the subgroup obstruction. The supplied Python enumeration verifies the displayed full inventory values.
+
+'EvenKCsp.universal_complement_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenKCsp.universal_parity_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenKCsp.exact_mobius_lattice_defect_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenKCsp.exact_mobius_lattice_defect_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenKCsp.adm_eq_one_implies_csp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenKCsp.aff_odd_k_adm_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenKCsp.agustin_aquino_odd_k_csp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenKCsp.aff_even_k_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenKCsp.aff_adm_eq_one_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenKCsp.k1_exact_csp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenKCsp.k3_exact_csp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenKCsp.k5_exact_csp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenKCsp.k4_has_klein4_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenKCsp.k6_twelve_tone_has_klein4_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenKCsp.k6_twelve_tone_parity_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+EvenKCsp.universal_complement_pairing {m k : Nat} (G : EvenKCsp.FinGroupAction m (2 * k)) :
+  EvenKCsp.qRigNeg1 G =
+    (if (k % 2 == 0) = true then 1 else -1) * ↑(EvenKCsp.strongDichotomyOrbits G) + 2 * EvenKCsp.unpairedComplHalfSum G
+EvenKCsp.universal_parity_congruence {m k : Nat} (G : EvenKCsp.FinGroupAction m (2 * k)) :
+  (EvenKCsp.qRigNeg1 G - ↑(EvenKCsp.strongDichotomyOrbits G)) % 2 = 0
+EvenKCsp.exact_mobius_lattice_defect_theorem {m n : Nat} (hn : 0 < n) (G : EvenKCsp.FinGroupAction m n) :
+  EvenKCsp.rigidAlternatingSum G + ↑(EvenKCsp.strongDichotomyCount G) =
+    EvenKCsp.sumInt (EvenKCsp.evenOrbitSubgroups G) fun L =>
+      (1 - ↑(EvenKCsp.admCount G L)) * EvenKCsp.mobius G L * 2 ^ L.numOrbits
+EvenKCsp.exact_mobius_lattice_defect_orbits {m n : Nat} (hn : 0 < n) (G : EvenKCsp.FinGroupAction m n) :
+  (EvenKCsp.qRigNeg1 G + ↑(EvenKCsp.strongDichotomyOrbits G)) * ↑m =
+    EvenKCsp.sumInt (EvenKCsp.evenOrbitSubgroups G) fun L =>
+      (1 - ↑(EvenKCsp.admCount G L)) * EvenKCsp.mobius G L * 2 ^ L.numOrbits
+EvenKCsp.adm_eq_one_implies_csp {m n : Nat} (hn : 0 < n) (G : EvenKCsp.FinGroupAction m n)
+  (hadm : ∀ (L : EvenKCsp.Subgroup G), L.allOrbitsEven → EvenKCsp.admCount G L = 1) :
+  EvenKCsp.qRigNeg1 G = -↑(EvenKCsp.strongDichotomyOrbits G)
+EvenKCsp.aff_odd_k_adm_eq_one {k : Nat} (hk : 1 ≤ k) (hodd : k % 2 = 1)
+  (L : EvenKCsp.Subgroup (EvenKCsp.affAction k hk)) (heven : L.allOrbitsEven) :
+  EvenKCsp.admCount (EvenKCsp.affAction k hk) L = 1
+EvenKCsp.agustin_aquino_odd_k_csp {k : Nat} (hk : 1 ≤ k) (hodd : k % 2 = 1) :
+  EvenKCsp.qRigNeg1 (EvenKCsp.affAction k hk) = -↑(EvenKCsp.strongDichotomyOrbits (EvenKCsp.affAction k hk))
+EvenKCsp.aff_even_k_obstructions {k : Nat} (hk : 2 ≤ k) (heven : k % 2 = 0) :
+  (∃ L₀,
+      L₀.card = 4 ∧
+        L₀.allOrbitsEven ∧
+          EvenKCsp.admCount (EvenKCsp.affAction k ⋯) L₀ = 0 ∧ EvenKCsp.mobius (EvenKCsp.affAction k ⋯) L₀ = 2) ∧
+    ∃ L₃,
+      L₃.card = 4 ∧
+        L₃.allOrbitsEven ∧
+          EvenKCsp.admCount (EvenKCsp.affAction k ⋯) L₃ = 3 ∧ EvenKCsp.mobius (EvenKCsp.affAction k ⋯) L₃ = 2
+EvenKCsp.aff_adm_eq_one_iff_odd {k : Nat} (hk : 1 ≤ k) :
+  (∀ (L : EvenKCsp.Subgroup (EvenKCsp.affAction k hk)),
+      L.allOrbitsEven → EvenKCsp.admCount (EvenKCsp.affAction k hk) L = 1) ↔
+    k % 2 = 1
+EvenKCsp.k1_exact_csp :
+  EvenKCsp.qRigNeg1 (EvenKCsp.affAction 1 ⋯) = -↑(EvenKCsp.strongDichotomyOrbits (EvenKCsp.affAction 1 ⋯))
+EvenKCsp.k3_exact_csp :
+  EvenKCsp.qRigNeg1 (EvenKCsp.affAction 3 ⋯) = -↑(EvenKCsp.strongDichotomyOrbits (EvenKCsp.affAction 3 ⋯))
+EvenKCsp.k5_exact_csp :
+  EvenKCsp.qRigNeg1 (EvenKCsp.affAction 5 ⋯) = -↑(EvenKCsp.strongDichotomyOrbits (EvenKCsp.affAction 5 ⋯))
+EvenKCsp.k4_has_klein4_obstructions :
+  (∃ L₀,
+      L₀.card = 4 ∧
+        L₀.allOrbitsEven ∧
+          EvenKCsp.admCount (EvenKCsp.affAction 4 ⋯) L₀ = 0 ∧ EvenKCsp.mobius (EvenKCsp.affAction 4 ⋯) L₀ = 2) ∧
+    ∃ L₃,
+      L₃.card = 4 ∧
+        L₃.allOrbitsEven ∧
+          EvenKCsp.admCount (EvenKCsp.affAction 4 ⋯) L₃ = 3 ∧ EvenKCsp.mobius (EvenKCsp.affAction 4 ⋯) L₃ = 2
+EvenKCsp.k6_twelve_tone_has_klein4_obstructions :
+  (∃ L₀,
+      L₀.card = 4 ∧
+        L₀.allOrbitsEven ∧
+          EvenKCsp.admCount (EvenKCsp.affAction 6 ⋯) L₀ = 0 ∧ EvenKCsp.mobius (EvenKCsp.affAction 6 ⋯) L₀ = 2) ∧
+    ∃ L₃,
+      L₃.card = 4 ∧
+        L₃.allOrbitsEven ∧
+          EvenKCsp.admCount (EvenKCsp.affAction 6 ⋯) L₃ = 3 ∧ EvenKCsp.mobius (EvenKCsp.affAction 6 ⋯) L₃ = 2
+EvenKCsp.k6_twelve_tone_parity_congruence :
+  (EvenKCsp.qRigNeg1 (EvenKCsp.affAction 6 ⋯) - ↑(EvenKCsp.strongDichotomyOrbits (EvenKCsp.affAction 6 ⋯))) % 2 = 0
+=== 1. Exact Q_rig(-1), s(2k), and Complement-Pairing Verification (k = 1..7) ===
+k=1 (n= 2, |G|=  2): Q_rig(-1)=  -1, s(2k)=  1, Q+s=  0, rigid_orbits=   1
+k=2 (n= 4, |G|=  8): Q_rig(-1)=   0, s(2k)=  0, Q+s=  0, rigid_orbits=   0
+k=3 (n= 6, |G|= 12): Q_rig(-1)=  -1, s(2k)=  1, Q+s=  0, rigid_orbits=   1
+k=4 (n= 8, |G|= 32): Q_rig(-1)=   1, s(2k)=  1, Q+s=  2, rigid_orbits=   1
+k=5 (n=10, |G|= 40): Q_rig(-1)=  -3, s(2k)=  3, Q+s=  0, rigid_orbits=  15
+k=6 (n=12, |G|= 48): Q_rig(-1)=  -4, s(2k)=  6, Q+s=  2, rigid_orbits=  44
+k=7 (n=14, |G|= 84): Q_rig(-1)=  -9, s(2k)=  9, Q+s=  0, rigid_orbits= 161
+k=6 rigid orbit size distribution: {3: 2, 4: 5, 5: 10, 6: 10, 7: 10, 8: 5, 9: 2}
+
+=== 2. Exact Möbius-Lattice Defect Theorem Verification (k = 1..6) ===
+k=1: |L(G)|=  2, |E(G)|=  1, adm dist={1: 1}, Q_mob=-1, s_mob=1, defect=0, nonzero_defect_terms=0
+k=2: |L(G)|= 10, |E(G)|=  7, adm dist={0: 1, 1: 5, 3: 1}, Q_mob=0, s_mob=0, defect=0, nonzero_defect_terms=2
+   defect terms (|L|, adm, mu, #orbs, contrib): [(4, 3, 2, 1, -8), (4, 0, 2, 2, 8)]
+k=3: |L(G)|= 16, |E(G)|= 10, adm dist={1: 10}, Q_mob=-1, s_mob=1, defect=0, nonzero_defect_terms=0
+k=4: |L(G)|= 58, |E(G)|= 43, adm dist={0: 16, 1: 20, 3: 7}, Q_mob=1, s_mob=1, defect=2, nonzero_defect_terms=13
+   defect terms (|L|, adm, mu, #orbs, contrib): [(4, 0, 2, 4, 32), (4, 0, 2, 4, 32), (4, 0, 2, 4, 32), (4, 3, 2, 2, -16), (4, 0, 2, 4, 32), (4, 0, 2, 3, 16), (4, 0, 2, 4, 32), (4, 0, 2, 3, 16), (4, 0, 2, 3, 16), (4, 0, 2, 3, 16), (4, 3, 2, 2, -16), (8, 0, -8, 3, -64), (8, 0, -8, 3, -64)]
+k=5: |L(G)|= 40, |E(G)|= 26, adm dist={1: 26}, Q_mob=-3, s_mob=3, defect=0, nonzero_defect_terms=0
+k=6: |L(G)|=120, |E(G)|= 94, adm dist={0: 18, 1: 58, 3: 18}, Q_mob=-4, s_mob=6, defect=2, nonzero_defect_terms=36
+   defect terms (|L|, adm, mu, #orbs, contrib): [(4, 0, 2, 4, 32), (4, 0, 2, 5, 64), (4, 3, 2, 3, -32), (4, 0, 2, 4, 32), (4, 3, 2, 3, -32), (4, 3, 2, 3, -32), (4, 3, 2, 3, -32), (4, 3, 2, 3, -32), (4, 0, 2, 6, 128), (4, 3, 2, 3, -32), (4, 0, 2, 5, 64), (4, 3, 2, 3, -32), (4, 0, 2, 4, 32), (4, 3, 2, 3, -32), (4, 0, 2, 5, 64), (4, 0, 2, 5, 64), (4, 3, 2, 3, -32), (4, 0, 2, 5, 64), (4, 0, 2, 5, 64), (4, 3, 2, 3, -32), (8, 0, -8, 4, -128), (8, 3, -8, 2, 64), (8, 3, -8, 2, 64), (8, 3, -8, 2, 64), (8, 0, -8, 4, -128), (8, 0, -8, 4, -128), (12, 0, -6, 2, -24), (12, 3, -2, 1, 8), (12, 3, -6, 1, 24), (12, 0, -6, 2, -24), (12, 0, -6, 2, -24), (12, 0, -2, 2, -8), (12, 3, -6, 1, 24), (12, 3, -6, 1, 24), (24, 3, 24, 1, -96), (24, 0, 24, 2, 96)]
+
+=== 3. Infinite Even-k Klein-4 Obstructions L_0 (adm=0) and L_3 (adm=3) ===
+Verified L_0 (adm=0) and L_3 (adm=3) for all 25 even k in [2, 50].
+
+ALL CHECKS PASSED!

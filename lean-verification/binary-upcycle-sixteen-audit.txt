@@ -1,0 +1,27 @@
+e4ae5ded393b1d6561d543ec7abc23de4f9cf64eaff61223155f0a8d160291ec  manuscripts/binary-upcycle-sixteen.pdf
+5dbc74a6bce727dcb607e9197f237d711e80d255969aee1ce08e964e717aab17  manuscripts/sources/binary-upcycle-sixteen-verification.zip
+
+Lean verifies exact coverage and exactly two wildcards in every window of the explicit cycle. The least-order corollary uses a counting argument and earlier exclusions as explained in the manuscript.
+
+Modules in the verified build
+Word16.lean
+Expand16.lean
+Table16.lean
+Check16.lean
+FiniteInverse.lean
+Semantics16.lean
+Exact16.lean
+CertRight0.lean
+CertRight1.lean
+Certificates16.lean
+BinarySixteen.lean
+
+Verified 16,384 cyclic starts and all 65,536 binary targets.
+The seed graph has 112 vertices and voltage rank seven.
+'BinarySixteen.left_of_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySixteen.exactly_two_wildcards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySixteen.matches_filled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySixteen.filled_of_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySixteen.upcycle_of_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySixteen.order16_two_wildcards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySixteen.exactly_two_wildcards' depends on axioms: [propext, Classical.choice, Quot.sound]

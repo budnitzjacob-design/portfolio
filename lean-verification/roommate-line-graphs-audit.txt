@@ -1,0 +1,54 @@
+9c4a3a679375fa859a22a5755e8faa65f62be22e719878f2e11494918a7a6b38  manuscripts/roommate-line-graphs.pdf
+b33291f3a4b3a1abc00b36c3525e2c78653c896b50325e1d4afdb05d2ef99948  manuscripts/sources/roommate-line-graphs-verification.zip
+
+Lean checks the matching and independent-set maps and equivalences. The complexity argument is in the paper.
+
+'RoommateMWIS.disjointEdge_iff_not_shareVertex' does not depend on any axioms
+'RoommateMWIS.matching_iff_indepSet' depends on axioms: [propext]
+'RoommateMWIS.tripartite_3dm_iff_lineGraph_mis' depends on axioms: [propext]
+'RoommateMWIS.binVal_symm' depends on axioms: [propext]
+'RoommateMWIS.rentWeight_le_two' depends on axioms: [propext]
+'RoommateMWIS.matching_to_rent_is' depends on axioms: [propext, Quot.sound]
+'RoommateMWIS.rent_is_to_matching' depends on axioms: [propext, Quot.sound]
+'RoommateMWIS.threeDM_iff_roommate_mwis' depends on axioms: [propext, Quot.sound]
+'RoommateMWIS.lineGraph_is_K14_free' does not depend on any axioms
+'RoommateMWIS.lineGraph_not_K13_free' does not depend on any axioms
+'RoommateMWIS.padEdge_length' depends on axioms: [propext, Quot.sound]
+'RoommateMWIS.pad_preserves_lineGraph_adj' depends on axioms: [propext, Quot.sound]
+'RoommateMWIS.conjecture1_implies_3dm_decidable' depends on axioms: [propext, Quot.sound]
+RoommateMWIS.matching_iff_indepSet (S : List RoommateMWIS.TriEdge) :
+  RoommateMWIS.IsMatching S ↔ RoommateMWIS.IsIndepSet S
+'RoommateMWIS.matching_iff_indepSet' depends on axioms: [propext]
+RoommateMWIS.tripartite_3dm_iff_lineGraph_mis (T : List RoommateMWIS.TriEdge) (k : Nat) :
+  RoommateMWIS.Has3DM T k ↔ RoommateMWIS.HasLineGraphIS T k
+'RoommateMWIS.tripartite_3dm_iff_lineGraph_mis' depends on axioms: [propext]
+RoommateMWIS.binVal_symm (T : List RoommateMWIS.TriEdge) (i j : RoommateMWIS.Tenant) (r : Nat) :
+  RoommateMWIS.binVal T i j r = RoommateMWIS.binVal T j i r
+'RoommateMWIS.binVal_symm' depends on axioms: [propext]
+RoommateMWIS.rentWeight_le_two (T : List RoommateMWIS.TriEdge) (u : RoommateMWIS.RentVertex) :
+  RoommateMWIS.rentWeight T u = 0 ∨ RoommateMWIS.rentWeight T u = 2
+'RoommateMWIS.rentWeight_le_two' depends on axioms: [propext]
+RoommateMWIS.matching_to_rent_is (T M : List RoommateMWIS.TriEdge) (hsub : ∀ (e : RoommateMWIS.TriEdge), e ∈ M → e ∈ T)
+  (hm : RoommateMWIS.IsMatching M) :
+  RoommateMWIS.IsRentIndepSet (List.map RoommateMWIS.embedTriple M) ∧
+    RoommateMWIS.totalWeight T (List.map RoommateMWIS.embedTriple M) = 2 * M.length
+'RoommateMWIS.matching_to_rent_is' depends on axioms: [propext, Quot.sound]
+RoommateMWIS.rent_is_to_matching (T : List RoommateMWIS.TriEdge) (S : List RoommateMWIS.RentVertex)
+  (his : RoommateMWIS.IsRentIndepSet S) :
+  (∀ (e : RoommateMWIS.TriEdge), e ∈ RoommateMWIS.filterTriples T S → e ∈ T) ∧
+    RoommateMWIS.IsMatching (RoommateMWIS.filterTriples T S) ∧
+      RoommateMWIS.totalWeight T S = 2 * (RoommateMWIS.filterTriples T S).length
+'RoommateMWIS.rent_is_to_matching' depends on axioms: [propext, Quot.sound]
+RoommateMWIS.threeDM_iff_roommate_mwis (T : List RoommateMWIS.TriEdge) (k : Nat) :
+  RoommateMWIS.Has3DM T k ↔ RoommateMWIS.HasRoommateMWIS T (2 * k)
+'RoommateMWIS.threeDM_iff_roommate_mwis' depends on axioms: [propext, Quot.sound]
+RoommateMWIS.padEdge_length (k idx : Nat) (hk : k ≥ 3) (e : RoommateMWIS.TriEdge) :
+  (RoommateMWIS.padEdge k idx e).length = k
+'RoommateMWIS.padEdge_length' depends on axioms: [propext, Quot.sound]
+RoommateMWIS.pad_preserves_lineGraph_adj (k idx1 idx2 : Nat) (hneq : idx1 ≠ idx2) (e1 e2 : RoommateMWIS.TriEdge) :
+  (∃ v, v ∈ RoommateMWIS.padEdge k idx1 e1 ∧ v ∈ RoommateMWIS.padEdge k idx2 e2) ↔ RoommateMWIS.shareVertex e1 e2
+'RoommateMWIS.pad_preserves_lineGraph_adj' depends on axioms: [propext, Quot.sound]
+RoommateMWIS.conjecture1_implies_3dm_decidable :
+  (∃ f, ∀ (T : List RoommateMWIS.TriEdge) (W : Nat), f T W = true ↔ RoommateMWIS.HasRoommateMWIS T W) →
+    ∃ g, ∀ (T : List RoommateMWIS.TriEdge) (k : Nat), g T k = true ↔ RoommateMWIS.Has3DM T k
+'RoommateMWIS.conjecture1_implies_3dm_decidable' depends on axioms: [propext, Quot.sound]

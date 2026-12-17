@@ -1,0 +1,45 @@
+7e0a4fc855d9813425aacb43c134157d839929c2f6af73d6f1c1ad4f622a6f02  manuscripts/prime-tiling-periods.pdf
+a9f92fbe3a5675221eb2ed05876e88bfac025a135c8c830d96270f39130324a0  manuscripts/sources/prime-tiling-periods-verification.zip
+
+Lean checks the trace argument under field and root hypotheses. The paper supplies the finite-field reduction.
+
+'ModPTiling.no_compact_rtpc_odd' depends on axioms: [propext, Quot.sound]
+'ModPTiling.rtpc_coeff_at_m' depends on axioms: [propext, Quot.sound]
+'ModPTiling.frobenius_add' depends on axioms: [propext, Quot.sound]
+'ModPTiling.ak_frobenius' depends on axioms: [propext, Quot.sound]
+'ModPTiling.ak_divides_x_mul_xpow_sub1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModPTiling.mod3_period_divisible_by_3' depends on axioms: [propext, Quot.sound]
+'ModPTiling.QuadFinField.trace_minus_one_exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModPTiling.mod3_exact_period_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModPTiling.no_compact_rtpc_odd {p k N : Nat} (hp : p ≥ 3) (hp_odd : p % 2 = 1) (hk : k ≥ 1) (hN : N ≥ 1) :
+  ¬∃ B, ModPTiling.IsCompactRTpC p (p ^ k) N B
+'ModPTiling.no_compact_rtpc_odd' depends on axioms: [propext, Quot.sound]
+ModPTiling.rtpc_coeff_at_m {p m N : Nat} (hp : p ≥ 3) (hm_odd : m % 2 = 1) (hN : m < N) {B : Nat → Nat}
+  (hT : ModPTiling.IsRTpC p m N B) : B m % p = p - 1
+'ModPTiling.rtpc_coeff_at_m' depends on axioms: [propext, Quot.sound]
+ModPTiling.frobenius_add {p : Nat} (hp : ModPTiling.IsPrime p) (f g : ModPTiling.NPoly) :
+  ModPTiling.PolyEqMod p (ModPTiling.pPow (ModPTiling.pAdd f g) p)
+    (ModPTiling.pAdd (ModPTiling.pPow f p) (ModPTiling.pPow g p))
+'ModPTiling.frobenius_add' depends on axioms: [propext, Quot.sound]
+ModPTiling.ak_frobenius {p : Nat} (hp : ModPTiling.IsPrime p) (k : Nat) :
+  ModPTiling.PolyEqMod p (ModPTiling.pPow (ModPTiling.polyAk (p ^ k)) (p ^ k))
+    (ModPTiling.pAdd (ModPTiling.pAdd (ModPTiling.pConst 1) (ModPTiling.pMonom (p ^ k)))
+      (ModPTiling.pMonom (p ^ (2 * k))))
+'ModPTiling.ak_frobenius' depends on axioms: [propext, Quot.sound]
+ModPTiling.ak_divides_x_mul_xpow_sub1 {p : Nat} (hp : ModPTiling.IsPrime p) {k : Nat} (_hk : k ≥ 1) :
+  ModPTiling.PolyEqMod p
+    (ModPTiling.pMul (ModPTiling.polyAk (p ^ k))
+      (ModPTiling.pAdd (ModPTiling.pPow (ModPTiling.polyAk (p ^ k)) (p ^ k - 1)) (ModPTiling.pConst (p - 1))))
+    (ModPTiling.pMul (ModPTiling.pMonom 1) (ModPTiling.polyXpowSub1 p (p ^ (2 * k) - 1)))
+'ModPTiling.ak_divides_x_mul_xpow_sub1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModPTiling.mod3_period_divisible_by_3 {k N : Nat} (_hk : k ≥ 1) (hN : N ≥ 1) {B : ModPTiling.NPoly}
+  (hT : ModPTiling.IsRTpC 3 (3 ^ k) N B) : 3 ∣ N
+'ModPTiling.mod3_period_divisible_by_3' depends on axioms: [propext, Quot.sound]
+ModPTiling.QuadFinField.trace_minus_one_exact_order {K : Type} {q : Nat} (F : ModPTiling.QuadFinField K q) {d : Nat}
+  (hd : d ≥ 1) (hR : ∀ (a : K), a ∈ F.rootsR → F.pow a d = F.one) :
+  (∀ (γ : K), γ ∈ F.unitsK → F.pow γ d = F.one) ∧ q * q - 1 ∣ d
+'ModPTiling.QuadFinField.trace_minus_one_exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModPTiling.mod3_exact_period_lower_bound {K : Type} {k N : Nat} (hk : k ≥ 1) (hN : N ≥ 1)
+  (F : ModPTiling.QuadFinField K (3 ^ k)) {B : ModPTiling.NPoly} (hT : ModPTiling.IsRTpC 3 (3 ^ k) N B)
+  (hR : ∀ (a : K), a ∈ F.rootsR → F.pow a N = F.one) : 3 * (3 ^ (2 * k) - 1) ∣ N
+'ModPTiling.mod3_exact_period_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

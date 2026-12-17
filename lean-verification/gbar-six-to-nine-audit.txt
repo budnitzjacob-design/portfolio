@@ -1,0 +1,103 @@
+e3cc266de9488af9913477c08760265c328c97a9dacb593a95643e48513dc768  manuscripts/gbar-six-to-nine.pdf
+6f3511beebd78939ec9697fbbcc995a48b17a09cb3f515439b090f6843ffb79c  manuscripts/sources/gbar-six-to-nine-verification.zip
+
+Lean checks cycle bounds for integer convex costs, attaining runs and polynomial identities. The logarithmic reduction, root analysis and limits are proved in the paper.
+
+'BlancoRomeroConj22.conj22_p6_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlancoRomeroConj22.conj22_p7_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlancoRomeroConj22.conj22_p8_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlancoRomeroConj22.conj22_p9_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlancoRomeroConj22.attain_p6_R5' depends on axioms: [propext, Quot.sound]
+'BlancoRomeroConj22.attain_p6_R4' depends on axioms: [propext, Quot.sound]
+'BlancoRomeroConj22.attain_p7_R5' depends on axioms: [propext, Quot.sound]
+'BlancoRomeroConj22.attain_p8_R6' depends on axioms: [propext, Quot.sound]
+'BlancoRomeroConj22.attain_p9_R7' depends on axioms: [propext, Quot.sound]
+'BlancoRomeroConj22.attain_p9_R6' depends on axioms: [propext, Quot.sound]
+'BlancoRomeroConj22.conj22_p7_poly_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlancoRomeroConj22.conj22_p8_poly_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlancoRomeroConj22.conj22_p9_poly_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlancoRomeroConj22.debski_maxcut_p6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlancoRomeroConj22.debski_maxcut_p7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlancoRomeroConj22.debski_maxcut_p8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlancoRomeroConj22.debski_maxcut_p9' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlancoRomeroConj22.conj22_p6_lower (C : BlancoRomeroConj22.DecConvexCost 6) (Γ : BlancoRomeroConj22.DirectedCycle 6) :
+  20 * BlancoRomeroConj22.walkSum 6 C.c Γ.start Γ.bits ≥
+    ↑Γ.bits.length * min (4 * (C.c 2 + C.c 3 + C.c 4 + 2 * C.c 5)) (5 * (C.c 3 + 3 * C.c 4))
+'BlancoRomeroConj22.conj22_p6_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlancoRomeroConj22.conj22_p7_lower (C : BlancoRomeroConj22.DecConvexCost 7) (hsign : C.c 3 + 3 * C.c 5 ≤ 4 * C.c 4)
+  (Γ : BlancoRomeroConj22.DirectedCycle 7) :
+  5 * BlancoRomeroConj22.walkSum 7 C.c Γ.start Γ.bits ≥ ↑Γ.bits.length * (C.c 3 + C.c 4 + 3 * C.c 5)
+'BlancoRomeroConj22.conj22_p7_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlancoRomeroConj22.conj22_p8_lower (C : BlancoRomeroConj22.DecConvexCost 8) (Γ : BlancoRomeroConj22.DirectedCycle 8) :
+  30 * BlancoRomeroConj22.walkSum 8 C.c Γ.start Γ.bits ≥
+    ↑Γ.bits.length * min (6 * (C.c 4 + 4 * C.c 5)) (5 * (C.c 3 + C.c 4 + C.c 5 + 3 * C.c 6))
+'BlancoRomeroConj22.conj22_p8_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlancoRomeroConj22.conj22_p9_lower (C : BlancoRomeroConj22.DecConvexCost 9) (hsign : C.c 4 + 4 * C.c 6 ≤ 5 * C.c 5)
+  (Γ : BlancoRomeroConj22.DirectedCycle 9) :
+  42 * BlancoRomeroConj22.walkSum 9 C.c Γ.start Γ.bits ≥
+    ↑Γ.bits.length * min (6 * (C.c 3 + C.c 4 + C.c 5 + C.c 6 + 3 * C.c 7)) (7 * (C.c 4 + C.c 5 + 4 * C.c 6))
+'BlancoRomeroConj22.conj22_p9_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlancoRomeroConj22.attain_p6_R5 (c : Nat → Int) :
+  have u := BlancoRomeroConj22.equalRunStart 6 5;
+  have bits := BlancoRomeroConj22.equalRunBits 5;
+  u < 2 ^ 6 ∧
+    bits.length = 10 ∧
+      BlancoRomeroConj22.walkEnd 6 u bits = u ∧ BlancoRomeroConj22.walkSum 6 c u bits = 2 * (c 2 + c 3 + c 4 + 2 * c 5)
+'BlancoRomeroConj22.attain_p6_R5' depends on axioms: [propext, Quot.sound]
+BlancoRomeroConj22.attain_p6_R4 (c : Nat → Int) :
+  have u := BlancoRomeroConj22.equalRunStart 6 4;
+  have bits := BlancoRomeroConj22.equalRunBits 4;
+  u < 2 ^ 6 ∧
+    bits.length = 8 ∧
+      BlancoRomeroConj22.walkEnd 6 u bits = u ∧ BlancoRomeroConj22.walkSum 6 c u bits = 2 * (c 3 + 3 * c 4)
+'BlancoRomeroConj22.attain_p6_R4' depends on axioms: [propext, Quot.sound]
+BlancoRomeroConj22.attain_p7_R5 (c : Nat → Int) :
+  have u := BlancoRomeroConj22.equalRunStart 7 5;
+  have bits := BlancoRomeroConj22.equalRunBits 5;
+  u < 2 ^ 7 ∧
+    bits.length = 10 ∧
+      BlancoRomeroConj22.walkEnd 7 u bits = u ∧ BlancoRomeroConj22.walkSum 7 c u bits = 2 * (c 3 + c 4 + 3 * c 5)
+'BlancoRomeroConj22.attain_p7_R5' depends on axioms: [propext, Quot.sound]
+BlancoRomeroConj22.attain_p8_R6 (c : Nat → Int) :
+  have u := BlancoRomeroConj22.equalRunStart 8 6;
+  have bits := BlancoRomeroConj22.equalRunBits 6;
+  u < 2 ^ 8 ∧
+    bits.length = 12 ∧
+      BlancoRomeroConj22.walkEnd 8 u bits = u ∧ BlancoRomeroConj22.walkSum 8 c u bits = 2 * (c 3 + c 4 + c 5 + 3 * c 6)
+'BlancoRomeroConj22.attain_p8_R6' depends on axioms: [propext, Quot.sound]
+BlancoRomeroConj22.attain_p9_R7 (c : Nat → Int) :
+  have u := BlancoRomeroConj22.equalRunStart 9 7;
+  have bits := BlancoRomeroConj22.equalRunBits 7;
+  u < 2 ^ 9 ∧
+    bits.length = 14 ∧
+      BlancoRomeroConj22.walkEnd 9 u bits = u ∧
+        BlancoRomeroConj22.walkSum 9 c u bits = 2 * (c 3 + c 4 + c 5 + c 6 + 3 * c 7)
+'BlancoRomeroConj22.attain_p9_R7' depends on axioms: [propext, Quot.sound]
+BlancoRomeroConj22.attain_p9_R6 (c : Nat → Int) :
+  have u := BlancoRomeroConj22.equalRunStart 9 6;
+  have bits := BlancoRomeroConj22.equalRunBits 6;
+  u < 2 ^ 9 ∧
+    bits.length = 12 ∧
+      BlancoRomeroConj22.walkEnd 9 u bits = u ∧ BlancoRomeroConj22.walkSum 9 c u bits = 2 * (c 4 + c 5 + 4 * c 6)
+'BlancoRomeroConj22.attain_p9_R6' depends on axioms: [propext, Quot.sound]
+BlancoRomeroConj22.conj22_p7_poly_sign (a t : Int) (ha : 0 < a) (ht : 0 < t) :
+  (7 * t + 6 * a) * (7 * t + 10 * a) ^ 3 > (7 * t + 8 * a) ^ 4
+'BlancoRomeroConj22.conj22_p7_poly_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlancoRomeroConj22.conj22_p8_poly_sign (a t : Int) (ha : 0 < a) (ht : 0 < t) :
+  (4 * t + 3 * a) ^ 5 * (4 * t + 6 * a) ^ 15 > (4 * t + 4 * a) * (4 * t + 5 * a) ^ 19
+'BlancoRomeroConj22.conj22_p8_poly_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlancoRomeroConj22.conj22_p9_poly_sign (a t : Int) (ha : 0 < a) (ht : 0 < t) :
+  (9 * t + 8 * a) * (9 * t + 12 * a) ^ 4 > (9 * t + 10 * a) ^ 5
+'BlancoRomeroConj22.conj22_p9_poly_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlancoRomeroConj22.debski_maxcut_p6 (Γ : BlancoRomeroConj22.DirectedCycle 6) :
+  5 * BlancoRomeroConj22.sumM 6 Γ ≤ 19 * ↑Γ.bits.length
+'BlancoRomeroConj22.debski_maxcut_p6' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlancoRomeroConj22.debski_maxcut_p7 (Γ : BlancoRomeroConj22.DirectedCycle 7) :
+  5 * BlancoRomeroConj22.sumM 7 Γ ≤ 22 * ↑Γ.bits.length
+'BlancoRomeroConj22.debski_maxcut_p7' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlancoRomeroConj22.debski_maxcut_p8 (Γ : BlancoRomeroConj22.DirectedCycle 8) :
+  BlancoRomeroConj22.sumM 8 Γ ≤ 5 * ↑Γ.bits.length
+'BlancoRomeroConj22.debski_maxcut_p8' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlancoRomeroConj22.debski_maxcut_p9 (Γ : BlancoRomeroConj22.DirectedCycle 9) :
+  7 * BlancoRomeroConj22.sumM 9 Γ ≤ 39 * ↑Γ.bits.length
+'BlancoRomeroConj22.debski_maxcut_p9' depends on axioms: [propext, Classical.choice, Quot.sound]

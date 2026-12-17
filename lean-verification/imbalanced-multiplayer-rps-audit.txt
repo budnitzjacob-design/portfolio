@@ -1,0 +1,71 @@
+1d3c910e1f19e6149826055d3851ca7f1a55d542ce56b031ff602455840771eb  manuscripts/imbalanced-multiplayer-rps.pdf
+327ad6e8352b22d543d11dadd07dfd2eaf187815fd73e5ec9b1e02b9a035816c  manuscripts/sources/imbalanced-multiplayer-rps-verification.zip
+
+Lean checks dominance inequalities, exclusions and the reduced system. The paper connects the payoff formulas to the equilibrium conditions.
+
+'MultiplayerRPS.expInvP_strict_mono_t' depends on axioms: [propext]
+'MultiplayerRPS.B_gt_A0' depends on axioms: [propext]
+'MultiplayerRPS.core_dominance_ineq' depends on axioms: [propext]
+'MultiplayerRPS.theorem_3_1_asymmetric_all_m' depends on axioms: [propext]
+'MultiplayerRPS.no_zero_r_players_equilibrium' depends on axioms: [propext]
+'MultiplayerRPS.no_pure_r_player_equilibrium' depends on axioms: [propext]
+'MultiplayerRPS.binomSum_B_gt_A' depends on axioms: [propext, Quot.sound]
+'MultiplayerRPS.conjecture_3_3_literal_no_solution' depends on axioms: [propext, Quot.sound]
+MultiplayerRPS.expInvP_strict_mono_t {R : Type} [F : MultiplayerRPS.OrdField R] (m : R)
+  (hm : MultiplayerRPS.OrdField.lt MultiplayerRPS.OrdField.zero m) (rs : List R) (t : Nat) :
+  MultiplayerRPS.AllOpenUnit rs →
+    MultiplayerRPS.OrdField.lt (MultiplayerRPS.expInvP m (t + 1) rs) (MultiplayerRPS.expInvP m t rs)
+'MultiplayerRPS.expInvP_strict_mono_t' depends on axioms: [propext]
+MultiplayerRPS.B_gt_A0 {R : Type} [F : MultiplayerRPS.OrdField R] (m : R)
+  (hm : MultiplayerRPS.OrdField.lt MultiplayerRPS.OrdField.zero m) (t : Nat) (r0 : R) (rs : List R)
+  (hr0 : MultiplayerRPS.OrdField.lt MultiplayerRPS.OrdField.zero r0) (hrs : MultiplayerRPS.AllOpenUnit rs) :
+  MultiplayerRPS.OrdField.lt (MultiplayerRPS.expInvP m (t + 1) rs) (MultiplayerRPS.expInvP m t (r0 :: rs))
+'MultiplayerRPS.B_gt_A0' depends on axioms: [propext]
+MultiplayerRPS.core_dominance_ineq {R : Type} [F : MultiplayerRPS.OrdField R] {s r A B : R}
+  (hs0 : MultiplayerRPS.OrdField.lt MultiplayerRPS.OrdField.zero s)
+  (hs1 : MultiplayerRPS.OrdField.lt s MultiplayerRPS.OrdField.one)
+  (hr0 : MultiplayerRPS.OrdField.lt MultiplayerRPS.OrdField.zero r)
+  (hr1 : MultiplayerRPS.OrdField.lt r MultiplayerRPS.OrdField.one)
+  (hA : MultiplayerRPS.OrdField.lt MultiplayerRPS.OrdField.zero A) (hAB : MultiplayerRPS.OrdField.lt A B) :
+  MultiplayerRPS.OrdField.lt
+    (MultiplayerRPS.OrdField.mul
+      (MultiplayerRPS.OrdField.add MultiplayerRPS.OrdField.one (MultiplayerRPS.OrdField.neg s)) A)
+    (MultiplayerRPS.OrdField.mul
+      (MultiplayerRPS.OrdField.add MultiplayerRPS.OrdField.one
+        (MultiplayerRPS.OrdField.neg
+          (MultiplayerRPS.OrdField.mul s (MultiplayerRPS.OrdField.inv (MultiplayerRPS.ofNat 2)))))
+      (MultiplayerRPS.OrdField.mul B
+        (MultiplayerRPS.OrdField.inv
+          (MultiplayerRPS.OrdField.add MultiplayerRPS.OrdField.one (MultiplayerRPS.OrdField.neg r)))))
+'MultiplayerRPS.core_dominance_ineq' depends on axioms: [propext]
+MultiplayerRPS.theorem_3_1_asymmetric_all_m {R : Type} [F : MultiplayerRPS.OrdField R] (m : R)
+  (hm : MultiplayerRPS.OrdField.lt MultiplayerRPS.OrdField.zero m) (t : Nat) (r0 s : R) (rs : List R)
+  (hr0 : MultiplayerRPS.OrdField.lt MultiplayerRPS.OrdField.zero r0)
+  (hr1 : MultiplayerRPS.OrdField.lt r0 MultiplayerRPS.OrdField.one)
+  (hs0 : MultiplayerRPS.OrdField.lt MultiplayerRPS.OrdField.zero s)
+  (hs1 : MultiplayerRPS.OrdField.lt s MultiplayerRPS.OrdField.one) (hrs : MultiplayerRPS.AllOpenUnit rs)
+  (h_indiff : MultiplayerRPS.Es_S m (r0 :: rs) = MultiplayerRPS.Es_P m t (r0 :: rs)) :
+  MultiplayerRPS.OrdField.lt (MultiplayerRPS.E0_P m t s rs) (MultiplayerRPS.E0_S m s rs)
+'MultiplayerRPS.theorem_3_1_asymmetric_all_m' depends on axioms: [propext]
+MultiplayerRPS.no_zero_r_players_equilibrium {R : Type} [F : MultiplayerRPS.OrdField R] (t : Nat) (ht : 0 < t) :
+  have m := MultiplayerRPS.ofNat (t + 1);
+  MultiplayerRPS.OrdField.lt (MultiplayerRPS.Es_P m t []) (MultiplayerRPS.Es_S m [])
+'MultiplayerRPS.no_zero_r_players_equilibrium' depends on axioms: [propext]
+MultiplayerRPS.no_pure_r_player_equilibrium {R : Type} [F : MultiplayerRPS.OrdField R] (m : R)
+  (hm : MultiplayerRPS.OrdField.lt MultiplayerRPS.OrdField.zero m) (t : Nat) (rs : List R)
+  (hrs : MultiplayerRPS.AllOpenUnit rs) :
+  MultiplayerRPS.OrdField.lt (MultiplayerRPS.Es_S m (MultiplayerRPS.OrdField.one :: rs))
+    (MultiplayerRPS.Es_P m t (MultiplayerRPS.OrdField.one :: rs))
+'MultiplayerRPS.no_pure_r_player_equilibrium' depends on axioms: [propext]
+MultiplayerRPS.binomSum_B_gt_A {R : Type} [F : MultiplayerRPS.OrdField R] (k t : Nat) (hk : 1 ≤ k) (r : R)
+  (hr : MultiplayerRPS.OrdField.lt MultiplayerRPS.OrdField.zero r) :
+  MultiplayerRPS.OrdField.lt (MultiplayerRPS.binomSum (k - 1) (k + t) r (k - 1)) (MultiplayerRPS.binomSum k (k + t) r k)
+'MultiplayerRPS.binomSum_B_gt_A' depends on axioms: [propext, Quot.sound]
+MultiplayerRPS.conjecture_3_3_literal_no_solution {R : Type} [F : MultiplayerRPS.OrdField R] (k t : Nat) (hk : 1 ≤ k)
+  (r s : R) (hr0 : MultiplayerRPS.OrdField.lt MultiplayerRPS.OrdField.zero r)
+  (hr1 : MultiplayerRPS.OrdField.lt r MultiplayerRPS.OrdField.one)
+  (hs0 : MultiplayerRPS.OrdField.lt MultiplayerRPS.OrdField.zero s)
+  (hs1 : MultiplayerRPS.OrdField.lt s MultiplayerRPS.OrdField.one)
+  (h_eq : MultiplayerRPS.Es_lit_S k t r = MultiplayerRPS.Es_lit_P k t r) :
+  MultiplayerRPS.OrdField.lt (MultiplayerRPS.Ei_lit_P k t r s) (MultiplayerRPS.Ei_lit_S k t r s)
+'MultiplayerRPS.conjecture_3_3_literal_no_solution' depends on axioms: [propext, Quot.sound]

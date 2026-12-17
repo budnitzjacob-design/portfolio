@@ -1,0 +1,77 @@
+d105a3f8c556b457782e7acf2b9d027e9ddb966fa37d448e29b7ae95a41ecf84  manuscripts/static-pricing-conditions.pdf
+3914d6bf575c25aa577d6898824ebc39f1215cfaa2eb207b90e79b5bb8d5af19  manuscripts/sources/static-pricing-conditions-verification.zip
+
+Lean assumes the case split and revenue inequalities. The numerical tests do not establish those hypotheses in general.
+
+'StaticInfoPricing.v1_le_m_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticInfoPricing.v1_le_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticInfoPricing.v1_antitone_ge_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticInfoPricing.v1_max_h2_le_v1_h2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticInfoPricing.phi_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticInfoPricing.case0_half_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticInfoPricing.case1_half_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticInfoPricing.case2_h2_ge_m_half_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticInfoPricing.case3a_theta_ge_half_two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticInfoPricing.case3b_theta_le_half_two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticInfoPricing.main_two_fifths_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticInfoPricing.strict_improvement_over_one_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+StaticInfoPricing.v1_le_m_bound (X1 : StaticInfoPricing.BinaryAlt1) (y : StaticInfoPricing.Q) (hym : y.le X1.m) :
+  (StaticInfoPricing.v1 X1.s X1.h1 X1.m X1.a y).le (X1.a.mul (y.sub X1.s).posPart)
+'StaticInfoPricing.v1_le_m_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+StaticInfoPricing.v1_le_peak (X1 : StaticInfoPricing.BinaryAlt1) (y : StaticInfoPricing.Q) :
+  (StaticInfoPricing.v1 X1.s X1.h1 X1.m X1.a y).le (X1.a.mul (X1.m.sub X1.s))
+'StaticInfoPricing.v1_le_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+StaticInfoPricing.v1_antitone_ge_m (X1 : StaticInfoPricing.BinaryAlt1) {y1 y2 : StaticInfoPricing.Q} (hm1 : X1.m.le y1)
+  (h12 : y1.le y2) : (StaticInfoPricing.v1 X1.s X1.h1 X1.m X1.a y2).le (StaticInfoPricing.v1 X1.s X1.h1 X1.m X1.a y1)
+'StaticInfoPricing.v1_antitone_ge_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+StaticInfoPricing.v1_max_h2_le_v1_h2 (X1 : StaticInfoPricing.BinaryAlt1) {h2 z : StaticInfoPricing.Q}
+  (hm : X1.m.le h2) :
+  (StaticInfoPricing.v1 X1.s X1.h1 X1.m X1.a (h2.maxQ z)).le (StaticInfoPricing.v1 X1.s X1.h1 X1.m X1.a h2)
+'StaticInfoPricing.v1_max_h2_le_v1_h2' depends on axioms: [propext, Classical.choice, Quot.sound]
+StaticInfoPricing.phi_monotone (X1 : StaticInfoPricing.BinaryAlt1) (h2 : StaticInfoPricing.Q)
+  {y1 y2 : StaticInfoPricing.Q} (h12 : y1.le y2) :
+  (StaticInfoPricing.phi X1.s X1.h1 X1.m X1.a h2 y1).le (StaticInfoPricing.phi X1.s X1.h1 X1.m X1.a h2 y2)
+'StaticInfoPricing.phi_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+StaticInfoPricing.case0_half_approx {A B Delta : StaticInfoPricing.Q} (hDelta : Delta.eqv (A.add B)) :
+  (StaticInfoPricing.Q.half.mul Delta).le (A.maxQ B)
+'StaticInfoPricing.case0_half_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+StaticInfoPricing.case1_half_approx {A B C Delta : StaticInfoPricing.Q} (hDelta : Delta.eqv (A.add B)) (hAC : A.le C) :
+  (StaticInfoPricing.Q.half.mul Delta).le (B.maxQ C)
+'StaticInfoPricing.case1_half_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+StaticInfoPricing.case2_h2_ge_m_half_approx {A B C R_star qD th2 Delta : StaticInfoPricing.Q}
+  (hDelta : Delta.eqv (A.add B)) (hθ0 : StaticInfoPricing.Q.zero.le th2) (hθ1 : th2.le StaticInfoPricing.Q.one)
+  (hbranch :
+    A.le (C.add qD) ∧ (B.add qD).le R_star ∨ A.le (((StaticInfoPricing.Q.one.sub th2).mul C).add (th2.mul R_star))) :
+  (StaticInfoPricing.Q.half.mul Delta).le ((B.maxQ C).maxQ R_star)
+'StaticInfoPricing.case2_h2_ge_m_half_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+StaticInfoPricing.case3a_theta_ge_half_two_fifths {A B C R_mod th2 Delta : StaticInfoPricing.Q}
+  (hDelta : Delta.eqv (A.add B)) (hC0 : StaticInfoPricing.Q.zero.le C) (hθ_half : StaticInfoPricing.Q.half.le th2)
+  (hA : A.le (((StaticInfoPricing.Q.one.sub th2).mul C).add R_mod)) :
+  (StaticInfoPricing.Q.twoFifths.mul Delta).le ((B.maxQ C).maxQ R_mod)
+'StaticInfoPricing.case3a_theta_ge_half_two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+StaticInfoPricing.case3b_theta_le_half_two_fifths {A B C D q_le_m th2 v1h2 R_star Delta : StaticInfoPricing.Q}
+  (hDelta : Delta.eqv (A.add B)) (hB0 : StaticInfoPricing.Q.zero.le B) (hv0 : StaticInfoPricing.Q.zero.le v1h2)
+  (hθ_half : th2.le StaticInfoPricing.Q.half) (hD_eq : D.eqv (th2.mul v1h2)) (hA_CD : A.le (C.add D))
+  (hA_q : A.le (C.add (q_le_m.mul D)))
+  (hbranch :
+    (B.add (q_le_m.mul D)).le R_star ∨ v1h2.le R_star ∨ (D.add ((StaticInfoPricing.Q.one.sub th2).mul B)).le R_star) :
+  (StaticInfoPricing.Q.twoFifths.mul Delta).le ((B.maxQ C).maxQ R_star)
+'StaticInfoPricing.case3b_theta_le_half_two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+StaticInfoPricing.main_two_fifths_theorem {A B C D q_le_m th2 v1h2 R_star R_mod Delta : StaticInfoPricing.Q}
+  (hDelta : Delta.eqv (A.add B)) (hA0 : StaticInfoPricing.Q.zero.le A) (hB0 : StaticInfoPricing.Q.zero.le B)
+  (hC0 : StaticInfoPricing.Q.zero.le C) (hv0 : StaticInfoPricing.Q.zero.le v1h2) (hθ0 : StaticInfoPricing.Q.zero.le th2)
+  (hθ1 : th2.le StaticInfoPricing.Q.one) (hD_eq : D.eqv (th2.mul v1h2)) (hA_CD : A.le (C.add D))
+  (hA_q : A.le (C.add (q_le_m.mul D)))
+  (hcases :
+    (True ∧ A.le A) ∧
+      (A.le C ∨
+        A.le (C.add (q_le_m.mul D)) ∧ (B.add (q_le_m.mul D)).le R_star ∨
+          A.le (((StaticInfoPricing.Q.one.sub th2).mul C).add (th2.mul R_star)) ∨
+            StaticInfoPricing.Q.half.le th2 ∧ A.le (((StaticInfoPricing.Q.one.sub th2).mul C).add R_mod) ∨
+              th2.le StaticInfoPricing.Q.half ∧
+                ((B.add (q_le_m.mul D)).le R_star ∨
+                  v1h2.le R_star ∨ (D.add ((StaticInfoPricing.Q.one.sub th2).mul B)).le R_star))) :
+  (StaticInfoPricing.Q.twoFifths.mul Delta).le (((B.maxQ C).maxQ R_star).maxQ R_mod)
+'StaticInfoPricing.main_two_fifths_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+StaticInfoPricing.strict_improvement_over_one_third : StaticInfoPricing.Q.oneThird.lt StaticInfoPricing.Q.twoFifths
+'StaticInfoPricing.strict_improvement_over_one_third' depends on axioms: [propext, Classical.choice, Quot.sound]

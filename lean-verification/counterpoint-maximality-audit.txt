@@ -1,0 +1,60 @@
+8c6fcb82f5065ef45922366498be98afa8f359db6997ad5932352fadefac6c19  manuscripts/counterpoint-maximality.pdf
+7306a9f6a0c43d8f8a0e4b015d2fed60c61010b5c5b36336f1061b096c942c8b  manuscripts/sources/counterpoint-maximality-verification.zip
+
+Lean checks group-action, Heyting algebra and presheaf statements. The paper gives the categorical interpretation and internal argument.
+
+'ToposQuasidichotomy.counterexample_Set_C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToposQuasidichotomy.counterexample_regular_group' depends on axioms: [propext, Quot.sound]
+'ToposQuasidichotomy.setG_external_maximality_iff_no_selfPaired_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ToposQuasidichotomy.HSub.internal_maximality_implies_eq_comp' depends on axioms: [propext, Quot.sound]
+'ToposQuasidichotomy.HSub.internal_maximality_double_neg_closed' depends on axioms: [propext, Quot.sound]
+'ToposQuasidichotomy.psh_internal_maximality_implies_eq_comp' depends on axioms: [propext, Quot.sound]
+'ToposQuasidichotomy.psh_internal_maximality_double_neg_closed' depends on axioms: [propext, Quot.sound]
+'ToposQuasidichotomy.separation_external_vs_internal_BC2' depends on axioms: [propext, Quot.sound]
+ToposQuasidichotomy.counterexample_Set_C2 :
+  ToposQuasidichotomy.IsKFinite ToposQuasidichotomy.S_C2 ∧
+    ToposQuasidichotomy.GSub.ExternallyMaximal ToposQuasidichotomy.p_C2
+        (ToposQuasidichotomy.GSub.bot ToposQuasidichotomy.S_C2) ∧
+      ToposQuasidichotomy.GSub.img ToposQuasidichotomy.p_C2 (ToposQuasidichotomy.GSub.bot ToposQuasidichotomy.S_C2) ≠
+        (ToposQuasidichotomy.GSub.bot ToposQuasidichotomy.S_C2).comp
+'ToposQuasidichotomy.counterexample_Set_C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+ToposQuasidichotomy.counterexample_regular_group {G : Type} (grp : ToposQuasidichotomy.FinGroup G) (l : List G)
+  (hl : ∀ (x : G), x ∈ l) (h : G) (h_ne : h ≠ grp.one) (h_sq : grp.mul h h = grp.one) :
+  let S := ToposQuasidichotomy.regularGSet grp;
+  have p := ToposQuasidichotomy.rightInvolution grp h h_ne h_sq;
+  ToposQuasidichotomy.IsKFinite S ∧
+    ToposQuasidichotomy.GSub.ExternallyMaximal p (ToposQuasidichotomy.GSub.bot S) ∧
+      ToposQuasidichotomy.GSub.img p (ToposQuasidichotomy.GSub.bot S) ≠ (ToposQuasidichotomy.GSub.bot S).comp
+'ToposQuasidichotomy.counterexample_regular_group' depends on axioms: [propext, Quot.sound]
+ToposQuasidichotomy.setG_external_maximality_iff_no_selfPaired_orbit {G : Type} {grp : ToposQuasidichotomy.FinGroup G}
+  {S : ToposQuasidichotomy.GSet grp} (p : ToposQuasidichotomy.EquivFpfInvolution S) (A : ToposQuasidichotomy.GSub S)
+  (hMax : ToposQuasidichotomy.GSub.ExternallyMaximal p A) :
+  ToposQuasidichotomy.GSub.img p A = A.comp ↔ ∀ (x : S.carrier), ¬ToposQuasidichotomy.InSelfPairedOrbit p x
+'ToposQuasidichotomy.setG_external_maximality_iff_no_selfPaired_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ToposQuasidichotomy.HSub.internal_maximality_implies_eq_comp {Ω : Type} {H : ToposQuasidichotomy.HeytingAlg Ω}
+  {S : ToposQuasidichotomy.HSet H} (p : ToposQuasidichotomy.HInvolution S) (A : ToposQuasidichotomy.HSub S)
+  (hMax : ToposQuasidichotomy.HSub.InternallyMaximal p A) : ToposQuasidichotomy.HSub.img p A = A.comp
+'ToposQuasidichotomy.HSub.internal_maximality_implies_eq_comp' depends on axioms: [propext, Quot.sound]
+ToposQuasidichotomy.HSub.internal_maximality_double_neg_closed {Ω : Type} {H : ToposQuasidichotomy.HeytingAlg Ω}
+  {S : ToposQuasidichotomy.HSet H} (p : ToposQuasidichotomy.HInvolution S) (A : ToposQuasidichotomy.HSub S)
+  (hMax : ToposQuasidichotomy.HSub.InternallyMaximal p A) : A.comp.comp = A
+'ToposQuasidichotomy.HSub.internal_maximality_double_neg_closed' depends on axioms: [propext, Quot.sound]
+ToposQuasidichotomy.psh_internal_maximality_implies_eq_comp {C : ToposQuasidichotomy.SmallCat}
+  {S : ToposQuasidichotomy.Presheaf C} (p : ToposQuasidichotomy.PshFpfInvolution S)
+  (A : ToposQuasidichotomy.Subfunctor S) (hMax : ToposQuasidichotomy.InternallyMaximalPsh p A) :
+  ToposQuasidichotomy.Subfunctor.img p A = A.comp
+'ToposQuasidichotomy.psh_internal_maximality_implies_eq_comp' depends on axioms: [propext, Quot.sound]
+ToposQuasidichotomy.psh_internal_maximality_double_neg_closed {C : ToposQuasidichotomy.SmallCat}
+  {S : ToposQuasidichotomy.Presheaf C} (p : ToposQuasidichotomy.PshFpfInvolution S)
+  (A : ToposQuasidichotomy.Subfunctor S) (hMax : ToposQuasidichotomy.InternallyMaximalPsh p A) : A.comp.comp = A
+'ToposQuasidichotomy.psh_internal_maximality_double_neg_closed' depends on axioms: [propext, Quot.sound]
+ToposQuasidichotomy.separation_external_vs_internal_BC2 :
+  ToposQuasidichotomy.Subfunctor.ExternallyMaximal ToposQuasidichotomy.p_Psh_C2 ToposQuasidichotomy.bot_Psh_C2 ∧
+    ToposQuasidichotomy.Subfunctor.img ToposQuasidichotomy.p_Psh_C2 ToposQuasidichotomy.bot_Psh_C2 ≠
+        ToposQuasidichotomy.bot_Psh_C2.comp ∧
+      ¬ToposQuasidichotomy.InternallyMaximalPsh ToposQuasidichotomy.p_Psh_C2 ToposQuasidichotomy.bot_Psh_C2
+'ToposQuasidichotomy.separation_external_vs_internal_BC2' depends on axioms: [propext, Quot.sound]

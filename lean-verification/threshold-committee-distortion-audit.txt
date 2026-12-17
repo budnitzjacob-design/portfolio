@@ -1,0 +1,152 @@
+659614dd18fc86a61929048dbaed0548b4ad53c57c5b577427d7fe87e76abe0d  manuscripts/threshold-committee-distortion.pdf
+4f135713d31c7de30f526a92fa0ac661a2d8432c75d0ad44eb87aed9887647d3  manuscripts/sources/threshold-committee-distortion-verification.zip
+
+Lean checks rational score and recurrence inequalities and finite inclusions. The lower bound, clipping and running time for band-coded input are discussed in the paper.
+
+'ThresholdApprovalDistortion.RatQ.cyclic_inclusion_count' depends on axioms: [propext, Quot.sound]
+'ThresholdApprovalDistortion.RatQ.cyclic_committee_card' depends on axioms: [propext, Quot.sound]
+'ThresholdApprovalDistortion.RatQ.exists_cyclic_committee_nonneg_score' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThresholdApprovalDistortion.RatQ.deterministic_cyclic_rule_distortion_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThresholdApprovalDistortion.RatQ.recurrence_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdApprovalDistortion.RatQ.recurrence_upper_reachability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThresholdApprovalDistortion.RatQ.special_case_k_eq_m_sub_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdApprovalDistortion.RatQ.geometric_threshold_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThresholdApprovalDistortion.RatQ.t14_master_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdApprovalDistortion.RatQ.cyclic_inclusion_count (m k : Nat) (hk : k ≤ m) (c : Fin m) :
+  (List.filter (fun a => ThresholdApprovalDistortion.RatQ.inCyclic m k a c) (List.finRange m)).length = k
+'ThresholdApprovalDistortion.RatQ.cyclic_inclusion_count' depends on axioms: [propext, Quot.sound]
+ThresholdApprovalDistortion.RatQ.cyclic_committee_card (m k : Nat) (hk : k ≤ m) (a : Fin m) :
+  (ThresholdApprovalDistortion.RatQ.cyclicCommittee m k a).length = k
+'ThresholdApprovalDistortion.RatQ.cyclic_committee_card' depends on axioms: [propext, Quot.sound]
+ThresholdApprovalDistortion.RatQ.exists_cyclic_committee_nonneg_score {m k t n : Nat}
+  {B : ThresholdApprovalDistortion.RatQ} (T : ThresholdApprovalDistortion.RatQ.ValidThresholds m k t B) (hm : 0 < m)
+  (h2k : m < 2 * k) (hk : k ≤ m) (U : Fin n → Fin m → ThresholdApprovalDistortion.RatQ)
+  (hU : ∀ (i : Fin n), ThresholdApprovalDistortion.RatQ.IsUnitSum (U i))
+  (reps : Fin n → ThresholdApprovalDistortion.RatQ.VoterReport m t)
+  (hreps : ∀ (i : Fin n), ThresholdApprovalDistortion.RatQ.ReportConsistent T (U i) (reps i)) :
+  ∃ a, ThresholdApprovalDistortion.RatQ.zero.qLe (ThresholdApprovalDistortion.RatQ.totalScore T reps a)
+'ThresholdApprovalDistortion.RatQ.exists_cyclic_committee_nonneg_score' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ThresholdApprovalDistortion.RatQ.deterministic_cyclic_rule_distortion_le {m k t n : Nat}
+  {B : ThresholdApprovalDistortion.RatQ} (T : ThresholdApprovalDistortion.RatQ.ValidThresholds m k t B) (hm : 0 < m)
+  (_h2k : m < 2 * k) (hk : k ≤ m) (hB : ThresholdApprovalDistortion.RatQ.one.qLe B)
+  (U : Fin n → Fin m → ThresholdApprovalDistortion.RatQ)
+  (hU : ∀ (i : Fin n), ThresholdApprovalDistortion.RatQ.IsUnitSum (U i))
+  (reps : Fin n → ThresholdApprovalDistortion.RatQ.VoterReport m t)
+  (hreps : ∀ (i : Fin n), ThresholdApprovalDistortion.RatQ.ReportConsistent T (U i) (reps i)) (a : Fin m)
+  (ha : ThresholdApprovalDistortion.RatQ.zero.qLe (ThresholdApprovalDistortion.RatQ.totalScore T reps a))
+  (W' : List (Fin m)) :
+  (ThresholdApprovalDistortion.RatQ.swLinf U W').qLe
+    (((ThresholdApprovalDistortion.RatQ.ofNat 4).qMul B).qMul
+      (ThresholdApprovalDistortion.RatQ.swLinf U (ThresholdApprovalDistortion.RatQ.cyclicCommittee m k a)))
+'ThresholdApprovalDistortion.RatQ.deterministic_cyclic_rule_distortion_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ThresholdApprovalDistortion.RatQ.recurrence_lower_bound (m r t : Nat) (hr : 0 < r) (hrm : r < m) (ht : 0 < t)
+  (B : ThresholdApprovalDistortion.RatQ) (hB : ThresholdApprovalDistortion.RatQ.one.qLe B)
+  (σ : Fin (t + 1) → ThresholdApprovalDistortion.RatQ) (hσ0 : (σ ⟨0, ⋯⟩).qEq ThresholdApprovalDistortion.RatQ.one)
+  (hσ_nn : ∀ (j : Fin (t + 1)), ThresholdApprovalDistortion.RatQ.zero.qLe (σ j))
+  (hσt_B : ((ThresholdApprovalDistortion.RatQ.ofNat m).qMul (σ ⟨t, ⋯⟩)).qLe B)
+  (hσt_r : ((ThresholdApprovalDistortion.RatQ.ofNat r).qMul (σ ⟨t, ⋯⟩)).qLe ThresholdApprovalDistortion.RatQ.one)
+  (hstep : ∀ (j : Nat) (hj : j < t), ThresholdApprovalDistortion.RatQ.RecurrenceStep m r B (σ ⟨j, ⋯⟩) (σ ⟨j + 1, ⋯⟩)) :
+  (ThresholdApprovalDistortion.RatQ.ofNat r).qLe (B.qPow t) ∧
+    ∃ s,
+      s < t ∧
+        ((ThresholdApprovalDistortion.RatQ.ofNat m).qMul
+              ((ThresholdApprovalDistortion.RatQ.ofNat r).qPow (2 ^ (t - s) - 1))).qLe
+          (B.qPow ((s + 2) * 2 ^ (t - s) - 1))
+'ThresholdApprovalDistortion.RatQ.recurrence_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdApprovalDistortion.RatQ.recurrence_upper_reachability (m k t : Nat) (hm : 0 < m) (_h2k : m < 2 * k)
+  (hk : k < m) (ht : 0 < t) (B : ThresholdApprovalDistortion.RatQ)
+  (hB : (ThresholdApprovalDistortion.RatQ.ofNat 2).qLe B)
+  (hBt : (ThresholdApprovalDistortion.RatQ.ofNat (2 * (m - k))).qLe (B.qPow t))
+  (hs_ex :
+    ∃ s,
+      s < t ∧
+        ((ThresholdApprovalDistortion.RatQ.ofNat m).qMul
+              ((ThresholdApprovalDistortion.RatQ.ofNat (2 * (m - k))).qPow (2 ^ (t - s) - 1))).qLe
+          (B.qPow ((s + 2) * 2 ^ (t - s) - 1))) :
+  Nonempty (ThresholdApprovalDistortion.RatQ.ValidThresholds m k t B)
+'ThresholdApprovalDistortion.RatQ.recurrence_upper_reachability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ThresholdApprovalDistortion.RatQ.special_case_k_eq_m_sub_1 (m t : Nat) (hm : 3 ≤ m) (ht : 0 < t)
+  (B : ThresholdApprovalDistortion.RatQ) (hB : (ThresholdApprovalDistortion.RatQ.ofNat 2).qLe B)
+  (hBm :
+    ((ThresholdApprovalDistortion.RatQ.ofNat m).qMul ((ThresholdApprovalDistortion.RatQ.ofNat 2).qPow (2 ^ t - 1))).qLe
+      (B.qPow (2 ^ (t + 1) - 1))) :
+  Nonempty (ThresholdApprovalDistortion.RatQ.ValidThresholds m (m - 1) t B)
+'ThresholdApprovalDistortion.RatQ.special_case_k_eq_m_sub_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThresholdApprovalDistortion.RatQ.geometric_threshold_lower_bound (m t : Nat) (_hm : 2 ≤ m) (ht : 0 < t)
+  (B α : ThresholdApprovalDistortion.RatQ) (hB : ThresholdApprovalDistortion.RatQ.one.qLe B)
+  (hα_pos : ThresholdApprovalDistortion.RatQ.zero.qLt α) (_hα_le1 : α.qLe ThresholdApprovalDistortion.RatQ.one)
+  (hlast : ((ThresholdApprovalDistortion.RatQ.ofNat m).qMul (α.qPow t)).qLe B)
+  (hstep_t :
+    (α.qPow (t - 1)).qLe
+      (B.qMul ((α.qPow t).qMax ((ThresholdApprovalDistortion.RatQ.ofNat m).qMul ((α.qPow t).qMul (α.qPow t)))))) :
+  (ThresholdApprovalDistortion.RatQ.ofNat m).qLe (B.qPow (2 * t + 1))
+'ThresholdApprovalDistortion.RatQ.geometric_threshold_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ThresholdApprovalDistortion.RatQ.t14_master_theorem :
+  (∀ (m k t n : Nat) (B : ThresholdApprovalDistortion.RatQ)
+      (T : ThresholdApprovalDistortion.RatQ.ValidThresholds m k t B),
+      0 < m →
+        m < 2 * k →
+          k ≤ m →
+            ThresholdApprovalDistortion.RatQ.one.qLe B →
+              ∀ (U : Fin n → Fin m → ThresholdApprovalDistortion.RatQ),
+                (∀ (i : Fin n), ThresholdApprovalDistortion.RatQ.IsUnitSum (U i)) →
+                  ∀ (reps : Fin n → ThresholdApprovalDistortion.RatQ.VoterReport m t),
+                    (∀ (i : Fin n), ThresholdApprovalDistortion.RatQ.ReportConsistent T (U i) (reps i)) →
+                      ∃ a,
+                        ThresholdApprovalDistortion.RatQ.zero.qLe
+                            (ThresholdApprovalDistortion.RatQ.totalScore T reps a) ∧
+                          ∀ (W' : List (Fin m)),
+                            (ThresholdApprovalDistortion.RatQ.swLinf U W').qLe
+                              (((ThresholdApprovalDistortion.RatQ.ofNat 4).qMul B).qMul
+                                (ThresholdApprovalDistortion.RatQ.swLinf U
+                                  (ThresholdApprovalDistortion.RatQ.cyclicCommittee m k a)))) ∧
+    (∀ (m r t : Nat),
+        0 < r →
+          r < m →
+            0 < t →
+              ∀ (B : ThresholdApprovalDistortion.RatQ),
+                ThresholdApprovalDistortion.RatQ.one.qLe B →
+                  ∀ (σ : Fin (t + 1) → ThresholdApprovalDistortion.RatQ),
+                    (σ ⟨0, ⋯⟩).qEq ThresholdApprovalDistortion.RatQ.one →
+                      (∀ (j : Fin (t + 1)), ThresholdApprovalDistortion.RatQ.zero.qLe (σ j)) →
+                        ((ThresholdApprovalDistortion.RatQ.ofNat m).qMul (σ ⟨t, ⋯⟩)).qLe B →
+                          ((ThresholdApprovalDistortion.RatQ.ofNat r).qMul (σ ⟨t, ⋯⟩)).qLe
+                              ThresholdApprovalDistortion.RatQ.one →
+                            (∀ (j : Nat) (hj : j < t),
+                                ThresholdApprovalDistortion.RatQ.RecurrenceStep m r B (σ ⟨j, ⋯⟩) (σ ⟨j + 1, ⋯⟩)) →
+                              (ThresholdApprovalDistortion.RatQ.ofNat r).qLe (B.qPow t) ∧
+                                ∃ s,
+                                  s < t ∧
+                                    ((ThresholdApprovalDistortion.RatQ.ofNat m).qMul
+                                          ((ThresholdApprovalDistortion.RatQ.ofNat r).qPow (2 ^ (t - s) - 1))).qLe
+                                      (B.qPow ((s + 2) * 2 ^ (t - s) - 1))) ∧
+      ∀ (m t : Nat),
+        2 ≤ m →
+          0 < t →
+            ∀ (B α : ThresholdApprovalDistortion.RatQ),
+              ThresholdApprovalDistortion.RatQ.one.qLe B →
+                ThresholdApprovalDistortion.RatQ.zero.qLt α →
+                  α.qLe ThresholdApprovalDistortion.RatQ.one →
+                    ((ThresholdApprovalDistortion.RatQ.ofNat m).qMul (α.qPow t)).qLe B →
+                      (α.qPow (t - 1)).qLe
+                          (B.qMul
+                            ((α.qPow t).qMax
+                              ((ThresholdApprovalDistortion.RatQ.ofNat m).qMul ((α.qPow t).qMul (α.qPow t))))) →
+                        (ThresholdApprovalDistortion.RatQ.ofNat m).qLe (B.qPow (2 * t + 1))
+'ThresholdApprovalDistortion.RatQ.t14_master_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]

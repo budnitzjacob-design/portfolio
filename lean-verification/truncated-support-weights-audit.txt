@@ -1,0 +1,59 @@
+f3f6df144977c26a65fbbd31dad1764ece576e3ab31a5a8a05effd444fd7e9fb  manuscripts/truncated-support-weights.pdf
+4216d0a5a13530405c738aefaaaed48b23923012227ee249259a9f1a50d1c74f  manuscripts/sources/truncated-support-weights-verification.zip
+
+Lean checks complete_atomic_weight_dichotomy for the encoded two outcome tests with an auxiliary nim heap of size at least two. The paper identifies these tests with atomic weight.
+
+'TruncatedSupportAW.outcome_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSupportAW.atomic_weight_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSupportAW.conjecture_7_1_false_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSupportAW.atomic_weight_non_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSupportAW.complete_atomic_weight_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportAW.outcome_classification (a b tau M : Nat) (ha : 1 ≤ a) (hab : a < b) (htau1 : 1 ≤ tau)
+  (htau : tau < b - a) (n : Nat) :
+  (n = 0 → TruncatedSupportAW.InP a b tau M n (TruncatedSupportAW.Comp.nim 0)) ∧
+    (∀ (beta : Nat),
+        1 ≤ beta →
+          beta < TruncatedSupportAW.betaHat a b tau →
+            (TruncatedSupportAW.LPos b beta ≤ n ∧ n < TruncatedSupportAW.NPos a tau beta →
+                TruncatedSupportAW.InL a b tau M n (TruncatedSupportAW.Comp.nim 0)) ∧
+              (TruncatedSupportAW.NPos a tau beta ≤ n ∧ n < TruncatedSupportAW.RPos a tau beta →
+                  TruncatedSupportAW.InN a b tau M n (TruncatedSupportAW.Comp.nim 0)) ∧
+                (TruncatedSupportAW.RPos a tau beta ≤ n ∧ n < TruncatedSupportAW.PPos b beta →
+                    TruncatedSupportAW.InR a b tau M n (TruncatedSupportAW.Comp.nim 0)) ∧
+                  (n = TruncatedSupportAW.PPos b beta →
+                    TruncatedSupportAW.InP a b tau M n (TruncatedSupportAW.Comp.nim 0))) ∧
+      (TruncatedSupportAW.LPos b (TruncatedSupportAW.betaHat a b tau) ≤ n ∧
+            n < TruncatedSupportAW.NPos a tau (TruncatedSupportAW.betaHat a b tau) →
+          TruncatedSupportAW.InL a b tau M n (TruncatedSupportAW.Comp.nim 0)) ∧
+        (TruncatedSupportAW.NPos a tau (TruncatedSupportAW.betaHat a b tau) ≤ n ∧
+              n < TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau) →
+            TruncatedSupportAW.InN a b tau M n (TruncatedSupportAW.Comp.nim 0)) ∧
+          (TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau) ≤ n →
+            TruncatedSupportAW.InR a b tau M n (TruncatedSupportAW.Comp.nim 0))
+'TruncatedSupportAW.outcome_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportAW.atomic_weight_exceptional (a b tau n : Nat) (ha : 1 ≤ a) (hab : a < b) (htau1 : 1 ≤ tau)
+  (htau : tau < b - a) (hExc : TruncatedSupportAW.IsExceptional a b tau)
+  (hn : TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau) ≤ n) :
+  TruncatedSupportAW.HasAtomicWeight a b tau n
+    (-↑(n - TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau) + 1))
+'TruncatedSupportAW.atomic_weight_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportAW.conjecture_7_1_false_minimal :
+  TruncatedSupportAW.HasAtomicWeight 1 3 1 6 (-1) ∧ ¬TruncatedSupportAW.HasAtomicWeight 1 3 1 6 0
+'TruncatedSupportAW.conjecture_7_1_false_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportAW.atomic_weight_non_exceptional (a b tau n : Nat) (ha : 1 ≤ a) (hab : a < b) (htau1 : 1 ≤ tau)
+  (htau : tau < b - a) (hNotExc : ¬TruncatedSupportAW.IsExceptional a b tau)
+  (hn : TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau) ≤ n) :
+  TruncatedSupportAW.HasAtomicWeight a b tau n
+    (-↑((n - TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau)) / a))
+'TruncatedSupportAW.atomic_weight_non_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportAW.complete_atomic_weight_dichotomy (a b tau n : Nat) (ha : 1 ≤ a) (hab : a < b) (htau1 : 1 ≤ tau)
+  (htau : tau < b - a) (hn : TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau) ≤ n) :
+  (TruncatedSupportAW.IsExceptional a b tau →
+      TruncatedSupportAW.HasAtomicWeight a b tau n
+          (-↑((n - TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau)) / a) - 1) ∧
+        ¬TruncatedSupportAW.HasAtomicWeight a b tau n
+            (-↑((n - TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau)) / a))) ∧
+    (¬TruncatedSupportAW.IsExceptional a b tau →
+      TruncatedSupportAW.HasAtomicWeight a b tau n
+        (-↑((n - TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau)) / a)))
+'TruncatedSupportAW.complete_atomic_weight_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]

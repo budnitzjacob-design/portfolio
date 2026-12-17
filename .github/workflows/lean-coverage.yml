@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'math-proof*.html'
+      - 'kill-count.html'
       - 'manuscripts/**'
       - 'lean-verification/**'
       - '_checks/lean_coverage.py'
@@ -13,6 +14,7 @@ on:
   pull_request:
     paths:
       - 'math-proof*.html'
+      - 'kill-count.html'
       - 'manuscripts/**'
       - 'lean-verification/**'
       - '_checks/lean_coverage.py'

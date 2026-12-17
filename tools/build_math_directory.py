@@ -11,7 +11,8 @@ their own folders and match the subfield in Selected Results where applicable.
 
     python3 tools/build_math_directory.py path/to/math-proof.html
 
-Writes the subfield and daily directories, or checks both with --check.
+Writes the directories and synchronizes displayed totals with the ranked rows
+in kill-count.html. Run with --check to verify the published files.
 New entries receive the Eastern date of the build that registers them.
 """
 import argparse
@@ -79,18 +80,32 @@ def read_archive(source):
     return titlebar, footer, entries
 
 
-def luminal_stats(entries, kill_page):
+def read_priority_kills(kill_page):
+    """Read only the ranked refutations from the board."""
+    literal = re.search(r'^const KILLS = \[\s*$(.*?)^\];', kill_page, re.S | re.M)
+    if not literal:
+        raise SystemExit('Cannot read the Kill Count rows')
+    rows = re.split(r'^  \{ group: "([^"]+)",', literal[1], flags=re.M)
+    if len(rows) == 1 and literal[1].strip():
+        raise SystemExit('Cannot read the Kill Count row groups')
+    return [body for group, body in zip(rows[1::2], rows[2::2]) if group == 'priority']
+
+
+def sync_kill_count(page, count, *patterns):
+    for pattern in patterns:
+        page, replaced = re.subn(pattern, lambda match: f'{match[1]}{count}{match[2]}', page)
+        if replaced != 1:
+            raise SystemExit(f'Expected one Kill Count display matching {pattern}')
+    return page
+
+
+KILL_COUNT_HEADER = r'(<a class="kill-count-link"[^>]*>KILL COUNT: )[0-9]+(</a>)'
+
+
+def luminal_stats(entries, priority_rows):
     """Count archive proofs and Kill Count rows credited to Luminal."""
     funded = {entry['id']: entry for entry in entries if entry['luminal']}
     priority = {identifier for identifier, entry in funded.items() if entry['priority']}
-    literal = re.search(r'^const KILLS = \[\s*$(.*?)^\];', kill_page, re.S | re.M)
-    fallback = re.search(r'id="count"[^>]*>([0-9]+)</span>', kill_page)
-    if not literal or not fallback:
-        raise SystemExit('Cannot read the Kill Count rows or fallback total')
-    rows = re.split(r'^  \{ group: "([^"]+)",', literal[1], flags=re.M)
-    priority_rows = [body for group, body in zip(rows[1::2], rows[2::2]) if group == 'priority']
-    if not priority_rows or len(priority_rows) != int(fallback[1]):
-        raise SystemExit('Parsed priority rows disagree with the Kill Count fallback total')
 
     disproved_entries = set()
     disproved = 0
@@ -426,21 +441,46 @@ def main():
         today = datetime.now(ZoneInfo('America/New_York')).date().isoformat()
         dates.update(dict.fromkeys(new_ids, today))
 
-    stats = luminal_stats(archive[2], (HERE / 'kill-count.html').read_text(encoding='utf-8'))
+    kill_path = HERE / 'kill-count.html'
+    kill_page = kill_path.read_text(encoding='utf-8')
+    priority_kills = read_priority_kills(kill_page)
+    kill_count = len(priority_kills)
+    updated_board = sync_kill_count(
+        kill_page, kill_count,
+        r'(id="kill-title" aria-label="Kill count: )[0-9]+(")',
+        r'(id="count"[^>]*>)[0-9]+(</span>)',
+        r'(id="tally"[^>]*>)[0-9]+( LIKELY PRIORITY</span>)',
+    )
+    updated_source = sync_kill_count(source, kill_count, KILL_COUNT_HEADER)
+    updated_selected = sync_kill_count(
+        selected, kill_count, KILL_COUNT_HEADER, r'(<span>Kill Count \()[0-9]+(\)</span>)',
+    )
+    for path, original, updated in (
+        (kill_path, kill_page, updated_board),
+        (arguments.source, source, updated_source),
+        (selected_path, selected, updated_selected),
+    ):
+        if arguments.check and original != updated:
+            raise SystemExit(f'{path} has a stale Kill Count. Expected {kill_count}. '
+                             'Run python3 tools/build_math_directory.py math-proof.html')
+
+    stats = luminal_stats(archive[2], priority_kills)
     stats_path = HERE / 'mathematics/luminal-stats.json'
     stats_content = json.dumps(stats, indent=2) + '\n'
-    updated_selected = build_selected_popup(selected, stats)
-    if arguments.check and updated_selected != selected:
+    selected_with_popup = build_selected_popup(updated_selected, stats)
+    if arguments.check and selected_with_popup != updated_selected:
         raise SystemExit('Selected Results announcement is stale. Run python3 tools/build_math_directory.py math-proof.html')
     if arguments.check:
         if not stats_path.exists() or stats_path.read_text(encoding='utf-8') != stats_content:
             raise SystemExit('mathematics/luminal-stats.json is stale. Run python3 tools/build_math_directory.py math-proof.html')
 
+    if updated_source != source:
+        archive = read_archive(updated_source)
     for relative_path, grouping in (
         ('mathematics/index.html', None),
         ('mathematics/daily-progress/index.html', dates),
     ):
-        page, summary = build(source, archive, grouping, stats=stats)
+        page, summary = build(updated_source, archive, grouping, stats=stats)
         output = HERE / relative_path
         if arguments.check:
             if not output.exists() or output.read_text(encoding='utf-8') != page:
@@ -452,8 +492,12 @@ def main():
 
     if not arguments.check:
         stats_path.write_text(stats_content, encoding='utf-8')
-        if updated_selected != selected:
-            selected_path.write_text(updated_selected, encoding='utf-8')
+        if updated_board != kill_page:
+            kill_path.write_text(updated_board, encoding='utf-8')
+        if updated_source != source:
+            arguments.source.write_text(updated_source, encoding='utf-8')
+        if selected_with_popup != selected:
+            selected_path.write_text(selected_with_popup, encoding='utf-8')
 
     entries = archive[2]
     expected_subdirs = {'daily-progress', 'selected'} | {entry['id'] for entry in entries}

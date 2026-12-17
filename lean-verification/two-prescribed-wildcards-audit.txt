@@ -1,0 +1,198 @@
+affd8a9a6401401b6fc89af20da317a1256ec94bcc11f740e9c7deee56fb9415  manuscripts/two-prescribed-wildcards.pdf
+6e84f0aaefcc17138b3a938e82d818fb3f654f29381090144cf239f79a870eaf  manuscripts/sources/two-prescribed-wildcards-verification.zip
+
+Lean proves the equivalence at all orders above eight. Six kernel-checked tables supply the nonmultiples of four at order sixteen. A separate Python replay constructs the tours and checks every completion. The bundle includes Apache-licensed code by Tomás Correia.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Section.lean
+'Uneven.rich_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+UpcycleBasic.lean
+DoubleMatch.lean
+'Uneven.matching_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+RichMatch.lean
+'Uneven.rich_matching_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+UpcycleMatching.lean
+UpcycleMatching.lean:73:2: warning: Unused tactic linter: `all_goals` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+UpcycleMatching.lean:145:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+UpcycleMatching.lean:170:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+UpcycleConnected.lean
+UpcycleConnected.lean:242:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+UpcycleConnected.lean:242:33: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:246:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+UpcycleConnected.lean:246:33: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:260:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:260:34: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:264:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:264:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:289:26: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:289:37: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:294:26: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:294:37: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:302:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleConnected.lean:302:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+UpcycleConnected.lean:313:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+UpcycleConnected.lean:313:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+OverlapTour.lean
+UpcycleEuler.lean
+UpcycleEuler.lean:87:44: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+UpcycleEuler.lean:97:22: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Assemble.lean
+'Uneven.assemble_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uneven.CyclicWitness.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uneven.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+FillMask.lean
+'Uneven.fill_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Column.lean
+Paint.lean
+Frame.lean
+Moves.lean
+Cover.lean
+'Up.Tour.oneHole' depends on axioms: [propext, Quot.sound]
+'Up.Tour.coverage' depends on axioms: [propext, Quot.sound]
+Euler.lean
+'Up.euler_circuit_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Up.euler_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Up.EdgeWalk.indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Up.euler_circuit_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Up.euler_circuit_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Readout.lean
+'Up.cyclic_readout' depends on axioms: [propext, Quot.sound]
+Traverse.lean
+'Up.Tour.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+Window.lean
+'Up.assemble' depends on axioms: [propext, Quot.sound]
+Stages.lean
+Rounds.lean
+Bridge.lean
+'Up.Tour.connect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Count.lean
+'Up.edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Alternating.lean
+'Up.alternating_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.lean
+Family.lean
+'Up.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Up.four_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Necessary.lean
+'Up.BinaryCycle.circumference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Up.BinaryCycle.spacing_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Up.no_spacing_two' depends on axioms: [propext, Quot.sound]
+FourFill.lean
+Try this:
+  [apply] abel_nf
+'Uneven.multiple_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+BaseDefs.lean
+BaseOrbit.lean
+BaseMatching.lean
+BaseCheck.lean
+BaseCheck.lean:54:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'Uneven.Base.baseMatching' depends on axioms: [propext, Classical.choice, Quot.sound]
+BaseData1.lean
+Orbit1.lean
+BaseData2.lean
+Orbit2.lean
+BaseData3.lean
+Orbit3.lean
+BaseData5.lean
+Orbit5.lean
+BaseData6.lean
+Orbit6.lean
+BaseData7.lean
+Orbit7.lean
+BaseRich.lean
+'Uneven.Base.baseRich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree1.lean
+'Uneven.Base.D1.checked' depends on axioms: [propext, Quot.sound]
+Tree2.lean
+'Uneven.Base.D2.checked' depends on axioms: [propext, Quot.sound]
+Tree3.lean
+'Uneven.Base.D3.checked' depends on axioms: [propext, Quot.sound]
+Tree5.lean
+'Uneven.Base.D5.checked' depends on axioms: [propext, Quot.sound]
+Tree6.lean
+'Uneven.Base.D6.checked' depends on axioms: [propext, Quot.sound]
+Tree7.lean
+'Uneven.Base.D7.checked' depends on axioms: [propext, Quot.sound]
+Initial.lean
+'Uneven.Base.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+gap 1: 512 contexts, 14 axes, 16384 starts, 65536 words covered exactly once
+gap 2: 512 contexts, 14 axes, 16384 starts, 65536 words covered exactly once
+gap 3: 512 contexts, 14 axes, 16384 starts, 65536 words covered exactly once
+gap 5: 512 contexts, 14 axes, 16384 starts, 65536 words covered exactly once
+gap 6: 512 contexts, 14 axes, 16384 starts, 65536 words covered exactly once
+gap 7: 512 contexts, 14 axes, 16384 starts, 65536 words covered exactly once
+AllPairs.lean
+'Uneven.all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Final.lean
+'Uneven.all_residue_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Converse.lean
+'Uneven.CyclicWitness.two_hole_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uneven.CyclicWitness.order_power_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ClassificationPairs.lean
+'Uneven.pair_classification' depends on axioms: [propext, Classical.choice, Quot.sound]

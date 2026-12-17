@@ -1,0 +1,14 @@
+2ec2071b1e2004d081db62f78a70f1f50a91f50cd87c77d8d5640636068328b8  manuscripts/fourteen-bit-compositions.pdf
+9f3f73d7f55f50e302a14cc653783817a83449c54575e602bb5cbb2863d03d9a  manuscripts/sources/fourteen-bit-compositions-verification.zip
+
+Lean 4.37 proves that at least ten lengths are necessary, that sorted counts represent multisets and that the upper-bound checker is sound. Both exhaustive checks ran outside the kernel and Python independently verified sufficiency. The classification of all minimizers and the general even-length lemma are proved in the paper.
+
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Lengths14.lean
+'Reconstruction.data_eq_iff_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconstruction.minimum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconstruction.determines_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+true
+true
+8244 [(1, 128), (2, 8104), (4, 12)]
+All disagreement sets verified.

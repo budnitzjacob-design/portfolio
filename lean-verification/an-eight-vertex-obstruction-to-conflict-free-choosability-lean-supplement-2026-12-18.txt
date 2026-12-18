@@ -1,0 +1,50 @@
+An Eight-Vertex Obstruction to Conflict-Free Choosability
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the main theorem on the eight-vertex subdivision of K₄. It verifies connectivity after every single-vertex deletion, the exact degree-plus-one list sizes, and the impossibility of a proper open-neighborhood conflict-free coloring from those lists.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+a6278e069d3283991e16520ab6cff3cd1c2f75af0a99104cadf1587a41eac777  manuscripts/an-eight-vertex-obstruction-to-conflict-free-choosability.pdf
+2151acd17f148f0e778a13318fe1855af3a2e446314698e2fc2bfccc5d3ae89e  manuscripts/sources/an-eight-vertex-obstruction-to-conflict-free-choosability.zip
+de7855f15faa0fb6bfbdbc69f4b0980cfe561cdc5ee608f7d4da62b651ce20f0  lean-verification/an-eight-vertex-obstruction-to-conflict-free-choosability-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ConflictFreeObstruction.card_V : ConflictFreeObstruction.allV.length = 8
+ConflictFreeObstruction.sum_deg_eq_20 : (List.map ConflictFreeObstruction.deg ConflictFreeObstruction.allV).sum = 20
+ConflictFreeObstruction.deg_branch : ConflictFreeObstruction.deg ConflictFreeObstruction.V.b0 = 3 ∧
+  ConflictFreeObstruction.deg ConflictFreeObstruction.V.b1 = 3 ∧
+    ConflictFreeObstruction.deg ConflictFreeObstruction.V.b2 = 3 ∧
+      ConflictFreeObstruction.deg ConflictFreeObstruction.V.b3 = 3
+ConflictFreeObstruction.deg_subdiv : ConflictFreeObstruction.deg ConflictFreeObstruction.V.w02 = 2 ∧
+  ConflictFreeObstruction.deg ConflictFreeObstruction.V.w03 = 2 ∧
+    ConflictFreeObstruction.deg ConflictFreeObstruction.V.w12 = 2 ∧
+      ConflictFreeObstruction.deg ConflictFreeObstruction.V.w13 = 2
+ConflictFreeObstruction.num_deg_three : (List.filter (fun v => ConflictFreeObstruction.deg v == 3)
+      ConflictFreeObstruction.allV).length =
+  4
+ConflictFreeObstruction.two_connected : ∀ (r x y : ConflictFreeObstruction.V),
+  x ≠ r → y ≠ r → ConflictFreeObstruction.ReachAvoiding r x y
+ConflictFreeObstruction.lists_size_eq_deg_succ : ∀ (v : ConflictFreeObstruction.V),
+  (ConflictFreeObstruction.lists v).length = ConflictFreeObstruction.deg v + 1
+ConflictFreeObstruction.no_pcf_coloring : ¬∃ c,
+    ConflictFreeObstruction.RespectsLists c ∧
+      ConflictFreeObstruction.IsProper c ∧ ConflictFreeObstruction.IsOpenConflictFree c
+ConflictFreeObstruction.manuscript_theorem_1 : ConflictFreeObstruction.allV.length = 8 ∧
+  (List.map ConflictFreeObstruction.deg ConflictFreeObstruction.allV).sum = 20 ∧
+    (List.filter (fun v => ConflictFreeObstruction.deg v == 3) ConflictFreeObstruction.allV).length = 4 ∧
+      (∀ (r x y : ConflictFreeObstruction.V), x ≠ r → y ≠ r → ConflictFreeObstruction.ReachAvoiding r x y) ∧
+        (∀ (v : ConflictFreeObstruction.V),
+            (ConflictFreeObstruction.lists v).Nodup ∧
+              (ConflictFreeObstruction.lists v).length = ConflictFreeObstruction.deg v + 1) ∧
+          ¬∃ c,
+              ConflictFreeObstruction.RespectsLists c ∧
+                ConflictFreeObstruction.IsProper c ∧ ConflictFreeObstruction.IsOpenConflictFree c
+'ConflictFreeObstruction.two_connected' depends on axioms: [propext]
+'ConflictFreeObstruction.no_pcf_coloring' depends on axioms: [propext, Quot.sound]
+'ConflictFreeObstruction.manuscript_theorem_1' depends on axioms: [propext, Quot.sound]
+REPLAY_OK

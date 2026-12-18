@@ -1,0 +1,70 @@
+An IO-Graph That Is Not 5-Coupled-Choosable
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the wheel obstruction, all twenty ordered boundary-color pairs, the transfer of lists and conflicts to the glued model, and noncolorability of that model. The manuscript and its Python certificate supply the plane embedding and the outerplane skeleton with independent interior vertices.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+2c2de2a369ba52dfe2414dcad4d7c6517412d79b410c586827dba321dffec48f  manuscripts/an-io-graph-that-is-not-5-coupled-choosable.pdf
+c1a2ed0b585b14221fc984c0d8911381f97cf9ad70328a47d8d5175ac52cd863  manuscripts/sources/an-io-graph-that-is-not-5-coupled-choosable-verification.zip
+42af6047eef536eb926b4d6b4cf97ede1d4594ebe37116d4efb76f3e74443164  lean-verification/an-io-graph-that-is-not-5-coupled-choosable-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+@IOCoupledObstruction.four_clique_not_in_triple : ∀ {x1 x2 x3 x4 p q r : Nat},
+  x1 = p ∨ x1 = q ∨ x1 = r →
+    x2 = p ∨ x2 = q ∨ x2 = r →
+      x3 = p ∨ x3 = q ∨ x3 = r →
+        x4 = p ∨ x4 = q ∨ x4 = r → x1 ≠ x2 → x1 ≠ x3 → x1 ≠ x4 → x2 ≠ x3 → x2 ≠ x4 → x3 ≠ x4 → False
+@IOCoupledObstruction.wheel_blocks : ∀ {d a b p q r cz cg cfu cfv : Nat},
+  d ≠ a →
+    d ≠ b →
+      a ≠ b →
+        cz ∈ [d, a, b, p, q] →
+          cg ∈ [a, b, p, q, r] →
+            cfu ∈ [d, a, p, q, r] →
+              cfv ∈ [d, b, p, q, r] →
+                cz ≠ a →
+                  cz ≠ b →
+                    cz ≠ d →
+                      cg ≠ a →
+                        cg ≠ b →
+                          cfu ≠ a →
+                            cfu ≠ d →
+                              cfv ≠ b →
+                                cfv ≠ d → cz ≠ cg → cz ≠ cfu → cz ≠ cfv → cg ≠ cfu → cg ≠ cfv → cfu ≠ cfv → False
+IOCoupledObstruction.card_allPairs : IOCoupledObstruction.allPairs.length = 20
+IOCoupledObstruction.blockList_size_five_nodup : ∀ (p : IOCoupledObstruction.Pair20)
+  (e : IOCoupledObstruction.BlockElem),
+  (IOCoupledObstruction.blockList p e).length = 5 ∧ (IOCoupledObstruction.blockList p e).Nodup
+IOCoupledObstruction.block_forbids_pair : ∀ (p : IOCoupledObstruction.Pair20),
+  ¬∃ c,
+      IOCoupledObstruction.BlockValid p c ∧
+        c IOCoupledObstruction.BlockElem.outerFace = p.d ∧ c IOCoupledObstruction.BlockElem.root = p.a
+IOCoupledObstruction.glued_counts : IOCoupledObstruction.totalVertices = 181 ∧
+  IOCoupledObstruction.totalEdges = 420 ∧
+    IOCoupledObstruction.totalFaces = 241 ∧ IOCoupledObstruction.totalInterior = 80
+IOCoupledObstruction.euler_formula : ↑IOCoupledObstruction.totalVertices - ↑IOCoupledObstruction.totalEdges +
+    ↑IOCoupledObstruction.totalFaces =
+  2
+IOCoupledObstruction.interior_independent : ∀ (x y : IOCoupledObstruction.GluedElem),
+  x.isInteriorVertex = true → y.isInteriorVertex = true → ¬IOCoupledObstruction.GluedConflict x y
+IOCoupledObstruction.embed_preserves_list : ∀ (p : IOCoupledObstruction.Pair20) (e : IOCoupledObstruction.BlockElem),
+  IOCoupledObstruction.gluedList (IOCoupledObstruction.embed p e) = IOCoupledObstruction.blockList p e
+IOCoupledObstruction.embed_preserves_conflict : ∀ (p : IOCoupledObstruction.Pair20)
+  (x y : IOCoupledObstruction.BlockElem),
+  IOCoupledObstruction.BlockConflict x y →
+    IOCoupledObstruction.GluedConflict (IOCoupledObstruction.embed p x) (IOCoupledObstruction.embed p y)
+IOCoupledObstruction.io_181_not_5_coupled_choosable : ¬∃ c, IOCoupledObstruction.GluedValid c
+IOCoupledObstruction.block_01_altered_pair_02_colorable : IOCoupledObstruction.BlockValid IOCoupledObstruction.p01
+    IOCoupledObstruction.alteredColoring ∧
+  IOCoupledObstruction.alteredColoring IOCoupledObstruction.BlockElem.outerFace = 0 ∧
+    IOCoupledObstruction.alteredColoring IOCoupledObstruction.BlockElem.root = 2
+'IOCoupledObstruction.wheel_blocks' depends on axioms: [propext, Quot.sound]
+'IOCoupledObstruction.block_forbids_pair' depends on axioms: [propext, Quot.sound]
+'IOCoupledObstruction.io_181_not_5_coupled_choosable' depends on axioms: [propext, Quot.sound]
+'IOCoupledObstruction.block_01_altered_pair_02_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+REPLAY_OK

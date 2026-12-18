@@ -1,0 +1,14 @@
+Least-Squares Sign Approximation with Two Matrix Products
+
+The manuscript proves exact classifications for two stated measures. Its
+continuous proof compares the global positive residual maximum with the
+absolute inner-endpoint residual by squaring two positive quantities.
+The exact polynomial factorization proves the strict inequality for every gap.
+On the six-node grid, the normal equations give the error ratios directly.
+
+Replay with Python 3 and SymPy:
+    uv run --with sympy python verify.py
+
+The replay checks 560 rational six-node grids, including all three branches.
+It verifies both continuous normal equations and all three factorizations
+symbolically and checks 99 rational gap instances.

@@ -182,9 +182,68 @@ for (const eventName of ['pointerdown', 'focusin']) {
     if (!searchForm.contains(event.target)) searchResults.hidden = true;
   });
 }
+// PDF.js canvas and selectable text do not include interactive link annotations.
+async function addPaperLinks(file, page, frame, viewport, frames, current) {
+  const annotations = await page.getAnnotations({intent: 'display'});
+  if (!current()) return;
+  for (const item of annotations) {
+    if (item.subtype !== 'Link' || !item.rect || item.noView || item.hidden) continue;
+    const [x1, y1, x2, y2] = viewport.convertToViewportRectangle(item.rect);
+    if (![x1,y1,x2,y2].every(Number.isFinite)) continue;
+    const link = document.createElement('a');
+    link.className = 'pdf-link';
+    Object.assign(link.style, {
+      position: 'absolute', zIndex: '3', left: Math.min(x1,x2) + 'px',
+      top: Math.min(y1,y2) + 'px', width: Math.abs(x2-x1) + 'px',
+      height: Math.abs(y2-y1) + 'px'
+    });
+    if (item.url && /^(https?:\/\/|mailto:)/i.test(item.url)) {
+      link.href = item.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.title = link.hostname === 'www.luminal.com' ? 'Luminal' : item.url;
+    } else if (item.dest) {
+      const named = typeof item.dest === 'string';
+      const original = document.getElementById('original').href;
+      link.href = original + (named ? '#nameddest=' + encodeURIComponent(item.dest) : '');
+      link.title = named ? 'Go to ' + item.dest.replace(/[.]/g, ' ') : 'Go to reference';
+      link.addEventListener('click', async event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        try {
+          const dest = named ? await file.getDestination(item.dest) : item.dest;
+          const index = Number.isInteger(dest[0]) ? dest[0] : await file.getPageIndex(dest[0]);
+          if (!current()) return;
+          const target = frames[index];
+          if (!target) throw new Error('Missing destination');
+          const type = dest[1]?.name;
+          const y = type === 'XYZ' ? dest[3] : type === 'FitR' ? dest[5] :
+            ['FitH','FitBH'].includes(type) ? dest[2] : null;
+          const x = ['XYZ','FitR'].includes(type) ? dest[2] : null;
+          const view = target.viewport;
+          const [left, top] = view.convertToViewportPoint(x ?? view.viewBox[0], y ?? view.viewBox[3]);
+          const el = target.frame;
+          el.focus({preventScroll:true});
+          pages.scrollTop = Math.max(0, el.offsetTop + top - 24);
+          if (Number.isFinite(x) && (el.offsetLeft + left < pages.scrollLeft ||
+              el.offsetLeft + left > pages.scrollLeft + pages.clientWidth - 40)) {
+            pages.scrollLeft = Math.max(0, el.offsetLeft + left - 24);
+          }
+          visiblePage();
+        } catch {
+          if (current()) location.assign(link.href);
+        }
+      });
+    } else continue;
+    link.setAttribute('aria-label', link.title);
+    frame.append(link);
+  }
+}
+
 async function drawPages(resetScroll = false) {
   if (!pdf) return;
   const ticket = ++drawing;
+  const frames = [];
   const oldFraction = pages.scrollTop / Math.max(1, pages.scrollHeight - pages.clientHeight);
   const file = pdf;
   const mode = zoomMode;
@@ -225,6 +284,8 @@ async function drawPages(resetScroll = false) {
       canvas.height = Math.ceil(viewport.height * density);
       const layer = document.createElement('div');
       layer.className = 'textLayer';
+      frame.tabIndex = -1;
+      frames.push({frame, viewport, page});
       frame.append(canvas, layer);
       pages.append(frame);
       await page.render({canvasContext: canvas.getContext('2d'), viewport,
@@ -232,6 +293,11 @@ async function drawPages(resetScroll = false) {
       if (ticket !== drawing) return;
       await new TextLayer({textContentSource: page.streamTextContent(), container: layer, viewport}).render();
       if (ticket !== drawing) return;
+    }
+    const current = () => ticket === drawing && file === pdf;
+    for (const {page, frame, viewport} of frames) {
+      addPaperLinks(file, page, frame, viewport, frames, current).catch(error =>
+        console.warn('Could not load manuscript links', error));
     }
     pages.scrollTop = resetScroll ? 0 : oldFraction * (pages.scrollHeight - pages.clientHeight);
     if (resetScroll) pages.scrollLeft = 0;
@@ -370,7 +436,7 @@ function selectProof(proofId = proofIdFromLocation(), revealInIndex = false) {
   if (!paper) reader.before(readerFiles);
   if (paper) {
     const versionedPaper = new URL(paper, baseOrigin);
-    versionedPaper.searchParams.set('v', 'clear-labels');
+    versionedPaper.searchParams.set('v', 'linked-20261218');
     $('#original').href = versionedPaper.href;
     openFile(versionedPaper.href);
   } else {

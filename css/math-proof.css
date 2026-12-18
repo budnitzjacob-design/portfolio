@@ -388,3 +388,4 @@ footer a[aria-current="page"] { color: inherit; font-weight: bold; text-decorati
 .folder-group[hidden], .subject-group[hidden], .select-menu a[hidden] { display: none; }
 
 #luminal-credit a, #luminal-credit a:visited { color: #2faa6e; }
+.paper-page .pdf-link:hover, .paper-page .pdf-link:focus-visible { background: rgb(38 103 182 / 12%); border-radius: 2px; }

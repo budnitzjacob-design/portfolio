@@ -175,6 +175,15 @@ def check_review(entries, review, selected):
             raise SystemExit(f'Reconcile Selected Results badges with the review for: {identifier}')
 
 
+def check_proof_links(entries, pages):
+    targets = {'daily-progress', 'selected'} | {entry['id'] for entry in entries}
+    route_href = r'''href=["'](?:https://jacobbudnitz\.com)?/mathematics/([a-z0-9-]+)(?=[/?#"'])'''
+    for path, page in pages:
+        missing = set(re.findall(route_href, page)) - targets
+        if missing:
+            raise SystemExit(f'{path} links to missing proof routes: {", ".join(sorted(missing))}')
+
+
 def title_key(title):
     return re.sub(r'^(an?|the)\s+', '', title.casefold())
 
@@ -442,7 +451,16 @@ def main():
     archive = read_archive(source)
     selected_path = HERE / 'mathematics/selected/index.html'
     selected = selected_path.read_text(encoding='utf-8')
-    check_review(archive[2], (HERE / 'math-proof-priority.html').read_text(encoding='utf-8'), selected)
+    review_path = HERE / 'math-proof-priority.html'
+    review = review_path.read_text(encoding='utf-8')
+    lean_path = HERE / 'math-proof-lean.html'
+    check_review(archive[2], review, selected)
+    check_proof_links(archive[2], (
+        (arguments.source, source),
+        (review_path, review),
+        (lean_path, lean_path.read_text(encoding='utf-8')),
+        (selected_path, selected),
+    ))
     dates = json.loads(PUBLICATION_DATES.read_text(encoding='utf-8'))
     new_ids = {entry['id'] for entry in archive[2]} - dates.keys()
     if new_ids:

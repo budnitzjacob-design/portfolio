@@ -15,10 +15,19 @@ Its potential drop pays the one-unit deficit. Extract the bundle
 and run python3 verify.py to check this transition and all 125,969
 positive twelfth-grid multisets through eight items.
 
-Priority review
-Table 2 of arXiv:2508.18718v3 gives the upper bound 3/2 from
-Theorem 8 and the lower bound 4/3 from Theorem 9. The present
-upper proof is for their exact Algorithm 2 and uses their
-published lower bound. The corresponding result in the later
-journal version, DOI 10.1016/j.tcs.2026.116000, remains to be
-compared in full. Novelty and priority remain open.
+Published comparison
+In the final Theoretical Computer Science article (vol. 1077, 2026,
+article 116000), Algorithm 2 is the algorithm studied here. Table 2
+lists a lower bound of 4/3 and an upper bound of 3/2 for the three-item
+max–min one-open-bin case. See Theorem 8 for the upper bound and
+Theorem 9 for the lower bound.
+https://doi.org/10.1016/j.tcs.2026.116000
+
+Very, very likely priority and likely novelty apply to the upper
+bound MM₃(I) ≤ (4/3) OPT₃(I) + 1 for this exact algorithm.
+Fujiwara–Atsumi–Yamamoto established the class lower bound.
+
+Optional lower-bound check
+Run python3 journal_witness.py for an independent check of the
+published lower-bound family for even m from 4 to 128. The script
+uses parameters satisfying the symbolic conditions in Theorem 9.

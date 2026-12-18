@@ -13,7 +13,7 @@ const status = $('#file-status');
 const columns = [...list.querySelectorAll('.directory-column')];
 const filterButtons = [...tools.querySelectorAll('.index-filter')];
 const activeFilters = new Set();
-let searching = false;
+let revealingMatches = false;
 
 // Fold case, accents and typographic punctuation so that "litt's" finds "Litt’s"
 // and "thue-morse" finds "Thue–Morse".
@@ -104,7 +104,8 @@ function syncAddress() {
 function apply() {
   const words = fold(input.value).split(' ').filter(Boolean);
   const nowSearching = words.length > 0;
-  if (nowSearching && !searching) for (const group of groups) group.wasOpen = group.element.open;
+  const revealMatches = nowSearching || activeFilters.has('erdos');
+  if (revealMatches && !revealingMatches) for (const group of groups) group.wasOpen = group.element.open;
   let shown = 0;
   let noteCount = 0;
   for (const group of groups) {
@@ -134,11 +135,11 @@ function apply() {
     if (group.shown) counts.push(group.shown);
     if (visibleNotes) counts.push(plural(visibleNotes, 'note'));
     group.count.textContent = '(' + counts.join(' + ') + ')';
-    if (nowSearching) group.element.open = true;
-    else if (searching) group.element.open = group.wasOpen;
+    if (revealMatches) group.element.open = !group.element.hidden;
+    else if (revealingMatches) group.element.open = group.wasOpen;
     shown += group.shown;
   }
-  searching = nowSearching;
+  revealingMatches = revealMatches;
   // Keep the two columns of folders even as folders drop out of the list.
   const showing = visibleGroups();
   const half = Math.ceil(showing.length / 2);
@@ -181,7 +182,7 @@ input.addEventListener('keydown', event => {
 // Enter opens the first match, as in the archive's own title search.
 form.addEventListener('submit', event => {
   event.preventDefault();
-  if (searching) {
+  if (input.value.trim()) {
     const match = list.querySelector('.subfield:not([hidden]) li:not([hidden]) > a')
       || list.querySelector('.subfield:not([hidden]) .topic-note:not([hidden]) > summary');
     match?.click();

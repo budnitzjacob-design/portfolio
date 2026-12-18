@@ -85,11 +85,11 @@
     gap: 6px;
   }
   #directory-search { grid-column: 1 / -1; }
-  /* Keep the four filters grouped on two rows above the folder toggle. */
+  /* The last filter shares its row with the folder toggle. */
   .directory-tools .index-filters {
     display: grid;
     grid-column: 1 / -1;
-    grid-row: 2 / 4;
+    grid-row: 2 / 5;
     grid-template-columns: inherit;
     gap: inherit;
   }

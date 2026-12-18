@@ -1,0 +1,142 @@
+The fewest crossings among shortest dependency orders
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the active-frontier recurrence, bounds the size of a prefix cut by the actual dependency length, and checks the complete sixteen-vertex example with exactly sixteen shortest orders of length 22, each with two crossings. Reachable-state counting, the centroid order's cost bound, and the end-to-end algorithm remain written proofs.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+be7e9829742a5ca93d644b6d55de3b501f53d088777ece4cf39294face9a0bba  manuscripts/crossing-ties.pdf
+058b500e08249336d6972c779e92a622b6487a3b55a85a03c3c1dca9955f740b  manuscripts/sources/crossing-ties-verification.zip
+bd73607c69231b07b1a5a0f29f3744b68f03d7b04c232124c62338cd851b13ee  lean-verification/crossing-ties-lean-cut-bridge-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Using Lean: Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+@preserve : ∀ {V : Type} (hits future : V → Nat) (active : V → Bool),
+  (∀ (a : V), active a = false → hits a = 0 ∧ future a = 0) →
+    ∀ (xs : List V),
+      (List.map future (List.filter active xs)).sum = (List.map future xs).sum ∧
+        increment hits future (List.filter active xs) = increment hits future xs
+@scan_eq : ∀ {V : Type} (hits future : V → Nat) (xs : List V) (k : Nat),
+  scan hits future k xs = k * (List.map future xs).sum + increment hits future xs
+bound : ∀ (w D B : Nat), w * (w + 1) ≤ 2 * D * B → w ^ 2 ≤ 2 * D * B
+@stepRF : {n : Nat} → SimpleGraphN n → RFState n → Fin n → RFState n × Nat × Nat
+@runRF : {n : Nat} → SimpleGraphN n → List (Fin n) → Nat × Nat
+@rf_suffix_invariance : ∀ {n : Nat} (G : SimpleGraphN n) (st1 st2 : RFState n),
+  st1 = st2 → ∀ (suffix : List (Fin n)), runRFFrom G st1 suffix = runRFFrom G st2 suffix
+@rf_bellman_lex_optimality : ∀ {n : Nat} (G : SimpleGraphN n) (P1 P2 S : List (Fin n)),
+  advanceRF G (initRF n) P1 = advanceRF G (initRF n) P2 →
+    lexLe (runRF G P1) (runRF G P2) → lexLe (runRF G (P1 ++ S)) (runRF G (P2 ++ S))
+@runRF_eq_depLength_and_crossingSubseq4 : ∀ {n : Nat} (G : SimpleGraphN n) (ord : List (Fin n)),
+  IsPermOrder n ord → runRF G ord = (depLength G ord, crossingSubseq4 G ord)
+open_edges_charge_bound : ∀ (Delta c B : Nat), 1 ≤ Delta → minOpenChargeSum Delta c ≤ B → c * (c + 1) ≤ 2 * Delta * B
+open_edges_le_width : ∀ (n Delta c B : Nat),
+  1 ≤ Delta → c ≤ n - 1 → minOpenChargeSum Delta c ≤ B → c ≤ min (n - 1) (natSqrt (2 * Delta * B))
+@connected_cut_determines_sides : ∀ {n : Nat} (G : SimpleGraphN n),
+  IsConnected G →
+    ∀ (R1 R2 : Fin n → Bool) (root : Fin n),
+      R1 root = R2 root →
+        (∀ (u v : Fin n), G.adj u v = true → (R1 u != R1 v) = (R2 u != R2 v)) → ∀ (x : Fin n), R1 x = R2 x
+@active_frontier_le_cutSize : ∀ {n : Nat} (G : SimpleGraphN n) (R : Fin n → Bool) (F : List (Fin n)),
+  F.Nodup →
+    (∀ (a : Fin n), a ∈ F → R a = false) → (∀ (a : Fin n), a ∈ F → isActive G R a = true) → F.length ≤ cutSize G R
+state_count_upper_bound : ∀ (n w : Nat), 1 ≤ n → 2 * stateSum n w ≤ 2 * (w + 1) * n ^ w
+@tree_centroid_exists : ∀ {s : Nat} (T : SimpleGraphN s),
+  IsBridgeTree T → ∃ c, ∀ (w : Fin s), T.adj c w = true → branchSize T c w ≤ s / 2
+centroid_budget_upper_bound : ∀ (Delta d : Nat) {s cost : Nat},
+  IsCentroidBudget Delta s cost → s ≤ 2 ^ d → cost ≤ Delta * s * (d + 1)
+panelA_metrics : IsPermOrder 16 panelAOrder ∧
+  depLength fig35Tree panelAOrder = 22 ∧
+    crossingCount fig35Tree panelAOrder = 2 ∧
+      crossingSubseq4 fig35Tree panelAOrder = 2 ∧ runRF fig35Tree panelAOrder = (22, 2)
+fig35_sixteen_orders_verified : fig35ShortestOrders.length = 16 ∧
+  fig35ShortestOrders.Nodup ∧
+    ∀ (ord : List (Fin 16)),
+      ord ∈ fig35ShortestOrders →
+        IsPermOrder 16 ord ∧
+          depLength fig35Tree ord = 22 ∧
+            crossingCount fig35Tree ord = 2 ∧ crossingSubseq4 fig35Tree ord = 2 ∧ runRF fig35Tree ord = (22, 2)
+fig35_universal_min_and_characterization : ∀ (ord : List (Fin 16)),
+  IsPermOrder 16 ord → 22 ≤ depLength fig35Tree ord ∧ (depLength fig35Tree ord = 22 ↔ ord ∈ fig35ShortestOrders)
+fig35_all_shortest_have_two_crossings : ∀ (ord : List (Fin 16)),
+  IsPermOrder 16 ord →
+    (∀ (ord' : List (Fin 16)), IsPermOrder 16 ord' → depLength fig35Tree ord ≤ depLength fig35Tree ord') →
+      depLength fig35Tree ord = 22 ∧
+        crossingCount fig35Tree ord = 2 ∧
+          crossingSubseq4 fig35Tree ord = 2 ∧ runRF fig35Tree ord = (22, 2) ∧ ord ∈ fig35ShortestOrders
+boundary_one_vertex_zero : runRF oneVertexTree [0] = (0, 0) ∧
+  depLength oneVertexTree [0] = 0 ∧ crossingCount oneVertexTree [0] = 0
+boundary_star4_planar : runRF star4Graph [1, 0, 2, 3] = (4, 0) ∧
+  depLength star4Graph [1, 0, 2, 3] = 4 ∧ crossingCount star4Graph [1, 0, 2, 3] = 0
+boundary_four_vertex_single_crossing : runRF singleCrossing4Graph [0, 1, 2, 3] = (4, 1) ∧
+  depLength singleCrossing4Graph [0, 1, 2, 3] = 4 ∧
+    crossingCount singleCrossing4Graph [0, 1, 2, 3] = 1 ∧ crossingSubseq4 singleCrossing4Graph [0, 1, 2, 3] = 1
+'Ties.preserve' depends on axioms: [propext]
+'Ties.scan_eq' depends on axioms: [propext, Quot.sound]
+'Ties.bound' depends on axioms: [propext, Quot.sound]
+'Ties.rf_suffix_invariance' does not depend on any axioms
+'Ties.rf_bellman_lex_optimality' depends on axioms: [propext, Quot.sound]
+'Ties.runRF_eq_depLength_and_crossingSubseq4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.open_edges_charge_bound' depends on axioms: [propext, Quot.sound]
+'Ties.open_edges_le_width' depends on axioms: [propext, Quot.sound]
+'Ties.connected_cut_determines_sides' depends on axioms: [propext]
+'Ties.active_frontier_le_cutSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.state_count_upper_bound' depends on axioms: [propext, Quot.sound]
+'Ties.tree_centroid_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.centroid_budget_upper_bound' depends on axioms: [propext, Quot.sound]
+'Ties.panelA_metrics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.fig35_sixteen_orders_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.fig35_universal_min_and_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.fig35_all_shortest_have_two_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.boundary_one_vertex_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.boundary_star4_planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.boundary_four_vertex_single_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@vdeg : {n : Nat} → SimpleGraphN n → Fin n → Nat
+MultLe : Nat → List Nat → Prop
+@unorderedEdges_mem_iff : ∀ {n : Nat} (G : SimpleGraphN n) (e : Fin n × Fin n),
+  e ∈ unorderedEdges G ↔ ↑e.fst < ↑e.snd ∧ G.adj e.fst e.snd = true
+@unorderedEdges_nodup : ∀ {n : Nat} (G : SimpleGraphN n), (unorderedEdges G).Nodup
+@nodup_length_le_of_inj : ∀ {α β : Type} [DecidableEq β] (xs : List α) (ys : List β) (f : α → β),
+  xs.Nodup →
+    (∀ (x : α), x ∈ xs → f x ∈ ys) →
+      (∀ (x : α), x ∈ xs → ∀ (x' : α), x' ∈ xs → f x = f x' → x = x') → xs.length ≤ ys.length
+minOpenChargeSum_le_self_of_le : ∀ (Delta t : Nat), 1 ≤ Delta → t ≤ Delta → minOpenChargeSum Delta t = t
+minOpenChargeSum_add_le : ∀ (Delta u d : Nat),
+  1 ≤ Delta → d ≤ Delta → minOpenChargeSum Delta (u + d) ≤ d + u + minOpenChargeSum Delta u
+multLe_sum_ge_minOpenChargeSum : ∀ (Delta : Nat),
+  1 ≤ Delta →
+    ∀ (xs : List Nat), (∀ (x : Nat), x ∈ xs → 1 ≤ x) → MultLe Delta xs → minOpenChargeSum Delta xs.length ≤ xs.sum
+@open_edges_charge_le_depLength : ∀ {n : Nat} (G : SimpleGraphN n) (Delta : Nat),
+  1 ≤ Delta →
+    (∀ (v : Fin n), vdeg G v ≤ Delta) →
+      ∀ (ord : List (Fin n)),
+        IsPermOrder n ord →
+          ∀ (cutLen : Nat) (R : Fin n → Bool),
+            (∀ (v : Fin n), R v = decide (cutLen ≤ posIn ord v)) →
+              minOpenChargeSum Delta (cutSize G R) ≤ depLength G ord
+@graph_cut_charge_bound : ∀ {n : Nat} (G : SimpleGraphN n) (Delta : Nat),
+  1 ≤ Delta →
+    (∀ (v : Fin n), vdeg G v ≤ Delta) →
+      ∀ (ord : List (Fin n)),
+        IsPermOrder n ord →
+          ∀ (cutLen : Nat) (R : Fin n → Bool),
+            (∀ (v : Fin n), R v = decide (cutLen ≤ posIn ord v)) →
+              cutSize G R * (cutSize G R + 1) ≤ 2 * Delta * depLength G ord
+@graph_cut_width_bound : ∀ {n : Nat} (G : SimpleGraphN n) (Delta B : Nat),
+  1 ≤ Delta →
+    (∀ (v : Fin n), vdeg G v ≤ Delta) →
+      (unorderedEdges G).length ≤ n - 1 →
+        ∀ (ord : List (Fin n)),
+          IsPermOrder n ord →
+            depLength G ord ≤ B →
+              ∀ (cutLen : Nat) (R : Fin n → Bool),
+                (∀ (v : Fin n), R v = decide (cutLen ≤ posIn ord v)) →
+                  cutSize G R ≤ min (n - 1) (natSqrt (2 * Delta * B))
+'Ties.unorderedEdges_nodup' depends on axioms: [propext, Quot.sound]
+'Ties.multLe_sum_ge_minOpenChargeSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.open_edges_charge_le_depLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.graph_cut_charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.graph_cut_width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+REPLAY_OK

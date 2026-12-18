@@ -1,0 +1,523 @@
+An Explicit 8₂₁ Knot and Arborescent Links in the Sierpiński Tetrahedron
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the spatial edge-locus and regular projection of the 244-edge ST₆ polygon, including all eight crossings and the oriented over-under planar-map isomorphism to the Knot Atlas diagram of 8₂₁. It checks the polygon decomposition, cell cut bounds and local tangle geometry. The manuscript gives the general arborescent and octahedral knot-type identifications.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+e8af3ebb43bc75185982b390782b7e78c8dbc983b4792edfa175a1daf33ecfec  manuscripts/sierpinski-tetrahedron-knots.pdf
+a1a3a6a85582522449dbfbb8fd590d29cb91c9d15e1cd0a2af4ff380d8c46236  manuscripts/sources/sierpinski-tetrahedron-knots-verification.zip
+5e6c25ba892876a2467dbbd6bf8ca18396ec50c1b58a5b786156f71854ddf0a5  lean-verification/sierpinski-tetrahedron-knots-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Building Basic
+Building Characterization
+Building ConwayAlgebra
+Building Knot821
+Building OrderedFieldGeom
+Building Witness821Bridge
+Building GraphAndCuts
+Building TangleOperationsComplete
+'SierpinskiKnots.base_tetrahedron_regular' depends on axioms: [propext]
+'SierpinskiKnots.hom_eq_iff_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.hom_eq_outer_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.STEdge_unique_subtet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.exact_tangle_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.exact_closed_link_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.subtet_boundary_le_four' depends on axioms: [propext, Quot.sound]
+'SierpinskiKnots.sibling_pair_boundary_le_six' depends on axioms: [propext, Quot.sound]
+'SierpinskiKnots.phi4_isTwoTangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.hsum_isTwoTangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.vsum_isTwoTangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.numClosure_isClosedLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.compileAlg_isTwoTangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.compileAlg_closure_isClosedLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.octahedral_6star_isClosedLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.knot821_isClosedLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.knot821_edgeCount' depends on axioms: [propext, Quot.sound]
+'SierpinskiKnots.walk821_all_active' depends on axioms: [propext, Quot.sound]
+'SierpinskiKnots.walk821_is_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.walk821_nodup' depends on axioms: [propext, Quot.sound]
+'SierpinskiKnots.cycle821_from_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.cycle821_generic_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.cycle821_crossing_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.cycle821_alexander_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.cycle821_knot_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.STEdge_segments_disjoint_away_from_endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiKnots.cramer2x2_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.parallel2d_no_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.seg3F_split_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.uniformChain_locus_eq_seg3F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.activeCount_eq_countP' depends on axioms: [propext, Quot.sound]
+'SierpinskiKnots.walk821_nodup_edges' depends on axioms: [propext, Quot.sound]
+'SierpinskiKnots.knot821_iff_mem_walk821' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.knot821_locus_eq_walk821Pts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.walk821Pts_isSimpleSpatialPolygon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.walk821_forward_collinear_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.walk821Pts_locus_eq_cycle821' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.knot821_locus_eq_cycle821' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.cycle821_isSimpleSpatialPolygon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.projFrame_e1_perp_d' does not depend on any axioms
+'SierpinskiKnots.projFrame_e2_perp_d' does not depend on any axioms
+'SierpinskiKnots.projFrame_d_norm_sq' does not depend on any axioms
+'SierpinskiKnots.projFrame_e1_dot_e2_oblique' does not depend on any axioms
+'SierpinskiKnots.projXYF_eq_iff_parallel_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.orthProjDPerp_eq_iff_projXYF_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.projXYF_cross_eq_1000_det3_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.cycle821_adjacent_proj_meet_only_at_shared_vertex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiKnots.checkSegPair_some_none_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.checkSegPair_some_some_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.cycle821_nonadj_proj_intersections_iff_crossings821' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiKnots.crossings821_distinct_2d_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.pd821FromCycle_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.cycle821_pd_rays_ccw_and_under_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.pd821_planarMap_valid_S2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.thm_821_spatial_polygon_matches_atlas_diagram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiKnots.pd821_unique_atlas_shift_plus_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.cycle821_jones_poly_matches_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.control_alexander_collision_3_1_sum_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.control_jones_separates_821_from_3_1_sum_4_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiKnots.control_mutated_one_crossing_nonplanar_and_rejected' depends on axioms: [propext]
+'SierpinskiKnots.control_mirror_2d_and_3d_height_flip_rejected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiKnots.exact_closed_link_characterization_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.deg_eq_incident_count' depends on axioms: [propext, Quot.sound]
+'SierpinskiKnots.ClosedLink_decomposes_into_disjoint_polygons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiKnots.TwoTangle_decomposes_into_two_arcs_and_loops' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiKnots.closedLink_cell_transition_iff_deg_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.cell_transition_count_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.sibling_pair_transition_count_le_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.validTangle_corner_deg_sum_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.root_split_tightened_transition_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.closure_tNeg1_attains_four_and_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.unitEdgeSetLocus_liftEdgeSet_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.unitEdgeSetLocus_lift0To_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.radialShrink_meets_lead_iff_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.radialLeads_disjoint_2d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.phi4_central_leads_unique_pos_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.numClosure_caps_disjoint_and_exterior_2d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.hsum_north_R1_curl_elim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.vsum_east_R1_curl_elim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.tNeg1_diagram_wires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.pushQuarterTurns_rot_compose' does not depend on any axioms
+'SierpinskiKnots.pushQuarterTurns_four_periodic' does not depend on any axioms
+'SierpinskiKnots.pushQuarterTurns_depth_bound' depends on axioms: [propext, Quot.sound]
+'SierpinskiKnots.algTopology_pushQuarterTurns' depends on axioms: [propext, Quot.sound]
+'SierpinskiKnots.thm_all_arborescent_links_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.twoBridgeLink_embeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.montesinosLink_embeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.reflectXY_involutive' depends on axioms: [propext, Quot.sound]
+'SierpinskiKnots.reflectXY_locus_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.deg_reflectXY' depends on axioms: [propext, Quot.sound]
+'SierpinskiKnots.reflectXY_isClosedLink' depends on axioms: [propext, Quot.sound]
+'SierpinskiKnots.reflectXY_isTwoTangle' depends on axioms: [propext, Quot.sound]
+'SierpinskiKnots.octahedral6Star_shadow_is_K222_and_vertex_transitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SierpinskiKnots.thm_octahedral_6star_both_signs_d_plus_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.thm_octahedral_6star_all_alg_d_plus_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.control_no_neg1_twoTangle_in_ST0' depends on axioms: [propext, Quot.sound]
+'SierpinskiKnots.control_borromean_octahedral_ST5' depends on axioms: [propext, Classical.choice, Quot.sound]
+SierpinskiKnots.exact_tangle_characterization (k : Nat) (E : EdgeSet k) :
+  IsValidTangle k E ↔ ∃ t, t.WellGlued ∧ t.toEdgeSet = E ∧ ∀ (t' : TetTangle k), t'.toEdgeSet = E → t' = t
+SierpinskiKnots.exact_closed_link_characterization (k : Nat) (E : EdgeSet k) :
+  IsClosedLink k E ↔
+    ∃ t, t.WellGlued ∧ t.toEdgeSet = E ∧ ∀ (c : Corner), deg k E (scaledCorner k c) = 0 ∨ deg k E (scaledCorner k c) = 2
+SierpinskiKnots.subtet_boundary_le_four (k : Nat) (E : EdgeSet (k + 1)) (a : Corner) :
+  boundaryCount k (restrict E a) ≤ 4
+SierpinskiKnots.sibling_pair_boundary_le_six (k : Nat) (E : EdgeSet (k + 1)) (a b : Corner) :
+  pairBoundaryCount k E a b ≤ 6
+SierpinskiKnots.phi4_isTwoTangle {k : Nat} {A0 A1 A2 A3 : EdgeSet k} (h0 : IsTwoTangle k A0) (h1 : IsTwoTangle k A1)
+  (h2 : IsTwoTangle k A2) (h3 : IsTwoTangle k A3) : IsTwoTangle (k + 1) (phi4 A0 A1 A2 A3)
+SierpinskiKnots.hsum_isTwoTangle {k : Nat} {A B : EdgeSet k} (hA : IsTwoTangle k A) (hB : IsTwoTangle k B) :
+  IsTwoTangle (k + 1) (hsum A B)
+SierpinskiKnots.vsum_isTwoTangle {k : Nat} {A B : EdgeSet k} (hA : IsTwoTangle k A) (hB : IsTwoTangle k B) :
+  IsTwoTangle (k + 1) (vsum A B)
+SierpinskiKnots.numClosure_isClosedLink {k : Nat} {A : EdgeSet k} (hA : IsTwoTangle k A) :
+  IsClosedLink (k + 2) (numClosure A)
+SierpinskiKnots.compileAlg_closure_isClosedLink (t : AlgTangle) : IsClosedLink (t.depth + 2) (numClosure (compileAlg t))
+SierpinskiKnots.octahedral_6star_isClosedLink {d : Nat} {A0 A1 A2 A3 G : EdgeSet d} (h0 : IsTwoTangle d A0)
+  (h1 : IsTwoTangle d A1) (h2 : IsTwoTangle d A2) (h3 : IsTwoTangle d A3) (hg : IsTwoTangle d G) :
+  IsClosedLink (d + 4) (numClosure (hsum (phi4 A0 A1 A2 A3) (liftEdgeSet G)))
+SierpinskiKnots.knot821_isClosedLink : IsClosedLink 6 knot821
+SierpinskiKnots.knot821_edgeCount : activeCount 6 knot821 = 244
+SierpinskiKnots.walk821_is_cycle : isExactEdgeCycle 6 walk821Pts walk821 = true
+SierpinskiKnots.walk821_all_active : (walk821.all fun e => knot821 e) = true
+SierpinskiKnots.walk821_nodup : walk821Pts.Nodup
+SierpinskiKnots.cycle821_from_walk : simplifyCollinear walk821Pts = cycle821
+SierpinskiKnots.cycle821_length : cycle821.length = 58
+SierpinskiKnots.cycle821_crossings_eq : extractCrossingsOpt cycle821 = some crossings821
+SierpinskiKnots.cycle821_generic_projection : checkGenericProjection cycle821 = true
+SierpinskiKnots.cycle821_alexander_poly : alexanderMinorDet cycle821 = [0, -1, 4, -5, 4, -1]
+SierpinskiKnots.cycle821_knot_determinant : evalPoly (alexanderMinorDet cycle821) (-1) = 15
+SierpinskiKnots.STEdge_segments_disjoint_away_from_endpoints {F : Type} [LinearOrderedFieldModel F] {k : Nat}
+  {e1 e2 : STEdgeId k} :
+  e1 ≠ e2 →
+    ∀ {x : Pt3F F},
+      seg3F (toPt3F (endpoints k e1).fst) (toPt3F (endpoints k e1).snd) x →
+        seg3F (toPt3F (endpoints k e2).fst) (toPt3F (endpoints k e2).snd) x →
+          (x = toPt3F (endpoints k e1).fst ∨ x = toPt3F (endpoints k e1).snd) ∧
+            (x = toPt3F (endpoints k e2).fst ∨ x = toPt3F (endpoints k e2).snd)
+SierpinskiKnots.exact_closed_link_characterization_unique (k : Nat) (E : EdgeSet k) :
+  IsClosedLink k E ↔
+    ∃ t,
+      t.WellGlued ∧
+        t.toEdgeSet = E ∧
+          (∀ (c : Corner), deg k E (scaledCorner k c) = 0 ∨ deg k E (scaledCorner k c) = 2) ∧
+            ∀ (t' : TetTangle k), t'.toEdgeSet = E → t' = t
+SierpinskiKnots.deg_eq_incident_count (k : Nat) (E : EdgeSet k) (p : Pt3) :
+  deg k E p = List.countP (fun e => E e && isIncident k p e) (allEdgeIds k)
+SierpinskiKnots.ClosedLink_decomposes_into_disjoint_polygons (F : Type) [LinearOrderedFieldModel F] {k : Nat}
+  {E : EdgeSet k} (hE : IsClosedLink k E) :
+  ∃ polys,
+    (∀ (pts : List Pt3), pts ∈ polys → IsSimpleSpatialPolygon F pts) ∧
+      (∀ (i j : Nat) (hi : i < polys.length) (hj : j < polys.length),
+          i ≠ j → ∀ (x : Pt3F F), ¬(polygonLocus F polys[i] x ∧ polygonLocus F polys[j] x)) ∧
+        ∀ (x : Pt3F F), edgeSetLocus F k E x ↔ ∃ pts, pts ∈ polys ∧ polygonLocus F pts x
+SierpinskiKnots.TwoTangle_decomposes_into_two_arcs_and_loops (F : Type) [LinearOrderedFieldModel F] {k : Nat}
+  {E : EdgeSet k} (hE : IsTwoTangle k E) :
+  match decomposeTwoTangle k E with
+  | (pairing, arc1, arc2, loops) =>
+    match pairing.pairs with
+    | ((c1, c2), c3, c4) =>
+      arc1.Nodup ∧
+        arc1.head? = some (scaledCorner k c1) ∧
+          arc1.getLast? = some (scaledCorner k c2) ∧
+            arc2.Nodup ∧
+              arc2.head? = some (scaledCorner k c3) ∧
+                arc2.getLast? = some (scaledCorner k c4) ∧
+                  (∀ (pts : List Pt3), pts ∈ loops → IsSimpleSpatialPolygon F pts) ∧
+                    (∀ (x : Pt3F F), ¬(chainLocus F arc1 x ∧ chainLocus F arc2 x)) ∧
+                      (∀ (pts : List Pt3),
+                          pts ∈ loops → ∀ (x : Pt3F F), ¬(chainLocus F arc1 x ∧ polygonLocus F pts x)) ∧
+                        (∀ (pts : List Pt3),
+                            pts ∈ loops → ∀ (x : Pt3F F), ¬(chainLocus F arc2 x ∧ polygonLocus F pts x)) ∧
+                          (∀ (i j : Nat) (hi : i < loops.length) (hj : j < loops.length),
+                              i ≠ j → ∀ (x : Pt3F F), ¬(polygonLocus F loops[i] x ∧ polygonLocus F loops[j] x)) ∧
+                            ∀ (x : Pt3F F),
+                              edgeSetLocus F k E x ↔
+                                chainLocus F arc1 x ∨ chainLocus F arc2 x ∨ ∃ pts, pts ∈ loops ∧ polygonLocus F pts x
+SierpinskiKnots.closedLink_cell_transition_iff_deg_eq_one {d : Nat} (path : List Corner) {E : EdgeSet (d + path.length)}
+  (hE : IsClosedLink (d + path.length) E) (c : Corner) :
+  isCellCornerTransition path E c = true ↔ deg d (restrictPath path E) (scaledCorner d c) = 1
+SierpinskiKnots.cell_transition_count_le_four {d : Nat} (path : List Corner) {E : EdgeSet (d + path.length)}
+  (hE : IsClosedLink (d + path.length) E) :
+  cellTransitionCount path E = boundaryCount d (restrictPath path E) ∧ cellTransitionCount path E ≤ 4
+SierpinskiKnots.sibling_pair_transition_count_le_six {d : Nat} (path : List Corner) {a b : Corner} (hab : a ≠ b)
+  (E : EdgeSet (d + 1 + path.length)) :
+  siblingPairTransitionCount path a b E ≤ 6 ∧
+    deg (d + 1) (restrictPath path E) (midpoint d a b) =
+      deg d (restrict (restrictPath path E) a) (scaledCorner d b) +
+        deg d (restrict (restrictPath path E) b) (scaledCorner d a)
+SierpinskiKnots.validTangle_corner_deg_sum_even {k : Nat} {E : EdgeSet k} :
+  IsValidTangle k E →
+    (deg k E (scaledCorner k ⟨0, ⋯⟩) + deg k E (scaledCorner k ⟨1, ⋯⟩) + deg k E (scaledCorner k ⟨2, ⋯⟩) +
+          deg k E (scaledCorner k ⟨3, ⋯⟩)) %
+        2 =
+      0
+SierpinskiKnots.root_split_tightened_transition_bounds {k : Nat} {E : EdgeSet (k + 1)} (hE : IsClosedLink (k + 1) E)
+  (a b : Corner) (hab : a ≠ b) :
+  cellTransitionCount [a] E ≤ 2 ∧ boundaryCount k (restrict E a) ≤ 2 ∧ pairBoundaryCount k E a b ≤ 4
+SierpinskiKnots.closure_tNeg1_attains_four_and_six :
+  have E3 := numClosure tNeg1;
+  have c0 := ⟨0, ⋯⟩;
+  have c1 := ⟨1, ⋯⟩;
+  have c2 := ⟨2, ⋯⟩;
+  IsClosedLink 3 E3 ∧ cellTransitionCount [c0, c1] E3 = 4 ∧ siblingPairTransitionCount [c0, c1] c0 c2 E3 = 6
+SierpinskiKnots.activeCount_eq_countP (k : Nat) (E : EdgeSet k) :
+  activeCount k E = List.countP (fun e => E e) (allEdgeIds k)
+SierpinskiKnots.knot821_iff_mem_walk821 (e : STEdgeId 6) : knot821 e = true ↔ e ∈ walk821
+SierpinskiKnots.knot821_locus_eq_walk821Pts {F : Type} [LinearOrderedFieldModel F] (x : Pt3F F) :
+  edgeSetLocus F 6 knot821 x ↔ polygonLocus F walk821Pts x
+SierpinskiKnots.walk821Pts_isSimpleSpatialPolygon (F : Type) [LinearOrderedFieldModel F] :
+  IsSimpleSpatialPolygon F walk821Pts
+SierpinskiKnots.walk821_forward_collinear_only : checkForwardCollinearOnly walk821Pts = true
+SierpinskiKnots.walk821Pts_locus_eq_cycle821 {F : Type} [LinearOrderedFieldModel F] (x : Pt3F F) :
+  polygonLocus F walk821Pts x ↔ polygonLocus F cycle821 x
+SierpinskiKnots.knot821_locus_eq_cycle821 {F : Type} [LinearOrderedFieldModel F] (x : Pt3F F) :
+  edgeSetLocus F 6 knot821 x ↔ polygonLocus F cycle821 x
+SierpinskiKnots.cycle821_isSimpleSpatialPolygon (F : Type) [LinearOrderedFieldModel F] :
+  IsSimpleSpatialPolygon F cycle821
+SierpinskiKnots.projFrame_e1_perp_d : dot3Int frameE1 frameD = 0
+SierpinskiKnots.projFrame_e2_perp_d : dot3Int frameE2 frameD = 0
+SierpinskiKnots.projFrame_d_norm_sq : dot3Int frameD frameD = 1086210
+SierpinskiKnots.projFrame_e1_dot_e2_oblique : dot3Int frameE1 frameE2 = 30623
+SierpinskiKnots.orthProjDPerp_eq_iff_projXYF_eq {F : Type} [LinearOrderedFieldModel F] (p q : Pt3F F) :
+  orthProjDPerp p = orthProjDPerp q ↔ projXYF p = projXYF q
+SierpinskiKnots.projXYF_cross_eq_1000_det3_d {F : Type} [LinearOrderedFieldModel F] (v1 v2 : Pt3F F) :
+  cross2F (projXYF v1) (projXYF v2) = 1000 * det3F v1 v2 (toPt3F frameD)
+SierpinskiKnots.cycle821_adjacent_proj_meet_only_at_shared_vertex {F : Type} [LinearOrderedFieldModel F] (i : Nat)
+  (hi : i < cycle821.length) (y : Pt2F F) (h1 : projPolySeg2F F cycle821 i y)
+  (h2 : projPolySeg2F F cycle821 ((i + 1) % cycle821.length) y) :
+  ∃ q, cycle821[(i + 1) % cycle821.length]? = some q ∧ y = projXYF (toPt3F q)
+SierpinskiKnots.checkSegPair_some_none_disjoint {F : Type} [LinearOrderedFieldModel F] {i j : Nat}
+  {a b c d : Int × Int × Int} (h : checkSegPair i j a b c d = some none) (t u : F) :
+  0 ≤ t →
+    t ≤ 1 →
+      0 ≤ u →
+        u ≤ 1 →
+          affine2F t (toPt2F (a.fst, a.snd.fst)) (toPt2F (b.fst, b.snd.fst)) ≠
+            affine2F u (toPt2F (c.fst, c.snd.fst)) (toPt2F (d.fst, d.snd.fst))
+SierpinskiKnots.checkSegPair_some_some_spec {F : Type} [LinearOrderedFieldModel F] {i j : Nat}
+  {a b c d : Int × Int × Int} {cr : Crossing} (h : checkSegPair i j a b c d = some (some cr)) :
+  cr.i = i ∧
+    cr.j = j ∧
+      cr.tDen = cr.uDen ∧
+        0 < cr.tDen ∧
+          0 < cr.tNum ∧
+            cr.tNum < cr.tDen ∧
+              0 < cr.uNum ∧
+                cr.uNum < cr.uDen ∧
+                  have tStar := ↑cr.tNum * (↑cr.tDen)⁻¹;
+                  have uStar := ↑cr.uNum * (↑cr.uDen)⁻¹;
+                  0 < tStar ∧
+                    tStar < 1 ∧
+                      0 < uStar ∧
+                        uStar < 1 ∧
+                          (∀ (t u : F),
+                              affine2F t (toPt2F (a.fst, a.snd.fst)) (toPt2F (b.fst, b.snd.fst)) =
+                                  affine2F u (toPt2F (c.fst, c.snd.fst)) (toPt2F (d.fst, d.snd.fst)) ↔
+                                t = tStar ∧ u = uStar) ∧
+                            ((affine3F uStar (toPt3F c) (toPt3F d)).snd.snd <
+                                  (affine3F tStar (toPt3F a) (toPt3F b)).snd.snd ↔
+                                cr.overIsFirst = true) ∧
+                              ((affine3F tStar (toPt3F a) (toPt3F b)).snd.snd <
+                                    (affine3F uStar (toPt3F c) (toPt3F d)).snd.snd ↔
+                                  cr.overIsFirst = false) ∧
+                                have Ti := (↑(b.fst - a.fst), ↑(b.snd.fst - a.snd.fst));
+                                have Tj := (↑(d.fst - c.fst), ↑(d.snd.fst - c.snd.fst));
+                                have To := if cr.overIsFirst = true then Ti else Tj;
+                                have Tu := if cr.overIsFirst = true then Tj else Ti;
+                                cr.sign = 1 ∧ 0 < cross2F To Tu ∨ cr.sign = -1 ∧ cross2F To Tu < 0
+SierpinskiKnots.cycle821_nonadj_proj_intersections_iff_crossings821 {F : Type} [LinearOrderedFieldModel F] {i j : Nat}
+  (hij : i < j) (hj : j < cycle821.length) (hnadj : ¬isCyclicAdj cycle821.length i j) :
+  (∃ y, projPolySeg2F F cycle821 i y ∧ projPolySeg2F F cycle821 j y) ↔ ∃ cr, cr ∈ crossings821 ∧ cr.i = i ∧ cr.j = j
+SierpinskiKnots.crossings821_distinct_2d_points {F : Type} [LinearOrderedFieldModel F] {k1 k2 : Nat}
+  (hk1 : k1 < crossings821.length) (hk2 : k2 < crossings821.length) (hne : k1 ≠ k2) :
+  crossingPt2F F cycle821 crossings821[k1] ≠ crossingPt2F F cycle821 crossings821[k2]
+SierpinskiKnots.pd821FromCycle_eq : computePDFromCycle cycle821 = manuscriptRawPD821
+SierpinskiKnots.cycle821_pd_rays_ccw_and_under_entry {F : Type} [LinearOrderedFieldModel F] (n : Nat)
+  (hn : n < crossings821.length) :
+  have cr := crossings821[n];
+  match crossingRayQuad2F F cycle821 cr with
+  | (r0, r1, r2, r3) => IsCCWQuadruple2F r0 r1 r2 r3
+SierpinskiKnots.pd821_planarMap_valid_S2 :
+  have m := pdToPlanarMap (computePDFromCycle cycle821);
+  isValidRotationSystem m = true ∧
+    planarMapVertices m = 8 ∧ planarMapEdges m = 16 ∧ planarMapFaces m = 10 ∧ planarMapEulerChar m = 2
+SierpinskiKnots.thm_821_spatial_polygon_matches_atlas_diagram (F : Type) [LinearOrderedFieldModel F] :
+  IsClosedLink 6 knot821 ∧
+    activeCount 6 knot821 = 244 ∧
+      (∀ (x : Pt3F F), edgeSetLocus F 6 knot821 x ↔ polygonLocus F cycle821 x) ∧
+        IsSimpleSpatialPolygon F walk821Pts ∧
+          IsSimpleSpatialPolygon F cycle821 ∧
+            samePDSet (shiftPD 16 12 (computePDFromCycle cycle821)) knotAtlas821 = true ∧
+              isPlanarMapDartIso (pdToPlanarMap (computePDFromCycle cycle821)) (pdToPlanarMap knotAtlas821)
+                  (buildDartIsoFromShift 12 (computePDFromCycle cycle821) knotAtlas821) =
+                true
+SierpinskiKnots.pd821_unique_atlas_shift_plus_12 :
+  List.filter (fun s => samePDSet (shiftPD 16 s (computePDFromCycle cycle821)) knotAtlas821) (List.range 16) = [12] ∧
+    List.filter (fun s => samePDSet (reverseShiftPD 16 s (computePDFromCycle cycle821)) knotAtlas821) (List.range 16) =
+      []
+SierpinskiKnots.cycle821_jones_poly_matches_atlas :
+  jonesPolyOfPD (computePDFromCycle cycle821) = [(-7, 1), (-6, -2), (-5, 2), (-4, -3), (-3, 3), (-2, -2), (-1, 2)] ∧
+    jonesPolyOfPD (computePDFromCycle cycle821) = jonesPolyOfPD knotAtlas821
+SierpinskiKnots.unitEdgeSetLocus_liftEdgeSet_eq {F : Type} [LinearOrderedFieldModel F] {k : Nat} (E : EdgeSet k)
+  (u : Pt3F F) : unitEdgeSetLocus F (k + 1) (liftEdgeSet E) u ↔ unitEdgeSetLocus F k E u
+SierpinskiKnots.unitEdgeSetLocus_lift0To_eq {F : Type} [LinearOrderedFieldModel F] (k : Nat) (E : EdgeSet 0)
+  (u : Pt3F F) : unitEdgeSetLocus F k (lift0To k E) u ↔ unitEdgeSetLocus F 0 E u
+SierpinskiKnots.radialShrink_meets_lead_iff_corner {F : Type} [LinearOrderedFieldModel F] {eps : F} (heps0 : 0 < eps)
+  (heps1 : eps < 1) {p : Pt3F F} (hp : UnitInTetF p) (c : Corner) :
+  radialLead3F eps c (radialShrink3F eps p) ↔ p = unitCorner3F c
+SierpinskiKnots.radialLeads_disjoint_2d {F : Type} [LinearOrderedFieldModel F] {eps : F} (heps0 : 0 < eps)
+  (_heps1 : eps < 1) {a b : Corner} (hab : a ≠ b) {x y : Pt3F F} (hx : radialLead3F eps a x)
+  (hy : radialLead3F eps b y) : projTopXY x ≠ projTopXY y
+SierpinskiKnots.phi4_central_leads_unique_pos_crossing {F : Type} [LinearOrderedFieldModel F] (t u : F) :
+  have v0 := unitCorner3F ⟨0, ⋯⟩;
+  have v1 := unitCorner3F ⟨1, ⋯⟩;
+  have v2 := unitCorner3F ⟨2, ⋯⟩;
+  have v3 := unitCorner3F ⟨3, ⋯⟩;
+  (projTopXY (affine3F t v0 v1) = projTopXY (affine3F u v2 v3) ↔ t = 2⁻¹ ∧ u = 2⁻¹) ∧
+    (affine3F 2⁻¹ v2 v3).snd.snd < (affine3F 2⁻¹ v0 v1).snd.snd
+SierpinskiKnots.numClosure_caps_disjoint_and_exterior_2d {F : Type} [LinearOrderedFieldModel F] :
+  (∀ (p : Pt2F F), ¬(lowerCap2F p ∧ upperCap2F p)) ∧
+    (∀ (p : Pt2F F), lowerCap2F p → inBox12_2F p → p = (1, 1) ∨ p = (2, 1)) ∧
+      ∀ (p : Pt2F F), upperCap2F p → inBox12_2F p → p = (1, 2) ∨ p = (2, 2)
+SierpinskiKnots.hsum_north_R1_curl_elim :
+  have wires := phi4BaseWires ++ boxInfWires ⟨1, ⋯⟩ ++ boxInfWires ⟨3, ⋯⟩;
+  have isInt := fun x =>
+    match x with
+    | Phi4Port.box ⟨1, isLt⟩ c => true
+    | Phi4Port.box ⟨3, isLt⟩ c => true
+    | x => false;
+  traceFromStart wires isInt (Phi4Port.center ⟨1, ⋯⟩) = some (Phi4Port.center ⟨2, ⋯⟩) ∧
+    traceFromStart wires isInt (Phi4Port.box ⟨0, ⋯⟩ ⟨1, ⋯⟩) = some (Phi4Port.center ⟨3, ⋯⟩) ∧
+      traceFromStart wires isInt (Phi4Port.box ⟨2, ⋯⟩ ⟨3, ⋯⟩) = some (Phi4Port.center ⟨0, ⋯⟩) ∧
+        traceFromStart wires isInt (Phi4Port.box ⟨0, ⋯⟩ ⟨2, ⋯⟩) = some (Phi4Port.box ⟨2, ⋯⟩ ⟨0, ⋯⟩) ∧
+          traceFromStart wires isInt (Phi4Port.outer ⟨0, ⋯⟩) = some (Phi4Port.box ⟨0, ⋯⟩ ⟨0, ⋯⟩) ∧
+            traceFromStart wires isInt (Phi4Port.outer ⟨2, ⋯⟩) = some (Phi4Port.box ⟨2, ⋯⟩ ⟨2, ⋯⟩) ∧
+              traceFromStart wires isInt (Phi4Port.outer ⟨1, ⋯⟩) = some (Phi4Port.box ⟨2, ⋯⟩ ⟨1, ⋯⟩) ∧
+                traceFromStart wires isInt (Phi4Port.outer ⟨3, ⋯⟩) = some (Phi4Port.box ⟨0, ⋯⟩ ⟨3, ⋯⟩)
+SierpinskiKnots.vsum_east_R1_curl_elim :
+  have wires := phi4BaseWires ++ boxZeroWires ⟨1, ⋯⟩ ++ boxZeroWires ⟨2, ⋯⟩;
+  have isInt := fun x =>
+    match x with
+    | Phi4Port.box ⟨1, isLt⟩ c => true
+    | Phi4Port.box ⟨2, isLt⟩ c => true
+    | x => false;
+  traceFromStart wires isInt (Phi4Port.center ⟨1, ⋯⟩) = some (Phi4Port.center ⟨0, ⋯⟩) ∧
+    traceFromStart wires isInt (Phi4Port.box ⟨0, ⋯⟩ ⟨1, ⋯⟩) = some (Phi4Port.center ⟨3, ⋯⟩) ∧
+      traceFromStart wires isInt (Phi4Port.box ⟨3, ⋯⟩ ⟨2, ⋯⟩) = some (Phi4Port.center ⟨2, ⋯⟩) ∧
+        traceFromStart wires isInt (Phi4Port.box ⟨0, ⋯⟩ ⟨3, ⋯⟩) = some (Phi4Port.box ⟨3, ⋯⟩ ⟨0, ⋯⟩) ∧
+          traceFromStart wires isInt (Phi4Port.outer ⟨0, ⋯⟩) = some (Phi4Port.box ⟨0, ⋯⟩ ⟨0, ⋯⟩) ∧
+            traceFromStart wires isInt (Phi4Port.outer ⟨2, ⋯⟩) = some (Phi4Port.box ⟨0, ⋯⟩ ⟨2, ⋯⟩) ∧
+              traceFromStart wires isInt (Phi4Port.outer ⟨1, ⋯⟩) = some (Phi4Port.box ⟨3, ⋯⟩ ⟨1, ⋯⟩) ∧
+                traceFromStart wires isInt (Phi4Port.outer ⟨3, ⋯⟩) = some (Phi4Port.box ⟨3, ⋯⟩ ⟨3, ⋯⟩)
+SierpinskiKnots.tNeg1_diagram_wires :
+  have wires := phi4BaseWires ++ boxZeroWires ⟨0, ⋯⟩ ++ boxZeroWires ⟨1, ⋯⟩ ++ boxInfWires ⟨2, ⋯⟩ ++ boxInfWires ⟨3, ⋯⟩;
+  have isInt := fun x =>
+    match x with
+    | Phi4Port.box b c => true
+    | x => false;
+  traceFromStart wires isInt (Phi4Port.outer ⟨0, ⋯⟩) = some (Phi4Port.center ⟨0, ⋯⟩) ∧
+    traceFromStart wires isInt (Phi4Port.outer ⟨1, ⋯⟩) = some (Phi4Port.center ⟨2, ⋯⟩) ∧
+      traceFromStart wires isInt (Phi4Port.outer ⟨2, ⋯⟩) = some (Phi4Port.center ⟨1, ⋯⟩) ∧
+        traceFromStart wires isInt (Phi4Port.outer ⟨3, ⋯⟩) = some (Phi4Port.center ⟨3, ⋯⟩)
+SierpinskiKnots.pushQuarterTurns_rot_compose (r : QuarterTurn) (t : ArborescentTangle) :
+  pushQuarterTurns r t.rot90 = pushQuarterTurns r.next t
+SierpinskiKnots.pushQuarterTurns_four_periodic (t : ArborescentTangle) (r : QuarterTurn) :
+  pushQuarterTurns r t.rot90.rot90.rot90.rot90 = pushQuarterTurns r t
+SierpinskiKnots.pushQuarterTurns_depth_bound (t : ArborescentTangle) (r : QuarterTurn) :
+  (pushQuarterTurns r t).depth ≤ t.opDepth + 1
+SierpinskiKnots.algTopology_pushQuarterTurns (t : ArborescentTangle) (r : QuarterTurn) :
+  algTopology (pushQuarterTurns r t) =
+    if r.isOdd = true then (rot90Pairing (arbTopology t).fst, (arbTopology t).snd) else arbTopology t
+SierpinskiKnots.thm_all_arborescent_links_embed (F : Type) [LinearOrderedFieldModel F] (mode : TangleClosureMode)
+  (t : ArborescentTangle) :
+  match compileArborescentClosure mode t with
+  | ⟨k, E⟩ =>
+    have alg :=
+      match mode with
+      | TangleClosureMode.numerator => pushQuarterTurns QuarterTurn.r0 t
+      | TangleClosureMode.denominator => pushQuarterTurns QuarterTurn.r1 t;
+    k ≤ t.opDepth + 3 ∧
+      IsClosedLink k E ∧
+        closureComponentCount TangleClosureMode.numerator (algTopology alg) =
+            closureComponentCount mode (arbTopology t) ∧
+          ∃ polys,
+            (∀ (pts : List Pt3), pts ∈ polys → IsSimpleSpatialPolygon F pts) ∧
+              (∀ (i j : Nat) (hi : i < polys.length) (hj : j < polys.length),
+                  i ≠ j → ∀ (x : Pt3F F), ¬(polygonLocus F polys[i] x ∧ polygonLocus F polys[j] x)) ∧
+                ∀ (x : Pt3F F), edgeSetLocus F k E x ↔ ∃ pts, pts ∈ polys ∧ polygonLocus F pts x
+SierpinskiKnots.twoBridgeLink_embeds (F : Type) [LinearOrderedFieldModel F] (mode : TangleClosureMode) (cf : List Int) :
+  match compileArborescentClosure mode (rationalTangle cf) with
+  | ⟨k, E⟩ =>
+    k ≤ (rationalTangle cf).opDepth + 3 ∧
+      IsClosedLink k E ∧
+        ∃ polys,
+          (∀ (pts : List Pt3), pts ∈ polys → IsSimpleSpatialPolygon F pts) ∧
+            ∀ (x : Pt3F F), edgeSetLocus F k E x ↔ ∃ pts, pts ∈ polys ∧ polygonLocus F pts x
+SierpinskiKnots.montesinosLink_embeds (F : Type) [LinearOrderedFieldModel F] (mode : TangleClosureMode) (e : Int)
+  (branches : List (List Int)) :
+  match compileArborescentClosure mode (montesinosTangle e branches) with
+  | ⟨k, E⟩ =>
+    k ≤ (montesinosTangle e branches).opDepth + 3 ∧
+      IsClosedLink k E ∧
+        ∃ polys,
+          (∀ (pts : List Pt3), pts ∈ polys → IsSimpleSpatialPolygon F pts) ∧
+            ∀ (x : Pt3F F), edgeSetLocus F k E x ↔ ∃ pts, pts ∈ polys ∧ polygonLocus F pts x
+SierpinskiKnots.reflectXY_locus_iff {F : Type} [LinearOrderedFieldModel F] {k : Nat} (E : EdgeSet k) (x : Pt3F F) :
+  edgeSetLocus F k (reflectXY E) x ↔ edgeSetLocus F k E (swapPt3F_XY x)
+SierpinskiKnots.reflectXY_isClosedLink {k : Nat} {E : EdgeSet k} (hE : IsClosedLink k E) : IsClosedLink k (reflectXY E)
+SierpinskiKnots.reflectXY_isTwoTangle {k : Nat} {E : EdgeSet k} (hE : IsTwoTangle k E) : IsTwoTangle k (reflectXY E)
+SierpinskiKnots.octahedral6Star_shadow_is_K222_and_vertex_transitive :
+  have vs := allBaseEdges;
+  octahedralConstructedEdges.length = 12 ∧
+    (vs.all fun u => vs.all fun v => constructedEdgeCountBetween u v == if isK222Adj u v = true then 1 else 0) = true ∧
+      (vs.all fun target =>
+          have perm := octAutoSendingZeroTo target;
+          perm.length == 6 && hasNoDups perm && perm[0]? == some target &&
+            vs.all fun u =>
+              vs.all fun w =>
+                match perm[↑u]?, perm[↑w]? with
+                | some pu, some pw => isK222Adj u w == isK222Adj pu pw
+                | x, x_1 => false) =
+        true
+SierpinskiKnots.thm_octahedral_6star_both_signs_d_plus_4 (F : Type) [LinearOrderedFieldModel F] {d : Nat}
+  (centerPos : Bool) {A0 A1 A2 A3 G rA0 rA1 rA2 rA3 rG : EdgeSet d} (h0 : IsTwoTangle d A0) (h1 : IsTwoTangle d A1)
+  (h2 : IsTwoTangle d A2) (h3 : IsTwoTangle d A3) (hG : IsTwoTangle d G) (hr0 : IsTwoTangle d rA0)
+  (hr1 : IsTwoTangle d rA1) (hr2 : IsTwoTangle d rA2) (hr3 : IsTwoTangle d rA3) (hrG : IsTwoTangle d rG) :
+  have L := octahedral6StarSigned centerPos A0 A1 A2 A3 G rA0 rA1 rA2 rA3 rG;
+  IsClosedLink (d + 4) L ∧
+    (centerPos = false →
+        ∀ (x : Pt3F F),
+          edgeSetLocus F (d + 4) L x ↔ edgeSetLocus F (d + 4) (octahedral6StarPos rA0 rA1 rA2 rA3 rG) (swapPt3F_XY x)) ∧
+      ∃ polys,
+        (∀ (pts : List Pt3), pts ∈ polys → IsSimpleSpatialPolygon F pts) ∧
+          (∀ (i j : Nat) (hi : i < polys.length) (hj : j < polys.length),
+              i ≠ j → ∀ (x : Pt3F F), ¬(polygonLocus F polys[i] x ∧ polygonLocus F polys[j] x)) ∧
+            ∀ (x : Pt3F F), edgeSetLocus F (d + 4) L x ↔ ∃ pts, pts ∈ polys ∧ polygonLocus F pts x
+SierpinskiKnots.thm_octahedral_6star_all_alg_d_plus_5 (centerPos : Bool) (T0 T1 T2 T3 TG : AlgTangle) :
+  have d0 := T0.depth.max (T1.depth.max (T2.depth.max (T3.depth.max TG.depth)));
+  have dCommon := d0 + 1;
+  ∃ E, IsClosedLink (dCommon + 4) E
+SierpinskiKnots.control_alexander_collision_3_1_sum_4_1 :
+  polyMul [1, -1, 1] [1, -3, 1] = [1, -4, 5, -4, 1] ∧
+    polyMul [0, -1] (polyMul [1, -1, 1] [1, -3, 1]) = alexanderMinorDet cycle821
+SierpinskiKnots.control_jones_separates_821_from_3_1_sum_4_1 :
+  have v821 := jonesPolyOfPD (computePDFromCycle cycle821);
+  have v31 := jonesPolyOfPD pdTrefoil3_1;
+  have v41 := jonesPolyOfPD pdFigureEight4_1;
+  v821 ≠ laurentMul v31 v41 ∧ v821 ≠ laurentMul (laurentInvertT v31) v41
+SierpinskiKnots.control_mutated_one_crossing_nonplanar_and_rejected :
+  have m := pdToPlanarMap mutatedOneCrossingPD821;
+  isValidRotationSystem m = true ∧
+    planarMapVertices m = 8 ∧
+      planarMapEdges m = 16 ∧
+        planarMapFaces m = 8 ∧
+          planarMapEulerChar m = 0 ∧
+            List.filter (fun s => samePDSet (shiftPD 16 s mutatedOneCrossingPD821) knotAtlas821) (List.range 16) = [] ∧
+              List.filter (fun s => samePDSet (reverseShiftPD 16 s mutatedOneCrossingPD821) knotAtlas821)
+                  (List.range 16) =
+                []
+SierpinskiKnots.control_mirror_2d_and_3d_height_flip_rejected :
+  have pd2d := mirror2DPD manuscriptRawPD821;
+  have pd3d := mirror3DHeightFlipPD manuscriptRawPD821;
+  have m2d := pdToPlanarMap pd2d;
+  have m3d := pdToPlanarMap pd3d;
+  planarMapEulerChar m2d = 2 ∧
+    planarMapEulerChar m3d = 2 ∧
+      jonesPolyOfPD pd2d = laurentInvertT (jonesPolyOfPD manuscriptRawPD821) ∧
+        jonesPolyOfPD pd3d = laurentInvertT (jonesPolyOfPD manuscriptRawPD821) ∧
+          jonesPolyOfPD pd2d ≠ jonesPolyOfPD manuscriptRawPD821 ∧
+            List.filter (fun s => samePDSet (shiftPD 16 s pd2d) knotAtlas821) (List.range 16) = [] ∧
+              List.filter (fun s => samePDSet (reverseShiftPD 16 s pd2d) knotAtlas821) (List.range 16) = [] ∧
+                List.filter (fun s => samePDSet (shiftPD 16 s pd3d) knotAtlas821) (List.range 16) = [] ∧
+                  List.filter (fun s => samePDSet (reverseShiftPD 16 s pd3d) knotAtlas821) (List.range 16) = []
+SierpinskiKnots.control_no_neg1_twoTangle_in_ST0 :
+  List.filter (fun m => isTwoTangle0Bool (maskToEdgeSet0 m)) (List.range 64) = [12, 18, 33] ∧
+    (∀ (e : BaseEdge), maskToEdgeSet0 12 e = tInf e) ∧
+      (∀ (e : BaseEdge), maskToEdgeSet0 18 e = tZero e) ∧ ∀ (e : BaseEdge), maskToEdgeSet0 33 e = tPos1 e
+SierpinskiKnots.control_borromean_octahedral_ST5 :
+  IsClosedLink 5 borromeanOctahedralST5 ∧ activeCount 5 borromeanOctahedralST5 = 120
+
+REPLAY_OK

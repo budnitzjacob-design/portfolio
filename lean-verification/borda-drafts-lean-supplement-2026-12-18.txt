@@ -1,0 +1,55 @@
+Turn sums in universal Borda drafts
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks both turn-sum characterizations and the exact counts of labelled universal drafts at lengths 2n and 2n−1 for n ≥ 3. It also checks the two example words.
+
+Gemini authored the Lean supplement. OpenAI Codex independently compared the declarations with the manuscript and replayed the exact distributed ZIP on Apple Silicon.
+
+f97f58e958e53ae50244602c9c5bfe3bd8759a108a2f9de486559c7d3ad7c694  manuscripts/borda-drafts.pdf
+d938eb8225bcaec740b5f100a599e3709c7b8ba1f34e8f4fafe2b1a3c96c0232  lean-verification/borda-drafts-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent theorem types, build output and transitive axioms
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'BordaEFXMaximalDrafts.chronological_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.prop43_is_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.odd_snake_is_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.universal_no_empty_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.universal_no_one_and_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.universal_singleton_before_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.universal_pair_sum_bound' depends on axioms: [propext, Quot.sound]
+'BordaEFXMaximalDrafts.conjecture44_even_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.conjecture44_odd_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.validFirstHalves_length' depends on axioms: [propext, Quot.sound]
+'BordaEFXMaximalDrafts.validFirstHalves_sound_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.t15_master_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.evenTurnSumTest_iff_isUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.oddTurnSumTest_iff_isUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.borda_published_theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.published_examples_ABCCB_and_ABCBC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.allEvenUniversalWords_length' depends on axioms: [propext, Quot.sound]
+'BordaEFXMaximalDrafts.allEvenUniversalWords_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.allEvenUniversalWords_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.allOddUniversalWords_length' depends on axioms: [propext, Quot.sound]
+'BordaEFXMaximalDrafts.allOddUniversalWords_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.allOddUniversalWords_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BordaEFXMaximalDrafts.borda_drafts_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+BordaEFXMaximalDrafts.borda_published_theorem1 (n : Nat) (hn : 3 ≤ n) :
+  (∀ (W : Fin (2 * n) → Fin n), BordaEFXMaximalDrafts.IsUniversal W ↔ BordaEFXMaximalDrafts.EvenTurnSumTest W) ∧
+    (∀ (W : Fin (2 * n - 1) → Fin n), BordaEFXMaximalDrafts.IsUniversal W ↔ BordaEFXMaximalDrafts.OddTurnSumTest W) ∧
+      ((BordaEFXMaximalDrafts.allEvenUniversalWords n).length = BordaEFXMaximalDrafts.factorial n * 2 ^ (n - 1) ∧
+          (BordaEFXMaximalDrafts.allEvenUniversalWords n).Nodup ∧
+            ∀ (W : Fin (2 * n) → Fin n),
+              W ∈ BordaEFXMaximalDrafts.allEvenUniversalWords n ↔ BordaEFXMaximalDrafts.IsUniversal W) ∧
+        (BordaEFXMaximalDrafts.allOddUniversalWords n).length = BordaEFXMaximalDrafts.factorial n ∧
+          (BordaEFXMaximalDrafts.allOddUniversalWords n).Nodup ∧
+            ∀ (W : Fin (2 * n - 1) → Fin n),
+              W ∈ BordaEFXMaximalDrafts.allOddUniversalWords n ↔ BordaEFXMaximalDrafts.IsUniversal W
+'BordaEFXMaximalDrafts.borda_published_theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+BordaEFXMaximalDrafts.published_examples_ABCCB_and_ABCBC :
+  BordaEFXMaximalDrafts.IsUniversal BordaEFXMaximalDrafts.wordABCCB ∧
+    ¬BordaEFXMaximalDrafts.IsUniversal BordaEFXMaximalDrafts.wordABCBC
+'BordaEFXMaximalDrafts.published_examples_ABCCB_and_ABCBC' depends on axioms: [propext, Classical.choice, Quot.sound]

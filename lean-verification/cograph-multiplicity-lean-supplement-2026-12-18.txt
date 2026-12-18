@@ -1,0 +1,122 @@
+Distance eigenvalues of high multiplicity near minus two
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the distance eigenvalue, t−1 independent eigenvectors, and the strict gap estimate over an ordered field containing the positive square root. The package constructs the concrete quadratic-field instance and checks the two-block boundary case.
+
+Gemini authored the Lean supplement. OpenAI Codex independently compared the declarations with the manuscript and replayed the exact distributed ZIP on Apple Silicon.
+
+db11396e8bc14701bf6e1e84b92b8e3ebebd5b5fd2f61eb3360e6c6b7d670cce  manuscripts/cograph-multiplicity.pdf
+2e5666843a6357101ac3449a759e0c86fed09bde64514a1296ef87ac040e56d9  lean-verification/cograph-multiplicity-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent theorem types, build output and transitive axioms
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+B5_T5.same_copy_of_non_edge (m u v : Nat) (hne : u ≠ v) (h : adjGm m u v = false) : u < 2 * m + 1 ↔ v < 2 * m + 1
+'B5_T5.same_copy_of_non_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+B5_T5.Gm_diam_le_2 (m u v : Nat) (hu : u < 4 * m + 2) (hv : v < 4 * m + 2) (hne : u ≠ v) (hnadj : adjGm m u v = false) :
+  ∃ w, w < 4 * m + 2 ∧ adjGm m u w = true ∧ adjGm m w v = true
+'B5_T5.Gm_diam_le_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+B5_T5.Gm_no_induced_P4 (m a b c d : Nat) (hab_ne : a ≠ b) (hbc_ne : b ≠ c) (hac_ne : a ≠ c) (had_ne : a ≠ d)
+  (hbd_ne : b ≠ d) (hab : adjGm m a b = true) (hbc : adjGm m b c = true) (hac : adjGm m a c = false)
+  (had : adjGm m a d = false) (hbd : adjGm m b d = false) : False
+'B5_T5.Gm_no_induced_P4' depends on axioms: [propext, Classical.choice, Quot.sound]
+B5_T5.exact_eigenvector_block0 (m : Nat) :
+  have w0 := { a := 2 * ↑m, b := 0 };
+  have w1 := muM m;
+  have lhs := (Quad.smul (4 * ↑m) w1).add ((Quad.smul 1 w0.neg).add (Quad.smul (2 * ↑m) w1.neg));
+  lhs = (lambdaM m).mul w0
+'B5_T5.exact_eigenvector_block0' depends on axioms: [propext, Quot.sound]
+B5_T5.exact_eigenvector_block1 (m : Nat) :
+  have w0 := { a := 2 * ↑m, b := 0 };
+  have w1 := muM m;
+  have lhs :=
+    (Quad.smul 2 w0).add ((Quad.smul (4 * ↑m - 3) w1).add ((Quad.smul 1 w0.neg).add (Quad.smul (2 * ↑m) w1.neg)));
+  lhs = (lambdaM m).mul w1
+'B5_T5.exact_eigenvector_block1' depends on axioms: [propext, Quot.sound]
+B5_T5.sqrt_bounds_exact (m : Nat) (hm : m ≥ 1) : m * m < m * m + 1 ∧ m * m * (m * m + 1) < (m * m + 1) * (m * m + 1)
+'B5_T5.sqrt_bounds_exact' depends on axioms: [propext, Quot.sound]
+B5_T5.refute_open_problem_14_2_i (p q : Nat) (hp : p ≥ 1) (hq : q ≥ 1) :
+  ∃ m, m ≥ 1 ∧ m * q * (m * q) < q * q * (m * m + 1) ∧ q * q * (m * m + 1) < (m * q + p) * (m * q + p)
+'B5_T5.refute_open_problem_14_2_i' depends on axioms: [propext, Quot.sound]
+'B5_T5.Gmt_diam_le_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5_T5.Gmt_no_induced_P4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5_T5.Gmt_no_universal_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5_T5.full_blockEigVec_is_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5_T5.basisEigVec_is_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5_T5.basisEigVec_linear_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5_T5.lambdaM_sharp_2m_bound' depends on axioms: [propext, Quot.sound]
+'B5_T5.cograph_multiplicity_complete_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5_T5.field_basisEigVec_is_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5_T5.field_basisEigVec_linear_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5_T5.field_lambdaM_strict_2m_bound' depends on axioms: [propext, Quot.sound]
+'B5_T5.smallest_model_m1_t2_ordered_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5_T5.norm_Dval_ne_zero' depends on axioms: [propext, Quot.sound]
+'B5_T5.qSqrtOrderedField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5_T5.qSqrtModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5_T5.qSqrt_cograph_multiplicity_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B5_T5.qSqrt_smallest_model_m1_t2' depends on axioms: [propext, Classical.choice, Quot.sound]
+B5_T5.field_basisEigVec_is_eigenvector.{u} {F : Type u} (OF : B5_T5.LinearOrderedField F) (m t : Nat) (hm : 1 ≤ m)
+  (ht : 2 ≤ t) (M : B5_T5.SqrtDModel OF m) (k : Fin (t - 1)) (u : Nat) (hu : u < t * B5_T5.blockSize m) :
+  B5_T5.fieldDistMatVec OF m t (B5_T5.fieldBasisEigVec OF M t k) u =
+    OF.mul (B5_T5.fieldLambdaM OF M) (B5_T5.fieldBasisEigVec OF M t k u)
+'B5_T5.field_basisEigVec_is_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+B5_T5.field_basisEigVec_linear_independent.{u} {F : Type u} (OF : B5_T5.LinearOrderedField F) (m t : Nat) (hm : 1 ≤ m)
+  (_ht : 2 ≤ t) (M : B5_T5.SqrtDModel OF m) (α : Fin (t - 1) → F)
+  (hcomb :
+    ∀ (u : Nat),
+      u < t * B5_T5.blockSize m →
+        B5_T5.fieldSum OF
+            (List.map (fun j => OF.mul (α j) (B5_T5.fieldBasisEigVec OF M t j u)) (List.finRange (t - 1))) =
+          OF.zero)
+  (k : Fin (t - 1)) : α k = OF.zero
+'B5_T5.field_basisEigVec_linear_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+B5_T5.field_lambdaM_strict_2m_bound.{u} {F : Type u} (OF : B5_T5.LinearOrderedField F) (m : Nat) (hm : 1 ≤ m)
+  (M : B5_T5.SqrtDModel OF m) :
+  have gap := B5_T5.ofSub OF (B5_T5.ofIntF OF (-2)) (B5_T5.fieldLambdaM OF M);
+  OF.lt OF.zero gap ∧ OF.lt gap (OF.inv (B5_T5.ofIntF OF (2 * ↑m)))
+'B5_T5.field_lambdaM_strict_2m_bound' depends on axioms: [propext, Quot.sound]
+B5_T5.smallest_model_m1_t2_ordered_field.{u} {F : Type u} (OF : B5_T5.LinearOrderedField F)
+  (M : B5_T5.SqrtDModel OF 1) :
+  have k0 := ⟨0, ⋯⟩;
+  have v := B5_T5.fieldBasisEigVec OF M 2 k0;
+  have lam := B5_T5.fieldLambdaM OF M;
+  B5_T5.Dval 1 = 2 ∧
+    lam = B5_T5.ofSub OF (B5_T5.ofIntF OF (-1)) M.sqrtD ∧
+      v 0 = B5_T5.ofIntF OF 2 ∧
+        v 0 ≠ OF.zero ∧
+          v 3 = B5_T5.ofIntF OF (-2) ∧
+            v 3 ≠ OF.zero ∧
+              v 1 = OF.neg M.sqrtD ∧
+                v 4 = M.sqrtD ∧
+                  (∀ (u : Nat), u < 6 → B5_T5.fieldDistMatVec OF 1 2 v u = OF.mul lam (v u)) ∧
+                    (∀ (α : Fin (2 - 1) → F),
+                        (∀ (u : Nat),
+                            u < 6 →
+                              B5_T5.fieldSum OF
+                                  (List.map (fun j => OF.mul (α j) (B5_T5.fieldBasisEigVec OF M 2 j u))
+                                    (List.finRange (2 - 1))) =
+                                OF.zero) →
+                          α k0 = OF.zero) ∧
+                      OF.lt OF.zero (B5_T5.ofSub OF (B5_T5.ofIntF OF (-2)) lam) ∧
+                        OF.lt (B5_T5.ofSub OF (B5_T5.ofIntF OF (-2)) lam) (OF.inv (B5_T5.ofIntF OF 2))
+'B5_T5.smallest_model_m1_t2_ordered_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+B5_T5.qSqrt_cograph_multiplicity_complete (m t : Nat) (hm : 1 ≤ m) (ht : 2 ≤ t) :
+  let OF := B5_T5.qSqrtOrderedField m hm;
+  have M := B5_T5.qSqrtModel m hm;
+  (∀ (k : Fin (t - 1)) (u : Nat),
+      u < t * B5_T5.blockSize m →
+        B5_T5.fieldDistMatVec OF m t (B5_T5.fieldBasisEigVec OF M t k) u =
+          OF.mul (B5_T5.fieldLambdaM OF M) (B5_T5.fieldBasisEigVec OF M t k u)) ∧
+    (∀ (α : Fin (t - 1) → B5_T5.QSqrt m),
+        (∀ (u : Nat),
+            u < t * B5_T5.blockSize m →
+              B5_T5.fieldSum OF
+                  (List.map (fun j => OF.mul (α j) (B5_T5.fieldBasisEigVec OF M t j u)) (List.finRange (t - 1))) =
+                OF.zero) →
+          ∀ (k : Fin (t - 1)), α k = OF.zero) ∧
+      OF.lt OF.zero (B5_T5.ofSub OF (B5_T5.ofIntF OF (-2)) (B5_T5.fieldLambdaM OF M)) ∧
+        OF.lt (B5_T5.ofSub OF (B5_T5.ofIntF OF (-2)) (B5_T5.fieldLambdaM OF M)) (OF.inv (B5_T5.ofIntF OF (2 * ↑m)))
+'B5_T5.qSqrt_cograph_multiplicity_complete' depends on axioms: [propext, Classical.choice, Quot.sound]

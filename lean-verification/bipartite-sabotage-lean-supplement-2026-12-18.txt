@@ -1,0 +1,123 @@
+A smaller sabotage bound for complete bipartite graphs
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the upper bound under mandatory edge deletion, the strict improvement in Corollary 2, and the eight bounds in Table 1. The coupling preserves Runner's walk while Blocker deletes an available edge on each applicable turn.
+
+Gemini authored the Lean supplement. OpenAI Codex independently compared the declarations with the manuscript and replayed the exact distributed ZIP on Apple Silicon.
+
+c00ccf3ed139e1d669e40d615ea050f52db3314ae3aef992619e0c46794a87f2  manuscripts/bipartite-sabotage.pdf
+a600e41902101978ffddf62be3e511334667c0dbd02fe6965f6a5bcdb9729b0f  lean-verification/bipartite-sabotage-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent theorem types, build output and transitive axioms
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SabotageCompleteBipartite.degree2_trap_upper_bound {m n : Nat} (hm : n ≤ m) (hn : 3 ≤ n) (u0 : Fin m) (v0 : Fin n)
+  (endInB : Bool) {st : SabotageCompleteBipartite.State m n}
+  (hr :
+    SabotageCompleteBipartite.Reachable (SabotageCompleteBipartite.trapStrategy m n)
+      (SabotageCompleteBipartite.initState u0 v0 endInB) st) :
+  SabotageCompleteBipartite.visitedCount st ≤ SabotageCompleteBipartite.trapBound m n
+'SabotageCompleteBipartite.degree2_trap_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SabotageCompleteBipartite.strict_improvement_over_cor53 (m n : Nat) (hn : 3 ≤ n) (hm : (n * n + 7 * n + 11) / 4 ≤ m) :
+  SabotageCompleteBipartite.trapBound m n < SabotageCompleteBipartite.cor53Bound m n
+'SabotageCompleteBipartite.strict_improvement_over_cor53' depends on axioms: [propext, Quot.sound]
+SabotageCompleteBipartite.explicit_counterexample_K10_3 (u0 : Fin 10) (v0 : Fin 3) (endInB : Bool)
+  {st : SabotageCompleteBipartite.State 10 3}
+  (hr :
+    SabotageCompleteBipartite.Reachable (SabotageCompleteBipartite.trapStrategy 10 3)
+      (SabotageCompleteBipartite.initState u0 v0 endInB) st) :
+  SabotageCompleteBipartite.visitedCount st ≤ 8 ∧ 8 < SabotageCompleteBipartite.cor53Bound 10 3
+'SabotageCompleteBipartite.explicit_counterexample_K10_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+SabotageCompleteBipartite.explicit_counterexample_K12_4 (u0 : Fin 12) (v0 : Fin 4) (endInB : Bool)
+  {st : SabotageCompleteBipartite.State 12 4}
+  (hr :
+    SabotageCompleteBipartite.Reachable (SabotageCompleteBipartite.trapStrategy 12 4)
+      (SabotageCompleteBipartite.initState u0 v0 endInB) st) :
+  SabotageCompleteBipartite.visitedCount st ≤ 11 ∧ 11 < SabotageCompleteBipartite.cor53Bound 12 4
+'SabotageCompleteBipartite.explicit_counterexample_K12_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+SabotageCompleteBipartite.explicit_counterexample_K15_5 (u0 : Fin 15) (v0 : Fin 5) (endInB : Bool)
+  {st : SabotageCompleteBipartite.State 15 5}
+  (hr :
+    SabotageCompleteBipartite.Reachable (SabotageCompleteBipartite.trapStrategy 15 5)
+      (SabotageCompleteBipartite.initState u0 v0 endInB) st) :
+  SabotageCompleteBipartite.visitedCount st ≤ 15 ∧ 15 < SabotageCompleteBipartite.cor53Bound 15 5
+'SabotageCompleteBipartite.explicit_counterexample_K15_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+SabotageCompleteBipartite.explicit_counterexample_K17_6 (u0 : Fin 17) (v0 : Fin 6) (endInB : Bool)
+  {st : SabotageCompleteBipartite.State 17 6}
+  (hr :
+    SabotageCompleteBipartite.Reachable (SabotageCompleteBipartite.trapStrategy 17 6)
+      (SabotageCompleteBipartite.initState u0 v0 endInB) st) :
+  SabotageCompleteBipartite.visitedCount st ≤ 18 ∧ 18 < SabotageCompleteBipartite.cor53Bound 17 6
+'SabotageCompleteBipartite.explicit_counterexample_K17_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SabotageCompleteBipartite.virtual_graph_coupling' depends on axioms: [propext]
+'SabotageCompleteBipartite.mandatory_sabotage_K_mn_upper_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SabotageCompleteBipartite.mandatory_sabotage_refutes_cor53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SabotageCompleteBipartite.mandatory_sabotage_table1_all_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SabotageCompleteBipartite.legalGraphPlay_projects_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SabotageCompleteBipartite.distinctVisited_eq_visitedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SabotageCompleteBipartite.sabotage_K_mn_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SabotageCompleteBipartite.sabotage_refutes_cor53_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SabotageCompleteBipartite.sabotage_counterexample_K10_3_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SabotageCompleteBipartite.sabotage_counterexample_K12_4_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SabotageCompleteBipartite.sabotage_counterexample_K15_5_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SabotageCompleteBipartite.sabotage_counterexample_K17_6_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SabotageCompleteBipartite.virtual_graph_coupling {V : Type} [DecidableEq V] (G : SabotageCompleteBipartite.UndirGraph V)
+  (verts : List V) (strat : SabotageCompleteBipartite.GraphBlockerStrategy V)
+  {pos : SabotageCompleteBipartite.GraphPos V}
+  (hplay :
+    SabotageCompleteBipartite.LegalGraphPlay G (SabotageCompleteBipartite.makeMandatoryPositionalStrategy G verts strat)
+      pos) :
+  ∃ vpos,
+    SabotageCompleteBipartite.replayVirtualFromWalk G strat pos.walk = some vpos ∧
+      SabotageCompleteBipartite.LegalGraphPlay G strat vpos ∧
+        vpos.cur = pos.cur ∧ vpos.walk = pos.walk ∧ ∀ (a b : V), pos.edgeAvail a b = true → vpos.edgeAvail a b = true
+'SabotageCompleteBipartite.virtual_graph_coupling' depends on axioms: [propext]
+SabotageCompleteBipartite.mandatory_sabotage_K_mn_upper_bound (m n : Nat) (hm : n ≤ m) (hn : 3 ≤ n) :
+  SabotageCompleteBipartite.MandatorySabotageNumberLe (SabotageCompleteBipartite.K_mn m n)
+      (SabotageCompleteBipartite.trapBound m n) ∧
+    SabotageCompleteBipartite.trapBound m n = m + n + 1 - SabotageCompleteBipartite.ceilDiv (2 * m - 3) n ∧
+      SabotageCompleteBipartite.trapBound m n = ((n - 2) * m + 3) / n + n + 1
+'SabotageCompleteBipartite.mandatory_sabotage_K_mn_upper_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SabotageCompleteBipartite.mandatory_sabotage_refutes_cor53 (m n : Nat) (hn : 3 ≤ n)
+  (hm : (n * n + 7 * n + 11) / 4 ≤ m) :
+  SabotageCompleteBipartite.MandatorySabotageNumberLe (SabotageCompleteBipartite.K_mn m n)
+      (SabotageCompleteBipartite.trapBound m n) ∧
+    SabotageCompleteBipartite.trapBound m n < SabotageCompleteBipartite.cor53Bound m n
+'SabotageCompleteBipartite.mandatory_sabotage_refutes_cor53' depends on axioms: [propext, Classical.choice, Quot.sound]
+SabotageCompleteBipartite.mandatory_sabotage_table1_all_rows :
+  (SabotageCompleteBipartite.MandatorySabotageNumberLe (SabotageCompleteBipartite.K_mn 10 3) 8 ∧
+      SabotageCompleteBipartite.trapBound 10 3 = 8 ∧ SabotageCompleteBipartite.cor53Bound 10 3 = 9) ∧
+    (SabotageCompleteBipartite.MandatorySabotageNumberLe (SabotageCompleteBipartite.K_mn 12 4) 11 ∧
+        SabotageCompleteBipartite.trapBound 12 4 = 11 ∧ SabotageCompleteBipartite.cor53Bound 12 4 = 12) ∧
+      (SabotageCompleteBipartite.MandatorySabotageNumberLe (SabotageCompleteBipartite.K_mn 15 5) 15 ∧
+          SabotageCompleteBipartite.trapBound 15 5 = 15 ∧ SabotageCompleteBipartite.cor53Bound 15 5 = 16) ∧
+        (SabotageCompleteBipartite.MandatorySabotageNumberLe (SabotageCompleteBipartite.K_mn 17 6) 18 ∧
+            SabotageCompleteBipartite.trapBound 17 6 = 18 ∧ SabotageCompleteBipartite.cor53Bound 17 6 = 19) ∧
+          (SabotageCompleteBipartite.MandatorySabotageNumberLe (SabotageCompleteBipartite.K_mn 20 7) 22 ∧
+              SabotageCompleteBipartite.trapBound 20 7 = 22 ∧ SabotageCompleteBipartite.cor53Bound 20 7 = 23) ∧
+            (SabotageCompleteBipartite.MandatorySabotageNumberLe (SabotageCompleteBipartite.K_mn 22 8) 25 ∧
+                SabotageCompleteBipartite.trapBound 22 8 = 25 ∧ SabotageCompleteBipartite.cor53Bound 22 8 = 26) ∧
+              (SabotageCompleteBipartite.MandatorySabotageNumberLe (SabotageCompleteBipartite.K_mn 20 4) 15 ∧
+                  SabotageCompleteBipartite.trapBound 20 4 = 15 ∧ SabotageCompleteBipartite.cor53Bound 20 4 = 18) ∧
+                SabotageCompleteBipartite.MandatorySabotageNumberLe (SabotageCompleteBipartite.K_mn 25 3) 13 ∧
+                  SabotageCompleteBipartite.trapBound 25 3 = 13 ∧ SabotageCompleteBipartite.cor53Bound 25 3 = 18
+'SabotageCompleteBipartite.mandatory_sabotage_table1_all_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,55 @@
+Small divisors on Ferrers rook graphs
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the Ferrers rook graph's divisorial gonality upper bound, the conjectured minimum, and the eight-cell counterexample. The formalization checks Laplacian chip-firing equivalence, the unbounded gap, and the ratio estimate by clearing denominators.
+
+Gemini authored the Lean supplement. OpenAI Codex independently compared the declarations with the manuscript and replayed the exact distributed ZIP on Apple Silicon.
+
+5935085bdfb663089adb25392adfa752c3dd5e215aa5ade58544e36b529c64e3  manuscripts/ferrers-rook-divisors.pdf
+b1a7a035449397d7a583cd1b1e30294f3820a6d0dbdee524e6d98273c93bb076  lean-verification/ferrers-rook-divisors-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent theorem types, build output and transitive axioms
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'FerrersRookGonality.refute_jensen_morvai_welch_conj33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.witnessD_positive_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.degDxy_ge_2m_sub_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.degDxy_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.cellsFm_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.mem_cellsFm_iff_inFm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.fireSubset_eq_laplacian' depends on axioms: [propext, Quot.sound]
+'FerrersRookGonality.subsetFireEquiv_implies_laplacianEquiv' depends on axioms: [propext, Quot.sound]
+'FerrersRookGonality.subsetFireEquiv_preserves_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.laplacianEquiv_preserves_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.ferrers_rook_complete_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.ferrers_rook_F5_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.ferrers_rook_unbounded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.ferrers_rook_ratio_to_half' depends on axioms: [propext, Quot.sound]
+FerrersRookGonality.ferrers_rook_complete_theorem (m : Nat) (hm : 4 ≤ m) :
+  (FerrersRookGonality.cellsFm m).Nodup ∧
+    (FerrersRookGonality.cellsFm m).length = 2 * m ∧
+      (∀ (u : Nat × Nat), u ∈ FerrersRookGonality.cellsFm m ↔ FerrersRookGonality.inFm m u.fst u.snd = true) ∧
+        FerrersRookGonality.inFm m 2 (m - 1) = false ∧
+          FerrersRookGonality.inFm m (m - 1) 2 = false ∧
+            (∀ (x y : Nat), 2 ≤ x → 2 ≤ y → 2 * m - 3 ≤ FerrersRookGonality.degDxy m x y) ∧
+              FerrersRookGonality.degDxy m 2 3 = 2 * m - 3 ∧
+                FerrersRookGonality.DivisorialGonalityLe m ↑m ∧
+                  FerrersRookGonality.DivisorialGonalityLeLaplacian m ↑m ∧ ↑m + ↑(m - 3) = ↑(2 * m - 3)
+'FerrersRookGonality.ferrers_rook_complete_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+FerrersRookGonality.DivisorialGonalityLeLaplacian (m : Nat) (k : Int) : Prop
+'FerrersRookGonality.DivisorialGonalityLeLaplacian' does not depend on any axioms
+FerrersRookGonality.ferrers_rook_F5_counterexample :
+  FerrersRookGonality.DivisorialGonalityLe 4 4 ∧
+    FerrersRookGonality.DivisorialGonalityLeLaplacian 4 4 ∧
+      FerrersRookGonality.degDxy 4 2 3 = 5 ∧ ∀ (x y : Nat), 2 ≤ x → 2 ≤ y → 5 ≤ FerrersRookGonality.degDxy 4 x y
+'FerrersRookGonality.ferrers_rook_F5_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+FerrersRookGonality.ferrers_rook_unbounded_error (K : Nat) :
+  ∃ m, 4 ≤ m ∧ FerrersRookGonality.DivisorialGonalityLe m ↑m ∧ K ≤ FerrersRookGonality.degDxy m 2 3 - m
+'FerrersRookGonality.ferrers_rook_unbounded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+FerrersRookGonality.ferrers_rook_ratio_to_half :
+  (∀ (m : Nat), 4 ≤ m → 2 * m - 3 < 2 * m) ∧
+    ∀ (k : Nat), 0 < k → ∃ M, 4 ≤ M ∧ ∀ (m : Nat), M ≤ m → 2 * k * m < (k + 2) * (2 * m - 3)
+'FerrersRookGonality.ferrers_rook_ratio_to_half' depends on axioms: [propext, Quot.sound]

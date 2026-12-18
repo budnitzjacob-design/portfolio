@@ -1,0 +1,30 @@
+No universal partial cycle of order five on five symbols
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks Theorem 1 and Corollary 2. It rules out the exact cover with literal predecessor and successor overlaps and rules out the cyclic (5,5,1) object. The seven finite refutations are kernel checked.
+
+Gemini authored the Lean supplement. OpenAI Codex independently compared the declarations with the manuscript and replayed the exact distributed ZIP on Apple Silicon.
+
+83ae1134d8652c83bc879d6cec291f5cde2c23ed2836a0bf1f397cb303f978a7  manuscripts/five-symbol-upcycles.pdf
+5849cf3290f03e376d9843a4a2747c2d90a09972e186c7e062aa82fa3579fe08  lean-verification/five-symbol-upcycles-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent theorem types, build output and transitive axioms
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'UpcycleRUP.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpcycleFive.no_graph_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpcycleFive.no_upcycle_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpcycleFive.no_cyclic_upcycle_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpcycleFive.published_theorem1_no_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpcycleFive.published_corollary2_no_5_5_1_upcycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpcycleFive.no_graph' depends on axioms: [propext, Quot.sound]
+'UpcycleFive.no_upcycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpcycleFive.no_cyclic_upcycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+UpcycleFive.published_theorem1_no_subset (S : UpcycleFive.Word → Prop) : ¬UpcycleFive.PublishedTheorem1Subset S
+'UpcycleFive.published_theorem1_no_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+UpcycleFive.published_corollary2_no_5_5_1_upcycle {m : Nat} (cycle : Fin m → UpcycleFive.Cell) :
+  ¬UpcycleFive.PublishedUpcycle551 cycle
+'UpcycleFive.published_corollary2_no_5_5_1_upcycle' depends on axioms: [propext, Classical.choice, Quot.sound]

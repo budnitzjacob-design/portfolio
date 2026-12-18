@@ -1,0 +1,28 @@
+Losing Positions in Global Mem
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the normal-play losing-position characterization for arbitrary finite heap lists with shared memory, and the terminal-position characterization for the strict-increase rule.
+
+Gemini authored the Lean supplement. OpenAI Codex independently compared the declarations with the manuscript and replayed the exact distributed ZIP on Apple Silicon.
+
+fef5b2c2329673a843de23a3084b7642bf68f282ed680f30a0cfda88c29c7e70  manuscripts/losing-positions-in-global-mem.pdf
+1fb3a4f1a53600beac5686443d1484da42865e02eeb187c1505a54d698bffacb  lean-verification/losing-positions-in-global-mem-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent theorem types, build output and transitive axioms
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'GlobalMem.determinacy_and_exclusivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalMem.move_from_balanced_unbalanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalMem.exists_move_to_balanced_of_unbalanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalMem.globalMem_losing_iff_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalMem.strictGlobalMem_losing_iff_all_le_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+GlobalMem.globalMem_losing_iff_balanced (pos : GlobalMem.GlobalMemPos) :
+  GlobalMem.IsLosing pos ↔ GlobalMem.IsBalanced pos
+'GlobalMem.globalMem_losing_iff_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+GlobalMem.strictGlobalMem_losing_iff_all_le_k (pos : GlobalMem.GlobalMemPos) :
+  (GlobalMem.StrictIsLosing pos ↔ ∀ (h : Nat), h ∈ pos.heaps → h ≤ pos.k) ∧
+    (GlobalMem.StrictIsLosing pos ↔ GlobalMem.StrictIsTerminal pos)
+'GlobalMem.strictGlobalMem_losing_iff_all_le_k' depends on axioms: [propext, Classical.choice, Quot.sound]

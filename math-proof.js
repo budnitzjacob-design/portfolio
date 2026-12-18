@@ -431,6 +431,13 @@ function selectProof(proofId = proofIdFromLocation(), revealInIndex = false) {
   source.hidden = !record.dataset.source;
   if (record.dataset.source) source.href = new URL(record.dataset.source, baseOrigin).href;
   else source.removeAttribute('href');
+  const supplement = $('#lean-supplement');
+  supplement.hidden = !record.dataset.leanDownload;
+  if (record.dataset.leanDownload) {
+    supplement.href = new URL(record.dataset.leanDownload, baseOrigin).href;
+  } else {
+    supplement.removeAttribute('href');
+  }
   const paper = record.dataset.pdf;
   readerFiles.hidden = !paper;
   $('.files').hidden = Boolean(paper);

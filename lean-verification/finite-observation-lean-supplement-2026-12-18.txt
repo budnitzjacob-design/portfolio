@@ -1,0 +1,73 @@
+What finite Boolean observations can decide
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks finite observability and both bounds for the minimum number of unrestricted Boolean coordinates, using the realized membership patterns. It also checks the bounded-automaton construction and the unary obstruction.
+
+Gemini authored the Lean supplement. OpenAI Codex independently compared the declarations with the manuscript and replayed the exact distributed ZIP on Apple Silicon.
+
+2c38b3bc2b8eebf6a3d6cd96582859b82a79efe59aceb930ae0b96994adc3983  manuscripts/finite-observation.pdf
+44f172d3673c1fc35147c658d8be18168b135659ebf3a95281b5e7233196f5e0  lean-verification/finite-observation-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent theorem types, build output and transitive axioms
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'FiniteObservability.finite_observability_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteObservability.infinite_class_not_finitely_observable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteObservability.unparameterized_subregular_not_finitely_observable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiniteObservability.bounded_dfa_finitely_observable_and_linearly_separable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiniteObservability.aperiodic_linear_separability_barrier' depends on axioms: [propext, Quot.sound]
+'FiniteObservability.ceilLog2_le_iff' depends on axioms: [propext, Quot.sound]
+'FiniteObservability.optimal_observation_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteObservability.optimal_observation_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteObservability.pattern_and_language_exponential_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteObservability.unary_aperiodic_dfa_is_aperiodicPred' depends on axioms: [propext, Quot.sound]
+'FiniteObservability.twoStateToggleDFA_recognizes_even_and_single_bit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiniteObservability.finite_observation_complete_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteObservability.finite_observation_complete_theorem :
+  (∀ {α : Type} (C : FiniteObservability.Lang α → Prop),
+      FiniteObservability.FinitelyObservable C ↔ FiniteObservability.FiniteClass C) ∧
+    (∀ {α : Type} (C : FiniteObservability.Lang α → Prop) (s n : Nat),
+        1 ≤ s →
+          FiniteObservability.HasExactlyPatterns C s →
+            ∀ (Φ : FiniteObservability.FeatureMap α n),
+              (∀ (L : FiniteObservability.Lang α), C L → FiniteObservability.ObservableBy Φ L) →
+                s ≤ 2 ^ n ∧ FiniteObservability.ceilLog2 s ≤ n) ∧
+      (∀ {α : Type} (C : FiniteObservability.Lang α → Prop) (s : Nat),
+          1 ≤ s →
+            FiniteObservability.HasExactlyPatterns C s →
+              ∃ Φ, ∀ (L : FiniteObservability.Lang α), C L → FiniteObservability.ObservableBy Φ L) ∧
+        (∀ {q : Nat} (M : FiniteObservability.DFA q 1),
+            (FiniteObservability.IsAperiodicTrans fun s => M.trans s 0) →
+              FiniteObservability.AperiodicPred fun w =>
+                M.accept (FiniteObservability.dfaRun M M.start (List.map (fun x => 0) w))) ∧
+          (∀ (w : List Unit),
+              FiniteObservability.LEven w ↔
+                FiniteObservability.dfaLang FiniteObservability.twoStateToggleDFA (List.map (fun x => 0) w)) ∧
+            ∃ Φ, FiniteObservability.ObservableBy Φ FiniteObservability.LEven
+'FiniteObservability.finite_observation_complete_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteObservability.pattern_and_language_exponential_bounds {α : Type} (C : FiniteObservability.Lang α → Prop) :
+  (∀ (s : Nat), FiniteObservability.HasExactlyPatterns C s → FiniteObservability.FiniteClassBounded C (2 ^ s)) ∧
+    ∀ (m : Nat), FiniteObservability.FiniteClassBounded C m → FiniteObservability.HasAtMostPatterns C (2 ^ m)
+'FiniteObservability.pattern_and_language_exponential_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteObservability.bounded_dfa_finitely_observable_and_linearly_separable (q s : Nat) (hq : 0 < q) :
+  ∃ K Φ,
+    (∀ (L : FiniteObservability.Lang (Fin s)),
+        FiniteObservability.REG_le q s L → FiniteObservability.ObservableBy Φ L) ∧
+      ∀ (L : FiniteObservability.Lang (Fin s)),
+        FiniteObservability.REG_le q s L → FiniteObservability.LinearlySeparable Φ L
+'FiniteObservability.bounded_dfa_finitely_observable_and_linearly_separable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FiniteObservability.aperiodic_linear_separability_barrier (n : Nat) (P : Fin n → List Unit → Bool)
+  (hP : ∀ (i : Fin n), FiniteObservability.AperiodicPred (P i)) (g : (Fin n → Bool) → Prop) :
+  ¬∀ (w : List Unit), FiniteObservability.LEven w ↔ g fun i => P i w
+'FiniteObservability.aperiodic_linear_separability_barrier' depends on axioms: [propext, Quot.sound]

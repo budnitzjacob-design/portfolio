@@ -1,0 +1,53 @@
+The second Zagreb index and maximum density
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the denominator-cleared independent sampling bound for finite simple graphs and the adjacency-square obstruction. The real spectral inequality, general cycle-rank bound and asymptotic limit remain written proofs.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+e367a64f68285b6372d23a402b4006a25bf3c7e630df8547877228a0aafff23d  manuscripts/zagreb-density.pdf
+429e61569334cdfc22808ebc3552b6cf5dccb7fecc5e8e59d46cea6d78ed69cd  manuscripts/sources/zagreb-density-verification.zip
+47a381a05d96eec944fef33fb495004a036f38bbfe992bf4f8972c21a7448e80  lean-verification/zagreb-density-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'ZagrebDensity.FinGraph.adj_unit_norm_sq' depends on axioms: [Quot.sound]
+'ZagrebDensity.FinGraph.adjSq_diag' depends on axioms: [Quot.sound]
+'ZagrebDensity.FinGraph.expScaled_one' depends on axioms: [propext, Quot.sound]
+'ZagrebDensity.FinGraph.expScaled_ind' depends on axioms: [propext, Quot.sound]
+'ZagrebDensity.FinGraph.expScaled_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZagrebDensity.FinGraph.expScaled_card' depends on axioms: [propext, Quot.sound]
+'ZagrebDensity.FinGraph.expScaled_twoInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZagrebDensity.FinGraph.zagreb_density_sampling_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZagrebDensity.FinGraph.adjSq_zero_off_diag_forces_neighbors_leaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZagrebDensity.peak_int' depends on axioms: [propext, Quot.sound]
+'ZagrebDensity.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZagrebDensity.sparse_class_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZagrebDensity.c2_split_bound' depends on axioms: [propext, Quot.sound]
+'ZagrebDensity.c3_bound' depends on axioms: [propext, Quot.sound]
+'ZagrebDensity.corona_leaf_M2_contribution' does not depend on any axioms
+'ZagrebDensity.k4_minus_e_limit_ratio' does not depend on any axioms
+'ZagrebDensity.clique_corona_limit' depends on axioms: [propext, Quot.sound]
+'ZagrebDensity.clique_cycle_rank' depends on axioms: [propext, Quot.sound]
+@ZagrebDensity.FinGraph.zagreb_density_sampling_bound : ∀ {n : Nat} (G : ZagrebDensity.FinGraph n),
+  2 ≤ n →
+    ∀ (Δ : Nat),
+      0 < Δ →
+        (∀ (v : Fin n), G.deg v ≤ Δ) →
+          ∀ (D_num D_den : Nat),
+            (∀ (S : Fin n → Bool), D_den * G.twoInside S ≤ D_num * ZagrebDensity.FinGraph.cardIn S) →
+              D_den * G.twoM2 ≤ D_num * G.twoE * Δ
+@ZagrebDensity.FinGraph.adjSq_diag : ∀ {n : Nat} (G : ZagrebDensity.FinGraph n) (u : Fin n), G.adjSq u u = G.deg u
+@ZagrebDensity.FinGraph.adjSq_zero_off_diag_forces_neighbors_leaves : ∀ {n : Nat} (G : ZagrebDensity.FinGraph n)
+  (u : Fin n),
+  (∀ (v : Fin n), v ≠ u → G.adjSq u v = 0) → ∀ {w : Fin n}, G.adj u w = true → ∀ {v : Fin n}, G.adj w v = true → v = u
+ZagrebDensity.c2_split_bound : ∀ (k : Nat), 1 ≤ k → 2 * min (k * (k - 1) / 2) (k + 1) * 2 ≤ 5 * k
+ZagrebDensity.clique_corona_limit : ∀ (h : Nat), 1 ≤ h → 2 * h + h * (h - 1) = h * (h + 1)
+'ZagrebDensity.FinGraph.zagreb_density_sampling_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+REPLAY_OK

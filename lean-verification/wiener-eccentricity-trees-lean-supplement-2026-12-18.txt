@@ -1,0 +1,68 @@
+The Wiener index minus total eccentricity on trees
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the path distance, eccentricity and Wiener increment formulas, distance preservation under leaf attachment, the conditional strict leaf comparison and the value of the eight-vertex tie example. The exhaustive base and global tree induction are supplied in the manuscript and its enumeration.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+a74bc55a78ec0ea9a337d54b6690da6d9e5f8dc40b881a8345c20c9617f7bf1d  manuscripts/wiener-eccentricity-trees.pdf
+14d71ccc3cc44847d29ee937077e56e2940375a69859d9fd70d291a654de2797  manuscripts/sources/wiener-eccentricity-trees-verification.zip
+a20ae061db1808e5c5dabc6f3b1bd00b0708da5f6431f4a6b5fb6894f857abca  lean-verification/wiener-eccentricity-trees-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'WienerEccTrees.pathGraph_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.pathGraph_ecc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.pathGraph_diam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.pathGraph_totalEcc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.pathGraph_E_step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.pathGraph_twoW_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.pathGraph_twoF_step_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.pathGraph_twoF_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.pathGraph_twoF_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.pathGraph_twoF_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.pathGraph_twoF_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.pathGraph_twoF_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.pathGraph_twoF_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.attachLeaf_dist_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.attachLeaf_dist_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.attachLeaf_ecc_old_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.attachLeaf_twoW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.attachLeaf_totalEcc_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.attachLeaf_twoF_step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.path_dist_sum_identity' depends on axioms: [propext, Quot.sound]
+'WienerEccTrees.leaf_attachment_pos_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.leaf_path_term_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.leaf_gap_reduction' depends on axioms: [propext, Quot.sound]
+'WienerEccTrees.leaf_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.leaf_gap_2_4' depends on axioms: [propext, Quot.sound]
+'WienerEccTrees.leaf_gap_3_6' depends on axioms: [propext, Quot.sound]
+'WienerEccTrees.leaf_step_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerEccTrees.order8_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+WienerEccTrees.pathGraph_dist : ∀ (n : Nat) (i j : Fin n),
+  (WienerEccTrees.pathGraph n).dist i j = WienerEccTrees.natDist ↑i ↑j
+WienerEccTrees.pathGraph_totalEcc : ∀ (N : Nat), (WienerEccTrees.pathGraph N).totalEcc = (3 * N * N - 2 * N) / 4
+WienerEccTrees.pathGraph_twoW_step : ∀ (N : Nat),
+  (WienerEccTrees.pathGraph (N + 1)).twoW = (WienerEccTrees.pathGraph N).twoW + N * (N + 1)
+@WienerEccTrees.attachLeaf_dist_old : ∀ {n : Nat} (G : WienerEccTrees.FinGraph n) (p : Fin n),
+  G.IsConnected → ∀ (u v : Fin n), (WienerEccTrees.attachLeaf G p).dist u.castSucc v.castSucc = G.dist u v
+WienerEccTrees.leaf_step_strict : ∀ (d r h : Nat),
+  2 * h ≤ d →
+    h ≤ r →
+      1 ≤ h →
+        8 ≤ d + r →
+          ∀ (G : WienerEccTrees.FinGraph (d + r)) (p : Fin (d + r)),
+            G.IsConnected →
+              2 * ↑(d + r + WienerEccTrees.FinGraph.sumFin fun u => G.dist p u) -
+                    2 * ↑((WienerEccTrees.attachLeaf G p).ecc (Fin.last (d + r))) ≤
+                  ↑d * (↑d + 1) + 2 * (↑r - 2) * ↑d + 2 * ↑h * (↑h + 1) - (↑h - 1) * (2 * ↑d - ↑h) →
+                (WienerEccTrees.attachLeaf G p).twoF - G.twoF <
+                  (WienerEccTrees.pathGraph (d + r + 1)).twoF - (WienerEccTrees.pathGraph (d + r)).twoF
+WienerEccTrees.order8_tie : WienerEccTrees.tieTree8.IsConnected ∧
+  ¬WienerEccTrees.tieTree8.IsPath ∧ WienerEccTrees.tieTree8.twoF = (WienerEccTrees.pathGraph 8).twoF
+'WienerEccTrees.order8_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+REPLAY_OK

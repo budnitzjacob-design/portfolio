@@ -1,0 +1,77 @@
+Two Sombor energies on biregular graphs
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the ordered-group subset-sum argument, the gcd and coprime radicand reductions, and explicit spirograph matrix and eigenvector identities. The number-field transfer, general descent and complete spectral conclusions remain written proofs.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+eb87dc9ae23c368fa3454f7e128607367bf81fe8e3d78d1fc2cef6445b5a176a  manuscripts/sombor-energy-weights.pdf
+42f1ac465e1f744e608919c62dbcb75c62d0791f36a43ce7d1a69239e4c47a78  manuscripts/sources/sombor-energy-weights-verification.zip
+629b2b489447279d7efc7b2e73baffcd639e88c20f95c715d35373124d9a0fd8  lean-verification/sombor-energy-weights-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'SomborEnergyWeights.sqrt2_irrational' depends on axioms: [propext, Quot.sound]
+'SomborEnergyWeights.split_graph_irrational_step' depends on axioms: [propext, Quot.sound]
+'SomborEnergyWeights.OrdAbGroup.two_posSum_eq_absSum_of_trace_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SomborEnergyWeights.OrdAbGroup.maskSum_le_posSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SomborEnergyWeights.OrdAbGroup.maskSum_eq_posSum_forces_signs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SomborEnergyWeights.OrdAbGroup.lemma1_galois_sign_constraint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SomborEnergyWeights.bipartite_radicand_reduction' depends on axioms: [propext, Quot.sound]
+'SomborEnergyWeights.coprime_left_sum_sq' depends on axioms: [propext, Quot.sound]
+'SomborEnergyWeights.coprime_right_sum_sq' depends on axioms: [propext, Quot.sound]
+'SomborEnergyWeights.isSquare_of_mul_eq_sq_coprime' depends on axioms: [propext, Quot.sound]
+'SomborEnergyWeights.example_K12_radicand_not_square' depends on axioms: [propext, Quot.sound]
+'SomborEnergyWeights.example_K34_sum_sq_is_square' does not depend on any axioms
+'SomborEnergyWeights.example_K34_radicand_not_square' depends on axioms: [propext, Quot.sound]
+'SomborEnergyWeights.regular_radicand_not_square' depends on axioms: [propext, Quot.sound]
+'SomborEnergyWeights.split_graph_char_poly_scaling' depends on axioms: [propext]
+'SomborEnergyWeights.split_graph_total_trace_zero' depends on axioms: [propext, Quot.sound]
+'SomborEnergyWeights.split_graph_det_neg' depends on axioms: [propext, Quot.sound]
+'SomborEnergyWeights.Z25.spiro33_antisymmetric_eig_sq' does not depend on any axioms
+'SomborEnergyWeights.Z25.spiro33_symmetric_eig_sq' does not depend on any axioms
+'SomborEnergyWeights.Z25.spiro33_eig56_pos' depends on axioms: [propext]
+'SomborEnergyWeights.Z25.spiro33_eig56_neg' depends on axioms: [propext]
+'SomborEnergyWeights.Z25.spiro33_eig16_pos' depends on axioms: [propext]
+'SomborEnergyWeights.Z25.spiro33_eig16_neg' depends on axioms: [propext]
+'SomborEnergyWeights.Z25.spiro33_ker1' depends on axioms: [propext]
+'SomborEnergyWeights.Z25.spiro33_ker2' depends on axioms: [propext]
+'SomborEnergyWeights.Z25.spiro33_ker3' depends on axioms: [propext]
+'SomborEnergyWeights.Z25.spiro33_trace_A_sq' does not depend on any axioms
+'SomborEnergyWeights.spiro33_total_energy' does not depend on any axioms
+'SomborEnergyWeights.spiro33_disjoint_union_energy' does not depend on any axioms
+@SomborEnergyWeights.OrdAbGroup.lemma1_galois_sign_constraint : ∀ {α : Type} (G : SomborEnergyWeights.OrdAbGroup α)
+  (ps : List (α × Bool)),
+  G.maskSum ps = G.posSum (SomborEnergyWeights.OrdAbGroup.vals ps) → ∀ (x : α), (x, true) ∈ ps → G.le G.zero x
+SomborEnergyWeights.bipartite_radicand_reduction : ∀ (r s : Nat),
+  have g := r.gcd s;
+  have u := r / g;
+  have v := s / g;
+  r * s * (r * r + s * s) = g * g * (g * g) * (u * v * (u * u + v * v))
+SomborEnergyWeights.split_graph_char_poly_scaling : ∀ (a b w q : Int),
+  4 * (q * q) - 2 * q * (a - 1) - 16 * a * b * w * w = 2 * q * (2 * q) - 2 * q * (a - 1) - 4 * (4 * a * b * w * w)
+SomborEnergyWeights.Z25.spiro33_eig56_pos : ∀ (i : Fin 7),
+  SomborEnergyWeights.Z25.matVec SomborEnergyWeights.Z25.eigVec56Pos i =
+    (SomborEnergyWeights.Z25.ofInt 56).smul SomborEnergyWeights.Z25.eigVec56Pos i
+SomborEnergyWeights.Z25.spiro33_trace_A_sq : List.foldr
+    (fun i acc =>
+      (List.foldr (fun j a => ((SomborEnergyWeights.Z25.adj7 i j).mul (SomborEnergyWeights.Z25.adj7 j i)).add a)
+            SomborEnergyWeights.Z25.zero (List.finRange 7)).add
+        acc)
+    SomborEnergyWeights.Z25.zero (List.finRange 7) =
+  SomborEnergyWeights.Z25.ofInt (2 * (56 * 56 + 16 * 16))
+SomborEnergyWeights.spiro33_total_energy : 2 * (16 + 56) = 144
+'SomborEnergyWeights.OrdAbGroup.lemma1_galois_sign_constraint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+REPLAY_OK

@@ -1,0 +1,62 @@
+Two Sombor indices at fixed cyclomatic number
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the connected-graph cut decomposition, parity and degree cases, including the single-leaf degree characterization and rational radical bounds. The real-valued extrema, equality propagation and general attaining constructions remain written proofs.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+b873041d61f342af79cf25eae1548e87366e4aafc7ad56172affec2a8a2cea32  manuscripts/sombor-cut.pdf
+49c46453820194be2bdedadf640939ac380354df2043114fc357e3102fe9c758  manuscripts/sources/sombor-cut-verification.zip
+b1e34d09880ce5e692347421871a7f12f85b153724dbab132bcb6191f2f26c10  lean-verification/sombor-cut-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'SomborCut.radical_intervals' does not depend on any axioms
+'SomborCut.radical_cost_comparisons_int' does not depend on any axioms
+'SomborCut.edge_cost_monotonicity_keys' does not depend on any axioms
+'SomborCut.cut_lower' depends on axioms: [propext, Quot.sound]
+'SomborCut.single_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SomborCut.FinGraph.cutSize_add_twoInside' depends on axioms: [propext, Quot.sound]
+'SomborCut.FinGraph.cutSize_pos_of_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SomborCut.FinGraph.deg_pos_of_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SomborCut.FinGraph.twoInside_even' depends on axioms: [propext, Quot.sound]
+'SomborCut.FinGraph.cutSize_ge_two_of_deg_two_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SomborCut.FinGraph.deg_sum_cyclomatic' depends on axioms: [propext, Quot.sound]
+'SomborCut.FinGraph.exists_deg_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SomborCut.FinGraph.exists_deg_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SomborCut.FinGraph.single_leaf_no_deg2_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SomborCut.FinGraph.leaves_not_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SomborCut.FinGraph.sombor_cut_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+SomborCut.radical_intervals : 1414 ^ 2 < 2 * 1000 ^ 2 ∧
+  2 * 1000 ^ 2 < 1415 ^ 2 ∧
+    2236 ^ 2 < 5 * 1000 ^ 2 ∧
+      5 * 1000 ^ 2 < 2237 ^ 2 ∧
+        3162 ^ 2 < 10 * 1000 ^ 2 ∧ 10 * 1000 ^ 2 < 3163 ^ 2 ∧ 3605 ^ 2 < 13 * 1000 ^ 2 ∧ 13 * 1000 ^ 2 < 3606 ^ 2
+SomborCut.radical_cost_comparisons_int : 3 * 1415 - 3162 ≤ 3 * 361 ∧
+  3 * 424 ≤ 6 * 1414 - 2 * 3606 ∧
+    361 < 424 ∧
+      3606 - 2 * 1414 ≤ 778 ∧
+        821 ≤ 2236 - 1415 ∧
+          778 < 821 ∧
+            164 ≤ 1414 - 1250 ∧ 3 * 359 < 3 * 1414 - 3163 ∧ 6 * 1415 - 2 * 3605 < 3 * 428 ∧ 164 + 359 = 523 ∧ 428 < 523
+@SomborCut.FinGraph.cutSize_add_twoInside : ∀ {n : Nat} (G : SomborCut.FinGraph n) (S : Fin n → Bool),
+  G.cutSize S + G.twoInside S = G.degSumIn S
+@SomborCut.FinGraph.single_leaf_no_deg2_char : ∀ {n : Nat} (G : SomborCut.FinGraph n) (m l : Nat),
+  G.IsConnected →
+    3 ≤ l →
+      2 * l - 1 ≤ n →
+        G.twoE = 2 * m →
+          m + 1 = n + l →
+            (∀ (u : Fin n), G.deg u ≠ 2) →
+              (SomborCut.FinGraph.cardIn fun u => decide (G.deg u = 1)) = 1 →
+                have S3 := fun u => decide (3 ≤ G.deg u);
+                have extra := SomborCut.FinGraph.sumFin fun u => if S3 u = true then G.deg u - 3 else 0;
+                n = 2 * l ∧ extra = 0 ∨ n = 2 * l - 1 ∧ extra = 1
+@SomborCut.FinGraph.sombor_cut_dichotomy : ∀ {n : Nat} (G : SomborCut.FinGraph n) (m l : Nat),
+  G.IsConnected → 3 ≤ l → 2 * l - 1 ≤ n → G.twoE = 2 * m → m + 1 = n + l → G.SomborCutCase l
+'SomborCut.FinGraph.sombor_cut_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+REPLAY_OK

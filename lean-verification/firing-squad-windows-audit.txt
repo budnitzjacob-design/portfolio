@@ -5,10 +5,10 @@ In Partnership with Luminal (https://www.luminal.com/)
 Lean 4.36.0 checks timing inequalities, marker catches, clock identities and interval coverage. The written proof supplies the local rule, isolation of the segment simulations, application of Mazoyer’s theorem and the asymptotic conclusion. Python checks 15 lengths and a blank window. The full theorem has no end-to-end Lean proof.
 See page 6 for the statement map. Earlier auxiliary lemmas are included in the audit for reproducibility.
 
-c677086bd5025bf6a7eb3a8e89d3fe2778f2a7912678936ddea2664cc6ba50a0  manuscripts/firing-squad-windows.pdf
-0c273a65ffb8c130abde6c645fa7cd4763e0f293b75d9c994f8a9cfd2458d360  manuscripts/sources/firing-squad-windows-verification.zip
-c677086bd5025bf6a7eb3a8e89d3fe2778f2a7912678936ddea2664cc6ba50a0  Windows.pdf
-cc3cd0b0544a528002e110a5bae3fc6162c02e1dd589b555bc0121cb4aa8f7b7  Windows.tex
+fbee75921e5516010f9a43cc533bb63053797a29e698cfa39baed6627e213f81  manuscripts/firing-squad-windows.pdf
+04fddec53cc03a6c372d921a099ec8725ebc44973ea81d56bb28f63bba5a427f  manuscripts/sources/firing-squad-windows-verification.zip
+fbee75921e5516010f9a43cc533bb63053797a29e698cfa39baed6627e213f81  Windows.pdf
+ce9f639879887045daed108a85db397361b36ce21a9545f9d51c38233caadfaf  Windows.tex
 d20632fb4a069b876ffcc5cf6ba9d3472fde7d9d70ab82d560ab2efc1d8672c8  README.md
 8e9d7bcbdc74164d7122a412422422451554183ae1d86d5023776da1c3fb8c15  expected.txt
 f234b70179adec1882e0291df4867665ca251b568a0db966e88656cb97944197  universalwindow.py

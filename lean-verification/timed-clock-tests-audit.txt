@@ -1,5 +1,5 @@
-17af6430d4394f1f6c162f486517d6c3506270a6ec0d7e419ff5d8809c21817f  manuscripts/timed-clock-tests.pdf
-93ec3971123d62f60cab44df56caf159bd9782a552b2c766a510fe89c9cba33f  manuscripts/sources/timed-clock-tests-verification.zip
+91c3e8b3d2d36f7d7d9bb356a05ec17e7fb40b11c251e35e299e3fb85b685820  manuscripts/timed-clock-tests.pdf
+aa621453074d2f68379971d89a2145e31472e60d3e2ca7854837bba1d2818d6b  manuscripts/sources/timed-clock-tests-verification.zip
 
 Lean checks the forbidden-pair formula and automaton separation, both alternating and deterministic witnesses for the second test and its one-clock lower bound in the supplied time-domain interface. The real-time specialization is written.
 

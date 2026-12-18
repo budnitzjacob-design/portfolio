@@ -1,5 +1,5 @@
-d0b8b888694841efc3bf92e2e08133864c85d9ee24b2fb68ec9539ee3e975782  manuscripts/planar-minimax.pdf
-ba9438a60bd74cb0b895c618f4a76f264e60daf24e13cba6395a91932eb600a3  manuscripts/sources/planar-minimax-verification.zip
+1eb0a7b556f93e46b9591892b820a827fbceeefa286539e4b1b1eeb3af9299dd  manuscripts/planar-minimax.pdf
+ba5685ee0bf1e55ff2152bb9d26dee60d93194c0716384f0501a8477d1b0a234  manuscripts/sources/planar-minimax-verification.zip
 
 Lean checks the arithmetic of rerooting, maximization over branch gains and dominance of partial scores. The graph interpretation, exhaustive construction and polynomial bound are written proofs. Python checks small orders independently and reproduces Table 5.1.
 

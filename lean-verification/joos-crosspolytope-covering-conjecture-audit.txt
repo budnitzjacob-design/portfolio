@@ -1,0 +1,44 @@
+Joós’s Crosspolytope Covering Conjecture
+Jacob Budnitz · December 18, 2026
+
+Exact claim
+For d≥4 the radius for 2d+3 translates of the scaled d-dimensional
+crosspolytope is (d−1)/d. The priority claim concerns d≥6, the precise
+range of Joós’s Conjecture 2.
+
+Verification
+The written proof uses the l1 distances among vertices and facet centers
+and Payan’s theorem. Run python3 verify.py to check the geometry, odd
+walk and rational grid controls in dimensions 2–8.
+
+Prior comparison
+Joós Theorems 2–4 use the same axis centers and facet centers and settle
+the 2d+3 case in dimensions four and five. His Conjecture 2 asks about every
+d≥6. Theorem 5 instead uses 2d+4 translates.
+https://arxiv.org/html/2305.00569v2
+https://cdm.ucalgary.ca/article/download/77509/58520/271803
+
+Lyu–Chen–Wu Theorem 2 gives the same axis-center cover for all dimensions
+with 2d through 2d+2 translates. Their Theorem 3 is the 2d+3 case in dimension
+four. Their released SageMath package checks fourteen translates in
+dimension three. Liu–He–Wu Theorem 4 supplies a 100-point witness for
+that same dimension-three fourteen-translate result.
+https://www.mdpi.com/2227-7390/13/4/546
+https://github.com/lyuyunfang/Covering_functional_of_crosspolytopes
+https://www.mdpi.com/2227-7390/14/23/4364
+
+The Bounding-covering-functionals public package identifies its crosspolytope
+as four-dimensional and its exact certificate as gamma13_4d_direct.
+Lian–Zhang's separate manuscript treats the three-dimensional crosspolytope.
+https://github.com/lyuyunfang/Bounding-covering-functionals
+https://arxiv.org/abs/2103.10004
+
+Payan’s 1992 theorem supplies the chromatic obstruction once the graph is
+shown nonbipartite. The priority judgment covers the application to the
+high-dimensional covering lower bound and the resulting exact value.
+https://doi.org/10.1016/0012-365X(92)90319-B
+
+OpenAlex, DataCite, arXiv, GitHub, web queries and the QED, Diderot,
+aiXiv and AI Science registers were checked for the exact higher-dimensional
+threshold and related work. The comparison supports very, very likely
+priority for settling the conjecture in dimensions six and above.

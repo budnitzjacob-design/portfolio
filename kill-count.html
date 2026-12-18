@@ -408,7 +408,7 @@
 
   <div class="title">
     <!-- The archive builder synchronizes the displayed totals with the ranked rows below. -->
-    <h1 id="kill-title" aria-label="Kill count: 25">KILL COUNT: <span class="num" id="count" aria-hidden="true">25</span></h1>
+    <h1 id="kill-title" aria-label="Kill count: 34">KILL COUNT: <span class="num" id="count" aria-hidden="true">34</span></h1>
     <p class="tagline">
       <svg class="sprite" viewBox="0 0 11 8" aria-hidden="true"></svg>
       <span>CONJECTURES, THEOREMS AND OPEN QUESTIONS SHOT DOWN</span>
@@ -427,7 +427,7 @@
     </div>
     <ol class="list" id="list" tabindex="0" aria-label="Disproved claims. Scrollable list."></ol>
     <div class="board-foot">
-      <span id="tally" aria-live="polite">25 LIKELY PRIORITY</span>
+      <span id="tally" aria-live="polite">34 LIKELY PRIORITY</span>
       <span class="hint" id="hint">SCROLL FOR MORE</span>
     </div>
     <noscript><p>This list needs JavaScript. Public proofs are linked from the <a href="/mathematics" style="color:#35e6ff">proof archive</a>.</p></noscript>
@@ -563,6 +563,42 @@ const KILLS = [
     kill: "At length 87, four letters allow at most 70 holes in an unbordered partial word. Five letters attain the unrestricted optimum of 71. The original question is due to Blanchet-Sadri and coauthors.",
     links: [{ slug: "four-letters" }] },
 
+  { group: "priority", who: "Lundqvist–Schulze–Stokes", claim: "Conjectures 6.1 and 6.2 on symmetric liftings",
+    kill: "A fourfold-symmetric picture satisfies all required gain counts. Its two nonzero coplanarity equations coincide, leaving a nontrivial symmetric lifting.",
+    links: [{ slug: "gain-counts-and-fourfold-symmetry" }], lean: true },
+
+  { group: "priority", who: "Jain–Tu", claim: "Question 2.5 on treewidth and local Hilbert distortion",
+    kill: "Diamond metrics require arbitrarily large local Hilbert distortion even when the comparison graph has treewidth three.",
+    links: [{ slug: "unbounded-local-hilbert-distortion-at-treewidth-three" }] },
+
+  { group: "priority", who: "Paten–Woodruff", claim: "Conjecture 7.1 and Problem 7.2 on flagged tableaux",
+    kill: "A type A₃ Demazure crystal has no flagged skew realization. A flagged shifted function also has a negative key coefficient.",
+    links: [{ slug: "two-counterexamples-for-flagged-tableaux" }] },
+
+  { group: "priority", who: "Bujtás–Iršič Chenoweth–Klavžar–Zhang", claim: "Problem 1(ii) on the packing-domination gap in strong tori",
+    kill: "For two equal cycles of length 4d² + 2d + 1, the product of the factor values exceeds the strong-product value by 2d.",
+    links: [{ slug: "an-unbounded-packing-domination-gap" }] },
+
+  { group: "priority", who: "Burness–McMullin", claim: "Proposed composition characterization of multi-tiered strictly local functions",
+    kill: "Two length-preserving left-reading tier-based strictly 2-local functions compose to a function that defeats every finite choice of fixed input and output tiers.",
+    links: [{ slug: "composition-beyond-multi-tiered-strict-locality" }] },
+
+  { group: "priority", who: "Cerbai–Claesson–Ernst–Golab", claim: "Strict pattern maxima in the unrestricted comparison of Conjecture 8.8",
+    kill: "Patterns of length 16 with maxima 8 and 9 reverse the avoidance inequality at host lengths 24,000 and 48,000 when all host maxima are counted. Earlier reversals used equal pattern maxima or a fixed host maximum.",
+    links: [{ slug: "strict-maximum-counterexamples-for-cayley-permutations" }] },
+
+  { group: "priority", who: "Brandt–Bullinger–Wilczynski", claim: "Conjectured minimality of the fifteen-agent example",
+    kill: "A thirteen-agent anonymous hedonic game has strict generally single-peaked preferences and no individually stable partition.",
+    links: [{ slug: "no-individually-stable-partition-with-thirteen-agents" }] },
+
+  { group: "priority", who: "Herrman–Wisdom", claim: "Question 3.1 on one-leak resilience",
+    kill: "The Cartesian product Kₙ □ P₃ needs n + 2 initial vertices with one leak, up from n for ordinary forcing. The companion direct-product calculation also finds failures of resilience.",
+    links: [{ slug: "one-leak-forcing-across-three-complete-layers", label: "Cartesian product" }, { slug: "leaky-forcing-in-direct-products-with-the-paw", label: "Direct product" }] },
+
+  { group: "priority", who: "Barr–Biedl", claim: "Conjecture 2 on five-coupled-choosability of IO-graphs",
+    kill: "A 181-vertex IO-graph has a five-list assignment that blocks all twenty possible ordered color pairs at a boundary vertex and its exterior face.",
+    links: [{ slug: "an-io-graph-that-is-not-5-coupled-choosable" }] },
+
   { group: "novel", who: "Peca-Medlin", claim: "Conjecture 2 - GreedyComb",
     kill: "A comb with three 36-vertex teeth burns in ten rounds. Every GreedyComb starting offset needs eleven.",
     links: [{ slug: "greedy-combs" }], lean: true, top: true },
@@ -629,6 +665,15 @@ const KILLS = [
   { group: "novel", who: "Carey et al.", claim: "Equal slices of binary partial cycles",
     kill: "Zixuan He already refuted the general conjectures. For the fixed base here, doubling always leaves an equal cut and tripling is the least multiplier above one that prevents it.",
     links: [{ slug: "least-slicing-multiplier" }] },
+  { group: "novel", who: "Benedetti–Menara", claim: "Question 9.1 on normality of pure flag completions",
+    kill: "Trureturing gave a ten-vertex counterexample to normality preservation. The new construction exhibits an isolated facet in the full dual graph in every rank from four on.",
+    links: [{ slug: "isolated-facets-in-pure-flag-completions" }], lean: true },
+  { group: "novel", who: "Haugland–Omland", claim: "Question 2.3 on quadratic binary proper liftings",
+    kill: "He and Haislip previously ruled out quadratic proper liftings. The linear bound on an obstructed period and the exact character sum sharpen that result.",
+    links: [{ slug: "no-binary-proper-lifting-has-algebraic-degree-two" }] },
+  { group: "novel", who: "Gonçalves–Meneghel Silva", claim: "Product-uniform shadowing and Lipschitz shadowing",
+    kill: "Trureturing gave an earlier counterexample. The leading-zero metric here keeps the shift Lipschitz and gives exact worst tracing error 2⁻ⁿ⁻¹ at jump tolerance 4⁻ⁿ.",
+    links: [{ slug: "shadowing-without-lipschitz-shadowing-on-a-shift-space" }] },
 ];
 
 /* ---------- Render ---------- */

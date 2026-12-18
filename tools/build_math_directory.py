@@ -11,8 +11,8 @@ their own folders and match the subfield in Selected Results where applicable.
 
     python3 tools/build_math_directory.py path/to/math-proof.html
 
-Writes the directories and synchronizes displayed totals with the ranked rows
-in kill-count.html. Run with --check to verify the published files.
+Writes the directories and synchronizes the displayed archive and Kill Count
+totals. Run with --check to verify the published files.
 New entries receive the Eastern date of the build that registers them.
 """
 import argparse
@@ -92,11 +92,11 @@ def read_priority_kills(kill_page):
     return [body for group, body in zip(rows[1::2], rows[2::2]) if group == 'priority']
 
 
-def sync_kill_count(page, count, *patterns):
+def sync_count(page, count, *patterns):
     for pattern in patterns:
         page, replaced = re.subn(pattern, lambda match: f'{match[1]}{count}{match[2]}', page)
         if replaced != 1:
-            raise SystemExit(f'Expected one Kill Count display matching {pattern}')
+            raise SystemExit(f'Expected one count display matching {pattern}')
     return page
 
 
@@ -474,24 +474,37 @@ def main():
     kill_page = kill_path.read_text(encoding='utf-8')
     priority_kills = read_priority_kills(kill_page)
     kill_count = len(priority_kills)
-    updated_board = sync_kill_count(
+    updated_board = sync_count(
         kill_page, kill_count,
         r'(id="kill-title" aria-label="Kill count: )[0-9]+(")',
         r'(id="count"[^>]*>)[0-9]+(</span>)',
         r'(id="tally"[^>]*>)[0-9]+( LIKELY PRIORITY</span>)',
     )
-    updated_source = sync_kill_count(source, kill_count, KILL_COUNT_HEADER)
-    updated_selected = sync_kill_count(
+    updated_source = sync_count(source, kill_count, KILL_COUNT_HEADER)
+    selected_with_kill_count = sync_count(
         selected, kill_count, KILL_COUNT_HEADER, r'(<span>Kill Count \()[0-9]+(\)</span>)',
     )
     for path, original, updated in (
         (kill_path, kill_page, updated_board),
         (arguments.source, source, updated_source),
-        (selected_path, selected, updated_selected),
+        (selected_path, selected, selected_with_kill_count),
     ):
         if arguments.check and original != updated:
             raise SystemExit(f'{path} has a stale Kill Count. Expected {kill_count}. '
                              'Run python3 tools/build_math_directory.py math-proof.html')
+
+    archive_count = len(archive[2])
+    updated_selected = sync_count(
+        selected_with_kill_count, archive_count,
+        r'(title="Return to full )[0-9]+(-entry Proof Archive")',
+        r'(<span>All )[0-9]+( Proofs</span>)',
+        r'(<span>Proof Archive \()[0-9]+(\)</span>)',
+        r'(id="file-status" role="status">[0-9]+ objects \(from )[0-9]+( in archive\)</span>)',
+        r'(" \(from )[0-9]+( in archive\) · ")',
+    )
+    if arguments.check and selected_with_kill_count != updated_selected:
+        raise SystemExit(f'Selected Results has a stale archive size. Expected {archive_count}. '
+                         'Run python3 tools/build_math_directory.py math-proof.html')
 
     stats = luminal_stats(archive[2], priority_kills)
     stats_path = HERE / 'mathematics/luminal-stats.json'

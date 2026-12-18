@@ -1,0 +1,64 @@
+Strict-Maximum Counterexamples for Cayley Permutations
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the witness patterns, the block-count identities, and the exact rational separation at host lengths 24,000 and 48,000. It derives the strict comparison for counts that meet the stated ratio bounds. Establishing those bounds for the actual avoidance counts remains a written proof. At 24,000 the checked enclosures are μₗₒ > 64.7298 and vₕᵢ < 105.2472.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+9ae11e20a733da69af4d307a6d61913df83d19841f586b9e26da0be51ee37352  manuscripts/strict-maximum-counterexamples-for-cayley-permutations.pdf
+e9412079f881924ddd00d296e1ad98660e97f1151b3da7dc0b5c5c097a85b5e4  manuscripts/sources/strict-maximum-counterexamples-for-cayley-permutations.zip
+86d9c4aadd9872722641c10b0e0a06e154ae9b78b64c98536bbf808224475275  lean-verification/strict-maximum-counterexamples-for-cayley-permutations-ratio-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+CayleyStrict.IsCayleyPerm : List Nat → Prop
+CayleyStrict.Contains : List Nat → List Nat → Prop
+CayleyStrict.Avoids : List Nat → List Nat → Prop
+CayleyStrict.patP_is_cayley : CayleyStrict.IsCayleyPerm CayleyStrict.patP
+CayleyStrict.patQ_is_cayley : CayleyStrict.IsCayleyPerm CayleyStrict.patQ
+CayleyStrict.witness_patterns_spec : CayleyStrict.patP.length = 16 ∧
+  CayleyStrict.patQ.length = 16 ∧
+    CayleyStrict.wordMax CayleyStrict.patP = 8 ∧
+      CayleyStrict.wordMax CayleyStrict.patQ = 9 ∧
+        CayleyStrict.wordMax CayleyStrict.patP < CayleyStrict.wordMax CayleyStrict.patQ
+CayleyStrict.fubini_values : CayleyStrict.F 0 = 1 ∧
+  CayleyStrict.F 1 = 1 ∧ CayleyStrict.F 2 = 3 ∧ CayleyStrict.F 3 = 13 ∧ CayleyStrict.F 4 = 75 ∧ CayleyStrict.F 5 = 541
+CayleyStrict.fubWeighted_succ : ∀ (w : Nat → Nat) (m : Nat),
+  CayleyStrict.fubWeighted w (m + 1) = CayleyStrict.fubWeighted (fun r => r * w r + (r + 1) * w (r + 1)) m
+CayleyStrict.lemma2_c1_identity : ∀ (m : Nat), 2 * CayleyStrict.C1 m = CayleyStrict.F (m + 1) + CayleyStrict.F m
+CayleyStrict.lemma2_c2_identity : ∀ (m : Nat),
+  4 * CayleyStrict.C2 m = CayleyStrict.F (m + 2) + 3 * CayleyStrict.F (m + 1) + 2 * CayleyStrict.F m
+CayleyStrict.sqrt2pi_lo_sq_lt : (CayleyStrict.sqrt2pi_lo.mul CayleyStrict.sqrt2pi_lo).Lt
+  { num := 62831853, den := 10000000, pos := ⋯ }
+CayleyStrict.witness_24000_paper_bounds : CayleyStrict.w24000.snd.snd.fst.Lt
+    { num := 924757, den := 1000000, pos := ⋯ } ∧
+  { num := 954089, den := 1000000, pos := ⋯ }.Lt CayleyStrict.w24000.snd.snd.snd ∧
+    CayleyStrict.w24000.snd.snd.fst.Lt CayleyStrict.w24000.snd.snd.snd
+CayleyStrict.witness_24000_corrected_bounds : { num := 647298, den := 10000, pos := ⋯ }.Lt CayleyStrict.w24000.fst ∧
+  CayleyStrict.w24000.snd.fst.Lt { num := 1052472, den := 10000, pos := ⋯ }
+CayleyStrict.witness_48000_paper_bounds : { num := 1296175, den := 10000, pos := ⋯ }.Lt CayleyStrict.w48000.fst ∧
+  CayleyStrict.w48000.snd.fst.Lt { num := 2474029, den := 10000, pos := ⋯ } ∧
+    CayleyStrict.w48000.snd.snd.fst.Lt { num := 345103, den := 1000000, pos := ⋯ } ∧
+      { num := 908264, den := 1000000, pos := ⋯ }.Lt CayleyStrict.w48000.snd.snd.snd ∧
+        CayleyStrict.w48000.snd.snd.fst.Lt CayleyStrict.w48000.snd.snd.snd
+@CayleyStrict.Rat.lt_of_le_of_lt_of_le : ∀ {x u l y : CayleyStrict.Rat}, x.Le u → u.Lt l → l.Le y → x.Lt y
+@CayleyStrict.card_lt_of_ratio_lt : ∀ {cardP cardQ Fn : Nat} (hFn : Fn > 0),
+  { num := ↑cardP, den := Fn, pos := hFn }.Lt { num := ↑cardQ, den := Fn, pos := hFn } → cardP < cardQ
+@CayleyStrict.strict_reversal_24000 : ∀ {cardP cardQ : Nat},
+  CayleyStrict.AnalyticProbBridgeHyp 24000 cardP cardQ CayleyStrict.w24000.snd.snd.fst CayleyStrict.w24000.snd.snd.snd →
+    CayleyStrict.wordMax CayleyStrict.patP < CayleyStrict.wordMax CayleyStrict.patQ ∧ cardP < cardQ
+@CayleyStrict.strict_reversal_48000 : ∀ {cardP cardQ : Nat},
+  CayleyStrict.AnalyticProbBridgeHyp 48000 cardP cardQ CayleyStrict.w48000.snd.snd.fst CayleyStrict.w48000.snd.snd.snd →
+    CayleyStrict.wordMax CayleyStrict.patP < CayleyStrict.wordMax CayleyStrict.patQ ∧ cardP < cardQ
+'CayleyStrict.witness_patterns_spec' does not depend on any axioms
+'CayleyStrict.lemma2_c1_identity' depends on axioms: [propext, Quot.sound]
+'CayleyStrict.lemma2_c2_identity' depends on axioms: [propext, Quot.sound]
+'CayleyStrict.witness_24000_paper_bounds' depends on axioms: [propext, Quot.sound]
+'CayleyStrict.witness_24000_corrected_bounds' depends on axioms: [propext, Quot.sound]
+'CayleyStrict.witness_48000_paper_bounds' depends on axioms: [propext, Quot.sound]
+'CayleyStrict.strict_reversal_24000' depends on axioms: [propext, Quot.sound]
+'CayleyStrict.strict_reversal_48000' depends on axioms: [propext, Quot.sound]
+REPLAY_OK

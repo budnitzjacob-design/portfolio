@@ -1,0 +1,93 @@
+The fewest crossings among shortest dependency orders
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the active-frontier recurrence, the prefix cut bound, and a bound of 2(w+1)²nʷ for distinct cut states allowing any ordered subset of active vertices. Lean also checks the sixteen shortest orders in the example. The sharper state bound for the full frontier, centroid order cost, and end-to-end algorithm remain at written-proof scope.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+be7e9829742a5ca93d644b6d55de3b501f53d088777ece4cf39294face9a0bba  manuscripts/crossing-ties.pdf
+058b500e08249336d6972c779e92a622b6487a3b55a85a03c3c1dca9955f740b  manuscripts/sources/crossing-ties-verification.zip
+b450eca8057c1b46cf83451397ee772b8f7a556749c918165c1f414c4bd25941  lean-verification/crossing-ties-lean-state-count-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+@vdeg : {n : Nat} → SimpleGraphN n → Fin n → Nat
+MultLe : Nat → List Nat → Prop
+@unorderedEdges_mem_iff : ∀ {n : Nat} (G : SimpleGraphN n) (e : Fin n × Fin n),
+  e ∈ unorderedEdges G ↔ ↑e.fst < ↑e.snd ∧ G.adj e.fst e.snd = true
+@unorderedEdges_nodup : ∀ {n : Nat} (G : SimpleGraphN n), (unorderedEdges G).Nodup
+@nodup_length_le_of_inj : ∀ {α β : Type} [DecidableEq β] (xs : List α) (ys : List β) (f : α → β),
+  xs.Nodup →
+    (∀ (x : α), x ∈ xs → f x ∈ ys) →
+      (∀ (x : α), x ∈ xs → ∀ (x' : α), x' ∈ xs → f x = f x' → x = x') → xs.length ≤ ys.length
+minOpenChargeSum_le_self_of_le : ∀ (Delta t : Nat), 1 ≤ Delta → t ≤ Delta → minOpenChargeSum Delta t = t
+minOpenChargeSum_add_le : ∀ (Delta u d : Nat),
+  1 ≤ Delta → d ≤ Delta → minOpenChargeSum Delta (u + d) ≤ d + u + minOpenChargeSum Delta u
+multLe_sum_ge_minOpenChargeSum : ∀ (Delta : Nat),
+  1 ≤ Delta →
+    ∀ (xs : List Nat), (∀ (x : Nat), x ∈ xs → 1 ≤ x) → MultLe Delta xs → minOpenChargeSum Delta xs.length ≤ xs.sum
+@open_edges_charge_le_depLength : ∀ {n : Nat} (G : SimpleGraphN n) (Delta : Nat),
+  1 ≤ Delta →
+    (∀ (v : Fin n), vdeg G v ≤ Delta) →
+      ∀ (ord : List (Fin n)),
+        IsPermOrder n ord →
+          ∀ (cutLen : Nat) (R : Fin n → Bool),
+            (∀ (v : Fin n), R v = decide (cutLen ≤ posIn ord v)) →
+              minOpenChargeSum Delta (cutSize G R) ≤ depLength G ord
+@graph_cut_charge_bound : ∀ {n : Nat} (G : SimpleGraphN n) (Delta : Nat),
+  1 ≤ Delta →
+    (∀ (v : Fin n), vdeg G v ≤ Delta) →
+      ∀ (ord : List (Fin n)),
+        IsPermOrder n ord →
+          ∀ (cutLen : Nat) (R : Fin n → Bool),
+            (∀ (v : Fin n), R v = decide (cutLen ≤ posIn ord v)) →
+              cutSize G R * (cutSize G R + 1) ≤ 2 * Delta * depLength G ord
+@graph_cut_width_bound : ∀ {n : Nat} (G : SimpleGraphN n) (Delta B : Nat),
+  1 ≤ Delta →
+    (∀ (v : Fin n), vdeg G v ≤ Delta) →
+      (unorderedEdges G).length ≤ n - 1 →
+        ∀ (ord : List (Fin n)),
+          IsPermOrder n ord →
+            depLength G ord ≤ B →
+              ∀ (cutLen : Nat) (R : Fin n → Bool),
+                (∀ (v : Fin n), R v = decide (cutLen ≤ posIn ord v)) →
+                  cutSize G R ≤ min (n - 1) (natSqrt (2 * Delta * B))
+'Ties.unorderedEdges_nodup' depends on axioms: [propext, Quot.sound]
+'Ties.multLe_sum_ge_minOpenChargeSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.open_edges_charge_le_depLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.graph_cut_charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.graph_cut_width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@connected_cutEdges_determines_R : ∀ {n : Nat} (G : SimpleGraphN n),
+  IsConnected G →
+    ∀ (root : Fin n) (R1 R2 : Fin n → Bool),
+      R1 root = R2 root → cutEdgesOf G R1 = cutEdgesOf G R2 → ∀ (x : Fin n), R1 x = R2 x
+'Ties.connected_cutEdges_determines_R' depends on axioms: [propext, Quot.sound]
+@exists_cutEdge_for_active : ∀ {n : Nat} (G : SimpleGraphN n) (R : Fin n → Bool) (a : Fin n),
+  R a = false → isActive G R a = true → ∃ e, e ∈ cutEdgesOf G R ∧ leftEndOf R e = a
+'Ties.exists_cutEdge_for_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+@allPerms_length : ∀ {α : Type} (xs : List α), (allPerms xs).length = factorial xs.length
+'Ties.allPerms_length' depends on axioms: [propext, Quot.sound]
+@allKTuplesFrom_length_le : ∀ {α : Type} (xs : List α) (k : Nat),
+  (allKTuplesFrom xs k).length ≤ choose xs.length k * factorial k
+'Ties.allKTuplesFrom_length_le' depends on axioms: [propext, Quot.sound]
+@nodup_mem_allKTuplesFrom : ∀ {α : Type} [DecidableEq α] (xs ys : List α),
+  ys.Nodup → (∀ (a : α), a ∈ ys → a ∈ xs) → ys ∈ allKTuplesFrom xs ys.length
+'Ties.nodup_mem_allKTuplesFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+choose_mul_fact_le_fact : ∀ (c k : Nat), k ≤ c → choose c k * factorial k ≤ factorial c
+'Ties.choose_mul_fact_le_fact' depends on axioms: [propext, Quot.sound]
+@stateCodomainOf_length_le : ∀ {n : Nat} (G : SimpleGraphN n) (w : Nat),
+  (unorderedEdges G).length ≤ n - 1 → (stateCodomainOf G w).length ≤ 2 * (w + 1) * stateSum n w
+'Ties.stateCodomainOf_length_le' depends on axioms: [propext, Quot.sound]
+@reachable_states_length_le_bound : ∀ {n w : Nat} (G : SimpleGraphN n),
+  1 ≤ n →
+    IsConnected G →
+      (unorderedEdges G).length ≤ n - 1 →
+        ∀ (states : List (RFState n)),
+          (∀ (st : RFState n), st ∈ states → IsValidCutState G w st) →
+            List.Pairwise (fun s1 s2 => ¬((∀ (x : Fin n), s1.R x = s2.R x) ∧ s1.F = s2.F)) states →
+              states.length ≤ 2 * (w + 1) * (w + 1) * n ^ w
+'Ties.reachable_states_length_le_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+REPLAY_OK

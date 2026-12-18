@@ -1,0 +1,52 @@
+Four Letters Do Not Suffice for Optimal Unbordered Partial Words
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the finite coloring witnesses, the soundness of the span-86 search checker, the equivalence between the reflection-reduced and full census, and four span-86 search subtrees. The complete span-86 census remains a separate computational check.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+8ff69c5caa73bef63f29951a68c5690601c605f7eeb3a306e84879e21f997e64  manuscripts/four-letters.pdf
+103eb9e40346b4bd0f3e6c373b712250f24107cad123d62f75cbad710c4bd46c  manuscripts/sources/four-letters-verification.zip
+f5f3f73d41854f8190e5c32d0469f85e552492d07cabcf31bf8b97ea085bc865  lean-verification/four-letters-span86-census-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+@SparseRulers.SearchV2.checkAllowed_sound : ∀ {span limit : Nat} {allowed : List Nat},
+  (∀ (a : Nat), a ∈ allowed → SparseRulers.SearchV2.popCount (span + 1) a = limit) →
+    ∀ (fuel : Nat) (st : SparseRulers.SearchV2.State),
+      SparseRulers.SearchV2.checkAllowed span limit allowed fuel st = true →
+        SparseRulers.SearchV2.AllowedOnly span limit allowed st
+SparseRulers.SearchV2.census_iff_atMostFour : SparseRulers.Census86 ↔ SparseRulers.AtMostFour
+@SparseRulers.SearchV2.prefix_partition_sound : ∀ {span limit : Nat} {allowed : List Nat}
+  {st : SparseRulers.SearchV2.State} (parts : List SparseRulers.SearchV2.State),
+  (∀ (s : List Nat),
+      SparseRulers.Search.EligibleN span limit s →
+        SparseRulers.SearchV2.ValidState span limit st s →
+          ∃ p, p ∈ parts ∧ SparseRulers.SearchV2.ValidState span limit p s) →
+    (∀ (p : SparseRulers.SearchV2.State), p ∈ parts → SparseRulers.SearchV2.AllowedOnly span limit allowed p) →
+      SparseRulers.SearchV2.AllowedOnly span limit allowed st
+SparseRulers.SearchV2.atMostFour_of_checkAllowed (fuel : Nat)
+  (h :
+    SparseRulers.SearchV2.checkAllowed 86 16 SparseRulers.SearchV2.allowed86 fuel (SparseRulers.SearchV2.initState 86) =
+      true) :
+  SparseRulers.AtMostFour
+SparseRulers.SearchV2.sub86_12_n128_allowedOnly :
+  SparseRulers.SearchV2.AllowedOnly 86 16 SparseRulers.SearchV2.allowed86 SparseRulers.SearchV2.sub86_12_n128
+SparseRulers.SearchV2.sub86_12_n161_allowedOnly :
+  SparseRulers.SearchV2.AllowedOnly 86 16 SparseRulers.SearchV2.allowed86 SparseRulers.SearchV2.sub86_12_n161
+SparseRulers.SearchV2.sub86_12_n235_allowedOnly :
+  SparseRulers.SearchV2.AllowedOnly 86 16 SparseRulers.SearchV2.allowed86 SparseRulers.SearchV2.sub86_12_n235
+SparseRulers.SearchV2.sub86_12_n427_allowedOnly :
+  SparseRulers.SearchV2.AllowedOnly 86 16 SparseRulers.SearchV2.allowed86 SparseRulers.SearchV2.sub86_12_n427
+'SparseRulers.SearchV2.checkAllowed_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.SearchV2.census_iff_atMostFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.SearchV2.prefix_partition_sound' depends on axioms: [propext]
+'SparseRulers.SearchV2.atMostFour_of_checkAllowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.SearchV2.sub86_12_n128_allowedOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.SearchV2.sub86_12_n161_allowedOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.SearchV2.sub86_12_n235_allowedOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.SearchV2.sub86_12_n427_allowedOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+REPLAY_OK

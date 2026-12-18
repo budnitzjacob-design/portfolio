@@ -1,0 +1,70 @@
+Binary universal partial cycles of order eight with multiple wildcards
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the six exact starting-at-zero linear maxima and the nonexistence of binary universal partial cycles of order eight for two through seven wildcards per window. It checks the cycle-to-linear reduction and all 246 wildcard-mask refutations.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+c53f41b379d54a32449d0b2e538ab5cfad3fbf9fd169603a783dabac63565942  manuscripts/binary-upcycles-eight.pdf
+2f4a54198dab75071512f45f51bdd1b90a13922cee726c954781e1c519cb8564  manuscripts/sources/binary-upcycles-eight-verification.zip
+79ae8518b6b59db5471312171a6ea65f34502ebb352d5dd8380601b61869e951  lean-verification/binary-upcycles-eight-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+=== Toolchain ===
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+=== Forbidden-token audit ===
+PASS: zero sorry/admit/native_decide/ofReduceBool/axiom
+=== Compiling core modules ===
+  -> UpcyclesCore.lean
+  -> CycleReduction.lean
+  -> RefuteCheck.lean
+  -> Witnesses.lean
+=== Parallel kernel verification of 20 certificate modules (246 masks) ===
+  OK Cert_d2_m10 (8.80s)
+  OK Cert_d2_m12 (9.67s)
+  OK Cert_d2_m18 (13.08s)
+  OK Cert_d2_m20 (12.53s)
+  OK Cert_d2_m24 (9.14s)
+  OK Cert_d2_m34 (6.63s)
+  OK Cert_d2_m36 (6.64s)
+  OK Cert_d2_m40 (8.10s)
+  OK Cert_d2_m48 (13.37s)
+  OK Cert_d2_m6 (12.23s)
+  OK Cert_d2_m68 (9.62s)
+  OK Cert_d2_m72 (8.03s)
+  OK Cert_d2_m80 (5.93s)
+  OK Cert_d2_m96 (2.40s)
+  OK Cert_d2_triv (0.53s)
+  OK Cert_d3 (0.98s)
+  OK Cert_d4 (0.70s)
+  OK Cert_d5 (0.64s)
+  OK Cert_d6 (0.60s)
+  OK Cert_d7 (0.44s)
+=== Compiling Main.lean (#check & #print axioms) ===
+@path_of_cycle : ∀ {d : Nat} {cyc : List Symbol},
+  UniversalPartialCycle d cyc → ∃ mask, population ↑mask = d ∧ Path (↑mask) (2 ^ (8 - d) + 7) 0 [] 0
+@no_cycle_of_path_bound : ∀ {d w : Nat},
+  w ≤ 2 ^ (8 - d) →
+    (∀ (mask : Fin 256), population ↑mask = d → ¬Path (↑mask) (w + 7) 0 [] 0) → ¬∃ cyc, UniversalPartialCycle d cyc
+exact_linear_bounds : ((∃ m, population ↑m = 2 ∧ Path (↑m) (52 + 7) 0 [] 0) ∧
+    ∀ (m : Fin 256), population ↑m = 2 → ¬Path (↑m) (53 + 7) 0 [] 0) ∧
+  ((∃ m, population ↑m = 3 ∧ Path (↑m) (19 + 7) 0 [] 0) ∧
+      ∀ (m : Fin 256), population ↑m = 3 → ¬Path (↑m) (20 + 7) 0 [] 0) ∧
+    ((∃ m, population ↑m = 4 ∧ Path (↑m) (5 + 7) 0 [] 0) ∧
+        ∀ (m : Fin 256), population ↑m = 4 → ¬Path (↑m) (6 + 7) 0 [] 0) ∧
+      ((∃ m, population ↑m = 5 ∧ Path (↑m) (3 + 7) 0 [] 0) ∧
+          ∀ (m : Fin 256), population ↑m = 5 → ¬Path (↑m) (4 + 7) 0 [] 0) ∧
+        ((∃ m, population ↑m = 6 ∧ Path (↑m) (2 + 7) 0 [] 0) ∧
+            ∀ (m : Fin 256), population ↑m = 6 → ¬Path (↑m) (3 + 7) 0 [] 0) ∧
+          (∃ m, population ↑m = 7 ∧ Path (↑m) (1 + 7) 0 [] 0) ∧
+            ∀ (m : Fin 256), population ↑m = 7 → ¬Path (↑m) (2 + 7) 0 [] 0
+no_upcycle_eight : ∀ (d : Nat), 2 ≤ d → d ≤ 7 → ¬∃ cyc, UniversalPartialCycle d cyc
+'UniversalPartialCycles.path_of_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalPartialCycles.no_cycle_of_path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalPartialCycles.exact_linear_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalPartialCycles.no_upcycle_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== REPLAY EXIT 0 ===
+REPLAY_OK

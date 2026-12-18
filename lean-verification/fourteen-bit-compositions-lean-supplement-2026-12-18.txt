@@ -1,0 +1,68 @@
+Ten lengths determine the substring compositions of a fourteen-bit word
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the lower bound of ten observed lengths and the sufficiency and uniqueness of the two minimizing sets for fourteen-bit words. It verifies the finite certificates with reversal and complement symmetry and checks the indispensable-length lemma for general even word length.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+2ec2071b1e2004d081db62f78a70f1f50a91f50cd87c77d8d5640636068328b8  manuscripts/fourteen-bit-compositions.pdf
+9f3f73d7f55f50e302a14cc653783817a83449c54575e602bb5cbb2863d03d9a  manuscripts/sources/fourteen-bit-compositions-verification.zip
+df472c1c885b632ba1382dac01cf06b24e8684a77802371ead464ad34b95cdea  lean-verification/fourteen-bit-compositions-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Using Lean: Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Compiling Lengths14Core.lean...
+Compiling EvenLengthLemma.lean...
+Reconstruction.EvenLength.even_length_lemma (m : Nat) (hm : 2 ≤ m) (ks : List Nat) (hdet : DeterminesN (2 * m) ks) :
+  (∀ (k : Nat), 2 ≤ k → k ≤ m → k ∈ ks) ∧ (1 ∈ ks ∨ 2 * m ∈ ks)
+Reconstruction.EvenLength.even_length_lemma_14 (ks : List Nat) (hdet : DeterminesN 14 ks) :
+  (∀ (k : Nat), 2 ≤ k → k ≤ 7 → k ∈ ks) ∧ (1 ∈ ks ∨ 14 ∈ ks)
+'Reconstruction.EvenLength.even_length_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling MinimizerClass.lean...
+Reconstruction.data_0_eq_iff_data_13 (x y : Word) : data x 0 = data y 0 ↔ data x 13 = data y 13
+Reconstruction.determines_chosen_iff_alternate : Determines chosen ↔ Determines alternate
+Reconstruction.minimizer_classification (ks : List Length) (hdet : Determines ks) (hlen : ks.length = 10) :
+  (∀ (l : Length), l ∈ ks ↔ l ∈ chosen) ∨ ∀ (l : Length), l ∈ ks ↔ l ∈ alternate
+'Reconstruction.data_0_eq_iff_data_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconstruction.determines_chosen_iff_alternate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconstruction.minimizer_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Symmetry14.lean...
+Reconstruction.data_rev14 (w : Word) (l : Length) : data (rev14 w) l = data w l
+Reconstruction.data_comp14_eq_iff (x y : Word) (l : Length) :
+  data (comp14 x) l = data (comp14 y) l ↔ data x l = data y l
+Reconstruction.pop14_comp14 (w : Word) : pop14 ↑(comp14 w) = 14 - pop14 ↑w
+Reconstruction.pop14_rev14 (w : Word) : pop14 ↑(rev14 w) = pop14 ↑w
+'Reconstruction.data_rev14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconstruction.data_comp14_eq_iff' depends on axioms: [propext, Quot.sound]
+Compiling FastData14.lean...
+Compiling Cert14_p0.lean...
+Compiling Cert14_p1.lean...
+Compiling Cert14_p2.lean...
+Compiling Cert14_p3.lean...
+Compiling Cert14_p4.lean...
+Compiling Cert14_p5.lean...
+Compiling Cert14_p6.lean...
+Compiling Cert14_p7.lean...
+Compiling Main.lean...
+Reconstruction.determines_chosen : Determines chosen
+Reconstruction.determines_alternate : Determines alternate
+Reconstruction.main_theorem_14 :
+  (Determines chosen ∧ chosen.length = 10) ∧
+    (Determines alternate ∧ alternate.length = 10) ∧
+      (∀ (ks : List Length), Determines ks → 10 ≤ ks.length) ∧
+        ∀ (ks : List Length),
+          Determines ks →
+            ks.length = 10 → (∀ (l : Length), l ∈ ks ↔ l ∈ chosen) ∨ ∀ (l : Length), l ∈ ks ↔ l ∈ alternate
+Reconstruction.EvenLength.even_length_lemma (m : Nat) (hm : 2 ≤ m) (ks : List Nat)
+  (hdet : EvenLength.DeterminesN (2 * m) ks) : (∀ (k : Nat), 2 ≤ k → k ≤ m → k ∈ ks) ∧ (1 ∈ ks ∨ 2 * m ∈ ks)
+Reconstruction.EvenLength.even_length_lemma_14 (ks : List Nat) (hdet : EvenLength.DeterminesN 14 ks) :
+  (∀ (k : Nat), 2 ≤ k → k ≤ 7 → k ∈ ks) ∧ (1 ∈ ks ∨ 14 ∈ ks)
+'Reconstruction.determines_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconstruction.determines_alternate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconstruction.main_theorem_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconstruction.minimizer_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconstruction.EvenLength.even_length_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+REPLAY_OK

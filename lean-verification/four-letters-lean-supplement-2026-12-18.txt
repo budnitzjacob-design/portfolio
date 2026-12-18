@@ -1,0 +1,42 @@
+Four Letters Do Not Suffice for Optimal Unbordered Partial Words
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the color obstructions, the two explicit word witnesses, the deduction of the extremal bounds from the census, and the soundness of the small-span search checker. The complete census of span-86 supports with at most sixteen marks is supplied by the separate C++ computation.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+8ff69c5caa73bef63f29951a68c5690601c605f7eeb3a306e84879e21f997e64  manuscripts/four-letters.pdf
+103eb9e40346b4bd0f3e6c373b712250f24107cad123d62f75cbad710c4bd46c  manuscripts/sources/four-letters-verification.zip
+b6bf66ec27dca912ba869dd170cf3bce9316bf325e4a666e653b951c61e1f2dc  lean-verification/four-letters-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Using Lean: Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Compiling FourColors.lean...
+'SparseRulers.ruler86_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.ruler86Upper_colored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.no_four_color_ruler86_of_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.ruler86_minimum_of_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.ruler86Five_colored' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling CountBridge.lean...
+'SparseRulers.census_of_atMostFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Words.lean...
+'SparseRulers.word86_lower_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.word86_lower_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.word86_witness_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.word86_witness_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling RulerSearch.lean...
+SparseRulers.Search.new_pairs_le_tri (limit count : Nat) (h : count ≤ limit) :
+  countPairs limit - countPairs count = triBound limit count
+SparseRulers.Search.no_ruler_of_check {span limit : Nat} (hspan : 1 ≤ span)
+  (hcheck : checkNoSmallRuler span limit = true) {s : List Nat} (he : EligibleN span limit s) (h0 : 0 ∈ s)
+  (hsp : span ∈ s) : False
+SparseRulers.Search.no_ruler_span3_lim2 : checkNoSmallRuler 3 2 = true
+SparseRulers.Search.no_ruler_span9_lim4 : checkNoSmallRuler 9 4 = true
+'SparseRulers.Search.new_pairs_le_tri' depends on axioms: [propext, Quot.sound]
+'SparseRulers.Search.no_ruler_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRulers.Search.no_ruler_span3_lim2' depends on axioms: [propext]
+'SparseRulers.Search.no_ruler_span9_lim4' depends on axioms: [propext]
+REPLAY_OK

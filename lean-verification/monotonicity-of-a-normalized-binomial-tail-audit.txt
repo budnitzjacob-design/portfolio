@@ -1,0 +1,51 @@
+Monotonicity of a Normalized Binomial Tail
+Jacob Budnitz · December 18, 2026
+
+Exact result
+For the ratio in Zhu–Li–Hayashi Conjecture 1, the cutoff k increases
+the ratio strictly and the trial count n and binomial parameter p
+decrease it strictly for k≥1. The k=0 ratio is 1. The two global tail
+bounds follow from their diagonal estimates.
+
+Verification
+The written proof uses a differential inequality and applies its
+strict sign bound to both discrete recurrences. Extract the bundle
+and run python3 verify.py with SymPy available. It checks the implicit
+derivative, three exact positive factorizations and 540 rational-interval
+controls for the monotonicities, including both discrete boundary steps.
+
+Prior comparison
+Zhu–Li–Hayashi arXiv:2211.01688v1 §6.1 states all three monotonicities
+and explains why p-monotonicity implies (158) and (159). Their Lemmas
+6.2–6.3 and the end of §6.2 already prove the diagonal estimates and
+establish optimal limiting constants. Those quantities do not receive
+an independent priority claim here.
+https://arxiv.org/html/2211.01688v1
+
+McKay's Theorem 1 estimates a binomial upper tail by a normal Mills
+ratio with explicit error. Klenke and Mattner Theorem 1.1 compares
+binomial distributions in stochastic order. Neither uses the equivalent
+quadratic normalization with all three variable comparisons.
+https://doi.org/10.2307/1427172
+https://www.staff.uni-mainz.de/klenke/papers/binomial.pdf
+
+The similar MathOverflow question (511756) fixes the fair-coin case
+and asks for an asymptotic lower bound for a strict upper tail divided
+by a single mass. The question has no answer on the public record and
+does not divide by the quadratic root used here.
+https://mathoverflow.net/questions/511756/a-uniform-lower-bound-for-a-normalized-binomial-tail-in-parabolic-scaling
+
+In the indexed citation neighborhood, 2607.17690 §II.1 uses coverage
+from a binomial inversion and 2606.10446 §5.1 needs lower-tail estimates
+for approval counts. The former cites the available tail methods, the
+latter uses a bound for a different consequence. 2211.02399 investigates
+sampling without replacement and randomized confidence limits, and
+2610.38804 §2 concerns error-correcting codes. Exact title, identifier,
+numerical constants and comparison queries across OpenAlex, DataCite,
+arXiv, web, GitHub and research registers found no earlier proof of
+the three joint assertions.
+
+Decision
+Very, very likely priority and likely novelty for the monotonicity proof
+and its implication for the exact conjecture. Credit the lower bound,
+diagonal estimates and limiting constants to Zhu, Li and Hayashi.

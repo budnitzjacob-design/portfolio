@@ -1,0 +1,165 @@
+Hard Petal Diagrams of Every Nontrivial Knot
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the explicit Q and B reductions, the five protected words, and preservation of the protection predicate under finite symmetry sequences. It checks exchange commutation outside the embedded block's height interval. The general expansion and the geometric legality and knot-type transfer of the modeled moves remain written proofs.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+eebc4155022ea5e9fe30f9b2599c8986e36542ffce20a21da64b90a070feddf2  manuscripts/hard-petal-diagrams-of-every-nontrivial-knot.pdf
+ac2cd74d2819047fd2be2d0e376e5686573444277de5ed481bfeb94bb50a1294  manuscripts/sources/hard-petal-diagrams-of-every-nontrivial-knot.zip
+d4f017a6ff2eaec5376f1b42e3c35c1ac2c2494108f8d29909d3608fab124cc0  lean-verification/hard-petal-diagrams-of-every-nontrivial-knot-lean-bridge-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+HardPetalBridge.orderedMatchMod_symm : ∀ (N a b c d : Nat),
+  HardPetalBridge.orderedMatchMod N b a c d = HardPetalBridge.orderedMatchMod N a b c d
+HardPetalBridge.adjMod_symm : ∀ (N a b : Nat), HardPetalBridge.adjMod N b a = HardPetalBridge.adjMod N a b
+HardPetalBridge.applySym_length : ∀ (w : HardPetalBridge.PetalWord) (m : HardPetalBridge.SymMove),
+  List.length (HardPetalBridge.applySym w m) = List.length w
+HardPetalBridge.applySym_bounds : ∀ (w : HardPetalBridge.PetalWord) (m : HardPetalBridge.SymMove),
+  (∀ (h : Nat), h ∈ w → h < List.length w) →
+    ∀ (h : Nat), h ∈ HardPetalBridge.applySym w m → h < List.length (HardPetalBridge.applySym w m)
+HardPetalBridge.adjMod_translate1 : ∀ (N a b : Nat),
+  0 < N → HardPetalBridge.adjMod N ((a + 1) % N) ((b + 1) % N) = HardPetalBridge.adjMod N a b
+HardPetalBridge.orderedMatchMod_translate1 : ∀ (N a b c d : Nat),
+  0 < N →
+    HardPetalBridge.orderedMatchMod N ((a + 1) % N) ((b + 1) % N) ((c + 1) % N) ((d + 1) % N) =
+      HardPetalBridge.orderedMatchMod N a b c d
+HardPetalBridge.adjMod_comp : ∀ (N a b : Nat),
+  a < N → b < N → HardPetalBridge.adjMod N (N - 1 - a) (N - 1 - b) = HardPetalBridge.adjMod N a b
+HardPetalBridge.orderedMatchMod_comp : ∀ (N a b c d : Nat),
+  a < N →
+    b < N →
+      c < N →
+        d < N →
+          HardPetalBridge.orderedMatchMod N (N - 1 - a) (N - 1 - b) (N - 1 - c) (N - 1 - d) =
+            HardPetalBridge.orderedMatchMod N a b c d
+HardPetalBridge.translate1_preserves_ProtectedProp : ∀ (w : HardPetalBridge.PetalWord),
+  HardPetalBridge.ProtectedProp w → HardPetalBridge.ProtectedProp (HardPetalBridge.translate1 w)
+HardPetalBridge.revComp_preserves_ProtectedProp : ∀ (w : HardPetalBridge.PetalWord),
+  (∀ (h : Nat), h ∈ w → h < List.length w) →
+    HardPetalBridge.ProtectedProp w → HardPetalBridge.ProtectedProp (HardPetalBridge.revComp w)
+HardPetalBridge.applySymSeq_preserves_ProtectedProp : ∀ (w : HardPetalBridge.PetalWord)
+  (seq : List HardPetalBridge.SymMove),
+  (∀ (h : Nat), h ∈ w → h < List.length w) →
+    HardPetalBridge.ProtectedProp w → HardPetalBridge.ProtectedProp (HardPetalBridge.applySymSeq w seq)
+HardPetalBridge.applySymSeq_excludes_deletion_and_exchange : ∀ (w : HardPetalBridge.PetalWord)
+  (seq : List HardPetalBridge.SymMove),
+  (∀ (h : Nat), h ∈ w → h < List.length w) →
+    HardPetalBridge.ProtectedProp w →
+      have w' := HardPetalBridge.applySymSeq w seq;
+      (∀ (i : Nat),
+          i < List.length w' →
+            HardPetalBridge.adjMod (List.length w') (List.getD w' i 0) (List.getD w' ((i + 1) % List.length w') 0) =
+              false) ∧
+        ∀ (i j : Nat),
+          i < List.length w' →
+            j < List.length w' →
+              i ≠ j →
+                HardPetalBridge.orderedMatchMod (List.length w') (List.getD w' i 0)
+                    (List.getD w' ((i + 1) % List.length w') 0) (List.getD w' j 0)
+                    (List.getD w' ((j + 1) % List.length w') 0) =
+                  false
+HardPetalBridge.embed_moveExch_eq : ∀ (leftExt blk rightExt : HardPetalBridge.PetalWord) (base m w_hi : Nat),
+  m + 1 < List.length blk →
+    w_hi + 1 < List.length blk →
+      (∀ (x : Nat), x ∈ leftExt → x < base ∨ x ≥ base + List.length blk) →
+        (∀ (x : Nat), x ∈ rightExt → x < base ∨ x ≥ base + List.length blk) →
+          HardPetalBridge.moveExch (HardPetalBridge.embedBlock leftExt blk rightExt base) (base + m) (base + w_hi) =
+            HardPetalBridge.embedBlock leftExt (HardPetalBridge.moveExch blk m w_hi) rightExt base
+HardPetalBridge.reduce_B_chain_preserves_knot : ∀ (M : HardPetalBridge.PetalMoveModel),
+  M.sameKnot HardPetalBridge.row0 [0]
+HardPetalBridge.reduce_Q_chain_preserves_knot : ∀ (M : HardPetalBridge.PetalMoveModel),
+  M.sameKnot HardPetalBridge.row4 [0]
+'HardPetal.adjMod_translate1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.adjMod_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.passesTest1_implies_no_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Q_eq_beta_shift_rot' does not depend on any axioms
+'HardPetal.beta_len' does not depend on any axioms
+'HardPetal.Q_len' does not depend on any axioms
+'HardPetal.B_len' does not depend on any axioms
+'HardPetal.Q_isPerm' does not depend on any axioms
+'HardPetal.B_isPerm' does not depend on any axioms
+'HardPetal.Q_linearEdges' depends on axioms: [propext]
+'HardPetal.B_linearEdges' depends on axioms: [propext]
+'HardPetal.Q_blockSafe' depends on axioms: [propext]
+'HardPetal.B_blockSafe' depends on axioms: [propext]
+'HardPetal.expandWord_length' depends on axioms: [propext, Quot.sound]
+'HardPetal.row0_eq_B' does not depend on any axioms
+'HardPetal.row4_eq_Q' does not depend on any axioms
+'HardPetal.step_0_1' does not depend on any axioms
+'HardPetal.step_1_2' does not depend on any axioms
+'HardPetal.step_2_3' depends on axioms: [propext]
+'HardPetal.step_3_4' depends on axioms: [propext]
+'HardPetal.step_4_5' does not depend on any axioms
+'HardPetal.step_5_6' does not depend on any axioms
+'HardPetal.step_6_7' depends on axioms: [propext]
+'HardPetal.step_7_8' does not depend on any axioms
+'HardPetal.step_8_9' depends on axioms: [propext]
+'HardPetal.step_9_10' depends on axioms: [propext]
+'HardPetal.step_10_11' depends on axioms: [propext]
+'HardPetal.step_11_end' depends on axioms: [propext]
+'HardPetal.exch1_valid' depends on axioms: [propext]
+'HardPetal.exch2_valid' depends on axioms: [propext]
+'HardPetal.exch3_valid' depends on axioms: [propext]
+'HardPetal.del_2_valid' depends on axioms: [propext]
+'HardPetal.del_3_valid' depends on axioms: [propext]
+'HardPetal.del_6_valid' depends on axioms: [propext]
+'HardPetal.del_8_valid' depends on axioms: [propext]
+'HardPetal.del_9_valid' depends on axioms: [propext]
+'HardPetal.del_10_valid' depends on axioms: [propext]
+'HardPetal.del_11_valid' depends on axioms: [propext]
+'HardPetal.B_reduction_peak' does not depend on any axioms
+'HardPetal.Q_reduction_peak' does not depend on any axioms
+'HardPetal.odd_exterior_preserves_pair_parity' depends on axioms: [propext, Quot.sound]
+'HardPetal.size_attainment_formula' depends on axioms: [propext, Quot.sound]
+'HardPetal.every_odd_N_decomposes' depends on axioms: [propext, Quot.sound]
+'HardPetal.three_selected_positions' depends on axioms: [propext, Quot.sound]
+'HardPetal.trefoil5_isPerm' does not depend on any axioms
+'HardPetal.trefoil5_test1' depends on axioms: [propext]
+'HardPetal.w29_len' depends on axioms: [propext]
+'HardPetal.w31_len' depends on axioms: [propext]
+'HardPetal.w33_len' depends on axioms: [propext]
+'HardPetal.w35_len' depends on axioms: [propext]
+'HardPetal.w29_isPerm' depends on axioms: [propext]
+'HardPetal.w31_isPerm' depends on axioms: [propext]
+'HardPetal.w33_isPerm' depends on axioms: [propext]
+'HardPetal.w35_isPerm' depends on axioms: [propext]
+'HardPetal.w29_protected' depends on axioms: [propext]
+'HardPetal.w31_protected' depends on axioms: [propext]
+'HardPetal.w33_protected' depends on axioms: [propext]
+'HardPetal.w35_protected' depends on axioms: [propext]
+'HardPetal.w29_trans_protected' depends on axioms: [propext]
+'HardPetal.w29_rev_protected' depends on axioms: [propext]
+'HardPetal.w29_trans_rev_protected' depends on axioms: [propext]
+'HardPetal.w37_len' depends on axioms: [propext]
+'HardPetal.w37_isPerm' depends on axioms: [propext]
+'HardPetal.w37_protected' depends on axioms: [propext]
+'HardPetal.orderedMatchMod_translate1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.orderedMatchMod_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.w29_no_deletion' depends on axioms: [propext]
+'HardPetal.w29_trans_no_deletion' depends on axioms: [propext]
+'HardPetal.w29_rev_no_deletion' depends on axioms: [propext]
+'HardPetal.w31_no_deletion' depends on axioms: [propext]
+'HardPetal.w33_no_deletion' depends on axioms: [propext]
+'HardPetal.w35_no_deletion' depends on axioms: [propext]
+'HardPetal.w37_no_deletion' depends on axioms: [propext]
+'HardPetalBridge.orderedMatchMod_symm' does not depend on any axioms
+'HardPetalBridge.adjMod_symm' does not depend on any axioms
+'HardPetalBridge.applySym_length' depends on axioms: [propext]
+'HardPetalBridge.applySym_bounds' depends on axioms: [propext, Quot.sound]
+'HardPetalBridge.adjMod_translate1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetalBridge.orderedMatchMod_translate1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetalBridge.adjMod_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetalBridge.orderedMatchMod_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetalBridge.translate1_preserves_ProtectedProp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetalBridge.revComp_preserves_ProtectedProp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetalBridge.applySymSeq_preserves_ProtectedProp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetalBridge.applySymSeq_excludes_deletion_and_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetalBridge.embed_moveExch_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetalBridge.reduce_B_chain_preserves_knot' depends on axioms: [propext]
+'HardPetalBridge.reduce_Q_chain_preserves_knot' depends on axioms: [propext]
+REPLAY_OK

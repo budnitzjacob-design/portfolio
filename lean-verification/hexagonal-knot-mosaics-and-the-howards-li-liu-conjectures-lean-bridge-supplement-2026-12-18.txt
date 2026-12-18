@@ -1,0 +1,142 @@
+Hexagonal Knot Mosaics and the Howards–Li–Liu Conjectures
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the forced port component and its separation from the other vertices in all 27 pairings at r = 3. It checks generator block matching, crossing separation and boundary-clearance bounds. The general port-graph realization and the knot-type transfer of disk slides remain written proofs.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+f3d3f197fd2b927596171ba97365a4216759cea3a2db381c03fbee1bdfddfc6f  manuscripts/hexagonal-knot-mosaics-and-the-howards-li-liu-conjectures.pdf
+9ccc12621c8b40430c5118f90a17d71d8b2285e4f9975f58722e44eed4a44f46  manuscripts/sources/hexagonal-knot-mosaics-and-the-howards-li-liu-conjectures.zip
+3ac4f676ada9a6fa255a2470abfcbb35d9c2feef1de1ca05cf19e44b0704dc7f  lean-verification/hexagonal-knot-mosaics-and-the-howards-li-liu-conjectures-lean-bridge-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+@HexMosaicConj3Bridge.reachable_preserves_pred : ∀ {edges : List (Nat × Nat)} {P : Nat → Bool},
+  (∀ (e : Nat × Nat), e ∈ edges → P e.fst = P e.snd) →
+    ∀ {u v : Nat}, HexMosaicConj3Bridge.Reachable edges u v → P u = P v
+@HexMosaicConj3Bridge.not_reachable_of_pred_sep : ∀ {edges : List (Nat × Nat)} {P : Nat → Bool},
+  (∀ (e : Nat × Nat), e ∈ edges → P e.fst = P e.snd) →
+    ∀ {u v : Nat}, P u ≠ P v → ¬HexMosaicConj3Bridge.Reachable edges u v
+@HexMosaicConj3Bridge.edgesPreservePred_sound : ∀ {edges : List (Nat × Nat)} {P : Nat → Bool},
+  HexMosaicConj3Bridge.edgesPreservePred edges P = true → ∀ (e : Nat × Nat), e ∈ edges → P e.fst = P e.snd
+HexMosaicConj3Bridge.r3_forced_cycle_connected : ∀ (k0 k2 k4 x : Nat),
+  x < 6 → HexMosaicConj3Bridge.Reachable (HexMosaicConj3Bridge.r3Graph k0 k2 k4) 0 x
+HexMosaicConj3Bridge.r3_all_27_preserve_forced_set : ([0, 1, 2].all fun k0 =>
+    [0, 1, 2].all fun k2 =>
+      [0, 1, 2].all fun k4 =>
+        HexMosaicConj3Bridge.edgesPreservePred (HexMosaicConj3Bridge.r3Graph k0 k2 k4)
+          HexMosaicConj3Bridge.isForcedCycleNode) =
+  true
+HexMosaicConj3Bridge.r3_all_27_strictly_two_components : ∀ (k0 k2 k4 : Nat),
+  k0 < 3 →
+    k2 < 3 →
+      k4 < 3 →
+        (∀ (x : Nat), x < 6 → HexMosaicConj3Bridge.Reachable (HexMosaicConj3Bridge.r3Graph k0 k2 k4) 0 x) ∧
+          ∀ (u v : Nat), u < 6 → 6 ≤ v → ¬HexMosaicConj3Bridge.Reachable (HexMosaicConj3Bridge.r3Graph k0 k2 k4) u v
+HexMosaicConj3Bridge.orbitRep_involutive : ∀ (r k : Nat),
+  1 ≤ k → k ≤ r - 2 → HexMosaicConj3Bridge.orbitRep r (r - 1 - k) = HexMosaicConj3Bridge.orbitRep r k
+HexMosaicConj3Bridge.orbitRep_bounds : ∀ (r k : Nat),
+  1 ≤ k → k ≤ r - 2 → 1 ≤ HexMosaicConj3Bridge.orbitRep r k ∧ HexMosaicConj3Bridge.orbitRep r k ≤ (r - 1) / 2
+HexMosaicConj3Bridge.orbitRep_self : ∀ (r a : Nat), 1 ≤ a → a ≤ (r - 1) / 2 → HexMosaicConj3Bridge.orbitRep r a = a
+HexMosaicConj3Bridge.conj3_distinct_orbits_unreachable : ∀ (edges : List (Nat × Nat)) (label : Nat → Option Nat),
+  (∀ (e : Nat × Nat), e ∈ edges → label e.fst = label e.snd) →
+    ∀ {u v : Nat}, label u ≠ label v → ¬HexMosaicConj3Bridge.Reachable edges u v
+HexMosaicConj3Bridge.conj3_pairwise_unreachable_witnesses : ∀ (r : Nat),
+  r ≥ 2 →
+    ∀ (edges : List (Nat × Nat)) (label : Nat → Option Nat),
+      (∀ (e : Nat × Nat), e ∈ edges → label e.fst = label e.snd) →
+        ∀ (wOrb : Nat → Nat) (wCorner : Nat),
+          (∀ (j : Nat), 1 ≤ j → j ≤ (r - 1) / 2 → label (wOrb j) = some j) →
+            label wCorner = none →
+              (∀ (i j : Nat),
+                  1 ≤ i →
+                    i ≤ (r - 1) / 2 →
+                      1 ≤ j → j ≤ (r - 1) / 2 → i ≠ j → ¬HexMosaicConj3Bridge.Reachable edges (wOrb i) (wOrb j)) ∧
+                ∀ (j : Nat), 1 ≤ j → j ≤ (r - 1) / 2 → ¬HexMosaicConj3Bridge.Reachable edges (wOrb j) wCorner
+HexMosaicConj2Bridge.concat_block_endpoints_match : ∀ (t i k : Nat),
+  HexMosaicConj2Bridge.upperExit t i = HexMosaicConj2Bridge.trackPoint (t + 1) (i + 1) ∧
+    HexMosaicConj2Bridge.lowerExit t i = HexMosaicConj2Bridge.trackPoint (t + 1) i ∧
+      HexMosaicConj2Bridge.idleExit t k = HexMosaicConj2Bridge.trackPoint (t + 1) k
+HexMosaicConj2Bridge.arbitrary_braid_crossings_isolated : ∀ (t1 t2 : Nat) (g1 g2 : HexMosaicConj2Bridge.BraidGen),
+  t1 ≠ t2 →
+    HexMosaicConj2Bridge.isolated (HexMosaicConj2Bridge.blockCrossingTile t1 g1)
+      (HexMosaicConj2Bridge.blockCrossingTile t2 g2)
+HexMosaicConj2Bridge.crossing_in_braid_box : ∀ (w : List HexMosaicConj2Bridge.BraidGen) (m t : Nat),
+  t < w.length →
+    ∀ (g : HexMosaicConj2Bridge.BraidGen),
+      g.idx + 1 < m →
+        have c := HexMosaicConj2Bridge.blockCrossingTile t g;
+        0 ≤ c.q ∧ c.q ≤ 5 * ↑w.length ∧ 0 ≤ c.s ∧ c.s ≤ 3 * ↑m
+HexMosaicConj2Bridge.hexDist_le_of_box : ∀ (p : HexMosaicConj2Bridge.Axial) (Q S : Nat),
+  p.q.natAbs ≤ Q → p.s.natAbs ≤ S → HexMosaicConj2Bridge.hexDist p ≤ Q + S
+HexMosaicConj2Bridge.braid_and_closures_in_Hr_minus_3 : ∀ (ell m r : Nat),
+  r ≥ 5 * ell + 6 * m + 9 →
+    ∀ (p : HexMosaicConj2Bridge.Axial),
+      -(3 * (↑m + 1)) ≤ p.q →
+        p.q ≤ 5 * ↑ell + 2 * ↑m + 1 → -(3 * (↑m + 1)) ≤ p.s → p.s ≤ 3 * ↑m → HexMosaicConj2Bridge.hexDist p ≤ r - 3
+HexMosaicConj2Bridge.boundary_disjoint_from_Hr_minus_3 : ∀ (r : Nat),
+  r ≥ 3 →
+    ∀ (p : HexMosaicConj2Bridge.Axial),
+      HexMosaicConj2Bridge.hexDist p ≤ r - 3 → HexMosaicConj2Bridge.hexDist p = r - 1 → False
+@HexMosaicConj2Bridge.absorb_all_background_loops_preserves_knot : ∀ {Diagram : Type}
+  (M : HexMosaicConj2Bridge.LoopTransferModel Diagram) (s : Nat) (d : Diagram),
+  M.bgCount d = s →
+    M.bgCount (HexMosaicConj2Bridge.absorbIter M s d) = 0 ∧ M.sameKnot d (HexMosaicConj2Bridge.absorbIter M s d)
+'HexMosaic.D0_D2_D4_sum_zero' does not depend on any axioms
+'HexMosaic.nonCrossingTiles_realize_odd_diff' does not depend on any axioms
+'HexMosaic.nonAltOrders_len' does not depend on any axioms
+'HexMosaic.sigma_pos_order_available' does not depend on any axioms
+'HexMosaic.sigma_neg_order_available' does not depend on any axioms
+'HexMosaic.both_signs_background_over' does not depend on any axioms
+'HexMosaic.conj3_ceil_identity' depends on axioms: [propext, Quot.sound]
+'HexMosaic.chord_side1_to_side3' depends on axioms: [propext, Quot.sound]
+'HexMosaic.chord_side3_to_side5' depends on axioms: [propext, Quot.sound]
+'HexMosaic.chord_side5_to_side1' depends on axioms: [propext, Quot.sound]
+'HexMosaic.return_map_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMosaic.conj3_component_lower_bound' depends on axioms: [propext, Quot.sound]
+'HexMosaic.alternating_sides_exact' does not depend on any axioms
+'HexMosaic.r2_interior_single' does not depend on any axioms
+'HexMosaic.r2_all_corners_on_boundary' does not depend on any axioms
+'HexMosaic.r2_opposite_corners_paired' depends on axioms: [propext]
+'HexMosaic.r3_forced_cycle_coords' does not depend on any axioms
+'HexMosaic.r3_chords_exact' does not depend on any axioms
+'HexMosaic.r3_all_27_four_port_pairings_valid' does not depend on any axioms
+'HexMosaic.r3_all_27_have_ge_2_components' does not depend on any axioms
+'HexMosaic.even_velocity_preserved' depends on axioms: [propext, Quot.sound]
+'HexMosaic.nonCrossing_velocity_diff_even' does not depend on any axioms
+'HexMosaic.positive_spanning' does not depend on any axioms
+'HexMosaic.fig2_endpoints' does not depend on any axioms
+'HexMosaic.fig2_block_exit_tiles' does not depend on any axioms
+'HexMosaic.fig2_upper_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMosaic.fig2_lower_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMosaic.fig2_unique_crossing' does not depend on any axioms
+'HexMosaic.fig2_crossing_ports' depends on axioms: [propext]
+'HexMosaic.mixedBraid_crossings_exact' depends on axioms: [propext]
+'HexMosaic.mixedBraid_all_isolated' depends on axioms: [propext]
+'HexMosaic.mixedBraid_signs_realized' does not depend on any axioms
+'HexMosaic.mixedBraid_strand_perm' depends on axioms: [propext]
+'HexMosaic.nested_closing_loops_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMosaic.step4_every_mixed_noncrossing_swaps' does not depend on any axioms
+'HexMosaic.mixed_crossing_has_adjacent_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMosaicConj3Bridge.reachable_preserves_pred' does not depend on any axioms
+'HexMosaicConj3Bridge.not_reachable_of_pred_sep' does not depend on any axioms
+'HexMosaicConj3Bridge.edgesPreservePred_sound' depends on axioms: [propext, Quot.sound]
+'HexMosaicConj3Bridge.r3_forced_cycle_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMosaicConj3Bridge.r3_all_27_preserve_forced_set' does not depend on any axioms
+'HexMosaicConj3Bridge.r3_all_27_strictly_two_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMosaicConj3Bridge.orbitRep_involutive' depends on axioms: [propext, Quot.sound]
+'HexMosaicConj3Bridge.orbitRep_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMosaicConj3Bridge.orbitRep_self' depends on axioms: [propext, Quot.sound]
+'HexMosaicConj3Bridge.conj3_distinct_orbits_unreachable' does not depend on any axioms
+'HexMosaicConj3Bridge.conj3_pairwise_unreachable_witnesses' does not depend on any axioms
+'HexMosaicConj2Bridge.concat_block_endpoints_match' does not depend on any axioms
+'HexMosaicConj2Bridge.arbitrary_braid_crossings_isolated' depends on axioms: [propext, Quot.sound]
+'HexMosaicConj2Bridge.crossing_in_braid_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMosaicConj2Bridge.hexDist_le_of_box' depends on axioms: [propext, Quot.sound]
+'HexMosaicConj2Bridge.braid_and_closures_in_Hr_minus_3' depends on axioms: [propext, Quot.sound]
+'HexMosaicConj2Bridge.boundary_disjoint_from_Hr_minus_3' depends on axioms: [propext, Quot.sound]
+'HexMosaicConj2Bridge.absorb_all_background_loops_preserves_knot' depends on axioms: [propext, Quot.sound]
+REPLAY_OK

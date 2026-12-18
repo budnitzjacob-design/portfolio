@@ -1,0 +1,13 @@
+Translated Columns in Pairwise Balanced Designs
+
+Written proof in the cyclic translated-column model. Erdős #734 remains open.
+
+Replay the finite witness with Python 3 and assertions enabled:
+    python3 verify.py
+
+The script tests six row-pair difference permutations and independently
+counts all 120 point pairs after expanding the given eight columns. It
+checks distinct blocks, the size histogram, and rejection after removing
+or duplicating an actual block. It also checks the saturated profile
+arithmetic on orders q=2 through 100. The reference-function agreement
+bound is proved in the manuscript.

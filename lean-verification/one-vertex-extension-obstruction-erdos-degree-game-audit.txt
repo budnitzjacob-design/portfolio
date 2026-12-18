@@ -1,0 +1,35 @@
+18 December 2026
+
+A One-Vertex Extension Obstruction in the Erdős Degree Game
+
+Theorem 2 constructs a legal late position on every K_m with m >= 8
+and m congruent to 0 or 1 modulo 4. Bob wins by closing the only free
+core edge. If a new vertex and all its unclaimed spokes are added
+before that move, Alice can force a win whichever edge Bob chooses
+next. Lemma 1 proves the response rule and Theorem 2 constructs each
+position explicitly. This is a result about late positions in the
+equal-move maximum-degree game, Erdős Problem 778(iii). The outcome
+from the empty board remains open in general.
+
+Run python3 verify.py from the files in this bundle. The verifier uses
+the Python standard library and contains the complete starting graph.
+It needs no network, external data, package installation, or Lean.
+The K9 game tree checks both colors' degrees independently on full
+completions. It gives Alice exact minimax margin one from each of the
+nine legal Bob openings. The independent short proof replay checks
+370233 ordered Bob-reply branches across 62 core sizes in both residue
+classes from 8 through 129. See replay.txt for the complete output.
+
+Prior comparison: Malekshahian–Spiro Theorem 2 and Propositions 9–10
+bound the global winning-order density and give two successor
+exclusions. Cambie–Provoost Table 1 computes whole-board outcomes
+through order eight, including the K6 equal-move degree game.
+The present statement concerns an explicit family of legal late
+positions with an arbitrary Bob first reply on the enlarged board.
+Uyar's section 6 addresses clique-number mirror and reserve strategies
+and completed nine-vertex cores. Public full text:
+https://zenodo.org/api/records/24765187/files/lts-desk-notes-partial-results.pdf/content
+
+Very, very likely priority and likely novelty for the uniform family
+of Theorem 2, at every m >= 8 with m congruent to 0 or 1 modulo 4.
+The scope is the extension obstruction on a specified late position.

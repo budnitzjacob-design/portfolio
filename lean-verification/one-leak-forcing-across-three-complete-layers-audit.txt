@@ -1,0 +1,33 @@
+One-Leak Forcing Across Three Complete Layers
+Jacob Budnitz · December 18, 2026
+
+Claim
+For n >= 3, the Cartesian product of K_n and P_3 has ordinary zero forcing
+number n and one-leaky forcing number n+2. The paper gives a written proof
+of the exact values. Its conclusion answers the Cartesian question in
+Herrman–Wisdom Section 3. It is a separate theorem from direct-product work.
+
+Verification
+Extract the source and run python3 verify.py. The independent exhaustive
+closure check tests all seed sets through the first successful sizes for
+n=3–7 and verifies the prescribed n+2 seed configuration for each possible
+leak. Separate n=2 and two-layer checks give (2,3), (3,3), and (4,4).
+Those controls distinguish the hypotheses of the written theorem.
+
+Literature
+Herrman–Wisdom use direct adjacency in their path theorem, but Question 3.1
+explicitly asks about Cartesian products. https://arxiv.org/abs/2411.03178v1
+Huang–Chang–Yeh Theorem 12(a) already determines ordinary zero forcing
+for complete-graph/path Cartesian products. https://doi.org/10.1016/j.laa.2010.01.001
+Alameda–Dillman–Kenter Section 4.2 and Table 4 treat products of paths.
+The triangle-free grids include the K_2 path boundary, not K_n for n>=3.
+The two works indexed as citing Herrman–Wisdom treat induced integer grid
+subgraphs and the PSD forcing rule, respectively. Neither family is the
+standard one-leak number of these three consecutive complete layers.
+https://arxiv.org/abs/2509.21529
+https://arxiv.org/abs/2609.22804
+
+Priority and novelty
+Very, very likely priority for the exact one-leaky number n+2 for n>=3
+and for the negative answer under the Cartesian reading of Question 3.1.
+Likely original exact threshold and proof. The ordinary value is prior work.

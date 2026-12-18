@@ -1,0 +1,65 @@
+Hard Petal Diagrams of Every Nontrivial Knot
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the guards for the explicit Q and B reduction rows, commutation of insertion and deletion with disjoint exterior heights, and preservation of the protection predicate under the modeled symmetries. The global expansion and the correspondence with ambient knot isotopy remain written proofs.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+eebc4155022ea5e9fe30f9b2599c8986e36542ffce20a21da64b90a070feddf2  manuscripts/hard-petal-diagrams-of-every-nontrivial-knot.pdf
+ac2cd74d2819047fd2be2d0e376e5686573444277de5ed481bfeb94bb50a1294  manuscripts/sources/hard-petal-diagrams-of-every-nontrivial-knot.zip
+01bd1b13bbc1722ee915cdd8191e28f83df01c28b125f4972bba85ec4059c0c9  lean-verification/hard-petal-diagrams-of-every-nontrivial-knot-lean-guarded-bridge-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+HardPetalV3.guard_0_1 : HardPetalV3.ValidAdd HardPetalV3.row0 8 9
+HardPetalV3.guard_1_2 : HardPetalV3.ValidExch HardPetalV3.row1 8 7 10
+HardPetalV3.guard_2_3 : HardPetalV3.ValidDel HardPetalV3.row2 10
+HardPetalV3.guard_3_4 : HardPetalV3.ValidDel HardPetalV3.row3 1
+HardPetalV3.guard_4_5 : HardPetalV3.ValidAdd HardPetalV3.row4 1 7
+HardPetalV3.guard_5_6 : HardPetalV3.ValidExch HardPetalV3.row5 1 5 8
+HardPetalV3.guard_6_7 : HardPetalV3.ValidDel HardPetalV3.row6 3
+HardPetalV3.guard_7_8 : HardPetalV3.ValidExch HardPetalV3.row7 7 4 7
+HardPetalV3.guard_8_9 : HardPetalV3.ValidDel HardPetalV3.row8 0
+HardPetalV3.guard_9_10 : HardPetalV3.ValidDel HardPetalV3.row9 4
+HardPetalV3.guard_10_11 : HardPetalV3.ValidDel HardPetalV3.row10 2
+HardPetalV3.guard_11_end : HardPetalV3.ValidDel HardPetalV3.row11 1
+HardPetalV3.reduce_B_chain_guarded_preserves_knot : ∀ (M : HardPetalV3.GuardedPetalMoveModel),
+  M.sameKnot HardPetalV3.row0 [0]
+HardPetalV3.reduce_Q_chain_guarded_preserves_knot : ∀ (M : HardPetalV3.GuardedPetalMoveModel),
+  M.sameKnot HardPetalV3.row4 [0]
+HardPetalV3.embed_moveAdd_eq : ∀ (leftExt blk rightExt : HardPetalV3.PetalWord) (base i h : Nat),
+  i ≤ List.length blk →
+    h ≤ List.length blk →
+      (∀ (x : Nat), x ∈ leftExt → x < base ∨ x ≥ base + List.length blk) →
+        (∀ (x : Nat), x ∈ rightExt → x < base ∨ x ≥ base + List.length blk) →
+          HardPetalV3.moveAdd (HardPetalV3.embedBlock leftExt blk rightExt base) (List.length leftExt + i) (base + h) =
+            HardPetalV3.embedBlock (HardPetalV3.raiseExt leftExt (base + List.length blk)) (HardPetalV3.moveAdd blk i h)
+              (HardPetalV3.raiseExt rightExt (base + List.length blk)) base
+HardPetalV3.embed_moveDel_eq : ∀ (leftExt blk rightExt : HardPetalV3.PetalWord) (base i : Nat),
+  i + 1 < List.length blk →
+    min (List.getD blk i 0) (List.getD blk (i + 1) 0) + 1 < List.length blk →
+      (∀ (x : Nat), x ∈ leftExt → x < base ∨ x ≥ base + List.length blk) →
+        (∀ (x : Nat), x ∈ rightExt → x < base ∨ x ≥ base + List.length blk) →
+          HardPetalV3.moveDel (HardPetalV3.embedBlock leftExt blk rightExt base) (List.length leftExt + i) =
+            HardPetalV3.embedBlock (HardPetalV3.lowerExt leftExt (base + List.length blk)) (HardPetalV3.moveDel blk i)
+              (HardPetalV3.lowerExt rightExt (base + List.length blk)) base
+'HardPetalV3.guard_0_1' does not depend on any axioms
+'HardPetalV3.guard_1_2' depends on axioms: [propext]
+'HardPetalV3.guard_2_3' depends on axioms: [propext]
+'HardPetalV3.guard_3_4' depends on axioms: [propext]
+'HardPetalV3.guard_4_5' does not depend on any axioms
+'HardPetalV3.guard_5_6' depends on axioms: [propext]
+'HardPetalV3.guard_6_7' depends on axioms: [propext]
+'HardPetalV3.guard_7_8' depends on axioms: [propext]
+'HardPetalV3.guard_8_9' depends on axioms: [propext]
+'HardPetalV3.guard_9_10' depends on axioms: [propext]
+'HardPetalV3.guard_10_11' depends on axioms: [propext]
+'HardPetalV3.guard_11_end' depends on axioms: [propext]
+'HardPetalV3.reduce_B_chain_guarded_preserves_knot' depends on axioms: [propext]
+'HardPetalV3.reduce_Q_chain_guarded_preserves_knot' depends on axioms: [propext]
+'HardPetalV3.embed_moveAdd_eq' depends on axioms: [propext, Quot.sound]
+'HardPetalV3.embed_moveDel_eq' depends on axioms: [propext, Quot.sound]
+REPLAY_OK

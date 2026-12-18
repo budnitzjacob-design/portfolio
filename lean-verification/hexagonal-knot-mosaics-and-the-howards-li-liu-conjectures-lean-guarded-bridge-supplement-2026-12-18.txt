@@ -1,0 +1,96 @@
+Hexagonal Knot Mosaics and the Howards–Li–Liu Conjectures
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the r = 3 component separation in all 27 cases, an orbit bound for the explicit forced chord graph with complementary edges, and the shifted generator paths. The transfer from arbitrary mosaic tiles and boundary pairings to this graph, and preservation of knot type under disk slides, remain written proofs.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+f3d3f197fd2b927596171ba97365a4216759cea3a2db381c03fbee1bdfddfc6f  manuscripts/hexagonal-knot-mosaics-and-the-howards-li-liu-conjectures.pdf
+9ccc12621c8b40430c5118f90a17d71d8b2285e4f9975f58722e44eed4a44f46  manuscripts/sources/hexagonal-knot-mosaics-and-the-howards-li-liu-conjectures.zip
+7cb832c7acef5a314a0ec9f04a3108ea0b22d7fdbcdc9af2ee2845b701f42445  lean-verification/hexagonal-knot-mosaics-and-the-howards-li-liu-conjectures-lean-guarded-bridge-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+@HexMosaicV3.reachable_preserves_label : ∀ {α : Type} {edges : List (Nat × Nat)} {L : Nat → α},
+  (∀ (e : Nat × Nat), e ∈ edges → L e.fst = L e.snd) → ∀ {u v : Nat}, HexMosaicV3.Reachable edges u v → L u = L v
+@HexMosaicV3.not_reachable_of_label_ne : ∀ {α : Type} {edges : List (Nat × Nat)} {L : Nat → α},
+  (∀ (e : Nat × Nat), e ∈ edges → L e.fst = L e.snd) → ∀ {u v : Nat}, L u ≠ L v → ¬HexMosaicV3.Reachable edges u v
+@HexMosaicV3.edgesPreserveBool_sound : ∀ {edges : List (Nat × Nat)} {P : Nat → Bool},
+  HexMosaicV3.edgesPreserveBool edges P = true → ∀ (e : Nat × Nat), e ∈ edges → P e.fst = P e.snd
+HexMosaicV3.r3_forced_cycle_connected : ∀ (k0 k2 k4 x : Nat),
+  x < 6 → HexMosaicV3.Reachable (HexMosaicV3.r3Graph k0 k2 k4) 0 x
+HexMosaicV3.r3_all_27_preserve_forced_set : ([0, 1, 2].all fun k0 =>
+    [0, 1, 2].all fun k2 =>
+      [0, 1, 2].all fun k4 =>
+        HexMosaicV3.edgesPreserveBool (HexMosaicV3.r3Graph k0 k2 k4) HexMosaicV3.isForcedCycleNode) =
+  true
+HexMosaicV3.r3_all_27_ge_two_components_exact : ∀ (k0 k2 k4 : Nat),
+  k0 < 3 →
+    k2 < 3 →
+      k4 < 3 →
+        (∀ (x : Nat), x < 6 → HexMosaicV3.Reachable (HexMosaicV3.r3Graph k0 k2 k4) 0 x) ∧
+          ∀ (u v : Nat), u < 6 → 6 ≤ v → ¬HexMosaicV3.Reachable (HexMosaicV3.r3Graph k0 k2 k4) u v
+HexMosaicV3.conj3LiteralEdges_preserve_orbitLabel : ∀ (r : Nat),
+  r ≥ 3 →
+    ∀ (extra : List (Nat × Nat)),
+      (∀ (e : Nat × Nat), e ∈ extra → e.fst ≥ 3 * r ∧ e.snd ≥ 3 * r) →
+        ∀ (e : Nat × Nat),
+          e ∈ HexMosaicV3.conj3LiteralEdges r extra → HexMosaicV3.orbitLabel r e.fst = HexMosaicV3.orbitLabel r e.snd
+HexMosaicV3.orbitLabel_side1_witness : ∀ (r j : Nat),
+  1 ≤ j → j ≤ (r - 1) / 2 → HexMosaicV3.orbitLabel r (HexMosaicV3.side1Node r j) = some j
+HexMosaicV3.orbitLabel_corner_witness : ∀ (r : Nat), HexMosaicV3.orbitLabel r (HexMosaicV3.cornerWitness r) = none
+HexMosaicV3.conj3_literal_all_r_ge_ceil_half : ∀ (r : Nat),
+  r ≥ 3 →
+    ∀ (extra : List (Nat × Nat)),
+      (∀ (e : Nat × Nat), e ∈ extra → e.fst ≥ 3 * r ∧ e.snd ≥ 3 * r) →
+        (∀ (i j : Nat),
+            1 ≤ i →
+              i ≤ (r - 1) / 2 →
+                1 ≤ j →
+                  j ≤ (r - 1) / 2 →
+                    i ≠ j →
+                      ¬HexMosaicV3.Reachable (HexMosaicV3.conj3LiteralEdges r extra) (HexMosaicV3.side1Node r i)
+                          (HexMosaicV3.side1Node r j)) ∧
+          ∀ (j : Nat),
+            1 ≤ j →
+              j ≤ (r - 1) / 2 →
+                ¬HexMosaicV3.Reachable (HexMosaicV3.conj3LiteralEdges r extra) (HexMosaicV3.side1Node r j)
+                    (HexMosaicV3.cornerWitness r)
+HexMosaicV3.buildPath_shift : ∀ (delta start : HexMosaicV3.Axial) (ds : List Nat),
+  HexMosaicV3.buildPath (HexMosaicV3.addAxial delta start) ds =
+    List.map (HexMosaicV3.shiftAxial delta) (HexMosaicV3.buildPath start ds)
+HexMosaicV3.upperPathAt_eq_shift : ∀ (t i : Nat),
+  HexMosaicV3.upperPathAt t i = List.map (HexMosaicV3.shiftAxial { q := 5 * ↑t, s := 3 * ↑i }) HexMosaicV3.baseUpperPath
+HexMosaicV3.lowerPathAt_eq_shift : ∀ (t i : Nat),
+  HexMosaicV3.lowerPathAt t i = List.map (HexMosaicV3.shiftAxial { q := 5 * ↑t, s := 3 * ↑i }) HexMosaicV3.baseLowerPath
+HexMosaicV3.base_paths_endpoints_and_crossing : HexMosaicV3.baseUpperPath.head? = some { q := 0, s := 0 } ∧
+  HexMosaicV3.baseUpperPath.getLast? = some { q := 5, s := 3 } ∧
+    HexMosaicV3.baseLowerPath.head? = some { q := 0, s := 3 } ∧
+      HexMosaicV3.baseLowerPath.getLast? = some { q := 5, s := 0 } ∧
+        List.filter (fun p => HexMosaicV3.baseLowerPath.contains p) HexMosaicV3.baseUpperPath = [{ q := 2, s := 1 }]
+HexMosaicV3.shifted_paths_routing_all : ∀ (t i : Nat),
+  (HexMosaicV3.upperPathAt t i).head? = some { q := 5 * ↑t, s := 3 * ↑i } ∧
+    (HexMosaicV3.upperPathAt t i).getLast? = some { q := 5 * ↑t + 5, s := 3 * ↑i + 3 } ∧
+      (HexMosaicV3.lowerPathAt t i).head? = some { q := 5 * ↑t, s := 3 * ↑i + 3 } ∧
+        (HexMosaicV3.lowerPathAt t i).getLast? = some { q := 5 * ↑t + 5, s := 3 * ↑i } ∧
+          { q := 5 * ↑t + 2, s := 3 * ↑i + 1 } ∈ HexMosaicV3.upperPathAt t i ∧
+            { q := 5 * ↑t + 2, s := 3 * ↑i + 1 } ∈ HexMosaicV3.lowerPathAt t i
+'HexMosaicV3.reachable_preserves_label' does not depend on any axioms
+'HexMosaicV3.not_reachable_of_label_ne' does not depend on any axioms
+'HexMosaicV3.edgesPreserveBool_sound' depends on axioms: [propext, Quot.sound]
+'HexMosaicV3.r3_forced_cycle_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMosaicV3.r3_all_27_preserve_forced_set' does not depend on any axioms
+'HexMosaicV3.r3_all_27_ge_two_components_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMosaicV3.conj3LiteralEdges_preserve_orbitLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMosaicV3.orbitLabel_side1_witness' depends on axioms: [propext, Quot.sound]
+'HexMosaicV3.orbitLabel_corner_witness' depends on axioms: [propext, Quot.sound]
+'HexMosaicV3.conj3_literal_all_r_ge_ceil_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMosaicV3.buildPath_shift' depends on axioms: [propext, Quot.sound]
+'HexMosaicV3.upperPathAt_eq_shift' depends on axioms: [propext, Quot.sound]
+'HexMosaicV3.lowerPathAt_eq_shift' depends on axioms: [propext, Quot.sound]
+'HexMosaicV3.base_paths_endpoints_and_crossing' does not depend on any axioms
+'HexMosaicV3.shifted_paths_routing_all' depends on axioms: [propext, Quot.sound]
+REPLAY_OK

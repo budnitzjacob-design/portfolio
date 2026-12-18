@@ -1,0 +1,13 @@
+Recognizing Resolutions of Finite Convex Geometries
+
+Written proof. The paper gives a copoint characterization of shrinkability and a polynomial-time algorithm in the explicit copoint input for the least proper shrinkable superset of any proposed pair or a certificate of its absence. It also gives finite labeled enumeration and exact stability thresholds relating the Caratheodory, Helly and Radon numbers of the factors and of their resolution.
+
+Run: python3 verify.py
+The script checks every proper nonsingleton against the published closed-set tests and verifies every least-pair result in all convex geometries through five labeled points. At five points it checks 1,484,650 candidates across 59,386 geometries. An additional reproducible six-point test checks the attachment-restricted product step in 23,833 nested cases across 2,439 geometries.
+
+Cantone et al.'s Theorem 26 provides the closed-set criterion. Their Proposition 56 enumerates through four points up to isomorphism. Earlier rooted-support and pair criteria address affine point sets. The related work on choice spaces gives a shrinkable-menu criterion and discusses a partial algorithm. Very, very likely priority for the polynomial least-fiber algorithm from an explicit copoint list for abstract finite convex geometries. No corresponding priority claim is made for the affine criteria, the original closed-set criterion, or a polynomial bound in geometric coordinate input.
+
+https://doi.org/10.37236/10328
+https://doi.org/10.1007/s00355-020-01285-9
+https://github.com/lean4human/L4H-20261210-090134-00B6-CantoneAffinePrimitivityPairCriterion
+https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Geometry/Convex/Resolution/Shrinkability.html

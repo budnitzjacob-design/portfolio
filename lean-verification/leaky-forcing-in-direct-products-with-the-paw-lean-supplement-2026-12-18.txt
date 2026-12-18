@@ -1,0 +1,251 @@
+Leaky Forcing in Direct Products with the Paw
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks Theorem 1 for the direct product with the paw, including the exact ordinary and one-leaky values at n = 3 and 4 and 4n−8 for both at n ≥ 5. It also checks the odd-cycle direct-product inequality at every leak level, with strict inequality at one leak.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+d79006ec6e11d6ae6f223770e2f501bf08034fe6356cf0f9a3678135df55ef38  manuscripts/leaky-forcing-in-direct-products-with-the-paw.pdf
+c16a8f4ff2758320b830424ef5748a8d68549cf6a55a4b83160554750bc113f7  manuscripts/sources/leaky-forcing-in-direct-products-with-the-paw-verification.zip
+3841afe3bac5305cc3e22a3d48a09f279a2f71b735f4e815dd8defd3042448e3  lean-verification/leaky-forcing-in-direct-products-with-the-paw-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+@ZeroForcingProducts.cartesian_vs_direct_adjacency_distinct : ∀ {n t : Nat} (hn : n ≥ 2) (ht : t ≥ 2),
+  have i0 := ⟨0, ⋯⟩;
+  have i1 := ⟨1, ⋯⟩;
+  have c0 := ⟨0, ⋯⟩;
+  have c1 := ⟨1, ⋯⟩;
+  (ZeroForcingProducts.cartesianProd (ZeroForcingProducts.completeGraph n) (ZeroForcingProducts.pathGraph t)).adj
+      (i0, c0) (i0, c1) ∧
+    ¬(ZeroForcingProducts.directProd (ZeroForcingProducts.completeGraph n) (ZeroForcingProducts.pathGraph t)).adj
+          (i0, c0) (i0, c1) ∧
+      (ZeroForcingProducts.directProd (ZeroForcingProducts.completeGraph n) (ZeroForcingProducts.pathGraph t)).adj
+          (i0, c0) (i1, c1) ∧
+        ¬(ZeroForcingProducts.cartesianProd (ZeroForcingProducts.completeGraph n) (ZeroForcingProducts.pathGraph t)).adj
+            (i0, c0) (i1, c1)
+@ZeroForcingProducts.CanForce : {V : Type} →
+  ZeroForcingProducts.SimpleGraph V → ZeroForcingProducts.VSet V → ZeroForcingProducts.VSet V → V → V → Prop
+@ZeroForcingProducts.isLeakyForcingSet_iff_exact_leaks : ∀ {V : Type} [inst : ZeroForcingProducts.FinEnum V]
+  (G : ZeroForcingProducts.SimpleGraph V) {ℓ : Nat},
+  ℓ ≤ ZeroForcingProducts.FinEnum.card V →
+    ∀ (B : ZeroForcingProducts.VSet V),
+      ZeroForcingProducts.IsLeakyForcingSet G ℓ B ↔
+        ∀ (L : ZeroForcingProducts.VSet V), L.card = ℓ → ZeroForcingProducts.ForcesAll G L B
+@ZeroForcingProducts.roundClosure_full_iff_forcesAll : ∀ {V : Type} [inst : ZeroForcingProducts.FinEnum V]
+  (G : ZeroForcingProducts.SimpleGraph V) (L B : ZeroForcingProducts.VSet V),
+  (∀ (v : V), ZeroForcingProducts.roundClosure G L B (ZeroForcingProducts.FinEnum.card V) v) ↔
+    ZeroForcingProducts.ForcesAll G L B
+@ZeroForcingProducts.leakyForcingNumber_eq_iff : ∀ {V : Type} [inst : ZeroForcingProducts.FinEnum V]
+  (G : ZeroForcingProducts.SimpleGraph V) (ℓ k : Nat),
+  ZeroForcingProducts.leakyForcingNumber G ℓ = k ↔
+    (∃ B, B.card = k ∧ ZeroForcingProducts.IsLeakyForcingSet G ℓ B) ∧
+      ∀ (B : ZeroForcingProducts.VSet V), B.card < k → ¬ZeroForcingProducts.IsLeakyForcingSet G ℓ B
+ZeroForcingProducts.PawDirectProduct.theorem1_paw_direct_product : (ZeroForcingProducts.zeroForcingNumber
+        (ZeroForcingProducts.PawDirectProduct.knPawDirect 3) =
+      5 ∧
+    ZeroForcingProducts.leakyForcingNumber (ZeroForcingProducts.PawDirectProduct.knPawDirect 3) 1 = 6) ∧
+  (ZeroForcingProducts.zeroForcingNumber (ZeroForcingProducts.PawDirectProduct.knPawDirect 4) = 8 ∧
+      ZeroForcingProducts.leakyForcingNumber (ZeroForcingProducts.PawDirectProduct.knPawDirect 4) 1 = 9) ∧
+    ∀ (n : Nat),
+      n ≥ 5 →
+        ZeroForcingProducts.zeroForcingNumber (ZeroForcingProducts.PawDirectProduct.knPawDirect n) = 4 * n - 8 ∧
+          ZeroForcingProducts.leakyForcingNumber (ZeroForcingProducts.PawDirectProduct.knPawDirect n) 1 = 4 * n - 8
+ZeroForcingProducts.PawDirectProduct.theorem1_paw_direct_product_explicit : ((∃ B₀,
+      B₀.card = 5 ∧
+        ∀ (L : ZeroForcingProducts.VSet (Fin 3 × ZeroForcingProducts.PawDirectProduct.PawCol)),
+          L.card ≤ 0 →
+            ∃ order,
+              ZeroForcingProducts.IsLegalOrder (ZeroForcingProducts.PawDirectProduct.knPawDirect 3) L B₀ order ∧
+                ∀ (v : Fin 3 × ZeroForcingProducts.PawDirectProduct.PawCol),
+                  ZeroForcingProducts.applyOrder B₀ order v) ∧
+    (∀ (B : ZeroForcingProducts.VSet (Fin 3 × ZeroForcingProducts.PawDirectProduct.PawCol)),
+        B.card < 5 →
+          ∃ L,
+            L.card ≤ 0 ∧
+              ∀
+                (order :
+                  List
+                    ((Fin 3 × ZeroForcingProducts.PawDirectProduct.PawCol) ×
+                      Fin 3 × ZeroForcingProducts.PawDirectProduct.PawCol)),
+                ZeroForcingProducts.IsLegalOrder (ZeroForcingProducts.PawDirectProduct.knPawDirect 3) L B order →
+                  ∃ v, ¬ZeroForcingProducts.applyOrder B order v) ∧
+      (∃ B₁,
+          B₁.card = 6 ∧
+            ∀ (L : ZeroForcingProducts.VSet (Fin 3 × ZeroForcingProducts.PawDirectProduct.PawCol)),
+              L.card ≤ 1 →
+                ∃ order,
+                  ZeroForcingProducts.IsLegalOrder (ZeroForcingProducts.PawDirectProduct.knPawDirect 3) L B₁ order ∧
+                    ∀ (v : Fin 3 × ZeroForcingProducts.PawDirectProduct.PawCol),
+                      ZeroForcingProducts.applyOrder B₁ order v) ∧
+        ∀ (B : ZeroForcingProducts.VSet (Fin 3 × ZeroForcingProducts.PawDirectProduct.PawCol)),
+          B.card < 6 →
+            ∃ L,
+              L.card = 1 ∧
+                ∀
+                  (order :
+                    List
+                      ((Fin 3 × ZeroForcingProducts.PawDirectProduct.PawCol) ×
+                        Fin 3 × ZeroForcingProducts.PawDirectProduct.PawCol)),
+                  ZeroForcingProducts.IsLegalOrder (ZeroForcingProducts.PawDirectProduct.knPawDirect 3) L B order →
+                    ∃ v, ¬ZeroForcingProducts.applyOrder B order v) ∧
+  ((∃ B₀,
+        B₀.card = 8 ∧
+          ∀ (L : ZeroForcingProducts.VSet (Fin 4 × ZeroForcingProducts.PawDirectProduct.PawCol)),
+            L.card ≤ 0 →
+              ∃ order,
+                ZeroForcingProducts.IsLegalOrder (ZeroForcingProducts.PawDirectProduct.knPawDirect 4) L B₀ order ∧
+                  ∀ (v : Fin 4 × ZeroForcingProducts.PawDirectProduct.PawCol),
+                    ZeroForcingProducts.applyOrder B₀ order v) ∧
+      (∀ (B : ZeroForcingProducts.VSet (Fin 4 × ZeroForcingProducts.PawDirectProduct.PawCol)),
+          B.card < 8 →
+            ∃ L,
+              L.card ≤ 0 ∧
+                ∀
+                  (order :
+                    List
+                      ((Fin 4 × ZeroForcingProducts.PawDirectProduct.PawCol) ×
+                        Fin 4 × ZeroForcingProducts.PawDirectProduct.PawCol)),
+                  ZeroForcingProducts.IsLegalOrder (ZeroForcingProducts.PawDirectProduct.knPawDirect 4) L B order →
+                    ∃ v, ¬ZeroForcingProducts.applyOrder B order v) ∧
+        (∃ B₁,
+            B₁.card = 9 ∧
+              ∀ (L : ZeroForcingProducts.VSet (Fin 4 × ZeroForcingProducts.PawDirectProduct.PawCol)),
+                L.card ≤ 1 →
+                  ∃ order,
+                    ZeroForcingProducts.IsLegalOrder (ZeroForcingProducts.PawDirectProduct.knPawDirect 4) L B₁ order ∧
+                      ∀ (v : Fin 4 × ZeroForcingProducts.PawDirectProduct.PawCol),
+                        ZeroForcingProducts.applyOrder B₁ order v) ∧
+          ∀ (B : ZeroForcingProducts.VSet (Fin 4 × ZeroForcingProducts.PawDirectProduct.PawCol)),
+            B.card < 9 →
+              ∃ L,
+                L.card = 1 ∧
+                  ∀
+                    (order :
+                      List
+                        ((Fin 4 × ZeroForcingProducts.PawDirectProduct.PawCol) ×
+                          Fin 4 × ZeroForcingProducts.PawDirectProduct.PawCol)),
+                    ZeroForcingProducts.IsLegalOrder (ZeroForcingProducts.PawDirectProduct.knPawDirect 4) L B order →
+                      ∃ v, ¬ZeroForcingProducts.applyOrder B order v) ∧
+    ∀ (n : Nat),
+      n ≥ 5 →
+        (∃ B,
+            B.card = 4 * n - 8 ∧
+              ∀ (L : ZeroForcingProducts.VSet (Fin n × ZeroForcingProducts.PawDirectProduct.PawCol)),
+                L.card ≤ 1 →
+                  ∃ order,
+                    ZeroForcingProducts.IsLegalOrder (ZeroForcingProducts.PawDirectProduct.knPawDirect n) L B order ∧
+                      ∀ (v : Fin n × ZeroForcingProducts.PawDirectProduct.PawCol),
+                        ZeroForcingProducts.applyOrder B order v) ∧
+          ∀ (B : ZeroForcingProducts.VSet (Fin n × ZeroForcingProducts.PawDirectProduct.PawCol)),
+            B.card < 4 * n - 8 →
+              ∃ L,
+                L.card ≤ 0 ∧
+                  ∀
+                    (order :
+                      List
+                        ((Fin n × ZeroForcingProducts.PawDirectProduct.PawCol) ×
+                          Fin n × ZeroForcingProducts.PawDirectProduct.PawCol)),
+                    ZeroForcingProducts.IsLegalOrder (ZeroForcingProducts.PawDirectProduct.knPawDirect n) L B order →
+                      ∃ v, ¬ZeroForcingProducts.applyOrder B order v
+ZeroForcingProducts.PawDirectProduct.paw_numbers_n3 : ZeroForcingProducts.zeroForcingNumber
+      (ZeroForcingProducts.PawDirectProduct.knPawDirect 3) =
+    5 ∧
+  ZeroForcingProducts.leakyForcingNumber (ZeroForcingProducts.PawDirectProduct.knPawDirect 3) 1 = 6
+ZeroForcingProducts.PawDirectProduct.paw_numbers_n4 : ZeroForcingProducts.zeroForcingNumber
+      (ZeroForcingProducts.PawDirectProduct.knPawDirect 4) =
+    8 ∧
+  ZeroForcingProducts.leakyForcingNumber (ZeroForcingProducts.PawDirectProduct.knPawDirect 4) 1 = 9
+@ZeroForcingProducts.PawDirectProduct.paw_numbers_ge5 : ∀ {n : Nat},
+  n ≥ 5 →
+    ZeroForcingProducts.zeroForcingNumber (ZeroForcingProducts.PawDirectProduct.knPawDirect n) = 4 * n - 8 ∧
+      ZeroForcingProducts.leakyForcingNumber (ZeroForcingProducts.PawDirectProduct.knPawDirect n) 1 = 4 * n - 8
+@ZeroForcingProducts.PawDirectProduct.paw_ordinary_card_ge : ∀ {n : Nat}
+  {B : ZeroForcingProducts.VSet (Fin n × ZeroForcingProducts.PawDirectProduct.PawCol)},
+  ZeroForcingProducts.IsZeroForcingSet (ZeroForcingProducts.PawDirectProduct.knPawDirect n) B → 4 * n - 8 ≤ B.card
+ZeroForcingProducts.PawDirectProduct.paw_skew_forcing_zero_witness : have seq :=
+  [(ZeroForcingProducts.PawDirectProduct.PawCol.d, ZeroForcingProducts.PawDirectProduct.PawCol.a),
+    (ZeroForcingProducts.PawDirectProduct.PawCol.b, ZeroForcingProducts.PawDirectProduct.PawCol.c),
+    (ZeroForcingProducts.PawDirectProduct.PawCol.c, ZeroForcingProducts.PawDirectProduct.PawCol.b),
+    (ZeroForcingProducts.PawDirectProduct.PawCol.a, ZeroForcingProducts.PawDirectProduct.PawCol.d)];
+ZeroForcingProducts.PawDirectProduct.IsLegalSkewOrder ZeroForcingProducts.PawDirectProduct.pawGraph
+    ZeroForcingProducts.VSet.empty seq ∧
+  ∀ (v : ZeroForcingProducts.PawDirectProduct.PawCol),
+    ZeroForcingProducts.applyOrder ZeroForcingProducts.VSet.empty seq v
+ZeroForcingProducts.PawDirectProduct.cycleDoubleCoverIso : (k : Nat) →
+  (hk : k ≥ 1) →
+    ZeroForcingProducts.GraphIso (ZeroForcingProducts.cycleGraph (4 * k + 2) ⋯)
+      (ZeroForcingProducts.directProd (ZeroForcingProducts.completeGraph 2)
+        (ZeroForcingProducts.cycleGraph (2 * k + 1) ⋯))
+@ZeroForcingProducts.PawDirectProduct.cycle_ordinary_and_oneLeaky : ∀ {m : Nat} (hm : m ≥ 3),
+  ZeroForcingProducts.zeroForcingNumber (ZeroForcingProducts.cycleGraph m hm) = 2 ∧
+    ZeroForcingProducts.leakyForcingNumber (ZeroForcingProducts.cycleGraph m hm) 1 = 2
+@ZeroForcingProducts.PawDirectProduct.cycle_leaky_ge2 : ∀ {m ℓ : Nat} (hm : m ≥ 3),
+  ℓ ≥ 2 → ZeroForcingProducts.leakyForcingNumber (ZeroForcingProducts.cycleGraph m hm) ℓ = m
+ZeroForcingProducts.PawDirectProduct.zeroForcingNumber_K2 : ZeroForcingProducts.zeroForcingNumber
+    (ZeroForcingProducts.completeGraph 2) =
+  1
+@ZeroForcingProducts.PawDirectProduct.leakyForcingNumber_K2_ge1 : ∀ {ℓ : Nat},
+  ℓ ≥ 1 → ZeroForcingProducts.leakyForcingNumber (ZeroForcingProducts.completeGraph 2) ℓ = 2
+@ZeroForcingProducts.PawDirectProduct.k2_oddCycle_leaky_values : ∀ {k : Nat} (hk : k ≥ 1),
+  ZeroForcingProducts.zeroForcingNumber
+        (ZeroForcingProducts.directProd (ZeroForcingProducts.completeGraph 2)
+          (ZeroForcingProducts.cycleGraph (2 * k + 1) ⋯)) =
+      2 ∧
+    ZeroForcingProducts.leakyForcingNumber
+          (ZeroForcingProducts.directProd (ZeroForcingProducts.completeGraph 2)
+            (ZeroForcingProducts.cycleGraph (2 * k + 1) ⋯))
+          1 =
+        2 ∧
+      ∀ (ℓ : Nat),
+        ℓ ≥ 2 →
+          ZeroForcingProducts.leakyForcingNumber
+              (ZeroForcingProducts.directProd (ZeroForcingProducts.completeGraph 2)
+                (ZeroForcingProducts.cycleGraph (2 * k + 1) ⋯))
+              ℓ =
+            4 * k + 2
+@ZeroForcingProducts.PawDirectProduct.direct_product_odd_cycle_inequality : ∀ {k : Nat} (hk : k ≥ 1),
+  (∀ (ℓ : Nat),
+      ZeroForcingProducts.leakyForcingNumber
+          (ZeroForcingProducts.directProd (ZeroForcingProducts.completeGraph 2)
+            (ZeroForcingProducts.cycleGraph (2 * k + 1) ⋯))
+          ℓ ≤
+        ZeroForcingProducts.leakyForcingNumber (ZeroForcingProducts.completeGraph 2) ℓ *
+          ZeroForcingProducts.leakyForcingNumber (ZeroForcingProducts.cycleGraph (2 * k + 1) ⋯) ℓ) ∧
+    ZeroForcingProducts.leakyForcingNumber
+        (ZeroForcingProducts.directProd (ZeroForcingProducts.completeGraph 2)
+          (ZeroForcingProducts.cycleGraph (2 * k + 1) ⋯))
+        1 <
+      ZeroForcingProducts.leakyForcingNumber (ZeroForcingProducts.completeGraph 2) 1 *
+        ZeroForcingProducts.leakyForcingNumber (ZeroForcingProducts.cycleGraph (2 * k + 1) ⋯) 1
+'ZeroForcingProducts.PawDirectProduct.theorem1_paw_direct_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZeroForcingProducts.PawDirectProduct.theorem1_paw_direct_product_explicit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZeroForcingProducts.PawDirectProduct.paw_numbers_n3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroForcingProducts.PawDirectProduct.paw_numbers_n4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroForcingProducts.PawDirectProduct.paw_numbers_ge5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroForcingProducts.PawDirectProduct.paw_ordinary_card_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroForcingProducts.PawDirectProduct.paw_skew_forcing_zero_witness' depends on axioms: [propext]
+'ZeroForcingProducts.PawDirectProduct.cycleDoubleCoverIso' depends on axioms: [propext, Quot.sound]
+'ZeroForcingProducts.PawDirectProduct.cycle_ordinary_and_oneLeaky' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZeroForcingProducts.PawDirectProduct.cycle_leaky_ge2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroForcingProducts.PawDirectProduct.zeroForcingNumber_K2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroForcingProducts.PawDirectProduct.leakyForcingNumber_K2_ge1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZeroForcingProducts.PawDirectProduct.k2_oddCycle_leaky_values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZeroForcingProducts.PawDirectProduct.direct_product_odd_cycle_inequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZeroForcingProducts.roundClosure_full_iff_forcesAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+REPLAY_OK

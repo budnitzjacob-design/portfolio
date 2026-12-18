@@ -1,0 +1,220 @@
+Two Leaks Defeat Minimum Zero Forcing in Complete Graph–Path Products
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks Theorem 1 for the direct product Kₙ × Pₜ, n,t ≥ 2. It proves the ordinary values according to the parity of t, strict increase under two leaks, and a two-leak obstruction for every minimum seed set.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+a07d990ef9d8c7781b1aa044e61355d6593d35fdac7e7c9678ead999247abe21  manuscripts/two-leaks-in-complete-graph-path-products.pdf
+51b0b52c659c9c7b320da79459e0e2c92c4c6734a42d7dd5af36613c1297f3e8  manuscripts/sources/two-leaks-in-complete-graph-path-products.zip
+efada789f945cacfe9cfc6997cd1ef7ca46a845320417d5c190de66606604a0b  lean-verification/two-leaks-in-complete-graph-path-products-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+@ZeroForcingProducts.cartesian_vs_direct_adjacency_distinct : ∀ {n t : Nat} (hn : n ≥ 2) (ht : t ≥ 2),
+  have i0 := ⟨0, ⋯⟩;
+  have i1 := ⟨1, ⋯⟩;
+  have c0 := ⟨0, ⋯⟩;
+  have c1 := ⟨1, ⋯⟩;
+  (ZeroForcingProducts.cartesianProd (ZeroForcingProducts.completeGraph n) (ZeroForcingProducts.pathGraph t)).adj
+      (i0, c0) (i0, c1) ∧
+    ¬(ZeroForcingProducts.directProd (ZeroForcingProducts.completeGraph n) (ZeroForcingProducts.pathGraph t)).adj
+          (i0, c0) (i0, c1) ∧
+      (ZeroForcingProducts.directProd (ZeroForcingProducts.completeGraph n) (ZeroForcingProducts.pathGraph t)).adj
+          (i0, c0) (i1, c1) ∧
+        ¬(ZeroForcingProducts.cartesianProd (ZeroForcingProducts.completeGraph n) (ZeroForcingProducts.pathGraph t)).adj
+            (i0, c0) (i1, c1)
+@ZeroForcingProducts.CanForce : {V : Type} →
+  ZeroForcingProducts.SimpleGraph V → ZeroForcingProducts.VSet V → ZeroForcingProducts.VSet V → V → V → Prop
+@ZeroForcingProducts.isLeakyForcingSet_iff_exact_leaks : ∀ {V : Type} [inst : ZeroForcingProducts.FinEnum V]
+  (G : ZeroForcingProducts.SimpleGraph V) {ℓ : Nat},
+  ℓ ≤ ZeroForcingProducts.FinEnum.card V →
+    ∀ (B : ZeroForcingProducts.VSet V),
+      ZeroForcingProducts.IsLeakyForcingSet G ℓ B ↔
+        ∀ (L : ZeroForcingProducts.VSet V), L.card = ℓ → ZeroForcingProducts.ForcesAll G L B
+@ZeroForcingProducts.roundClosure_full_iff_forcesAll : ∀ {V : Type} [inst : ZeroForcingProducts.FinEnum V]
+  (G : ZeroForcingProducts.SimpleGraph V) (L B : ZeroForcingProducts.VSet V),
+  (∀ (v : V), ZeroForcingProducts.roundClosure G L B (ZeroForcingProducts.FinEnum.card V) v) ↔
+    ZeroForcingProducts.ForcesAll G L B
+@ZeroForcingProducts.leakyForcingNumber_eq_iff : ∀ {V : Type} [inst : ZeroForcingProducts.FinEnum V]
+  (G : ZeroForcingProducts.SimpleGraph V) (ℓ k : Nat),
+  ZeroForcingProducts.leakyForcingNumber G ℓ = k ↔
+    (∃ B, B.card = k ∧ ZeroForcingProducts.IsLeakyForcingSet G ℓ B) ∧
+      ∀ (B : ZeroForcingProducts.VSet V), B.card < k → ¬ZeroForcingProducts.IsLeakyForcingSet G ℓ B
+@ZeroForcingProducts.TwoLeaksCompletePath.theorem1_two_leaks_strict_increase : ∀ {n t : Nat},
+  n ≥ 2 →
+    t ≥ 2 →
+      ZeroForcingProducts.leakyForcingNumber (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect n t) 2 >
+        ZeroForcingProducts.zeroForcingNumber (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect n t)
+@ZeroForcingProducts.TwoLeaksCompletePath.no_min_zero_forcing_set_tolerates_two_leaks : ∀ {n t : Nat},
+  n ≥ 2 →
+    t ≥ 2 →
+      ∀ (B : ZeroForcingProducts.VSet (Fin n × Fin t)),
+        B.card =
+              ZeroForcingProducts.zeroForcingNumber (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect n t) ∧
+            ZeroForcingProducts.IsZeroForcingSet (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect n t) B →
+          ∃ L,
+            L.card = 2 ∧
+              ∀ (order : List ((Fin n × Fin t) × Fin n × Fin t)),
+                ZeroForcingProducts.IsLegalOrder (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect n t) L B
+                    order →
+                  ∃ v, ¬ZeroForcingProducts.applyOrder B order v
+ZeroForcingProducts.TwoLeaksCompletePath.theorem1_two_leaks_explicit : (∀ (t : Nat),
+    t ≥ 2 →
+      (∃ B₀,
+          B₀.card = 2 ∧
+            ∀ (L : ZeroForcingProducts.VSet (Fin 2 × Fin t)),
+              L.card ≤ 0 →
+                ∃ order,
+                  ZeroForcingProducts.IsLegalOrder (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect 2 t) L
+                      B₀ order ∧
+                    ∀ (v : Fin 2 × Fin t), ZeroForcingProducts.applyOrder B₀ order v) ∧
+        (∀ (B : ZeroForcingProducts.VSet (Fin 2 × Fin t)),
+            B.card < 2 →
+              ∃ L,
+                L.card ≤ 0 ∧
+                  ∀ (order : List ((Fin 2 × Fin t) × Fin 2 × Fin t)),
+                    ZeroForcingProducts.IsLegalOrder (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect 2 t) L
+                        B order →
+                      ∃ v, ¬ZeroForcingProducts.applyOrder B order v) ∧
+          (∃ B₂,
+              B₂.card = 2 * t ∧
+                ∀ (L : ZeroForcingProducts.VSet (Fin 2 × Fin t)),
+                  L.card ≤ 2 →
+                    ∃ order,
+                      ZeroForcingProducts.IsLegalOrder (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect 2 t)
+                          L B₂ order ∧
+                        ∀ (v : Fin 2 × Fin t), ZeroForcingProducts.applyOrder B₂ order v) ∧
+            ∀ (B : ZeroForcingProducts.VSet (Fin 2 × Fin t)),
+              B.card < 2 * t →
+                ∃ L,
+                  L.card = 2 ∧
+                    ∀ (order : List ((Fin 2 × Fin t) × Fin 2 × Fin t)),
+                      ZeroForcingProducts.IsLegalOrder (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect 2 t)
+                          L B order →
+                        ∃ v, ¬ZeroForcingProducts.applyOrder B order v) ∧
+  (∀ (n t : Nat),
+      n ≥ 3 →
+        t ≥ 2 →
+          t % 2 = 0 →
+            (∃ B₀,
+                B₀.card = (n - 2) * t ∧
+                  ∀ (L : ZeroForcingProducts.VSet (Fin n × Fin t)),
+                    L.card ≤ 0 →
+                      ∃ order,
+                        ZeroForcingProducts.IsLegalOrder
+                            (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect n t) L B₀ order ∧
+                          ∀ (v : Fin n × Fin t), ZeroForcingProducts.applyOrder B₀ order v) ∧
+              (∀ (B : ZeroForcingProducts.VSet (Fin n × Fin t)),
+                  B.card < (n - 2) * t →
+                    ∃ L,
+                      L.card ≤ 0 ∧
+                        ∀ (order : List ((Fin n × Fin t) × Fin n × Fin t)),
+                          ZeroForcingProducts.IsLegalOrder
+                              (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect n t) L B order →
+                            ∃ v, ¬ZeroForcingProducts.applyOrder B order v) ∧
+                ∀ (B : ZeroForcingProducts.VSet (Fin n × Fin t)),
+                  B.card < (n - 2) * t + 2 →
+                    ∃ L,
+                      L.card = 2 ∧
+                        ∀ (order : List ((Fin n × Fin t) × Fin n × Fin t)),
+                          ZeroForcingProducts.IsLegalOrder
+                              (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect n t) L B order →
+                            ∃ v, ¬ZeroForcingProducts.applyOrder B order v) ∧
+    ∀ (n t : Nat),
+      n ≥ 3 →
+        t ≥ 3 →
+          t % 2 = 1 →
+            (∃ B₀,
+                B₀.card = (n - 2) * t + 2 ∧
+                  ∀ (L : ZeroForcingProducts.VSet (Fin n × Fin t)),
+                    L.card ≤ 0 →
+                      ∃ order,
+                        ZeroForcingProducts.IsLegalOrder
+                            (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect n t) L B₀ order ∧
+                          ∀ (v : Fin n × Fin t), ZeroForcingProducts.applyOrder B₀ order v) ∧
+              (∀ (B : ZeroForcingProducts.VSet (Fin n × Fin t)),
+                  B.card < (n - 2) * t + 2 →
+                    ∃ L,
+                      L.card ≤ 0 ∧
+                        ∀ (order : List ((Fin n × Fin t) × Fin n × Fin t)),
+                          ZeroForcingProducts.IsLegalOrder
+                              (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect n t) L B order →
+                            ∃ v, ¬ZeroForcingProducts.applyOrder B order v) ∧
+                ∀ (B : ZeroForcingProducts.VSet (Fin n × Fin t)),
+                  B.card < (n - 2) * t + 3 →
+                    ∃ L,
+                      L.card = 2 ∧
+                        ∀ (order : List ((Fin n × Fin t) × Fin n × Fin t)),
+                          ZeroForcingProducts.IsLegalOrder
+                              (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect n t) L B order →
+                            ∃ v, ¬ZeroForcingProducts.applyOrder B order v
+@ZeroForcingProducts.TwoLeaksCompletePath.zeroForcingNumber_K2_Pt : ∀ {t : Nat},
+  t ≥ 2 → ZeroForcingProducts.zeroForcingNumber (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect 2 t) = 2
+@ZeroForcingProducts.TwoLeaksCompletePath.twoLeakyForcingNumber_K2_Pt : ∀ {t : Nat},
+  t ≥ 2 →
+    ZeroForcingProducts.leakyForcingNumber (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect 2 t) 2 = 2 * t
+@ZeroForcingProducts.TwoLeaksCompletePath.zeroForcingNumber_Kn_Pt_even : ∀ {n t : Nat},
+  n ≥ 3 →
+    t ≥ 2 →
+      t % 2 = 0 →
+        ZeroForcingProducts.zeroForcingNumber (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect n t) =
+          (n - 2) * t
+@ZeroForcingProducts.TwoLeaksCompletePath.zeroForcingNumber_Kn_Pt_odd : ∀ {n t : Nat},
+  n ≥ 3 →
+    t ≥ 3 →
+      t % 2 = 1 →
+        ZeroForcingProducts.zeroForcingNumber (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect n t) =
+          (n - 2) * t + 2
+@ZeroForcingProducts.TwoLeaksCompletePath.twoLeaks_card_ge_plus_two : ∀ {n t : Nat},
+  n ≥ 3 →
+    t ≥ 2 →
+      ∀ {B : ZeroForcingProducts.VSet (Fin n × Fin t)},
+        ZeroForcingProducts.IsLeakyForcingSet (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect n t) 2 B →
+          (n - 2) * t + 2 ≤ B.card
+@ZeroForcingProducts.TwoLeaksCompletePath.twoLeaks_odd_card_ge_plus_three : ∀ {n t : Nat},
+  n ≥ 3 →
+    t ≥ 3 →
+      t % 2 = 1 →
+        ∀ {B : ZeroForcingProducts.VSet (Fin n × Fin t)},
+          ZeroForcingProducts.IsLeakyForcingSet (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect n t) 2 B →
+            (n - 2) * t + 3 ≤ B.card
+@ZeroForcingProducts.TwoLeaksCompletePath.degenerate_edgeless_equality : ∀ {n t : Nat},
+  n = 1 ∨ t = 1 →
+    ZeroForcingProducts.leakyForcingNumber (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect n t) 2 = n * t ∧
+      ZeroForcingProducts.zeroForcingNumber (ZeroForcingProducts.TwoLeaksCompletePath.completePathDirect n t) = n * t
+'ZeroForcingProducts.TwoLeaksCompletePath.theorem1_two_leaks_strict_increase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZeroForcingProducts.TwoLeaksCompletePath.no_min_zero_forcing_set_tolerates_two_leaks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZeroForcingProducts.TwoLeaksCompletePath.theorem1_two_leaks_explicit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZeroForcingProducts.TwoLeaksCompletePath.zeroForcingNumber_K2_Pt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZeroForcingProducts.TwoLeaksCompletePath.twoLeakyForcingNumber_K2_Pt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZeroForcingProducts.TwoLeaksCompletePath.zeroForcingNumber_Kn_Pt_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZeroForcingProducts.TwoLeaksCompletePath.zeroForcingNumber_Kn_Pt_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZeroForcingProducts.TwoLeaksCompletePath.twoLeaks_card_ge_plus_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZeroForcingProducts.TwoLeaksCompletePath.twoLeaks_odd_card_ge_plus_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZeroForcingProducts.TwoLeaksCompletePath.degenerate_edgeless_equality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZeroForcingProducts.roundClosure_full_iff_forcesAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+REPLAY_OK

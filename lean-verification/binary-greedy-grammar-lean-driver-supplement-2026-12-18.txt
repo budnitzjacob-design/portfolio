@@ -1,0 +1,116 @@
+A binary lower bound for global Greedy grammar compression
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the straight-line grammar and factor-count results, the Leech-word square-freeness and frequency bounds, and all stages of the binary prefix driver for the stated marker-word conditions. The final payload embedding, the small optimal grammar, the forced phases for every tie-break, and the asymptotic lower bound remain written proofs.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+83d0ba44c5e3f6cb2c51a0fca7ba04e4e8acbf8c96600cfe4081595bda14deb0  manuscripts/binary-greedy-grammar.pdf
+054a2ade64ed7cf862a0656c0f0db711bd5814ff08efe3d5b2d6e6992a9f3f3b  manuscripts/sources/binary-greedy-grammar-verification.zip
+385fcb906a7101b89e3711ca5443a542e822ef5589d1e305832b58c56e8dee1f  lean-verification/binary-greedy-grammar-lean-driver-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Using Lean: Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+square_driver : ∀ (D d q : Int), 0 < d → D ≠ d → q * d ≤ D * D → q * (d - 1) - d < D * (D - 1) - D
+reused_marker_bound : ∀ (S M : Int), 64 * M ≤ S → 100 ≤ M → 64 * (2 * S + 15 * 46 * M) < 15 * (63 * S - 64)
+later_aux_bound : ∀ (M : Int), 0 < M → 64 * M < (361 - 64) * M
+@slg_boundary_factor_bound : ∀ {α β : Type} (G : SLG α) (π : α → Option β),
+  ValidSLG G →
+    ∀ (L : Nat),
+      2 ≤ L →
+        ∀ (factors : List (List β)),
+          factors.Nodup →
+            (∀ (w : List β), w ∈ factors → w.length = L ∧ IsContigFactor w (List.filterMap π (evalSLG G))) →
+              factors.length ≤ grammarSize G * (L - 1)
+deBruijnCycle_spec : ∀ (k : Nat), 2 ≤ k → IsCyclicDeBruijn k (deBruijnCycle k)
+debruijn_target_factor_lower_bound : ∀ (r : Nat),
+  10 ≤ r →
+    ∃ F_list,
+      F_list.Nodup ∧
+        (∀ (F : List (Fin (2 ^ r))),
+            F ∈ F_list →
+              F.length = 4 * r + 2 ∧
+                ∃ s i, s < 2 ^ r ∧ 2 ^ r < i ∧ i ≤ 2 * 2 ^ r ∧ IsContigFactor F (targetSuffix r s i)) ∧
+          2 ^ r * 2 ^ r * 2 ^ r ≤ 8 * F_list.length
+leech_sf3_mu_decide : (sf3Tern.all fun u => isSF (muStepTern u)) = true
+leech_sync10_decide : disjointPairLists sync10ByR = true
+leech_shortBlock_decide : shortBlockFast = true
+leech_mod16_decide : mod16Fast = true
+leech_e2Mod16_decide : e2Mod16Fast = true
+leechWord_squareFree : ∀ (e : Nat), IsSquareFree (leechWord e)
+leech_factor_bound : ∀ (e : Nat) (v : List Tern) (k : Nat) (pos : List Nat),
+  2 ≤ k → 2 ≤ pos.length → IsSpacedOccs (leechWordTern e) v k pos → 16 * pos.length * (k + 1) ≤ 15 * 19 ^ e
+leech_mod16_bound : ∀ (e res : Nat) (v : List Tern) (k : Nat) (pos : List Nat),
+  2 ≤ e →
+    2 ≤ k →
+      2 ≤ pos.length →
+        IsSpacedOccs (leechWordTern e) v k pos →
+          (∀ (p : Nat), p ∈ pos → p % 16 = res) → (pos.length - 1) * (2 * k) * 361 ≤ 54 * 19 ^ e
+@leech_padded_factor_gain_bound : ∀ {α : Type} [inst : DecidableEq α] (e : Nat) (pad markers : List (Sym α))
+  (isM : Sym α → Bool) (colOf : Sym α → Tern),
+  (∀ (x : Sym α), x ∈ pad → isM x = false) →
+    (∀ (m : Sym α), m ∈ markers → isM m = true) →
+      (∃ tail, List.map colOf markers ++ tail = leechWordTern e) →
+        ∀ (F : List (Sym α)) (freshSym : Sym α),
+          2 ≤ (List.filter isM F).length →
+            have c := (replaceLeftmost F freshSym (paddedBlockWord pad markers)).snd;
+            16 * saving c F.length ≤ 15 * ↑(19 ^ e) * ↑(pad.length + 1)
+@leech_mod16_padded_bound : ∀ {α : Type} [inst : DecidableEq α] (e : Nat),
+  2 ≤ e →
+    ∀ (pad markers : List (Sym α)),
+      pad.length = 1 →
+        ∀ (isM : Sym α → Bool) (colOf : Sym α → Tern) (resOf : Sym α → Nat),
+          (∀ (x : Sym α), x ∈ pad → isM x = false) →
+            (∀ (m : Sym α), m ∈ markers → isM m = true) →
+              (∃ tail, List.map colOf markers ++ tail = leechWordTern e) →
+                (∀ (p : Nat) (hp : p < markers.length), resOf markers[p] = p % 16) →
+                  ∀ (F : List (Sym α)) (freshSym : Sym α),
+                    2 ≤ (List.filter isM F).length →
+                      have c := (replaceLeftmost F freshSym (paddedBlockWord pad markers)).snd;
+                      saving c F.length ≤ 54 * ↑(19 ^ (e - 2))
+@driverStageInv_substep : ∀ {s : Nat} (W : List (MarkerAlpha s)),
+  (∃ tl, W = MarkerAlpha.a :: tl) →
+    NonAdjacentMarkers W →
+      ∀ (i r : Nat),
+        r < 2 ^ i →
+          ∀ (G G1 : SLG Bool) (st : DriverState),
+            DriverStageInv W i r G st → IsGlobalGreedyStep G G1 → ∃ st1, DriverStageInv W i (r + 1) G1 st1
+@driver_finish_stage : ∀ {s : Nat} (W : List (MarkerAlpha s)),
+  (∃ tl, W = MarkerAlpha.a :: tl) →
+    NonAdjacentMarkers W →
+      ∀ (G_bin : SLG Bool),
+        (∀ (pat : List (Sym Bool)), 2 ≤ pat.length → saving (totalDisjointCount G_bin pat) pat.length ≤ 0) →
+          ∀ (i : Nat) (G : SLG Bool),
+            ReachableBy IsGlobalGreedyStep G G_bin →
+              ∀ (r : Nat) (st : DriverState),
+                DriverStageInv W i r G st →
+                  ∃ G' st', ReachableBy IsGlobalGreedyStep G' G_bin ∧ DriverStageInv W i (2 ^ i) G' st'
+@driver_run_all_stages : ∀ {s : Nat} (W : List (MarkerAlpha s)),
+  (∃ tl, W = MarkerAlpha.a :: tl) →
+    NonAdjacentMarkers W →
+      ∀ (G_bin : SLG Bool),
+        IsMaximalGreedyExecution (binEncode W) G_bin →
+          ∃ G_s st_s, ReachableBy IsGlobalGreedyStep G_s G_bin ∧ DriverStageInv W s (2 ^ s) G_s st_s
+'Compression.square_driver' depends on axioms: [propext, Quot.sound]
+'Compression.reused_marker_bound' depends on axioms: [propext, Quot.sound]
+'Compression.later_aux_bound' depends on axioms: [propext, Quot.sound]
+'Compression.slg_boundary_factor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compression.deBruijnCycle_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compression.debruijn_target_factor_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compression.leech_sf3_mu_decide' depends on axioms: [propext]
+'Compression.leech_sync10_decide' depends on axioms: [propext]
+'Compression.leech_shortBlock_decide' depends on axioms: [propext]
+'Compression.leech_mod16_decide' depends on axioms: [propext]
+'Compression.leech_e2Mod16_decide' depends on axioms: [propext]
+'Compression.leechWord_squareFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compression.leech_factor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compression.leech_mod16_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compression.leech_padded_factor_gain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compression.leech_mod16_padded_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compression.driverStageInv_substep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compression.driver_finish_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compression.driver_run_all_stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+REPLAY_OK

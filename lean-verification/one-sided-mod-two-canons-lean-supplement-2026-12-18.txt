@@ -1,0 +1,38 @@
+One-sided rhythmic paving modulo two
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the dihedral criterion and both one-sided paving examples. It identifies the finite group table with the even permutations on four letters and verifies that the identification preserves multiplication.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+57fb91147299624b266be9fda9f035f51c25ffc6dc0511d6b9ced791154ff99a  manuscripts/one-sided-mod-two-canons.pdf
+542f4fa8655b09cc1fec50f9ef34cf375d15a56d01dfc336ab77c5ccd9a6c4b8  manuscripts/sources/one-sided-mod-two-canons-verification.zip
+31dcadd91d9fd0e2f83e662009a879aa9756e77ef89bd924d4576e51e0ce5b7d  lean-verification/one-sided-mod-two-canons-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'NonAbelianMod2Canons.aug_ideal_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonAbelianMod2Canons.pow2_right_paves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonAbelianMod2Canons.pow2_left_paves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonAbelianMod2Canons.rightPaves_iff_pi_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonAbelianMod2Canons.leftPaves_iff_pi_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonAbelianMod2Canons.rightPaves_iff_leftPaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonAbelianMod2Canons.all_nonzero_pave_iff_odd_part_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonAbelianMod2Canons.a4_chiral_asymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonAbelianMod2Canons.a4_table_iso_evenPerm4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonAbelianMod2Canons.a4Perm_bijective_on_fin4' depends on axioms: [propext, Quot.sound]
+'NonAbelianMod2Canons.a4_chiral_asymmetry_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+NonAbelianMod2Canons.a4_table_iso_evenPerm4 : (∀ (x : Fin 12),
+    NonAbelianMod2Canons.isEvenPerm4 (NonAbelianMod2Canons.a4Perm x) = true) ∧
+  (∀ (x y : Fin 12), NonAbelianMod2Canons.a4Perm x = NonAbelianMod2Canons.a4Perm y → x = y) ∧
+    (∀ (σ : Fin 4 → Fin 4), NonAbelianMod2Canons.isEvenPerm4 σ = true → ∃ x, NonAbelianMod2Canons.a4Perm x = σ) ∧
+      NonAbelianMod2Canons.a4Perm NonAbelianMod2Canons.a4one = id ∧
+        ∀ (x y : Fin 12),
+          NonAbelianMod2Canons.a4Perm (NonAbelianMod2Canons.a4mul x y) = fun i =>
+            NonAbelianMod2Canons.a4Perm x (NonAbelianMod2Canons.a4Perm y i)
+NonAbelianMod2Canons.a4_chiral_asymmetry_dual : NonAbelianMod2Canons.A4LeftPaves NonAbelianMod2Canons.A0_rev ∧
+  ¬NonAbelianMod2Canons.A4RightPaves NonAbelianMod2Canons.A0_rev
+REPLAY_OK

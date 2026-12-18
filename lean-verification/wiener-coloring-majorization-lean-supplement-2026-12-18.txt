@@ -1,0 +1,53 @@
+Majorization and the Wiener index of graph colorings
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks necessity and sufficiency for the five complete-bipartite pairs, the exact star and path classifications, and the equal-part reversal.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+f8b596f3a2f8a509e9c0951cd8b79ba30243d197e20a0711ba3c3cf5847177d8  manuscripts/wiener-coloring-majorization.pdf
+69c54903be52e06f4562acaedf6e166eb9a456c4e34d42dd1f7798927f06bc28  manuscripts/sources/wiener-coloring-majorization-verification.zip
+17cf5d663f929d4329213320180bf74fb91effa19e4b4a727d7372e35ba2f46e  lean-verification/wiener-coloring-majorization-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'WienerMaj.isWeakMax_of_isClasswiseMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.strict_schur_convex_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.complete_hasClasswiseProperty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.complete_strict_majorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.star_strict_majorization_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.star_not_classwise_of_ge3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.wSet_kab_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.kmm_weak_majorization_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.kab_classwise_only_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.cycle_halfCut_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.wSet_cycleEven_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.wSet_cycleOdd_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.wSet_cycleCanonSet_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.wSet_cycleCanonSet_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.odd_cycle_strict_convex' depends on axioms: [propext, Quot.sound]
+'WienerMaj.odd_cycle_strict_majorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.even_cycle_strict_majorization_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.hypercube_strict_majorization_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.path_not_classwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.kab_1_1_hasClasswiseProperty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.kab_1_2_hasClasswiseProperty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.kab_2_2_hasClasswiseProperty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.kab_2_3_hasClasswiseProperty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.kab_3_4_hasClasswiseProperty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.kab_hasClasswiseProperty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.star_hasClasswiseProperty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WienerMaj.path_hasClasswiseProperty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WienerMaj.kab_hasClasswiseProperty_iff : ∀ {a b : Nat},
+  1 ≤ a →
+    a ≤ b →
+      (WienerMaj.HasClasswiseProperty (WienerMaj.kabDist a b) ↔
+        a = 1 ∧ b = 1 ∨ a = 1 ∧ b = 2 ∨ a = 2 ∧ b = 2 ∨ a = 2 ∧ b = 3 ∨ a = 3 ∧ b = 4)
+@WienerMaj.star_hasClasswiseProperty_iff : ∀ {b : Nat},
+  1 ≤ b → (WienerMaj.HasClasswiseProperty (WienerMaj.starDist b) ↔ b ≤ 2)
+@WienerMaj.path_hasClasswiseProperty_iff : ∀ {n : Nat},
+  1 ≤ n → (WienerMaj.HasClasswiseProperty (WienerMaj.pathSpace n) ↔ n ≤ 3)
+REPLAY_OK

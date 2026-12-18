@@ -1,0 +1,11 @@
+Three Rounds of Fair Division
+Verification status: Written proof.
+
+Theorem 1 considers three additive agents and four strictly positive goods.
+At q=4, run python3 verify.py. Exactly 16 of 81 one-round allocations pass
+EF1, and all 4096 ordered triples of those rounds fail overall envy-freeness.
+The two-round cycle and a three-round overall-EF-only schedule are controls.
+The general q≥4 case follows from the printed lexicographic and counting proof.
+The at-most-three-goods boundary uses the Latin square construction in the
+cited Adams–Segal-Halevi paper. Read paper.tex for the full attribution and
+scope. Compile with tectonic paper.tex.

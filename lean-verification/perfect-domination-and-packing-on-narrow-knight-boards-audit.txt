@@ -1,0 +1,11 @@
+Perfect Domination and Packing on Narrow Knight Boards
+Verification status: Written proof with an exact finite transfer certificate.
+
+Run python3 verify.py with assertions enabled. The replay checks the complete
+mod-24 phase slopes and all relevant transfer and closure inequalities.
+It also checks the three coverage shifts, their onsets, the optimal 42-square
+witness at width 16 and the perfect-domination lower-bound potential and
+periodic witnesses. The manuscript proves how the finite equalities and
+inequalities extend to all widths and to infinite strips. The Sinko–Slater
+printed table has not been checked, and no table erratum is asserted.
+Compile with tectonic paper.tex.

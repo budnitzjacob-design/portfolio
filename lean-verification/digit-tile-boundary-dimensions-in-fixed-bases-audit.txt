@@ -1,0 +1,18 @@
+Digit Tiles with Boundary Dimension Approaching One in Every Base
+
+Written proof. This gives explicit lower and upper bounds for the Cantorval digit tile with fixed integer base Q >= 3 and digit set {0, ..., Q-2, Qk+Q-1}. The lower estimate tends to one at fixed Q. The upper estimate has the option of a logarithmic contraction length in the displacement bound. The likely novel scope covers the fixed-base estimates and convergence for this family in Q >= 4.
+
+For Q = 3 the tile is the exact family of Frank et al. Conjecture 1.2 translated by 1/2. The earlier Trureturing proof derives an explicit ternary survival estimate and proves Euclidean boundary convergence. Keesling gave near-full boundary-dimension examples, and Veerman's Example 7.4 varies the expansion base while using a different digit family. Duvall, Keesling and Vince give the general dimension formula by a contact-matrix radius. Priority for the higher-base estimates is left open because the exact examples in Keesling's version of record could not be checked from a permitted full text.
+
+Run: python3 verify.py
+This checks exact path counts by forward enumeration and sign folding for Q = 3 through 15 and k = 1 through 54. It includes an empty-overlap example and verifies why reaching displacement magnitude one requires one further step in the contraction control.
+The arithmetic companion may be replayed using:
+  lean +leanprover/lean4:v4.36.0 -DwarningAsError=true arithmetic.lean
+The seven checks cover finite displacement, row-count and path estimates. The manuscript gives the Euclidean Hausdorff dimension argument and the sharpened logarithmic exponent.
+
+https://arxiv.org/html/2612.11349v1#S4
+https://github.com/the-omega-institute/trureturing/issues/45267#issuecomment-7826038192
+https://github.com/the-omega-institute/trureturing/pull/45307
+https://doi.org/10.1016/S0166-8641(98)00031-5
+https://people.clas.ufl.edu/avince/files/HausdorffDim.pdf
+https://arxiv.org/pdf/math/9701215

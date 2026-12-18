@@ -1,0 +1,47 @@
+An IO-Graph That Is Not 5-Coupled-Choosable
+Jacob Budnitz · December 18, 2026
+
+Exact result
+A connected 181-vertex IO-graph with five lists for all vertices and
+faces admits no coupled coloring. It disproves Barr–Biedl Conjecture 2.
+The witnesses have 101 exterior and 80 independent interior vertices,
+420 edges and 241 faces. There is no minimum-order or class-wide upper
+bound claim.
+
+Verification
+The written contradiction uses two local four-element cliques after
+boundary colors are removed from the lists. From the source ZIP run
+python3 verify.py. The dependency-free verifier derives the coupled
+conflicts from the oriented facial words. It checks all twenty specified
+exterior/root color pairs on their corresponding blocks, together with
+a colorable altered pair. The construction identifies all roots into
+one, saving four vertices relative to the incoming 185-vertex arrangement.
+
+Prior comparison
+Barr–Biedl Conjecture 2, arXiv:2102.02918v2 §6, asks the exact question.
+Their Theorem 3 concerns subgraphs of one wheel. Their Theorem 4 and
+Figure 5 use the actual triangular prism and its dual, the triangular
+bipyramid. In the prism every triangular face leaves an opposite triangle
+and every rectangular face leaves an edge. Every triangular face of the
+dual omits an apex and an equatorial vertex incident to it. Thus neither
+earlier obstruction has an independent interior when a face is used
+as exterior. The thesis independently states the question as Conjecture
+5.5.3 and Open Problem 7.0.5.
+https://arxiv.org/abs/2102.02918v2
+https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/557fed92-45ed-4803-9cda-3fa5e23f67b9/content#page=85
+
+Hetherington Theorems 2.1 and 3.1 concern minor-free classes. The present
+graph has a K4 and contains the second forbidden minor as a subgraph
+by taking two wheels along a common edge, selecting the two other
+vertices from one wheel and one from the second, and deleting the
+common edge. His sharpness examples attain five, below this obstruction.
+Wang–Lih's public results concern upper bounds for broader plane
+classes and their specified restrictions.
+https://combinatorialpress.com/ars-articles/volume-113-ars-articles/coupled-choosability-of-near-outerplane-graphs/
+https://doi.org/10.1002/jgt.20292
+
+OpenAlex citation and keyword checks, DataCite, arXiv, GitHub, the open
+web and four research registers yielded no earlier qualifying IO example.
+The evidence supports very, very likely priority for the counterexample
+to Conjecture 2. The explicit order is a witness size and does not
+assert optimality.

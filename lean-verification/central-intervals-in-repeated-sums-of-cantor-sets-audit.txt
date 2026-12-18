@@ -1,0 +1,15 @@
+Central Intervals in Repeated Sums of Cantor Sets
+
+Written proof. Very, very likely priority for both constructive answers in Marchwicki Question 4.8: failures of consecutive-order central interior for every odd p >= 5 and a multigeometric counterexample for p = 3. Marchwicki previously proved the unrestricted p = 3 example by adding a first dissection to the base-64 block (52,16,5). Trureturing previously refuted Question 5.1 with the base-nine block (15,11). The two further difference-set witnesses here use (15,9,4; 1/27) and (8,5; 1/7).
+
+The parity tails and exact nested-stage test apply to arbitrary central Cantor sets. The finite decision algorithm applies to integer-base multigeometric families. General digit-automata methods were developed by Charlier, Leroy and Rigo. Marchwicki, Nowakowski and Prus-Wisniowski previously classified which sum orders can first have a given topological type. Neither observation subsumes the two precise constructive results above.
+
+Run: python3 verify.py
+This enumerates digit residues and tests exact rational interval and gap controls. The arithmetic companion may be replayed using:
+  lean +leanprover/lean4:v4.36.0 -DwarningAsError=true arithmetic.lean
+Its eleven named checks concern finite and parametrized arithmetic, residue, collar and stage statements. The analytic and topological conclusions and the automaton correctness proof are written arguments. The compiler and axiom-audit outputs use only standard Lean axioms.
+
+https://arxiv.org/html/2612.25562v1#S4
+https://arxiv.org/html/2309.01589v1
+https://arxiv.org/abs/1310.0309
+https://github.com/the-omega-institute/trureturing/pull/45325

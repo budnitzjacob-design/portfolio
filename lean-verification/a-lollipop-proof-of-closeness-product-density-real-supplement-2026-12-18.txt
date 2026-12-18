@@ -1,0 +1,36 @@
+A lollipop proof of closeness-product density
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks Theorem 1 using connected lollipop witnesses in every nondegenerate real subinterval of [1, 2], with endpoints represented by Dedekind cuts. Lean also checks the universal lower bound of 1. The universal upper bound of 2 is cited from Britz, Hu, Islam and Tang.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+9dcda0341ebb82f527e6cfa9e0137fd680b177167bf11fc9f6dcd0d93fdf340a  manuscripts/a-lollipop-proof-of-closeness-product-density.pdf
+4e3c3637726494a8d62510e8593e17888b21278f105b0e8c31e1ad9d07e1e8fb  manuscripts/sources/a-lollipop-proof-of-closeness-product-density.zip
+b9a057b07396549f5fac230f9f567346c696c6a57b66f9bed7441a78bd9d8c9d  lean-verification/a-lollipop-proof-of-closeness-product-density-real-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+harness_resolution : Resolution
+'harness_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+LollipopRealDensity.closenessProd_ge_one : ∀ (G : Closeness_Graph), 1 ≤ LollipopRealDensity.closenessProd G
+@LollipopRealDensity.exists_rat_subinterval : ∀ {r₁ r₂ : LollipopRealDensity.RealD},
+  (LollipopRealDensity.ofRat 1).le r₁ →
+    r₁.lt r₂ →
+      r₂.le (LollipopRealDensity.ofRat 2) →
+        ∃ x1 x2, 1 ≤ x1 ∧ x1 < x2 ∧ x2 ≤ 2 ∧ r₁.lt (LollipopRealDensity.ofRat x1) ∧ (LollipopRealDensity.ofRat x2).lt r₂
+LollipopRealDensity.real_interval_density : ∀ (r₁ r₂ : LollipopRealDensity.RealD),
+  (LollipopRealDensity.ofRat 1).le r₁ →
+    r₁.lt r₂ →
+      r₂.le (LollipopRealDensity.ofRat 2) →
+        ∃ G,
+          r₁.lt (LollipopRealDensity.ofRat (LollipopRealDensity.closenessProd G)) ∧
+            (LollipopRealDensity.ofRat (LollipopRealDensity.closenessProd G)).lt r₂ ∧
+              1 ≤ LollipopRealDensity.closenessProd G ∧ LollipopRealDensity.closenessProd G < 2
+'LollipopRealDensity.closenessProd_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LollipopRealDensity.exists_rat_subinterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LollipopRealDensity.real_interval_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+REPLAY_OK

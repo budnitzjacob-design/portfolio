@@ -1,0 +1,29 @@
+Triple rendezvous on a cycle with a fixed point
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the upper bound, its consequence from six states on, and exact times and synchronization for the displayed families. The supplement checks both directions of each characterization in Lemma 4. The even-order maximum remains open.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+845dd6561986185fadb9e10924a4848049474783de9cd602ba7a299045a96bca  manuscripts/almost-circular-triples.pdf
+0fa18b3bd150bf351c2e0c41ab7f993504025f4f9b18e0c620b2b63ba4fb7aa7  manuscripts/sources/almost-circular-triples-verification.zip
+49f7eb460ab4a2e7320e71e7203ec17fc98a8705b4fd54fbe7accc4a68b1f1eb  lean-verification/almost-circular-triples-lemma4-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+@TripleRendezvous.lemma4_1_t3Le_succ_iff : ∀ {Q : Type} (A : TripleRendezvous.BinaryDFA Q)
+  (R : TripleRendezvous.RankDeficitOne A.stepA),
+  (∀ (x y : Q), A.stepB x = A.stepB y → x = y) →
+    ∀ (k : Nat), TripleRendezvous.T3Le A (k + 1) ↔ ∃ w y, w.length ≤ k ∧ y ≠ R.z ∧ y ≠ R.h ∧ A.eval R.z w = A.eval y w
+@TripleRendezvous.lemma4_2_t3Ge_succ_iff : ∀ {Q : Type} (A : TripleRendezvous.BinaryDFA Q)
+  (R : TripleRendezvous.RankDeficitOne A.stepA),
+  (∀ (x y : Q), A.stepB x = A.stepB y → x = y) →
+    ∀ (k : Nat),
+      TripleRendezvous.T3Ge A (k + 1) ↔
+        ∀ (w : List TripleRendezvous.Letter) (y : Q), y ≠ R.z → y ≠ R.h → A.eval R.z w = A.eval y w → k ≤ w.length
+'TripleRendezvous.lemma4_1_t3Le_succ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleRendezvous.lemma4_2_t3Ge_succ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+REPLAY_OK

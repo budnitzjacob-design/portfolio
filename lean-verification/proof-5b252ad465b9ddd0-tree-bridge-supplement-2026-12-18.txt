@@ -1,0 +1,50 @@
+Height Variation at Fixed Tree Balance Indices
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the maximum height difference directly over rooted full binary trees with equal Sackin, Colless and total cophenetic indices. It checks the subtree exchange, the first positive difference at nine leaves and the linear growth bounds.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+c3ec68a6f79568eea47a6626da1c7808aa8103e3b69b4e39a1354cc1feb3ff1b  manuscripts/proof-5b252ad465b9ddd0.pdf
+9d271284b301d3e0245fae7b358f64aeababbd425a3c484f0f96264b5785c67f  manuscripts/sources/proof-5b252ad465b9ddd0.zip
+d0591b83d1a173c9e118333031f3560734cabd027d0cc5ab566986f0a89884a9  lean-verification/proof-5b252ad465b9ddd0-tree-bridge-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+TreeBalanceBridge.balanceData_iff_tree : ∀ (n s c p h : Nat),
+  (∃ t, TreeBalanceBridge.BalanceData t n s c p h) ↔
+    ∃ T,
+      TreeBalanceBridge.leaves T = n ∧
+        TreeBalanceBridge.sackinFromPaths T = s ∧
+          TreeBalanceBridge.collessFromNodes T = c ∧
+            TreeBalanceBridge.copheneticFromPaths T = p ∧ TreeBalanceBridge.heightFromPaths T = h
+TreeBalanceBridge.balanceGap_iff_treeGap : ∀ (n d : Nat),
+  TreeBalanceBridge.BalanceGap n d ↔ TreeBalanceBridge.TreeBalanceGap n d
+TreeBalanceBridge.paper_exchange_exact_gap : ∀ (k r : Nat),
+  3 ≤ k → r ≤ 2 → TreeBalanceBridge.TreeBalanceGap (3 * k + r) (k - TreeBalanceBridge.ceilLog2 (k + 1))
+TreeBalanceBridge.witness_n9_exact : have T1 :=
+  (TreeBalanceBridge.caterpillar 3).node (TreeBalanceBridge.unaryExtend 1 (TreeBalanceBridge.evenSplit 4));
+have T2 := (TreeBalanceBridge.evenSplit 4).node (TreeBalanceBridge.unaryExtend 1 (TreeBalanceBridge.caterpillar 3));
+TreeBalanceBridge.leaves T1 = 9 ∧
+  TreeBalanceBridge.leaves T2 = 9 ∧
+    TreeBalanceBridge.sackinFromPaths T1 = 31 ∧
+      TreeBalanceBridge.sackinFromPaths T2 = 31 ∧
+        TreeBalanceBridge.collessFromNodes T1 = 7 ∧
+          TreeBalanceBridge.collessFromNodes T2 = 7 ∧
+            TreeBalanceBridge.copheneticFromPaths T1 = 28 ∧
+              TreeBalanceBridge.copheneticFromPaths T2 = 28 ∧
+                TreeBalanceBridge.heightFromPaths T1 = 4 ∧ TreeBalanceBridge.heightFromPaths T2 = 5
+TreeBalanceBridge.tree_headline_resolution : ∃ D,
+  TreeBalanceBridge.TreeBalanceMaximum D ∧
+    (∀ (n : Nat), 1 ≤ n → (0 < D n ↔ 9 ≤ n)) ∧
+      (∀ (k r : Nat), 3 ≤ k → r ≤ 2 → k - TreeBalanceBridge.ceilLog2 (k + 1) ≤ D (3 * k + r)) ∧
+        ∀ (n : Nat), 16 ≤ n → n ≤ 10 * D n ∧ D n ≤ n
+'TreeBalanceBridge.balanceData_iff_tree' depends on axioms: [propext, Quot.sound]
+'TreeBalanceBridge.balanceGap_iff_treeGap' depends on axioms: [propext, Quot.sound]
+'TreeBalanceBridge.paper_exchange_exact_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBalanceBridge.witness_n9_exact' depends on axioms: [propext]
+'TreeBalanceBridge.tree_headline_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+REPLAY_OK

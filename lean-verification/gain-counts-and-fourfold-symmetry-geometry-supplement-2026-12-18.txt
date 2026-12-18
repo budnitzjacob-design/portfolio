@@ -1,0 +1,63 @@
+Gain counts and fourfold symmetry in polyhedral scenes
+
+Compute sponsored by Luminal
+
+Lean checks the gain counts, the explicit incidence geometry and its free action, the fixed-scene equations and all covering lifting equations over rational coordinates. The transfer from the real orbit equations to every real covering lifting and the real matrix rank assertion of Theorem 4 are supplied in the manuscript.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+50b30e23f8ef77dd40e1262ff3babc1ccb442a4bb8875d962be675b672747565  manuscripts/gain-counts-and-fourfold-symmetry.pdf
+4ef7b44b147434b31754ff5a3f3f451bae7be1f47736e3009e1e311b5f29f4eb  manuscripts/sources/gain-counts-and-fourfold-symmetry.zip
+24e5296ecb268bac3ad1c1526a299a71de5306cc9d5fbde940747ed545b0663c  lean-verification/gain-counts-and-fourfold-symmetry-geometry-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+GainCountsGeometry.incidence_4_uniform : ∀ (l : GainCountsGeometry.Hyperplane),
+  (GainCountsGeometry.pointsOf l).length = 4
+GainCountsGeometry.incidence_4_regular : ∀ (p : GainCountsGeometry.Point),
+  (GainCountsGeometry.hyperplanesOf p).length = 4
+GainCountsGeometry.incidence_simple_antichain : ∀ (l₁ l₂ : GainCountsGeometry.Hyperplane),
+  (∀ (p : GainCountsGeometry.Point), GainCountsGeometry.isIncident l₁ p = GainCountsGeometry.isIncident l₂ p) → l₁ = l₂
+GainCountsGeometry.incidence_connected : ∀ (v : GainCountsGeometry.BipartiteV),
+  v ∈ GainCountsGeometry.bfsRun 6 [Sum.inl (0, 0)]
+GainCountsGeometry.free_z4_action_points : ∀ (γ : Fin 4) (p : GainCountsGeometry.Point),
+  GainCountsGeometry.actZ4 γ p = p → γ = 0
+GainCountsGeometry.free_z4_action_hyperplanes : ∀ (γ : Fin 4) (l : GainCountsGeometry.Hyperplane),
+  GainCountsGeometry.actZ4 γ l = l → γ = 0
+GainCountsGeometry.z4_action_preserves_incidence : ∀ (γ : Fin 4) (l : GainCountsGeometry.Hyperplane)
+  (p : GainCountsGeometry.Point),
+  GainCountsGeometry.isIncident (GainCountsGeometry.actZ4 γ l) (GainCountsGeometry.actZ4 γ p) =
+    GainCountsGeometry.isIncident l p
+GainCountsGeometry.quotient_covers_incidence_iff : ∀ (l : GainCountsGeometry.Hyperplane) (p : GainCountsGeometry.Point),
+  GainCountsGeometry.isIncident l p = true ↔
+    ∃ e, e ∈ GainCountsGeometry.witnessEdges ∧ GainCountsGeometry.liftEdge l.snd e = (l, p)
+GainCountsGeometry.fixed_trivial_K0_dim3 : ∀ (s : Rat × Rat × Rat), GainCountsGeometry.isFixedByTrivial [0] s ↔ True
+GainCountsGeometry.fixed_trivial_K02_dim1 : ∀ (s : Rat × Rat × Rat),
+  GainCountsGeometry.isFixedByTrivial [0, 2] s ↔ s.fst = 0 ∧ s.snd.fst = 0
+GainCountsGeometry.fixed_trivial_KZ4_dim0 : ∀ (s : Rat × Rat × Rat),
+  GainCountsGeometry.isFixedByTrivial [0, 1, 2, 3] s ↔ s = (0, 0, 0)
+GainCountsGeometry.covering_scene_nontrivial_lifting : ∀ (x : Fin 2 → Rat × Rat),
+  x 0 ≠ (0, 0) →
+    (∀ (l : GainCountsGeometry.Hyperplane) (p : GainCountsGeometry.Point),
+        GainCountsGeometry.isIncident l p = true →
+          GainCountsGeometry.coveringResidual x (GainCountsGeometry.witnessN x) (GainCountsGeometry.witnessH x)
+              (GainCountsGeometry.witnessY x) l p =
+            0) ∧
+      GainCountsGeometry.nLift (GainCountsGeometry.witnessN x) (0, 0) ≠ (0, 0)
+GainCountsGeometry.eq19_two_orbits_identical : ∀ (x : Fin 2 → Rat × Rat) (y : Fin 2 → Rat),
+  GainCountsGeometry.eq19DetOrbitRat 0 x y = GainCountsGeometry.eq19DetOrbitRat 1 x y
+GainCountsGeometry.eq19_nondegenerate_witness : (GainCountsGeometry.eq19DetOrbitRat 0 (fun x => (1, 0)) fun p =>
+    if ↑p = 0 then 1 else 0) =
+  2
+'GainCountsGeometry.incidence_4_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GainCountsGeometry.incidence_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GainCountsGeometry.quotient_covers_incidence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GainCountsGeometry.fixed_trivial_K0_dim3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GainCountsGeometry.fixed_trivial_K02_dim1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GainCountsGeometry.fixed_trivial_KZ4_dim0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GainCountsGeometry.covering_scene_nontrivial_lifting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GainCountsGeometry.eq19_two_orbits_identical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GainCountsGeometry.eq19_nondegenerate_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+REPLAY_OK

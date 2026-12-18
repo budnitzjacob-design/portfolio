@@ -1,0 +1,11 @@
+An Auction Without a Convex Potential
+Verification status: Written proof with independent exact rational checks.
+
+Run python3 verify.py with assertions enabled. The checker enumerates all
+buyer bundles, verifies the demand set at (1,1), checks the corner inequalities
+for the complete vertical segment, and independently tests sample equilibrium
+prices and support-function scales. The written proof establishes the general
+minimum equilibrium price and the contradiction for every positive real scale.
+The three-buyer counterexample refutes the subgradient identity even with
+convexified demand. The main nonexistence theorem is established by the written proof.
+Compile the manuscript with tectonic paper.tex.

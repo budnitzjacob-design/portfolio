@@ -1,0 +1,53 @@
+Leaky Forcing in Direct Products with the Paw
+Jacob Budnitz · December 18, 2026
+
+Exact claim
+For K_n times the paw, the ordinary and one-leaky numbers are (5,6) for
+n=3, (8,9) for n=4, and (4n−8,4n−8) for n≥5. The scope of the priority
+decision is the exact one-leaky number for this paw-product family,
+including the change in one-leak resilience at n=5.
+
+Verification
+Run python3 verify.py for the complete finite cases, a second five-row
+witness, the analytic construction across orders 5–12, and the finite
+odd-cycle product controls. The written proof gives the general
+white-column obstruction and explicit closure under a single leak.
+
+Prior comparison
+Herrman and Wisdom Section 2 defines the direct product. Theorems
+2.1, 2.3 and 2.5 deal with paths, cycles and pairs of complete graphs,
+respectively. The paw has vertex degrees 1,2,2,3 and is none of these
+factors. Section 3 Question 3.1 says Cartesian but uses the direct-product
+notation. The present example addresses direct adjacency. In the
+actual product, the factor vertex degrees yield four groups with
+degrees n−1, 2(n−1), 2(n−1), 3(n−1).
+https://arxiv.org/html/2411.03178v1
+
+Benson et al. Theorem 2.1 yields Z_0≤4(n−2) once the skew number of the
+paw is zero. The column-fort argument immediately makes this sharp for
+n≥4. Huang–Chang–Yeh Theorems 15 and 16 contain paths and complete-factor
+pairs, respectively. The older paw illustration in Alameda–Kritschgau–Young
+uses the four-vertex paw itself for ordinary forcing.
+https://ajc.maths.uq.edu.au/pdf/70/ajc_v70_p221.pdf
+https://doi.org/10.1016/j.laa.2010.01.001
+https://arxiv.org/abs/2009.07073
+
+For the companion answer to Question 2.6, credit all numerical cycle
+values to Dillman–Kenter Proposition 3.4. The proof combines those
+values with the double-cover isomorphism and makes no separate
+priority claim for the witness.
+https://arxiv.org/pdf/1910.00168
+
+The two indexed citations of Herrman–Wisdom concern grid subgraphs
+and the positive semidefinite rule, respectively. The target graph
+contains a triangle and is not a grid subgraph. The type classes of
+Wang's modular compression must have all or no edges between them.
+The relevant product columns have complete bipartite adjacency with
+a perfect matching removed, so they are not such classes.
+https://arxiv.org/abs/2509.21529
+https://arxiv.org/abs/2609.22804
+https://doi.org/10.5281/zenodo.20388397
+
+The OpenAlex, DataCite, GitHub, arXiv, web and four research-register
+comparisons support very, very likely priority for the exact paw-product
+one-leaky number and the resilience transition.

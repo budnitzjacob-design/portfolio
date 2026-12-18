@@ -1,0 +1,24 @@
+A Tight Bound for Three-Item Max–Min Bin Packing
+Jacob Budnitz · December 18, 2026
+
+Result
+Algorithm 2 of Fujiwara–Atsumi–Yamamoto, with three items per bin,
+uses at most four thirds of the optimum plus one. Their Theorem 9
+supplies the matching asymptotic lower bound in the class with
+max–min access and one open bin.
+
+Verification
+Two integer weight functions and potentials control each suffix
+transition. On input (1/2,1/6,1/6,1/6), the first bin in the second
+regime weighs five and consumes the last item above one third.
+Its potential drop pays the one-unit deficit. Extract the bundle
+and run python3 verify.py to check this transition and all 125,969
+positive twelfth-grid multisets through eight items.
+
+Priority review
+Table 2 of arXiv:2508.18718v3 gives the upper bound 3/2 from
+Theorem 8 and the lower bound 4/3 from Theorem 9. The present
+upper proof is for their exact Algorithm 2 and uses their
+published lower bound. The corresponding result in the later
+journal version, DOI 10.1016/j.tcs.2026.116000, remains to be
+compared in full. Novelty and priority remain open.

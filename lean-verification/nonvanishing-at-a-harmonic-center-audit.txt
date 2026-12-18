@@ -1,0 +1,11 @@
+Nonvanishing at a Harmonic Center of a Simple Quadrilateral
+
+Written proof. The statement concerns finite fixed points of the opposite-corner Möbius involution at which all four signed fan areas are nonzero. It answers the nonvanishing conjecture in Alexa, Remark 1, on the domain of equation (10).
+
+Run: uv run --with sympy python verify.py
+The script checks three polynomial identities, the three exceptional cases and two rational quadrilaterals. One has mixed-sign nonzero fan areas and coefficient -5/3. The other has a zero fan area and illustrates why the formula requires its domain hypothesis. The geometric argument ruling out crossings is in the manuscript.
+
+The fixed-point stationarity result in Google DeepMind's December formalization assumes the coefficient is nonzero. The formalization proves positivity in the visibility kernel and vanishing for a degenerate inverted configuration. Very, very likely priority for finite fixed-point nonvanishing over the full defined simple-quadrilateral domain.
+
+https://arxiv.org/pdf/2609.00917v1
+https://github.com/google-deepmind/formal-papers-2026/blob/74af66e0efa81b88015ad1a417c9749fe05e2636/arxiv/2609.00917/Papers/arxiv_2609_00917/MobiusInvolution.lean#L753-L782

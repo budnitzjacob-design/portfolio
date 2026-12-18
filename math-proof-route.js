@@ -22,7 +22,7 @@
     });
   }
 
-  fetch('/math-proof.html', {credentials: 'same-origin'})
+  fetch('/math-proof.html', {credentials: 'same-origin', cache: 'no-cache'})
     .then(res => {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.text();

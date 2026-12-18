@@ -1,0 +1,12 @@
+Small Move Lists and Large Automata for Word Subtraction
+Verification status: Written proof with independently checked finite cases.
+
+Run python3 verify.py with assertions enabled. Direct suffix recurrence
+checks cover the sparse witnesses through move length ten and the full
+list through length six. A separate construction tracks live proper
+prefixes and minimizes the resulting DFA by partition refinement through
+length twelve. At length twelve it has 22,530 reachable states and 14,336
+minimal states. The manuscript gives the proof for every move length.
+The earlier Trureturing and He constructions already refute both general
+polynomial bounds. Read paper.tex for the exact scope and attribution.
+Compile with tectonic paper.tex.

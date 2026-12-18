@@ -1,0 +1,100 @@
+Hexagonal Knot Mosaics and the Howards–Li–Liu Conjectures
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks straight-chord coordinate identities, the return-map involution, and separation of the designated port groups in the 27 finite pairings at r = 3. It checks the Figure 2 routing gadget, height-order controls and local band-sum swaps. The general component-count and braid-construction theorems remain written proofs.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+f3d3f197fd2b927596171ba97365a4216759cea3a2db381c03fbee1bdfddfc6f  manuscripts/hexagonal-knot-mosaics-and-the-howards-li-liu-conjectures.pdf
+9ccc12621c8b40430c5118f90a17d71d8b2285e4f9975f58722e44eed4a44f46  manuscripts/sources/hexagonal-knot-mosaics-and-the-howards-li-liu-conjectures.zip
+70100df80b0aacfe70336461942979ce7e315fef4409d1c5903a2aecc5e47467  lean-verification/hexagonal-knot-mosaics-and-the-howards-li-liu-conjectures-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+HexMosaic.chord_side1_to_side3 : ∀ (r k : Nat),
+  r ≥ 3 →
+    1 ≤ k →
+      k ≤ r - 2 →
+        (HexMosaic.side1 r k).q - (↑r - 1 + ↑k) = (HexMosaic.side3 r (r - 1 - k)).q ∧
+          (HexMosaic.side1 r k).s = (HexMosaic.side3 r (r - 1 - k)).s ∧
+            HexMosaic.onBoundary r (HexMosaic.side1 r k) = true ∧
+              HexMosaic.onBoundary r (HexMosaic.side3 r (r - 1 - k)) = true
+HexMosaic.return_map_involution : ∀ (r k : Nat),
+  1 ≤ k →
+    k ≤ r - 2 →
+      have k' := r - 1 - k;
+      1 ≤ k' ∧ k' ≤ r - 2 ∧ r - 1 - k' = k
+HexMosaic.conj3_component_lower_bound : ∀ (r : Nat), r ≥ 2 → HexMosaic.involutionOrbits (r - 2) + 1 ≥ (r + 1) / 2
+HexMosaic.alternating_sides_exact : ∀ (b0 b1 b2 b3 b4 b5 : Bool),
+  b1 = !b0 → b2 = !b1 → b3 = !b2 → b4 = !b3 → b5 = !b4 → b0 = !b5 → b0 = b2 ∧ b2 = b4 ∧ b1 = b3 ∧ b3 = b5 ∧ b0 ≠ b1
+HexMosaic.r3_chords_exact : (HexMosaic.inInterior 3 { q := 0, s := 1 } && HexMosaic.inInterior 3 { q := -1, s := 1 } &&
+            HexMosaic.stepDir { q := 1, s := 1 } 3 == { q := 0, s := 1 } &&
+          HexMosaic.stepDir { q := 0, s := 1 } 3 == { q := -1, s := 1 } &&
+        HexMosaic.stepDir { q := -1, s := 1 } 3 == { q := -2, s := 1 } &&
+      (HexMosaic.inInterior 3 { q := -1, s := 0 } && HexMosaic.inInterior 3 { q := 0, s := -1 } &&
+            HexMosaic.stepDir { q := -2, s := 1 } 1 == { q := -1, s := 0 } &&
+          HexMosaic.stepDir { q := -1, s := 0 } 1 == { q := 0, s := -1 } &&
+        HexMosaic.stepDir { q := 0, s := -1 } 1 == { q := 1, s := -2 }) &&
+    decide
+      ((HexMosaic.inInterior 3 { q := 1, s := -1 } && HexMosaic.inInterior 3 { q := 1, s := 0 } &&
+              HexMosaic.stepDir { q := 1, s := -2 } 5 == { q := 1, s := -1 } &&
+            HexMosaic.stepDir { q := 1, s := -1 } 5 == { q := 1, s := 0 } &&
+          HexMosaic.stepDir { q := 1, s := 0 } 5 == { q := 1, s := 1 }) =
+        true)) =
+  true
+HexMosaic.r3_all_27_four_port_pairings_valid : HexMosaic.checkAll27Pairings = true
+HexMosaic.r3_all_27_have_ge_2_components : HexMosaic.r3MinComponentsAll27 = true
+HexMosaic.fig2_endpoints : HexMosaic.upperPath.getLast? = some { q := 5, s := 3 } ∧
+  HexMosaic.lowerPath.getLast? = some { q := 5, s := 0 }
+HexMosaic.fig2_unique_crossing : HexMosaic.pathIntersections
+    (List.filter (fun p => decide (p.q ≤ 5)) HexMosaic.upperPath)
+    (List.filter (fun p => decide (p.q ≤ 5)) HexMosaic.lowerPath) =
+  [{ q := 2, s := 1 }]
+HexMosaic.mixedBraid_signs_realized : (HexMosaic.mixedBraid.all fun g =>
+    HexMosaic.nonAltOrders.contains (HexMosaic.genOrder g)) =
+  true
+HexMosaic.step4_every_mixed_noncrossing_swaps : have labelings :=
+  [[false, false, true], [false, true, false], [true, false, false], [true, true, false], [true, false, true],
+    [false, true, true]];
+(HexMosaic.nonCrossingTiles.all fun m => labelings.all fun lbl => HexMosaic.canBandSumSwap m lbl) = true
+'HexMosaic.D0_D2_D4_sum_zero' does not depend on any axioms
+'HexMosaic.nonCrossingTiles_realize_odd_diff' does not depend on any axioms
+'HexMosaic.nonAltOrders_len' does not depend on any axioms
+'HexMosaic.sigma_pos_order_available' does not depend on any axioms
+'HexMosaic.sigma_neg_order_available' does not depend on any axioms
+'HexMosaic.both_signs_background_over' does not depend on any axioms
+'HexMosaic.conj3_ceil_identity' depends on axioms: [propext, Quot.sound]
+'HexMosaic.chord_side1_to_side3' depends on axioms: [propext, Quot.sound]
+'HexMosaic.chord_side3_to_side5' depends on axioms: [propext, Quot.sound]
+'HexMosaic.chord_side5_to_side1' depends on axioms: [propext, Quot.sound]
+'HexMosaic.return_map_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMosaic.conj3_component_lower_bound' depends on axioms: [propext, Quot.sound]
+'HexMosaic.alternating_sides_exact' does not depend on any axioms
+'HexMosaic.r2_interior_single' does not depend on any axioms
+'HexMosaic.r2_all_corners_on_boundary' does not depend on any axioms
+'HexMosaic.r2_opposite_corners_paired' depends on axioms: [propext]
+'HexMosaic.r3_forced_cycle_coords' does not depend on any axioms
+'HexMosaic.r3_chords_exact' does not depend on any axioms
+'HexMosaic.r3_all_27_four_port_pairings_valid' does not depend on any axioms
+'HexMosaic.r3_all_27_have_ge_2_components' does not depend on any axioms
+'HexMosaic.even_velocity_preserved' depends on axioms: [propext, Quot.sound]
+'HexMosaic.nonCrossing_velocity_diff_even' does not depend on any axioms
+'HexMosaic.positive_spanning' does not depend on any axioms
+'HexMosaic.fig2_endpoints' does not depend on any axioms
+'HexMosaic.fig2_block_exit_tiles' does not depend on any axioms
+'HexMosaic.fig2_upper_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMosaic.fig2_lower_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMosaic.fig2_unique_crossing' does not depend on any axioms
+'HexMosaic.fig2_crossing_ports' depends on axioms: [propext]
+'HexMosaic.mixedBraid_crossings_exact' depends on axioms: [propext]
+'HexMosaic.mixedBraid_all_isolated' depends on axioms: [propext]
+'HexMosaic.mixedBraid_signs_realized' does not depend on any axioms
+'HexMosaic.mixedBraid_strand_perm' depends on axioms: [propext]
+'HexMosaic.nested_closing_loops_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexMosaic.step4_every_mixed_noncrossing_swaps' does not depend on any axioms
+'HexMosaic.mixed_crossing_has_adjacent_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+REPLAY_OK

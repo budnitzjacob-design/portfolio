@@ -1,0 +1,124 @@
+Hard Petal Diagrams of Every Nontrivial Knot
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the Q and B block reduction table, its local move predicates, the two-petal peak for those blocks, modular symmetry identities and the size arithmetic. It checks protection predicates on the five explicit words of sizes 29 through 37. The general insertion and reduction arguments and knot-type transfer remain written proofs.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+eebc4155022ea5e9fe30f9b2599c8986e36542ffce20a21da64b90a070feddf2  manuscripts/hard-petal-diagrams-of-every-nontrivial-knot.pdf
+ac2cd74d2819047fd2be2d0e376e5686573444277de5ed481bfeb94bb50a1294  manuscripts/sources/hard-petal-diagrams-of-every-nontrivial-knot.zip
+4fb327e251ff50f5c10e0c86bc264cea9fde63e2d9481564ac6c7ab111fb8bf8  lean-verification/hard-petal-diagrams-of-every-nontrivial-knot-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+HardPetal.passesTest1_implies_no_deletion : ∀ (w : HardPetal.PetalWord),
+  HardPetal.passesTest1 w = true → ∀ (i : Nat), i < List.length w → HardPetal.canDeleteAt w i = false
+HardPetal.step_0_1 : HardPetal.moveAdd HardPetal.row0 8 9 = HardPetal.row1
+HardPetal.step_4_5 : HardPetal.moveAdd HardPetal.row4 1 7 = HardPetal.row5
+HardPetal.step_11_end : HardPetal.moveDel HardPetal.row11 1 = [0]
+HardPetal.exch1_valid : HardPetal.validBlockExchange HardPetal.row1 8 2 9 7 10 = true
+HardPetal.del_2_valid : HardPetal.validBlockDel HardPetal.row2 10 = true
+HardPetal.B_reduction_peak : List.foldl max 0
+    [List.length HardPetal.row0, List.length HardPetal.row1, List.length HardPetal.row2, List.length HardPetal.row3,
+      List.length HardPetal.row4, List.length HardPetal.row5, List.length HardPetal.row6, List.length HardPetal.row7,
+      List.length HardPetal.row8, List.length HardPetal.row9, List.length HardPetal.row10,
+      List.length HardPetal.row11] =
+  List.length HardPetal.B + 2
+HardPetal.Q_reduction_peak : List.foldl max 0
+    [List.length HardPetal.row4, List.length HardPetal.row5, List.length HardPetal.row6, List.length HardPetal.row7,
+      List.length HardPetal.row8, List.length HardPetal.row9, List.length HardPetal.row10,
+      List.length HardPetal.row11] =
+  List.length HardPetal.Q + 2
+HardPetal.odd_exterior_preserves_pair_parity : ∀ (lenB lenExt b p : Nat),
+  lenB % 2 = 1 →
+    (lenB + lenExt) % 2 = 1 →
+      b < lenB → p < lenB → (p + lenB - b) % lenB % 2 = 1 → (p + (lenB + lenExt) - b) % (lenB + lenExt) % 2 = 1
+HardPetal.every_odd_N_decomposes : ∀ (n N : Nat),
+  N % 2 = 1 → N ≥ 5 * n + 4 → n % 2 = 1 → ∃ j k, j ≤ 3 ∧ N = 5 * n + 4 + 2 * j + 8 * k
+HardPetal.w29_protected : HardPetal.isProtected HardPetal.w29 = true
+HardPetal.w37_protected : HardPetal.isProtected HardPetal.w37 = true
+HardPetal.orderedMatchMod_comp : ∀ (N a b c d : Nat),
+  a < N →
+    b < N →
+      c < N →
+        d < N →
+          HardPetal.orderedMatchMod N (N - 1 - a) (N - 1 - b) (N - 1 - c) (N - 1 - d) =
+            HardPetal.orderedMatchMod N a b c d
+'HardPetal.adjMod_translate1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.adjMod_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.passesTest1_implies_no_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.Q_eq_beta_shift_rot' does not depend on any axioms
+'HardPetal.beta_len' does not depend on any axioms
+'HardPetal.Q_len' does not depend on any axioms
+'HardPetal.B_len' does not depend on any axioms
+'HardPetal.Q_isPerm' does not depend on any axioms
+'HardPetal.B_isPerm' does not depend on any axioms
+'HardPetal.Q_linearEdges' depends on axioms: [propext]
+'HardPetal.B_linearEdges' depends on axioms: [propext]
+'HardPetal.Q_blockSafe' depends on axioms: [propext]
+'HardPetal.B_blockSafe' depends on axioms: [propext]
+'HardPetal.expandWord_length' depends on axioms: [propext, Quot.sound]
+'HardPetal.row0_eq_B' does not depend on any axioms
+'HardPetal.row4_eq_Q' does not depend on any axioms
+'HardPetal.step_0_1' does not depend on any axioms
+'HardPetal.step_1_2' does not depend on any axioms
+'HardPetal.step_2_3' depends on axioms: [propext]
+'HardPetal.step_3_4' depends on axioms: [propext]
+'HardPetal.step_4_5' does not depend on any axioms
+'HardPetal.step_5_6' does not depend on any axioms
+'HardPetal.step_6_7' depends on axioms: [propext]
+'HardPetal.step_7_8' does not depend on any axioms
+'HardPetal.step_8_9' depends on axioms: [propext]
+'HardPetal.step_9_10' depends on axioms: [propext]
+'HardPetal.step_10_11' depends on axioms: [propext]
+'HardPetal.step_11_end' depends on axioms: [propext]
+'HardPetal.exch1_valid' depends on axioms: [propext]
+'HardPetal.exch2_valid' depends on axioms: [propext]
+'HardPetal.exch3_valid' depends on axioms: [propext]
+'HardPetal.del_2_valid' depends on axioms: [propext]
+'HardPetal.del_3_valid' depends on axioms: [propext]
+'HardPetal.del_6_valid' depends on axioms: [propext]
+'HardPetal.del_8_valid' depends on axioms: [propext]
+'HardPetal.del_9_valid' depends on axioms: [propext]
+'HardPetal.del_10_valid' depends on axioms: [propext]
+'HardPetal.del_11_valid' depends on axioms: [propext]
+'HardPetal.B_reduction_peak' does not depend on any axioms
+'HardPetal.Q_reduction_peak' does not depend on any axioms
+'HardPetal.odd_exterior_preserves_pair_parity' depends on axioms: [propext, Quot.sound]
+'HardPetal.size_attainment_formula' depends on axioms: [propext, Quot.sound]
+'HardPetal.every_odd_N_decomposes' depends on axioms: [propext, Quot.sound]
+'HardPetal.three_selected_positions' depends on axioms: [propext, Quot.sound]
+'HardPetal.trefoil5_isPerm' does not depend on any axioms
+'HardPetal.trefoil5_test1' depends on axioms: [propext]
+'HardPetal.w29_len' depends on axioms: [propext]
+'HardPetal.w31_len' depends on axioms: [propext]
+'HardPetal.w33_len' depends on axioms: [propext]
+'HardPetal.w35_len' depends on axioms: [propext]
+'HardPetal.w29_isPerm' depends on axioms: [propext]
+'HardPetal.w31_isPerm' depends on axioms: [propext]
+'HardPetal.w33_isPerm' depends on axioms: [propext]
+'HardPetal.w35_isPerm' depends on axioms: [propext]
+'HardPetal.w29_protected' depends on axioms: [propext]
+'HardPetal.w31_protected' depends on axioms: [propext]
+'HardPetal.w33_protected' depends on axioms: [propext]
+'HardPetal.w35_protected' depends on axioms: [propext]
+'HardPetal.w29_trans_protected' depends on axioms: [propext]
+'HardPetal.w29_rev_protected' depends on axioms: [propext]
+'HardPetal.w29_trans_rev_protected' depends on axioms: [propext]
+'HardPetal.w37_len' depends on axioms: [propext]
+'HardPetal.w37_isPerm' depends on axioms: [propext]
+'HardPetal.w37_protected' depends on axioms: [propext]
+'HardPetal.orderedMatchMod_translate1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.orderedMatchMod_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPetal.w29_no_deletion' depends on axioms: [propext]
+'HardPetal.w29_trans_no_deletion' depends on axioms: [propext]
+'HardPetal.w29_rev_no_deletion' depends on axioms: [propext]
+'HardPetal.w31_no_deletion' depends on axioms: [propext]
+'HardPetal.w33_no_deletion' depends on axioms: [propext]
+'HardPetal.w35_no_deletion' depends on axioms: [propext]
+'HardPetal.w37_no_deletion' depends on axioms: [propext]
+
+REPLAY_OK

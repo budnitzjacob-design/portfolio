@@ -1,0 +1,12 @@
+One-Round Forcing on Crown Blow-Ups
+
+Written proof. The full standard forcing-set characterization holds when each part of an independent blow-up of a crown graph of rank r >= 3 has size at least two. Every proper forcing set finishes in one simultaneous round and every inclusion-minimal forcing set leaves exactly four white vertices.
+
+Run: python3 verify.py
+The script exhausts all initial colorings on three crown blow-ups, with 12, 14 and 16 vertices. It checks connectedness on both sides of complementation and compares exact outcomes and simultaneous propagation times with the theorem. A doubled five-cycle provides a separate two-round control.
+
+The six-cycle case, including arbitrary part sizes and the order-12 witness, was published by kolinhuang0427. Lin's Lemma 4.4 gives the minimum forcing number in a general blow-up through a loop-graph quotient. Very, very likely priority for the explicit full criterion, the common size of all inclusion-minimal forcing sets and fixed one-round timing in independent crown blow-ups of rank r >= 4.
+
+https://ajc.maths.uq.edu.au/download/96/ajc_v96_p374-394.pdf
+https://github.com/kolinhuang0427/open-math-results/blob/5697c5af6a422ea6ded896ee2808414308178443/targets/ferrero-2511.16335-conj1.8/COUNTEREXAMPLE.md
+https://doi.org/10.13001/1081-3810.2836

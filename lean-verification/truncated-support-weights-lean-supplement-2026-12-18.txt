@@ -1,0 +1,265 @@
+Truncated support and atomic weight
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the complete atomic-weight dichotomy for the literal normal-play games, including the minimal counterexample and the uniform outcomes for nimbers of size at least two. The transfer from the recursive companion uses a parity-dependent relabeling of the nimber.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+f3f6df144977c26a65fbbd31dad1764ece576e3ab31a5a8a05effd444fd7e9fb  manuscripts/truncated-support-weights.pdf
+4216d0a5a13530405c738aefaaaed48b23923012227ee249259a9f1a50d1c74f  manuscripts/sources/truncated-support-weights-verification.zip
+78d18459f279a03801a6716663348d3a3da3313d769f22aff86c82625980691a  lean-verification/truncated-support-weights-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'TruncatedSupportAW.outcome_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSupportAW.atomic_weight_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSupportAW.conjecture_7_1_false_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSupportAW.atomic_weight_non_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSupportAW.complete_atomic_weight_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportAW.outcome_classification (a b tau M : Nat) (ha : 1 ≤ a) (hab : a < b) (htau1 : 1 ≤ tau)
+  (htau : tau < b - a) (n : Nat) :
+  (n = 0 → TruncatedSupportAW.InP a b tau M n (TruncatedSupportAW.Comp.nim 0)) ∧
+    (∀ (beta : Nat),
+        1 ≤ beta →
+          beta < TruncatedSupportAW.betaHat a b tau →
+            (TruncatedSupportAW.LPos b beta ≤ n ∧ n < TruncatedSupportAW.NPos a tau beta →
+                TruncatedSupportAW.InL a b tau M n (TruncatedSupportAW.Comp.nim 0)) ∧
+              (TruncatedSupportAW.NPos a tau beta ≤ n ∧ n < TruncatedSupportAW.RPos a tau beta →
+                  TruncatedSupportAW.InN a b tau M n (TruncatedSupportAW.Comp.nim 0)) ∧
+                (TruncatedSupportAW.RPos a tau beta ≤ n ∧ n < TruncatedSupportAW.PPos b beta →
+                    TruncatedSupportAW.InR a b tau M n (TruncatedSupportAW.Comp.nim 0)) ∧
+                  (n = TruncatedSupportAW.PPos b beta →
+                    TruncatedSupportAW.InP a b tau M n (TruncatedSupportAW.Comp.nim 0))) ∧
+      (TruncatedSupportAW.LPos b (TruncatedSupportAW.betaHat a b tau) ≤ n ∧
+            n < TruncatedSupportAW.NPos a tau (TruncatedSupportAW.betaHat a b tau) →
+          TruncatedSupportAW.InL a b tau M n (TruncatedSupportAW.Comp.nim 0)) ∧
+        (TruncatedSupportAW.NPos a tau (TruncatedSupportAW.betaHat a b tau) ≤ n ∧
+              n < TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau) →
+            TruncatedSupportAW.InN a b tau M n (TruncatedSupportAW.Comp.nim 0)) ∧
+          (TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau) ≤ n →
+            TruncatedSupportAW.InR a b tau M n (TruncatedSupportAW.Comp.nim 0))
+'TruncatedSupportAW.outcome_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportAW.atomic_weight_exceptional (a b tau n : Nat) (ha : 1 ≤ a) (hab : a < b) (htau1 : 1 ≤ tau)
+  (htau : tau < b - a) (hExc : TruncatedSupportAW.IsExceptional a b tau)
+  (hn : TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau) ≤ n) :
+  TruncatedSupportAW.HasAtomicWeight a b tau n
+    (-↑(n - TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau) + 1))
+'TruncatedSupportAW.atomic_weight_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportAW.conjecture_7_1_false_minimal :
+  TruncatedSupportAW.HasAtomicWeight 1 3 1 6 (-1) ∧ ¬TruncatedSupportAW.HasAtomicWeight 1 3 1 6 0
+'TruncatedSupportAW.conjecture_7_1_false_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportAW.atomic_weight_non_exceptional (a b tau n : Nat) (ha : 1 ≤ a) (hab : a < b) (htau1 : 1 ≤ tau)
+  (htau : tau < b - a) (hNotExc : ¬TruncatedSupportAW.IsExceptional a b tau)
+  (hn : TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau) ≤ n) :
+  TruncatedSupportAW.HasAtomicWeight a b tau n
+    (-↑((n - TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau)) / a))
+'TruncatedSupportAW.atomic_weight_non_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportAW.complete_atomic_weight_dichotomy (a b tau n : Nat) (ha : 1 ≤ a) (hab : a < b) (htau1 : 1 ≤ tau)
+  (htau : tau < b - a) (hn : TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau) ≤ n) :
+  (TruncatedSupportAW.IsExceptional a b tau →
+      TruncatedSupportAW.HasAtomicWeight a b tau n
+          (-↑((n - TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau)) / a) - 1) ∧
+        ¬TruncatedSupportAW.HasAtomicWeight a b tau n
+            (-↑((n - TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau)) / a))) ∧
+    (¬TruncatedSupportAW.IsExceptional a b tau →
+      TruncatedSupportAW.HasAtomicWeight a b tau n
+        (-↑((n - TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau)) / a)))
+'TruncatedSupportAW.complete_atomic_weight_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportCGT.CGTGame.gameLe_iff_forall_outcome_le (g h : TruncatedSupportCGT.CGTGame) :
+  g.GameLe h ↔ ∀ (x : TruncatedSupportCGT.CGTGame), (g.add x).outcome.le (h.add x).outcome
+'TruncatedSupportCGT.CGTGame.gameLe_iff_forall_outcome_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportCGT.CGTGame.nimGame_add_equiv (a b : Nat) :
+  ((TruncatedSupportCGT.CGTGame.nimGame a).add (TruncatedSupportCGT.CGTGame.nimGame b)).GameEquiv
+    (TruncatedSupportCGT.CGTGame.nimGame (TruncatedSupportCGT.CGTGame.nimXor a b))
+'TruncatedSupportCGT.CGTGame.nimGame_add_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportCGT.CGTGame.outcome_add_nim_ne_P (Z : TruncatedSupportCGT.CGTGame) {M : Nat} (hM : Z.birthday < M) :
+  (Z.add (TruncatedSupportCGT.CGTGame.nimGame M)).outcome ≠ TruncatedSupportCGT.CGTGame.Outcome.P
+'TruncatedSupportCGT.CGTGame.outcome_add_nim_ne_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportCGT.CGTGame.outcome_add_nim_eq_of_gt_birthday (Z : TruncatedSupportCGT.CGTGame) {M1 M2 : Nat}
+  (h1 : Z.birthday < M1) (h2 : Z.birthday < M2) :
+  (Z.add (TruncatedSupportCGT.CGTGame.nimGame M1)).outcome = (Z.add (TruncatedSupportCGT.CGTGame.nimGame M2)).outcome
+'TruncatedSupportCGT.CGTGame.outcome_add_nim_eq_of_gt_birthday' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TruncatedSupportCGT.CGTGame.farStar_L_closure (A B : TruncatedSupportCGT.CGTGame) :
+  (∀ (M : Nat),
+      (A.add TruncatedSupportCGT.CGTGame.upGame).birthday < M →
+        ((A.add TruncatedSupportCGT.CGTGame.upGame).add (TruncatedSupportCGT.CGTGame.nimGame M)).outcome =
+          TruncatedSupportCGT.CGTGame.Outcome.L) →
+    (∀ (M : Nat),
+        B.birthday < M →
+          (B.add (TruncatedSupportCGT.CGTGame.nimGame M)).outcome = TruncatedSupportCGT.CGTGame.Outcome.L) →
+      ∀ (M : Nat),
+        (A.add B).birthday < M →
+          ((A.add B).add (TruncatedSupportCGT.CGTGame.nimGame M)).outcome = TruncatedSupportCGT.CGTGame.Outcome.L
+'TruncatedSupportCGT.CGTGame.farStar_L_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportCGT.CGTGame.farStarEquiv_iff_two_outcome (G H : TruncatedSupportCGT.CGTGame) :
+  G.FarStarEquiv H ↔
+    ∀ (M : Nat),
+      (G.add H.neg).birthday + 2 < M →
+        (((G.add H.neg).add TruncatedSupportCGT.CGTGame.upGame).add (TruncatedSupportCGT.CGTGame.nimGame M)).outcome =
+            TruncatedSupportCGT.CGTGame.Outcome.L ∧
+          (((G.add H.neg).add TruncatedSupportCGT.CGTGame.downGame).add
+                (TruncatedSupportCGT.CGTGame.nimGame M)).outcome =
+            TruncatedSupportCGT.CGTGame.Outcome.R
+'TruncatedSupportCGT.CGTGame.farStarEquiv_iff_two_outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportCGT.CGTGame.farStarEquiv_iff_ineq (G H : TruncatedSupportCGT.CGTGame) :
+  G.FarStarEquiv H ↔
+    ∀ (M : Nat),
+      (G.add H.neg).birthday + 2 < M →
+        (TruncatedSupportCGT.CGTGame.downGame.add (TruncatedSupportCGT.CGTGame.nimGame M)).GameLt (G.add H.neg) ∧
+          (G.add H.neg).GameLt (TruncatedSupportCGT.CGTGame.upGame.add (TruncatedSupportCGT.CGTGame.nimGame M))
+'TruncatedSupportCGT.CGTGame.farStarEquiv_iff_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportCGT.CGTGame.hasCGTAtomicWeight_unique {G : TruncatedSupportCGT.CGTGame} {w1 w2 : Int}
+  (h1 : G.HasCGTAtomicWeight w1) (h2 : G.HasCGTAtomicWeight w2) : w1 = w2
+'TruncatedSupportCGT.CGTGame.hasCGTAtomicWeight_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportCGT.CGTGame.cgt_wins_iff_encoded_wins (a b tau M n : Nat) (c : TruncatedSupportAW.Comp)
+  (isLeft : Bool) :
+  ((TruncatedSupportCGT.CGTGame.TSGame a b tau n).add (TruncatedSupportCGT.CGTGame.compToGame M c)).GameWins isLeft ↔
+    TruncatedSupportAW.Wins a b tau M n c isLeft
+'TruncatedSupportCGT.CGTGame.cgt_wins_iff_encoded_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportCGT.CGTGame.upGame_add_nim_equiv_compUpZero {M : Nat} (hM : 2 ≤ M) :
+  (TruncatedSupportCGT.CGTGame.upGame.add (TruncatedSupportCGT.CGTGame.nimGame M)).GameEquiv
+    (TruncatedSupportCGT.CGTGame.compUpGame (TruncatedSupportCGT.CGTGame.flipParity M) 0)
+'TruncatedSupportCGT.CGTGame.upGame_add_nim_equiv_compUpZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportCGT.CGTGame.intMulUp_add_nim_equiv_upStar (M : Nat) (hM : 2 ≤ M) (z : Int) :
+  ((TruncatedSupportCGT.CGTGame.intMulUp z).add (TruncatedSupportCGT.CGTGame.nimGame M)).GameEquiv
+    (TruncatedSupportCGT.CGTGame.compToGame (TruncatedSupportCGT.CGTGame.targetNim M z)
+      (TruncatedSupportAW.upStar (TruncatedSupportCGT.CGTGame.targetNim M z) z))
+'TruncatedSupportCGT.CGTGame.intMulUp_add_nim_equiv_upStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportCGT.CGTGame.encoded_hasAtomicWeight_iff_cgt_two_outcome (a b tau n : Nat) (w : Int) :
+  TruncatedSupportAW.HasAtomicWeight a b tau n w ↔
+    ∀ (M : Nat),
+      M ≥ 2 →
+        (((TruncatedSupportCGT.CGTGame.TSGame a b tau n).add (TruncatedSupportCGT.CGTGame.intMulUp (1 - w))).add
+                (TruncatedSupportCGT.CGTGame.nimGame M)).outcome =
+            TruncatedSupportCGT.CGTGame.Outcome.L ∧
+          (((TruncatedSupportCGT.CGTGame.TSGame a b tau n).add (TruncatedSupportCGT.CGTGame.intMulUp (-1 - w))).add
+                (TruncatedSupportCGT.CGTGame.nimGame M)).outcome =
+            TruncatedSupportCGT.CGTGame.Outcome.R
+'TruncatedSupportCGT.CGTGame.encoded_hasAtomicWeight_iff_cgt_two_outcome' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TruncatedSupportCGT.CGTGame.encoded_hasAtomicWeight_implies_cgt (a b tau n : Nat) (w : Int)
+  (h : TruncatedSupportAW.HasAtomicWeight a b tau n w) :
+  (TruncatedSupportCGT.CGTGame.TSGame a b tau n).HasCGTAtomicWeight w
+'TruncatedSupportCGT.CGTGame.encoded_hasAtomicWeight_implies_cgt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TruncatedSupportCGT.CGTGame.cgt_outcome_classification (a b tau : Nat) (ha : 1 ≤ a) (hab : a < b) (htau1 : 1 ≤ tau)
+  (htau : tau < b - a) (n : Nat) :
+  (n = 0 → (TruncatedSupportCGT.CGTGame.TSGame a b tau n).outcome = TruncatedSupportCGT.CGTGame.Outcome.P) ∧
+    (∀ (beta : Nat),
+        1 ≤ beta →
+          beta < TruncatedSupportAW.betaHat a b tau →
+            (TruncatedSupportAW.LPos b beta ≤ n ∧ n < TruncatedSupportAW.NPos a tau beta →
+                (TruncatedSupportCGT.CGTGame.TSGame a b tau n).outcome = TruncatedSupportCGT.CGTGame.Outcome.L) ∧
+              (TruncatedSupportAW.NPos a tau beta ≤ n ∧ n < TruncatedSupportAW.RPos a tau beta →
+                  (TruncatedSupportCGT.CGTGame.TSGame a b tau n).outcome = TruncatedSupportCGT.CGTGame.Outcome.N) ∧
+                (TruncatedSupportAW.RPos a tau beta ≤ n ∧ n < TruncatedSupportAW.PPos b beta →
+                    (TruncatedSupportCGT.CGTGame.TSGame a b tau n).outcome = TruncatedSupportCGT.CGTGame.Outcome.R) ∧
+                  (n = TruncatedSupportAW.PPos b beta →
+                    (TruncatedSupportCGT.CGTGame.TSGame a b tau n).outcome = TruncatedSupportCGT.CGTGame.Outcome.P)) ∧
+      (TruncatedSupportAW.LPos b (TruncatedSupportAW.betaHat a b tau) ≤ n ∧
+            n < TruncatedSupportAW.NPos a tau (TruncatedSupportAW.betaHat a b tau) →
+          (TruncatedSupportCGT.CGTGame.TSGame a b tau n).outcome = TruncatedSupportCGT.CGTGame.Outcome.L) ∧
+        (TruncatedSupportAW.NPos a tau (TruncatedSupportAW.betaHat a b tau) ≤ n ∧
+              n < TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau) →
+            (TruncatedSupportCGT.CGTGame.TSGame a b tau n).outcome = TruncatedSupportCGT.CGTGame.Outcome.N) ∧
+          (TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau) ≤ n →
+            (TruncatedSupportCGT.CGTGame.TSGame a b tau n).outcome = TruncatedSupportCGT.CGTGame.Outcome.R)
+'TruncatedSupportCGT.CGTGame.cgt_outcome_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportCGT.CGTGame.cgt_atomic_weight_exceptional (a b tau n : Nat) (ha : 1 ≤ a) (hab : a < b) (htau1 : 1 ≤ tau)
+  (htau : tau < b - a) (hExc : TruncatedSupportAW.IsExceptional a b tau)
+  (hn : TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau) ≤ n) :
+  have w := -↑(n - TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau) + 1);
+  (TruncatedSupportCGT.CGTGame.TSGame a b tau n).HasCGTAtomicWeight w ∧
+    ∀ (M : Nat),
+      M ≥ 2 →
+        (((TruncatedSupportCGT.CGTGame.TSGame a b tau n).add (TruncatedSupportCGT.CGTGame.intMulUp (1 - w))).add
+                (TruncatedSupportCGT.CGTGame.nimGame M)).outcome =
+            TruncatedSupportCGT.CGTGame.Outcome.L ∧
+          (((TruncatedSupportCGT.CGTGame.TSGame a b tau n).add (TruncatedSupportCGT.CGTGame.intMulUp (-1 - w))).add
+                (TruncatedSupportCGT.CGTGame.nimGame M)).outcome =
+            TruncatedSupportCGT.CGTGame.Outcome.R
+'TruncatedSupportCGT.CGTGame.cgt_atomic_weight_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportCGT.CGTGame.cgt_atomic_weight_non_exceptional (a b tau n : Nat) (ha : 1 ≤ a) (hab : a < b)
+  (htau1 : 1 ≤ tau) (htau : tau < b - a) (hNotExc : ¬TruncatedSupportAW.IsExceptional a b tau)
+  (hn : TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau) ≤ n) :
+  have w := -↑((n - TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau)) / a);
+  (TruncatedSupportCGT.CGTGame.TSGame a b tau n).HasCGTAtomicWeight w ∧
+    ∀ (M : Nat),
+      M ≥ 2 →
+        (((TruncatedSupportCGT.CGTGame.TSGame a b tau n).add (TruncatedSupportCGT.CGTGame.intMulUp (1 - w))).add
+                (TruncatedSupportCGT.CGTGame.nimGame M)).outcome =
+            TruncatedSupportCGT.CGTGame.Outcome.L ∧
+          (((TruncatedSupportCGT.CGTGame.TSGame a b tau n).add (TruncatedSupportCGT.CGTGame.intMulUp (-1 - w))).add
+                (TruncatedSupportCGT.CGTGame.nimGame M)).outcome =
+            TruncatedSupportCGT.CGTGame.Outcome.R
+'TruncatedSupportCGT.CGTGame.cgt_atomic_weight_non_exceptional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TruncatedSupportCGT.CGTGame.cgt_complete_atomic_weight_dichotomy (a b tau n : Nat) (ha : 1 ≤ a) (hab : a < b)
+  (htau1 : 1 ≤ tau) (htau : tau < b - a) (hn : TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau) ≤ n) :
+  have wTrue :=
+    if TruncatedSupportAW.isExceptionalBool a b tau = true then
+      -↑((n - TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau)) / a) - 1
+    else -↑((n - TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau)) / a);
+  (∀ (w : Int), (TruncatedSupportCGT.CGTGame.TSGame a b tau n).HasCGTAtomicWeight w ↔ w = wTrue) ∧
+    (TruncatedSupportAW.IsExceptional a b tau →
+        ¬(TruncatedSupportCGT.CGTGame.TSGame a b tau n).HasCGTAtomicWeight
+            (-↑((n - TruncatedSupportAW.RPos a tau (TruncatedSupportAW.betaHat a b tau)) / a))) ∧
+      ∀ (M : Nat),
+        M ≥ 2 →
+          (((TruncatedSupportCGT.CGTGame.TSGame a b tau n).add (TruncatedSupportCGT.CGTGame.intMulUp (1 - wTrue))).add
+                  (TruncatedSupportCGT.CGTGame.nimGame M)).outcome =
+              TruncatedSupportCGT.CGTGame.Outcome.L ∧
+            (((TruncatedSupportCGT.CGTGame.TSGame a b tau n).add
+                      (TruncatedSupportCGT.CGTGame.intMulUp (-1 - wTrue))).add
+                  (TruncatedSupportCGT.CGTGame.nimGame M)).outcome =
+              TruncatedSupportCGT.CGTGame.Outcome.R
+'TruncatedSupportCGT.CGTGame.cgt_complete_atomic_weight_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TruncatedSupportCGT.CGTGame.cgt_minimal_counterexample_corollary :
+  (TruncatedSupportCGT.CGTGame.TSGame 1 3 1 6).HasCGTAtomicWeight (-1) ∧
+    ¬(TruncatedSupportCGT.CGTGame.TSGame 1 3 1 6).HasCGTAtomicWeight 0 ∧
+      ∀ (M : Nat),
+        M ≥ 2 →
+          (((TruncatedSupportCGT.CGTGame.TSGame 1 3 1 6).add TruncatedSupportCGT.CGTGame.upGame).add
+                (TruncatedSupportCGT.CGTGame.nimGame M)).outcome =
+            TruncatedSupportCGT.CGTGame.Outcome.N
+'TruncatedSupportCGT.CGTGame.cgt_minimal_counterexample_corollary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TruncatedSupportCGT.CGTGame.control_map_parity_mismatch :
+  (TruncatedSupportCGT.CGTGame.upGame.add (TruncatedSupportCGT.CGTGame.nimGame 2)).GameEquiv
+      (TruncatedSupportCGT.CGTGame.compToGame 3 (TruncatedSupportAW.upStar 3 1)) ∧
+    ¬(TruncatedSupportCGT.CGTGame.upGame.add (TruncatedSupportCGT.CGTGame.nimGame 2)).GameEquiv
+        (TruncatedSupportCGT.CGTGame.compToGame 2 (TruncatedSupportAW.upStar 2 1))
+'TruncatedSupportCGT.CGTGame.control_map_parity_mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportCGT.CGTGame.control_nimber_boundary_M_eq_1_fails :
+  (((TruncatedSupportCGT.CGTGame.TSGame 1 3 1 6).add (TruncatedSupportCGT.CGTGame.intMulUp 2)).add
+          (TruncatedSupportCGT.CGTGame.nimGame 1)).outcome =
+      TruncatedSupportCGT.CGTGame.Outcome.N ∧
+    (((TruncatedSupportCGT.CGTGame.TSGame 1 3 1 6).add (TruncatedSupportCGT.CGTGame.intMulUp 0)).add
+          (TruncatedSupportCGT.CGTGame.nimGame 1)).outcome =
+      TruncatedSupportCGT.CGTGame.Outcome.N
+'TruncatedSupportCGT.CGTGame.control_nimber_boundary_M_eq_1_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TruncatedSupportCGT.CGTGame.control_ts_one_no_atomic_weight (a b tau : Nat) (ha : 1 ≤ a) (htau1 : 1 ≤ tau) :
+  TruncatedSupportCGT.CGTGame.TSGame a b tau 1 = TruncatedSupportCGT.CGTGame.oneGame ∧
+    ∀ (w : Int), ¬(TruncatedSupportCGT.CGTGame.TSGame a b tau 1).HasCGTAtomicWeight w
+'TruncatedSupportCGT.CGTGame.control_ts_one_no_atomic_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedSupportCGT.CGTGame.control_heap_boundary_5_vs_6_and_switch :
+  (TruncatedSupportCGT.CGTGame.TSGame 1 3 1 5).outcome = TruncatedSupportCGT.CGTGame.Outcome.N ∧
+    (TruncatedSupportCGT.CGTGame.TSGame 1 3 1 6).outcome = TruncatedSupportCGT.CGTGame.Outcome.R ∧
+      ∀ (w : Int), ¬(TruncatedSupportCGT.CGTGame.TSGame 1 3 1 2).HasCGTAtomicWeight w
+'TruncatedSupportCGT.CGTGame.control_heap_boundary_5_vs_6_and_switch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+REPLAY_OK

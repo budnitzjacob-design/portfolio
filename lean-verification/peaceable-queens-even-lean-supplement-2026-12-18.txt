@@ -1,0 +1,206 @@
+Almost-opposability and Peaceable Queens
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the first-player wins and structural obstructions, the board-to-SAT equivalence, and the complete almost-opposability classification for even boards through 8 × 8. The general even-board conjecture and the existence of a second-player win remain open.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+6156eb80228de628e0c580d392c42d432ae67bc296ba306e537f94747da3a6fb  manuscripts/peaceable-queens-even.pdf
+3af68512bbc100cb22395c839a22b08f63e33961df1b256a72e98f3fa5accc36  manuscripts/sources/peaceable-queens-even-verification.zip
+cd04f1744479a3e8a8dee95d15ae1799355bd4a83f59fe778b955c5ec05adc52  lean-verification/peaceable-queens-even-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'QueensAlmostOpposable.almost_opposable_first_player_wins_snort' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QueensAlmostOpposable.queens_2_by_2m_almost_opposable' depends on axioms: [propext, Quot.sound]
+'QueensAlmostOpposable.queens_2n_by_2_almost_opposable' depends on axioms: [propext, Quot.sound]
+'QueensAlmostOpposable.peaceable_queens_2_by_2m_first_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueensAlmostOpposable.peaceable_queens_2n_by_2_first_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueensAlmostOpposable.queens_4_by_4_almost_opposable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueensAlmostOpposable.peaceable_queens_4_by_4_first_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueensAlmostOpposable.queen_three_point_line_lemma' depends on axioms: [propext, Quot.sound]
+'QueensAlmostOpposable.queen_4row_clique_collinear' depends on axioms: [propext, Quot.sound]
+'QueensAlmostOpposable.queen_6_clique_collinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueensAlmostOpposable.queen_5_clique_noncollinear_exists' depends on axioms: [propext, Quot.sound]
+'QueensAlmostOpposable.no_dihedral_symmetry_opposition_even_ge_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QueensAlmostOpposable.no_row_to_column_opposition_square_ge_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+QueensAlmostOpposable.almost_opposable_first_player_wins_snort {V : Type} (hFin : QueensAlmostOpposable.FiniteType V)
+  (G : QueensAlmostOpposable.SimpleGraph V) (hAO : QueensAlmostOpposable.IsAlmostOpposable G) :
+  QueensAlmostOpposable.SnortCurrentWins G [] []
+'QueensAlmostOpposable.almost_opposable_first_player_wins_snort' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+QueensAlmostOpposable.queens_2_by_2m_almost_opposable (m : Nat) (hm : 1 ≤ m) :
+  QueensAlmostOpposable.IsAlmostOpposable (QueensAlmostOpposable.queenGraph 2 (2 * m))
+'QueensAlmostOpposable.queens_2_by_2m_almost_opposable' depends on axioms: [propext, Quot.sound]
+QueensAlmostOpposable.queens_2n_by_2_almost_opposable (n : Nat) (hn : 1 ≤ n) :
+  QueensAlmostOpposable.IsAlmostOpposable (QueensAlmostOpposable.queenGraph (2 * n) 2)
+'QueensAlmostOpposable.queens_2n_by_2_almost_opposable' depends on axioms: [propext, Quot.sound]
+QueensAlmostOpposable.peaceable_queens_2_by_2m_first_win (m : Nat) (hm : 1 ≤ m) :
+  QueensAlmostOpposable.SnortCurrentWins (QueensAlmostOpposable.queenGraph 2 (2 * m)) [] []
+'QueensAlmostOpposable.peaceable_queens_2_by_2m_first_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.peaceable_queens_2n_by_2_first_win (n : Nat) (hn : 1 ≤ n) :
+  QueensAlmostOpposable.SnortCurrentWins (QueensAlmostOpposable.queenGraph (2 * n) 2) [] []
+'QueensAlmostOpposable.peaceable_queens_2n_by_2_first_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.queens_4_by_4_almost_opposable :
+  QueensAlmostOpposable.IsAlmostOpposable (QueensAlmostOpposable.queenGraph 4 4)
+'QueensAlmostOpposable.queens_4_by_4_almost_opposable' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.peaceable_queens_4_by_4_first_win :
+  QueensAlmostOpposable.SnortCurrentWins (QueensAlmostOpposable.queenGraph 4 4) [] []
+'QueensAlmostOpposable.peaceable_queens_4_by_4_first_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.queen_three_point_line_lemma (L : QueensAlmostOpposable.QueenLine) (q : Int × Int)
+  (hq : ¬QueensAlmostOpposable.onLine L q) (p1 p2 p3 p4 : Int × Int) (hL1 : QueensAlmostOpposable.onLine L p1)
+  (hL2 : QueensAlmostOpposable.onLine L p2) (hL3 : QueensAlmostOpposable.onLine L p3)
+  (hL4 : QueensAlmostOpposable.onLine L p4) (ha1 : QueensAlmostOpposable.queenAdjZ q p1)
+  (ha2 : QueensAlmostOpposable.queenAdjZ q p2) (ha3 : QueensAlmostOpposable.queenAdjZ q p3)
+  (ha4 : QueensAlmostOpposable.queenAdjZ q p4) : p1 = p2 ∨ p1 = p3 ∨ p1 = p4 ∨ p2 = p3 ∨ p2 = p4 ∨ p3 = p4
+'QueensAlmostOpposable.queen_three_point_line_lemma' depends on axioms: [propext, Quot.sound]
+QueensAlmostOpposable.queen_4row_clique_collinear (r c0 c1 c2 c3 : Int)
+  (h01 : QueensAlmostOpposable.queenAdjZ (r, c0) (r + 1, c1))
+  (h02 : QueensAlmostOpposable.queenAdjZ (r, c0) (r + 2, c2))
+  (h03 : QueensAlmostOpposable.queenAdjZ (r, c0) (r + 3, c3))
+  (h12 : QueensAlmostOpposable.queenAdjZ (r + 1, c1) (r + 2, c2))
+  (h13 : QueensAlmostOpposable.queenAdjZ (r + 1, c1) (r + 3, c3))
+  (h23 : QueensAlmostOpposable.queenAdjZ (r + 2, c2) (r + 3, c3)) :
+  c1 = c0 ∧ c2 = c0 ∧ c3 = c0 ∨ c1 = c0 + 1 ∧ c2 = c0 + 2 ∧ c3 = c0 + 3 ∨ c1 = c0 - 1 ∧ c2 = c0 - 2 ∧ c3 = c0 - 3
+'QueensAlmostOpposable.queen_4row_clique_collinear' depends on axioms: [propext, Quot.sound]
+QueensAlmostOpposable.queen_6_clique_collinear (K : List (Int × Int)) (hnd : QueensAlmostOpposable.ListNodup K)
+  (hlen : 6 ≤ K.length)
+  (hclq : ∀ (p : Int × Int), p ∈ K → ∀ (q : Int × Int), q ∈ K → p ≠ q → QueensAlmostOpposable.queenAdjZ p q) :
+  ∃ L, ∀ (p : Int × Int), p ∈ K → QueensAlmostOpposable.onLine L p
+'QueensAlmostOpposable.queen_6_clique_collinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.queen_5_clique_noncollinear_exists :
+  ∃ K,
+    QueensAlmostOpposable.ListNodup K ∧
+      K.length = 5 ∧
+        (∀ (p : Int × Int), p ∈ K → ∀ (q : Int × Int), q ∈ K → p ≠ q → QueensAlmostOpposable.queenAdjZ p q) ∧
+          ¬∃ L, ∀ (p : Int × Int), p ∈ K → QueensAlmostOpposable.onLine L p
+'QueensAlmostOpposable.queen_5_clique_noncollinear_exists' depends on axioms: [propext, Quot.sound]
+QueensAlmostOpposable.no_dihedral_symmetry_opposition_even_ge_4 (n m : Nat) (hn : 2 ≤ n) (hnm : n ≤ m)
+  (u : Fin (2 * n) × Fin (2 * m)) (S : Fin (2 * n) × Fin (2 * m) → Prop)
+  (hSsub :
+    ∀ (v : Fin (2 * n) × Fin (2 * m)), S v → v = u ∨ (QueensAlmostOpposable.queenGraph (2 * n) (2 * m)).adj u v) :
+  (¬QueensAlmostOpposable.IsOpposition (QueensAlmostOpposable.queenGraph (2 * n) (2 * m)) S fun p =>
+        (⟨2 * n - 1 - ↑p.fst, ⋯⟩, ⟨2 * m - 1 - ↑p.snd, ⋯⟩)) ∧
+    (¬QueensAlmostOpposable.IsOpposition (QueensAlmostOpposable.queenGraph (2 * n) (2 * m)) S fun p =>
+          (⟨2 * n - 1 - ↑p.fst, ⋯⟩, p.snd)) ∧
+      ¬QueensAlmostOpposable.IsOpposition (QueensAlmostOpposable.queenGraph (2 * n) (2 * m)) S fun p =>
+          (p.fst, ⟨2 * m - 1 - ↑p.snd, ⋯⟩)
+'QueensAlmostOpposable.no_dihedral_symmetry_opposition_even_ge_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+QueensAlmostOpposable.no_row_to_column_opposition_square_ge_10 (n : Nat) (hn : 5 ≤ n)
+  (σ σinv : Fin (2 * n) → Fin (2 * n)) (hL : ∀ (x : Fin (2 * n)), σinv (σ x) = x) (u : Fin (2 * n) × Fin (2 * n))
+  (S : Fin (2 * n) × Fin (2 * n) → Prop)
+  (hSsub :
+    ∀ (v : Fin (2 * n) × Fin (2 * n)), S v → v = u ∨ (QueensAlmostOpposable.queenGraph (2 * n) (2 * n)).adj u v) :
+  ¬QueensAlmostOpposable.IsOpposition (QueensAlmostOpposable.queenGraph (2 * n) (2 * n)) S fun p =>
+      (σinv p.snd, σ p.fst)
+'QueensAlmostOpposable.no_row_to_column_opposition_square_ge_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+QueensAlmostOpposable.almostOpposableAt_implies_cnfSat (R C : Nat) (u : Fin R × Fin C)
+  (hAO : QueensAlmostOpposable.AlmostOpposableAt (QueensAlmostOpposable.queenGraph R C) u) :
+  QueensAlmostOpposable.CNFSat (QueensAlmostOpposable.almostOpposableCNF R C u)
+'QueensAlmostOpposable.almostOpposableAt_implies_cnfSat' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.cnfSat_implies_almostOpposableAt (R C : Nat) (u : Fin R × Fin C)
+  (hSat : QueensAlmostOpposable.CNFSat (QueensAlmostOpposable.almostOpposableCNF R C u)) :
+  QueensAlmostOpposable.AlmostOpposableAt (QueensAlmostOpposable.queenGraph R C) u
+'QueensAlmostOpposable.cnfSat_implies_almostOpposableAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.almostOpposableAt_iff_cnfSat (R C : Nat) (u : Fin R × Fin C) :
+  QueensAlmostOpposable.AlmostOpposableAt (QueensAlmostOpposable.queenGraph R C) u ↔
+    QueensAlmostOpposable.CNFSat (QueensAlmostOpposable.almostOpposableCNF R C u)
+'QueensAlmostOpposable.almostOpposableAt_iff_cnfSat' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.isAlmostOpposable_iff_symmReps_cnfSat (R C : Nat) :
+  QueensAlmostOpposable.IsAlmostOpposable (QueensAlmostOpposable.queenGraph R C) ↔
+    ∃ u,
+      u ∈ QueensAlmostOpposable.symmReps R C ∧
+        QueensAlmostOpposable.CNFSat (QueensAlmostOpposable.almostOpposableCNF R C u)
+'QueensAlmostOpposable.isAlmostOpposable_iff_symmReps_cnfSat' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.checkBoardRefTree_unsat (R C : Nat) (u : Fin R × Fin C) (tree : QueensAlmostOpposable.RefTree)
+  (h : QueensAlmostOpposable.checkBoardRefTree R C u tree = true) :
+  ¬QueensAlmostOpposable.CNFSat (QueensAlmostOpposable.almostOpposableCNF R C u)
+'QueensAlmostOpposable.checkBoardRefTree_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.not_almostOpposable_of_certs (R C : Nat)
+  (certs : List ((Fin R × Fin C) × QueensAlmostOpposable.RefTree))
+  (h : QueensAlmostOpposable.checkAllSymmReps R C certs = true) :
+  ¬QueensAlmostOpposable.IsAlmostOpposable (QueensAlmostOpposable.queenGraph R C)
+'QueensAlmostOpposable.not_almostOpposable_of_certs' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.queens_4_by_6_not_almost_opposable :
+  ¬QueensAlmostOpposable.IsAlmostOpposable (QueensAlmostOpposable.queenGraph 4 6)
+'QueensAlmostOpposable.queens_4_by_6_not_almost_opposable' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.queens_6_by_4_not_almost_opposable :
+  ¬QueensAlmostOpposable.IsAlmostOpposable (QueensAlmostOpposable.queenGraph 6 4)
+'QueensAlmostOpposable.queens_6_by_4_not_almost_opposable' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.queens_6_by_6_not_almost_opposable :
+  ¬QueensAlmostOpposable.IsAlmostOpposable (QueensAlmostOpposable.queenGraph 6 6)
+'QueensAlmostOpposable.queens_6_by_6_not_almost_opposable' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.queens_4_by_8_not_almost_opposable :
+  ¬QueensAlmostOpposable.IsAlmostOpposable (QueensAlmostOpposable.queenGraph 4 8)
+'QueensAlmostOpposable.queens_4_by_8_not_almost_opposable' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.queens_8_by_4_not_almost_opposable :
+  ¬QueensAlmostOpposable.IsAlmostOpposable (QueensAlmostOpposable.queenGraph 8 4)
+'QueensAlmostOpposable.queens_8_by_4_not_almost_opposable' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.queens_6_by_8_not_almost_opposable :
+  ¬QueensAlmostOpposable.IsAlmostOpposable (QueensAlmostOpposable.queenGraph 6 8)
+'QueensAlmostOpposable.queens_6_by_8_not_almost_opposable' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.queens_8_by_6_not_almost_opposable :
+  ¬QueensAlmostOpposable.IsAlmostOpposable (QueensAlmostOpposable.queenGraph 8 6)
+'QueensAlmostOpposable.queens_8_by_6_not_almost_opposable' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.queens_8_by_8_not_almost_opposable :
+  ¬QueensAlmostOpposable.IsAlmostOpposable (QueensAlmostOpposable.queenGraph 8 8)
+'QueensAlmostOpposable.queens_8_by_8_not_almost_opposable' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.table1_symmReps_counts :
+  (QueensAlmostOpposable.symmReps 2 6).length = 3 ∧
+    (QueensAlmostOpposable.symmReps 4 4).length = 3 ∧
+      (QueensAlmostOpposable.symmReps 4 6).length = 6 ∧
+        (QueensAlmostOpposable.symmReps 6 6).length = 6 ∧
+          (QueensAlmostOpposable.symmReps 4 8).length = 8 ∧
+            (QueensAlmostOpposable.symmReps 6 8).length = 12 ∧ (QueensAlmostOpposable.symmReps 8 8).length = 10
+'QueensAlmostOpposable.table1_symmReps_counts' depends on axioms: [propext, Quot.sound]
+QueensAlmostOpposable.queens_2_by_6_cnf_sat :
+  QueensAlmostOpposable.CNFSat (QueensAlmostOpposable.almostOpposableCNF 2 6 (⟨0, ⋯⟩, ⟨2, ⋯⟩))
+'QueensAlmostOpposable.queens_2_by_6_cnf_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.queens_4_by_4_control_dichotomy :
+  ¬QueensAlmostOpposable.CNFSat (QueensAlmostOpposable.almostOpposableCNF 4 4 (⟨0, ⋯⟩, ⟨0, ⋯⟩)) ∧
+    ¬QueensAlmostOpposable.CNFSat (QueensAlmostOpposable.almostOpposableCNF 4 4 (⟨0, ⋯⟩, ⟨1, ⋯⟩)) ∧
+      QueensAlmostOpposable.CNFSat (QueensAlmostOpposable.almostOpposableCNF 4 4 (⟨1, ⋯⟩, ⟨1, ⋯⟩))
+'QueensAlmostOpposable.queens_4_by_4_control_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.table1_all_rows_verified :
+  (∃ u,
+      u ∈ QueensAlmostOpposable.symmReps 2 6 ∧
+        QueensAlmostOpposable.CNFSat (QueensAlmostOpposable.almostOpposableCNF 2 6 u)) ∧
+    (∃ u,
+        u ∈ QueensAlmostOpposable.symmReps 4 4 ∧
+          QueensAlmostOpposable.CNFSat (QueensAlmostOpposable.almostOpposableCNF 4 4 u)) ∧
+      (∀ (u : Fin 4 × Fin 6),
+          u ∈ QueensAlmostOpposable.symmReps 4 6 →
+            ¬QueensAlmostOpposable.CNFSat (QueensAlmostOpposable.almostOpposableCNF 4 6 u)) ∧
+        (∀ (u : Fin 6 × Fin 6),
+            u ∈ QueensAlmostOpposable.symmReps 6 6 →
+              ¬QueensAlmostOpposable.CNFSat (QueensAlmostOpposable.almostOpposableCNF 6 6 u)) ∧
+          (∀ (u : Fin 4 × Fin 8),
+              u ∈ QueensAlmostOpposable.symmReps 4 8 →
+                ¬QueensAlmostOpposable.CNFSat (QueensAlmostOpposable.almostOpposableCNF 4 8 u)) ∧
+            (∀ (u : Fin 6 × Fin 8),
+                u ∈ QueensAlmostOpposable.symmReps 6 8 →
+                  ¬QueensAlmostOpposable.CNFSat (QueensAlmostOpposable.almostOpposableCNF 6 8 u)) ∧
+              ∀ (u : Fin 8 × Fin 8),
+                u ∈ QueensAlmostOpposable.symmReps 8 8 →
+                  ¬QueensAlmostOpposable.CNFSat (QueensAlmostOpposable.almostOpposableCNF 8 8 u)
+'QueensAlmostOpposable.table1_all_rows_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+QueensAlmostOpposable.even_queens_almost_opposable_iff_le_8 (n m : Nat) (hn1 : 1 ≤ n) (hn4 : n ≤ 4) (hm1 : 1 ≤ m)
+  (hm4 : m ≤ 4) :
+  QueensAlmostOpposable.IsAlmostOpposable (QueensAlmostOpposable.queenGraph (2 * n) (2 * m)) ↔
+    n = 1 ∨ m = 1 ∨ n = 2 ∧ m = 2
+'QueensAlmostOpposable.even_queens_almost_opposable_iff_le_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+REPLAY_OK

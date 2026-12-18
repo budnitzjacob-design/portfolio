@@ -1,0 +1,77 @@
+e8af3ebb43bc75185982b390782b7e78c8dbc983b4792edfa175a1daf33ecfec  manuscripts/sierpinski-tetrahedron-knots.pdf
+a1a3a6a85582522449dbfbb8fd590d29cb91c9d15e1cd0a2af4ff380d8c46236  manuscripts/sources/sierpinski-tetrahedron-knots-verification.zip
+
+Lean checks the recursive edge-set characterization, the degree conditions for the tangle operations, and the 244-edge witness's cycle, crossing arithmetic and Alexander minor. The manuscript proves the diagrammatic operations. Python checks the projected planar diagram against Knot Atlas.
+
+Lean 4.36.0 declaration types and transitive axiom audit
+SierpinskiKnots.exact_tangle_characterization (k : Nat) (E : EdgeSet k) :
+  IsValidTangle k E ↔ ∃ t, t.WellGlued ∧ t.toEdgeSet = E ∧ ∀ (t' : TetTangle k), t'.toEdgeSet = E → t' = t
+SierpinskiKnots.exact_closed_link_characterization (k : Nat) (E : EdgeSet k) :
+  IsClosedLink k E ↔
+    ∃ t, t.WellGlued ∧ t.toEdgeSet = E ∧ ∀ (c : Corner), deg k E (scaledCorner k c) = 0 ∨ deg k E (scaledCorner k c) = 2
+SierpinskiKnots.subtet_boundary_le_four (k : Nat) (E : EdgeSet (k + 1)) (a : Corner) :
+  boundaryCount k (restrict E a) ≤ 4
+SierpinskiKnots.sibling_pair_boundary_le_six (k : Nat) (E : EdgeSet (k + 1)) (a b : Corner) :
+  pairBoundaryCount k E a b ≤ 6
+SierpinskiKnots.phi4_isTwoTangle {k : Nat} {A0 A1 A2 A3 : EdgeSet k} (h0 : IsTwoTangle k A0) (h1 : IsTwoTangle k A1)
+  (h2 : IsTwoTangle k A2) (h3 : IsTwoTangle k A3) : IsTwoTangle (k + 1) (phi4 A0 A1 A2 A3)
+SierpinskiKnots.hsum_isTwoTangle {k : Nat} {A B : EdgeSet k} (hA : IsTwoTangle k A) (hB : IsTwoTangle k B) :
+  IsTwoTangle (k + 1) (hsum A B)
+SierpinskiKnots.vsum_isTwoTangle {k : Nat} {A B : EdgeSet k} (hA : IsTwoTangle k A) (hB : IsTwoTangle k B) :
+  IsTwoTangle (k + 1) (vsum A B)
+SierpinskiKnots.numClosure_isClosedLink {k : Nat} {A : EdgeSet k} (hA : IsTwoTangle k A) :
+  IsClosedLink (k + 2) (numClosure A)
+SierpinskiKnots.compileAlg_closure_isClosedLink (t : AlgTangle) : IsClosedLink (t.depth + 2) (numClosure (compileAlg t))
+SierpinskiKnots.octahedral_6star_isClosedLink {d : Nat} {A0 A1 A2 A3 G : EdgeSet d} (h0 : IsTwoTangle d A0)
+  (h1 : IsTwoTangle d A1) (h2 : IsTwoTangle d A2) (h3 : IsTwoTangle d A3) (hg : IsTwoTangle d G) :
+  IsClosedLink (d + 4) (numClosure (hsum (phi4 A0 A1 A2 A3) (liftEdgeSet G)))
+SierpinskiKnots.knot821_isClosedLink : IsClosedLink 6 knot821
+SierpinskiKnots.knot821_edgeCount : activeCount 6 knot821 = 244
+SierpinskiKnots.walk821_is_cycle : isExactEdgeCycle 6 walk821Pts walk821 = true
+SierpinskiKnots.walk821_all_active : (walk821.all fun e => knot821 e) = true
+SierpinskiKnots.walk821_nodup : walk821Pts.Nodup
+SierpinskiKnots.cycle821_from_walk : simplifyCollinear walk821Pts = cycle821
+SierpinskiKnots.cycle821_length : cycle821.length = 58
+SierpinskiKnots.cycle821_crossings_eq : extractCrossingsOpt cycle821 = some crossings821
+SierpinskiKnots.cycle821_generic_projection : checkGenericProjection cycle821 = true
+SierpinskiKnots.cycle821_alexander_poly : alexanderMinorDet cycle821 = [0, -1, 4, -5, 4, -1]
+SierpinskiKnots.cycle821_knot_determinant : evalPoly (alexanderMinorDet cycle821) (-1) = 15
+'SierpinskiKnots.base_tetrahedron_regular' depends on axioms: [propext]
+'SierpinskiKnots.hom_eq_iff_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.hom_eq_outer_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.STEdge_unique_subtet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.exact_tangle_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.exact_closed_link_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.subtet_boundary_le_four' depends on axioms: [propext, Quot.sound]
+'SierpinskiKnots.sibling_pair_boundary_le_six' depends on axioms: [propext, Quot.sound]
+'SierpinskiKnots.phi4_isTwoTangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.hsum_isTwoTangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.vsum_isTwoTangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.numClosure_isClosedLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.compileAlg_isTwoTangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.compileAlg_closure_isClosedLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.octahedral_6star_isClosedLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.knot821_isClosedLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.knot821_edgeCount' depends on axioms: [propext, Quot.sound]
+'SierpinskiKnots.walk821_all_active' depends on axioms: [propext, Quot.sound]
+'SierpinskiKnots.walk821_is_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.walk821_nodup' depends on axioms: [propext, Quot.sound]
+'SierpinskiKnots.cycle821_from_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.cycle821_generic_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.cycle821_crossing_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.cycle821_alexander_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SierpinskiKnots.cycle821_knot_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Exact Python replay
+[PASS] Base regular tetrahedron verified (all 6 edges squared length = 2).
+[PASS] 8_21 in ST_6: 244 edges, 1 cycle, 58 simplified vertices, 8 crossings,
+       Delta(t) = {1: -4, 3: -4, 2: 5, 0: 1, 4: 1}, |Delta(-1)| = 15, V(t) = {-7: 1, -6: -2, -5: 2, -2: -2, -4: -3, -3: 3, -1: 2}
+[PASS] Trefoil 3_1 in ST_4: 48 edges, 1 cycle, 3 crossings,
+       Delta(t) = {0: 1, 1: -1, 2: 1}, |Delta(-1)| = 3, V(t) = {-4: -1, -3: 1, -1: 1}
+[PASS] Torus knot 8_19 = T(3,4) in ST_6: 244 edges, 1 cycle, 8 crossings,
+       Delta(t) = {6: 1, 3: 1, 5: -1, 0: 1, 1: -1}, |Delta(-1)| = 3, V(t) = {3: 1, 5: 1, 8: -1}
+
+ALL INDEPENDENT VERIFICATION CHECKS PASSED.
+PD: [(1, 4, 2, 5), (13, 2, 14, 3), (3, 14, 4, 15), (5, 8, 6, 9), (11, 6, 12, 7), (7, 12, 8, 13), (16, 10, 1, 9), (10, 16, 11, 15)]
+Knot Atlas match by cyclic arc-label shift: [12]
+Walk and simplified polygon agree with Lean; crossing mutation rejected.

@@ -386,3 +386,5 @@ footer a[aria-current="page"] { color: inherit; font-weight: bold; text-decorati
 .subject-group + .subject-group > summary.tab { border-top: 1px solid #c8c5b8; }
 .subject-group > a { padding-left: 18px; }
 .folder-group[hidden], .subject-group[hidden], .select-menu a[hidden] { display: none; }
+
+#luminal-credit a, #luminal-credit a:visited { color: #2faa6e; }

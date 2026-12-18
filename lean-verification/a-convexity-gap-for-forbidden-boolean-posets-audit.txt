@@ -1,0 +1,38 @@
+A Convexity Gap for Forbidden Boolean Posets
+Jacob Budnitz · December 18, 2026
+
+Claim
+For P the disjoint union of r fixed d-dimensional Boolean posets, r>=2,
+the convex extremal size for avoidance of all single-extremum deletions
+of P is asymptotic to d times the middle binomial coefficient. For d>=2
+a fixed factor separates it from the unrestricted maximum. For d=2 the
+paper gives a factor 21/20 eventually.
+
+Verification
+The main theorem is proved in writing. The Python checks cover the
+double-diamond variant on the Boolean lattices of order n=3 and n=4 and
+the exact rational inequality used to choose the explicit ratio.
+Run python3 verify.py from the extracted source.
+
+Priority
+Patkós, Anti-Ramsey forbidden poset problems, Problem 1.4, asks whether
+such a gap exists. His tree-poset comparison and single-diamond
+example pertain to different forbidden collections.
+https://arxiv.org/abs/2603.10610v3
+
+Tompkins Theorem 1, Patkós Theorem 3 and Ellis–Ivan–Leader Section 1
+supply the earlier weak-avoidance lower bounds for a single Boolean poset.
+The dimension-three input is specifically weak D_6-freeness.
+https://arxiv.org/abs/2607.09497
+https://arxiv.org/abs/2607.11753v4
+https://arxiv.org/abs/2401.16289v2
+
+Patkós–Tompkins Non-principality of forbidden subposet problems studies
+two ordinal sums and their simultaneous unrestricted avoidance.
+The result here uses disjoint unions, all extremal deletions, and
+a convexity comparison. https://arxiv.org/abs/2611.23421
+
+Very, very likely priority for the affirmative answer to Problem 1.4
+and the convex asymptotic for the stated disjoint unions. The cited
+antecedents retain priority for the unrestricted single-poset
+constructions.

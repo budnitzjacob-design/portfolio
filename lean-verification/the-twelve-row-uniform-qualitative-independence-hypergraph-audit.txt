@@ -1,0 +1,35 @@
+The Twelve-Row Qualitative Independence Core via Steiner Systems
+Jacob Budnitz · December 18, 2026
+
+Scope
+Theorem 1 gives an alternative proof of the 462-vertex uniform balanced
+hypergraph theorem at twelve rows. The graph result is antecedent.
+The paper supplies a written argument and a finite certificate for Lemma 2.
+
+Replay
+Extract the source ZIP and run python3 verify.py.
+The occupancy check generates all compositions of twelve into eight parts
+and independently checks the 55 eligible types. The direct set check
+fixes representative pairs of five-sets and tests every allowed third
+center. Both produce exactly the four failure signatures in the paper.
+The Witt control generates Brouwer's ternary Golay construction, checks
+all 792 five-sets exactly once, verifies complement closure and exhibits
+the 28 unsplit-cell triples through a pair of prior design partitions.
+
+Prior work
+Kim, Cores of Binary 3-Qualitative Independence Hypergraphs (August 2026),
+the exceptional n=12 subsection and Appendix A, proves the same theorem
+using an eleven-vertex collision certificate and a ten-vertex bound on
+link cliques. https://doi.org/10.5281/zenodo.22164331
+Exact source: https://github.com/shblue21/binary-3qi-cores/tree/b835d5ebdb6f8cacff5faf4d90a70b1792b5cd8c
+Thomas and Akhtar's eight-row proof uses maximum independent classes and
+lifts triples from them in Sections 4–5. https://arxiv.org/abs/2607.18674v2
+Aljohani, Lemma 3.62 and Theorem 3.66, gives the earlier graph clique,
+coloring and wider Steiner correspondence. https://doi.org/10.17630/sta/227
+Brouwer's reconstruction input: https://aeb.win.tue.nl/2WF02/Witt.pdf
+
+Assessment
+The alternative proof appears original. It uses the gap between at most
+four unliftable triples through a pair of star fibers and at least 28
+missing triples through a pair of vertices in any candidate image.
+First proof of the underlying theorem is credited to Kim.

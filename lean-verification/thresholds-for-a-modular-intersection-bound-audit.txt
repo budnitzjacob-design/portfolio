@@ -1,0 +1,27 @@
+Thresholds for a Modular Intersection Bound
+Jacob Budnitz · December 18, 2026
+
+Result
+For Hegedűs's Conjecture 1 with one permitted individual size residue
+modulo a prime power q, the proposed bound holds for every k and L
+exactly at ground-set sizes n≥2q−3. For q=4 the thresholds for at most
+two and three residues are n≥3 and n≥1, respectively. All failures
+below a threshold have k=2.
+
+Verification
+The argument combines triangular block selection, inclusion-matrix
+rank and the maximal-chain average. The modulo-four argument counts
+relations on the two low size bits. Extract the bundle and run
+python3 verify.py for exact binary ranks on the one-, two-, and
+three-residue domains in the stated finite ranges.
+
+Priority review
+Hegedűs arXiv:2501.02925v1, Conjecture 1 and the proof of Theorem 1.6,
+give the proposed bound and the block selection. Hegedűs–Rónyai 2003,
+DOI 10.2478/BF02476008, Theorems 1.3 and 3.2, give the earlier
+one-residue inclusion-matrix rank bound. Their Theorem 1.1 already
+handles the large-ground-set pairwise case. Friedl–Hegedűs–Rónyai
+treat earlier contiguous-residue rank conditions. The abstract of
+Liu, DOI 10.1007/s10474-026-01618-7, states related k-wise bounds.
+The relationship to Liu's full results and to the prior
+contiguous-residue cases leaves novelty and priority open.

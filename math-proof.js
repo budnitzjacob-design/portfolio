@@ -352,14 +352,12 @@ async function openFile(url, retry = true) {
   }
 }
 function proofIdFromLocation() {
-  const match = location.pathname.match(/^\/mathematics\/([^/]+)\/?$/);
+  const match = location.pathname.match(/^\/mathematics\/([^/]+)(?:\/(?:index\.html)?)?$/);
   if (match && match[1] !== 'daily-progress') {
-    const id = decodeURIComponent(match[1]);
-    if (choiceById.has(id)) return id;
+    return decodeURIComponent(match[1]);
   }
   const rawHash = location.hash === '#in-progress' ? 'dissonant-canon' : location.hash.replace(/^#/, '');
-  if (rawHash && choiceById.has(rawHash)) return rawHash;
-  return defaultChoice.dataset.proofId;
+  return rawHash || defaultChoice.dataset.proofId;
 }
 function updateRouteMetadata(id, title) {
   document.title = `${title} — Mathematics — Jacob Budnitz`;
@@ -369,16 +367,22 @@ function updateRouteMetadata(id, title) {
   }
 }
 function navigateToProof(id, {replace = false, revealInIndex = false} = {}) {
-  const selected = choiceById.get(id) ?? defaultChoice;
-  const targetId = selected.dataset.proofId;
-  const targetPath = `/mathematics/${targetId}`;
-  if (location.protocol !== 'file:' && (location.pathname !== targetPath || location.hash)) {
-    history[replace ? 'replaceState' : 'pushState']({proofId: targetId}, '', targetPath);
+  const targetPath = `/mathematics/${id}`;
+  if (!choiceById.has(id)) {
+    // An older shared archive may be missing a proof linked by its legacy hash.
+    if (location.pathname === '/math-proof.html' && /^[a-z0-9-]+$/.test(id)) {
+      location.replace(`${targetPath}/`);
+    }
+    return;
   }
-  selectProof(targetId, revealInIndex);
+  if (location.protocol !== 'file:' && (location.pathname !== targetPath || location.hash)) {
+    history[replace ? 'replaceState' : 'pushState']({proofId: id}, '', targetPath);
+  }
+  selectProof(id, revealInIndex);
 }
 function selectProof(proofId = proofIdFromLocation(), revealInIndex = false) {
-  const selected = choiceById.get(proofId) ?? defaultChoice;
+  const selected = choiceById.get(proofId);
+  if (!selected) return;
   const selectedId = selected.dataset.proofId;
   if (selected.hidden) setIndexFilter(null);
   if (revealInIndex) {

@@ -1,0 +1,91 @@
+A binary lower bound for global Greedy grammar compression
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the straight-line grammar substitution identity, validity and freezing for global Greedy steps, the factor-bound lemma, and the de Bruijn target factor count. The binary driver simulation, Leech-morphism bounds, forced phases and final asymptotic lower bound remain at written-proof scope.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+83d0ba44c5e3f6cb2c51a0fca7ba04e4e8acbf8c96600cfe4081595bda14deb0  manuscripts/binary-greedy-grammar.pdf
+054a2ade64ed7cf862a0656c0f0db711bd5814ff08efe3d5b2d6e6992a9f3f3b  manuscripts/sources/binary-greedy-grammar-verification.zip
+8379196b81ea357607a6cfe0e016de0552e7dbe696995ebc0f3dc63a4b1c3cf2  lean-verification/binary-greedy-grammar-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+square_driver : ∀ (D d q : Int), 0 < d → D ≠ d → q * d ≤ D * D → q * (d - 1) - d < D * (D - 1) - D
+reused_marker_bound : ∀ (S M : Int), 64 * M ≤ S → 100 ≤ M → 64 * (2 * S + 15 * 46 * M) < 15 * (63 * S - 64)
+later_aux_bound : ∀ (M : Int), 0 < M → 64 * M < (361 - 64) * M
+exists_pow2_between : ∀ (M : Nat), 1 ≤ M → ∃ k, M ≤ 2 ^ k ∧ 2 ^ k < 2 * M
+SLG : Type → Type
+@ValidSLG : {α : Type} → SLG α → Prop
+@ValidSLGFor : {α : Type} → List α → SLG α → Prop
+@grammarSize_eq_sum : ∀ {α : Type} (G : SLG α), grammarSize G = G.startBody.length + sumRuleLengths G.rules
+@initialSLG_validFor : ∀ {α : Type} (w : List α), w ≠ [] → ValidSLGFor w (initialSLG w)
+@applyFactor : {α : Type} → [DecidableEq α] → SLG α → List (Sym α) → SLG α
+@applyFactor_size_identity : ∀ {α : Type} [inst : DecidableEq α] (G : SLG α) (pat : List (Sym α)),
+  1 ≤ pat.length →
+    grammarSize G + pat.length = grammarSize (applyFactor G pat) + totalDisjointCount G pat * (pat.length - 1)
+@applyFactor_grammarSize_int : ∀ {α : Type} [inst : DecidableEq α] (G : SLG α) (pat : List (Sym α)),
+  1 ≤ pat.length → ↑(grammarSize (applyFactor G pat)) + saving (totalDisjointCount G pat) pat.length = ↑(grammarSize G)
+@applyFactor_validSLGFor : ∀ {α : Type} [inst : DecidableEq α] {w : List α} (G : SLG α) (pat : List (Sym α)),
+  ValidSLGFor w G → pat ≠ [] → bodyScoped G.rules.length pat → ValidSLGFor w (applyFactor G pat)
+@IsGlobalGreedyStep : {α : Type} → [DecidableEq α] → SLG α → SLG α → Prop
+@IsGlobalGreedyStepPos : {α : Type} → [DecidableEq α] → SLG α → SLG α → Prop
+@greedyStep_preserves_validSLGFor : ∀ {α : Type} [inst : DecidableEq α] {w : List α} {G G' : SLG α},
+  ValidSLGFor w G → IsGlobalGreedyStep G G' → ValidSLGFor w G'
+@maximalGreedyPos_implies_maximalGreedy : ∀ {α : Type} [inst : DecidableEq α] {w : List α} {G_final : SLG α},
+  IsMaximalGreedyExecutionPos w G_final → IsMaximalGreedyExecution w G_final
+@freezeFrom : {α : Type} → Nat → SLG α → SLG (Sym α)
+@freezeFrom_grammarSize_le : ∀ {α : Type} (V : Nat) (G : SLG α), grammarSize (freezeFrom V G) ≤ grammarSize G
+@freezeFrom_reachable_validFor : ∀ {α : Type} [inst : DecidableEq α] {w : List α} {G_mid G_final : SLG α},
+  ValidSLGFor w G_mid →
+    ReachableBy IsGlobalGreedyStep G_mid G_final →
+      ValidSLGFor G_mid.startBody (freezeFrom G_mid.rules.length G_final) ∧
+        grammarSize (freezeFrom G_mid.rules.length G_final) ≤ grammarSize G_final
+@slg_boundary_factor_bound : ∀ {α β : Type} (G : SLG α) (π : α → Option β),
+  ValidSLG G →
+    ∀ (L : Nat),
+      2 ≤ L →
+        ∀ (factors : List (List β)),
+          factors.Nodup →
+            (∀ (w : List β), w ∈ factors → w.length = L ∧ IsContigFactor w (List.filterMap π (evalSLG G))) →
+              factors.length ≤ grammarSize G * (L - 1)
+deBruijnCycle : Nat → List Bool
+lempelStep_spec : ∀ (k : Nat),
+  2 ≤ k →
+    ∀ (w : List Bool),
+      IsCyclicDeBruijn k w →
+        xorList w = false → IsCyclicDeBruijn (k + 1) (lempelStep k w) ∧ xorList (lempelStep k w) = false
+deBruijnCycle_base2 : IsCyclicDeBruijn 2 (deBruijnCycle 2) ∧ xorList (deBruijnCycle 2) = false
+deBruijnCycle_spec : ∀ (k : Nat), 2 ≤ k → IsCyclicDeBruijn k (deBruijnCycle k)
+doubledDeBruijn : Nat → List Bool
+targetSuffix : (r : Nat) → Nat → Nat → List (Fin (2 ^ r))
+targetSuffix_length : ∀ (r s i : Nat), (targetSuffix r s i).length = (targetSuffixNat r s i).length
+debruijn_target_factor_lower_bound : ∀ (r : Nat),
+  10 ≤ r →
+    ∃ F_list,
+      F_list.Nodup ∧
+        (∀ (F : List (Fin (2 ^ r))),
+            F ∈ F_list →
+              F.length = 4 * r + 2 ∧
+                ∃ s i, s < 2 ^ r ∧ 2 ^ r < i ∧ i ≤ 2 * 2 ^ r ∧ IsContigFactor F (targetSuffix r s i)) ∧
+          2 ^ r * 2 ^ r * 2 ^ r ≤ 8 * F_list.length
+'Compression.square_driver' depends on axioms: [propext, Quot.sound]
+'Compression.reused_marker_bound' depends on axioms: [propext, Quot.sound]
+'Compression.later_aux_bound' depends on axioms: [propext, Quot.sound]
+'Compression.exists_pow2_between' depends on axioms: [propext, Quot.sound]
+'Compression.applyFactor_size_identity' depends on axioms: [propext, Quot.sound]
+'Compression.applyFactor_grammarSize_int' depends on axioms: [propext, Quot.sound]
+'Compression.applyFactor_validSLGFor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compression.greedyStep_preserves_validSLGFor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compression.maximalGreedyPos_implies_maximalGreedy' depends on axioms: [propext, Quot.sound]
+'Compression.freezeFrom_grammarSize_le' depends on axioms: [propext, Quot.sound]
+'Compression.freezeFrom_reachable_validFor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compression.slg_boundary_factor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compression.deBruijnCycle_base2' depends on axioms: [propext, Quot.sound]
+'Compression.deBruijnCycle_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compression.debruijn_target_factor_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+REPLAY_OK

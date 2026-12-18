@@ -1,0 +1,116 @@
+The minimum Sombor index of a two-tree
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks Lemmas 1–3 and Theorem 4, including the sharp Sombor minimum for every two-tree of order n ≥ 6 and equality exactly for the path square up to isomorphism. The ordered-field proof uses nonnegative square roots and applies to real weights.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+85fa289095d92ffce01e9bfe4b8fb8e47e801ab3863a231e6a2be7c86abdb30e  manuscripts/two-tree-sombor-minimum.pdf
+bc053215aafa527b7dea2bdf7b9112b2da4f6cb221900d1386585333d1c65d9c  manuscripts/sources/two-tree-sombor-minimum-verification.zip
+68c0507e2503376f360fea24d60dcb73d537892a21ff5f021a0c73dbdc2cb9e7  lean-verification/two-tree-sombor-minimum-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SimpleGraphN : Nat → Type
+@deg : {n : Nat} → SimpleGraphN n → Fin n → Nat
+@sumDeg : {n : Nat} → SimpleGraphN n → Nat
+@countEq : {n : Nat} → (Fin n → Nat) → Nat → Nat
+@countDeg : {n : Nat} → SimpleGraphN n → Nat → Nat
+@edgeCount : {n : Nat} → SimpleGraphN n → Nat
+@GraphIso : {n : Nat} → SimpleGraphN n → SimpleGraphN n → Prop
+@deleteVertex : {n : Nat} → SimpleGraphN (n + 1) → Fin (n + 1) → SimpleGraphN n
+@IsTwoTree : {n : Nat} → SimpleGraphN n → Prop
+@IsTwoTree.of_graphIso : ∀ {n : Nat} {G H : SimpleGraphN n}, IsTwoTree G → GraphIso G H → IsTwoTree H
+@isTwoTree_iff_of_graphIso : ∀ {n : Nat} {G H : SimpleGraphN n}, GraphIso G H → (IsTwoTree G ↔ IsTwoTree H)
+pathSqGraph : (n : Nat) → SimpleGraphN n
+pathSqGraph_isTwoTree : ∀ (n : Nat), 3 ≤ n → IsTwoTree (pathSqGraph n)
+@lem_twotree_basic : ∀ {n : Nat},
+  3 ≤ n →
+    ∀ (G : SimpleGraphN n),
+      IsTwoTree G →
+        (edgeCount G = 2 * n - 3 ∧ sumDeg G = 4 * n - 6) ∧
+          ((∀ (v : Fin n), 2 ≤ deg G v) ∧ 2 ≤ countDeg G 2) ∧
+            (4 ≤ n → ∀ (u v : Fin n), deg G u = 2 → deg G v = 2 → G.adj u v = false)
+@delete_any_deg2_isTwoTree : ∀ {n : Nat},
+  3 ≤ n →
+    ∀ (G : SimpleGraphN (n + 1)),
+      IsTwoTree G →
+        ∀ (w : Fin (n + 1)),
+          deg G w = 2 →
+            ∃ u v,
+              u ≠ v ∧
+                u ≠ w ∧
+                  v ≠ w ∧
+                    G.adj u v = true ∧
+                      (∀ (x : Fin (n + 1)), G.adj w x = decide (x = u ∨ x = v)) ∧ IsTwoTree (deleteVertex G w)
+@HasPathSqDegrees : {n : Nat} → (Fin n → Nat) → Prop
+@sortedDegrees : {n : Nat} → (Fin n → Nat) → List Nat
+@hasPathSqDegrees_iff_sorted : ∀ {n : Nat},
+  4 ≤ n → ∀ (d : Fin n → Nat), HasPathSqDegrees d ↔ sortedDegrees d = [2, 2, 3, 3] ++ List.replicate (n - 4) 4
+@lem_zagreb_gap : ∀ {n : Nat},
+  4 ≤ n →
+    ∀ (d : Fin n → Nat),
+      (∀ (i : Fin n), 2 ≤ d i) →
+        2 ≤ countEq d 2 →
+          finSum d = 4 * n - 6 →
+            ((16 * n - 38 ≤ finSum fun i => d i ^ 2) ∧ ((finSum fun i => d i ^ 2) = 16 * n - 38 ↔ HasPathSqDegrees d)) ∧
+              (¬HasPathSqDegrees d → 16 * n - 36 ≤ finSum fun i => d i ^ 2)
+@lem_uniqueness_pathSq : ∀ {n : Nat},
+  4 ≤ n → ∀ (G : SimpleGraphN n), IsTwoTree G → (HasPathSqDegrees (deg G) ↔ GraphIso G (pathSqGraph n))
+EuclideanOrderedField : Type u_1 → Type u_1
+@somborIndex : {F : Type u_1} → EuclideanOrderedField F → {n : Nat} → SimpleGraphN n → F
+@pathSqGraph_somborIndex : ∀ {F : Type u_1} (E : EuclideanOrderedField F) {n : Nat},
+  6 ≤ n →
+    somborIndex E (pathSqGraph n) =
+      8 * EuclideanOrderedField.sqrt 2 * E.ofNat n + 2 * EuclideanOrderedField.sqrt 13 +
+            4 * EuclideanOrderedField.sqrt 5 +
+          20 -
+        44 * EuclideanOrderedField.sqrt 2
+@cauchy_schwarz_sqrt2 : ∀ {F : Type u_1} (E : EuclideanOrderedField F) {a b : F},
+  0 ≤ a → 0 ≤ b → a + b ≤ EuclideanOrderedField.sqrt (a ^ 2 + b ^ 2) * EuclideanOrderedField.sqrt 2
+@handshake_zagreb_nat : ∀ {n : Nat} (G : SimpleGraphN n), edgeDegSum G = finSum fun v => deg G v ^ 2
+@handshake_zagreb : ∀ {F : Type u_1} (E : EuclideanOrderedField F) {n : Nat} (G : SimpleGraphN n),
+  (finSumF E fun u =>
+      finSumF E fun v => if ↑u < ↑v ∧ G.adj u v = true then E.ofNat (deg G u) + E.ofNat (deg G v) else 0) =
+    finSumF E fun v => E.ofNat (deg G v) ^ 2
+@radical_gap_gt_bound : ∀ {F : Type u_1} (E : EuclideanOrderedField F),
+  30703 / 50000 <
+      26 * EuclideanOrderedField.sqrt 2 - (2 * EuclideanOrderedField.sqrt 13 + 4 * EuclideanOrderedField.sqrt 5 + 20) ∧
+    0 < 26 * EuclideanOrderedField.sqrt 2 - (2 * EuclideanOrderedField.sqrt 13 + 4 * EuclideanOrderedField.sqrt 5 + 20)
+@thm_min_sombor_two_tree : ∀ {F : Type u_1} (E : EuclideanOrderedField F) {n : Nat},
+  6 ≤ n →
+    ∀ (G : SimpleGraphN n),
+      IsTwoTree G →
+        somborIndex E (pathSqGraph n) ≤ somborIndex E G ∧
+          (somborIndex E G = somborIndex E (pathSqGraph n) ↔ GraphIso G (pathSqGraph n)) ∧
+            (¬GraphIso G (pathSqGraph n) → 30703 / 50000 < somborIndex E G - somborIndex E (pathSqGraph n))
+fan6 : SimpleGraphN 6
+fan6_isTwoTree : IsTwoTree fan6
+fan6_not_iso_pathSq6 : ¬GraphIso fan6 (pathSqGraph 6)
+@boundary_test_n6 : ∀ {F : Type u_1} (E : EuclideanOrderedField F),
+  IsTwoTree fan6 ∧
+    ¬GraphIso fan6 (pathSqGraph 6) ∧
+      somborIndex E (pathSqGraph 6) < somborIndex E fan6 ∧
+        30703 / 50000 < somborIndex E fan6 - somborIndex E (pathSqGraph 6)
+'TwoTreeSomborMinimum.IsTwoTree.of_graphIso' depends on axioms: [propext, Quot.sound]
+'TwoTreeSomborMinimum.isTwoTree_iff_of_graphIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTreeSomborMinimum.pathSqGraph_isTwoTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTreeSomborMinimum.lem_twotree_basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTreeSomborMinimum.delete_any_deg2_isTwoTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTreeSomborMinimum.hasPathSqDegrees_iff_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTreeSomborMinimum.lem_zagreb_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTreeSomborMinimum.lem_uniqueness_pathSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTreeSomborMinimum.pathSqGraph_somborIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTreeSomborMinimum.cauchy_schwarz_sqrt2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTreeSomborMinimum.handshake_zagreb_nat' depends on axioms: [propext, Quot.sound]
+'TwoTreeSomborMinimum.handshake_zagreb' depends on axioms: [propext, Quot.sound]
+'TwoTreeSomborMinimum.radical_gap_gt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTreeSomborMinimum.thm_min_sombor_two_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTreeSomborMinimum.fan6_isTwoTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTreeSomborMinimum.fan6_not_iso_pathSq6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTreeSomborMinimum.boundary_test_n6' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+REPLAY_OK

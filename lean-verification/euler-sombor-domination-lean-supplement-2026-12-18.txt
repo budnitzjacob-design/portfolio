@@ -1,0 +1,253 @@
+Euler--Sombor extrema at fixed domination number
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks the domination-preserving spanning tree, the minimum reduction, the maxima and equality cases for domination numbers one and two, and the exact maximum within the split-clique family for γ ≥ 3. The ordered-field proof uses nonnegative square roots and applies to real weights.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+51d7241ba4425a77bbdafd177ee5613f228a5b7875e8a95747b4e709ebb3ec13  manuscripts/euler-sombor-domination.pdf
+48a4ec38e9e3ab11c7166d0273dde192bb08610f2475236b23a785e725b4b5be  manuscripts/sources/euler-sombor-domination-verification.zip
+98e03ac4c422d6742b6bb935a429b7d5348e26a74dd059c0815395035e7e2f59  lean-verification/euler-sombor-domination-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SimpleGraphN : Nat → Type
+@deg : {n : Nat} → SimpleGraphN n → Fin n → Nat
+@edgeCount : {n : Nat} → SimpleGraphN n → Nat
+@two_mul_edgeCount_eq_sum_deg : ∀ {n : Nat} (G : SimpleGraphN n), 2 * edgeCount G = finSum (deg G)
+@GraphIso : {n : Nat} → SimpleGraphN n → SimpleGraphN n → Prop
+@IsSpanningSubgraph : {n : Nat} → SimpleGraphN n → SimpleGraphN n → Prop
+@Reachable : {n : Nat} → SimpleGraphN n → Fin n → Fin n → Prop
+@IsConnected : {n : Nat} → SimpleGraphN n → Prop
+@IsTree : {n : Nat} → SimpleGraphN n → Prop
+@connected_vertices_le_edges_succ : ∀ {n : Nat} {G : SimpleGraphN n}, IsConnected G → n ≤ edgeCount G + 1
+@spanning_subgraph_edgeCount_eq_iff : ∀ {n : Nat} {T G : SimpleGraphN n},
+  IsSpanningSubgraph T G → (edgeCount G = edgeCount T ↔ T = G)
+@isTree_iff_minimal_connected : ∀ {n : Nat} (T : SimpleGraphN n),
+  IsTree T ↔ IsConnected T ∧ ∀ (u v : Fin n), T.adj u v = true → ¬IsConnected (removeEdge T u v)
+@cardBool : {n : Nat} → (Fin n → Bool) → Nat
+@countEq : {n : Nat} → (Fin n → Nat) → Nat → Nat
+@IsDominatingSet : {n : Nat} → SimpleGraphN n → (Fin n → Bool) → Prop
+@domNumber : {n : Nat} → SimpleGraphN n → Nat
+@exists_min_dominating_set : ∀ {n : Nat} (G : SimpleGraphN n), ∃ D, IsDominatingSet G D ∧ cardBool D = domNumber G
+@domNumber_le_of_isDominatingSet : ∀ {n : Nat} (G : SimpleGraphN n) {D : Fin n → Bool},
+  IsDominatingSet G D → domNumber G ≤ cardBool D
+@domNumber_mono_spanning : ∀ {n : Nat} {H G : SimpleGraphN n}, IsSpanningSubgraph H G → domNumber G ≤ domNumber H
+InC : (n : Nat) → Nat → SimpleGraphN n → Prop
+InT : (n : Nat) → Nat → SimpleGraphN n → Prop
+broomCoronaTree : (n : Nat) → Nat → SimpleGraphN n
+broomCoronaTree_inT : ∀ (n γ : Nat), 2 ≤ n → 1 ≤ γ → γ ≤ n / 2 → InT n γ (broomCoronaTree n γ)
+nonempty_T_n_gamma : ∀ (n γ : Nat), 2 ≤ n → 1 ≤ γ → γ ≤ n / 2 → ∃ T, InT n γ T
+@ore_domination_bound : ∀ {n : Nat} {G : SimpleGraphN n}, 2 ≤ n → IsConnected G → 1 ≤ domNumber G ∧ domNumber G ≤ n / 2
+@lem_domination_preserving_spanning_tree : ∀ {n : Nat} (G : SimpleGraphN n),
+  IsConnected G → ∃ T, IsSpanningSubgraph T G ∧ IsTree T ∧ domNumber T = domNumber G
+EuclideanOrderedField : Type → Type
+@ofNatF : {F : Type} → EuclideanOrderedField F → Nat → F
+@finSum : {n : Nat} → (Fin n → Nat) → Nat
+@finSumF : {F : Type} → [Zero F] → [Add F] → {n : Nat} → (Fin n → F) → F
+@topologicalIndex : {F : Type} → [Zero F] → [Add F] → (Nat → Nat → F) → {n : Nat} → SimpleGraphN n → F
+@eulerSomborWeight : {F : Type} → EuclideanOrderedField F → Nat → Nat → F
+@eulerSomborIndex : {F : Type} → EuclideanOrderedField F → {n : Nat} → SimpleGraphN n → F
+@thm_min_connected_reduces_to_trees : ∀ {F : Type} (E : EuclideanOrderedField F) (φ : Nat → Nat → F),
+  (∀ (x y : Nat), 1 ≤ x → 1 ≤ y → 0 < φ x y) →
+    (∀ (x y : Nat), φ x y = φ y x) →
+      (∀ (x1 x2 y : Nat), 1 ≤ x1 → x1 < x2 → 1 ≤ y → φ x1 y < φ x2 y) →
+        ∀ {n γ : Nat},
+          2 ≤ n →
+            1 ≤ γ →
+              γ ≤ n / 2 →
+                ∀ {G : SimpleGraphN n},
+                  InC n γ G →
+                    (∃ T, InT n γ T ∧ topologicalIndex φ T ≤ topologicalIndex φ G) ∧
+                      ((∀ (H : SimpleGraphN n), InC n γ H → topologicalIndex φ G ≤ topologicalIndex φ H) →
+                        IsTree G ∧ InT n γ G)
+@thm_min_euler_sombor_is_tree : ∀ {F : Type} (E : EuclideanOrderedField F) {n γ : Nat},
+  2 ≤ n →
+    1 ≤ γ →
+      γ ≤ n / 2 →
+        ∀ {G : SimpleGraphN n},
+          InC n γ G →
+            (∃ T, InT n γ T ∧ eulerSomborIndex E T ≤ eulerSomborIndex E G) ∧
+              ((∀ (H : SimpleGraphN n), InC n γ H → eulerSomborIndex E G ≤ eulerSomborIndex E H) → IsTree G ∧ InT n γ G)
+completeGraph : (n : Nat) → SimpleGraphN n
+@max_euler_sombor_gamma1 : ∀ {F : Type} (E : EuclideanOrderedField F) {n : Nat},
+  2 ≤ n →
+    InC n 1 (completeGraph n) ∧
+      2 * eulerSomborIndex E (completeGraph n) = EuclideanOrderedField.sqrt 3 * ofNatF E (n * (n - 1) ^ 2) ∧
+        ∀ (G : SimpleGraphN n),
+          InC n 1 G →
+            eulerSomborIndex E G ≤ eulerSomborIndex E (completeGraph n) ∧
+              (eulerSomborIndex E G = eulerSomborIndex E (completeGraph n) ↔ G = completeGraph n) ∧
+                (eulerSomborIndex E G = eulerSomborIndex E (completeGraph n) ↔ GraphIso G (completeGraph n))
+@deg_le_sub_two_of_inC_two : ∀ {n : Nat} {G : SimpleGraphN n}, 2 ≤ n → InC n 2 G → ∀ (u : Fin n), deg G u ≤ n - 2
+cocktailPartyGraph : (n : Nat) → SimpleGraphN n
+@thm_max_euler_sombor_gamma2_even : ∀ {F : Type} (E : EuclideanOrderedField F) {n : Nat},
+  4 ≤ n →
+    n % 2 = 0 →
+      InC n 2 (cocktailPartyGraph n) ∧
+        2 * eulerSomborIndex E (cocktailPartyGraph n) = EuclideanOrderedField.sqrt 3 * ofNatF E (n * (n - 2) ^ 2) ∧
+          ∀ (G : SimpleGraphN n),
+            InC n 2 G →
+              eulerSomborIndex E G ≤ eulerSomborIndex E (cocktailPartyGraph n) ∧
+                (eulerSomborIndex E G = eulerSomborIndex E (cocktailPartyGraph n) ↔ GraphIso G (cocktailPartyGraph n))
+oddGamma2Extremal : (n : Nat) → SimpleGraphN n
+gamma2_odd_separation : ∀ (x : Nat), 3 ≤ x → 3 * x ^ 2 * (x - 2) ^ 2 < (x - 1) ^ 2 * (3 * x ^ 2 - 3 * x + 1)
+@oddGamma2_case1_iso : ∀ {n : Nat} {G : SimpleGraphN n},
+  5 ≤ n →
+    n % 2 = 1 → (∀ (u : Fin n), deg G u ≤ n - 2) → 2 * edgeCount G = n * (n - 2) - 1 → GraphIso G (oddGamma2Extremal n)
+@oddGamma2_case2_strict_lt : ∀ {F : Type} (E : EuclideanOrderedField F) {n : Nat} {G : SimpleGraphN n},
+  5 ≤ n →
+    n % 2 = 1 →
+      InC n 2 G → 2 * edgeCount G ≤ n * (n - 2) - 3 → eulerSomborIndex E G < eulerSomborIndex E (oddGamma2Extremal n)
+@thm_max_euler_sombor_gamma2_odd : ∀ {F : Type} (E : EuclideanOrderedField F) {n : Nat},
+  5 ≤ n →
+    n % 2 = 1 →
+      InC n 2 (oddGamma2Extremal n) ∧
+        2 * eulerSomborIndex E (oddGamma2Extremal n) =
+            ofNatF E ((n - 2) ^ 2 + 1) * EuclideanOrderedField.sqrt 3 * ofNatF E (n - 2) +
+              2 * ofNatF E (n - 3) * EuclideanOrderedField.sqrt (ofNatF E (3 * n ^ 2 - 15 * n + 19)) ∧
+          ∀ (G : SimpleGraphN n),
+            InC n 2 G →
+              eulerSomborIndex E G ≤ eulerSomborIndex E (oddGamma2Extremal n) ∧
+                (eulerSomborIndex E G = eulerSomborIndex E (oddGamma2Extremal n) ↔ GraphIso G (oddGamma2Extremal n))
+@thm_max_euler_sombor_gamma2 : ∀ {F : Type} (E : EuclideanOrderedField F) (n : Nat),
+  (4 ≤ n →
+      n % 2 = 0 →
+        InC n 2 (cocktailPartyGraph n) ∧
+          2 * eulerSomborIndex E (cocktailPartyGraph n) = EuclideanOrderedField.sqrt 3 * ofNatF E (n * (n - 2) ^ 2) ∧
+            ∀ (G : SimpleGraphN n),
+              InC n 2 G →
+                eulerSomborIndex E G ≤ eulerSomborIndex E (cocktailPartyGraph n) ∧
+                  (eulerSomborIndex E G = eulerSomborIndex E (cocktailPartyGraph n) ↔
+                    GraphIso G (cocktailPartyGraph n))) ∧
+    (5 ≤ n →
+      n % 2 = 1 →
+        InC n 2 (oddGamma2Extremal n) ∧
+          2 * eulerSomborIndex E (oddGamma2Extremal n) =
+              ofNatF E ((n - 2) ^ 2 + 1) * EuclideanOrderedField.sqrt 3 * ofNatF E (n - 2) +
+                2 * ofNatF E (n - 3) * EuclideanOrderedField.sqrt (ofNatF E (3 * n ^ 2 - 15 * n + 19)) ∧
+            ∀ (G : SimpleGraphN n),
+              InC n 2 G →
+                eulerSomborIndex E G ≤ eulerSomborIndex E (oddGamma2Extremal n) ∧
+                  (eulerSomborIndex E G = eulerSomborIndex E (oddGamma2Extremal n) ↔ GraphIso G (oddGamma2Extremal n)))
+@split_clique_convexity_num_pos : ∀ {F : Type} (E : EuclideanOrderedField F) (K d : F),
+  0 < K → 0 < d → 0 < K ^ 3 + 15 / 4 * K ^ 2 * d + 3 * K * d ^ 2 + 2 * d ^ 3
+@h_func : {F : Type} → EuclideanOrderedField F → Nat → Nat → F
+h_func_convexity_poly_nat : ∀ (u0 v0 M : Nat),
+  H_prod (v0 + 1) (u0 + 3) + H_prod (v0 + 1) (u0 + 1) + M = 4 * H_prod (v0 + 1) (u0 + 2) →
+    M * M + convRemNat u0 v0 = 4 * H_prod (v0 + 1) (u0 + 3) * H_prod (v0 + 1) (u0 + 1)
+@h_func_strict_convex : ∀ {F : Type} (E : EuclideanOrderedField F) {K d : Nat},
+  1 ≤ K → 1 ≤ d → 2 * h_func E K (d + 1) < h_func E K (d + 2) + h_func E K d
+@h_func_smoothing_lt : ∀ {F : Type} (E : EuclideanOrderedField F) {K a b : Nat},
+  1 ≤ K → 2 ≤ b → b ≤ a → h_func E K a + h_func E K b < h_func E K (a + 1) + h_func E K (b - 1)
+splitCliqueGraph : (n γ : Nat) → (d : Fin γ → Nat) → finSum d = n - γ → SimpleGraphN n
+extremalPartition : Nat → (γ : Nat) → Fin γ → Nat
+extremalSplitClique : (n : Nat) → Nat → SimpleGraphN n
+@splitCliqueGraph_inC : ∀ {n γ : Nat},
+  3 ≤ γ →
+    2 * γ ≤ n →
+      ∀ (d : Fin γ → Nat), (∀ (i : Fin γ), 1 ≤ d i) → ∀ (hsum : finSum d = n - γ), InC n γ (splitCliqueGraph n γ d hsum)
+@extremalSplitClique_inC : ∀ {n γ : Nat}, 3 ≤ γ → 2 * γ ≤ n → InC n γ (extremalSplitClique n γ)
+@splitCliqueGraph_eulerSombor : ∀ {F : Type} (E : EuclideanOrderedField F) {n γ : Nat},
+  3 ≤ γ →
+    2 * γ ≤ n →
+      ∀ (d : Fin γ → Nat),
+        (∀ (i : Fin γ), 1 ≤ d i) →
+          ∀ (hsum : finSum d = n - γ),
+            eulerSomborIndex E (splitCliqueGraph n γ d hsum) =
+              ofNatF E ((n - γ) * (n - γ - 1) / 2) * EuclideanOrderedField.sqrt 3 * ofNatF E (n - γ) +
+                finSumF fun i => h_func E (n - γ) (d i)
+@extremalSplitClique_eulerSombor : ∀ {F : Type} (E : EuclideanOrderedField F) {n γ : Nat},
+  3 ≤ γ →
+    2 * γ ≤ n →
+      have K := n - γ;
+      eulerSomborIndex E (extremalSplitClique n γ) =
+        ofNatF E (K * (K - 1) / 2) * EuclideanOrderedField.sqrt 3 * ofNatF E K +
+            ofNatF E (γ - 1) * EuclideanOrderedField.sqrt (ofNatF E (K ^ 2 + K + 1)) +
+          ofNatF E (K - γ + 1) * EuclideanOrderedField.sqrt (ofNatF E (K ^ 2 + K * (K - γ + 1) + (K - γ + 1) ^ 2))
+@thm_max_euler_sombor_split_clique : ∀ {F : Type} (E : EuclideanOrderedField F) {n γ : Nat},
+  3 ≤ γ →
+    2 * γ ≤ n →
+      ∀ (d : Fin γ → Nat),
+        (∀ (i : Fin γ), 1 ≤ d i) →
+          ∀ (hsum : finSum d = n - γ),
+            InC n γ (splitCliqueGraph n γ d hsum) ∧
+              InC n γ (extremalSplitClique n γ) ∧
+                eulerSomborIndex E (splitCliqueGraph n γ d hsum) ≤ eulerSomborIndex E (extremalSplitClique n γ) ∧
+                  (eulerSomborIndex E (splitCliqueGraph n γ d hsum) = eulerSomborIndex E (extremalSplitClique n γ) ↔
+                      γ - 1 ≤ countEq d 1) ∧
+                    (eulerSomborIndex E (splitCliqueGraph n γ d hsum) = eulerSomborIndex E (extremalSplitClique n γ) ↔
+                      GraphIso (splitCliqueGraph n γ d hsum) (extremalSplitClique n γ))
+@boundary_n4_gamma2 : ∀ {F : Type} (E : EuclideanOrderedField F),
+  InC 4 2 (cocktailPartyGraph 4) ∧
+    InT 4 2 (broomCoronaTree 4 2) ∧
+      eulerSomborIndex E (cocktailPartyGraph 4) = 8 * EuclideanOrderedField.sqrt 3 ∧
+        eulerSomborIndex E (broomCoronaTree 4 2) = 2 * EuclideanOrderedField.sqrt 7 + 2 * EuclideanOrderedField.sqrt 3 ∧
+          eulerSomborIndex E (broomCoronaTree 4 2) < eulerSomborIndex E (cocktailPartyGraph 4)
+@boundary_n5_gamma2 : ∀ {F : Type} (E : EuclideanOrderedField F),
+  InC 5 2 (oddGamma2Extremal 5) ∧
+    InT 5 2 (broomCoronaTree 5 2) ∧
+      eulerSomborIndex E (oddGamma2Extremal 5) = 15 * EuclideanOrderedField.sqrt 3 + 2 * EuclideanOrderedField.sqrt 19 ∧
+        eulerSomborIndex E (broomCoronaTree 5 2) < eulerSomborIndex E (oddGamma2Extremal 5)
+@boundary_n6_gamma3 : ∀ {F : Type} (E : EuclideanOrderedField F),
+  InC 6 3 (extremalSplitClique 6 3) ∧
+    eulerSomborIndex E (extremalSplitClique 6 3) =
+        9 * EuclideanOrderedField.sqrt 3 + 3 * EuclideanOrderedField.sqrt 13 ∧
+      ∀ (d : Fin 3 → Nat), (∀ (i : Fin 3), 1 ≤ d i) → finSum d = 3 → d = extremalPartition 6 3
+@boundary_n7_gamma3 : ∀ {F : Type} (E : EuclideanOrderedField F),
+  InC 7 3 (extremalSplitClique 7 3) ∧
+    eulerSomborIndex E (extremalSplitClique 7 3) =
+      24 * EuclideanOrderedField.sqrt 3 + 2 * EuclideanOrderedField.sqrt 21 + 2 * EuclideanOrderedField.sqrt 28
+partition122 : Fin 3 → Nat
+@boundary_n8_gamma3 : ∀ {F : Type} (E : EuclideanOrderedField F),
+  InC 8 3 (extremalSplitClique 8 3) ∧
+    InC 8 3 (splitCliqueGraph 8 3 partition122 partition122_sum) ∧
+      eulerSomborIndex E (extremalSplitClique 8 3) =
+          50 * EuclideanOrderedField.sqrt 3 + 2 * EuclideanOrderedField.sqrt 31 + 21 ∧
+        eulerSomborIndex E (splitCliqueGraph 8 3 partition122 partition122_sum) =
+            50 * EuclideanOrderedField.sqrt 3 + EuclideanOrderedField.sqrt 31 + 4 * EuclideanOrderedField.sqrt 39 ∧
+          eulerSomborIndex E (splitCliqueGraph 8 3 partition122 partition122_sum) <
+              eulerSomborIndex E (extremalSplitClique 8 3) ∧
+            ¬GraphIso (splitCliqueGraph 8 3 partition122 partition122_sum) (extremalSplitClique 8 3)
+'EulerSomborDomination.two_mul_edgeCount_eq_sum_deg' depends on axioms: [propext, Quot.sound]
+'EulerSomborDomination.connected_vertices_le_edges_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.spanning_subgraph_edgeCount_eq_iff' depends on axioms: [propext, Quot.sound]
+'EulerSomborDomination.isTree_iff_minimal_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.exists_min_dominating_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.domNumber_le_of_isDominatingSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.domNumber_mono_spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.broomCoronaTree_inT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.nonempty_T_n_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.ore_domination_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.lem_domination_preserving_spanning_tree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EulerSomborDomination.thm_min_connected_reduces_to_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.thm_min_euler_sombor_is_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.max_euler_sombor_gamma1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.deg_le_sub_two_of_inC_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.thm_max_euler_sombor_gamma2_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.gamma2_odd_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.oddGamma2_case1_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.oddGamma2_case2_strict_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.thm_max_euler_sombor_gamma2_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.thm_max_euler_sombor_gamma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.split_clique_convexity_num_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.h_func_convexity_poly_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.h_func_strict_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.h_func_smoothing_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.splitCliqueGraph_inC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.extremalSplitClique_inC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.splitCliqueGraph_eulerSombor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.extremalSplitClique_eulerSombor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.thm_max_euler_sombor_split_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.boundary_n4_gamma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.boundary_n5_gamma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.boundary_n6_gamma3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.boundary_n7_gamma3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSomborDomination.boundary_n8_gamma3' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+REPLAY_OK

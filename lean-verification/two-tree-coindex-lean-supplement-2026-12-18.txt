@@ -1,0 +1,240 @@
+Counterexamples to the Sombor coindex bound for two-trees
+
+Compute sponsored by Luminal
+
+Lean 4.36.0 checks Theorem 1. It constructs the modified fan two-tree and the path square, sums their coindices over the graph nonedges, and proves the strict comparison for every n ≥ 19. The ordered-field proof uses nonnegative square roots and applies to real weights.
+
+Gemini authored the Lean source. OpenAI Codex checked the published claim scope and independently replayed the sources on Apple Silicon.
+
+b5eca78c95a642e0559d277bf5ca5ee74ea8709c4930021d189b3257388f436b  manuscripts/two-tree-coindex.pdf
+82ceb88146abae9b895c94311fc27e25f27e2e0852100db72a3c4917d4af9600  manuscripts/sources/two-tree-coindex-verification.zip
+6e1ff651b831552b6189cc1ba5b825efd57653f2a38fcbdcd5dd72158d4cfd5c  lean-verification/two-tree-coindex-lean-supplement-2026-12-18.zip
+
+From the unpacked supplement, run sh replay.sh.
+
+Independent Lean declarations and transitive axioms
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+TwoTreeCoindex.SimpleGraphN : Nat → Type
+@TwoTreeCoindex.deg : {n : Nat} → TwoTreeCoindex.SimpleGraphN n → Fin n → Nat
+@TwoTreeCoindex.edgeCount : {n : Nat} → TwoTreeCoindex.SimpleGraphN n → Nat
+@TwoTreeCoindex.deleteVertex : {n : Nat} →
+  TwoTreeCoindex.SimpleGraphN (n + 1) → Fin (n + 1) → TwoTreeCoindex.SimpleGraphN n
+@TwoTreeCoindex.IsTwoTree : {n : Nat} → TwoTreeCoindex.SimpleGraphN n → Prop
+@TwoTreeCoindex.isTwoTree_snoc : ∀ {n : Nat} {G' : TwoTreeCoindex.SimpleGraphN n}
+  {G : TwoTreeCoindex.SimpleGraphN (n + 1)},
+  TwoTreeCoindex.IsTwoTree G' →
+    ∀ (u v : Fin n),
+      u ≠ v →
+        G'.adj u v = true →
+          (∀ (i j : Fin n), G.adj (TwoTreeCoindex.embFin n i) (TwoTreeCoindex.embFin n j) = G'.adj i j) →
+            (∀ (i : Fin n), G.adj (TwoTreeCoindex.lastFin n) (TwoTreeCoindex.embFin n i) = decide (i = u ∨ i = v)) →
+              TwoTreeCoindex.IsTwoTree G
+'TwoTreeCoindex.isTwoTree_snoc' depends on axioms: [propext, Quot.sound]
+TwoTreeCoindex.pathSqGraph : (n : Nat) → TwoTreeCoindex.SimpleGraphN n
+TwoTreeCoindex.pathSqGraph_isTwoTree : ∀ (n : Nat), 3 ≤ n → TwoTreeCoindex.IsTwoTree (TwoTreeCoindex.pathSqGraph n)
+'TwoTreeCoindex.pathSqGraph_isTwoTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoTreeCoindex.fanTwoTree : (n : Nat) → TwoTreeCoindex.SimpleGraphN n
+TwoTreeCoindex.fanTwoTree_isTwoTree : ∀ (n : Nat), 8 ≤ n → TwoTreeCoindex.IsTwoTree (TwoTreeCoindex.fanTwoTree n)
+'TwoTreeCoindex.fanTwoTree_isTwoTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoTreeCoindex.fanTwoTree_edgeCount : ∀ (n : Nat),
+  8 ≤ n → TwoTreeCoindex.edgeCount (TwoTreeCoindex.fanTwoTree n) = 2 * n - 3
+'TwoTreeCoindex.fanTwoTree_edgeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoTreeCoindex.pathSqGraph_deg_zero : ∀ (n : Nat) (hn : 6 ≤ n),
+  TwoTreeCoindex.deg (TwoTreeCoindex.pathSqGraph n) ⟨0, ⋯⟩ = 2
+'TwoTreeCoindex.pathSqGraph_deg_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoTreeCoindex.pathSqGraph_deg_last : ∀ (n : Nat) (hn : 6 ≤ n),
+  TwoTreeCoindex.deg (TwoTreeCoindex.pathSqGraph n) ⟨n - 1, ⋯⟩ = 2
+'TwoTreeCoindex.pathSqGraph_deg_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoTreeCoindex.pathSqGraph_deg_one : ∀ (n : Nat) (hn : 6 ≤ n),
+  TwoTreeCoindex.deg (TwoTreeCoindex.pathSqGraph n) ⟨1, ⋯⟩ = 3
+'TwoTreeCoindex.pathSqGraph_deg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoTreeCoindex.pathSqGraph_deg_penult : ∀ (n : Nat) (hn : 6 ≤ n),
+  TwoTreeCoindex.deg (TwoTreeCoindex.pathSqGraph n) ⟨n - 2, ⋯⟩ = 3
+'TwoTreeCoindex.pathSqGraph_deg_penult' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoTreeCoindex.pathSqGraph_deg_interior : ∀ (n : Nat),
+  6 ≤ n → ∀ (v : Fin n), 2 ≤ ↑v → ↑v ≤ n - 3 → TwoTreeCoindex.deg (TwoTreeCoindex.pathSqGraph n) v = 4
+'TwoTreeCoindex.pathSqGraph_deg_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoTreeCoindex.deg_pathSqGraph_eq : ∀ (n : Nat),
+  6 ≤ n → ∀ (u : Fin n), TwoTreeCoindex.deg (TwoTreeCoindex.pathSqGraph n) u = TwoTreeCoindex.pathSqDegNat n ↑u
+'TwoTreeCoindex.deg_pathSqGraph_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoTreeCoindex.fanTwoTree_deg_two : ∀ (n : Nat) (hn : 8 ≤ n),
+  TwoTreeCoindex.deg (TwoTreeCoindex.fanTwoTree n) ⟨2, ⋯⟩ = 2
+'TwoTreeCoindex.fanTwoTree_deg_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoTreeCoindex.fanTwoTree_deg_three : ∀ (n : Nat) (hn : 8 ≤ n),
+  TwoTreeCoindex.deg (TwoTreeCoindex.fanTwoTree n) ⟨3, ⋯⟩ = 2
+'TwoTreeCoindex.fanTwoTree_deg_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoTreeCoindex.fanTwoTree_deg_last : ∀ (n : Nat) (hn : 8 ≤ n),
+  TwoTreeCoindex.deg (TwoTreeCoindex.fanTwoTree n) ⟨n - 1, ⋯⟩ = 2
+'TwoTreeCoindex.fanTwoTree_deg_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoTreeCoindex.fanTwoTree_deg_penult : ∀ (n : Nat) (hn : 8 ≤ n),
+  TwoTreeCoindex.deg (TwoTreeCoindex.fanTwoTree n) ⟨n - 2, ⋯⟩ = 3
+'TwoTreeCoindex.fanTwoTree_deg_penult' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoTreeCoindex.fanTwoTree_deg_one : ∀ (n : Nat) (hn : 8 ≤ n),
+  TwoTreeCoindex.deg (TwoTreeCoindex.fanTwoTree n) ⟨1, ⋯⟩ = 5
+'TwoTreeCoindex.fanTwoTree_deg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoTreeCoindex.fanTwoTree_deg_four_cases : ∀ (n : Nat),
+  8 ≤ n → ∀ (v : Fin n), ↑v = 0 ∨ 4 ≤ ↑v ∧ ↑v ≤ n - 3 → TwoTreeCoindex.deg (TwoTreeCoindex.fanTwoTree n) v = 4
+'TwoTreeCoindex.fanTwoTree_deg_four_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoTreeCoindex.deg_fanTwoTree_eq : ∀ (n : Nat),
+  8 ≤ n → ∀ (u : Fin n), TwoTreeCoindex.deg (TwoTreeCoindex.fanTwoTree n) u = TwoTreeCoindex.fanDegNat n ↑u
+'TwoTreeCoindex.deg_fanTwoTree_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoTreeCoindex.EuclideanOrderedField : Type → Type
+@TwoTreeCoindex.EuclideanOrderedField.ofNat : {F : Type} → TwoTreeCoindex.EuclideanOrderedField F → Nat → F
+@TwoTreeCoindex.EuclideanOrderedField.ofInt : {F : Type} → TwoTreeCoindex.EuclideanOrderedField F → Int → F
+@TwoTreeCoindex.EuclideanOrderedField.ofRat : {F : Type} → TwoTreeCoindex.EuclideanOrderedField F → Int → Nat → F
+@TwoTreeCoindex.EuclideanOrderedField.sqrt_lt_sqrt : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F)
+  {x y : F}, E.le E.zero x → E.lt x y → E.lt (E.sqrt x) (E.sqrt y)
+'TwoTreeCoindex.EuclideanOrderedField.sqrt_lt_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoTreeCoindex.EuclideanOrderedField.lt_sqrt_of_sq_lt : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F)
+  {x y : F}, E.le E.zero y → E.lt (E.mul x x) y → E.lt x (E.sqrt y)
+'TwoTreeCoindex.EuclideanOrderedField.lt_sqrt_of_sq_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoTreeCoindex.EuclideanOrderedField.sqrt_lt_of_lt_sq : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F)
+  {x y : F}, E.le E.zero x → E.le E.zero y → E.lt x (E.mul y y) → E.lt (E.sqrt x) y
+'TwoTreeCoindex.EuclideanOrderedField.sqrt_lt_of_lt_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoTreeCoindex.EuclideanOrderedField.sqrt_mul_sq : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F) {k x : F},
+  E.le E.zero k → E.le E.zero x → E.sqrt (E.mul (E.mul k k) x) = E.mul k (E.sqrt x)
+'TwoTreeCoindex.EuclideanOrderedField.sqrt_mul_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoTreeCoindex.EuclideanOrderedField.sqrt_8 : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F),
+  E.sqrt (E.ofNat 8) = E.mul (E.ofNat 2) (E.sqrt (E.ofNat 2))
+'TwoTreeCoindex.EuclideanOrderedField.sqrt_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoTreeCoindex.EuclideanOrderedField.sqrt_9 : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F),
+  E.sqrt (E.ofNat 9) = E.ofNat 3
+'TwoTreeCoindex.EuclideanOrderedField.sqrt_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoTreeCoindex.EuclideanOrderedField.sqrt_16 : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F),
+  E.sqrt (E.ofNat 16) = E.ofNat 4
+'TwoTreeCoindex.EuclideanOrderedField.sqrt_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoTreeCoindex.EuclideanOrderedField.sqrt_18 : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F),
+  E.sqrt (E.ofNat 18) = E.mul (E.ofNat 3) (E.sqrt (E.ofNat 2))
+'TwoTreeCoindex.EuclideanOrderedField.sqrt_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoTreeCoindex.EuclideanOrderedField.sqrt_20 : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F),
+  E.sqrt (E.ofNat 20) = E.mul (E.ofNat 2) (E.sqrt (E.ofNat 5))
+'TwoTreeCoindex.EuclideanOrderedField.sqrt_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoTreeCoindex.EuclideanOrderedField.sqrt_25 : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F),
+  E.sqrt (E.ofNat 25) = E.ofNat 5
+'TwoTreeCoindex.EuclideanOrderedField.sqrt_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoTreeCoindex.EuclideanOrderedField.sqrt_32 : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F),
+  E.sqrt (E.ofNat 32) = E.mul (E.ofNat 4) (E.sqrt (E.ofNat 2))
+'TwoTreeCoindex.EuclideanOrderedField.sqrt_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoTreeCoindex.somborCoindex : {F : Type} →
+  TwoTreeCoindex.EuclideanOrderedField F → {n : Nat} → TwoTreeCoindex.SimpleGraphN n → F
+@TwoTreeCoindex.somborCoindex_pathSq : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F) (n : Nat),
+  6 ≤ n →
+    TwoTreeCoindex.somborCoindex E (TwoTreeCoindex.pathSqGraph n) =
+      E.sub
+        (E.sub
+          (E.add
+            (E.add
+              (E.add (E.mul (E.mul (E.ofNat 2) (E.sqrt (E.ofNat 2))) (E.mul (E.ofNat n) (E.ofNat n)))
+                (E.mul
+                  (E.add (E.sub (E.ofNat 10) (E.mul (E.ofNat 26) (E.sqrt (E.ofNat 2))))
+                    (E.mul (E.ofNat 4) (E.sqrt (E.ofNat 5))))
+                  (E.ofNat n)))
+              (E.mul (E.ofNat 89) (E.sqrt (E.ofNat 2))))
+            (E.mul (E.ofNat 2) (E.sqrt (E.ofNat 13))))
+          (E.mul (E.ofNat 20) (E.sqrt (E.ofNat 5))))
+        (E.ofNat 60)
+'TwoTreeCoindex.somborCoindex_pathSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoTreeCoindex.alpha : {F : Type} → TwoTreeCoindex.EuclideanOrderedField F → F
+@TwoTreeCoindex.beta : {F : Type} → TwoTreeCoindex.EuclideanOrderedField F → F
+@TwoTreeCoindex.somborCoindex_fanTwoTree_diff : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F) (n : Nat),
+  8 ≤ n →
+    E.sub (TwoTreeCoindex.somborCoindex E (TwoTreeCoindex.fanTwoTree n))
+        (TwoTreeCoindex.somborCoindex E (TwoTreeCoindex.pathSqGraph n)) =
+      E.add (E.mul (TwoTreeCoindex.alpha E) (E.ofNat n)) (TwoTreeCoindex.beta E)
+'TwoTreeCoindex.somborCoindex_fanTwoTree_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoTreeCoindex.alpha_gt_bound : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F),
+  E.lt (E.ofRat 5459 25000) (TwoTreeCoindex.alpha E)
+'TwoTreeCoindex.alpha_gt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoTreeCoindex.alpha_pos : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F),
+  E.lt E.zero (TwoTreeCoindex.alpha E)
+'TwoTreeCoindex.alpha_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoTreeCoindex.margin_at_19_gt_bound : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F),
+  E.lt (E.ofRat 3229 100000) (E.add (E.mul (E.ofNat 19) (TwoTreeCoindex.alpha E)) (TwoTreeCoindex.beta E))
+'TwoTreeCoindex.margin_at_19_gt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoTreeCoindex.margin_at_19_pos : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F),
+  E.lt E.zero (E.add (E.mul (E.ofNat 19) (TwoTreeCoindex.alpha E)) (TwoTreeCoindex.beta E))
+'TwoTreeCoindex.margin_at_19_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoTreeCoindex.margin_at_18_lt_bound : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F),
+  E.lt (E.add (E.mul (E.ofNat 18) (TwoTreeCoindex.alpha E)) (TwoTreeCoindex.beta E)) (E.ofRat (-2317) 12500)
+'TwoTreeCoindex.margin_at_18_lt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoTreeCoindex.margin_at_18_neg : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F),
+  E.lt (E.add (E.mul (E.ofNat 18) (TwoTreeCoindex.alpha E)) (TwoTreeCoindex.beta E)) E.zero
+'TwoTreeCoindex.margin_at_18_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoTreeCoindex.two_tree_coindex_main_theorem : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F) (n : Nat),
+  19 ≤ n →
+    TwoTreeCoindex.IsTwoTree (TwoTreeCoindex.fanTwoTree n) ∧
+      E.lt (TwoTreeCoindex.somborCoindex E (TwoTreeCoindex.pathSqGraph n))
+        (TwoTreeCoindex.somborCoindex E (TwoTreeCoindex.fanTwoTree n))
+'TwoTreeCoindex.two_tree_coindex_main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoTreeCoindex.two_tree_coindex_boundary_n18_vs_n19 : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F),
+  E.lt (TwoTreeCoindex.somborCoindex E (TwoTreeCoindex.fanTwoTree 18))
+      (TwoTreeCoindex.somborCoindex E (TwoTreeCoindex.pathSqGraph 18)) ∧
+    E.lt (TwoTreeCoindex.somborCoindex E (TwoTreeCoindex.pathSqGraph 19))
+      (TwoTreeCoindex.somborCoindex E (TwoTreeCoindex.fanTwoTree 19))
+'TwoTreeCoindex.two_tree_coindex_boundary_n18_vs_n19' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoTreeCoindex.two_tree_coindex_exact_threshold : ∀ {F : Type} (E : TwoTreeCoindex.EuclideanOrderedField F) (n : Nat),
+  8 ≤ n →
+    (E.lt (TwoTreeCoindex.somborCoindex E (TwoTreeCoindex.pathSqGraph n))
+        (TwoTreeCoindex.somborCoindex E (TwoTreeCoindex.fanTwoTree n)) ↔
+      19 ≤ n)
+'TwoTreeCoindex.two_tree_coindex_exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoTreeCoindex.rational_interval_nonvacuity_witness : ∃ r2 r5 r13 r29 r34 r41,
+  ({ num := 141421, den := 100000, den_pos := ⋯ }.mul { num := 141421, den := 100000, den_pos := ⋯ }).lt
+      (TwoTreeCoindex.QRat.ofInt 2) ∧
+    (TwoTreeCoindex.QRat.ofInt 2).lt
+        ({ num := 141422, den := 100000, den_pos := ⋯ }.mul { num := 141422, den := 100000, den_pos := ⋯ }) ∧
+      ({ num := 223606, den := 100000, den_pos := ⋯ }.mul { num := 223606, den := 100000, den_pos := ⋯ }).lt
+          (TwoTreeCoindex.QRat.ofInt 5) ∧
+        (TwoTreeCoindex.QRat.ofInt 5).lt
+            ({ num := 223607, den := 100000, den_pos := ⋯ }.mul { num := 223607, den := 100000, den_pos := ⋯ }) ∧
+          ({ num := 360555, den := 100000, den_pos := ⋯ }.mul { num := 360555, den := 100000, den_pos := ⋯ }).lt
+              (TwoTreeCoindex.QRat.ofInt 13) ∧
+            (TwoTreeCoindex.QRat.ofInt 13).lt
+                ({ num := 360556, den := 100000, den_pos := ⋯ }.mul { num := 360556, den := 100000, den_pos := ⋯ }) ∧
+              ({ num := 538516, den := 100000, den_pos := ⋯ }.mul { num := 538516, den := 100000, den_pos := ⋯ }).lt
+                  (TwoTreeCoindex.QRat.ofInt 29) ∧
+                (TwoTreeCoindex.QRat.ofInt 29).lt
+                    ({ num := 538517, den := 100000, den_pos := ⋯ }.mul
+                      { num := 538517, den := 100000, den_pos := ⋯ }) ∧
+                  ({ num := 583095, den := 100000, den_pos := ⋯ }.mul { num := 583095, den := 100000, den_pos := ⋯ }).lt
+                      (TwoTreeCoindex.QRat.ofInt 34) ∧
+                    (TwoTreeCoindex.QRat.ofInt 34).lt
+                        ({ num := 583096, den := 100000, den_pos := ⋯ }.mul
+                          { num := 583096, den := 100000, den_pos := ⋯ }) ∧
+                      ({ num := 640312, den := 100000, den_pos := ⋯ }.mul
+                              { num := 640312, den := 100000, den_pos := ⋯ }).lt
+                          (TwoTreeCoindex.QRat.ofInt 41) ∧
+                        (TwoTreeCoindex.QRat.ofInt 41).lt
+                            ({ num := 640313, den := 100000, den_pos := ⋯ }.mul
+                              { num := 640313, den := 100000, den_pos := ⋯ }) ∧
+                          { num := 141421, den := 100000, den_pos := ⋯ }.lt r2 ∧
+                            r2.lt { num := 141422, den := 100000, den_pos := ⋯ } ∧
+                              { num := 223606, den := 100000, den_pos := ⋯ }.lt r5 ∧
+                                r5.lt { num := 223607, den := 100000, den_pos := ⋯ } ∧
+                                  { num := 360555, den := 100000, den_pos := ⋯ }.lt r13 ∧
+                                    r13.lt { num := 360556, den := 100000, den_pos := ⋯ } ∧
+                                      { num := 538516, den := 100000, den_pos := ⋯ }.lt r29 ∧
+                                        r29.lt { num := 538517, den := 100000, den_pos := ⋯ } ∧
+                                          { num := 583095, den := 100000, den_pos := ⋯ }.lt r34 ∧
+                                            r34.lt { num := 583096, den := 100000, den_pos := ⋯ } ∧
+                                              { num := 640312, den := 100000, den_pos := ⋯ }.lt r41 ∧
+                                                r41.lt { num := 640313, den := 100000, den_pos := ⋯ } ∧
+                                                  have alphaQ :=
+                                                    ((r41.add ((TwoTreeCoindex.QRat.ofInt 2).mul r5)).sub
+                                                          ((TwoTreeCoindex.QRat.ofInt 4).mul r2)).sub
+                                                      (TwoTreeCoindex.QRat.ofInt 5);
+                                                  have betaQ :=
+                                                    ((((((TwoTreeCoindex.QRat.ofInt 33).mul r2).add
+                                                                      (TwoTreeCoindex.QRat.ofInt 25)).add
+                                                                  r34).add
+                                                              r29).sub
+                                                          ((TwoTreeCoindex.QRat.ofInt 16).mul r5)).sub
+                                                      ((TwoTreeCoindex.QRat.ofInt 8).mul r41);
+                                                  { num := 5459, den := 25000, den_pos := ⋯ }.lt alphaQ ∧
+                                                    { num := 3229, den := 100000, den_pos := ⋯ }.lt
+                                                        (((TwoTreeCoindex.QRat.ofInt 19).mul alphaQ).add betaQ) ∧
+                                                      (((TwoTreeCoindex.QRat.ofInt 18).mul alphaQ).add betaQ).lt
+                                                        (TwoTreeCoindex.QRat.ofInt 0)
+'TwoTreeCoindex.rational_interval_nonvacuity_witness' depends on axioms: [propext, Quot.sound]
+
+REPLAY_OK

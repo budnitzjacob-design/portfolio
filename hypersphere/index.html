@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>18 hyperspheres in a 4D cube — Jacob Budnitz</title>
-<meta name="description" content="Rotate the optimal packing of 18 equal hyperspheres in a four-dimensional unit cube, inspect all 25 contacts and move through 3D slices.">
+<title>18 hyperspheres in a tesseract — Jacob Budnitz</title>
+<meta name="description" content="Rotate the optimal packing of 18 equal hyperspheres in a unit tesseract, inspect all 25 contacts and move through 3D slices.">
 <link rel="canonical" href="https://jacobbudnitz.com/hypersphere/">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#030406;color:#f5f5f2;font:15px/1.5 system-ui,sans-serif}main{max-width:1680px;margin:auto;padding:0 4vw;display:flex;flex-direction:column;min-height:100svh}header,footer,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:20px 0}header{border-bottom:1px solid #25292f}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}header a:first-child{font:22px Georgia,serif}header a:last-child{font-size:14px;color:#d4d7db}section{display:grid;grid-template-columns:minmax(300px,30%) 1fr;flex:1;align-items:center}article{padding:30px 0;position:relative;z-index:1}h1{font:normal clamp(40px,4.15vw,75px)/1.03 Georgia,serif;letter-spacing:-.04em;margin:0 0 20px}p{color:#b8bfc9;max-width:36ch;margin:0 0 22px}strong{font-weight:500;color:#fff}button{font:inherit;font-size:14px;color:#d4dae3;background:#0b0e13;cursor:pointer;border:1px solid #343943;padding:9px 14px;border-radius:7px}button:hover{border-color:#969fae}button[aria-pressed=true]{background:#e8edf3;color:#070a0f}button:disabled{opacity:.4;cursor:default}button,input{accent-color:#549aff}nav{gap:5px}#inspect{margin-top:24px;border-left:2px solid #3887ff;padding-left:15px;min-height:115px}#inspect p{font-size:14px;margin:5px 0}#inspect b{font-weight:500;color:#eee}#stage{position:relative;height:clamp(480px,72svh,1050px);min-width:0}canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}#tools{position:absolute;right:0;top:18px;display:grid;gap:6px}#tools button{width:42px;height:42px;padding:0;font-size:20px}footer{border-top:1px solid #25292f;padding-bottom:26px}label{display:flex;gap:6px;align-items:center;cursor:pointer;font-size:14px}input[type=checkbox]{height:16px;width:16px}input[type=range]{flex:1;min-width:95px;cursor:pointer;margin:0}#slider{min-width:240px;flex:1;max-width:460px;gap:14px}output{min-width:54px;font-variant-numeric:tabular-nums;color:#ffed25;text-align:right}.legend{display:inline-block;height:9px;width:9px;background:#d5d8dd;border-radius:50%;margin-right:6px}.gold{background:#ffea10}#legend{font-size:13px;color:#ced4dd;gap:15px;margin-top:22px}#mobileHint{display:none}#layers{gap:14px}#detail{font-variant-numeric:tabular-nums}button:focus-visible,canvas:focus-visible,input:focus-visible{outline:2px solid #68a4ff;outline-offset:3px}
@@ -16,8 +16,8 @@
 <header><a href="/">Jacob Budnitz</a><a href="/mathematics/tesseract-18/">Read the proof ↗</a></header>
 <section>
 <article>
-<h1>18 hyperspheres <br>in a 4D cube</h1>
-<p>The largest possible radius is <strong>7/30</strong> of the side length. In the optimal arrangement, <strong>25 pairs</strong> touch.</p>
+<h1>18 hyperspheres <br>in a tesseract</h1>
+<p>A tesseract is a four-dimensional cube. The largest possible radius is <strong>7/30</strong> of the side length. In the optimal arrangement, <strong>25 pairs</strong> touch.</p>
 <nav aria-label="View"><button id="projection" aria-pressed="true">4D projection</button><button id="slice" aria-pressed="false">3D slice</button></nav>
 <div id="legend" class="row"><span><i class="legend"></i>16 outer centers</span><span><i class="legend gold"></i>2 axial centers</span></div>
 <div id="inspect" aria-live="polite"></div>
@@ -30,7 +30,7 @@
 <footer>
 <button id="play">Pause</button>
 <label id="slider"><span id="axis">4D rotation</span><input type="range" id="angle" min="-180" max="180" value="37"><output id="readout" for="angle">37°</output></label>
-<div class="row" id="layers"><label><input type="checkbox" id="cube" checked>Cube</label><label><input type="checkbox" id="links" checked>Contacts</label><label><input type="checkbox" id="loops" checked>Curves</label></div>
+<div class="row" id="layers"><label><input type="checkbox" id="cube" checked>Tesseract</label><label><input type="checkbox" id="links" checked>Contacts</label><label><input type="checkbox" id="loops" checked>Curves</label></div>
 </footer>
 </main>
 <script>
@@ -129,7 +129,7 @@ function info(){
  let description=slicing?'<b>Slice through the fourth dimension</b><p>Move w from 0 to 1. Each sphere grows as the slice approaches its center, then shrinks. The flat image can show overlaps.</p>':'<b>Drag to rotate · Select a center</b><p>Each loop traces a circle on a hypersphere. White dots mark contacts. Projecting the viewing directions makes straight edges curve.</p>';
  if(selected>=0){
   const n=pairs.filter(p=>p.includes(selected)).length;
-  description='<b>Center '+(selected+1)+' of 18 · '+n+' touching neighbors</b><p>Coordinates (x, y, z, w) in the unit cube</p><p id="detail">('+raw[selected].join(', ')+') / 30</p>';
+  description='<b>Center '+(selected+1)+' of 18 · '+n+' touching neighbors</b><p>Coordinates (x, y, z, w) in the unit tesseract</p><p id="detail">('+raw[selected].join(', ')+') / 30</p>';
  }
  box.innerHTML=description+'<div class="row"><button id="next">'+(selected<0?'Inspect centers':'Next center')+'</button>'+(selected>=0?'<button id="clear">Clear</button>':'')+'</div>';
  $('next').onclick=()=>pick((selected+1)%18,true);

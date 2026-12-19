@@ -1,7 +1,7 @@
 {
   "entry": {
     "id": "tesseract-18",
-    "title": "Optimal Packing of Eighteen Equal Hyperspheres in a Four-Dimensional Cube",
+    "title": "Optimal Packing of Eighteen Equal Hyperspheres in a Tesseract",
     "scope": "Lean checks the integer construction, local rigidity inequalities and interval lemmas. Python enumerates cases and checks coverage. C++ verifies the global search including equality.",
     "status": "Partial Lean proof",
     "artifacts": [

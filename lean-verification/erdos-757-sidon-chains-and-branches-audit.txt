@@ -1,0 +1,23 @@
+Sidon Subsets in Chains and Branches
+December 19, 2026
+
+Computer-assisted restricted results on Erdős #757. The chain needs all
+progressions inside blocks and the specified pair boundaries. The overlap
+and branch theorems have their own hypotheses. The unrestricted 5/9 lower
+bound does not follow.
+
+Extract the complete ZIP. Use Python 3.12 or later with assertions enabled.
+Install nauty with genbg on PATH. From the extracted directory run
+    python3 verify.py
+
+The driver runs the incidence checks, orientation elimination, pair search,
+boundary penalty tests, public object comparisons and attachment checks.
+Run python3 packing.py separately for the two finite cycle tests and compare
+with packing.txt. No general reduction is claimed.
+Compare driver totals with replay.txt. Map key ordering may differ. The proof
+relies on the completeness of nauty genbg. This is not a Lean verification.
+The eleven-point example and Ma and Tang's fourteen-point example are
+prior work. See references.json. The attachment comes from ext12_all_rows
+and the deletion example uses row 122 of census_n14_m12_classes, counting
+from one, in Turcotte's data at revision 19e4584. The bounds themselves
+do not require those datasets. No precedence claim for finite witnesses.

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18 hyperspheres in a 4D cube — Jacob Budnitz</title>
+<meta name="description" content="Rotate the optimal packing of 18 equal hyperspheres in a four-dimensional unit cube, inspect all 25 contacts and move through 3D slices.">
+<link rel="canonical" href="https://jacobbudnitz.com/hypersphere/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#030406;color:#f5f5f2;font:15px/1.5 system-ui,sans-serif}main{max-width:1680px;margin:auto;padding:0 4vw;display:flex;flex-direction:column;min-height:100svh}header,footer,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:20px 0}header{border-bottom:1px solid #25292f}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}header a:first-child{font:22px Georgia,serif}header a:last-child{font-size:14px;color:#d4d7db}section{display:grid;grid-template-columns:minmax(300px,30%) 1fr;flex:1;align-items:center}article{padding:30px 0;position:relative;z-index:1}h1{font:normal clamp(40px,4.15vw,75px)/1.03 Georgia,serif;letter-spacing:-.04em;margin:0 0 20px}p{color:#b8bfc9;max-width:36ch;margin:0 0 22px}strong{font-weight:500;color:#fff}button{font:inherit;font-size:14px;color:#d4dae3;background:#0b0e13;cursor:pointer;border:1px solid #343943;padding:9px 14px;border-radius:7px}button:hover{border-color:#969fae}button[aria-pressed=true]{background:#e8edf3;color:#070a0f}button:disabled{opacity:.4;cursor:default}button,input{accent-color:#549aff}nav{gap:5px}#inspect{margin-top:24px;border-left:2px solid #3887ff;padding-left:15px;min-height:115px}#inspect p{font-size:14px;margin:5px 0}#inspect b{font-weight:500;color:#eee}#stage{position:relative;height:clamp(480px,72svh,1050px);min-width:0}canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}#tools{position:absolute;right:0;top:18px;display:grid;gap:6px}#tools button{width:42px;height:42px;padding:0;font-size:20px}footer{border-top:1px solid #25292f;padding-bottom:26px}label{display:flex;gap:6px;align-items:center;cursor:pointer;font-size:14px}input[type=checkbox]{height:16px;width:16px}input[type=range]{flex:1;min-width:95px;cursor:pointer;margin:0}#slider{min-width:240px;flex:1;max-width:460px;gap:14px}output{min-width:54px;font-variant-numeric:tabular-nums;color:#ffed25;text-align:right}.legend{display:inline-block;height:9px;width:9px;background:#d5d8dd;border-radius:50%;margin-right:6px}.gold{background:#ffea10}#legend{font-size:13px;color:#ced4dd;gap:15px;margin-top:22px}#mobileHint{display:none}#layers{gap:14px}#detail{font-variant-numeric:tabular-nums}button:focus-visible,canvas:focus-visible,input:focus-visible{outline:2px solid #68a4ff;outline-offset:3px}
+@media(max-width:840px){main{padding:0 5vw}header{padding:13px 0}header a:first-child{font-size:19px}section{display:contents}article{display:contents}h1{font-size:clamp(30px,7.3vw,42px);margin:20px 0 8px}h1 br{display:none}p{max-width:none;font-size:14px;margin-bottom:12px}#stage{height:clamp(300px,45svh,560px);order:2}#tools{top:4px}#tools button{width:34px;height:36px}#inspect{order:5;margin:5px 0 20px;min-height:75px}#legend{order:3;margin:0 0 10px}footer{order:4;padding:14px 0;gap:14px}#slider{max-width:none;flex-basis:100%}button{padding:8px 12px}#layers{gap:9px}#mobileHint{display:inline}#deskHint{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/">Jacob Budnitz</a><a href="/mathematics/tesseract-18/">Read the proof ↗</a></header>
+<section>
+<article>
+<h1>18 hyperspheres <br>in a 4D cube</h1>
+<p>The largest possible radius is <strong>7/30</strong> of the side length. In the optimal arrangement, <strong>25 pairs</strong> touch.</p>
+<nav aria-label="View"><button id="projection" aria-pressed="true">4D projection</button><button id="slice" aria-pressed="false">3D slice</button></nav>
+<div id="legend" class="row"><span><i class="legend"></i>16 outer centers</span><span><i class="legend gold"></i>2 axial centers</span></div>
+<div id="inspect" aria-live="polite"></div>
+</article>
+<div id="stage">
+<canvas tabindex="0" aria-label="Interactive packing. Drag or use arrow keys to rotate. Select a center by tapping it or using the next center button."></canvas>
+<div id="tools"><button id="plus" aria-label="Zoom in" title="Zoom in">+</button><button id="minus" aria-label="Zoom out" title="Zoom out">−</button><button id="reset" aria-label="Reset view" title="Reset view">↺</button></div>
+</div>
+</section>
+<footer>
+<button id="play">Pause</button>
+<label id="slider"><span id="axis">4D rotation</span><input type="range" id="angle" min="-180" max="180" value="37"><output id="readout" for="angle">37°</output></label>
+<div class="row" id="layers"><label><input type="checkbox" id="cube" checked>Cube</label><label><input type="checkbox" id="links" checked>Contacts</label><label><input type="checkbox" id="loops" checked>Curves</label></div>
+</footer>
+</main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s), canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
+const {PI,sin,cos,hypot,sqrt}=Math, tau=2*PI;
+const add=(p,q,s=1)=>p.map((a,i)=>a+s*q[i]), mul=(p,s)=>p.map(a=>a*s), dot=(p,q)=>p.reduce((t,a,i)=>t+a*q[i],0);
+const bits=(n,r)=>Array.from({length:2**n},(_,i)=>Array.from({length:n},(_,k)=>i>>k&1?r:-r));
+const corners=bits(4,.5), xyz=bits(3,.5);
+// Integer coordinates in thirtieths of the physical unit cube.
+const raw=[9,23].flatMap(w=>xyz.map(p=>[...p.map(x=>15+16*x),w])).concat([[15,15,15,7],[15,15,15,21]]);
+const centers=raw.map(p=>p.map(x=>x/30-.5)),pairs=[],circles=[],edges=[];
+const blue='#187cff',green='#00e478',yellow='#ffeb13',silver='#d8dce4';
+for(let i=0;i<18;i++)for(let j=i+1;j<18;j++){
+ const v=add(raw[j],raw[i],-1),d=dot(v,v);
+ if(d<196)throw Error('Invalid spacing');
+ if(d!==196)continue;
+ pairs.push([i,j]);
+ for(const [a,b] of [[i,j],[j,i]]){
+  const u=mul(add(raw[b],raw[a],-1),1/14),k=(a+b)%3;
+  let f=add([0,1,2,3].map(x=>+(x===k)),u,-u[k]);f=mul(f,1/hypot(...f));
+  const path=Array.from({length:97},(_,t)=>add(add(centers[a],u,7/30*cos(t*tau/96)),f,7/30*sin(t*tau/96)));
+  circles.push({a,b,path});
+ }
+}
+if(pairs.length!==25)throw Error('Invalid contacts');
+function segment(a,b){return Array.from({length:25},(_,i)=>add(a,add(b,a,-1),i/24))}
+for(let i=0;i<16;i++)for(let b=1;b<16;b*=2)if(!(i&b))edges.push(segment(corners[i],corners[i|b]));
+const chords=pairs.map(([i,j])=>segment(centers[i],centers[j]));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let az=.64,el=.39,theta=37,w=9/30,zoom=1,playing=!reduced,slicing=false,selected=-1,targets=[],width,height,dirty=true;
+function resize(){
+ const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2.5);
+ width=r.width;height=r.height;canvas.width=Math.round(width*d);canvas.height=Math.round(height*d);
+ ctx.setTransform(d,0,0,d,0,0);dirty=true;
+}
+new ResizeObserver(resize).observe(canvas);resize();
+function stroke(points,c,weight,opacity){
+ ctx.globalAlpha=opacity;ctx.strokeStyle=c;ctx.lineWidth=weight;ctx.beginPath();
+ for(const p of points)ctx.lineTo(p[0],p[1]);
+ ctx.stroke();ctx.globalAlpha=1;
+}
+function ball(p,r,c,volume=false){
+ const [x,y]=p;if(r<=0)return;
+ let paint=c;
+ if(volume){
+  const g=ctx.createRadialGradient(x-.31*r,y-.37*r,.04*r,x,y,r);
+  g.addColorStop(0,'#fafcff');g.addColorStop(.27,c);g.addColorStop(1,'#101620');paint=g;
+ }
+ ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fillStyle=paint;ctx.fill();
+}
+function draw(){
+ dirty=false;ctx.clearRect(0,0,width,height);ctx.lineJoin='round';ctx.lineCap='round';
+ const ca=cos(az),sa=sin(az),ce=cos(el),se=sin(el),b=theta*PI/180,cb=cos(b),sb=sin(b);
+ const m=Math.min(width,height),unit=m*zoom*(slicing?.55:1.47);
+ function project([x,y,z,h]){
+  if(!slicing){
+   const a=cb*x+sb*h,v=-sb*x+cb*h-1.68;
+   const den=hypot(a,y,z,v)-v;
+   x=a/den;y/=den;z/=den;
+  }
+  const l=-sa*x+ca*z;
+  return [width/2+unit*(ca*x+sa*z),height/2-unit*(ce*y+se*l),ce*l-se*y];
+ }
+ const size=Math.max(.74,Math.min(1.25,m/600));
+ if($('cube').checked){
+  if(slicing){for(let i=0;i<8;i++)for(let k=1;k<=4;k*=2)if(!(i&k))stroke([project(xyz[i]),project(xyz[i|k])],'#7e92a8',1.35*size,.85)}
+  else for(const path of edges)stroke(path.map(project),'#7088a2',1.14*size,.66);
+ }
+ targets=[];
+ if(slicing){
+  centers.forEach((p,i)=>{
+   const r2=(7/30)**2-(w-.5-p[3])**2;
+   if(r2>1e-12)targets.push({i,p:project(p),r:unit*sqrt(r2)});
+  });
+ }else{
+  if($('loops').checked)for(const {a,b,path} of circles){
+   const focus=selected<0||a===selected||b===selected;
+   stroke(path.map(project),a>=16?yellow:a>=8?green:blue,1.65*size,focus?.83:.09);
+  }
+  if($('links').checked)pairs.forEach(([i,j],k)=>{
+   const focus=selected<0||selected===i||selected===j;
+   stroke(chords[k].map(project),j>=16?yellow:blue,2*size,focus?.98:.1);
+   if(focus)ball(project(chords[k][12]),2.35*size,'#fff');
+  });
+  centers.forEach((p,i)=>targets.push({i,p:project(p),r:(i>=16?8:6)*size}));
+ }
+ targets.sort((a,b)=>a.p[2]-b.p[2]);
+ for(const {i,p,r} of targets){
+  if(selected===i){ctx.strokeStyle='#fff';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(p[0],p[1],r+5,0,tau);ctx.stroke()}
+  ball(p,r,i>=16?yellow:slicing?(i>=8?green:blue):silver,slicing);
+ }
+}
+function info(){
+ const box=$('inspect');
+ let description=slicing?'<b>Slice through the fourth dimension</b><p>Move w from 0 to 1. Each sphere grows as the slice approaches its center, then shrinks. The flat image can show overlaps.</p>':'<b>Drag to rotate · Select a center</b><p>Each loop traces a circle on a hypersphere. White dots mark contacts. Projecting the viewing directions makes straight edges curve.</p>';
+ if(selected>=0){
+  const n=pairs.filter(p=>p.includes(selected)).length;
+  description='<b>Center '+(selected+1)+' of 18 · '+n+' touching neighbors</b><p>Coordinates (x, y, z, w) in the unit cube</p><p id="detail">('+raw[selected].join(', ')+') / 30</p>';
+ }
+ box.innerHTML=description+'<div class="row"><button id="next">'+(selected<0?'Inspect centers':'Next center')+'</button>'+(selected>=0?'<button id="clear">Clear</button>':'')+'</div>';
+ $('next').onclick=()=>pick((selected+1)%18,true);
+ if($('clear'))$('clear').onclick=()=>pick(-1);
+}
+function pick(i,align=false){selected=i;if(i>=0){playing=false;if(slicing&&align)w=raw[i][3]/30}info();update()}
+function update(){
+ $('play').textContent=playing?'Pause':'Play';
+ $('axis').textContent=slicing?'Slice w':'4D rotation';
+ $('angle').value=slicing?Math.round(w*300):theta;
+ $('readout').textContent=slicing?w.toFixed(3):theta+'°';dirty=true;
+}
+function mode(value){
+ slicing=value;selected=-1;playing=false;
+ $('slice').setAttribute('aria-pressed',String(value));$('projection').setAttribute('aria-pressed',String(!value));
+ $('angle').min=value?0:-180;$('angle').max=value?300:180;
+ $('links').disabled=$('loops').disabled=value;
+ zoom=1;info();update();
+}
+$('projection').onclick=()=>mode(false);$('slice').onclick=()=>mode(true);
+$('angle').oninput=e=>{if(slicing){w=+e.target.value/300;selected=-1;info();playing=false}else theta=+e.target.value;update()};
+$('play').onclick=()=>{playing=!playing;if(slicing)selected=-1;info();update()};
+for(const id of ['cube','links','loops'])$(id).onchange=()=>dirty=true;
+function scale(f){zoom=Math.min(3,Math.max(.48,zoom*f));dirty=true}
+$('plus').onclick=()=>scale(1.15);$('minus').onclick=()=>scale(1/1.15);
+$('reset').onclick=()=>{az=.64;el=.39;theta=37;w=.3;zoom=1;selected=-1;playing=false;for(const id of ['cube','links','loops'])$(id).checked=true;info();update()};
+let drag=null;
+canvas.onpointerdown=e=>{if(drag)return;canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,a:az,b:el,moved:false}};
+canvas.onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(hypot(dx,dy)>4)drag.moved=true;
+ if(drag.moved){playing=false;az=drag.a+dx*.008;el=drag.b-dy*.008;update()}
+};
+canvas.onpointercancel=()=>drag=null;
+canvas.onpointerup=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ if(!drag.moved){
+  const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  const hits=targets.slice().reverse().filter(t=>hypot(t.p[0]-x,t.p[1]-y)<=Math.max(15,t.r));
+  if(!slicing)hits.sort((a,b)=>hypot(a.p[0]-x,a.p[1]-y)-hypot(b.p[0]-x,b.p[1]-y));
+  pick(hits.length?hits[0].i:-1);
+ }drag=null;
+};
+canvas.onwheel=e=>{if(e.ctrlKey)return;e.preventDefault();scale(Math.exp(-e.deltaY*.001))};
+canvas.onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))return;
+ e.preventDefault();if(e.key===' '){$('play').click();return}
+ playing=false;az+=.1*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));el+=.1*((e.key==='ArrowUp')-(e.key==='ArrowDown'));update();
+};
+let last=0;
+function tick(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(playing){if(slicing){w=(w+dt/16)%1;update()}else{az+=.15*dt;dirty=true}}
+ if(dirty)draw();requestAnimationFrame(tick);
+}
+info();update();requestAnimationFrame(tick);
+</script>
+</body></html>

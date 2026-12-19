@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "tesseract-18",
+    "title": "Eighteen Equal Balls in a Four-Dimensional Cube",
+    "scope": "Lean checks the integer construction, local rigidity inequalities and interval lemmas. Python enumerates cases and checks coverage. C++ verifies the global search including equality.",
+    "status": "Partial Lean proof",
+    "artifacts": [
+      "manuscripts/tesseract-18.pdf",
+      "manuscripts/sources/tesseract-18.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/tesseract-18.pdf": "c292c7e7dd6269ab40dd51645fd2b42d77129880430b284dfa5e90b50635faff",
+    "manuscripts/sources/tesseract-18.zip": "11c148ce84efee832903e8a6072d868a6c13d72a7b080f316e81ca9d5461567f"
+  }
+}

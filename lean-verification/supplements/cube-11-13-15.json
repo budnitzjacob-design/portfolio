@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "cube-11-13-15",
+    "title": "Optimal Packings of 11, 13 and 15 Equal Spheres in a Cube",
+    "scope": "Lean checks local contact inequalities, polynomial endpoint signs, rational packings and box lemmas. Separate C++ searches cover all configurations.",
+    "status": "Partial Lean proof",
+    "artifacts": [
+      "manuscripts/cube-11-13-15.pdf",
+      "manuscripts/sources/cube-11-13-15.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/cube-11-13-15.pdf": "d03a5a4b017204c4681413d9a7c8de8ec1e21ed92d8f140fefa06433d8b1ab41",
+    "manuscripts/sources/cube-11-13-15.zip": "420cd9d487b9f4c94e6c728107073a3b9eba3e18ed6bff9299e20cbf3b5ee778"
+  }
+}

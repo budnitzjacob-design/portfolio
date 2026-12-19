@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "ulam-words",
+    "title": "Uniform Exponential Growth of Ulam Words",
+    "scope": "Lean proves uniform exponential growth using six states. Two separate integer computations verify the stronger base 1.3005. The prescribed letter counts use additional finite checks.",
+    "status": "Partial Lean proof",
+    "artifacts": [
+      "manuscripts/ulam-words.pdf",
+      "manuscripts/sources/ulam-words.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/ulam-words.pdf": "2671115cb8d9ff2acc95eecd4b5722647973e0699ed3a96182f0f118a6e515f3",
+    "manuscripts/sources/ulam-words.zip": "193e1da1b7107b7c0f031cb631f0975d5e7cd39042b80daf12b32630fd1318ed"
+  }
+}

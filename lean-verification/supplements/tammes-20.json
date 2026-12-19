@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "tammes-20",
+    "title": "The Tammes Problem for Twenty Points",
+    "status": "Partial Lean proof",
+    "scope": "Lean checks the cubic endpoint signs, degree and saturation deductions, and interval elimination rule. C++ and Python check the enumeration, continuous inequalities and rigidity bounds. The geometric reductions are written proofs.",
+    "artifacts": [
+      "manuscripts/tammes-20.pdf",
+      "manuscripts/sources/tammes-20.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/tammes-20.pdf": "1551173382eeda22ca5784ed9766ebc3ac0e937a156027778d6b1a75179359e5",
+    "manuscripts/sources/tammes-20.zip": "d087afd7d078785a2e37cce72d652530816a261cb9197aa3b09f84b3f9811480"
+  }
+}

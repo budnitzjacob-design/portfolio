@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "five-letter-erase-game",
+    "title": "Five Letters Suffice for the Erase-Repetition Game",
+    "status": "Partial Lean proof",
+    "scope": "Lean checks the forced window, penalty reserve and positive-child arithmetic for the 7/4 certificate. Two state constructions check the finite inequalities outside Lean. The strategy and counting argument are written proofs.",
+    "artifacts": [
+      "manuscripts/five-letter-erase-game.pdf",
+      "manuscripts/sources/five-letter-erase-game.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/five-letter-erase-game.pdf": "5da7c772d1e6b7b6f865f8b83ac91ed0ee70ce2924d77b736d2c4b4e3fc96d63",
+    "manuscripts/sources/five-letter-erase-game.zip": "1c849657f63f4bf23785ec6a3e01915481fcdbd90f7da6d6b6fd3fc7cab9adc5"
+  }
+}

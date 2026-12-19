@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "anagram-free-cycles",
+    "title": "Every Cycle Has an Anagram-Free Four-Colouring",
+    "status": "Partial Lean proof",
+    "scope": "Lean checks the arithmetic reduction and induction given the seed and lifting hypotheses. Independent programs verify the mixed substitution and all 6,272 seed words. The manuscript proves the lifting argument.",
+    "artifacts": [
+      "manuscripts/anagram-free-cycles.pdf",
+      "manuscripts/sources/anagram-free-cycles.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/anagram-free-cycles.pdf": "fc8caf496a55f44ce668cdedc28c15d0aafec61b0bc677aba143c7f0493dafd3",
+    "manuscripts/sources/anagram-free-cycles.zip": "acef48bccf4cce0e68b75a18c27582dc023f359689ce056a8f26f6bc92af2f91"
+  }
+}

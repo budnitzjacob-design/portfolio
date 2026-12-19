@@ -1,0 +1,24 @@
+A Lower Bound for Monochromatic Sublattices
+
+Computer-assisted bound f(n) >= (9/14)n - O(1) for Erdős #1183(i).
+The growth question remains open.
+
+Replay with the standard library in Python 3.11 or later and assertions enabled:
+    python3 verify.py
+
+The script recomputes the rank recursion and checks conditional coverage
+by terminating words in each of 128 initial partitions. It also verifies
+the eight-set families used as the two extra bases. A separate C++
+search and the canonical Python search agreed on the leaf count and the
+maximum depth in every partition. The computations share the same
+mathematical assumptions. There is no Lean certificate for this bound.
+
+Revision of December 19, 2026. The original numerical bound and prefix
+search are unchanged from December 18. Run python3 runs.py to enumerate
+all families on zero through four coordinates and test both progression
+inequalities against actual optima for every rank colouring. The output is
+in runs.txt. Run python3 path_check.py and python3 spaced_path.py for
+the closure checks through eight ranks and packing inequalities at length
+13. The last column in paths.txt reports rounded ratios for information.
+The assertions use exact comparisons. The proof for arbitrary words and the limiting argument are
+given in the manuscript. These necessary conditions carry no priority claim.

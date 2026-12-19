@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "ternary-minimum-frequency",
+    "title": "Ternary Square-Free Words at Minimum Letter Frequency",
+    "status": "Partial Lean proof",
+    "scope": "Lean checks the arithmetic deduction from the bounds on individual pieces. Two programs independently generate the finite graph. The potential inequalities and four-block coverage are checked outside Lean.",
+    "artifacts": [
+      "manuscripts/ternary-minimum-frequency.pdf",
+      "manuscripts/sources/ternary-minimum-frequency.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/ternary-minimum-frequency.pdf": "a0fd8a13540069030bd8b2a316b2ed7ec97d9df18fed443a910189ac7addcbc7",
+    "manuscripts/sources/ternary-minimum-frequency.zip": "6753b458d9c8f287943fa4a4899f577f70eb479e08f1893e60368d1969ad1250"
+  }
+}

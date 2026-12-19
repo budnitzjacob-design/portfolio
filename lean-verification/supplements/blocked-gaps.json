@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "blocked-gaps",
+    "title": "Blocked Insertion Positions at Both Ends of Square-Free Words",
+    "status": "Written proof",
+    "scope": "The marker construction and the joining argument are proved in the manuscript. Python checks finite examples over four to six letters. No Lean proof is claimed.",
+    "artifacts": [
+      "manuscripts/blocked-gaps.pdf",
+      "manuscripts/sources/blocked-gaps.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/blocked-gaps.pdf": "23363f58fe31bb67a0fd09e2e44415c9570fd2698edefc0cd00ae627e7c08ae4",
+    "manuscripts/sources/blocked-gaps.zip": "1ec119cf51c6afdf47f00d2ec4ae771c6f18795268ded4b877b2c43868b9997e"
+  }
+}

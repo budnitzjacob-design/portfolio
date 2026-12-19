@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "seven-spheres",
+    "title": "The Unique Optimal Packing of Seven Equal Spheres in a Cube",
+    "scope": "Lean verifies attainment, optimality and uniqueness over an ordered field with the specified parameters. The paper constructs the real parameters and converts separation to sphere radius.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/seven-spheres.pdf",
+      "manuscripts/sources/seven-spheres.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/seven-spheres.pdf": "fed8eabf92340ae7d4a888892d922de0fc56c29d36b82cbbe5ce468b5c2e69d9",
+    "manuscripts/sources/seven-spheres.zip": "030ff3b7c725d614268fe112bc9187010c29689a1d68315baaf33b5f1209ad83"
+  }
+}

@@ -73,6 +73,17 @@ def main(root):
     index.feed((root / 'math-proof.html').read_text())
     with ZipFile(root / 'lean-verification/replay-record.zip') as archive:
         evidence = json.loads(archive.read('inventory.json'))
+    # Single-paper supplements keep earlier replay archives unchanged.
+    for path in sorted((root / "lean-verification/supplements").glob("*.json")):
+        supplement = json.loads(path.read_text(encoding="utf-8"))
+        entry = supplement["entry"]
+        hashes = supplement["file_sha256"]
+        if entry["id"] != path.stem or set(hashes) != set(entry["artifacts"]):
+            raise ValueError(f"Invalid supplement: {path}")
+        if hashes.keys() & evidence["file_sha256"].keys():
+            raise ValueError(f"Duplicate reviewed artifact in {path}")
+        evidence["entries"].append(entry)
+        evidence["file_sha256"].update(hashes)
     rows = {row['id']: row for row in evidence['entries']}
     if rows.keys() != index.entries.keys() or len(rows) != len(evidence['entries']):
         raise ValueError(f'Review new, removed or duplicate entries: {rows.keys() ^ index.entries.keys()}')

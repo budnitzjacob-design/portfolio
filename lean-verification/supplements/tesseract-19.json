@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "tesseract-19",
+    "title": "Optimal Packing of Nineteen Equal Hyperspheres in a Tesseract",
+    "scope": "Lean checks the 19-point coordinate table, algebraic identities, occupancy, and local and interval lemmas. Python and C++ check the exhaustive global exclusion outside Lean.",
+    "status": "Partial Lean proof",
+    "artifacts": [
+      "manuscripts/tesseract-19.pdf",
+      "manuscripts/sources/tesseract-19.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/tesseract-19.pdf": "7adf847ab35b3977efcba215afc8ad96c5c5467955f34d3eacf149e3ad7831bd",
+    "manuscripts/sources/tesseract-19.zip": "7f51a0a3f6dcefdaf162d1d57db6c5c8e8f7a4ed9e6a824aee9df4cbbac26897"
+  }
+}

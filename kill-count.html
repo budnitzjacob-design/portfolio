@@ -408,7 +408,7 @@
 
   <div class="title">
     <!-- The archive builder synchronizes the displayed totals with the ranked rows below. -->
-    <h1 id="kill-title" aria-label="Kill count: 34">KILL COUNT: <span class="num" id="count" aria-hidden="true">34</span></h1>
+    <h1 id="kill-title" aria-label="Kill count: 35">KILL COUNT: <span class="num" id="count" aria-hidden="true">35</span></h1>
     <p class="tagline">
       <svg class="sprite" viewBox="0 0 11 8" aria-hidden="true"></svg>
       <span>CONJECTURES, THEOREMS AND OPEN QUESTIONS SHOT DOWN</span>
@@ -427,7 +427,7 @@
     </div>
     <ol class="list" id="list" tabindex="0" aria-label="Disproved claims. Scrollable list."></ol>
     <div class="board-foot">
-      <span id="tally" aria-live="polite">34 LIKELY PRIORITY</span>
+      <span id="tally" aria-live="polite">35 LIKELY PRIORITY</span>
       <span class="hint" id="hint">SCROLL FOR MORE</span>
     </div>
     <noscript><p>This list needs JavaScript. Public proofs are linked from the <a href="/mathematics" style="color:#35e6ff">proof archive</a>.</p></noscript>
@@ -466,6 +466,9 @@ const SECTIONS = [
 ];
 
 const KILLS = [
+  { group: "priority", who: "Grytczuk–Kordulewski–Pawlik", claim: "Question 7 on the rightmost square-free extensions",
+    kill: "For every t, a four-letter square-free word blocks all insertions in its final t gaps, including append. The same obstruction can hold at both ends at once.",
+    links: [{ slug: "blocked-gaps" }] },
   { group: "priority", who: "Grytczuk-Kordulewski-Pawlik", claim: "Conjecture 11 - squarefree greedy insertion",
     kill: "A 43-letter ternary seed has three legal internal insertions and gets stuck at length 48 after five prescribed moves. The single-letter case remains open.",
     links: [{ slug: "nonchalant" }], lean: true, top: true },

@@ -198,7 +198,8 @@ def entry_html(entry, *, last):
     if last:
         flags += ' data-last'
     tooltip = f' title="{html.escape(entry["note"])}"' if entry['note'] else ''
-    icon = 'work-icon' if entry['status'] else 'paper-icon'
+    title = entry["title"].removesuffix(" — Work in progress")
+    icon = 'work-icon' if entry['status'] or title != entry['title'] else 'paper-icon'
     marks = ''
     if entry['status']:
         marks += f'<small class="entry-status">{html.escape(entry["status"])}</small>'
@@ -210,7 +211,7 @@ def entry_html(entry, *, last):
         marks = f'<span class="entry-marks">{marks}</span>'
     return (f'<li{flags}><a href="/mathematics/{entry["id"]}"{tooltip}>'
             f'<span aria-hidden="true" class="pixel {icon}"></span>'
-            f'<span class="entry-title">{html.escape(entry["title"])}</span>{marks}</a></li>')
+            f'<span class="entry-title">{html.escape(title)}</span>{marks}</a></li>')
 
 
 def topic_note(note):

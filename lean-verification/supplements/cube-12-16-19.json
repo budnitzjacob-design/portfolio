@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "cube-12-16-19",
+    "title": "Optimal Packings of 12, 16, 17, 18 and 19 Equal Spheres in a Cube",
+    "status": "Partial Lean proof",
+    "scope": "Lean checks finite local inequalities, rational packings and auxiliary lemmas. C++ exhausts the global cases. Python checks algebraic root enclosures and contact data. The geometric arguments are written proofs.",
+    "artifacts": [
+      "manuscripts/cube-12-16-19.pdf",
+      "manuscripts/sources/cube-12-16-19.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/cube-12-16-19.pdf": "69c2fdff9b969e10d07377701d037921d70f3ad65e95e33c7c99d9dcd424bbe1",
+    "manuscripts/sources/cube-12-16-19.zip": "f7ba865d976c17fb5e004ff246ee2ceb00f1aa2724644bda396f96565a4743c5"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "entry": {
     "id": "ball-packings",
-    "title": "Packing Equal Balls in Dimensions Four and Five",
+    "title": "Packing Equal Hyperspheres in Dimensions Four and Five",
     "status": "Main theorem checked",
     "scope": "Lean 4.36.0 checks the cardinality, containment, separation and strict comparison against explicit rational inputs for all 22 packings. The unit-ball boundary and all pair distances are checked. The classical supplement uses a kissing-number hypothesis. The manuscript invokes Musin and gives the simplex realization and real scaling. External tables are compared separately.",
     "artifacts": [
@@ -10,7 +10,7 @@
     ]
   },
   "file_sha256": {
-    "manuscripts/ball-packings.pdf": "8b78ec49447a0afb08305fc5458acb38ac1f7605875a1d0d278748dc5884b0d9",
-    "manuscripts/sources/ball-packings.zip": "fcab4ddbcab7902f670ffb02486a7cdd279488756b3ba86fdb47064d200ea640"
+    "manuscripts/ball-packings.pdf": "a7b9581da35c37e4e1464c776dc7645b1969160306bae9b60a003c56ea4cfe36",
+    "manuscripts/sources/ball-packings.zip": "4153996dd719dbd0c8b2761b323f01482987372b49ef2adf4753ff8edb2aed7d"
   }
 }

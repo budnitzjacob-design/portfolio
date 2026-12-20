@@ -1,0 +1,33 @@
+{
+  "entry": {
+    "id": "tammes-18",
+    "title": "The Tammes Problem for Eighteen Points",
+    "status": "Partial Lean proof",
+    "scope": "Lean checks the exact inverse Jacobian and local constants, the discrete map and sector coverage, the flip test, and all 119 endpoint calculations. The geometry, enumeration, continuous face bounds, contraction and reconstruction rely on written arguments and C++ and Python checks.",
+    "artifacts": [
+      "manuscripts/tammes-18.pdf",
+      "manuscripts/sources/tammes-18.zip"
+    ],
+    "formal_files": [
+      "Tammes18.lean",
+      "Reference18.lean"
+    ],
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "axiom_report": [
+      "'Tammes18.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Tammes18.degree_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Tammes18.shared_edge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Tammes18.projection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Tammes18.dot_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Tammes18.dual_trim' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Tammes18.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Tammes18.no_flip' depends on axioms: [propext, Classical.choice]",
+      "'Tammes18.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Reference18.checked' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/tammes-18.pdf": "a9e09cc1f82d89c311ca629b12d6039aa7e123e6bddea177f7e120804e5b1f9f",
+    "manuscripts/sources/tammes-18.zip": "0b020a52b6f8049b2edc97ae79d6dfbe2384b2b302dac33b16f9a970041b0030"
+  }
+}

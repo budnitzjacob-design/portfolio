@@ -2,15 +2,15 @@
   "entry": {
     "id": "legal-extension-games",
     "title": "Growth Bounds for Repetition Games with Legal Extensions",
-    "status": "Partial Lean proof",
-    "scope": "Lean verifies both Ben wins, eleven tail budgets, unique parsing for a fixed Ben rule, and conditional score, strategy and growth results. The finite weights use C++. Applying the score bounds to actual histories remains a written proof.",
+    "status": "All stated results checked",
+    "scope": "Lean verifies P04–P16, including growth in distinct winning words against every legal deterministic Ben strategy, both finite Ben wins and the binary threshold. Eleven finite table checks use native_decide and trust the Lean compiler and evaluator.",
     "artifacts": [
       "manuscripts/legal-extension-games.pdf",
       "manuscripts/sources/legal-extension-games.zip"
     ]
   },
   "file_sha256": {
-    "manuscripts/legal-extension-games.pdf": "a254ac1931b932e30a4ebde50185b6ee08614578abd43aced587f35ee3b7bb4d",
-    "manuscripts/sources/legal-extension-games.zip": "76237be8b2bcac0bfa7ab12326641f4cff923486c13af6e0040165d4ec46d6d0"
+    "manuscripts/legal-extension-games.pdf": "e5abfaa821418cac0d98e3c6404e7516383d776e66ec5b0412f211f3c66a5b38",
+    "manuscripts/sources/legal-extension-games.zip": "904ff1deefff41ddc7720cbc68531436058663b5c8bebb4237021a833248024a"
   }
 }

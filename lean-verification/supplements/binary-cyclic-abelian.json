@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "binary-cyclic-abelian",
+    "title": "The Binary Threshold for Cyclic Abelian Avoidance",
+    "status": "Partial Lean proof",
+    "scope": "Lean checks half-period parity, complement and discrepancy inequalities, and the central-context arithmetic. Native programs independently check local, bridge and scale certificates. The manuscript supplies the written proof.",
+    "artifacts": [
+      "manuscripts/binary-cyclic-abelian.pdf",
+      "manuscripts/sources/binary-cyclic-abelian.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/binary-cyclic-abelian.pdf": "2a9dfbb778f6af59e77447fe72da13cd58e64374e64b52d5db18f626e30f8fa8",
+    "manuscripts/sources/binary-cyclic-abelian.zip": "1a962856f5fdd1ad6cdba68d28263e91a4a495084e18c98399a7e4f2afd160ed"
+  }
+}

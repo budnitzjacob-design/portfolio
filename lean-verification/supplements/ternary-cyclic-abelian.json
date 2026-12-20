@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "ternary-cyclic-abelian",
+    "title": "Cyclic Avoidance of Abelian Cubes on Three Letters",
+    "status": "Partial Lean proof",
+    "scope": "Lean checks the rounding bounds, length reduction and strong induction given the lifting hypothesis. Independent programs check 600 cyclic seeds and finite rounding certificates. The manuscript supplies the written lifting proof.",
+    "artifacts": [
+      "manuscripts/ternary-cyclic-abelian.pdf",
+      "manuscripts/sources/ternary-cyclic-abelian.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/ternary-cyclic-abelian.pdf": "c43d0ab2b819b5529ba77ffcd82299e0b8cee1eb29b9f2b8d40f1391b294f601",
+    "manuscripts/sources/ternary-cyclic-abelian.zip": "eff7f88cf49d5bc2d2461f657c89deae66b760d0071f7d32f1809eb46c81f8bb"
+  }
+}

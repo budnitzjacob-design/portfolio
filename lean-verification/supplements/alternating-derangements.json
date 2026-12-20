@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "alternating-derangements",
+    "title": "Sharp derangement bounds for alternating groups",
+    "status": "Partial Lean proof",
+    "scope": "Lean checks the factorial estimate, separation inequality and two tail bounds. The group arguments are written proofs. Two Python scripts check finite cases.",
+    "artifacts": [
+      "manuscripts/alternating-derangements.pdf",
+      "manuscripts/sources/alternating-derangements.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/alternating-derangements.pdf": "8f88bf2728f05d1726c07550ac858d19c8c774cb7fd3154f5bc5e8aff37db311",
+    "manuscripts/sources/alternating-derangements.zip": "5e46dac9e32dbdda1983a3ef014ac16daefdb679f107b9f25c95c4866c41b9ca"
+  }
+}

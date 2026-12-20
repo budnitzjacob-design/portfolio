@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "pell-layers",
+    "title": "Alternating Square Layers for Sphere Packings in a Cube",
+    "status": "All stated results checked",
+    "scope": "Lean 4.36.0 checks containment, exact separation and attainment, deletion and the 18 comparisons with explicit table inputs, sphere rescaling, the Pell limit, grid rigidity, local isolation and rational rank. Historical attribution and the external coordinate files are separate checks.",
+    "artifacts": [
+      "manuscripts/pell-layers.pdf",
+      "manuscripts/sources/pell-layers.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/pell-layers.pdf": "55da15a6272d9601613ed561b58516a56e5097eb16fee2bb132d515e3bc15c32",
+    "manuscripts/sources/pell-layers.zip": "4797842b54a999dd274436268bf8fa3ddc9bed46afdb302fd5f36cd462e7b15f"
+  }
+}

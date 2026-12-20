@@ -408,7 +408,7 @@
 
   <div class="title">
     <!-- The archive builder synchronizes the displayed totals with the ranked rows below. -->
-    <h1 id="kill-title" aria-label="Kill count: 35">KILL COUNT: <span class="num" id="count" aria-hidden="true">35</span></h1>
+    <h1 id="kill-title" aria-label="Kill count: 36">KILL COUNT: <span class="num" id="count" aria-hidden="true">36</span></h1>
     <p class="tagline">
       <svg class="sprite" viewBox="0 0 11 8" aria-hidden="true"></svg>
       <span>CONJECTURES, THEOREMS AND OPEN QUESTIONS SHOT DOWN</span>
@@ -427,7 +427,7 @@
     </div>
     <ol class="list" id="list" tabindex="0" aria-label="Disproved claims. Scrollable list."></ol>
     <div class="board-foot">
-      <span id="tally" aria-live="polite">35 LIKELY PRIORITY</span>
+      <span id="tally" aria-live="polite">36 LIKELY PRIORITY</span>
       <span class="hint" id="hint">SCROLL FOR MORE</span>
     </div>
     <noscript><p>This list needs JavaScript. Public proofs are linked from the <a href="/mathematics" style="color:#35e6ff">proof archive</a>.</p></noscript>
@@ -466,6 +466,9 @@ const SECTIONS = [
 ];
 
 const KILLS = [
+  { group: "priority", who: "Hopper A. Clark", claim: "Conjecture 1.3 on Ulam words",
+    kill: "Already for four runs, no single affine binomial congruence decides membership under the ordinary convention with out-of-range coefficients zero.",
+    links: [{ slug: "ulam-and-repetition-games" }] },
   { group: "priority", who: "Grytczuk–Kordulewski–Pawlik", claim: "Question 7 on the rightmost square-free extensions",
     kill: "For every t, a four-letter square-free word blocks all insertions in its final t gaps, including append. The same obstruction can hold at both ends at once.",
     links: [{ slug: "blocked-gaps" }] },

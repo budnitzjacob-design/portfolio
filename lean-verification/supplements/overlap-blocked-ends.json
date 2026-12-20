@@ -2,15 +2,15 @@
   "entry": {
     "id": "overlap-blocked-ends",
     "title": "Blocking Both Ends of Overlap-Free Words",
-    "status": "Partial Lean proof",
-    "scope": "Lean verifies blocking at both ends and excludes overlaps under the defining-pair mismatch hypotheses. Marker selection and the proof that the constructed word is overlap-free remain written arguments.",
+    "status": "All stated results checked",
+    "scope": "Lean verifies P19 for every alphabet size k ≥ 3 and every t ≥ 1, including marker selection, overlap freedom and blocking every letter in the first and last t gaps.",
     "artifacts": [
       "manuscripts/overlap-blocked-ends.pdf",
       "manuscripts/sources/overlap-blocked-ends.zip"
     ]
   },
   "file_sha256": {
-    "manuscripts/overlap-blocked-ends.pdf": "a025f82a9e73d73e62ab8dd76e0a23c648766a184b631b97a7a64b9c471f32b2",
-    "manuscripts/sources/overlap-blocked-ends.zip": "4d32db5c70799ae1f1af010d4f3e0874f14576a3ab9fa5b2668693b35d0a7891"
+    "manuscripts/overlap-blocked-ends.pdf": "35b6598cc4f764521d619eee25e1e7001722772f5ed91e6af174676f0d274dc0",
+    "manuscripts/sources/overlap-blocked-ends.zip": "0e1d045207cb36df793b768afdef7625ced51c4c5b66499c56bcb70f6cece2d0"
   }
 }

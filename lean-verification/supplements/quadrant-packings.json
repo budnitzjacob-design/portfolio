@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "quadrant-packings",
+    "title": "Certified Circle Packings in a Circular Quadrant",
+    "status": "Main theorem checked",
+    "scope": "Lean 4.36.0 checks the cardinality, containment, separation and strict comparison against explicit rational inputs for all 21 packings. The two straight walls, the circular boundary and every pair distance are checked. External tables are compared separately.",
+    "artifacts": [
+      "manuscripts/quadrant-packings.pdf",
+      "manuscripts/sources/quadrant-packings.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/quadrant-packings.pdf": "3c53a3200cad3459d3e1985b6f7d18139797d973103f9664e4ad5371f781b105",
+    "manuscripts/sources/quadrant-packings.zip": "34f468ed2d9ffb38923c1cea04c5153e645800264488765bc50b41fdcfd715ba"
+  }
+}

@@ -227,6 +227,78 @@
   ];
 
   const RESULTS = [
+    {
+      "slug": "tammes-20",
+      "title": "The Tammes Problem for Twenty Points",
+      "subfield": "Discrete geometry",
+      "category": "thresholds",
+      "flagship": true,
+      "priority": true,
+      "novel": true,
+      "lean": false,
+      "luminal": true,
+      "summary": "For 20 points on a sphere, the largest possible minimum angle is 47.4310362267…°. A computer-assisted proof establishes optimality of the configuration attributed to van der Waerden in 1952."
+    },
+    {
+      "slug": "euclidean-cross-polytope",
+      "title": "Euclidean Separation in the Unit Cross-Polytope",
+      "subfield": "Discrete geometry",
+      "category": "thresholds",
+      "flagship": true,
+      "priority": true,
+      "novel": true,
+      "lean": true,
+      "luminal": true,
+      "summary": "In the unit cross-polytope in dimension n, the origin and the 2n vertices form the unique set of 2n + 1 points maximizing the minimum Euclidean distance."
+    },
+    {
+      "slug": "anagram-free-cycles",
+      "title": "Every Cycle Has an Anagram-Free Four-Colouring",
+      "subfield": "Graph colouring",
+      "category": "structural",
+      "flagship": false,
+      "priority": true,
+      "novel": true,
+      "lean": false,
+      "luminal": true,
+      "summary": "The triangle and square need three colours to avoid anagrams along paths. Every longer cycle needs exactly four. Two substitutions produce colourings for every length."
+    },
+    {
+      "slug": "ulam-words",
+      "title": "Uniform Exponential Growth of Ulam Words",
+      "subfield": "Combinatorics on words",
+      "category": "thresholds",
+      "flagship": false,
+      "priority": true,
+      "novel": true,
+      "lean": false,
+      "luminal": true,
+      "summary": "There are at least 1.3005ⁿ binary Ulam words at every positive length n. Earlier exponential bounds held along a subsequence. The density conjecture remains open."
+    },
+    {
+      "slug": "tesseract-18",
+      "title": "Optimal Packing of Eighteen Equal Hyperspheres in a Tesseract",
+      "subfield": "Discrete geometry",
+      "category": "thresholds",
+      "flagship": false,
+      "priority": true,
+      "novel": true,
+      "lean": false,
+      "luminal": true,
+      "summary": "Eighteen equal hyperspheres fit in a unit tesseract with radius 7/30. This radius is optimal, and the maximizing arrangement is unique up to symmetries of the tesseract."
+    },
+    {
+      "slug": "tesseract-19",
+      "title": "Optimal Packing of Nineteen Equal Hyperspheres in a Tesseract",
+      "subfield": "Discrete geometry",
+      "category": "thresholds",
+      "flagship": false,
+      "priority": true,
+      "novel": true,
+      "lean": false,
+      "luminal": true,
+      "summary": "For nineteen equal hyperspheres in a unit tesseract, the largest possible radius is (3 − √2)/7. The upper bound applies to every arrangement."
+    },
     /* ---------- STRUCTURAL & GENERAL THEOREMS ---------- */
     {
       "slug": "erdos-778-ii",
@@ -277,7 +349,7 @@
       title: "Universal planar torsion, semicomplete rigidity, and outerplanar torsion-freeness in integral GLMY path homology",
       subfield: "Algebraic topology",
       category: "structural",
-      flagship: true,
+      flagship: false,
       priority: true,
       novel: true,
       lean: false,
@@ -293,39 +365,6 @@
       novel: true,
       lean: false,
       summary: "Directly answers the partial-cube and planar boundaries following Koizumi (July 2026) and Caputi–Collari (BLMS 2024). Proves every finitely generated abelian group occurs as a direct summand of geodesic magnitude homology MH(k, d) = EMH(k, d) in both a finite partial cube and an antipodal partial cube (via a Distance-2 Avoidance Lemma, 3-duplication/antipodal tagging, and Alexander duality), proves geodesic torsion-freeness for all partial cubes at distance d ≤ 5, and pins 6 ≤ d_min ≤ 12 via kernel-checked witnesses in Q₁₂ (ℤ/2ℤ, 4,083 vertices), Q₁₄ (antipodal (ℤ/2ℤ)²), and Q₁₉ (ℤ/3ℤ). Simultaneously proves MH(3, d)(G; x, y) ∈ {0, ℤ} for every finite planar graph at every distance d ≥ 1 via a Monotone Face Theorem on S². Combinatorial core and witness torsion certificates verified in Lean 4 (43 theorems, zero sorry, standard axioms)."
-    },
-    {
-      slug: "arbor-cap",
-      title: "Cap fans realize the F-triangle of a unary-binary arbor",
-      subfield: "Algebraic combinatorics",
-      category: "structural",
-      flagship: false,
-      priority: true,
-      novel: true,
-      lean: true,
-      summary: "Chapoton verified his geometric face-counting conjecture for unary-binary arbors only through trees with eight vertices. Identifies the exact face realization producing the predicted F-triangle counts for every unary-binary arbor of arbitrary size, checked in Lean."
-    },
-    {
-      slug: "arbor-tilting",
-      title: "Counting support τ-tilting objects of unary-binary arbor algebras",
-      subfield: "Representation theory",
-      category: "structural",
-      flagship: false,
-      priority: true,
-      novel: true,
-      lean: true,
-      summary: "Proves Chapoton’s general counting conjecture equating support τ-tilting objects of unary-binary arbor algebras with allowed integer assignments on the tree via an explicit bijection, verified in Lean."
-    },
-    {
-      slug: "hoch-facets",
-      title: "The four distinguished facets of the dual Hochschild polytope",
-      subfield: "Algebraic combinatorics",
-      category: "structural",
-      flagship: false,
-      priority: true,
-      novel: true,
-      lean: true,
-      summary: "Chapoton found four distinguished facets with a special counting property in dimensions up to nine, and Liu–Tang derived the target facet counts. Proves that a matching facet exists in every positive dimension and that exactly four match in every dimension from three upward."
     },
     {
       slug: "strong-product-thresholds",
@@ -409,17 +448,6 @@
       summary: "Earlier work showed the best stable arrangement in diversity-seeking jump games could lose a factor of 65/62 in welfare. Proves the Price of Stability grows linearly with the number of players—matching the known upper bound—even with just two players in the minority."
     },
     {
-      slug: "bpe-two-slot-cut",
-      title: "When do full token merges become hard to optimize?",
-      subfield: "Computational linguistics",
-      category: "thresholds",
-      flagship: false,
-      priority: true,
-      novel: true,
-      lean: false,
-      summary: "Xiaoyu He solved optimal Byte-Pair Encoding compression for one new token spelling. Proves that optimizing full token merges is already computationally hard with just two new spellings, even on a single-letter alphabet with given word boundaries."
-    },
-    {
       slug: "ejr-counting",
       title: "Counting EJR+ committees with few approvers",
       subfield: "Computational social choice",
@@ -440,17 +468,6 @@
       novel: true,
       lean: true,
       summary: "Determines the exact worst-case seed count for three blocked squares on a width-3 toroidal grid: the hardest placement costs one more seed than the easiest at odd lengths, and the same at even lengths."
-    },
-    {
-      slug: "binomial-smoothing",
-      title: "How many coin tosses make every bounded integer distribution unimodal?",
-      subfield: "Probability theory",
-      category: "thresholds",
-      flagship: false,
-      priority: false,
-      novel: true,
-      lean: true,
-      summary: "Pins down the exact number of fair coin tosses that guarantees unimodality for every bounded integer distribution from its support width alone (e.g., on {0,…,4}, 12 tosses can remain bimodal while 13 always suffice)."
     },
     {
       slug: "spider-thresholds",
@@ -493,7 +510,7 @@
       title: "Weakly deterministic maps exceed simultaneous tier-based output strictly local maps",
       subfield: "Formal language theory",
       category: "refutations",
-      flagship: true,
+      flagship: false,
       priority: true,
       novel: true,
       lean: true,
@@ -765,17 +782,6 @@
       summary: "Improves Exoo’s 1998 record of 51 vertices down to a Lean-verified 44-vertex doubly saturated Ramsey graph, cutting seven vertices off the standing benchmark."
     },
     {
-      slug: "square-free-five-eight",
-      title: "No ternary square-free word at strides 1, 5 and 8",
-      subfield: "Combinatorics on words",
-      category: "constructions",
-      flagship: false,
-      priority: true,
-      novel: true,
-      lean: true,
-      summary: "Resolves Delépine, Ochem, and Rosenfeld’s open nonexistence conjecture for strides (1, 5, 8)—where prior backtracking stalled near length 1200—via a Lean-checked obstruction at length 4096."
-    },
-    {
       slug: "sierpinski-tetrahedron-knots",
       title: "An Explicit 8₂₁ Knot and Arborescent Links in the Sierpiński Tetrahedron",
       subfield: "Knot theory",
@@ -807,6 +813,72 @@
       novel: true,
       lean: false,
       summary: "Cyclic designs settle the four remaining candidate exceptions at orders 115, 133, 175 and 259. For orders greater than one, the spectrum is exactly v ≡ 1 (mod 6) with v ≥ 19."
+    },
+    {
+      slug: "arbor-cap",
+      title: "Cap fans realize the F-triangle of a unary-binary arbor",
+      subfield: "Algebraic combinatorics",
+      category: "structural",
+      flagship: false,
+      priority: true,
+      novel: true,
+      lean: true,
+      summary: "Chapoton verified his geometric face-counting conjecture for unary-binary arbors only through trees with eight vertices. Identifies the exact face realization producing the predicted F-triangle counts for every unary-binary arbor of arbitrary size, checked in Lean."
+    },
+    {
+      slug: "arbor-tilting",
+      title: "Counting support τ-tilting objects of unary-binary arbor algebras",
+      subfield: "Representation theory",
+      category: "structural",
+      flagship: false,
+      priority: true,
+      novel: true,
+      lean: true,
+      summary: "Proves Chapoton’s general counting conjecture equating support τ-tilting objects of unary-binary arbor algebras with allowed integer assignments on the tree via an explicit bijection, verified in Lean."
+    },
+    {
+      slug: "hoch-facets",
+      title: "The four distinguished facets of the dual Hochschild polytope",
+      subfield: "Algebraic combinatorics",
+      category: "structural",
+      flagship: false,
+      priority: true,
+      novel: true,
+      lean: true,
+      summary: "Chapoton found four distinguished facets with a special counting property in dimensions up to nine, and Liu–Tang derived the target facet counts. Proves that a matching facet exists in every positive dimension and that exactly four match in every dimension from three upward."
+    },
+    {
+      slug: "binomial-smoothing",
+      title: "How many coin tosses make every bounded integer distribution unimodal?",
+      subfield: "Probability theory",
+      category: "thresholds",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: true,
+      summary: "Pins down the exact number of fair coin tosses that guarantees unimodality for every bounded integer distribution from its support width alone (e.g., on {0,…,4}, 12 tosses can remain bimodal while 13 always suffice)."
+    },
+    {
+      slug: "bpe-two-slot-cut",
+      title: "When do full token merges become hard to optimize?",
+      subfield: "Computational linguistics",
+      category: "thresholds",
+      flagship: false,
+      priority: true,
+      novel: true,
+      lean: false,
+      summary: "Xiaoyu He solved optimal Byte-Pair Encoding compression for one new token spelling. Proves that optimizing full token merges is already computationally hard with just two new spellings, even on a single-letter alphabet with given word boundaries."
+    },
+    {
+      slug: "square-free-five-eight",
+      title: "No ternary square-free word at strides 1, 5 and 8",
+      subfield: "Combinatorics on words",
+      category: "constructions",
+      flagship: false,
+      priority: true,
+      novel: true,
+      lean: true,
+      summary: "Resolves Delépine, Ochem, and Rosenfeld’s open nonexistence conjecture for strides (1, 5, 8)—where prior backtracking stalled near length 1200—via a Lean-checked obstruction at length 4096."
     },
   ];
 
@@ -937,6 +1009,7 @@
     const metaParts = [escapeHtml(item.subfield)];
     if (item.flagship) metaParts.push('<span class="xp-tag-flagship">Flagship</span>');
     if (item.lean) metaParts.push(renderLeanLink(item));
+    if (item.luminal) metaParts.push('<span title="Compute sponsored by Luminal">Luminal</span>');
     if (item.kill) metaParts.push(renderKillLink(item));
 
     const links = [];
@@ -1020,6 +1093,7 @@
       const statusBits = [];
       if (item.flagship) statusBits.push('<span class="xp-tag-flagship">Flagship</span>');
       if (item.lean) statusBits.push(renderLeanLink(item));
+      if (item.luminal) statusBits.push('<span title="Compute sponsored by Luminal">Luminal</span>');
       if (item.kill) statusBits.push(renderKillLink(item));
       return (
         "<tr>" +

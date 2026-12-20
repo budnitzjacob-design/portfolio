@@ -2,15 +2,15 @@
   "entry": {
     "id": "ulam-and-repetition-games",
     "title": "Patterns in Ulam Words and Games of Repetition Avoidance",
-    "status": "Written proof",
-    "scope": "Written proofs with finite computations. Python checks the digit induction, rational tails and geometric pairs. C++ checks the weighted states, Ben strategies and eight finite insertion examples. No Lean verification.",
+    "status": "Partial Lean proof",
+    "scope": "Lean verifies P20 in all dimensions, the P02 counterexample and both finite Ben wins. It checks digit-table closure, fixed-argument binomial periodicity, eleven tail budgets, conditional growth and parts of the insertion proofs. The Ulam recurrence links, full affine obstruction, Alice strategies and complete word constructions remain outside Lean.",
     "artifacts": [
       "manuscripts/sources/ulam-and-repetition-games.zip",
       "manuscripts/ulam-and-repetition-games.pdf"
     ]
   },
   "file_sha256": {
-    "manuscripts/sources/ulam-and-repetition-games.zip": "315dff2fd228878327478b9b12cc90fd581fcf7c33e01bb9c20fb342b108c401",
-    "manuscripts/ulam-and-repetition-games.pdf": "71fc343a8a99bae6d9e0a641ec1d7dbbb313295fa879fd7a2dac467315db4906"
+    "manuscripts/sources/ulam-and-repetition-games.zip": "ac81c9d17e9cfa8cef8819a21f11863264b5281d7b11b98049cf0aa024821c03",
+    "manuscripts/ulam-and-repetition-games.pdf": "e3c60f403888f2e0f661a9483201e96846b3551ae2230095909f3c447eec101c"
   }
 }

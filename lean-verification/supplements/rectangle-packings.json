@@ -3,14 +3,14 @@
     "id": "rectangle-packings",
     "title": "Certified Circle Packings in Eight Rectangles",
     "status": "Main theorem checked",
-    "scope": "Lean 4.36.0 checks the cardinality, containment, separation and strict comparison against explicit rational inputs for all 124 packings. Both straight walls in each direction and all pair distances are checked. The classical thin-rectangle supplement checks algebraic lemmas and 90 parameter tests. The real root argument is in the paper. External tables are compared separately.",
+    "scope": "Lean 4.36.0 checks the cardinality, containment, separation and strict comparison against explicit rational inputs for all 128 packings. Both straight walls in each direction and all pair distances are checked. The classical thin-rectangle supplement checks algebraic lemmas and 90 parameter tests. The real root argument is in the paper. External tables are compared separately.",
     "artifacts": [
       "manuscripts/rectangle-packings.pdf",
       "manuscripts/sources/rectangle-packings.zip"
     ]
   },
   "file_sha256": {
-    "manuscripts/rectangle-packings.pdf": "c0752b16119071bde0f4049074a9a00ada856adbbf95f4e0a0646cec33026410",
-    "manuscripts/sources/rectangle-packings.zip": "c9f5f472d11285c57a15040a5c4bb48e2dc50ca4ca484e3818e016a7c6a4c699"
+    "manuscripts/rectangle-packings.pdf": "f0265184d775610f864a9bbe67e4305183c7c18ca8a2e9da5314b5098240945c",
+    "manuscripts/sources/rectangle-packings.zip": "781e16802cc29ecea558926abe766ebc64a3403646a7e9b8bba24eda7828bb02"
   }
 }

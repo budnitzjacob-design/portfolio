@@ -2,8 +2,8 @@
   "entry": {
     "id": "ulam-and-repetition-games",
     "title": "Three and Four Runs in Ulam Words",
-    "status": "Partial Lean proof",
-    "scope": "Lean verifies the membership recursion, digit tables, counterexample and fixed-argument periodicity. It also proves divisibility at arbitrarily late points on rays with positive slopes and nonnegative offsets. The digit interpretation and full four-run obstruction remain written proofs.",
+    "status": "All stated results checked",
+    "scope": "Lean proves the three-run formula, the power-of-two congruence, the non-power-of-two equivalence and the counterexample family. It also rules out every signed affine binomial test in P03.",
     "artifacts": [
       "manuscripts/sources/ulam-and-repetition-games.zip",
       "manuscripts/sources/ulam-run-criteria.zip",
@@ -12,8 +12,8 @@
     ]
   },
   "file_sha256": {
-    "manuscripts/sources/ulam-run-criteria.zip": "2fc872986c876cc4b560d49b153ebde33672ca8a2782db5533653dca095cceeb",
-    "manuscripts/ulam-run-criteria.pdf": "d09dba93417491eb404b1649ff8e2ff32ee4f8b16ff507dfafc93ff6d02875bb",
+    "manuscripts/sources/ulam-run-criteria.zip": "48ffe48fe1e83b072f19af2ce61b4e407bd3724e8fb00a9376e5f43314cda41c",
+    "manuscripts/ulam-run-criteria.pdf": "1af8d160590b492e88f9291222d82f9b2c17b2f92a53524861b3a520ae9c678e",
     "manuscripts/sources/ulam-and-repetition-games.zip": "ac81c9d17e9cfa8cef8819a21f11863264b5281d7b11b98049cf0aa024821c03",
     "manuscripts/ulam-and-repetition-games.pdf": "e3c60f403888f2e0f661a9483201e96846b3551ae2230095909f3c447eec101c"
   }

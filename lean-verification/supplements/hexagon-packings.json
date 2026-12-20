@@ -3,14 +3,14 @@
     "id": "hexagon-packings",
     "title": "Certified Circle Packings in a Regular Hexagon",
     "status": "Main theorem checked",
-    "scope": "Lean 4.36.0 checks the cardinality, containment, separation and strict comparison against explicit rational inputs for all 86 packings. The wall tests use squared integer inequalities. The manuscript derives them from the six unit normals. External tables are compared separately.",
+    "scope": "Lean 4.36.0 checks the cardinality, containment, separation and strict comparison against explicit rational inputs for all 119 packings. The wall tests use squared integer inequalities. The manuscript derives them from the six unit normals. External tables are compared separately.",
     "artifacts": [
       "manuscripts/hexagon-packings.pdf",
       "manuscripts/sources/hexagon-packings.zip"
     ]
   },
   "file_sha256": {
-    "manuscripts/hexagon-packings.pdf": "36ee88ed7cc97d5f8fe0614e30aebd40f960c48ec21f3aac379a656fd1d2f30c",
-    "manuscripts/sources/hexagon-packings.zip": "77997a6ff9d593e6d9174a21e50c858cb26931ec0b4159224c324bcaff45afc6"
+    "manuscripts/hexagon-packings.pdf": "5414a4c0cc038b9419666c800fc45094c9077c91ba26552fa42baafb17935f03",
+    "manuscripts/sources/hexagon-packings.zip": "8b1d8ccc5e97549615b43f9cfb8f219263c832accb55adbd85c7d13617f61518"
   }
 }

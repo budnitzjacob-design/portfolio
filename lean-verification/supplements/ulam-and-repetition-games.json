@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "ulam-and-repetition-games",
+    "title": "Patterns in Ulam Words and Games of Repetition Avoidance",
+    "status": "Written proof",
+    "scope": "Written proofs with finite computations. Python checks the digit induction, rational tails and geometric pairs. C++ checks the weighted states, Ben strategies and eight finite insertion examples. No Lean verification.",
+    "artifacts": [
+      "manuscripts/sources/ulam-and-repetition-games.zip",
+      "manuscripts/ulam-and-repetition-games.pdf"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/sources/ulam-and-repetition-games.zip": "315dff2fd228878327478b9b12cc90fd581fcf7c33e01bb9c20fb342b108c401",
+    "manuscripts/ulam-and-repetition-games.pdf": "71fc343a8a99bae6d9e0a641ec1d7dbbb313295fa879fd7a2dac467315db4906"
+  }
+}

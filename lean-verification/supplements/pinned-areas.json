@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "pinned-areas",
+    "title": "Pinned triangle areas on the unit circle with prescribed denominators",
+    "status": "Partial Lean proof",
+    "scope": "Lean checks auxiliary inequalities, a determinant argument and a weighted distance bound. The counting argument and the mixed-denominator theorem are written proofs.",
+    "artifacts": [
+      "manuscripts/pinned-areas.pdf",
+      "manuscripts/sources/pinned-areas.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/pinned-areas.pdf": "c860a480c928698847db552d4fe43c83f9d6bec25d1b34a47fc7ae1c67bf99dd",
+    "manuscripts/sources/pinned-areas.zip": "2838e0a337f38244f64ea46f12388225fef0270703d1640698dce3c67adb075d"
+  }
+}

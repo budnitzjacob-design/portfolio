@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "derangement-minima",
+    "title": "Derangement minima in linear and unitary groups",
+    "status": "Partial Lean proof",
+    "scope": "Lean checks selected parity and induction inequalities, a stabilizer lemma and dimension-five arithmetic. The full group comparisons are written proofs.",
+    "artifacts": [
+      "manuscripts/derangement-minima.pdf",
+      "manuscripts/sources/derangement-minima.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/derangement-minima.pdf": "8f3268d4c61c8819bce0838f20a213d9f37b437b4ee4252d0fd58542c0a709dc",
+    "manuscripts/sources/derangement-minima.zip": "2dd7e78a9aca972c1fa7bbf0cc782b4451d66ad0cfd18d92d543207892edd5ec"
+  }
+}

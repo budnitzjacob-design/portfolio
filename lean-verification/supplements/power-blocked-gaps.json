@@ -2,15 +2,15 @@
   "entry": {
     "id": "power-blocked-gaps",
     "title": "Blocked Suffix Gaps in Power-Free Words",
-    "status": "Partial Lean proof",
-    "scope": "Lean verifies rightmost insertion ordering, period alignment given a complete identifiable marker of length at most the period, and the divisibility and endpoint lemmas. The coding and existence of the required marker remain written proofs.",
+    "status": "All stated results checked",
+    "scope": "Lean proves the full P17–P18 theorem for all alphabet sizes and integer exponents at least three and every positive suffix window. The proof uses only the Lean standard library.",
     "artifacts": [
       "manuscripts/power-blocked-gaps.pdf",
       "manuscripts/sources/power-blocked-gaps.zip"
     ]
   },
   "file_sha256": {
-    "manuscripts/power-blocked-gaps.pdf": "3816b813464c42c0d4d02d0e2181de87b23529734b95d22cecce3b05814be11c",
-    "manuscripts/sources/power-blocked-gaps.zip": "29da2635e7052a9cb74014f9f4a363f6738d7c87794eb6030648f291d3b3e050"
+    "manuscripts/power-blocked-gaps.pdf": "00773b9d987b7a3933de5076465458bbfe2c50f8985439a45e5fddeb94304eb5",
+    "manuscripts/sources/power-blocked-gaps.zip": "e5c32b9bf47b6f39c7d418902ac4306c970489724040716e0008bf02e9a55f3c"
   }
 }

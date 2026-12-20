@@ -6,7 +6,6 @@
 const list = document.querySelector('.directory-list[data-group-label="day"]');
 const host = document.querySelector('#directory');
 const MAX_DAYS = 31;            // most recent calendar days drawn
-const LABEL_ALL_UNTIL = 16;     // above this many days, only the peak and the latest day are labelled
 const STORE_KEY = 'daily-progress-charts';
 const SVG = 'http://www.w3.org/2000/svg';
 const SERIES = [
@@ -161,7 +160,9 @@ function build() {
     const y = amount => Math.round(base - amount / top * (inner.height - headroom));
     const slot = inner.width / days.length;
     const centre = index => inner.x + slot * (index + .5);
-    const labelAll = days.length <= LABEL_ALL_UNTIL;
+    // Keep every bar's value visible whenever there is enough horizontal room.
+    // On narrow/mobile charts, retain the peak and latest labels to avoid collisions.
+    const labelAll = slot >= 26;
 
     svg.replaceChildren();
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);

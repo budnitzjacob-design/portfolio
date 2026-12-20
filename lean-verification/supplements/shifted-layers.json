@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "shifted-layers",
+    "title": "Shifted Square Layers for Sphere Packings in a Cube",
+    "status": "Partial Lean proof",
+    "scope": "Lean 4.36.0 checks the 146, 147 and 148 rational certificates and their comparison with the earlier unshifted stack. The general layer theorem and optimization within the family are proved in the paper.",
+    "artifacts": [
+      "manuscripts/shifted-layers.pdf",
+      "manuscripts/sources/shifted-layers.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/shifted-layers.pdf": "78098e9d243d2cb002f4b1d133f6a7365a59f8adf2a284de5ff8d0a6bf32acd0",
+    "manuscripts/sources/shifted-layers.zip": "f9dc0c5b6cdcc5c4a6272209abd391b90124cb8d5691dd5821a6f047c245c83e"
+  }
+}

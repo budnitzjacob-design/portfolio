@@ -3,14 +3,14 @@
     "id": "packing-optima",
     "title": "Lean Certificates for Classical Packing Optima",
     "status": "Partial Lean proof",
-    "scope": "Lean 4.36.0 checks geometric inequalities, constructions and parameter tests. The index covers 225 cases. Real specialization, polygon geometry and spherical code comparisons use written proofs and references.",
+    "scope": "Lean 4.36.0 checks geometric inequalities, constructions and parameter tests. The index covers 233 cases. Real specialization, polygon geometry and spherical code comparisons use written proofs and references.",
     "artifacts": [
       "manuscripts/packing-optima.pdf",
       "manuscripts/sources/packing-optima.zip"
     ]
   },
   "file_sha256": {
-    "manuscripts/packing-optima.pdf": "798330d64bf3cf5e87293308c8e40f216ba4f8838b0b7ebd78dbccd4e5bebfc8",
-    "manuscripts/sources/packing-optima.zip": "217b5411fcf2dd0aaff9387b0ff89e985eaec3980f8dab75b898da9f4ce57d96"
+    "manuscripts/packing-optima.pdf": "ac84049778abe18380dee91812caf6055cc977246f4542a2d199f07fff9de1f9",
+    "manuscripts/sources/packing-optima.zip": "927b1093b599d1dec3a2a9b7eee10c52668bccf67d2a6d3cb3a055c9fa0c3b5d"
   }
 }

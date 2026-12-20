@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "triangle-perimeters",
+    "title": "Reconstructing point sets with few triangle perimeters",
+    "status": "Written proof",
+    "scope": "Written argument for a line and an apex. An exact rational test checks 6,096,454 cases of the root ambiguity. The general planar argument is a proposal. No Lean verification claimed.",
+    "artifacts": [
+      "manuscripts/triangle-perimeters.pdf",
+      "manuscripts/sources/triangle-perimeters.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/triangle-perimeters.pdf": "2592e63e950cd43ac5050fedb9f45ea786167b8baac89ffdb8c419e82407c884",
+    "manuscripts/sources/triangle-perimeters.zip": "021bc76216fe88dc67bad020fbf176d4f14c08912f24f766dfaba0ade1b1d312"
+  }
+}

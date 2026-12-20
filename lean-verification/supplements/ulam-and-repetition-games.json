@@ -3,7 +3,7 @@
     "id": "ulam-and-repetition-games",
     "title": "Three and Four Runs in Ulam Words",
     "status": "Partial Lean proof",
-    "scope": "Lean checks the digit tables, the counterexample and fixed-argument residue repetition. The recurrence interpretation and the full four-run obstruction remain written proofs.",
+    "scope": "Lean verifies the membership recursion, digit tables, counterexample and fixed-argument periodicity. It also proves divisibility at arbitrarily late points on rays with positive slopes and nonnegative offsets. The digit interpretation and full four-run obstruction remain written proofs.",
     "artifacts": [
       "manuscripts/sources/ulam-and-repetition-games.zip",
       "manuscripts/sources/ulam-run-criteria.zip",
@@ -12,8 +12,8 @@
     ]
   },
   "file_sha256": {
-    "manuscripts/sources/ulam-run-criteria.zip": "6e567a95b152d696e4af2eb6bca02377f4eb0f5befeb550cc6a7c434c02ab33d",
-    "manuscripts/ulam-run-criteria.pdf": "abc9e3535a7242bb03fc5da7c1893a624278ff8dcfcf1ba655a1f5dde28e97c6",
+    "manuscripts/sources/ulam-run-criteria.zip": "2fc872986c876cc4b560d49b153ebde33672ca8a2782db5533653dca095cceeb",
+    "manuscripts/ulam-run-criteria.pdf": "d09dba93417491eb404b1649ff8e2ff32ee4f8b16ff507dfafc93ff6d02875bb",
     "manuscripts/sources/ulam-and-repetition-games.zip": "ac81c9d17e9cfa8cef8819a21f11863264b5281d7b11b98049cf0aa024821c03",
     "manuscripts/ulam-and-repetition-games.pdf": "e3c60f403888f2e0f661a9483201e96846b3551ae2230095909f3c447eec101c"
   }

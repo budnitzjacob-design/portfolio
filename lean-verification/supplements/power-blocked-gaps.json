@@ -3,14 +3,14 @@
     "id": "power-blocked-gaps",
     "title": "Blocked Suffix Gaps in Power-Free Words",
     "status": "Partial Lean proof",
-    "scope": "Lean verifies the divisibility obstruction, endpoint congruence and mismatch lemma. The ordering, coding and alignment arguments remain written proofs.",
+    "scope": "Lean verifies rightmost insertion ordering, period alignment given a complete identifiable marker of length at most the period, and the divisibility and endpoint lemmas. The coding and existence of the required marker remain written proofs.",
     "artifacts": [
       "manuscripts/power-blocked-gaps.pdf",
       "manuscripts/sources/power-blocked-gaps.zip"
     ]
   },
   "file_sha256": {
-    "manuscripts/power-blocked-gaps.pdf": "7bea4a25385a0d30c399cfeb100d577131055b17e0eb48290652b88d7dc50f42",
-    "manuscripts/sources/power-blocked-gaps.zip": "f4b0f7def09c335740c74fb19ce9196073c1a980f1ecf7806a8ffcf43bd2aac8"
+    "manuscripts/power-blocked-gaps.pdf": "3816b813464c42c0d4d02d0e2181de87b23529734b95d22cecce3b05814be11c",
+    "manuscripts/sources/power-blocked-gaps.zip": "29da2635e7052a9cb74014f9f4a363f6738d7c87794eb6030648f291d3b3e050"
   }
 }

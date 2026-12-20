@@ -3,14 +3,14 @@
     "id": "sphere-layers",
     "title": "Large Packings of Equal Spheres in a Sphere",
     "status": "Computational evidence",
-    "scope": "Exact integer checks cover containment and separation for 69 configurations. A grid excludes distant pairs. The source includes a Python replay. No Lean verification claimed.",
+    "scope": "Exact integer checks cover containment and separation for 71 configurations. A grid excludes distant pairs. The source includes a Python replay. No Lean verification claimed.",
     "artifacts": [
       "manuscripts/sphere-layers.pdf",
       "manuscripts/sources/sphere-layers.zip"
     ]
   },
   "file_sha256": {
-    "manuscripts/sphere-layers.pdf": "a8fb8526872a47aff5edcedf4891debc741fece25c81dedf4f2c055680c2feb2",
-    "manuscripts/sources/sphere-layers.zip": "8e3a2fdaafe60685ce720b195fa34d556631790fbc13379e653226b1f77cf34a"
+    "manuscripts/sphere-layers.pdf": "1277acf7ea1381f799d571e2275124a810c93185b048c9f9a5210f9f9c2bef0d",
+    "manuscripts/sources/sphere-layers.zip": "14d591121c5ed5e329347ed09f733f1a20dbf66466a258c296b946deec61a40f"
   }
 }

@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "euclidean-cross-polytope",
+    "title": "Euclidean Separation in the Unit Cross-Polytope",
+    "status": "All stated results checked",
+    "scope": "Lean proves the upper bound, attainment, cardinality and uniqueness for every positive dimension.",
+    "artifacts": [
+      "manuscripts/euclidean-cross-polytope.pdf",
+      "manuscripts/sources/euclidean-cross-polytope.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/euclidean-cross-polytope.pdf": "d4bd8f4d0066973d6ecacb4079295b203d4d69648e2d19ea5d78e80fbe5c009e",
+    "manuscripts/sources/euclidean-cross-polytope.zip": "5aab37a479cab9301d6ef4b6d57726fa4c624ec7a171b3df42eef288b8bb1062"
+  }
+}

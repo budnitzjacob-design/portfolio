@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "overlap-blocked-ends",
+    "title": "Blocking Both Ends of Overlap-Free Words",
+    "status": "Partial Lean proof",
+    "scope": "Lean checks preservation under prefixing and the overlap created by the recursive insertion. Marker selection, overlap exclusion and the two-ended construction remain written proofs.",
+    "artifacts": [
+      "manuscripts/overlap-blocked-ends.pdf",
+      "manuscripts/sources/overlap-blocked-ends.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/overlap-blocked-ends.pdf": "083df29d52357fadc95282ce748c10af60383d1fa54625b9abe96f0dd66afe06",
+    "manuscripts/sources/overlap-blocked-ends.zip": "9fe0211d33c3793ce0025424168144eae1297a77a9fab56b0cd4189dd4992b8a"
+  }
+}

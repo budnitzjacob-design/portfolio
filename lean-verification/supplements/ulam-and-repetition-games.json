@@ -1,15 +1,19 @@
 {
   "entry": {
     "id": "ulam-and-repetition-games",
-    "title": "Patterns in Ulam Words and Games of Repetition Avoidance",
+    "title": "Three and Four Runs in Ulam Words",
     "status": "Partial Lean proof",
-    "scope": "Lean verifies P20 in all dimensions, the P02 counterexample and both finite Ben wins. It checks digit-table closure, fixed-argument binomial periodicity, eleven tail budgets, conditional growth and parts of the insertion proofs. The Ulam recurrence links, full affine obstruction, Alice strategies and complete word constructions remain outside Lean.",
+    "scope": "Lean checks the digit tables, the counterexample and fixed-argument residue repetition. The recurrence interpretation and the full four-run obstruction remain written proofs.",
     "artifacts": [
       "manuscripts/sources/ulam-and-repetition-games.zip",
-      "manuscripts/ulam-and-repetition-games.pdf"
+      "manuscripts/sources/ulam-run-criteria.zip",
+      "manuscripts/ulam-and-repetition-games.pdf",
+      "manuscripts/ulam-run-criteria.pdf"
     ]
   },
   "file_sha256": {
+    "manuscripts/sources/ulam-run-criteria.zip": "6e567a95b152d696e4af2eb6bca02377f4eb0f5befeb550cc6a7c434c02ab33d",
+    "manuscripts/ulam-run-criteria.pdf": "abc9e3535a7242bb03fc5da7c1893a624278ff8dcfcf1ba655a1f5dde28e97c6",
     "manuscripts/sources/ulam-and-repetition-games.zip": "ac81c9d17e9cfa8cef8819a21f11863264b5281d7b11b98049cf0aa024821c03",
     "manuscripts/ulam-and-repetition-games.pdf": "e3c60f403888f2e0f661a9483201e96846b3551ae2230095909f3c447eec101c"
   }

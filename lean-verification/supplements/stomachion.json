@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "stomachion",
+    "title": "Optimal Tours of the Stomachion",
+    "status": "Exact theorem checked by Lean native replay",
+    "scope": "Lean 4.37.1 proves the three exact totals and the sharp largest step over all orders of the 268 reduced classes. Puzzle.completeResolution includes the anchored grid enumeration, the witnesses and the fixed return bound over all frame choices. Finite checks use native_decide and trust the Lean compiler and runtime. The paper explains the polygon tests and the grid model.",
+    "artifacts": [
+      "manuscripts/sources/stomachion.zip",
+      "manuscripts/stomachion.pdf"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/sources/stomachion.zip": "1d2faa6190f96202fe28d80dbe977ecc77b4d7cd41e1992d014a2c8e330b7b10",
+    "manuscripts/stomachion.pdf": "62e99ddf5567efe9571e019ee22e3c476f771d59c42aa14d7966c9a139b15e0e"
+  }
+}

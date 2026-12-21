@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "four-point-cubes",
+    "title": "Four Points in Cubes of Dimension 3k + 2",
+    "status": "Main theorem checked",
+    "scope": "Lean 4.36.0 verifies the separation upper bound and matching construction in every dimension 3k + 2 for k \u2265 0. The conversion to physical radii is written.",
+    "artifacts": [
+      "manuscripts/four-point-cubes.pdf",
+      "manuscripts/sources/four-point-cubes.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/four-point-cubes.pdf": "572ed9b710752ad315d73b3e7e5b705335f9457619544b385fab2be88aa62e14",
+    "manuscripts/sources/four-point-cubes.zip": "974590fb73385f2bc97f4f3c6ef912ded3f63c2974c4b0bb314e0daab5f8d9d9"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "integer-circles",
+    "title": "An Essential Loose Disk in Optimal Packings of Consecutive Radii",
+    "status": "Computational evidence",
+    "scope": "Python checks rational bounds for all 194 orders and 869 subdivisions, including the strict nine-disk deletion witness. The angular reduction and rank argument are written. No Lean proof.",
+    "artifacts": [
+      "manuscripts/integer-circles.pdf",
+      "manuscripts/sources/integer-circles.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/integer-circles.pdf": "7c90538add27ef2c5b7207c2428c9417c19cf2f09ed8cb101399999ff880d1fb",
+    "manuscripts/sources/integer-circles.zip": "8d0371199db9514ba8f34dbf2db607fafcd8becedbfc2468206d8ac7d307aca6"
+  }
+}

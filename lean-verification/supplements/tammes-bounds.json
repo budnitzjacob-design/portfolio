@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "tammes-bounds",
+    "title": "Three Upper Bounds for the Tammes Problem",
+    "status": "Computational evidence",
+    "scope": "Three degree-13 certificates use directed binary64 interval arithmetic and a rational angle check. These upper bounds for 21, 22 and 23 points leave positive gaps. No Lean proof.",
+    "artifacts": [
+      "manuscripts/tammes-bounds.pdf",
+      "manuscripts/sources/tammes-bounds.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/tammes-bounds.pdf": "b7ccf61db910d4f24b39df4195f823c377890e4b23fce8bb716c4e9930e6d65c",
+    "manuscripts/sources/tammes-bounds.zip": "3ae7e30440ebb41124010abf242406449641142227800c91502978ab6e592d67"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "tesseract-small",
+    "title": "Five to Eight and Sixteen Equal Hyperspheres in a Tesseract",
+    "status": "Main theorem checked",
+    "scope": "Lean 4.36.0 verifies optimal squared separation 2 for five through eight points and 1 for sixteen points. The appendix gives separate rational Python checks for lower bounds at 20 through 25.",
+    "artifacts": [
+      "manuscripts/tesseract-small.pdf",
+      "manuscripts/sources/tesseract-small.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/tesseract-small.pdf": "ccf4ec89b6f924371507d5ee9ec59f0bf9d3fcc0fd3cff7b9cf6b43751b9b3e4",
+    "manuscripts/sources/tesseract-small.zip": "78b8f3a08f7a5fac72563e0fb7b37a07c2bb7fd548bf2c790c49c4e742104c24"
+  }
+}

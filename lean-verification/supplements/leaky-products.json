@@ -2,15 +2,15 @@
   "entry": {
     "id": "leaky-products",
     "title": "Leaky Forcing on Complete Graph Products with Paths and Cycles",
-    "status": "Partial Lean proof",
-    "scope": "Lean 4.37.1 verifies the witness criterion, local obstructions and interior constructions for paths and cycles through three leaks. The remaining cases use written arguments and two independent finite computations.",
+    "status": "Exact theorem checked by Lean native replay",
+    "scope": "Lean 4.37.1 proves both exact formulas for all orders and leak budgets in the paper. The path theorem uses standard axioms only. The cycle proof uses native_decide for four constructions and twelve transition certificates, adding trust in the Lean compiler. See Force.completeForcing and the axiom report in the source ZIP.",
     "artifacts": [
       "manuscripts/leaky-products.pdf",
       "manuscripts/sources/leaky-products.zip"
     ]
   },
   "file_sha256": {
-    "manuscripts/leaky-products.pdf": "ea752cd2c722de469a1245f02129c1dca838aa2080b8e77eb872f6f4bae9e666",
-    "manuscripts/sources/leaky-products.zip": "b5d1ae1c9e3c1c8117af2149cf51ce4a156604e95c6be28953d8099fd789ed8f"
+    "manuscripts/leaky-products.pdf": "6079eb025861de81709a6e639f033dfabaeb48afdc31b96883d7cee2939c1c04",
+    "manuscripts/sources/leaky-products.zip": "baaabafd258316660ebc654089dad75d5eed3152a963601bcac0e8c9d9928d70"
   }
 }

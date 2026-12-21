@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "topp44",
+    "title": "Three-colourings of great-circle arrangements by local parity",
+    "status": "Written proof",
+    "scope": "Written proofs of the counting formula and binary nullity identity. No Lean verification. TOPP 44 remains open here.",
+    "artifacts": [
+      "manuscripts/topp44.pdf",
+      "manuscripts/sources/topp44.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/topp44.pdf": "3d0dc8a128f558f1c35e1e0d91d7542b9ec5cde243e580a178198646452d5c08",
+    "manuscripts/sources/topp44.zip": "4e9e6539c87b8978e4e68504eed7e44b27732e15ca2aa6ef3b61e40df4a120f2"
+  }
+}

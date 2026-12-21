@@ -3,14 +3,14 @@
     "id": "packing-switches",
     "title": "Necessary Switches in Graph Packing",
     "status": "Main theorem checked",
-    "scope": "Lean 4.36.0 verifies Theorem 1 for arbitrary vertex permutations, including both deletion cases, necessity of every prescribed switch and conflict on every restored edge.",
+    "scope": "Lean 4.36.0 verifies the prescribed switches and both edge deletion cases in Theorem 1. Switch.exact_distance proves the minimum of r moves over all legal red two-switch sequences in Theorem 2, using the equivalent closed-side condition for packing.",
     "artifacts": [
       "manuscripts/packing-switches.pdf",
       "manuscripts/sources/packing-switches.zip"
     ]
   },
   "file_sha256": {
-    "manuscripts/packing-switches.pdf": "aebb194f06918b0ae630980758cda82a278fab71e26c943f8842185774108ad0",
-    "manuscripts/sources/packing-switches.zip": "5f66fe1505715340c1227c797e2defae0ae587481fff83bc4732fbe9494fd323"
+    "manuscripts/packing-switches.pdf": "3ada85fe15ddbfdd8f54d4306898c4e0ff0d046c2f1283f79a503859a019ea79",
+    "manuscripts/sources/packing-switches.zip": "5f763aa8eb35267d78cc55bc42bcad71b7d9a67a2e51715a524443efd50b48db"
   }
 }

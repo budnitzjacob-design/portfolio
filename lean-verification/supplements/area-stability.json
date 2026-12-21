@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "area-stability",
+    "title": "Area Stability for Marked Reuleaux Polygons",
+    "status": "Partial Lean proof",
+    "scope": "Lean 4.36.0 checks the conditional comparison, first variation, energy identities, path inequalities and parts of the reference construction. The geometric reduction and numerical certificates have not been fully formalized. The source includes the interval checks and replay logs.",
+    "artifacts": [
+      "manuscripts/area-stability.pdf",
+      "manuscripts/sources/area-stability.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/area-stability.pdf": "547a07262cd48c2843a44944ad63772163db66677e6b82b22c3dbee66c9afcf6",
+    "manuscripts/sources/area-stability.zip": "d200c106d99beebeabdcd2f19b1d1031677f78ae40b87f7d93de276470dece6c"
+  }
+}

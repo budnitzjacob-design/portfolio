@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "eleven-vertices",
+    "title": "The Maximum Volume of Eleven Vertices on the Unit Sphere",
+    "status": "All stated results checked",
+    "scope": "Lean 4.36.0 checks maximum_volume_eleven in Euclidean three-space. The theorem bounds convex hull volume for every family of eleven unit points and characterizes equality in both directions by an orthogonal transformation and a permutation. Eleven.eleven_maximum identifies the exact construction. The proof includes the classification, all competing maps and the limiting cases. The only axiom dependencies are propositional extensionality, classical choice and quotient soundness.",
+    "artifacts": [
+      "manuscripts/eleven-vertices.pdf",
+      "manuscripts/sources/eleven-vertices.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/eleven-vertices.pdf": "9fb11dfe2b59b8a9b73263bd3bd098c5fde34ff8458dba9dec5bedb1f3b73ddc",
+    "manuscripts/sources/eleven-vertices.zip": "0941d4796c0887f272ac71689234b67d1acd5d4ba0899d2eb42ad4047d077030"
+  }
+}

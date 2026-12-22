@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "separable-contacts",
+    "title": "Sharp Contact Numbers for Totally Separable Packings of Smooth Bodies",
+    "status": "All stated results checked",
+    "scope": "Lean 4.36.0 checks Contact.formula, Contact.sphereNumbers, Contact.smoothNumbers and Contact.classification. These cover the binary bound, the equality threshold, the first deficit, grid optimality through that size for balls, the extension to smooth translates and both directions of the Euclidean equality classification. The proof uses only propositional extensionality, classical choice and quotient soundness.",
+    "artifacts": [
+      "manuscripts/separable-contacts.pdf",
+      "manuscripts/sources/separable-contacts.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/separable-contacts.pdf": "035b177f99870e6b111fe700205d8f3329fec20eb10e58b6c1f4171728e64a93",
+    "manuscripts/sources/separable-contacts.zip": "366e35ec24b23ff82fd56d8c981402672b3b4f2536cc99754fe1edb24b45426e"
+  }
+}

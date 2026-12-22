@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "heilbronn-10",
+    "title": "The Ten Point Heilbronn Problem in a Square",
+    "status": "Written proof",
+    "scope": "Computer-assisted written proof. Exact arithmetic checks 120 triangles, a local second variation and equality under affine normalization. Integer subdivision resolves 29,169,564 initial boxes. No Lean verification is claimed.",
+    "artifacts": [
+      "manuscripts/heilbronn-10.pdf",
+      "manuscripts/sources/heilbronn-10.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/heilbronn-10.pdf": "ce20b741e741cde2d72472c12abea454cce4da3fb1a33196ef4686596b162e4a",
+    "manuscripts/sources/heilbronn-10.zip": "fc6ce8a20e2cbb730db28befa8349d2ccbfdcf47a03df0753694495b3b3077de"
+  }
+}

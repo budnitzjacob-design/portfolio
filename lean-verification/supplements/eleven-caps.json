@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "eleven-caps",
+    "title": "Covering the Sphere with Eleven Equal Caps",
+    "status": "Written proof",
+    "scope": "Computer-assisted written proof. Rational and interval checks reduce 1,249 triangulations to one, isolate a polynomial root and prove equality on all 18 faces. No Lean verification is claimed.",
+    "artifacts": [
+      "manuscripts/eleven-caps.pdf",
+      "manuscripts/sources/eleven-caps.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/eleven-caps.pdf": "16796238b063fcb6cfeead5dd0e8bc7fcf27aaa3458306ca8a6de0d0b3b44773",
+    "manuscripts/sources/eleven-caps.zip": "f5726bbdf696f4a903203404dd378f090b65cccd7be3ebae110622e24480b14c"
+  }
+}

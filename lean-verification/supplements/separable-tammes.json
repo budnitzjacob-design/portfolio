@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "separable-tammes",
+    "title": "The Separable Tammes Problem for Nine Through Twelve Caps",
+    "status": "Main theorem checked",
+    "scope": "Lean 4.36.0 checks Caps.separableTammes for arbitrary unit centers and great circles. It proves the equivalence with open cap separation, both global upper bounds and attainment at all four sizes. The proof uses only propositional extensionality, classical choice and quotient soundness.",
+    "artifacts": [
+      "manuscripts/separable-tammes.pdf",
+      "manuscripts/sources/separable-tammes.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/separable-tammes.pdf": "6dfed8c97f97c71ed47743aa0950ac995f9f3adaeb929af205f243389ee743b2",
+    "manuscripts/sources/separable-tammes.zip": "5dd6df7674382a506d20ed57cc4fbfe44064b4aec33975216be5d767cf45a1f9"
+  }
+}

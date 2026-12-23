@@ -1,0 +1,35 @@
+{
+  "entry": {
+    "id": "square-trisection",
+    "title": "Six Pieces Are Necessary for Square Trisection",
+    "scope": "Lean 4.36.0 checks the closed-piece minimum and finite obstruction (Theorems 1 and 2). The area gap and planar transport equivalence (Theorems 3 and 4) have written proofs. Kernel replay used compiled imports.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/square-trisection.pdf",
+      "manuscripts/sources/square-trisection.zip",
+      "manuscripts/sources/square-trisection-cases-1.zip",
+      "manuscripts/sources/square-trisection-cases-2.zip"
+    ],
+    "declarations": [
+      "Square.Construction.exact_closed_minimum",
+      "Square.Cut.finite_obstruction",
+      "Square.Orbit.residual_minimum",
+      "Square.Rect.minimum_six",
+      "Square.Rect.minimum_six_sets"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/square-trisection.pdf": "5900c2a05853abde3cc99b212615f4866a8c44536aa11dd2bc3c52125bbb8f7d",
+    "manuscripts/sources/square-trisection.zip": "d78004076af943f0f41adc0f1c1a3a21272cd990f470c2065ebaae609f66cc35",
+    "manuscripts/sources/square-trisection-cases-1.zip": "bd7110dcfa902658205870418fff93f9e8976427cd065abb300ee2dbfe45bb23",
+    "manuscripts/sources/square-trisection-cases-2.zip": "b30be143de148884c3a73ac99d87917fbe3ab6ddea208bdc5cfafb60d08794c0"
+  },
+  "lean": "4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verification": "See TrisectionProof/START.md and logs/kernel.log in the source archive. No full from-empty replay is claimed."
+}

@@ -1,0 +1,21 @@
+{
+  "entry": {
+    "id": "total-domination-order",
+    "title": "Minimum order for integral total domination roots in bipartite graphs",
+    "scope": "Lean 4.36.0 verifies the sharp order for every positive r and the equality structure for r ≥ 6 using all coefficients of the two omission polynomials. Kernel replay passed. The equivalence to the ordinary root formulation and connectivity of the examples are explained in the paper.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/total-domination-order.pdf",
+      "manuscripts/sources/total-domination-order.zip"
+    ],
+    "declarations": [
+      "Total.minimum",
+      "Total.realize",
+      "Total.rigidity"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/total-domination-order.pdf": "9206b550c3fc1e59447fc4f04bd60dce389573e58f83ad2587ec2d1a81ca82bc",
+    "manuscripts/sources/total-domination-order.zip": "1d7e9be146ca18980d75492eb79111ee519d307d25a135664f0661d52d2d97e6"
+  }
+}

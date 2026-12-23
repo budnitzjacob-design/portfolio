@@ -2181,6 +2181,17 @@
       "new_source_sha256": "83ea5c4a7f58897b4320d6e0a2af4bf1cb7422ef66f99aa757efaab449031aa6",
       "pages": 2,
       "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/tesseract-18.pdf",
+      "source": "manuscripts/sources/tesseract-18.zip",
+      "old_pdf_sha256": "cbe1737d1a4b91f963ebaffbe8c6ab3ac703ab1be8de33ebdc13bec455b43851",
+      "old_source_sha256": "11c148ce84efee832903e8a6072d868a6c13d72a7b080f316e81ca9d5461567f",
+      "new_pdf_sha256": "c10f97b8f7f9a3eec1f2d2ea6a4818b86202eff3d6c52d333440c668aeaa8950",
+      "new_source_sha256": "e96dc2482a42a883f10a526475d3382a33e6a608ab532c6780caaf01f9c90ba0",
+      "pages": 4,
+      "manual_page_review": "Reviewed every rendered page; check_manuscript_layout.py PASS; normalized text comparison reviewed terminology, caption position, contribution heading, and removal of duplicate compute credit. All non-TeX members, including Lean, exact arithmetic, replay, proof notes and audit files, byte-identical to the pinned reviewed ZIP.",
+      "provenance": "Original PDF and ZIP matched the receipt at b32c6818c4b8a9843aa38e1ebfe15a40e9a5ea1e. Pre-existing revision 648d541876c42487f9a230d9aef6c3239c4e9c66 retitled the paper, used equivalent tesseract terminology and synchronized the manuscript source with a figure and equivalent attainability explanation. The proof statements and verification files remain unchanged."
     }
   ]
 }

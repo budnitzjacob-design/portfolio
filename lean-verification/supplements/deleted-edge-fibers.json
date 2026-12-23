@@ -1,0 +1,21 @@
+{
+  "entry": {
+    "id": "deleted-edge-fibers",
+    "title": "An interior obstruction after deleting one edge",
+    "scope": "Lean 4.36.0 checks the ten-row tables on K₃,₃ with one edge removed, relative interior of their margins, closure under all quadratic exchanges and the extension to independent finite state counts of at least two. Kernel replay passed.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/deleted-edge-fibers.pdf",
+      "manuscripts/sources/deleted-edge-fibers.zip"
+    ],
+    "declarations": [
+      "Deleted.closed",
+      "Deleted.ten",
+      "Deleted.all_levels"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/deleted-edge-fibers.pdf": "3e5e8d896ff549ebf511e81c646658fa2d73816bcfa2d0a3ecaae0529b607e15",
+    "manuscripts/sources/deleted-edge-fibers.zip": "8a8252c4bd9d97a4f1b3212502f971b512087712a7d0b808c3c5a14061c12c13"
+  }
+}

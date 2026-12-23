@@ -1,0 +1,21 @@
+{
+  "entry": {
+    "id": "exponential-markov-width",
+    "title": "An exponential lower bound for Markov width",
+    "scope": "Lean 4.36.0 verifies the doubling recurrence, the three-way obstruction, the indicator encoding and the full binary complete-graph lower bound on 11n + 14 vertices. Kernel replay passed. Padding to other orders is external.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exponential-markov-width.pdf",
+      "manuscripts/sources/exponential-markov-width.zip"
+    ],
+    "declarations": [
+      "Cascade.balanced",
+      "Cascade.primitive",
+      "Cascade.exponential"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/exponential-markov-width.pdf": "e7e7c25b195fa3e94d05f6b772b11f9fd7a1861404194c0d081254f065da1857",
+    "manuscripts/sources/exponential-markov-width.zip": "e2041d3344abef1e947282e397413fb1448af92a11c96fe7b367a31fe76ba982"
+  }
+}

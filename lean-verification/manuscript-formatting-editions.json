@@ -3,6 +3,396 @@
   "review": "PDF text comparison after normalization, manuscript layout checker, rendered page review; mathematical content and formal verification payloads preserved; original replay not rerun for layout edits.",
   "editions": [
     {
+      "pdf": "manuscripts/concatenation-with-a-one-state-final-factor.pdf",
+      "source": "manuscripts/sources/concatenation-with-a-one-state-final-factor.zip",
+      "old_pdf_sha256": "de86f2b76483e006dbcac8f48c68b834189edb76b7cb52461092086fa91a0002",
+      "old_source_sha256": "30e26171f3820e2ea3d1087dfafa7ba6fb3d47b3a1c54dafa29bd4a51847f725",
+      "new_pdf_sha256": "6fe1660d322811d769980bc3573a717f596ab6e05891b51322cebab762244f6d",
+      "new_source_sha256": "606dac49a6f5a257888af226cc10e4eac25116bdcfe6467fa8e65e09e37fd88b",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/a-lollipop-proof-of-closeness-product-density.pdf",
+      "source": "manuscripts/sources/a-lollipop-proof-of-closeness-product-density.zip",
+      "old_pdf_sha256": "9dcda0341ebb82f527e6cfa9e0137fd680b177167bf11fc9f6dcd0d93fdf340a",
+      "old_source_sha256": "4e3c3637726494a8d62510e8593e17888b21278f105b0e8c31e1ad9d07e1e8fb",
+      "new_pdf_sha256": "377b44eadee041fb9500ac44b667f71f480fc3a953a7d98e48040558575cf8a2",
+      "new_source_sha256": "15f95678c434bd378b7c8b7ddf187dbc96457e995b14deb36c3539260852343b",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/fourteen-bit-compositions.pdf",
+      "source": "manuscripts/sources/fourteen-bit-compositions-verification.zip",
+      "old_pdf_sha256": "2ec2071b1e2004d081db62f78a70f1f50a91f50cd87c77d8d5640636068328b8",
+      "old_source_sha256": "9f3f73d7f55f50e302a14cc653783817a83449c54575e602bb5cbb2863d03d9a",
+      "new_pdf_sha256": "5c4955ae76ce7df56f1b1f529ac9154e49e5e901cd43635b0d498e094b21318e",
+      "new_source_sha256": "fa9bc0f2de678ec34046d274f8d6aab1b74dcb509678c4e2667aad3b1b248018",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/binary-upcycles-eight.pdf",
+      "source": "manuscripts/sources/binary-upcycles-eight-verification.zip",
+      "old_pdf_sha256": "c53f41b379d54a32449d0b2e538ab5cfad3fbf9fd169603a783dabac63565942",
+      "old_source_sha256": "2f4a54198dab75071512f45f51bdd1b90a13922cee726c954781e1c519cb8564",
+      "new_pdf_sha256": "61ab6893bea05236e29e5fc68f821e11f7091c78b61ccbb1c8f88b9153cd2b5c",
+      "new_source_sha256": "cfd314c3512a5d461aacd1b1ed276083c0fe3977cce1b082633938e3092e5d5d",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/five-column-covering-schemes.pdf",
+      "source": "manuscripts/sources/five-column-covering-schemes-verification.zip",
+      "old_pdf_sha256": "308fa59eb3c6c357584cf3a62a03306a4d4b6ca048513eb04dd5c184cd3f24f9",
+      "old_source_sha256": "be144863417d81b1e8bc63be57d1243b9dbbab695521e3c79eba96002ce8cba0",
+      "new_pdf_sha256": "5c6fa4c1191438fe45f8785cbf5e72e5ab6964330a5720620ebef25786890748",
+      "new_source_sha256": "09e9cfbb5924c60215d9e9ca71ddb2953a01ca0833a9a749182042f905863f35",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/binary-upcycle-sixteen.pdf",
+      "source": "manuscripts/sources/binary-upcycle-sixteen-verification.zip",
+      "old_pdf_sha256": "e4ae5ded393b1d6561d543ec7abc23de4f9cf64eaff61223155f0a8d160291ec",
+      "old_source_sha256": "5dbc74a6bce727dcb607e9197f237d711e80d255969aee1ce08e964e717aab17",
+      "new_pdf_sha256": "0f4d8c30440fd0a49bf522d69164529eceee2bd3c49ea3effb5fa02fdab563f6",
+      "new_source_sha256": "55725ad661153d7c4c3962f624d945fb4f80442332dda773fc3b61036a8d8d0e",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/proof-6619182a1ac6195c.pdf",
+      "source": "manuscripts/sources/proof-6619182a1ac6195c.zip",
+      "old_pdf_sha256": "ad365da1ead619ad06f025fa8070826e8b675c25c60265ff413b882d757d08a2",
+      "old_source_sha256": "d346807cc8eb8456f9624e3f9c3e37c745ff29e7c6237c078411895822057128",
+      "new_pdf_sha256": "872b6682b91baf8b0a16383bed1cad679cb058ccef88f5ba158d2e9ba0ba464c",
+      "new_source_sha256": "3438b3186036e17d4d3eb6bfd7819a0accb5f0a3013e2b8e2b09632d54129ec8",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/isolated-facets-in-pure-flag-completions.pdf",
+      "source": "manuscripts/sources/isolated-facets-in-pure-flag-completions.zip",
+      "old_pdf_sha256": "d84c20e6b83c682c3fd32c1047c41a6b8b38070cc4a2e57669e76a0e6bc49666",
+      "old_source_sha256": "8a5421be3849aa74166dec813b706567de2e9ef775c8a797b6fb8770a6b8da27",
+      "new_pdf_sha256": "5637b4edbcf040d0359eec951139bb128102fbc8211d4018d98511648190a501",
+      "new_source_sha256": "07cd3af3fcfdfe454b2d05dcafbdf59539c699221f124afd59113573bfcfde00",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/proof-e47b00ad1cbc9706.pdf",
+      "source": "manuscripts/sources/proof-e47b00ad1cbc9706.zip",
+      "old_pdf_sha256": "cb6826b6c4aadb10b0da747c28f1990fc88e00ffd5c18d62fcef65b0f1b0f8a6",
+      "old_source_sha256": "5018dee3b813d5bc482a3c5e7f6f8b85e246e2d42e7dc21ff2f08788e9a9ac65",
+      "new_pdf_sha256": "8f454619aeb051c1cb12c38d22fa5986d791079dfc8c59d1fd446ae0f3b526f9",
+      "new_source_sha256": "76fd5625145b6cf6a7e051e71a298376c54b1c29e88fd37d0f3d87f6549ac2de",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/homometry-and-progressions.pdf",
+      "source": "manuscripts/sources/homometry-and-progressions-verification.zip",
+      "old_pdf_sha256": "c47b7e31b40d24b943a8ad55787540617bb47397bedd8892ce27f540decf64dd",
+      "old_source_sha256": "fe14c3d15180461d4a736fba869e367f4401b019f3d6c48b90974c05215b0fa4",
+      "new_pdf_sha256": "757acc042d6d1b01b71f9f9b2730a78c97a8e597eb9f50052d8cc8a30159cd11",
+      "new_source_sha256": "c918f1792f9507dc5890b70915b8c36a35bda990f6c4b221f8caa92e34f0faee",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/proof-5b252ad465b9ddd0.pdf",
+      "source": "manuscripts/sources/proof-5b252ad465b9ddd0.zip",
+      "old_pdf_sha256": "c3ec68a6f79568eea47a6626da1c7808aa8103e3b69b4e39a1354cc1feb3ff1b",
+      "old_source_sha256": "9d271284b301d3e0245fae7b358f64aeababbd425a3c484f0f96264b5785c67f",
+      "new_pdf_sha256": "40433263721c4e4ea3973e7afe2127d2c7b69aa6be5d1751472363f45fedb245",
+      "new_source_sha256": "f199b28353ad8815059f341d88c29a0d442e6ee1d6e99b8156c7436fcc4d819d",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/block-rotation-prices.pdf",
+      "source": "manuscripts/sources/block-rotation-prices-verification.zip",
+      "old_pdf_sha256": "c5650866f0f932c8b66576d72ed0c6dc5447a48002d5710ca4d16095a31c9917",
+      "old_source_sha256": "621ab71ecd7b00aa018bf473eafddb7da28d8831f8f65be20b6f014e81329a73",
+      "new_pdf_sha256": "2d705bd8d782e25681ef8c75a75d285e4002eaa977f1065d3a9036e29a0c75ee",
+      "new_source_sha256": "3fb2e8aaa10f1cef1b43c06bbb44f6e1c56d0a8480ff2d67f10f70652c26b44b",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/binary-upcycles-unbounded.pdf",
+      "source": "manuscripts/sources/binary-upcycles-unbounded-verification.zip",
+      "old_pdf_sha256": "8ab1a3c4ac5b0d630cc9bc132ccd737d950099f74e1b13c704b1102562e9b1d3",
+      "old_source_sha256": "8f6f0b416f552775fe1f364aab104289285a8c8556c3ea277bc873842f3a6b1f",
+      "new_pdf_sha256": "84cb59813de682553c493072f09d83180d3bdedfbf835aa23d52eb5e0a034bff",
+      "new_source_sha256": "055d627a3021b0ee22a64ef0402b006c627ef6f158708a730e92f216c2aeb0bc",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/four-letters.pdf",
+      "source": "manuscripts/sources/four-letters-verification.zip",
+      "old_pdf_sha256": "8ff69c5caa73bef63f29951a68c5690601c605f7eeb3a306e84879e21f997e64",
+      "old_source_sha256": "103eb9e40346b4bd0f3e6c373b712250f24107cad123d62f75cbad710c4bd46c",
+      "new_pdf_sha256": "d37d8bf7a117d1d72badcd9a1f4b0eb0bbfbddc159b2cf9e8f3dc34df2cc22ab",
+      "new_source_sha256": "5252898ba0e67f055ce696a2195bccdf7b01fb6bd2e8503ea2ae66e07144d394",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/assigned-throws.pdf",
+      "source": "manuscripts/sources/assigned-throws-verification.zip",
+      "old_pdf_sha256": "3138fdb43550a511296e752bcd57bfab24f8dbc9dc48a1b7a6982d411e4786a5",
+      "old_source_sha256": "b7719395414b4bdbc7fff22f2675baec4ba2e412332e520c7e8f84b745ec4ea5",
+      "new_pdf_sha256": "bc03ee79db7505b2809da11ccee079c0491d5e3a58a77152dbe58af9ddbcf9f4",
+      "new_source_sha256": "df0ce72b7bcaf1d37c37d870c9dabccb1dd64ea93ad1396a248de2efafedf1c2",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/consecutive-affine-samples.pdf",
+      "source": "manuscripts/sources/consecutive-affine-samples-verification.zip",
+      "old_pdf_sha256": "977f1b29c2c7563de396b68c7138f8d0402917cddf01157f9ec3ac8c7a1d0872",
+      "old_source_sha256": "27c53a72e18d1672fd3ff74abb52a8962e431ec19c030fb2117600aaa2a3a41b",
+      "new_pdf_sha256": "1be1ad83d9b2f6ba03566a74d19d5975d55161470fec45dd15bc6c6fea4ed443",
+      "new_source_sha256": "c331ee0ac8ec755fd3dd03f480fea22bd633bcc5b61f4a4492a789472541c000",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/missing-window-layer.pdf",
+      "source": "manuscripts/sources/missing-window-layer-verification.zip",
+      "old_pdf_sha256": "db25b93799c5d6d3ad8c00ef13b1efddbf20e01b88ce349e77393206eb7a9fd7",
+      "old_source_sha256": "8e815f418e3b6ce59817e81712fa3d6a4a9340a371e8ef5c6a201120c3fee2be",
+      "new_pdf_sha256": "200dcf94699671177dd8adf614ec4ba5fe38a470041f3e12b093b7295b686ac7",
+      "new_source_sha256": "2e07eda299e5862ad955c435bbda9f644341b224235f0f2df7a7d01c90bc6a9c",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/odd-block-rotations.pdf",
+      "source": "manuscripts/sources/odd-block-rotations-verification.zip",
+      "old_pdf_sha256": "097f644466bfd8f3cba110ec44fbe9f92df7cbe05ed0a629d452f6148ebae662",
+      "old_source_sha256": "72e1e7ba99a3afacb001eddd3d90b48bf71a4b444ef677abad9463a5e1474da7",
+      "new_pdf_sha256": "2be3b2cf46218d2b436fc6ac774fd82920f5abc57070ec99525395d6f61e51b1",
+      "new_source_sha256": "f03b18441c09279bce600c92cf8b8e1c5624da905d58bbda48c4a9f99a9acf46",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/linear-size-forcing-in-minimum-wiener-orientations.pdf",
+      "source": "manuscripts/sources/linear-size-forcing-in-minimum-wiener-orientations.zip",
+      "old_pdf_sha256": "c603d92a3c576dfe8bab0ed23e7586f97337cea7810d7d5cf8f2e2ce4557b245",
+      "old_source_sha256": "40b716ddeb5e11a83bdf5c07a5ed3a0bc8bda0957aac198361e672998fd0df33",
+      "new_pdf_sha256": "edf51b74824b6d4541e008337da9cd609578d952fcd1ccbb786bc6917676dd7f",
+      "new_source_sha256": "9455acc1671606027a059e5cdbbe8e7801df06d8cfcd5d781bccd1d37e84a78d",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/one-neighbor-square-grid.pdf",
+      "source": "manuscripts/sources/one-neighbor-square-grid-verification.zip",
+      "old_pdf_sha256": "d3390728e83087b23ba5bc16ccc7abad8954ec5fbd5e10a504869b21917c6105",
+      "old_source_sha256": "6e0db9d79aa23d8ca7a3e2816df3afaa49ff69b5a7eeb1884d1c6e3c94a29e74",
+      "new_pdf_sha256": "ee9233333146318ead7d950a5ec145a465aa82b13b9cff13e52cb4961b382b4f",
+      "new_source_sha256": "195baa02045e86ff410e269ba4f520e8aaaf6a8fe70a22e6d2764e7a71a9e27d",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/least-slicing-multiplier.pdf",
+      "source": "manuscripts/sources/least-slicing-multiplier-verification.zip",
+      "old_pdf_sha256": "028fc73e2f3e21a9b8b4d75a9a916f3735e1365b33887a7027f53e87391e1f5f",
+      "old_source_sha256": "4a23c27bc77841899a6774b3fb849c4e168df8eb9ab5f3675edce704795abd38",
+      "new_pdf_sha256": "6a605f62186ea2392bd6a70de79ec1cd0ea124805bce0e0aab160f76c358cb5f",
+      "new_source_sha256": "c8e8d8aaa7433fee037280026f50865ecb454f29aa394c36a705ba8792b5590e",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/periodic-antipodal-sums.pdf",
+      "source": "manuscripts/sources/periodic-antipodal-sums-verification.zip",
+      "old_pdf_sha256": "f05a1c97ed81f383bb22ab955acfa7c77236458a5fd17703a2f63c71447af235",
+      "old_source_sha256": "9b436599a9120e322d61c52b9d5d8ec1b24370b230b6e61f90801dd18e8c0324",
+      "new_pdf_sha256": "462434f4e18e662289b1c84d91891dccf7cf36ad16308dd5d730ea7323ccf435",
+      "new_source_sha256": "3f1ed4dc927f5c1bb2b4249aaf165fa7a404a809f7f12b0042ce60516649cc9b",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.0006567513368983957
+    },
+    {
+      "pdf": "manuscripts/prime-passing-growth.pdf",
+      "source": "manuscripts/sources/prime-passing-growth-verification.zip",
+      "old_pdf_sha256": "0c8e38b23f0b4d8cf1c38b3726478f361f7405721dcce05da868b233afb29f0b",
+      "old_source_sha256": "3bf778ed6fe5073c328e03db76202637e58c56c82cd31b8d679d291f5912c621",
+      "new_pdf_sha256": "7acc5df0c2585a424290ad76fffd7d664107e626e4b19252cf6bb029e06bb991",
+      "new_source_sha256": "cbc035004e386245e69e9ac935be0eb98c9746201bfa5d89c37ed40614998bd6",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/prime-passing-cycles.pdf",
+      "source": "manuscripts/sources/prime-passing-cycles-verification.zip",
+      "old_pdf_sha256": "4562eae54d37cd1000eddbb3f4f55652a55c3c12ac661a8080ddbf2493eb5900",
+      "old_source_sha256": "c37b8aab901690421a1159ad6e076be994613dd8163c1e69bf56d28286085ba3",
+      "new_pdf_sha256": "eae5b0ab4e46b416906d40e872ebe1b3b5605f9b7f0a5ce2f8292006bca8db02",
+      "new_source_sha256": "53a6d4a20d1666c8bbcf978cc902873497c590d9cc807f4a15a31e283ad7250e",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/reduced-graphs-attaining-inertia-equality.pdf",
+      "source": "manuscripts/sources/reduced-graphs-attaining-inertia-equality.zip",
+      "old_pdf_sha256": "75c189829e582db9b8e68d5d2ea55db6b965acf9e0ca946d05f99e5ac1aec217",
+      "old_source_sha256": "609893282d768d14de563d5d283d29fbb6b99c26ff98e83857251e3a8931dd4b",
+      "new_pdf_sha256": "53277c0c9971e1c7eb714ca605d126dbad2b6d70eee77158a1661e78a011f199",
+      "new_source_sha256": "f969b6ed7dc018757a06b0fb2b1dc5b6403e4412b23dd9ab8f1d959b35556525",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/signed-period-criterion.pdf",
+      "source": "manuscripts/sources/signed-period-criterion-verification.zip",
+      "old_pdf_sha256": "d703a54b1de0a0c1ac322b7d67865f0637fee813f1afc4e048f6ff34f6a8844e",
+      "old_source_sha256": "f9dab5de1198116d4c9f44eb9970aa901b488ff1d01efb9e25674a992fd12c14",
+      "new_pdf_sha256": "432e7781e3445aef598e4ad9402c1b0d898de1e276a2d49574b94e3caf2ca836",
+      "new_source_sha256": "39bcd7d80dd83757ea0fb3fa028d10fb5fb7b276b9a54a8f647298b1afcf9b78",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/prime-square-third-decks.pdf",
+      "source": "manuscripts/sources/prime-square-third-decks-verification.zip",
+      "old_pdf_sha256": "18cecc0652d8921868bb28f6ea3086a44690603a59bb3a2b70c183b70d71f845",
+      "old_source_sha256": "e89c1854c10a747c240327e4670d402782b95e6e917c8b8998a56c263a3a3408",
+      "new_pdf_sha256": "adaa0e225eb9d8a9ab3b9aff94d7a9ed72ce3897290d30e7a3fc022744822e0e",
+      "new_source_sha256": "9d24220dd528a950d8aa78103a136937d337fd637893e3a042910258013341c3",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.0004227941176470588
+    },
+    {
+      "pdf": "manuscripts/six-pinwheel-tasks.pdf",
+      "source": "manuscripts/sources/six-pinwheel-tasks-verification.zip",
+      "old_pdf_sha256": "058a351f0c7cadb836018801a39dd078e4bd10e9d7e82c386a725fd9322f6a2b",
+      "old_source_sha256": "d2b64a665c40912d5d1c0d6812d0521a911b2b8861e2220b5e8e548cda06ddce",
+      "new_pdf_sha256": "4a2c4e581beec4aacb25980fac204d7080b43c73bcbfc7952424a790c097d45d",
+      "new_source_sha256": "ee06df5b63556b8d22becf1faa43ddfb1dcf704f0c4dbfdd3be3345417ccc1fc",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/sorting-span-six.pdf",
+      "source": "manuscripts/sources/sorting-span-six-verification.zip",
+      "old_pdf_sha256": "4ebf62ad2351a275f3581493b65901b8ba914742a360e861e70722b6008894df",
+      "old_source_sha256": "9558b4a176a296dcae171859ce5d687bdd2df5470e5fbad0cc0937fe4a5d8cd8",
+      "new_pdf_sha256": "6e7b681e5f11fa6e5217ac3c8fd92222b954318e92ceaea8be0aa17d05aa3905",
+      "new_source_sha256": "91c742402b495457e8d48c27b25cb96254da3c378e47701f9417d5d2533414ca",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/third-deck-depth.pdf",
+      "source": "manuscripts/sources/third-deck-depth-verification.zip",
+      "old_pdf_sha256": "56e175d9065844d7c4ab238363ab107857a689b67e6f5131be5bf13a04a93c4f",
+      "old_source_sha256": "d88dab88e746dd921ef7f7467c81850ff3d6f4e694128ef759c187a51daa3fd6",
+      "new_pdf_sha256": "712cef8bb0bad51f4d1e5b5a8d0bdc62ec92a2e8e90e435a5bff25e6641eef81",
+      "new_source_sha256": "d089c69f165ffbfcbbe6f3e2e0a1388dee8a2bf3e450a40aa720cae88fa378b6",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/three-site-distance-ambiguities.pdf",
+      "source": "manuscripts/sources/three-site-distance-ambiguities-verification.zip",
+      "old_pdf_sha256": "d1d2d55a766d7d7a264d8e8c8a48ffc6739af1c2858ad6fcc72e71603b1cc36f",
+      "old_source_sha256": "020ad2674afbe042008d29fab46b0a157d6023e498ca09f10c9e724f7706367a",
+      "new_pdf_sha256": "f213f905d60807e72d8caa32c0bdeb6f00b636c1d0ccf1a9f1431e1599db9173",
+      "new_source_sha256": "f6c10f8af9a769977db9110a28d1f50a173788289916da3088892576266e7c76",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/third-deck-fibres.pdf",
+      "source": "manuscripts/sources/third-deck-fibres-verification.zip",
+      "old_pdf_sha256": "3e569d5775871344c1f93a762dad7bf633edd6dc5ee3b0180c94478a9ecb1138",
+      "old_source_sha256": "983424b590509574dd387fa58c14ab92f429198e524ad504cf7203244670a879",
+      "new_pdf_sha256": "c1f66ca473dfc510077e3a2a5b3237f5dc36f4aa47c0e40526a3197034f62312",
+      "new_source_sha256": "42505c6993fc20b1fb133946c7ef20b0aadd89d98ec14c9190fe1c86e16b2212",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.0002840909090909091
+    },
+    {
+      "pdf": "manuscripts/static-pricing-conditions.pdf",
+      "source": "manuscripts/sources/static-pricing-conditions-verification.zip",
+      "old_pdf_sha256": "d105a3f8c556b457782e7acf2b9d027e9ddb966fa37d448e29b7ae95a41ecf84",
+      "old_source_sha256": "3914d6bf575c25aa577d6898824ebc39f1215cfaa2eb207b90e79b5bb8d5af19",
+      "new_pdf_sha256": "672d6b0776e028dd7d0cedd1dc1123eaa7330c4c308fd5ef23d29c78637169f4",
+      "new_source_sha256": "7e37d56d453d9cdb15fb1ac2a41e759d795275220f74d3cbebe1bcc9959741ac",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/three-sites-square-period.pdf",
+      "source": "manuscripts/sources/three-sites-square-period-verification.zip",
+      "old_pdf_sha256": "7272ac72f54b58c18fee7494328ee68fcd579853b2d7cb4a66eb1a8317ea4e15",
+      "old_source_sha256": "9155c271fe26db7ec21063906a920ac20c5eee1732d78c01c4782a067f721d32",
+      "new_pdf_sha256": "74bdd6d8fc526ce1dcabb53cc9ec01bf600a607d98d14231e7e454273f16b844",
+      "new_source_sha256": "363881341754e843e3231fd1c0de0bf423211795c2a7338eae58cf2513b5f218",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/twelve-lattice-directions.pdf",
+      "source": "manuscripts/sources/twelve-lattice-directions-verification.zip",
+      "old_pdf_sha256": "64b723e41396fcca4d39190144d7aa60ce780c8a8a080aec24966a9384af4615",
+      "old_source_sha256": "4b394d87a658ba5c0c160d1a5225ce6d1b94162971a66329f1c980c0ffb57173",
+      "new_pdf_sha256": "ba4fe24c9aecd49c3f78e5ed7baddf3a6fb3d08270dff69c31aa54ee1e9fa576",
+      "new_source_sha256": "afe232858cf31c49282e0a5d69ff0488a453d5965dd341412b8ac19b5e7957f3",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/tripling-pinwheel-deadlines.pdf",
+      "source": "manuscripts/sources/tripling-pinwheel-deadlines-verification.zip",
+      "old_pdf_sha256": "df19852bee3306ef5d5dff370c850f49ebe1d5a0f11b55334e9d2b0b068a2762",
+      "old_source_sha256": "dc28a95a46ddf441509810825e29e64343338952c017702fa929235c347c192c",
+      "new_pdf_sha256": "6ec3764d2aab9b636e8e77b424731c61f7450d6c79a282bd7fce5c4f3ee0eaba",
+      "new_source_sha256": "70a941b7f39a62507aa1a8de633d2fc7a984671e34feff24696408bfed86b364",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/equally-spaced-wildcards.pdf",
+      "source": "manuscripts/sources/equally-spaced-wildcards-verification.zip",
+      "old_pdf_sha256": "57c7d26ed2b8ccdad7744a4cb0a4c7c7078b10662ccae23e175ccaea12b5ff00",
+      "old_source_sha256": "cb58b59e4fa106cc8a80a5016e5e7c53d7e644ff6f46034e9a1527f52b1774ea",
+      "new_pdf_sha256": "7406c1bec10600d4322d8710ff12c013c6a1587d7f6d6c1e65fcccfa93b1e7ec",
+      "new_source_sha256": "51742117d5ec610702d16d2fb3ec3ddfe35aeaaa7122e5f88069c5ea493cd894",
+      "pages": 4,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/six-holey-pentominoes.pdf",
+      "source": "manuscripts/sources/six-holey-pentominoes-verification.zip",
+      "old_pdf_sha256": "a2c9ec0b23dc13551fe728ba1ff4bb184aa2c928cef87592fe46a15188650dfe",
+      "old_source_sha256": "9d81250a96e9f082e665bae0f377503a224a6b22988f7219ad6d33c1ef9f504f",
+      "new_pdf_sha256": "cbcd33db8ba585f92019d361ed3008f641ebfd378dd0d4ed5dea3b49b14409f5",
+      "new_source_sha256": "5cb139d6416ec67840a005413f703c0705da924732cbbef79ec3b61b23dbee2e",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/counterpoint-maximality.pdf",
+      "source": "manuscripts/sources/counterpoint-maximality-verification.zip",
+      "old_pdf_sha256": "8c6fcb82f5065ef45922366498be98afa8f359db6997ad5932352fadefac6c19",
+      "old_source_sha256": "7306a9f6a0c43d8f8a0e4b015d2fed60c61010b5c5b36336f1061b096c942c8b",
+      "new_pdf_sha256": "37404dc18ae463bb0a82d795414496c4b36d81143014d2e6345f7dcd2b5fd4c4",
+      "new_source_sha256": "ff2390a9589b6636ebd60ea5fc2bae3b76d409bdea72237965e2fe4c08c85f76",
+      "pages": 4,
+      "max_changed_pixel_fraction": 0.0011898395721925135
+    },
+    {
       "pdf": "manuscripts/c4-third.pdf",
       "source": "manuscripts/sources/c4-third-verification.zip",
       "old_pdf_sha256": "c50accd0c40a07d5b6c27aa6b743781118464717c6214697984cdf3726594178",

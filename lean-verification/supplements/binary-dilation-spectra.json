@@ -1,0 +1,23 @@
+{
+  "entry": {
+    "id": "binary-dilation-spectra",
+    "title": "Dilation spectra of binary graph marginals",
+    "scope": "Lean 4.36.0 verifies the full classification in both directions, gives explicit graph order and witness size bounds, and transfers the construction to ordinary square grids. Kernel replay passed.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/binary-dilation-spectra.pdf",
+      "manuscripts/sources/binary-dilation-spectra.zip"
+    ],
+    "declarations": [
+      "Tracks.complete_classification",
+      "Tracks.grid_classification",
+      "Tracks.all_spectra",
+      "Tracks.grid_spectra",
+      "Mesh.grid_coords"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/binary-dilation-spectra.pdf": "fd4bf464535488235f5ebf72d3e9c580c305fa3304726090aa4c7d75bc4b0333",
+    "manuscripts/sources/binary-dilation-spectra.zip": "49b96dc9f9c6613a767df96534560a67c5674045bd57321eb43c88dac38d41ca"
+  }
+}

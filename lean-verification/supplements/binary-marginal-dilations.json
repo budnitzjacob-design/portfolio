@@ -1,0 +1,25 @@
+{
+  "entry": {
+    "id": "binary-marginal-dilations",
+    "title": "Large dilation factors for binary graph marginals",
+    "scope": "Lean 4.36.0 verifies both directions of divisibility for all multipliers, for every order from 126 and for ordinary square grids of side 7s. The quadratic exponent bound holds from order 192. Kernel replay passed.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/binary-marginal-dilations.pdf",
+      "manuscripts/sources/binary-marginal-dilations.zip"
+    ],
+    "declarations": [
+      "Dilation.match_full",
+      "Dilation.index_zero_of_match",
+      "Dilation.binary_exact",
+      "Dilation.every_order",
+      "Dilation.quadratic_dilation",
+      "Dilation.grid_exact",
+      "Mesh.grid_coords"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/binary-marginal-dilations.pdf": "52d65c26824a72c7e93d74d483ff200280a6d2be71d9776bd5343cc8f186862e",
+    "manuscripts/sources/binary-marginal-dilations.zip": "8a608185473f464096eeb9c8f55eef4961430c26f7a973a9968a2f2f4c520a56"
+  }
+}

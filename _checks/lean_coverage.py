@@ -102,6 +102,34 @@ def main(root):
             raise ValueError(f'Coverage statement differs for {ident}')
         if links != set(row['artifacts']) or any(path not in hashes for path in links):
             raise ValueError(f'Update the reviewed artifacts for {ident}')
+    # Formatting editions retain the original replay and its historical hashes.
+    # Bind each reviewed PDF/source pair to the original register before using
+    # its new digest. This does not assign new proof statuses or replay results.
+    edition_path = root / "lean-verification/manuscript-formatting-editions.json"
+    if edition_path.exists():
+        receipt = json.loads(edition_path.read_text(encoding="utf-8"))
+        if receipt["kind"] != "formatting-only":
+            raise ValueError("Invalid manuscript formatting receipt")
+        seen = set()
+        artifact_pairs = [(set(row["artifacts"])) for row in rows.values()]
+        for edition in receipt["editions"]:
+            pdf, source = edition["pdf"], edition["source"]
+            pair = {pdf, source}
+            if (not pdf.startswith("manuscripts/") or not pdf.endswith(".pdf")
+                    or not source.startswith("manuscripts/sources/") or not source.endswith(".zip")
+                    or not any(pair <= artifacts for artifacts in artifact_pairs)
+                    or seen & pair):
+                raise ValueError(f"Invalid formatting edition: {pdf}")
+            for path, original, revised in (
+                (pdf, edition["old_pdf_sha256"], edition["new_pdf_sha256"]),
+                (source, edition["old_source_sha256"], edition["new_source_sha256"]),
+            ):
+                if hashes.get(path) != original:
+                    raise ValueError(f"Formatting receipt does not match original review: {path}")
+                if len(revised) != 64 or any(c not in "0123456789abcdef" for c in revised):
+                    raise ValueError(f"Invalid reviewed edition digest: {path}")
+                hashes[path] = revised
+            seen.update(pair)
     suffixes = {'.pdf', '.zip', '.lean'}
     for path in (root / 'manuscripts').rglob('*'):
         if path.suffix in suffixes and path.relative_to(root).as_posix() not in hashes:

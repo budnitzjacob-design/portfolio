@@ -1,0 +1,35 @@
+{
+  "entry": {
+    "id": "inscribed-volumes",
+    "title": "Maximum Volume with Thirteen, Fourteen and Fifteen Vertices on the Unit Sphere",
+    "scope": "Lean 4.36.0 checks the clipped face reduction, angle estimates, stationarity, cancellation, comparison with equality, contraction lemma and basic interval operations. Three native replays check all 72 face certificates. The connection from the computation to the real inequalities and the convex hull argument remain written proofs. The graph classifications are external.",
+    "status": "Partial Lean proof",
+    "artifacts": [
+      "manuscripts/inscribed-volumes.pdf",
+      "manuscripts/sources/inscribed-volumes.zip"
+    ],
+    "declarations": [
+      "Eleven.FaceGram.normalized",
+      "Eleven.FaceGram.stationary",
+      "Eleven.FaceGram.score_cap",
+      "Volumes.critical",
+      "Volumes.face_bound",
+      "Volumes.eliminated",
+      "Volumes.cancellation",
+      "Volumes.assemble",
+      "Volumes.contraction_zero",
+      "Volumes.encl.add",
+      "Volumes.encl.sub",
+      "Volumes.encl.mul",
+      "Volumes.encl.sqrt",
+      "Volumes.encl.inv",
+      "certificate13",
+      "certificate14",
+      "certificate15"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/inscribed-volumes.pdf": "a0a36e4039fc480432a22c1cdd69d123dcc0de5b2713c833044ddb08f9671c14",
+    "manuscripts/sources/inscribed-volumes.zip": "3a8b6b38e084d5a80cfd85f1db83b299c5789d770766c597f791b7080df64df7"
+  }
+}

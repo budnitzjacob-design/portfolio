@@ -1,0 +1,23 @@
+{
+  "entry": {
+    "id": "markov-treewidth",
+    "title": "Unbounded Markov width at treewidth nine",
+    "scope": "Lean 4.36.0 checks exact treewidth via rooted tree decompositions and a ten-vertex clique, the binary tables, their edge counts and failure of every proposed degree bound at treewidth nine. Kernel replay passed.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/markov-treewidth.pdf",
+      "manuscripts/sources/markov-treewidth.zip"
+    ],
+    "declarations": [
+      "Strip.strip_width",
+      "Strip.obstruction",
+      "Strip.nine",
+      "Strip.fixed_width",
+      "Strip.no_function"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/markov-treewidth.pdf": "3882a733a518476e66914a36860cf1d3f3f6bebb3a02f823c3ad9c435af6b237",
+    "manuscripts/sources/markov-treewidth.zip": "a32eff9772216eef9ea06508b8ce2e7d055e8f2ed77d8f0e0ac565f99b306725"
+  }
+}

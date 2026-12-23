@@ -408,7 +408,7 @@
 
   <div class="title">
     <!-- The archive builder synchronizes the displayed totals with the ranked rows below. -->
-    <h1 id="kill-title" aria-label="Kill count: 37">KILL COUNT: <span class="num" id="count" aria-hidden="true">37</span></h1>
+    <h1 id="kill-title" aria-label="Kill count: 38">KILL COUNT: <span class="num" id="count" aria-hidden="true">38</span></h1>
     <p class="tagline">
       <svg class="sprite" viewBox="0 0 11 8" aria-hidden="true"></svg>
       <span>CONJECTURES, THEOREMS AND OPEN QUESTIONS SHOT DOWN</span>
@@ -427,7 +427,7 @@
     </div>
     <ol class="list" id="list" tabindex="0" aria-label="Disproved claims. Scrollable list."></ol>
     <div class="board-foot">
-      <span id="tally" aria-live="polite">37 LIKELY PRIORITY</span>
+      <span id="tally" aria-live="polite">38 LIKELY PRIORITY</span>
       <span class="hint" id="hint">SCROLL FOR MORE</span>
     </div>
     <noscript><p>This list needs JavaScript. Public proofs are linked from the <a href="/mathematics" style="color:#35e6ff">proof archive</a>.</p></noscript>
@@ -466,6 +466,9 @@ const SECTIONS = [
 ];
 
 const KILLS = [
+  { group: "priority", who: "Develin–Sullivant", claim: "Conjecture 2.5 on treewidth and Markov width",
+    kill: "Markov width is unbounded even among graphs of treewidth exactly nine.",
+    links: [{ slug: "markov-treewidth" }], lean: true },
   { group: "priority", who: "Develin–Sullivant", claim: "Conjecture 2.4 on planar Markov width",
     kill: "Square grids have unbounded Markov width. A 7n by 7n grid requires moves of degree at least n for every n ≥ 3.",
     links: [{ slug: "grid-markov-width" }], lean: true },

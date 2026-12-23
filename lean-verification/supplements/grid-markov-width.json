@@ -1,0 +1,25 @@
+{
+  "entry": {
+    "id": "grid-markov-width",
+    "title": "Unbounded Markov width on square grids",
+    "scope": "Lean 4.36.0 checks the square-grid obstruction, projection of arbitrary paths and width comparison using explicit counts and equal-size exchanges. Kernel replay passed. The near-quadratic corollary uses an external complete-graph theorem.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/grid-markov-width.pdf",
+      "manuscripts/sources/grid-markov-width.zip"
+    ],
+    "declarations": [
+      "Mesh.grid_coords",
+      "Mesh.obstruction",
+      "Mesh.unbounded",
+      "Mesh.transfer",
+      "Mesh.joint_iff",
+      "Mesh.comparison",
+      "Mesh.no_grid_bound"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/grid-markov-width.pdf": "f095484ad0d4756bfa9aec2d2fe9ff1fee4ae062f80d8c4056705840e0260b9a",
+    "manuscripts/sources/grid-markov-width.zip": "8ac6fd0ac417b2b63122f8cd24623f9437dc3f165218d7ec7c0475a5a4faed36"
+  }
+}

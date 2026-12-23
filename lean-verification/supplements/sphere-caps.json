@@ -1,0 +1,29 @@
+{
+  "entry": {
+    "id": "sphere-caps",
+    "title": "Equal Caps on the Sphere: An Exact Formula and a Shared-Edge Bound",
+    "scope": "Lean 4.36.0 checks the finite algebraic formula, the small cases, the unique scalar root, the lower bound for arbitrary coverings, the eleven-cap specialization and the band construction. Numerical output from the separate calculator is outside the proof.",
+    "status": "All stated results checked",
+    "artifacts": [
+      "manuscripts/sphere-caps.pdf",
+      "manuscripts/sources/sphere-caps.zip"
+    ],
+    "declarations": [
+      "Caps.single",
+      "Caps.small",
+      "Caps.exact_formula",
+      "Caps.shared_bound",
+      "Caps.three_angles",
+      "Caps.eleven",
+      "Caps.unique_level",
+      "Caps.lower_bound",
+      "Caps.refined",
+      "eleven_level",
+      "Bands.band_cover"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/sphere-caps.pdf": "eed043dffb5e9430a6fb93b1732ff9f90c4757505457b6af3a6d32ec4ec38d03",
+    "manuscripts/sources/sphere-caps.zip": "759ac6c26b3b056c59ec91960369f5bac13d297bbd339212f65ef26df03dd8b3"
+  }
+}

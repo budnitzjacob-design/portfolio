@@ -1,0 +1,25 @@
+{
+  "entry": {
+    "id": "superexponential-markov-width",
+    "title": "Superexponential Markov width of complete graphs",
+    "scope": "Lean 4.36.0 checks the five-block encoding, all orders from 192, failure of every fixed exponential bound and transfer to square grids of side 7s. Kernel replay passed. The toric interpretation is external.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/superexponential-markov-width.pdf",
+      "manuscripts/sources/superexponential-markov-width.zip"
+    ],
+    "declarations": [
+      "Square.square",
+      "Square.unbounded_rate",
+      "Square.all_orders",
+      "Square.quadratic_exponent",
+      "Mesh.grid_coords",
+      "Mesh.comparison",
+      "Mesh.grid_rate"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/superexponential-markov-width.pdf": "113785495c210e9e44c7821fdca9104508492c55abc1763d79dd1436c15d8f71",
+    "manuscripts/sources/superexponential-markov-width.zip": "5c4f8e5a45ee2d107c09edd84099bb3ed8d30ad82fcd67653c197408ab994363"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "entry": {
+    "id": "cubic-independence-quotient",
+    "title": "A negative coefficient in a cubic independence quotient",
+    "scope": "Lean 4.36.0 verifies both graphs from the full independent-set enumeration, the factorizations, degree four, simple root at −1, negative and zero coefficients, and failure of unimodality for the 110-vertex graph. Kernel replay passed. Connectivity is explained in the paper.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/cubic-independence-quotient.pdf",
+      "manuscripts/sources/cubic-independence-quotient.zip"
+    ],
+    "declarations": [
+      "Peaks.remark44",
+      "Peaks.zero_exact",
+      "Peaks.counterexample",
+      "Peaks.zero_example"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/cubic-independence-quotient.pdf": "a129daa8e188e3d771f832b54dc17e932336cdd3992296c59c0c1374771815bb",
+    "manuscripts/sources/cubic-independence-quotient.zip": "1d7de63650edc9070ec7e9220846354533f57fe604bc6c97143025b1202c9cf1"
+  }
+}

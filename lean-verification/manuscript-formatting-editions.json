@@ -393,6 +393,176 @@
       "max_changed_pixel_fraction": 0.0011898395721925135
     },
     {
+      "pdf": "manuscripts/dependency-floor.pdf",
+      "source": "manuscripts/sources/dependency-floor-verification.zip",
+      "old_pdf_sha256": "dacf72a56e412388c93523ddce6c96fa633283ce17cf09f740f09169e0c85342",
+      "old_source_sha256": "bd5db089bbcc41c12fc12d2d438f89f2c0ccbd0abc76be85b460b4c04c67bb98",
+      "new_pdf_sha256": "d9150b6dd1f292efb30d7aa8d74ebb18b5ad3902d3f3bea5ce5880f48882cae0",
+      "new_source_sha256": "6b3e81124d272d879bd5e4d82dce562eafcbdb972ecae17f83abb5b17fcf618a",
+      "pages": 4,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/eight-lattice-x-rays.pdf",
+      "source": "manuscripts/sources/eight-lattice-x-rays-verification.zip",
+      "old_pdf_sha256": "50bc7dbee3dc161f2631d56477dcc2ca19bb0907ec7332e768a212cedfba0c17",
+      "old_source_sha256": "da70711d6545f28074a6146c7882bbe2577b66896c3465b924eb9ded11c18891",
+      "new_pdf_sha256": "211ddf83f821b859f46e7b14b0a68eab76f573d7bd82bd46994e657739845a1c",
+      "new_source_sha256": "1c065f5bf25cc9769fa15b415b008c427aeaab3471804deef8b0655c7f324fbb",
+      "pages": 4,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/gain-counts-and-fourfold-symmetry.pdf",
+      "source": "manuscripts/sources/gain-counts-and-fourfold-symmetry.zip",
+      "old_pdf_sha256": "50b30e23f8ef77dd40e1262ff3babc1ccb442a4bb8875d962be675b672747565",
+      "old_source_sha256": "4ef7b44b147434b31754ff5a3f3f451bae7be1f47736e3009e1e311b5f29f4eb",
+      "new_pdf_sha256": "8ccc72d1484fdb9cddd1fdeba26bf2e42265f1ca153dc71fade74e5fe0576970",
+      "new_source_sha256": "36afe686f721298492ebcbdc281e54d0771497114ba45bce6a763accd19ec60d",
+      "pages": 4,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/planar-minimax.pdf",
+      "source": "manuscripts/sources/planar-minimax-verification.zip",
+      "old_pdf_sha256": "1eb0a7b556f93e46b9591892b820a827fbceeefa286539e4b1b1eeb3af9299dd",
+      "old_source_sha256": "ba5685ee0bf1e55ff2152bb9d26dee60d93194c0716384f0501a8477d1b0a234",
+      "new_pdf_sha256": "9f306a4b5bf2fd7258226ff4b7a3673229341b55f49b72ecca41eed1012e2540",
+      "new_source_sha256": "f9deb4c24ac6d60675d9aed98ecac13da81df5fa55461f331c032ea4fa181eb1",
+      "pages": 4,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/prime-passing-polynomial.pdf",
+      "source": "manuscripts/sources/prime-passing-polynomial-verification.zip",
+      "old_pdf_sha256": "9b798876600dd970358517e053218786522bf212e47fac0c8707a1cf69662b10",
+      "old_source_sha256": "8563da126611ceb23f5d6e81a2d75a38c014ff286348d846ae232ddca14cd0d4",
+      "new_pdf_sha256": "48ab4ed63d64819b01b347bc6bebfb6fb5602bf0b00b296ac72ecfd5d5f3231f",
+      "new_source_sha256": "118c9351d97c48aaf41e0579a288c95b9cd2e430469c7d29146cfd67d440862e",
+      "pages": 4,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/pinwheel-tail-periods.pdf",
+      "source": "manuscripts/sources/pinwheel-tail-periods-verification.zip",
+      "old_pdf_sha256": "a7e2e961fb3ec1cad600fdd7fe1fbde5e47f4afb6c40c10c23e01ffaf9c20c06",
+      "old_source_sha256": "05a9f4f02592cb9cee62b52a9936684dfec9ebceb3484f3942e08b2f49876ecd",
+      "new_pdf_sha256": "03d9ba66abd08152dab5ae3ca66ebd270b4abd370731f735fc541166813012a0",
+      "new_source_sha256": "abc2fa978a9931466d86912027cce92faedc911232b51384f8a944643a67bbe8",
+      "pages": 4,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/prime-juggling-constant.pdf",
+      "source": "manuscripts/sources/prime-juggling-constant-verification.zip",
+      "old_pdf_sha256": "d4c3fbfc8026d131ab5ebb48e47e59a3916ec80fcf93d97f131a9038a02fbb1c",
+      "old_source_sha256": "a9dbc5b68219c0b1b4b74eb55a9456e7ff9756b522cb3475dcc0e0456616b752",
+      "new_pdf_sha256": "6824b760ee39f649e290636d0ff4f1faf2fcf7fc9cff043409067441efebd351",
+      "new_source_sha256": "668e8f9921b1f6c3c3fab4388188040d9232627d8c1564834afc4319050c148d",
+      "pages": 4,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/imbalanced-multiplayer-rps.pdf",
+      "source": "manuscripts/sources/imbalanced-multiplayer-rps-verification.zip",
+      "old_pdf_sha256": "1d3c910e1f19e6149826055d3851ca7f1a55d542ce56b031ff602455840771eb",
+      "old_source_sha256": "327ad6e8352b22d543d11dadd07dfd2eaf187815fd73e5ec9b1e02b9a035816c",
+      "new_pdf_sha256": "e83fba48df51deb2e6dbaa276a1e9f0768cbf124f54aafa98e912a94eb66e4b5",
+      "new_source_sha256": "c0303ab9e0061ba332a49fd6148eebe9aced30e0cfc1bb17bd7e262175362d6e",
+      "pages": 4,
+      "max_changed_pixel_fraction": 0.0009308155080213903
+    },
+    {
+      "pdf": "manuscripts/prime-tiling-periods.pdf",
+      "source": "manuscripts/sources/prime-tiling-periods-verification.zip",
+      "old_pdf_sha256": "7e0a4fc855d9813425aacb43c134157d839929c2f6af73d6f1c1ad4f622a6f02",
+      "old_source_sha256": "a9f92fbe3a5675221eb2ed05876e88bfac025a135c8c830d96270f39130324a0",
+      "new_pdf_sha256": "77f048b3c4d42ab70d1497c49d3e511d0b867087feda1b0addbe6e0f0a9000be",
+      "new_source_sha256": "1c3053a22aed23a3ba59c16a11448f3d6e96917eb9587a5381dd7bda3e7e64e1",
+      "pages": 4,
+      "max_changed_pixel_fraction": 0.0014288101604278075
+    },
+    {
+      "pdf": "manuscripts/seven-lattice-x-rays.pdf",
+      "source": "manuscripts/sources/seven-lattice-x-rays-verification.zip",
+      "old_pdf_sha256": "de9dc41014e84f923d4c40982ee782a73f1ffbb8f80fd15c3f30fd107e8736be",
+      "old_source_sha256": "d0225ffd3c641e5513cebbae641e4271b07797ee6eed5eb424c4fc9459f2b1fe",
+      "new_pdf_sha256": "286978fea0bf5ccb780eec7fbb10bd77279f7adf56ebebbaf450c361de815e78",
+      "new_source_sha256": "03e5e52749331cd39bd23072b74443377f8369ff077b24a8d5758f9e46471b6d",
+      "pages": 4,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/shadowing-without-lipschitz-shadowing-on-a-shift-space.pdf",
+      "source": "manuscripts/sources/shadowing-without-lipschitz-shadowing-on-a-shift-space.zip",
+      "old_pdf_sha256": "499c3be4dd395ab54ade496731e0aeb7cae8dd5164a0bfd1dcaee4270893ac0f",
+      "old_source_sha256": "ae42149a6b861be2a53e0169165be03a841ee0e6d6a76eda54229d1172f68d2b",
+      "new_pdf_sha256": "2e232ccb78cf8a8e99f19deef20973b1b49ec4944efd2a0fee443c408ae90b10",
+      "new_source_sha256": "baa20cacae66fa5e6e19283d262b98e514ce850287442dab884278df00c8eb9c",
+      "pages": 4,
+      "max_changed_pixel_fraction": 0
+    },
+    {
+      "pdf": "manuscripts/roommate-line-graphs.pdf",
+      "source": "manuscripts/sources/roommate-line-graphs-verification.zip",
+      "old_pdf_sha256": "9c4a3a679375fa859a22a5755e8faa65f62be22e719878f2e11494918a7a6b38",
+      "old_source_sha256": "b33291f3a4b3a1abc00b36c3525e2c78653c896b50325e1d4afdb05d2ef99948",
+      "new_pdf_sha256": "d24011af4a5b0bfe3fd006d7466c4dcce3af42324f498dc2284f0b6e4c953045",
+      "new_source_sha256": "1fb7ce6dca548820d6cd65d542c1c3139fbe971a96e28a0337ca9ccc9ca8140d",
+      "pages": 4,
+      "max_changed_pixel_fraction": 0.0003024732620320856
+    },
+    {
+      "pdf": "manuscripts/prime-passing-expansion.pdf",
+      "source": "manuscripts/sources/prime-passing-expansion-verification.zip",
+      "old_pdf_sha256": "343fc6a7bde0163b101914a31273769548521385ad8e29ae7ce432ee0d2236f9",
+      "old_source_sha256": "e2eee325c133696201359547f82f4a9461c8d67acccd238fdb782087d9793b9b",
+      "new_pdf_sha256": "23bc77090769393309b3ee44d1ff99ff9cd5f0a28095d756a80d493aa6ba1c65",
+      "new_source_sha256": "8a703caf6cdc718b53c1ecdbe31f887342843f756ef911d732a06c4aeb49e211",
+      "pages": 5,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/binary-greedy-grammar.pdf",
+      "source": "manuscripts/sources/binary-greedy-grammar-verification.zip",
+      "old_pdf_sha256": "83d0ba44c5e3f6cb2c51a0fca7ba04e4e8acbf8c96600cfe4081595bda14deb0",
+      "old_source_sha256": "054a2ade64ed7cf862a0656c0f0db711bd5814ff08efe3d5b2d6e6992a9f3f3b",
+      "new_pdf_sha256": "24a8f3bf85e612b2ff8d88a07c60a9380e56ea42eb27df327b798ee9e48cbf7d",
+      "new_source_sha256": "eb46a09439af8636a7447d6aad5bb61a1a2bd9b9cdaba6b8d1ee405d462c2113",
+      "pages": 5,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/point-views.pdf",
+      "source": "manuscripts/sources/point-views-verification.zip",
+      "old_pdf_sha256": "3e89ab9443a30ca540e22a2eaaa636c49abdcf1fdc9aa1d256fae6b1c753aa64",
+      "old_source_sha256": "fae6c6df75be8bbb8a941b77d402fec04fcf858b7cbf2680315540064fbf39cb",
+      "new_pdf_sha256": "60b2b9e63dff076b0db8b5e7ef333d795d80ffe09cd1951c142d1474bebc5638",
+      "new_source_sha256": "9bd205c1bf2904b3719b3c715937a3f0e68a32d3d02817ea2268b0e6882a2da6",
+      "pages": 6,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/fractional-path-covers.pdf",
+      "source": "manuscripts/sources/fractional-path-covers.zip",
+      "old_pdf_sha256": "d5f5f07f28440503ad10b510d555d8c28ef0207af60ddf2a45019232e1fa0909",
+      "old_source_sha256": "b5cd076d83c047d706d9e661235c72c9a1cec207ce848a1710bc55e17d709cb1",
+      "new_pdf_sha256": "ccc7d190d80107b7e2c9397b24ea565f9dba695c33c89d51a2770863a26310ad",
+      "new_source_sha256": "3f72bbcbff5fc08630ff4e39a91d02510ce499f70386194b1366006bece16ccc",
+      "pages": 6,
+      "max_changed_pixel_fraction": 0.0013719919786096258
+    },
+    {
+      "pdf": "manuscripts/no-binary-proper-lifting-has-algebraic-degree-two.pdf",
+      "source": "manuscripts/sources/no-binary-proper-lifting-has-algebraic-degree-two.zip",
+      "old_pdf_sha256": "104538cd023dfa74d116052bfb6cd42457c990630dee6a7c47e1937c8c02e2e4",
+      "old_source_sha256": "c1a1e014b2e2f0d0059f0f046e936cd9c902ffaa498efecd3e79a875f48ef597",
+      "new_pdf_sha256": "1e0aa99a1495e09ebbe2b0f9fa9b57d6a2b037ebb685e253e6858e5f3f0d96f3",
+      "new_source_sha256": "363a21b6d76ccacadf020aa53f27e7cfb5896da7f76aeb1cf1dd80b172b1ced6",
+      "pages": 6,
+      "max_changed_pixel_fraction": 0
+    },
+    {
       "pdf": "manuscripts/c4-third.pdf",
       "source": "manuscripts/sources/c4-third-verification.zip",
       "old_pdf_sha256": "c50accd0c40a07d5b6c27aa6b743781118464717c6214697984cdf3726594178",
@@ -411,6 +581,26 @@
       "new_source_sha256": "c31b797077976b9d9dab8276376653686a26b6c83cc4c45a68f945ec6da02cb5",
       "pages": 2,
       "max_changed_pixel_fraction": 0
+    },
+    {
+      "pdf": "manuscripts/hexagonal-knot-mosaics-and-the-howards-li-liu-conjectures.pdf",
+      "source": "manuscripts/sources/hexagonal-knot-mosaics-and-the-howards-li-liu-conjectures.zip",
+      "old_pdf_sha256": "f3d3f197fd2b927596171ba97365a4216759cea3a2db381c03fbee1bdfddfc6f",
+      "old_source_sha256": "9ccc12621c8b40430c5118f90a17d71d8b2285e4f9975f58722e44eed4a44f46",
+      "new_pdf_sha256": "ee2971f4d4c0a1a0ccc7317f44c02678e07b1b8ad4660bd8020d96cd0a80127e",
+      "new_source_sha256": "6c2088c7f629bade32464672cdf91b110c195ccd38dd39179ea82ce2970f015e",
+      "pages": 5,
+      "max_changed_pixel_fraction": 0
+    },
+    {
+      "pdf": "manuscripts/gbar-six-to-nine.pdf",
+      "source": "manuscripts/sources/gbar-six-to-nine-verification.zip",
+      "old_pdf_sha256": "e3cc266de9488af9913477c08760265c328c97a9dacb593a95643e48513dc768",
+      "old_source_sha256": "6f3511beebd78939ec9697fbbcc995a48b17a09cb3f515439b090f6843ffb79c",
+      "new_pdf_sha256": "142e92a5ee21fe576731ca9c55d6901dd46eb28d99188286634733aea8b30700",
+      "new_source_sha256": "f2659d5c5c0177ba134a611628fa941b767c1ac39518283685d007963208513e",
+      "pages": 7,
+      "max_changed_pixel_fraction": 0.0008322192513368984
     },
     {
       "pdf": "manuscripts/cube-cooling-note.pdf",
@@ -493,6 +683,16 @@
       "max_changed_pixel_fraction": 0
     },
     {
+      "pdf": "manuscripts/threshold-committee-distortion.pdf",
+      "source": "manuscripts/sources/threshold-committee-distortion-verification.zip",
+      "old_pdf_sha256": "659614dd18fc86a61929048dbaed0548b4ad53c57c5b577427d7fe87e76abe0d",
+      "old_source_sha256": "4f135713d31c7de30f526a92fa0ac661a2d8432c75d0ad44eb87aed9887647d3",
+      "new_pdf_sha256": "f496edcfe3e69e0f1352e3fd5b6fe94c6ecfc036dd1541cdcb15cbfabfe22a1f",
+      "new_source_sha256": "371a6b818917c6c9a115bb743e1a570bfec5a29d9792f697e443f015ebc72d3e",
+      "pages": 7,
+      "max_changed_pixel_fraction": 0.0018699866310160427
+    },
+    {
       "pdf": "manuscripts/two-fair-drafts.pdf",
       "source": "manuscripts/sources/two-fair-drafts-verification.zip",
       "old_pdf_sha256": "8459164715e974704b405b6010c4c1a11c2c9940678d4341a32cfbe3bd8d2f8b",
@@ -521,6 +721,16 @@
       "new_source_sha256": "5b476be3b8cc6479e6d2205c42732fdd20f5ce66a0ba8c27b1eb9e4f1d35999e",
       "pages": 2,
       "max_changed_pixel_fraction": 0
+    },
+    {
+      "pdf": "manuscripts/peaceable-queens-even.pdf",
+      "source": "manuscripts/sources/peaceable-queens-even-verification.zip",
+      "old_pdf_sha256": "6156eb80228de628e0c580d392c42d432ae67bc296ba306e537f94747da3a6fb",
+      "old_source_sha256": "3af68512bbc100cb22395c839a22b08f63e33961df1b256a72e98f3fa5accc36",
+      "new_pdf_sha256": "e2524bb83e2f4522955bdaf0076c5c5a5c06e4c167f4fcfc710752bdc312b876",
+      "new_source_sha256": "e018402fa4eacfd11f8568b1bf939ff73f69724c7dbca8b3498913819a0e333e",
+      "pages": 8,
+      "max_changed_pixel_fraction": 0.0028810160427807487
     },
     {
       "pdf": "manuscripts/unary-scrabble-wires.pdf",
@@ -1143,6 +1353,86 @@
       "max_changed_pixel_fraction": 0.0012449866310160428
     },
     {
+      "pdf": "manuscripts/bishop-odd-coloring.pdf",
+      "source": "manuscripts/sources/bishop-odd-coloring-verification.zip",
+      "old_pdf_sha256": "ab6f58235cb98c6f8127ba4ca346dd79491d107f8c734676bde852fb40997f63",
+      "old_source_sha256": "5de1ecb478abe9fe952a570d9433dbc8061680933a4ccbe70e8b73995d4b7b15",
+      "new_pdf_sha256": "559087e59424e5d383bac8617ec2f4e8ec976b8d59a2bce38e2f40731af4692b",
+      "new_source_sha256": "8bf82c0c9234127968927a2a42214b47928f6bd8e54e02f73cbc19c70f822b64",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/ferrers-rook-divisors.pdf",
+      "source": "manuscripts/sources/ferrers-rook-divisors-verification.zip",
+      "old_pdf_sha256": "5935085bdfb663089adb25392adfa752c3dd5e215aa5ade58544e36b529c64e3",
+      "old_source_sha256": "a9cf31d16e4cfb4fe6d64a19fa65b8b3cdbfc71355aea6f5bb28b071ca8e61aa",
+      "new_pdf_sha256": "0e8d64e99a0c2d65bc49d034f7c03d2def3412f8eeb18e50856cd31da7c10fdc",
+      "new_source_sha256": "890e5d63ac79b3351f6ac2f31cb57b0ec50f0a5451467c7722e41bc786250bf9",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/finite-observation.pdf",
+      "source": "manuscripts/sources/finite-observation-verification.zip",
+      "old_pdf_sha256": "2c38b3bc2b8eebf6a3d6cd96582859b82a79efe59aceb930ae0b96994adc3983",
+      "old_source_sha256": "13bf41607f4b3eaeb7d644b407f0d56d8153697d295786a5122ca23257f53ce4",
+      "new_pdf_sha256": "2caeb3becb7942a08f298a48edf28be25f183d0eea1b4348b38eaa7887c67887",
+      "new_source_sha256": "a3d11b52a485b0a8a496e66fbe8639e3fb206839a1ac96f317fcf19bf41220af",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/borda-drafts.pdf",
+      "source": "manuscripts/sources/borda-drafts-verification.zip",
+      "old_pdf_sha256": "f97f58e958e53ae50244602c9c5bfe3bd8759a108a2f9de486559c7d3ad7c694",
+      "old_source_sha256": "02b6dae4b92254f04f7d1b5c60ad7a0c387f8cad3c7a7da8d36c3bac01158685",
+      "new_pdf_sha256": "3aa3d10fe31692e25974178050cb927437980ea620b26db2617e210d25d115c6",
+      "new_source_sha256": "df37b72daa03abc3df8f51f3ee7293eb31d7c9c2ea8646b96b449063517078ad",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/cluster-patterns.pdf",
+      "source": "manuscripts/sources/cluster-patterns-verification.zip",
+      "old_pdf_sha256": "347c4ecbaad424481ffece708d553c5d3ed9cb5bb350262f8115521cec6238f7",
+      "old_source_sha256": "4bdeec073cea293e11c3ce07afbd68ceaf3a3438557e8104777d0cc7bf8a3dda",
+      "new_pdf_sha256": "fb94cbfe33857243e6e3c0dd2f952d0306faa36a349bf7ced47a9a1f389be9e2",
+      "new_source_sha256": "b780290f27de90a5386abeede220fae50b9daf89a7276db531399a9e69438ef4",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/cograph-multiplicity.pdf",
+      "source": "manuscripts/sources/cograph-multiplicity-verification.zip",
+      "old_pdf_sha256": "db11396e8bc14701bf6e1e84b92b8e3ebebd5b5fd2f61eb3360e6c6b7d670cce",
+      "old_source_sha256": "229cc0e90c4f35cc95631ff8ee2fc3d8024d2ab26f0e3507661d9bcdac8d30e2",
+      "new_pdf_sha256": "4286d4399de46838b6f784af5c06b3c92f1b40b72e2892f30408b4fa75132f53",
+      "new_source_sha256": "145ae420703a7fd88c452bef1da4543c841164c0e05ae9aed62db578eea01e18",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/line-signature-density.pdf",
+      "source": "manuscripts/sources/line-signature-density-verification.zip",
+      "old_pdf_sha256": "0a8e17d71a85b268c9cb92f21270705b46b165855094bc5d4578640a3906d3e9",
+      "old_source_sha256": "8782014307e1dbeebcddba6acdaa0cee757e3e42613cb465ca7e96d348d64c6b",
+      "new_pdf_sha256": "b9d6aedaf922c2804b488122c38823d81c6124a717f16986ff3ad40782a8f930",
+      "new_source_sha256": "d3b73826701ce67dcb90d71f8dc22ce9384e3c3ce45408da13bc3bc8d8987582",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/half-electorate-options.pdf",
+      "source": "manuscripts/sources/half-electorate-options-verification.zip",
+      "old_pdf_sha256": "26f9909d348e0284442a113add253211e6b7b222203984f8f84719af8f9e3ce0",
+      "old_source_sha256": "1280ac982c87579b8b696441d7d9851a039ee8c0f44387b1ae497ce0eba3279e",
+      "new_pdf_sha256": "030627b770541d16bea408fcee44d24802106e6edf33ded298072abe02f97915",
+      "new_source_sha256": "2df4df0790a6676c185432921b683dc4d98241eb4c2d9abc6cf9a4e55dcd4990",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
       "pdf": "manuscripts/modal-frag-bisim.pdf",
       "source": "manuscripts/sources/modal-frag-bisim-verification.zip",
       "old_pdf_sha256": "49be93f0668c66ea05da9ba151fe8a20f1ea38a4333ed61bdd0d102784d6d859",
@@ -1151,6 +1441,86 @@
       "new_source_sha256": "f721757900671d2175c3e6efa4a89c3e9b19407991cb6df3b6252423cfabbce2",
       "pages": 9,
       "max_changed_pixel_fraction": 0.0014505347593582888
+    },
+    {
+      "pdf": "manuscripts/mixed-steps.pdf",
+      "source": "manuscripts/sources/mixed-steps-verification.zip",
+      "old_pdf_sha256": "06334b63d667eec9b98aeb10be189d37741a4ee31f25de9e73071944677ef645",
+      "old_source_sha256": "5d9fa2528940c0b560296d1f387e0289c19dcff7ee8f12376dcae9aa078329e8",
+      "new_pdf_sha256": "7ee96a2ea23c1bc0561db891e2d9ac9729f592e812a08c82c8c35833f3478c5e",
+      "new_source_sha256": "85e8a2252211c028b7b0afa0b567ab1ec6f8cee4b6c6d28140e7d6d238f6f514",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/nonsingular-energy-bounds.pdf",
+      "source": "manuscripts/sources/nonsingular-energy-bounds-verification.zip",
+      "old_pdf_sha256": "6e7674d404a3c42a7591fc2f5bae17535c1c52cc2e17773c13e34575dd55e3c1",
+      "old_source_sha256": "c584f4bb56801633d633b9f2d1443ba8fd4b8ff4f4a987b591b8bb4a36deb30c",
+      "new_pdf_sha256": "21b9faacdd4d0d317092af60d0854a0b526f320f1cb355cd3358d1ad27083b49",
+      "new_source_sha256": "221765fd1f7fb052eed24e359b10f276b2c42875e403dd2ac8ee844db5976b87",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/graded-projection.pdf",
+      "source": "manuscripts/sources/graded-projection-verification.zip",
+      "old_pdf_sha256": "d926cebf75a91ad61a581bf5eafaadd8fbac630133e031875be8463e6210eced",
+      "old_source_sha256": "759bf33f83a3daad8354caf017afd31625ffd744ef0423882a17807317c11eaf",
+      "new_pdf_sha256": "ec8d5b392946f6ffd86b40b6755b13a7584dd7858b64763ea07dd315ca5492ca",
+      "new_source_sha256": "97da466d18130411e1210463af30bf60daf711dcdc497bf6af2b2ffc218019c8",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/local-pav-cutoff.pdf",
+      "source": "manuscripts/sources/local-pav-cutoff-verification.zip",
+      "old_pdf_sha256": "a7801d4b2a6b09e958a3229a05e0192e1c8a8f02f92ff8693e1593ee919d4d6d",
+      "old_source_sha256": "f895718575a849bb13a525dbb347fa0c735d8f5a13e2fa70ad33484fa4c35710",
+      "new_pdf_sha256": "cfc5763e98297eaf0b72748eda540869a61769db0865424a84deccdaec58389e",
+      "new_source_sha256": "529d0aa71e9bffe230e6babf38c804974061e54b420896cdb2d5203d00dceea1",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/proportional-contracts.pdf",
+      "source": "manuscripts/sources/proportional-contracts-verification.zip",
+      "old_pdf_sha256": "272e3a678fe6950deedaefb44627470e4c03241fb93624519dad684367a90e47",
+      "old_source_sha256": "c7a3044bd5d109cecd80c0c10bb3091072b9eecc89cfe1307d68f5ee8b6c8dfe",
+      "new_pdf_sha256": "a0679a4060b346319a89c729b247ed440468bbd12566d194836f0772421c12d8",
+      "new_source_sha256": "48cd636757f845481e9b588aeb5ba4be80e404a4fd95ee5ff69eb4d55f12133d",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/strong-seymour-21.pdf",
+      "source": "manuscripts/sources/strong-seymour-21-verification.zip",
+      "old_pdf_sha256": "4fd51485570e6e907d9c3601833ef9c921c389872306a0bce50594170823b931",
+      "old_source_sha256": "2cf043c09ed48dcfe730682cfd76225090c6e55f8f80e26048f3a67a4062483b",
+      "new_pdf_sha256": "e9a93eaa5eb6ce81ebef9cf565045024118079f53a327a624166405d0b96c868",
+      "new_source_sha256": "865693b8f477fe0cbfb1a995232a077fa3220fc1a369acedbe46f8ed75056124",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/premarked-rounds.pdf",
+      "source": "manuscripts/sources/premarked-rounds-verification.zip",
+      "old_pdf_sha256": "92cdeb2aa7759388f8f4c7cc2fbee9f4c9954cc893626510b8648ba5410b250c",
+      "old_source_sha256": "e69bcd4bec5c2e513951c427a834efca931691a006a3bc4608c26489fd77d9e3",
+      "new_pdf_sha256": "587456bf5bfd1c03720c9716111f423b887a27d1bffd984df46c6577c03ad709",
+      "new_source_sha256": "53076ffdf5c03354f3b5a899501ef95c81bcdb6bc617f879f903ce7ae1bc3607",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/sombor-cut.pdf",
+      "source": "manuscripts/sources/sombor-cut-verification.zip",
+      "old_pdf_sha256": "b873041d61f342af79cf25eae1548e87366e4aafc7ad56172affec2a8a2cea32",
+      "old_source_sha256": "49c46453820194be2bdedadf640939ac380354df2043114fc357e3102fe9c758",
+      "new_pdf_sha256": "f8bc6745ff34e8dfa12598cc5371add1529727f2c9d4238aef1ff888c7557735",
+      "new_source_sha256": "b6f0b61ba80a415bc45439ac9fd2827ad971044598cef84ff755038d6dd30800",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
     },
     {
       "pdf": "manuscripts/unequal-piecewise-rotations.pdf",
@@ -1163,6 +1533,296 @@
       "max_changed_pixel_fraction": 0.0016878342245989304
     },
     {
+      "pdf": "manuscripts/quasistar-cost.pdf",
+      "source": "manuscripts/sources/quasistar-cost-verification.zip",
+      "old_pdf_sha256": "3d0606bb20c1071e2559fbb9f5be77f230c0b31347ad6fec17a348b8e114685e",
+      "old_source_sha256": "1afbd4ee6ec16ffc0fa21d59d759278ab0f68b90f31768964eb2407ccfc498d7",
+      "new_pdf_sha256": "22ead07d600f8e8f7689f41b461a4e6b374bdabf452355726bdfc077c5218408",
+      "new_source_sha256": "6e051f0b765ce31e8b2b93ccf94f40d6c669ba19d39598037604320a566b24d6",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/spider-crossings.pdf",
+      "source": "manuscripts/sources/spider-crossings-verification.zip",
+      "old_pdf_sha256": "d386284328bbaef4f4b96dc9be4b61daf6f63ee3d4f4292ace2233ff71358676",
+      "old_source_sha256": "32d4bf8ebb6e72af922646d7085976da2794a2b828e4b9f61258a82e8a8bb2d9",
+      "new_pdf_sha256": "da3400d2cca0741c2dc150b8c04dc7a5b0127a6b3b80ce26467401377bf87bc4",
+      "new_source_sha256": "65acaa1c83def2b9074cd068ffbbda23013c74e3c79b67a7f337ecd7241bff30",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/two-tree-coindex.pdf",
+      "source": "manuscripts/sources/two-tree-coindex-verification.zip",
+      "old_pdf_sha256": "b5eca78c95a642e0559d277bf5ca5ee74ea8709c4930021d189b3257388f436b",
+      "old_source_sha256": "82ceb88146abae9b895c94311fc27e25f27e2e0852100db72a3c4917d4af9600",
+      "new_pdf_sha256": "f673ea3b70504c7d6db85a1d4f4d6e9a0854a5203abf64ecb450f132bd51289d",
+      "new_source_sha256": "02ff149b1834c445f5ba23a3e12d7540e5a3aad1dcebe2f5d42885397b5f8747",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/top-k-threshold.pdf",
+      "source": "manuscripts/sources/top-k-threshold-verification.zip",
+      "old_pdf_sha256": "e305b74f5800a1b161c1add9cfb2415f0d0e8c6837dea8fc981700ced6a0763d",
+      "old_source_sha256": "71f88a9af8af29fbb50af20a3535a7899b9f258f2a5058cef02930b003eb3aa5",
+      "new_pdf_sha256": "c34c7c5ead1fad02b414777a00f43881e227e1aa6cf0aed0bc68ce3ae735a687",
+      "new_source_sha256": "65afc26a538b970365f24e21549677c6e0acc562502eccd8ccc48befc7d3ab90",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/timed-clock-tests.pdf",
+      "source": "manuscripts/sources/timed-clock-tests-verification.zip",
+      "old_pdf_sha256": "91c3e8b3d2d36f7d7d9bb356a05ec17e7fb40b11c251e35e299e3fb85b685820",
+      "old_source_sha256": "aa621453074d2f68379971d89a2145e31472e60d3e2ca7854837bba1d2818d6b",
+      "new_pdf_sha256": "581aa447c2a47386fb11303459dd47945548eb08cd3cad6fc3a361b0eaba142d",
+      "new_source_sha256": "0f23e3de279eaa85ce70f6c5aa4abd4d25d758ad3de9766ccd658bec18b676da",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/wheeler-letter-maps.pdf",
+      "source": "manuscripts/sources/wheeler-letter-maps-verification.zip",
+      "old_pdf_sha256": "d1d8184879cac58521c0639a165199f69da1bb1ad339817bf391fbcfdd454589",
+      "old_source_sha256": "c28439642353cfaf653766f1e25ea719fd9adb794a34116e73f047000056a716",
+      "new_pdf_sha256": "6ad5cd64f01c6cf91782e456a7514d7b2597f95f3d099eb320e17e9d9c1147d1",
+      "new_source_sha256": "ed268a6fee280e780d6fb3c5a69cf75a7988b718de94fc99d4c82384c1d620f2",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/wiener-eccentricity-trees.pdf",
+      "source": "manuscripts/sources/wiener-eccentricity-trees-verification.zip",
+      "old_pdf_sha256": "a74bc55a78ec0ea9a337d54b6690da6d9e5f8dc40b881a8345c20c9617f7bf1d",
+      "old_source_sha256": "14d71ccc3cc44847d29ee937077e56e2940375a69859d9fd70d291a654de2797",
+      "new_pdf_sha256": "2a30ac86663ee03c2e06811463f1ced1efb8406525580c83d103dd3400b07dca",
+      "new_source_sha256": "b3ea5f1c8d349d35ade3c810cb175852d48897bd832b309ab1c10d00a35bba72",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/word-density.pdf",
+      "source": "manuscripts/sources/word-density-verification.zip",
+      "old_pdf_sha256": "2ab31a0d17d2d85d3c1528e6b13a3ca8aa0e863b3a019d5db692a3d88087b7f8",
+      "old_source_sha256": "e60314c44502bdc8869340bea863c6bef122ae844ac209ca469bbd6704addc5b",
+      "new_pdf_sha256": "a5e2849aff0a71f890d4aad1a439ddf5c58c8fafdc33754175016c97bcd79894",
+      "new_source_sha256": "ef625183440c5e5c882f1651e13b5b913e6a6b6c3859125939f0df018a70a7cc",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/zagreb-density.pdf",
+      "source": "manuscripts/sources/zagreb-density-verification.zip",
+      "old_pdf_sha256": "e367a64f68285b6372d23a402b4006a25bf3c7e630df8547877228a0aafff23d",
+      "old_source_sha256": "429e61569334cdfc22808ebc3552b6cf5dccb7fecc5e8e59d46cea6d78ed69cd",
+      "new_pdf_sha256": "9df455a631db4bab60e75bf125580b2c08a23cf152054952ade601cd2c1467ff",
+      "new_source_sha256": "bcb96ed525ad27b4fcdba3c859149a823a709587c714d4ec1330049ddf82310e",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/binary-price-coverage.pdf",
+      "source": "manuscripts/sources/binary-price-coverage-verification.zip",
+      "old_pdf_sha256": "29e5c939a04684c9cc422bf8d6185e6996f978399d8dc2dd20b8dfd694496a3e",
+      "old_source_sha256": "12660a3d22c4b4269c8f5549e9ba35f0712fba0b62e30ca14aab10caa8bf2277",
+      "new_pdf_sha256": "66a15136fc1661bc41c16a716faf33f47e0ed7095ce5ca1d0286a9bb4234ea3d",
+      "new_source_sha256": "a6af18fb8b822593ca78bd5a1f3c651030dcc6c0c8f7d119d3401e3826df2f14",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/crossing-ties.pdf",
+      "source": "manuscripts/sources/crossing-ties-verification.zip",
+      "old_pdf_sha256": "be7e9829742a5ca93d644b6d55de3b501f53d088777ece4cf39294face9a0bba",
+      "old_source_sha256": "058b500e08249336d6972c779e92a622b6487a3b55a85a03c3c1dca9955f740b",
+      "new_pdf_sha256": "c3b614c7e32a4f91c8e291bbb0d0297d78e1102d6c528e17f599853d7220095b",
+      "new_source_sha256": "17025ac0ff5034656bf792be85db1b5e46bd100540d26846e8b3e52506d3a0b3",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/matroid-envy.pdf",
+      "source": "manuscripts/sources/matroid-envy-verification.zip",
+      "old_pdf_sha256": "40996d6cbc67c91456dbba352f45c66c82603d163308ccbe4f737de7683bce85",
+      "old_source_sha256": "34ffb6ffe925cbefc634f72b589cce8c34892b49b3b9cd79f60fa2a83aa68881",
+      "new_pdf_sha256": "a2a10d908b183396c69f4eb5e650d87dfffd28588ee20bba906cde57ca2f4a13",
+      "new_source_sha256": "69badc8be52dff36e9a3506ebf6f7e062b33c21cf0346401cbf4d773eae735a2",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/king-three.pdf",
+      "source": "manuscripts/sources/king-three-verification.zip",
+      "old_pdf_sha256": "fb1641fc34f3266bb883be023e9dd991377067c30f041eb334d01626381318bb",
+      "old_source_sha256": "d9b620c7049fe73d677612c938871ad20aea5d080d72585b25ce4e35c9de319d",
+      "new_pdf_sha256": "372d995e965171633c0750f7eb33683630e6aaab59054658b7f16b1f72b20829",
+      "new_source_sha256": "9d4d303ba514f443ac2d3efa7f11dd8ebf6e6022773a678731f3335c783088a5",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/sombor-energy-weights.pdf",
+      "source": "manuscripts/sources/sombor-energy-weights-verification.zip",
+      "old_pdf_sha256": "eb87dc9ae23c368fa3454f7e128607367bf81fe8e3d78d1fc2cef6445b5a176a",
+      "old_source_sha256": "42f1ac465e1f744e608919c62dbcb75c62d0791f36a43ce7d1a69239e4c47a78",
+      "new_pdf_sha256": "b643d710ba2b0af8c36eb56efb0c00e2d1ff41d87762151ab12550c7dbc5945e",
+      "new_source_sha256": "ed69e03792f3a8d1b3fdd212a92cee5da29c05b2adc528967cd476e70fd5dca6",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/rhythmic-antipodes.pdf",
+      "source": "manuscripts/sources/rhythmic-antipodes-verification.zip",
+      "old_pdf_sha256": "8cf31f0182ec28fbbf13f3a5c3328058d161571f3918b0cd9215eef593ee1110",
+      "old_source_sha256": "7dd894291aa646be413305906a2ad67d86ea22697bddf045a6b34bb67178e41b",
+      "new_pdf_sha256": "343c55240e308a5d968c353fa13b0679fb612cc54ad8688ed6c3634f3275f63e",
+      "new_source_sha256": "efea60d040fe319af1f1c66062d63df27673effb646bb15f71611f75b203ad59",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/sorting-span-four.pdf",
+      "source": "manuscripts/sources/sorting-span-four-verification.zip",
+      "old_pdf_sha256": "16df5b9acc8b658ace65d70e7f102caae755617095b1a7fd830480e2b785d488",
+      "old_source_sha256": "dc94f1f14d77172664bcd40ca8af202588d45d61e936c1a0ee1e9588126f81c3",
+      "new_pdf_sha256": "d405da25b4d7b1f7748986cfa1e0eaf988bd96e54094c43cda9eead8bdf44e22",
+      "new_source_sha256": "3d6f8fd27bd4cc45471bcc139a587d2765e3090d8863993219f294df91bb850c",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/three-row-torus.pdf",
+      "source": "manuscripts/sources/three-row-torus-verification.zip",
+      "old_pdf_sha256": "90c529b78e06c7cc473cc98708b38be3aae59f7a392620328c4dfe6163ff97a6",
+      "old_source_sha256": "8fb2653bed13820e0c19d985949f03ab8e6416f6708d4c27a87034ae2eb60960",
+      "new_pdf_sha256": "2c4346093b380a9ce60ea0aab6b738edfae5391051fa45718f337e7e30d24220",
+      "new_source_sha256": "45c161e81ffb5f5b5e38bd5f44ebaa99296cd6c562dae9973108cd8a08e42eeb",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/state-cost.pdf",
+      "source": "manuscripts/sources/state-cost-verification.zip",
+      "old_pdf_sha256": "72910f837d6d4533e316472d47253eb41a58fb41c5bf0b47be2d9361bc734368",
+      "old_source_sha256": "e5803ad01d02ca6cf427fa36d8856e94ffc9f876cb3c8e65c8a1e651bf3762fd",
+      "new_pdf_sha256": "0a19902302fa63a78b44d986f2ce4a671b5a978e17fafdf03c4fc143c98794bd",
+      "new_source_sha256": "43da3721b174f7f7b20f63fc0a9d9006f3b17086d263d2aa700eea26992fda38",
+      "pages": 3,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/appointment-rounding.pdf",
+      "source": "manuscripts/sources/appointment-rounding-verification.zip",
+      "old_pdf_sha256": "1494083fe602ad024df82a7a414b30438a4fdcb32cee43f5528ccba59bb391fe",
+      "old_source_sha256": "6b63afe27e0668e322d143f584a6abb074a320384c7cd5059cde9891f83b12e9",
+      "new_pdf_sha256": "af4b64d31d9d703dc6e87a9657d0b640acbfee7eebf7205a09476206ea23b3b0",
+      "new_source_sha256": "f4cfc91eb7ab4e4cd17c79f6c092db3acd025fdc4beb9a32e71a4e62f7f78416",
+      "pages": 4,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/cayley-counterpoint.pdf",
+      "source": "manuscripts/sources/cayley-counterpoint-verification.zip",
+      "old_pdf_sha256": "b853f2b0602a1dec3df7098560bc71a1a4950104069c626c40a545c3a2edb83c",
+      "old_source_sha256": "44f33de13e67e28780f566d2dc16455e1d0987624fb07e5d4589c24d6a053503",
+      "new_pdf_sha256": "6d0bd97e1bc25c4f5ccf1e15577f205108060b23f84ce05bada378839491b46c",
+      "new_source_sha256": "5df90873748291b10b92247e1afe20f1cae4ba9f605f12830b31de3214690b37",
+      "pages": 4,
+      "max_changed_pixel_fraction": 0.002281082887700535
+    },
+    {
+      "pdf": "manuscripts/greedy-coverage.pdf",
+      "source": "manuscripts/sources/greedy-coverage-verification.zip",
+      "old_pdf_sha256": "6365a1a72edc4e4097e8e60f89135cb9815fc967e4b6555b4658b041ba718277",
+      "old_source_sha256": "fe72aebae34100bb52ad99aaac76b8145f4aa2d76abcf3b52edcdf09efadce18",
+      "new_pdf_sha256": "0f61215c64fd2700f5d2c35fdebec953afed257d7d86e59f318e54426f66a8e9",
+      "new_source_sha256": "d388caa83a38e5d3b7767502355cf95d4b92cdc924d9a2c7f1834d2525eb1e82",
+      "pages": 4,
+      "max_changed_pixel_fraction": 0.0010828877005347594
+    },
+    {
+      "pdf": "manuscripts/flow-shop-bounds.pdf",
+      "source": "manuscripts/sources/flow-shop-bounds-verification.zip",
+      "old_pdf_sha256": "145e6158171a8ea068b1a68b53c0b3a20c271d05271ce40fda74f393bf318ed9",
+      "old_source_sha256": "5c77fa7abe1af71e19fc41f1b124964ed6c3a61ea3264732fc84a94a998efff2",
+      "new_pdf_sha256": "aa3fa4a79466e1963d61333239fec0e7b9d74614ebd0b93587a933bf6a970dd4",
+      "new_source_sha256": "e876089f163102e265675743fe9f45ff617dcf25b58a6e769c6f5158f59b758d",
+      "pages": 4,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/peak-inventory.pdf",
+      "source": "manuscripts/sources/peak-inventory-verification.zip",
+      "old_pdf_sha256": "16b8f502c930160a96de60677168092210ca21235c0f142a4313a2929e550463",
+      "old_source_sha256": "557164f8f7a00262167272a27f070404f9336aedc58f473fb44ce9ce79a8313e",
+      "new_pdf_sha256": "122d0549fd9720bf954da1b4ad39e5349d141ee6b1cc0fa171f372040215c29a",
+      "new_source_sha256": "80d8a0721e92c29c1869b6dffd75c37f1159b4951e4b925918fc7ad557e9a4d2",
+      "pages": 4,
+      "max_changed_pixel_fraction": 0.0015508021390374333
+    },
+    {
+      "pdf": "manuscripts/ordinal-masks.pdf",
+      "source": "manuscripts/sources/ordinal-masks-verification.zip",
+      "old_pdf_sha256": "825f74de8d9b3d57479efc5cbd1863055198783c402014fbe425b24ec2e47758",
+      "old_source_sha256": "f570053eee7cf90b15d94ce82a189076d4e9abd70a8dbef455f8f825eb5dc2de",
+      "new_pdf_sha256": "b8c01cffffc3b96d1de5564303da650fe17d363ab08cc9231f3877bd401ad619",
+      "new_source_sha256": "8be1024f93ceeb057ec28096c6e83045f3e58af0707522d838effaf0758d99f6",
+      "pages": 4,
+      "max_changed_pixel_fraction": 0.0002891042780748663
+    },
+    {
+      "pdf": "manuscripts/tempo-canon-aperiodicity.pdf",
+      "source": "manuscripts/sources/tempo-canon-aperiodicity-verification.zip",
+      "old_pdf_sha256": "2f2afe80275475b7534975fcdf086c5c50f68a04dd0fd5515d9de3f5a103be9e",
+      "old_source_sha256": "b56d88fccd954847992c5f59fd945df3ee0d5baae4ecafbcc2699b837cbefc42",
+      "new_pdf_sha256": "e8f659ce88a3b9d8f8fdcfb2a4f801d553de051723b9407c83988b6a8e46e1ea",
+      "new_source_sha256": "d7d8e8b183a8a64edf6c78304adcb81aed0062567be6bcd85ce92635e10f5d13",
+      "pages": 4,
+      "max_changed_pixel_fraction": 0.0013218582887700534
+    },
+    {
+      "pdf": "manuscripts/stable-seating-paths.pdf",
+      "source": "manuscripts/sources/stable-seating-paths-verification.zip",
+      "old_pdf_sha256": "1cf1dd3dae0e0f4c5172501ec2c723031b70bacd1322ae298f4f04e93759971f",
+      "old_source_sha256": "cb4b9acb6ad1c233638402d5a155a324099b1d9c1ad2fce6c0c417a4f0cd5c4d",
+      "new_pdf_sha256": "5ece85cac4683ab3411712d55a8b5d88797a6ab7b31c89a5fcd81e3dbe20afed",
+      "new_source_sha256": "0897a112d6a359f1639a77dbc29c2fda696a89649a83fa1b549ba5df75c8e1e5",
+      "pages": 5,
+      "max_changed_pixel_fraction": 0.0016226604278074866
+    },
+    {
+      "pdf": "manuscripts/enum-mb.pdf",
+      "source": "manuscripts/sources/enum-mb-verification.zip",
+      "old_pdf_sha256": "60e696edb0650823bc10c36819ed4b81e0be8ea44a93f43b55f435b4cf9f5984",
+      "old_source_sha256": "b85c152e2407f2da87b1c7226288e8b813f480f67e4addef79768abf725e55e5",
+      "new_pdf_sha256": "02e54934dad8f6d4ef6327765e2a7d68a0695249a3809442f60e653a6f75dce1",
+      "new_source_sha256": "2a9fa92aa47f711e14b4f89b76dbaeb79ef34081f8d87c21a45576b834f25dcc",
+      "pages": 5,
+      "max_changed_pixel_fraction": 0.0006467245989304813
+    },
+    {
+      "pdf": "manuscripts/strict-variety-four.pdf",
+      "source": "manuscripts/sources/strict-variety-four-verification.zip",
+      "old_pdf_sha256": "b83b7799ed7813648e021383a83914730adc3dad5916a8e19c10793e9d37cdb2",
+      "old_source_sha256": "9479c6accbafd9ff414733296fab377544eb4bd5b904da6ec23259d0510b11c5",
+      "new_pdf_sha256": "96a3dfccd28025c6b16fc89ee7533d18b15133c7828808d8bac3ebe0220aaa31",
+      "new_source_sha256": "4762475fa53557fef5c64ef50348ef4fa12b2db83f9a0601c64229630619bd1e",
+      "pages": 5,
+      "max_changed_pixel_fraction": 0.001517379679144385
+    },
+    {
+      "pdf": "manuscripts/tier-support.pdf",
+      "source": "manuscripts/sources/tier-support-verification.zip",
+      "old_pdf_sha256": "52d356013cd57ca3876e52980e245adef2d0c0c33ef3180d207a196ab16baa76",
+      "old_source_sha256": "ed7b7b69afe5636be16760c6c4b48cefc22cebc3c446a78b273e5338bb1f53ac",
+      "new_pdf_sha256": "abd16f7c90df95581361d134174460916204c8cf3b311bccf8a8655164eb3f99",
+      "new_source_sha256": "0da7855225e6592e9c3d978363537512400bf82501d50d8b8340e6b9f63b1fc4",
+      "pages": 5,
+      "max_changed_pixel_fraction": 0.0017329545454545456
+    },
+    {
       "pdf": "manuscripts/unique-winner-26.pdf",
       "source": "manuscripts/sources/unique-winner-26-verification.zip",
       "old_pdf_sha256": "01515153a2dcb03478a72cd0ef3eb2d9ad29c6981fbbc19d1ea39cf7168a7c6e",
@@ -1171,6 +1831,26 @@
       "new_source_sha256": "5b52fc48fdc73fb6467a29270a871487b9b718886716e0c7aa0834b4d2bb061a",
       "pages": 2,
       "max_changed_pixel_fraction": 0
+    },
+    {
+      "pdf": "manuscripts/bipartite-sabotage.pdf",
+      "source": "manuscripts/sources/bipartite-sabotage-verification.zip",
+      "old_pdf_sha256": "c00ccf3ed139e1d669e40d615ea050f52db3314ae3aef992619e0c46794a87f2",
+      "old_source_sha256": "3a4a5929921bfc2c57cd93942937ba6496aedfbcd7a7405e83e996aadce5c39f",
+      "new_pdf_sha256": "9c05af314e989f213af1c5b6f2528598071ab154f4ea3595567b7af648370c27",
+      "new_source_sha256": "92f593fd38b144b19b002f37a4f7149d513b21928e898b3ed69f5fdc5f5521ac",
+      "pages": 6,
+      "max_changed_pixel_fraction": 0.0019234625668449199
+    },
+    {
+      "pdf": "manuscripts/almost-circular-triples.pdf",
+      "source": "manuscripts/sources/almost-circular-triples-verification.zip",
+      "old_pdf_sha256": "845dd6561986185fadb9e10924a4848049474783de9cd602ba7a299045a96bca",
+      "old_source_sha256": "0fa18b3bd150bf351c2e0c41ab7f993504025f4f9b18e0c620b2b63ba4fb7aa7",
+      "new_pdf_sha256": "d3e1c074c6eb04edbead61a77bad75e11034c7ab75bc2ac5193f7d6068cef8d4",
+      "new_source_sha256": "e2045a0cf2a77ff12b68c0a9457947e4e90d1a42ab243feef8dc95ddf63a3c37",
+      "pages": 6,
+      "max_changed_pixel_fraction": 0.0008589572192513368
     },
     {
       "pdf": "manuscripts/kohen-conj13.pdf",
@@ -1193,6 +1873,16 @@
       "max_changed_pixel_fraction": 0
     },
     {
+      "pdf": "manuscripts/subtraction-ties.pdf",
+      "source": "manuscripts/sources/subtraction-ties-verification.zip",
+      "old_pdf_sha256": "10c23f336550da9fc2938d29e375e017fc1c98726b498536c2689db9c8017da9",
+      "old_source_sha256": "7976e1c0411528e6040dfc3e7c6d137b529e0962bb0727e6978ee37248909808",
+      "new_pdf_sha256": "c8a814d305ed4ee926aa0f7dee019445caf32d3136895cdb88aac2250f140a0e",
+      "new_source_sha256": "ab7123104837acf10b1f5abe94a41fe1f610d333febca817fc4051f12e8ddeff",
+      "pages": 6,
+      "max_changed_pixel_fraction": 0.0015357620320855614
+    },
+    {
       "pdf": "manuscripts/gyarfas-two-moves.pdf",
       "source": "manuscripts/sources/gyarfas-two-moves-verification.zip",
       "old_pdf_sha256": "b42f1df0a841ef7df1efc2cf02c8c8b61892836dd94498a7dd1cab18a9ba6c00",
@@ -1201,6 +1891,16 @@
       "new_source_sha256": "faf3a07c085fa5aa0f104916996a1d4cb9c12f3f6052e6bb57344df1a30e45e1",
       "pages": 4,
       "max_changed_pixel_fraction": 0
+    },
+    {
+      "pdf": "manuscripts/truncated-support-weights.pdf",
+      "source": "manuscripts/sources/truncated-support-weights-verification.zip",
+      "old_pdf_sha256": "f3f6df144977c26a65fbbd31dad1764ece576e3ab31a5a8a05effd444fd7e9fb",
+      "old_source_sha256": "4216d0a5a13530405c738aefaaaed48b23923012227ee249259a9f1a50d1c74f",
+      "new_pdf_sha256": "f9bb2e28740a9f136769431fc6b4d827f8f12f2d5e25961f95fba32f49762335",
+      "new_source_sha256": "06dd8e64ee53ebfe2af8ee3a4fa3eef2467eda8500f97a603f66634e694e5126",
+      "pages": 8,
+      "max_changed_pixel_fraction": 0.003046457219251337
     },
     {
       "pdf": "manuscripts/wall-sink.pdf",
@@ -1281,6 +1981,206 @@
       "new_source_sha256": "325d64f7c27c8d43b4a9887a1f83ab8c378584ed9d2ae8e8dfe33175bbbf335e",
       "pages": 5,
       "max_changed_pixel_fraction": 0.00037767379679144383
+    },
+    {
+      "pdf": "manuscripts/erdos-954.pdf",
+      "source": "manuscripts/sources/erdos-954-verification.zip",
+      "old_pdf_sha256": "04126966336b42de473647fc75931432d2969b18464b7d55abf42640f75aa462",
+      "old_source_sha256": "a972daa953aa5f40c0bc2f34ab0c42648f3308107ed4264f5f850e9cabb65263",
+      "new_pdf_sha256": "8c200fd737f5fba8b1783fc341ccf631e3fd795184b077cfa52c44c06ada1c3a",
+      "new_source_sha256": "f4ca1a5e283e62989273bb0030fa9ea20672b07f641f59880d69bf8f0d8da4da",
+      "pages": 5,
+      "max_changed_pixel_fraction": 0
+    },
+    {
+      "pdf": "manuscripts/checkers-replies.pdf",
+      "source": "manuscripts/sources/checkers-replies-verification.zip",
+      "old_pdf_sha256": "27920a434cdb9c0bb3062e40e12035ff2c017fff69c9b312584381cff81f7099",
+      "old_source_sha256": "a1b1b2e3c255abadbfc4ebe082af0c3a63817f88a4d86c2ea5227ba9d878a9d5",
+      "new_pdf_sha256": "5afb9610a42a2ed96fdac15444ffc57900d955d1e7deb98c1545df84fdd9cba9",
+      "new_source_sha256": "e779fce241274e9674f90a0aa484c748cd30614853ae3bf20684221ec4c128f4",
+      "pages": 6,
+      "max_changed_pixel_fraction": 0.0013352272727272727
+    },
+    {
+      "pdf": "manuscripts/rook-representation.pdf",
+      "source": "manuscripts/sources/rook-representation-verification.zip",
+      "old_pdf_sha256": "98d1bf083d5a844da6761d6c0117b271e3ec164c0fc0cf4bc9e8e509b078ea68",
+      "old_source_sha256": "bdfafd3b9f5656cab14e9ebe45bf4b45beadf553381a5c8c8e6649b1171606d5",
+      "new_pdf_sha256": "2c67eeff7962de3a3886d99881a9c3637a8edfffb4bc2cdd64cf9d4a670e7823",
+      "new_source_sha256": "8bb78636cb37eda4bc1b6935bba9fe9720a65a737d777adab0fb3c8cc7aeeecf",
+      "pages": 7,
+      "max_changed_pixel_fraction": 0.0019869652406417112
+    },
+    {
+      "pdf": "manuscripts/rook-exact.pdf",
+      "source": "manuscripts/sources/rook-exact-verification.zip",
+      "old_pdf_sha256": "30c869f8e7b1b8681e98770d11a939c35fdb279d8126513b7a355d1dfb90196a",
+      "old_source_sha256": "67a0941c58ba45849c78b327a40ebb40986f96a8361a330823fd78cdced22765",
+      "new_pdf_sha256": "786ecdf6d7c6b5675e8586ea2ec6e6f937753394df473cbe3c15bd49ee0706bb",
+      "new_source_sha256": "4de9dbd1e0d0165d1af7c782f424518755c8e739abce1f1337af79159b1887c4",
+      "pages": 9,
+      "max_changed_pixel_fraction": 0.0024114304812834224
+    },
+    {
+      "pdf": "manuscripts/chessboard-words.pdf",
+      "source": "manuscripts/sources/chessboard-words-verification.zip",
+      "old_pdf_sha256": "bf0c9f77f456d2725e3f6ad098db508d278565570209295e6cbb2b175430345a",
+      "old_source_sha256": "bfb2f2a141039d3a480d68a9fc0dc778b13c1e49f464cab67bc60a54d268dfcf",
+      "new_pdf_sha256": "7f53b46e72ade20bb019ff11a86e14ba7fb039d6cdee6e1db494c7874a6b93d8",
+      "new_source_sha256": "ca186318b9ffa437559e5e127e70f984faba386fcb3c2e23489747ec859b9a8f",
+      "pages": 11,
+      "max_changed_pixel_fraction": 0.0010143716577540108
+    },
+    {
+      "pdf": "manuscripts/arithmetical-cyclic-classification.pdf",
+      "source": "manuscripts/sources/arithmetical-cyclic-classification-verification.zip",
+      "old_pdf_sha256": "c0deaba269410ed0a57956dc712ba3b74764a4e63de0511766cd3584d166ee9d",
+      "old_source_sha256": "781dd885b4d1483f706fb5b4cdd178db30d718e76c8f94b4809fe729ccef29dc",
+      "new_pdf_sha256": "68b148584ca09bb0b69d8b91e255f2b571d16f631899a45f63bba863c46b1114",
+      "new_source_sha256": "1d12f9eab5f4b8a477a9efc4ce9f968372a36dd955a6ba4c204878568fb3ba8a",
+      "pages": 11,
+      "max_changed_pixel_fraction": 0.0027941176470588237
+    },
+    {
+      "pdf": "manuscripts/losing-positions-in-global-mem.pdf",
+      "source": "manuscripts/sources/losing-positions-in-global-mem.zip",
+      "old_pdf_sha256": "fef5b2c2329673a843de23a3084b7642bf68f282ed680f30a0cfda88c29c7e70",
+      "old_source_sha256": "01db95d60e045de2c91322de56e8166b1c07788d7fcad7f2f33c7b72290433b0",
+      "new_pdf_sha256": "f19413a494c32678177963223dfbd92414a737d11d21d4933b0c161c9df9c0ff",
+      "new_source_sha256": "2febfa0a93c31d64c52980e3a0cb8aac92741d65040877957da46202fe4e4f9d",
+      "pages": 1,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/an-unbounded-packing-domination-gap.pdf",
+      "source": "manuscripts/sources/an-unbounded-packing-domination-gap.zip",
+      "old_pdf_sha256": "dcc16caf6fbfb257878d03dcedac60f297ffa2a206470eb0af5e5da4dff4e33d",
+      "old_source_sha256": "44431eb74fc869e8d84a28c2050d1477aa35680069fe6b7d46d7596cb9fbfe30",
+      "new_pdf_sha256": "85563ce81512c72bc85c12a699727dfff6ee1176c9d42d5a6ed92e473a064cd5",
+      "new_source_sha256": "a545a1974524b23a0f7ef3dd367118e2d9ee122cde3ab7774c316c7351a16b79",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/composition-beyond-multi-tiered-strict-locality.pdf",
+      "source": "manuscripts/sources/composition-beyond-multi-tiered-strict-locality.zip",
+      "old_pdf_sha256": "d0d6c20646c85b6d006991fe653f0a96cccc14b9c4c724270b13c8e37646a534",
+      "old_source_sha256": "e5beec3a76b9e832be114f8c08d894e47c77b842622c13b60b1fcf649003c36a",
+      "new_pdf_sha256": "02c6e399231c33251bb7dea3633e09bb7ac3d27273e50afe99dd7b8684a9707e",
+      "new_source_sha256": "8d8c420f0d744a82ca733216657709ec1c91fe9dd05bbaeb23409a8c4db4fdc0",
+      "pages": 1,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/a-factorial-minimum-in-distributive-lattice-bounds.pdf",
+      "source": "manuscripts/sources/a-factorial-minimum-in-distributive-lattice-bounds.zip",
+      "old_pdf_sha256": "20c0ab6d9385f2594a03162163ad0b52a0f9bfeba23ad29f67e8072d39b581fd",
+      "old_source_sha256": "ac0fab7e6c74f14a76ddc31e723796ac68694c6fc11e4cc16d3a61f35c2e5019",
+      "new_pdf_sha256": "edac2e18e7f4dd1cce769fc2826e1b8384d6e01937dd40f613ef1301e9b051ba",
+      "new_source_sha256": "f12140ef95df3fb59300b15a757f9a68e204159858a667c7d0e3fc5c7e5b81cb",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/an-eight-vertex-obstruction-to-conflict-free-choosability.pdf",
+      "source": "manuscripts/sources/an-eight-vertex-obstruction-to-conflict-free-choosability.zip",
+      "old_pdf_sha256": "a6278e069d3283991e16520ab6cff3cd1c2f75af0a99104cadf1587a41eac777",
+      "old_source_sha256": "2151acd17f148f0e778a13318fe1855af3a2e446314698e2fc2bfccc5d3ae89e",
+      "new_pdf_sha256": "d7779228e0a5b011a76ab41c50773a85a855f7456fb3579bf0b5287f2ca9d72c",
+      "new_source_sha256": "df1c2f55a931b9dc82f7abcdf13cc36fe5c0890ee8416f45553a5b92fc41025e",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/continuous-separation-by-clopen-balls-and-geodesic-rays.pdf",
+      "source": "manuscripts/sources/continuous-separation-by-clopen-balls-and-geodesic-rays.zip",
+      "old_pdf_sha256": "38673df8ed91d2342a7631773d7615ff80fc672533511ab46ecbd8e31284d7c3",
+      "old_source_sha256": "ad3c44742f3ed7d1f1bdd64e6cf8c3ea09d1f6e2d05ba350726418aa9ad12b75",
+      "new_pdf_sha256": "8b090adcd6062c298119e29d0349829881438954ba2760ceb0afd8e9c574c549",
+      "new_source_sha256": "9402b67aaaae07bb4ff3b6076f97c760b01b1312911375194d2f8d8e1c9f7af3",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/maximal-stable-sets-in-glued-graphs.pdf",
+      "source": "manuscripts/sources/maximal-stable-sets-in-glued-graphs.zip",
+      "old_pdf_sha256": "8503b6c2816372ac8cdfc9294ce24787c51a778c4a1c9aa882d4c4f8be86258a",
+      "old_source_sha256": "565ef6ee3211c1acc1a2f3a201ce221a7150e8ade6860d06030cfa44562b05d9",
+      "new_pdf_sha256": "177d5f1e84afd0e0871a9a903dda7326e06eea877df162b1ec29b0270722ce50",
+      "new_source_sha256": "a046981c856220ec7a46bea2641331379f2216af44e5c2a3fd23578056b32d98",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/sharp-equitability-thresholds-for-two-chore-agents.pdf",
+      "source": "manuscripts/sources/sharp-equitability-thresholds-for-two-chore-agents.zip",
+      "old_pdf_sha256": "2bb5c4f201a3ca9d022b3763ace681341b59ecd7bcb22e7e4aa79682af8f1a96",
+      "old_source_sha256": "f30454769c4f68e642a42d570701930d69b4451c62a3ca06918f2ffb451521b9",
+      "new_pdf_sha256": "b44de6b7b631a5c6bb733627bca59b246b3575e5242f373edf29100bd497cfaf",
+      "new_source_sha256": "12af7eeccd19e63dfe9bb61120c80f13bd7077f9e766aa5a74398418989d0b4e",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/no-individually-stable-partition-with-thirteen-agents.pdf",
+      "source": "manuscripts/sources/no-individually-stable-partition-with-thirteen-agents.zip",
+      "old_pdf_sha256": "1c492050bc6ea01371eb4be6b2eff647aa8dd4ecf83ccb99db2d4127498352fd",
+      "old_source_sha256": "703a4848f633e9dd8913afb64916d81f9d8ce13b745d403226560b0698706cc8",
+      "new_pdf_sha256": "4b2b4fcb4144b75c14354972dec9818f994ea57f6e220497260f5b5cd713f04f",
+      "new_source_sha256": "39a567f1f088df0b15737bd1085193e3e285902995fab7e9795de16c63e26062",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/counting-non-self-complementary-partitions.pdf",
+      "source": "manuscripts/sources/counting-non-self-complementary-partitions.zip",
+      "old_pdf_sha256": "053b4b7e6a6606486606f1d599697bc101780a1b3753650d2485b6a16f9aa8bd",
+      "old_source_sha256": "4074d715f28fff6d12e9538257fb33998b62bade8a69e0988528bb225d11b34c",
+      "new_pdf_sha256": "59e6679a6588b35f5212beb34a20859e47709be5c02804fad21610473ee5674c",
+      "new_source_sha256": "e4ad3dc674b5281f826627ffa91bc95c18b082683644a05b6c3d41ed89ef62a4",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/one-domino-in-a-three-row-tetromino-tiling.pdf",
+      "source": "manuscripts/sources/one-domino-in-a-three-row-tetromino-tiling.zip",
+      "old_pdf_sha256": "dd1d103dfdac4520f382dd7355f1877240ed4014cc601d0c51588d09e0cb955c",
+      "old_source_sha256": "4fd83f04407948a789b2b87dc01f5416bf7b822bea7f00af094935dc6061e833",
+      "new_pdf_sha256": "e43c76662a43d480718a0004f862f2b4250c724305074de5a0c6ab5184650a99",
+      "new_source_sha256": "53e4b1ff48ab8b52dbda05380f6659fe4f59ade5c96625ba0f7ccf5a872cb45c",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/quadratic-convergence-from-three-coalitions.pdf",
+      "source": "manuscripts/sources/quadratic-convergence-from-three-coalitions.zip",
+      "old_pdf_sha256": "4d93632fcbe35b34f1fc58f5676def0675daacc0cfd56e925bbde4cb7dd58744",
+      "old_source_sha256": "8998dac05b14bd7deb8c43baa8da3f1badc3eca96bf507a44d48a40e3efa6f3c",
+      "new_pdf_sha256": "5620b93b0b6b36bacf81f7c3ae0d45cdf2144c9c0bae7f1b381caf27db80188e",
+      "new_source_sha256": "574f1d9a631a03222bbab94e57ff66e2abe5bca112af527854273ed3bd13319a",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/unbounded-local-hilbert-distortion-at-treewidth-three.pdf",
+      "source": "manuscripts/sources/unbounded-local-hilbert-distortion-at-treewidth-three.zip",
+      "old_pdf_sha256": "489d68d94c5eda1e270c3937cffd011b0933b2aa8a013cf8fa025788f63d68dd",
+      "old_source_sha256": "83a9e83d967bd27972a46b141491db083928e35e461f7ac1ada0a9c38a8e3119",
+      "new_pdf_sha256": "a334a5cf9f2ed1c4872e281e0428cce72c71ebe156c7102fcc841f61aefb8f78",
+      "new_source_sha256": "085cb6ef7ea76910c0f0410f6b715bd0e2b2514195c4772dec417a46669ec3d2",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
+    },
+    {
+      "pdf": "manuscripts/voter-utilities-in-the-fractional-nash-core.pdf",
+      "source": "manuscripts/sources/voter-utilities-in-the-fractional-nash-core.zip",
+      "old_pdf_sha256": "00ff86d4430d6f3e7a0f7e52a3cc1e16186b7cb7998abbef647f4ba4bd148467",
+      "old_source_sha256": "e5f23f9bbd4878eca8393455f23d47553da08de75380e7ec242b1cfad3c42c59",
+      "new_pdf_sha256": "fbc2d78780f181a8521b77f1f2f20890090d4bc330e869338959434be3875d27",
+      "new_source_sha256": "83ea5c4a7f58897b4320d6e0a2af4bf1cb7422ef66f99aa757efaab449031aa6",
+      "pages": 2,
+      "max_changed_pixel_fraction": 0.00023228609625668449
     }
   ]
 }

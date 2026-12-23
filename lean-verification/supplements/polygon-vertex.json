@@ -1,0 +1,33 @@
+{
+  "entry": {
+    "id": "polygon-vertex",
+    "title": "A Vertex Test for Optimal Disk Packings",
+    "scope": "Lean 4.36.0 proves the vertex test, the short-chord criterion, existence and uniqueness of the closing threshold, and the two global disk optima under the stated hypotheses. No individual table entry or record is claimed.",
+    "status": "All stated results checked",
+    "artifacts": [
+      "manuscripts/polygon-vertex.pdf",
+      "manuscripts/sources/polygon-vertex.zip"
+    ],
+    "declarations": [
+      "Vertex.vertex_test",
+      "Vertex.optimum",
+      "Vertex.one_test",
+      "Vertex.normal_gap",
+      "Vertex.short_of_frame",
+      "Vertex.bracket_root",
+      "Vertex.bracket_boundary",
+      "Vertex.bracket_disks",
+      "Vertex.bracket_center",
+      "Vertex.numerical_center",
+      "Vertex.automatic_center",
+      "Vertex.disk_formula",
+      "Vertex.unique_root",
+      "Vertex.extra_point",
+      "Vertex.global_cycle"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/polygon-vertex.pdf": "bf675642fef3cd19af85d22098685a70f3879bf8a23ddeaecc78bc94c09c916a",
+    "manuscripts/sources/polygon-vertex.zip": "6302a3029710ceca5101e9274fafa4045892bf2fb12b9b380b51f2905352669b"
+  }
+}

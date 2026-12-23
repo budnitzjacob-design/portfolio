@@ -68,6 +68,53 @@ class CoverageTable(HTMLParser):
             row[self.field] = row.get(self.field, '') + data
 
 
+class StandaloneLinks(HTMLParser):
+    """Collect manuscript URLs actually published on a standalone page."""
+    def __init__(self):
+        super().__init__()
+        self.links = set()
+
+    def handle_starttag(self, tag, attrs):
+        for key, value in attrs:
+            if key not in ("href", "src") or not value:
+                continue
+            url = urlsplit(value)
+            if not url.scheme and not url.netloc and url.path.startswith("/manuscripts/"):
+                self.links.add(url.path.lstrip("/"))
+
+
+def standalone_publications(root, reviewed_hashes):
+    """Pin hosted non-archive files without assigning a proof-review status."""
+    manifest = root / "lean-verification/standalone-publications.json"
+    if not manifest.exists():
+        return {}
+    receipt = json.loads(manifest.read_text(encoding="utf-8"))
+    if receipt["kind"] != "standalone-publications":
+        raise ValueError("Invalid standalone publication manifest")
+    standalone = {}
+    pages = set()
+    for publication in receipt["publications"]:
+        page = publication["page"]
+        if (page in pages or Path(page).is_absolute() or ".." in Path(page).parts
+                or not page.endswith("/index.html") or page.startswith("mathematics/")
+                or publication["status"] != "Standalone publication; not reviewed in this proof-archive register"):
+            raise ValueError(f"Invalid standalone publication page: {page}")
+        pages.add(page)
+        links = StandaloneLinks()
+        links.feed((root / page).read_text(encoding="utf-8"))
+        artifacts = publication["file_sha256"]
+        if set(artifacts) != links.links or sum(p.endswith(".pdf") for p in artifacts) != 1:
+            raise ValueError(f"Standalone publication artifacts differ from page: {page}")
+        for path, digest in artifacts.items():
+            if (not path.startswith("manuscripts/") or ".." in Path(path).parts
+                    or Path(path).suffix not in {".pdf", ".zip", ".lean"}
+                    or path in reviewed_hashes or path in standalone
+                    or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest)):
+                raise ValueError(f"Invalid standalone artifact: {path}")
+            standalone[path] = digest
+    return standalone
+
+
 def main(root):
     index = ProofIndex()
     index.feed((root / 'math-proof.html').read_text())
@@ -130,17 +177,20 @@ def main(root):
                     raise ValueError(f"Invalid reviewed edition digest: {path}")
                 hashes[path] = revised
             seen.update(pair)
+    standalone = standalone_publications(root, hashes)
+    publication_hashes = {**hashes, **standalone}
     suffixes = {'.pdf', '.zip', '.lean'}
     for path in (root / 'manuscripts').rglob('*'):
-        if path.suffix in suffixes and path.relative_to(root).as_posix() not in hashes:
+        if path.suffix in suffixes and path.relative_to(root).as_posix() not in publication_hashes:
             raise ValueError(f'Unreviewed manuscript or proof: {path}')
-    for path, digest in hashes.items():
+    for path, digest in publication_hashes.items():
         if sha256((root / path).read_bytes()).hexdigest() != digest:
             raise ValueError(f'New version requires review: {path}')
     for result in evidence['module_results']:
         if result['compiler_exit'] or result['audit_exit'] or result['extra_axioms']:
             raise ValueError(f'Incomplete Lean replay: {result["module"]}')
     print(f'{len(rows)} archive entries match the reviewed versions of {len(hashes)} files.')
+    print(f'{len(standalone)} standalone publication files match their dedicated-page manifest; no proof-archive review claimed.')
 
 
 if __name__ == '__main__':

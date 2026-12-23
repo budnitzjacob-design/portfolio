@@ -1,0 +1,23 @@
+{
+  "kind": "standalone-publications",
+  "notice": "These publications are hosted on dedicated pages outside the numbered proof archive. The manifest pins the displayed files to those pages; it is not a Lean replay, mathematical verification, or assertion of proof-archive coverage.",
+  "publications": [
+    {
+      "page": "cube-packings/index.html",
+      "title": "Optimal Sphere Packings in a Cube for n = 7 and 11 ≤ n ≤ 19",
+      "status": "Standalone publication; not reviewed in this proof-archive register",
+      "file_sha256": {
+        "manuscripts/cube-packings.pdf": "6aa14be5a5960bad662c66fc4a3cb744ed095c5bbc1d64974611b2446843310b"
+      }
+    },
+    {
+      "page": "psl5/index.html",
+      "title": "Minimum Derangement Proportions in PSL5(q)",
+      "status": "Standalone publication; not reviewed in this proof-archive register",
+      "file_sha256": {
+        "manuscripts/psl5.pdf": "b0f7c1532dfa9a4601ed962c256177cc3fcc5fd598d8056aa032482badf49fab",
+        "manuscripts/sources/psl5.zip": "18d903cfd29cb5818e6feec2759b180da5954fd46d5e26426518c90703741e04"
+      }
+    }
+  ]
+}

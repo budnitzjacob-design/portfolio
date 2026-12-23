@@ -1,0 +1,23 @@
+{
+  "entry": {
+    "id": "four-antipodal-pairs",
+    "title": "Four Antipodal Pairs on the Sphere",
+    "scope": "Lean 4.36.0 checks the global optimum 3/7 in squared-cosine coordinates and the complete equality Gram matrix up to reordering and sign. Each module passed separate kernel replay.",
+    "status": "All stated results checked",
+    "artifacts": [
+      "manuscripts/four-antipodal-pairs.pdf",
+      "manuscripts/sources/four-antipodal-pairs.zip"
+    ],
+    "declarations": [
+      "Axes.hexUnit",
+      "Axes.hexCover",
+      "Axes.bound4",
+      "Axes.rigidity",
+      "Axes.exact4"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/four-antipodal-pairs.pdf": "453eb6d1913ad791237751b797620208ee29f2ce9da27ef1e510033b609d78cf",
+    "manuscripts/sources/four-antipodal-pairs.zip": "370417a5ed50cd72f8fdd379a2c29ed26961d0d50d4a68c2414b6cf993471bd8"
+  }
+}

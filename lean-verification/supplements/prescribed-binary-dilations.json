@@ -1,0 +1,23 @@
+{
+  "entry": {
+    "id": "prescribed-binary-dilations",
+    "title": "Prescribed dilation factors for binary graph marginals",
+    "scope": "Lean 4.36.0 verifies the binary recurrence, exact divisibility in both directions for every positive factor and every permitted order, the stated witness sizes, and transfer to ordinary square grids. Kernel replay passed.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/prescribed-binary-dilations.pdf",
+      "manuscripts/sources/prescribed-binary-dilations.zip"
+    ],
+    "declarations": [
+      "Digits.small_dilations",
+      "Digits.all_dilations",
+      "Digits.grid_small_dilations",
+      "Digits.grid_all_dilations",
+      "Mesh.grid_coords"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/prescribed-binary-dilations.pdf": "27b48bcf9c8061486400613c8c6d3c43c79c048ba8b150326bc8fe2a5df3dfff",
+    "manuscripts/sources/prescribed-binary-dilations.zip": "e515cba010dc0800e8dda625ef5ce98385d93b32b8a13cf69889690e0740cc9a"
+  }
+}

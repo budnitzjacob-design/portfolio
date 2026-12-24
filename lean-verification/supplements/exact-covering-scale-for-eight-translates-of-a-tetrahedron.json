@@ -1,0 +1,23 @@
+{
+  "entry": {
+    "id": "exact-covering-scale-for-eight-translates-of-a-tetrahedron",
+    "title": "The Exact Covering Scale for Eight Translates of a Tetrahedron",
+    "scope": "Lean 4.36.0 checks both bounds for arbitrary real scales, and strict improvement for every finite subset. Native decisions check the finite symmetry and dual certificates.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-covering-scale-for-eight-translates-of-a-tetrahedron.pdf",
+      "manuscripts/sources/exact-covering-scale-for-eight-translates-of-a-tetrahedron.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.exact_eight",
+      "SimplexWitness.every_finite_eight_smaller",
+      "SimplexWitness.no_eight_finite_attainment",
+      "SimplexWitness.Eight.orders_verified",
+      "SimplexWitness.Eight.symmetry_verified"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/exact-covering-scale-for-eight-translates-of-a-tetrahedron.pdf": "8005a775f15001fe6c3794e3439b39d446f7bd01a0867d35ee8c787fab32dde9",
+    "manuscripts/sources/exact-covering-scale-for-eight-translates-of-a-tetrahedron.zip": "2a21370b2558a0e5776e5e90488675074cf3b5c00aa4f5e553aa022628c61d53"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "entry": {
+    "id": "exact-covering-scale-for-nine-translates-of-a-tetrahedron",
+    "title": "The Exact Covering Scale for Nine Translates of a Tetrahedron",
+    "scope": "Lean 4.36.0 checks the exact scale 35/59 and finite nonattainment. Native decisions check finite symmetry, integer duals, and LRAT refutations.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-covering-scale-for-nine-translates-of-a-tetrahedron.pdf",
+      "manuscripts/sources/exact-covering-scale-for-nine-translates-of-a-tetrahedron.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.exact_nine",
+      "SimplexWitness.exact_nine_translates",
+      "SimplexWitness.every_finite_nine_smaller",
+      "SimplexWitness.no_nine_finite_attainment",
+      "SimplexWitness.Nine.verifiedRoots",
+      "SimplexWitness.Nine.symmetry_verified",
+      "SimplexWitness.Nine.direct_verified"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/exact-covering-scale-for-nine-translates-of-a-tetrahedron.pdf": "365f90daddbaee80ccf7ac007a0a005ff5c03b611bc6cec50a1295dad562c4cf",
+    "manuscripts/sources/exact-covering-scale-for-nine-translates-of-a-tetrahedron.zip": "c5a64e99b6d0b35e8d4c48a5359fb0b2a232d7756c6a5c6b68cd237c794b9e65"
+  }
+}

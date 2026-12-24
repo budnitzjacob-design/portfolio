@@ -228,6 +228,154 @@
 
   const RESULTS = [
     {
+      "slug": "square-trisection",
+      "title": "Six Pieces Are Necessary for Square Trisection",
+      "subfield": "Geometric dissections",
+      "category": "thresholds",
+      "flagship": true,
+      "priority": true,
+      "novel": true,
+      "lean": true,
+      "luminal": true,
+      "summary": "How many pieces are needed to cut a square and reassemble it into three equal squares? Six suffice by translation alone. Even allowing reflections and shared boundaries of positive area, five are impossible."
+    },
+    {
+      "slug": "markov-treewidth",
+      "title": "Unbounded Markov width at treewidth nine",
+      "subfield": "Algebraic combinatorics",
+      "category": "refutations",
+      "flagship": true,
+      "priority": true,
+      "novel": true,
+      "lean": true,
+      "luminal": true,
+      "kill": "Kill Count #1",
+      "summary": "Treewidth alone cannot bound Markov width. For every m ≥ 3, a graph on 3m + 1 vertices has treewidth exactly nine and Markov width at least m, disproving Develin and Sullivant’s Conjecture 2.5."
+    },
+    {
+      "slug": "grid-markov-width",
+      "title": "Unbounded Markov width on square grids",
+      "subfield": "Algebraic combinatorics",
+      "category": "refutations",
+      "flagship": true,
+      "priority": true,
+      "novel": true,
+      "lean": true,
+      "luminal": true,
+      "kill": "Kill Count #2",
+      "summary": "A 7n × 7n square grid has Markov width at least that of the complete graph on n vertices. Even these planar grids have unbounded Markov width, disproving Develin and Sullivant’s Conjecture 2.4."
+    },
+    {
+      "slug": "binary-dilation-spectra",
+      "title": "Dilation spectra of binary graph marginals",
+      "subfield": "Algebraic combinatorics",
+      "category": "structural",
+      "flagship": true,
+      "priority": true,
+      "novel": true,
+      "lean": true,
+      "luminal": true,
+      "summary": "Which integer multipliers make a set of binary graph marginals realizable? Every additive submonoid of the nonnegative integers occurs, both on complete graphs and on square grids. The construction uses a number of vertices linear in the bit length of the generators."
+    },
+    {
+      "slug": "eleven-vertices",
+      "title": "The Maximum Volume of Eleven Vertices on the Unit Sphere",
+      "subfield": "Discrete geometry",
+      "category": "thresholds",
+      "flagship": true,
+      "priority": true,
+      "novel": true,
+      "lean": true,
+      "luminal": true,
+      "summary": "The largest convex hull of eleven points on the unit sphere has volume approximately 2.354634495069. The proof pins down the maximum to an interval of width 10⁻⁵³ and identifies a unique optimizer up to orthogonal transformations and relabeling."
+    },
+    {
+      "slug": "heilbronn-10",
+      "title": "The Ten Point Heilbronn Problem in a Square",
+      "subfield": "Discrete geometry",
+      "category": "thresholds",
+      "flagship": true,
+      "priority": true,
+      "novel": true,
+      "lean": false,
+      "luminal": true,
+      "summary": "Among ten points in the unit square, how large can the smallest triangle’s area be? Panorias previously reported the optimum of about 0.04653741958. The equality proof shows that only the Comellas–Yebra configuration attains it, up to square symmetries and relabeling."
+    },
+    {
+      "slug": "superexponential-markov-width",
+      "title": "Superexponential Markov width of complete graphs",
+      "subfield": "Algebraic combinatorics",
+      "category": "thresholds",
+      "flagship": false,
+      "priority": true,
+      "novel": true,
+      "lean": true,
+      "luminal": true,
+      "summary": "The Markov width of a complete graph grows faster than every fixed-base exponential. For s ≥ 192 vertices, the lower bound is 2 raised to the square of ⌊s/192⌋. The construction also gives a lower bound for square grids of side 7s."
+    },
+    {
+      "slug": "inscribed-volumes",
+      "title": "Maximum Volume with Thirteen, Fourteen and Fifteen Vertices on the Unit Sphere",
+      "subfield": "Discrete geometry",
+      "category": "thresholds",
+      "flagship": false,
+      "priority": true,
+      "novel": true,
+      "lean": false,
+      "luminal": true,
+      "summary": "This computer-assisted preprint gives maximum convex hull volumes of approximately 2.612834, 2.720978 and 2.804379 for 13, 14 and 15 points on the unit sphere, respectively. For each size the maximizing configuration is unique up to orthogonal transformations and relabeling."
+    },
+    {
+      "slug": "tammes-18",
+      "title": "The Tammes Problem for Eighteen Points",
+      "subfield": "Discrete geometry",
+      "category": "thresholds",
+      "flagship": false,
+      "priority": true,
+      "novel": true,
+      "lean": false,
+      "luminal": true,
+      "summary": "For 18 points on a sphere, the largest possible minimum angle is approximately 49.5566547684°. This computer-assisted preprint identifies the 1983 configuration of Tarnai and Gáspár as the unique optimum up to isometry."
+    },
+    {
+      "slug": "stomachion",
+      "title": "Optimal Tours of the Stomachion",
+      "subfield": "Combinatorial optimization",
+      "category": "constructions",
+      "flagship": false,
+      "priority": true,
+      "novel": true,
+      "lean": true,
+      "luminal": true,
+      "summary": "Visiting all 268 reduced Stomachion tilings takes at least 587 piece moves. Returning to a symmetric copy of the start takes 592 moves, and returning exactly takes 593. Optimal tours in all three cases move at most five pieces per step."
+    },
+    {
+      "slug": "ulam-and-repetition-games",
+      "title": "Three and Four Runs in Ulam Words",
+      "subfield": "Combinatorics on words",
+      "category": "refutations",
+      "flagship": false,
+      "priority": true,
+      "novel": true,
+      "lean": true,
+      "luminal": true,
+      "kill": "Kill Count #3",
+      "summary": "A digit test characterizes Ulam words with three runs. For four runs, no single affine binomial congruence decides membership when out-of-range coefficients are zero. This refutes Clark’s Conjecture 1.3 under that convention."
+    },
+    {
+      "slug": "blocked-gaps",
+      "title": "Blocked Insertion Positions at Both Ends of Square-Free Words",
+      "subfield": "Combinatorics on words",
+      "category": "refutations",
+      "flagship": false,
+      "priority": true,
+      "novel": true,
+      "lean": false,
+      "luminal": true,
+      "kill": "Kill Count #4",
+      "summary": "On four letters, a square-free word can block insertion in arbitrarily many gaps at both ends at once. Even appending a letter creates a square. The question about the greedy sequence remains open."
+    },
+    {
       "slug": "tammes-20",
       "title": "The Tammes Problem for Twenty Points",
       "subfield": "Discrete geometry",
@@ -275,30 +423,6 @@
       "luminal": true,
       "summary": "There are at least 1.3005ⁿ binary Ulam words at every positive length n. Earlier exponential bounds held along a subsequence. The density conjecture remains open."
     },
-    {
-      "slug": "tesseract-18",
-      "title": "Optimal Packing of Eighteen Equal Hyperspheres in a Tesseract",
-      "subfield": "Discrete geometry",
-      "category": "thresholds",
-      "flagship": false,
-      "priority": true,
-      "novel": true,
-      "lean": false,
-      "luminal": true,
-      "summary": "Eighteen equal hyperspheres fit in a unit tesseract with radius 7/30. This radius is optimal, and the maximizing arrangement is unique up to symmetries of the tesseract."
-    },
-    {
-      "slug": "tesseract-19",
-      "title": "Optimal Packing of Nineteen Equal Hyperspheres in a Tesseract",
-      "subfield": "Discrete geometry",
-      "category": "thresholds",
-      "flagship": false,
-      "priority": true,
-      "novel": true,
-      "lean": false,
-      "luminal": true,
-      "summary": "For nineteen equal hyperspheres in a unit tesseract, the largest possible radius is (3 − √2)/7. The upper bound applies to every arrangement."
-    },
     /* ---------- STRUCTURAL & GENERAL THEOREMS ---------- */
     {
       "slug": "erdos-778-ii",
@@ -327,7 +451,7 @@
       title: "Universally cyclic arithmetical structures: polygon triangulations, generalized 5-sunlets, and non-hereditary obstructions",
       subfield: "Algebraic graph theory",
       category: "structural",
-      flagship: true,
+      flagship: false,
       priority: true,
       novel: true,
       lean: true,
@@ -352,7 +476,7 @@
       flagship: false,
       priority: true,
       novel: true,
-      lean: false,
+      lean: true,
       summary: "Establishes a sharp structural dichotomy for integral first GLMY path homology H₁^path(G; ℤ) with universal theorems and witnesses formally verified in pure Lean 4. Proves every finitely generated abelian group arises as H₁^path(G; ℤ) of a 3-connected maximal planar oriented triangulation (explicit dual-tree family G_m on 6m+1 vertices plus safe 3-clique sums) and pins the exact minimum planar oriented vertex count to n_min = 7 (witness W_7 with ℤ/2ℤ torsion and exhaustive check over all 2 × 3¹² 6-vertex planar oriented subgraphs, also exhibiting E₁-to-E₂ torsion creation in the Asao–Hepworth–Roff spectral sequence). Proves every outerplanar digraph is H₁-torsion-free via its bipartite weak dual forest, classifies H₁^path(G; ℤ) ∈ {0, ℤ} for every finite semicomplete digraph and tournament (100% universally proved in Lean 4), and constructs a 10-vertex strictly acyclic DAG D₁₀ with ℤ/2ℤ torsion."
     },
     {
@@ -360,7 +484,7 @@
       title: "Arbitrary torsion in the magnitude homology of partial cubes and complete classification of degree-three planar geodesic magnitude homology",
       subfield: "Algebraic topology",
       category: "structural",
-      flagship: true,
+      flagship: false,
       priority: true,
       novel: true,
       lean: false,
@@ -379,18 +503,6 @@
       companion: { slug: "strong-four-factors", label: "4-factor case (15 seeds)" }
     },
     {
-      slug: "radix-partitions",
-      title: "Local inequalities for colored partitions into powers of two",
-      subfield: "Number theory",
-      category: "structural",
-      flagship: false,
-      priority: true,
-      novel: true,
-      lean: true,
-      kill: "Kill Count (Novel)",
-      summary: "Completely classifies log-concavity for colored partitions into powers of two: proves the finite list of 3-color exceptions is complete (with last reversal at index 23) and that strict log-concavity holds universally for four or more colors."
-    },
-    {
       slug: "joos-crosspolytope-covering-conjecture",
       title: "Joós’s Crosspolytope Covering Conjecture",
       subfield: "Discrete geometry",
@@ -399,6 +511,7 @@
       priority: true,
       novel: true,
       lean: false,
+      luminal: true,
       summary: "Proves Joós’s conjecture in every dimension d ≥ 6. The least radius for a covering by 2d + 3 translates of a scaled crosspolytope is (d − 1)/d."
     },
     {
@@ -412,25 +525,13 @@
       lean: false,
       summary: "For families with arithmetic progression intersections and no common point, a deficit of k forces O(k + 1) edits to a canonical family. The largest omission from a member avoiding the center is O(√(k + 1)). Both orders are sharp."
     },
-    {
-      slug: "height-layers-of-symmetric-edge-polytopes",
-      title: "Height Layers of Symmetric Edge Polytopes",
-      subfield: "Discrete geometry",
-      category: "structural",
-      flagship: false,
-      priority: true,
-      novel: true,
-      lean: false,
-      summary: "Proves the conjectured edge-deletion formula and palindromicity for the height layers of symmetric edge polytopes. A line shelling orders regular boundary triangulations by height."
-    },
-
     /* ---------- THRESHOLDS & COMPLEXITY ---------- */
     {
       slug: "plactic-cutoff",
       title: "The sharp stabilization threshold for plactic centralizers",
       subfield: "Semigroup theory",
       category: "thresholds",
-      flagship: true,
+      flagship: false,
       priority: true,
       novel: true,
       lean: true,
@@ -459,28 +560,6 @@
       summary: "Establishes an exact counting complexity phase transition for EJR+ fair committees: one supporter per candidate permits polynomial-time counting, while allowing two already makes exact counting #P-hard (as hard as #SAT)."
     },
     {
-      slug: "three-hole-torus",
-      title: "Three holes in a triangular torus",
-      subfield: "Bootstrap percolation",
-      category: "thresholds",
-      flagship: false,
-      priority: false,
-      novel: true,
-      lean: true,
-      summary: "Determines the exact worst-case seed count for three blocked squares on a width-3 toroidal grid: the hardest placement costs one more seed than the easiest at odd lengths, and the same at even lengths."
-    },
-    {
-      slug: "spider-thresholds",
-      title: "When do diversity-seeking jumps converge on a spider?",
-      subfield: "Algorithmic game theory",
-      category: "thresholds",
-      flagship: false,
-      priority: false,
-      novel: true,
-      lean: true,
-      summary: "Establishes the exact minimal threshold for improving-move cycles on spider networks: six players and four arms are both necessary and jointly attained."
-    },
-    {
       slug: "sharp-equitability-thresholds-for-two-chore-agents",
       title: "Sharp Equitability Thresholds for Two Chore Agents",
       subfield: "Game theory",
@@ -489,9 +568,9 @@
       priority: true,
       novel: true,
       lean: false,
+      luminal: true,
       summary: "On a path, four chores are necessary and sufficient to make connected Pareto optimality incompatible with EQ1 for two agents with strictly positive costs. With zero costs and empty bundles allowed, three suffice."
     },
-
     /* ---------- DISPROOFS, REFUTATIONS & CORRECTIONS ---------- */
     {
       slug: "pscl-strong-incompleteness",
@@ -502,7 +581,7 @@
       priority: true,
       novel: true,
       lean: true,
-      kill: "Kill Count #10",
+      kill: "Kill Count #14",
       summary: "Disproves strong completeness of standard PSCL-models for the multiplicative-additive Lambek calculus and positive infinitary action logic (left open by Wurm and Kuznetsov): adding the single hypothesis ⊤, ⊤ → ⊥ collapses every standard PSCL-model to at most two elements (forcing distributivity), separated by the pentagon lattice N₅ with zero product."
     },
     {
@@ -514,7 +593,7 @@
       priority: true,
       novel: true,
       lean: true,
-      kill: "Kill Count #11",
+      kill: "Kill Count #15",
       summary: "Disproves Yolyan’s simultaneous TOSL characterization of length-preserving weakly deterministic maps via a two-state hidden-parity map over {a, b} that resists expression as any left k-TOSL map combined with any right subsequential map in either priority order."
     },
     {
@@ -526,7 +605,7 @@
       priority: true,
       novel: true,
       lean: true,
-      kill: "Kill Count #1",
+      kill: "Kill Count #5",
       summary: "Refutes Conjecture 11 of Grytczuk–Kordulewski–Pawlik: constructs a 43-letter ternary seed with three legal internal insertions that halts at length 48 after five prescribed greedy moves (counterexample checked in Lean; single-letter start remains open)."
     },
     {
@@ -538,32 +617,8 @@
       priority: true,
       novel: true,
       lean: true,
-      kill: "Kill Count #2",
+      kill: "Kill Count #6",
       summary: "Refutes equilibrium reachability on trees (Narayanan–Sabbagh–Voudouris): exhibits a 39-vertex tree with one vacancy where every improving move sequence from the starting placement stays trapped in a closed cycle."
-    },
-    {
-      slug: "alternating-tier",
-      title: "A tier for Graf and Mayer’s proposed separator",
-      subfield: "Formal language theory",
-      category: "refutations",
-      flagship: false,
-      priority: true,
-      novel: true,
-      lean: true,
-      kill: "Kill Count #3",
-      summary: "Refutes Graf and Mayer’s proposed five-letter separator between subregular language classes by giving an explicit input-output tier grammar recognizing it (counterexample checked in Lean; general separation remains open)."
-    },
-    {
-      slug: "epenthesis-star-free",
-      title: "Repeated-trigger epenthesis and star-free output",
-      subfield: "Computational phonology",
-      category: "refutations",
-      flagship: false,
-      priority: true,
-      novel: true,
-      lean: true,
-      kill: "Kill Count #4",
-      summary: "Corrects two entries in Hampe’s Figure 2 classification of simultaneous insertion rules, proving both yield star-free output ranges outside strict locality and extending the result to longer repeated runs."
     },
     {
       slug: "magri-32",
@@ -574,32 +629,8 @@
       priority: true,
       novel: true,
       lean: false,
-      kill: "Kill Count #5",
+      kill: "Kill Count #9",
       summary: "East and West hold 32 of the 40 high-card points, yet no player can make a contract. The 24-point gap refutes Magri’s proposed maximum of 20. The exact maximum remains open."
-    },
-    {
-      slug: "greedy-combs",
-      title: "Trying every greedy starting tooth can cost a burning round",
-      subfield: "Graph burning",
-      category: "refutations",
-      flagship: false,
-      priority: false,
-      novel: true,
-      lean: false,
-      kill: "Top Novel Kill",
-      summary: "Refutes Peca–Medlin Conjecture 2 (GreedyComb): constructs a comb with three 36-vertex teeth that burns in 10 rounds while every GreedyComb starting offset takes 11 (counterexample checked in Lean)."
-    },
-    {
-      slug: "nonmonotone-cooling-spines",
-      title: "Optimal cooling can reverse direction along the unique diameter of a tree",
-      subfield: "Graph cooling",
-      category: "refutations",
-      flagship: false,
-      priority: false,
-      novel: true,
-      lean: false,
-      kill: "Top Novel Kill",
-      summary: "Refutes Hughes’s monotone cooling Conjecture 3.2.4.1 and Lemma 3.2.4: an 11-vertex lobster cools in 6 rounds whereas every monotone schedule along its unique diameter stops at 5 (counterexample checked in Lean)."
     },
     {
       slug: "proof-4",
@@ -610,7 +641,7 @@
       priority: false,
       novel: true,
       lean: true,
-      kill: "Top Novel Kill",
+      kill: "Kill Count (Novel)",
       summary: "Refutes sharpness of the Brešar–Hedžet–Henning bound: eight holes in a Manhattan-distance-2 ring on a 7 × 7 grid force 16 seeds against the published lower bound of 15 (counterexample checked in Lean)."
     },
     {
@@ -622,7 +653,7 @@
       priority: true,
       novel: true,
       lean: true,
-      kill: "Kill Count #12",
+      kill: "Kill Count #16",
       summary: "Settles two comparisons in Graf and Mayer’s Conjecture 3, proving both piecewise-testable and strictly piecewise languages sit properly inside the input-output tier class."
     },
     {
@@ -634,7 +665,8 @@
       priority: true,
       novel: true,
       lean: false,
-      kill: "Kill Count #25",
+      luminal: true,
+      kill: "Kill Count #29",
       summary: "At length 87, the best unbordered partial word over four letters has 70 holes, while five letters attain the unrestricted optimum of 71. This refutes Saarela and Vanhatalo’s Conjecture 31."
     },
     {
@@ -642,11 +674,12 @@
       title: "Gain counts and fourfold symmetry in polyhedral scenes",
       subfield: "Discrete geometry",
       category: "refutations",
-      flagship: true,
+      flagship: false,
       priority: true,
       novel: true,
-      lean: true,
-      kill: "Kill Count #26",
+      lean: false,
+      luminal: true,
+      kill: "Kill Count #30",
       summary: "A fourfold-symmetric picture satisfies the gain counts in Conjectures 6.1 and 6.2 of Lundqvist, Schulze and Stokes. Its two nonzero coplanarity equations coincide, leaving a nontrivial symmetric lifting."
     },
     {
@@ -658,7 +691,8 @@
       priority: true,
       novel: true,
       lean: false,
-      kill: "Kill Count #27",
+      luminal: true,
+      kill: "Kill Count #31",
       summary: "Treewidth three already permits arbitrarily large local distortion into Hilbert space. A diamond graph construction answers Question 2.5 of Jain and Tu."
     },
     {
@@ -670,7 +704,8 @@
       priority: true,
       novel: true,
       lean: false,
-      kill: "Kill Count #28",
+      luminal: true,
+      kill: "Kill Count #32",
       summary: "A flagged shifted function has a negative key coefficient, and a type A₃ Demazure crystal has no flagged skew realization. These give negative answers to Paten and Woodruff’s Problem 7.2 and Conjecture 7.1."
     },
     {
@@ -682,20 +717,9 @@
       priority: true,
       novel: true,
       lean: false,
-      kill: "Kill Count #29",
+      luminal: true,
+      kill: "Kill Count #33",
       summary: "For the strong product of two cycles of length 4d² + 2d + 1, the product of the factor packing-domination numbers exceeds the strong-product number by 2d."
-    },
-    {
-      slug: "composition-beyond-multi-tiered-strict-locality",
-      title: "Composition Beyond Multi-Tiered Strict Locality",
-      subfield: "Mathematical linguistics",
-      category: "refutations",
-      flagship: false,
-      priority: true,
-      novel: true,
-      lean: false,
-      kill: "Kill Count #30",
-      summary: "Two length-preserving left-reading tier-based strictly 2-local functions compose to a function outside the multi-tiered strictly local class, refuting the proposed characterization of Burness and McMullin."
     },
     {
       slug: "strict-maximum-counterexamples-for-cayley-permutations",
@@ -706,7 +730,8 @@
       priority: true,
       novel: true,
       lean: false,
-      kill: "Kill Count #31",
+      luminal: true,
+      kill: "Kill Count #35",
       summary: "Two length-16 patterns with maxima 8 and 9 reverse the avoidance inequality at host lengths 24,000 and 48,000 when hosts of every maximum are included."
     },
     {
@@ -718,7 +743,8 @@
       priority: true,
       novel: true,
       lean: false,
-      kill: "Kill Count #32",
+      luminal: true,
+      kill: "Kill Count #36",
       summary: "A thirteen-agent anonymous hedonic game with strict generally single-peaked preferences has no individually stable partition. The proposed minimum was fifteen."
     },
     {
@@ -729,21 +755,10 @@
       flagship: false,
       priority: true,
       novel: true,
-      lean: false,
-      kill: "Kill Count #33",
+      lean: true,
+      luminal: true,
+      kill: "Kill Count #37",
       summary: "For n ≥ 3, the Cartesian product Kₙ □ P₃ has ordinary zero forcing number n and one-leaky number n + 2. This answers Herrman and Wisdom’s Question 3.1."
-    },
-    {
-      slug: "shadowing-without-lipschitz-shadowing-on-a-shift-space",
-      title: "Shadowing Without Lipschitz Shadowing on a Shift Space",
-      subfield: "Dynamical systems",
-      category: "refutations",
-      flagship: false,
-      priority: true,
-      novel: true,
-      lean: false,
-      kill: "Kill Count (Novel)",
-      summary: "A leading-zero metric keeps the full shift 4-Lipschitz and gives exact worst tracing error 2⁻ⁿ⁻¹ at jump tolerance 4⁻ⁿ. Trureturing previously answered the qualitative question using a different metric."
     },
     {
       slug: "an-io-graph-that-is-not-5-coupled-choosable",
@@ -754,10 +769,10 @@
       priority: true,
       novel: true,
       lean: false,
-      kill: "Kill Count #34",
+      luminal: true,
+      kill: "Kill Count #38",
       summary: "A five-list assignment on a 181-vertex IO-graph rules out every color pair at one boundary vertex and the exterior face. This refutes Conjecture 2 of Barr and Biedl."
     },
-
     /* ---------- CONSTRUCTIONS, OBSTRUCTIONS & RECORDS ---------- */
     {
       slug: "quasigroup-orders",
@@ -775,7 +790,7 @@
       title: "A 44-vertex doubly saturated Ramsey graph",
       subfield: "Ramsey theory",
       category: "constructions",
-      flagship: true,
+      flagship: false,
       priority: false,
       novel: true,
       lean: true,
@@ -790,6 +805,7 @@
       priority: true,
       novel: true,
       lean: false,
+      luminal: true,
       summary: "A 244-edge cycle in the sixth finite Sierpiński tetrahedron skeleton has the Knot Atlas diagram for 8₂₁. The construction also realizes every arborescent link and an octahedral family with one crossing retained."
     },
     {
@@ -797,10 +813,11 @@
       title: "Hard Petal Diagrams of Every Nontrivial Knot",
       subfield: "Knot theory",
       category: "constructions",
-      flagship: true,
+      flagship: false,
       priority: true,
       novel: true,
       lean: false,
+      luminal: true,
       summary: "Every nontrivial knot with petal number p has a hard petal diagram at every odd size N ≥ 5p + 4. Each constructed diagram needs exactly two extra petals before it can simplify."
     },
     {
@@ -812,6 +829,7 @@
       priority: true,
       novel: true,
       lean: false,
+      luminal: true,
       summary: "Cyclic designs settle the four remaining candidate exceptions at orders 115, 133, 175 and 259. For orders greater than one, the spectrum is exactly v ≡ 1 (mod 6) with v ≥ 19."
     },
     {
@@ -880,6 +898,150 @@
       lean: true,
       summary: "Resolves Delépine, Ochem, and Rosenfeld’s open nonexistence conjecture for strides (1, 5, 8)—where prior backtracking stalled near length 1200—via a Lean-checked obstruction at length 4096."
     },
+    {
+      "slug": "tesseract-18",
+      "title": "Optimal Packing of Eighteen Equal Hyperspheres in a Tesseract",
+      "subfield": "Discrete geometry",
+      "category": "thresholds",
+      "flagship": false,
+      "priority": true,
+      "novel": true,
+      "lean": false,
+      "luminal": true,
+      "summary": "Eighteen equal hyperspheres fit in a unit tesseract with radius 7/30. This radius is optimal, and the maximizing arrangement is unique up to symmetries of the tesseract."
+    },
+    {
+      "slug": "tesseract-19",
+      "title": "Optimal Packing of Nineteen Equal Hyperspheres in a Tesseract",
+      "subfield": "Discrete geometry",
+      "category": "thresholds",
+      "flagship": false,
+      "priority": true,
+      "novel": true,
+      "lean": false,
+      "luminal": true,
+      "summary": "For nineteen equal hyperspheres in a unit tesseract, the largest possible radius is (3 − √2)/7. The upper bound applies to every arrangement."
+    },
+    {
+      slug: "radix-partitions",
+      title: "Local inequalities for colored partitions into powers of two",
+      subfield: "Number theory",
+      category: "structural",
+      flagship: false,
+      priority: true,
+      novel: true,
+      lean: true,
+      kill: "Kill Count (Novel)",
+      summary: "Completely classifies log-concavity for colored partitions into powers of two: proves the finite list of 3-color exceptions is complete (with last reversal at index 23) and that strict log-concavity holds universally for four or more colors."
+    },
+    {
+      slug: "height-layers-of-symmetric-edge-polytopes",
+      title: "Height Layers of Symmetric Edge Polytopes",
+      subfield: "Discrete geometry",
+      category: "structural",
+      flagship: false,
+      priority: true,
+      novel: true,
+      lean: false,
+      luminal: true,
+      summary: "Proves the conjectured edge-deletion formula and palindromicity for the height layers of symmetric edge polytopes. A line shelling orders regular boundary triangulations by height."
+    },
+    {
+      slug: "three-hole-torus",
+      title: "Three holes in a triangular torus",
+      subfield: "Bootstrap percolation",
+      category: "thresholds",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: true,
+      summary: "Determines the exact worst-case seed count for three blocked squares on a width-3 toroidal grid: the hardest placement costs one more seed than the easiest at odd lengths, and the same at even lengths."
+    },
+    {
+      slug: "spider-thresholds",
+      title: "When do diversity-seeking jumps converge on a spider?",
+      subfield: "Algorithmic game theory",
+      category: "thresholds",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: true,
+      summary: "Establishes the exact minimal threshold for improving-move cycles on spider networks: six players and four arms are both necessary and jointly attained."
+    },
+    {
+      slug: "alternating-tier",
+      title: "A tier for Graf and Mayer’s proposed separator",
+      subfield: "Formal language theory",
+      category: "refutations",
+      flagship: false,
+      priority: true,
+      novel: true,
+      lean: true,
+      kill: "Kill Count #7",
+      summary: "Refutes Graf and Mayer’s proposed five-letter separator between subregular language classes by giving an explicit input-output tier grammar recognizing it (counterexample checked in Lean; general separation remains open)."
+    },
+    {
+      slug: "epenthesis-star-free",
+      title: "Repeated-trigger epenthesis and star-free output",
+      subfield: "Computational phonology",
+      category: "refutations",
+      flagship: false,
+      priority: true,
+      novel: true,
+      lean: true,
+      kill: "Kill Count #8",
+      summary: "Corrects two entries in Hampe’s Figure 2 classification of simultaneous insertion rules, proving both yield star-free output ranges outside strict locality and extending the result to longer repeated runs."
+    },
+    {
+      slug: "greedy-combs",
+      title: "Trying every greedy starting tooth can cost a burning round",
+      subfield: "Graph burning",
+      category: "refutations",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: false,
+      kill: "Kill Count (Novel)",
+      summary: "Refutes Peca–Medlin Conjecture 2 (GreedyComb): constructs a comb with three 36-vertex teeth that burns in 10 rounds while every GreedyComb starting offset takes 11 (counterexample checked in Lean)."
+    },
+    {
+      slug: "nonmonotone-cooling-spines",
+      title: "Optimal cooling can reverse direction along the unique diameter of a tree",
+      subfield: "Graph cooling",
+      category: "refutations",
+      flagship: false,
+      priority: false,
+      novel: true,
+      lean: false,
+      kill: "Kill Count (Novel)",
+      summary: "Refutes Hughes’s monotone cooling Conjecture 3.2.4.1 and Lemma 3.2.4: an 11-vertex lobster cools in 6 rounds whereas every monotone schedule along its unique diameter stops at 5 (counterexample checked in Lean)."
+    },
+    {
+      slug: "composition-beyond-multi-tiered-strict-locality",
+      title: "Composition Beyond Multi-Tiered Strict Locality",
+      subfield: "Mathematical linguistics",
+      category: "refutations",
+      flagship: false,
+      priority: true,
+      novel: true,
+      lean: false,
+      luminal: true,
+      kill: "Kill Count #34",
+      summary: "Two length-preserving left-reading tier-based strictly 2-local functions compose to a function outside the multi-tiered strictly local class, refuting the proposed characterization of Burness and McMullin."
+    },
+    {
+      slug: "shadowing-without-lipschitz-shadowing-on-a-shift-space",
+      title: "Shadowing Without Lipschitz Shadowing on a Shift Space",
+      subfield: "Dynamical systems",
+      category: "refutations",
+      flagship: false,
+      priority: true,
+      novel: true,
+      lean: false,
+      luminal: true,
+      kill: "Kill Count (Novel)",
+      summary: "A leading-zero metric keeps the full shift 4-Lipschitz and gives exact worst tracing error 2⁻ⁿ⁻¹ at jump tolerance 4⁻ⁿ. Trureturing previously answered the qualitative question using a different metric."
+    }
   ];
 
   // Apply both limits before search, filtering and view counts.

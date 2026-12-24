@@ -1,0 +1,26 @@
+{
+  "entry": {
+    "id": "dilation-spectra-80-row-grids",
+    "title": "An 80-row grid for binary dilation spectra and exponential Markov width",
+    "scope": "Lean 4.36.0 verifies the compact tile, label lifetimes, collision-free lanes, ordinary grid adjacency, exact spectrum classification, explicit width and mass bounds, and both exponential lower bounds. Kernel replay passed.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/dilation-spectra-80-row-grids.pdf",
+      "manuscripts/sources/dilation-spectra-80-row-grids.zip"
+    ],
+    "declarations": [
+      "EightyStrip.rectangle_classification",
+      "EightyStrip.rectangle_spectra",
+      "EightyStrip.rectangle_delay",
+      "EightyStrip.rectangle_markov",
+      "BetterSchedule.no_overlap",
+      "BetterSlotProof.edges",
+      "Compact.cross",
+      "EightyRolling.project_paths"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/dilation-spectra-80-row-grids.pdf": "654c1cf8c673bf7d849ead4d9c29c034f2306df353ca427dd116d2edfb7b8a3d",
+    "manuscripts/sources/dilation-spectra-80-row-grids.zip": "2d3960b07ab2455e3fd3c6c1d5b477948ac9b42c7939e59917c3276cd6ed9723"
+  }
+}

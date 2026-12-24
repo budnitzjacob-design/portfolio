@@ -1,0 +1,29 @@
+{
+  "entry": {
+    "id": "binary-graph-path-decomposition-bounds",
+    "title": "Dilation and Markov width bounds from path decompositions",
+    "scope": "Lean 4.36.0 verifies arbitrary graph margins and move paths, the bag-state encoding and decoding, the incidence estimate, and the compression to at most one more bag than vertices. All 37 modules passed kernel replay.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/binary-graph-path-decomposition-bounds.pdf",
+      "manuscripts/sources/binary-graph-path-decomposition-bounds.zip"
+    ],
+    "declarations": [
+      "StripUpper.BagLayout.graph_dilation_size",
+      "StripUpper.BagLayout.graph_markov_size",
+      "StripUpper.BagLayout.graph_dilation",
+      "StripUpper.BagLayout.graph_markov",
+      "StripUpper.BagLayout.explicitD_vertices",
+      "StripUpper.BagLayout.shorten",
+      "StripUpper.BagLayout.graph_measure_encode",
+      "StripUpper.BagLayout.graph_measure_decode",
+      "StripUpper.BagLayout.path_decode",
+      "StripUpper.path_minor_cap",
+      "StripUpper.path_stack_cap"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/binary-graph-path-decomposition-bounds.pdf": "282fcfbe1d78daec47ee60278851db24d80f0cccf6a90e761f603f8c9f22a66d",
+    "manuscripts/sources/binary-graph-path-decomposition-bounds.zip": "32c18f65042aafebaf058c3cf3bd51aef3edcc201c6fcbe448c089723965377c"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "entry": {
+    "id": "quaternary-bifurcate-chain",
+    "title": "An explicit chain of quaternary bifurcate words",
+    "scope": "Lean 4.36.0 checks the square-freeness of the infinite ternary word and the full quaternary chain, including all gaps and the presence of every symbol. Both modules passed kernel replay.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/quaternary-bifurcate-chain.pdf",
+      "manuscripts/sources/quaternary-bifurcate-chain.zip"
+    ],
+    "declarations": [
+      "BifurcateChain.conjecture_two",
+      "BifurcateChain.chain_bifurcate",
+      "BifurcateChain.chain_step",
+      "BifurcateChain.uses_all",
+      "BifurcateChain.ternary_no_square"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/quaternary-bifurcate-chain.pdf": "3fecd0c52a9ec7cbe7dd5f7bdfabbeadab093fa64711bc44f353dca89f00fc61",
+    "manuscripts/sources/quaternary-bifurcate-chain.zip": "e4b9ddf64c1d551690bf35d2521935537f20eb31282a07ba06915278f91e28ee"
+  }
+}

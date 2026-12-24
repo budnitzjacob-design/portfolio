@@ -2,7 +2,7 @@
   "entry": {
     "id": "uniform-stroll-coloring-path-powers",
     "title": "A uniform stroll coloring of path powers",
-    "scope": "Lean 4.36.0 checks the uniform construction at all stated radii and orders, including strolls of arbitrary length. It checks both exact cutoffs and the intervals with minima nine and eleven. The finite decision trees check coverage and each simple-path witness.",
+    "scope": "Lean 4.36.0 checks the exact palettes at every radius at least two through order 5r+6, including both parameters and strolls of arbitrary length. It also checks the two sharp cutoffs and the finite decision trees that establish their simple-path obstructions.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/uniform-stroll-coloring-path-powers.pdf",
@@ -16,11 +16,14 @@
       "PowerPaths.fourth_exact_nine",
       "PowerPaths.fifth_path_eleven_cutoff",
       "PowerPaths.fifth_stroll_eleven_cutoff",
-      "PowerPaths.fifth_exact_eleven"
+      "PowerPaths.fifth_exact_eleven",
+      "PowerPaths.StarRange.star_lower",
+      "PowerPaths.StarRange.exact_uniform_range",
+      "PowerPaths.StarRange.full_uniform_range"
     ]
   },
   "file_sha256": {
-    "manuscripts/uniform-stroll-coloring-path-powers.pdf": "cf094a0a242fc38816aa3a913cbb4ca6de995851cbf026344289c366bdb907f9",
-    "manuscripts/sources/uniform-stroll-coloring-path-powers.zip": "33341aa4c5e1615d74287e83e13fa473d9b23f91aa26b82de9da41a1efc4a6e1"
+    "manuscripts/uniform-stroll-coloring-path-powers.pdf": "55b4eb93e372b23fcb49013a6399bdb8058f42010445e4777080e3e7fa3d0faf",
+    "manuscripts/sources/uniform-stroll-coloring-path-powers.zip": "998bf0b5d7e2bbade05622a48fb7c17afd46ffefab27e167503cab6f2f6242e8"
   }
 }

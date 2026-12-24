@@ -1,0 +1,25 @@
+{
+  "entry": {
+    "id": "walk-nonrepetitive-squared-cycles",
+    "title": "Exact walk-nonrepetitive coloring of squared cycles through order 34",
+    "scope": "Lean 4.36.0 gives the exact squared-cycle classification through order 34 and checks matched walk traces of arbitrary length, all finite obstructions and positive witnesses, and an antipodal proof at 4r+2.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/walk-nonrepetitive-squared-cycles.pdf",
+      "manuscripts/sources/walk-nonrepetitive-squared-cycles.zip"
+    ],
+    "declarations": [
+      "Cycles.complete_rim",
+      "Cycles.first_sparse_rim",
+      "Cycles.square_cycle_exact",
+      "Cycles.square_three_exceptions",
+      "Cycles.list_admits_iff",
+      "Cycles.first_sparse_rim_lower",
+      "Cycles.sparse_rim_upper"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/walk-nonrepetitive-squared-cycles.pdf": "64d0d3796be64fb6a4db925737ca6e97219d83a78fe536a5f3deb26a11b78d01",
+    "manuscripts/sources/walk-nonrepetitive-squared-cycles.zip": "79314dfff81c0c929b693008e596fbd27f085cb3f54011fcccb28f8de32b7c5c"
+  }
+}

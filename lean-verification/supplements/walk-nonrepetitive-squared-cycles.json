@@ -2,7 +2,7 @@
   "entry": {
     "id": "walk-nonrepetitive-squared-cycles",
     "title": "Exact walk-nonrepetitive coloring of squared cycles through order 34",
-    "scope": "Lean 4.36.0 checks the exact squared-cycle classification through order 34 and the exact palette for every positive radius r through order 5r+3. The two-arc palette is sharp from order 4r+2 through 5r+2. At 5r+3 one fewer color suffices and is necessary. All 26 proof modules passed compilation and kernel replay. The transition supplement checks the general upper bound 6r+2 minus the floor of half the order from 4r+2 through 6r+2, and verifies that the cube of the 19-vertex cycle needs exactly eleven colors.",
+    "scope": "Lean 4.36.0 checks the exact squared-cycle classification through order 34 and the exact palette for every positive radius r through order 5r+3. The two-arc palette is sharp from order 4r+2 through 5r+2. At 5r+3 one fewer color suffices and is necessary. All 26 proof modules passed compilation and kernel replay. The transition supplement checks the general upper bound 6r+2 minus the floor of half the order from 4r+2 through 6r+2, and verifies that the cube of the 19-vertex cycle needs exactly eleven colors. At order 24 the fourth power needs exactly fourteen colors. The reduction and all walk witnesses were kernel-checked. Lean 4.36.0 used native replay for the two LRAT refutations.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/walk-nonrepetitive-squared-cycles.pdf",
@@ -33,11 +33,14 @@
       "Cycles.cycle_power_exact_through_next",
       "Cycles.TransitionPalette.upper",
       "Cycles.boundaryObstruction19",
-      "Cycles.cubic_nineteen_exact"
+      "Cycles.cubic_nineteen_exact",
+      "Cycles.singleton_budget_three",
+      "Cycles.MatchingSAT.bridge",
+      "Cycles.MatchingSAT.fourth_twentyfour_exact"
     ]
   },
   "file_sha256": {
-    "manuscripts/walk-nonrepetitive-squared-cycles.pdf": "c4cc7285e0af808c81d16d0541b2f9c595148a3257ac1764a26461062f34df1f",
-    "manuscripts/sources/walk-nonrepetitive-squared-cycles.zip": "9a7919bff4eb287119f62278c50acc4d7373a85a54bfcce7fdb029aebd0f0fc9"
+    "manuscripts/walk-nonrepetitive-squared-cycles.pdf": "aafd9dc6180cf6a83fc6684cc057fcd4b5b8fe2301467266f661801352c074f0",
+    "manuscripts/sources/walk-nonrepetitive-squared-cycles.zip": "7a1af8b0cee8ba09ecdf5df5d72f60a4fa08eb45c98bf5931c193e1c413f7531"
   }
 }

@@ -1,0 +1,25 @@
+{
+  "entry": {
+    "id": "exact-covering-scale-for-ten-translates-of-a-tetrahedron",
+    "title": "The Exact Covering Scale for Ten Translates of a Tetrahedron",
+    "scope": "Lean 4.36.0 checks the exact scale 4/7 and finite nonattainment. Native decisions check finite symmetry, integer duals, and LRAT refutations.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-covering-scale-for-ten-translates-of-a-tetrahedron.pdf",
+      "manuscripts/sources/exact-covering-scale-for-ten-translates-of-a-tetrahedron.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.exact_ten",
+      "SimplexWitness.exact_ten_translates",
+      "SimplexWitness.every_finite_ten_smaller",
+      "SimplexWitness.no_ten_finite_attainment",
+      "SimplexWitness.Ten.verifiedRoots",
+      "SimplexWitness.Ten.symmetry_verified",
+      "SimplexWitness.Ten.direct_verified"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/exact-covering-scale-for-ten-translates-of-a-tetrahedron.pdf": "7a2b69c22f39497352c8065110b52a25cd60a44098e7a740dba5cd9caedbf81a",
+    "manuscripts/sources/exact-covering-scale-for-ten-translates-of-a-tetrahedron.zip": "f5ae08c79c0bf1596b32bdebc3e39ba2af40bf33e6df5b0b561230f2bfb08e5d"
+  }
+}

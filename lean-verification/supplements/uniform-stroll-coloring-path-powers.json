@@ -2,7 +2,7 @@
   "entry": {
     "id": "uniform-stroll-coloring-path-powers",
     "title": "A uniform stroll coloring of path powers",
-    "scope": "Lean 4.36.0 checks the exact palettes at every radius at least two through order 5r+6, including both parameters and strolls of arbitrary length. It checks the padding bound, sharp cutoffs at radii four, five and six, and exact values at the two orders after each cutoff. The sixth-power decision tree uses one native_decide evaluation.",
+    "scope": "Lean 4.36.0 checks the exact palettes at every radius at least two through order 5r+6, including both parameters and strolls of arbitrary length. It checks the padding bound, sharp cutoffs at radii four, five and six, and exact values at the two orders after each cutoff. The sixth-power decision tree uses one native_decide evaluation. The ten-color stroll cutoff at radius four uses a separate native_decide certificate.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/uniform-stroll-coloring-path-powers.pdf",
@@ -26,11 +26,14 @@
       "PowerPaths.Padding.stroll_upper",
       "PowerPaths.fourth_first_beyond",
       "PowerPaths.fifth_first_beyond",
-      "PowerPaths.sixth_first_beyond"
+      "PowerPaths.sixth_first_beyond",
+      "PowerPaths.fourth_stroll_ten_cutoff",
+      "PowerPaths.fourth_stroll_exact_ten",
+      "PowerPaths.fourth_stroll_exact_eleven"
     ]
   },
   "file_sha256": {
-    "manuscripts/uniform-stroll-coloring-path-powers.pdf": "07b67fced3667a6bf9e7c2f7ee5ff8d78b36c564831bb15b3f0f3c33fe79575e",
-    "manuscripts/sources/uniform-stroll-coloring-path-powers.zip": "aceb7d39aaa9ce05bca2cc2cca945b005ebfc70cc8a9332ee3f2782f11b3f539"
+    "manuscripts/uniform-stroll-coloring-path-powers.pdf": "b9cdf136cea28c1e27feb4e7381f9a4df77b6b2cfffbd39cfa8e6632883c868c",
+    "manuscripts/sources/uniform-stroll-coloring-path-powers.zip": "8d1cf9a96ee71766f3a9ff38ebf6d33cc100856ec5eb65e98a23ece3b5577193"
   }
 }

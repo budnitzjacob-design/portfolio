@@ -2,7 +2,7 @@
   "entry": {
     "id": "walk-nonrepetitive-squared-cycles",
     "title": "Exact walk-nonrepetitive coloring of squared cycles through order 34",
-    "scope": "Lean 4.36.0 gives the exact squared-cycle classification through order 34. It checks both directions for the cycle-power formulas at orders 4r+2, 4r+3, and 4r+4, with r≥2 at the last order. The expanded source passed compilation and kernel replay.",
+    "scope": "Lean 4.36.0 checks the exact squared-cycle classification through order 34 and the exact palette for every positive radius r through order 5r+3. The two-arc palette is sharp from order 4r+2 through 5r+2. At 5r+3 one fewer color suffices and is necessary. All 26 proof modules passed compilation and kernel replay.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/walk-nonrepetitive-squared-cycles.pdf",
@@ -21,11 +21,20 @@
       "CycleFrontier.step_between_blocks",
       "Cycles.EvenRim.singleton_budget",
       "Cycles.EvenRim.exact_from_three",
-      "Cycles.even_rim_exact"
+      "Cycles.even_rim_exact",
+      "OddChoice.choose_width",
+      "Cycles.ShortRim.lower",
+      "Cycles.ArcColor.palette_upper",
+      "Cycles.short_cycle_power_exact",
+      "Cycles.cycle_power_exact_through",
+      "Cycles.ShortRim.next_lower",
+      "Cycles.NextWidthColor.upper",
+      "Cycles.next_width_exact",
+      "Cycles.cycle_power_exact_through_next"
     ]
   },
   "file_sha256": {
-    "manuscripts/walk-nonrepetitive-squared-cycles.pdf": "3b33ecc537071837b70f562dde8582b74193a18d12c3770ddcad13405c93731d",
-    "manuscripts/sources/walk-nonrepetitive-squared-cycles.zip": "aa275854dfeb47a2919e40b789a5488b50bf129a6fc50a031bd6416f7a4aa6a6"
+    "manuscripts/walk-nonrepetitive-squared-cycles.pdf": "5521101d1df09d5670ec1a7f53fa618de7cf563979c09bc32c3854e15bf9e46b",
+    "manuscripts/sources/walk-nonrepetitive-squared-cycles.zip": "c6449494e8dc392a6613a32945ae27c5282cb55392e2c41f95f66096cb687d18"
   }
 }

@@ -1,0 +1,21 @@
+{
+  "entry": {
+    "id": "fifteen-translates-of-the-five-dimensional-crosspolytope",
+    "title": "Fifteen Translates of the Five-Dimensional Crosspolytope",
+    "scope": "Lean 4.36.0 checks both exact real-radius statements. The geometry and color relabeling are deductive. Native checks validate the normalization edge and the LRAT refutation.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/fifteen-translates-of-the-five-dimensional-crosspolytope.pdf",
+      "manuscripts/sources/fifteen-translates-of-the-five-dimensional-crosspolytope.zip"
+    ],
+    "declarations": [
+      "JoosGeometry.fifteen_crosspolytopes_dimension_five",
+      "JoosGeometry.fifteen_crosspolytopes_dimension_five_witness",
+      "JoosGeometry.lower_reduction_extra"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/fifteen-translates-of-the-five-dimensional-crosspolytope.pdf": "d07369554144662dd8fd1d4742f838e01632c1275c0014035726b08cdc5232fd",
+    "manuscripts/sources/fifteen-translates-of-the-five-dimensional-crosspolytope.zip": "74c85f7f18ea6d35984ba5154a63175741e098dace0006fc97b0c1d5f3afb27b"
+  }
+}

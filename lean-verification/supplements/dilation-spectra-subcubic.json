@@ -1,0 +1,24 @@
+{
+  "entry": {
+    "id": "dilation-spectra-subcubic",
+    "title": "Dilation spectra and Markov width on subcubic graphs",
+    "scope": "Lean 4.36.0 verifies the exact spectrum classification, degree three and bandwidth 165, size and mass bounds, the exponential dilation and move obstructions, and exact transfer of fiber reachability at every degree bound. Kernel replay passed.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/dilation-spectra-subcubic.pdf",
+      "manuscripts/sources/dilation-spectra-subcubic.zip"
+    ],
+    "declarations": [
+      "Subcubic.classification",
+      "Subcubic.spectra",
+      "Subcubic.exponential",
+      "Subcubic.signed_counts",
+      "Clones.fibers",
+      "Clones.paths"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/dilation-spectra-subcubic.pdf": "7dc34bc06549c73b99f71c011801b5cf51bd351a6a64b6cb7691c8ebb83227da",
+    "manuscripts/sources/dilation-spectra-subcubic.zip": "a029f97e9a25c7feb0c62c09653252e9b13157c49708bb537e6d1fde1b8fe421"
+  }
+}

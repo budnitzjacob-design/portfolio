@@ -1,0 +1,22 @@
+{
+  "entry": {
+    "id": "online-thue-six-letter-lower-bound",
+    "title": "A six-letter lower bound for the online Thue game",
+    "scope": "Lean 4.36.0 checks all five replies in each of 8,673 rules and proves that no complete bifurcate tree exists over five letters. The full construction passed kernel replay.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/online-thue-six-letter-lower-bound.pdf",
+      "manuscripts/sources/online-thue-six-letter-lower-bound.zip"
+    ],
+    "declarations": [
+      "Insertion.conjecture_three_false",
+      "Insertion.all_words",
+      "Insertion.singleton",
+      "Insertion.Loss.excludes_complete"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/online-thue-six-letter-lower-bound.pdf": "6ffaf66c5c6f38faa963f0968747b1b84b28fa25bbd0fe15bffe491151b1a77a",
+    "manuscripts/sources/online-thue-six-letter-lower-bound.zip": "93167f49f9387770e838b789f29108fc038eb89da9ce7a8ba0c861cd9e701c01"
+  }
+}

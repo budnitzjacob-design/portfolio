@@ -1,0 +1,27 @@
+{
+  "entry": {
+    "id": "binary-grid-incidence-bounds",
+    "title": "Network incidence bounds for binary grid fibers",
+    "scope": "Lean 4.36.0 verifies the weighted minor bound, the directed incidence representation, signed normalized kernel bounds, and both full grid statements. All 28 modules passed kernel replay.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/binary-grid-incidence-bounds.pdf",
+      "manuscripts/sources/binary-grid-incidence-bounds.zip"
+    ],
+    "declarations": [
+      "StripUpper.grid_incidence_dilation_upper",
+      "StripUpper.grid_markov_incidence_upper",
+      "StripUpper.incidence_explicit_caps",
+      "StripUpper.card_observations",
+      "StripUpper.card_col",
+      "StripUpper.incidence_weighted",
+      "StripUpper.grid_incidence",
+      "StripUpper.design_minor_cap",
+      "StripUpper.grid_stack_signed_cap"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/binary-grid-incidence-bounds.pdf": "0893cf7108fffc2e04154ddcaf44b55cb573b2ee8c8998299eceeeda3462da58",
+    "manuscripts/sources/binary-grid-incidence-bounds.zip": "dcb2c9bdec2ab7b0364b39f681ab904e0b6828140d8ba1abe1d545df7019fa6a"
+  }
+}

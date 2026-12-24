@@ -2,7 +2,7 @@
   "entry": {
     "id": "walk-nonrepetitive-path-powers",
     "title": "Exact walk-nonrepetitive coloring cutoffs for powers of paths",
-    "scope": "Lean 4.36.0 proves both directions for the stated path cutoffs and the full path classification through 5r+2 vertices. The supplement checks both bounds for the cycle power on 6r+2 vertices at every radius. All four declarations passed kernel replay.",
+    "scope": "Lean 4.36.0 proves the path results and the supplements on cycle powers. The cycle results classify orders up to 4r+2, give the lower bound 3r+1 at every larger order, and attain that bound at 6r+2. All seven declarations passed kernel replay.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/walk-nonrepetitive-path-powers.pdf",
@@ -12,11 +12,14 @@
       "PathPower.exact_cutoff",
       "PathPower.exact_through",
       "PathPower.Sigma_at_least",
-      "PathPower.Cycle.exact"
+      "PathPower.Cycle.exact",
+      "PathPower.GeneralCycle.small_exact",
+      "PathPower.GeneralCycle.lower",
+      "PathPower.FourCycle.exact"
     ]
   },
   "file_sha256": {
-    "manuscripts/walk-nonrepetitive-path-powers.pdf": "9363b04457800cbd5eea2d6ec97736bd161d245b331530b8164873f191345986",
-    "manuscripts/sources/walk-nonrepetitive-path-powers.zip": "8bba13489f03271f20371b4d35cdad0ab7b377f4d861298f2911c36b38b8908b"
+    "manuscripts/walk-nonrepetitive-path-powers.pdf": "56180483e7f24156864845a473aff477792963ce672895dd22c093842f3d0733",
+    "manuscripts/sources/walk-nonrepetitive-path-powers.zip": "0ecb0605a7648067575989f62af0fa30cde1da186901f783c8d57ac1e7dd1572"
   }
 }

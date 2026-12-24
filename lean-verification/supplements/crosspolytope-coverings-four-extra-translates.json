@@ -2,7 +2,7 @@
   "entry": {
     "id": "crosspolytope-coverings-four-extra-translates",
     "title": "Crosspolytope Coverings with Four Extra Translates",
-    "scope": "Lean 4.36.0 checks both directions for every integer dimension at least three and every real radius. The proof uses native evaluation for finite indexing, the 182-record enumeration and the four-mask obstruction.",
+    "scope": "Lean 4.36.0 checks the exact real radius for the full crosspolytope and the explicit finite witness set in every dimension at least three, including the witness count. Native evaluation checks the same finite enumeration and obstruction as in the original all-dimensional proof.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/crosspolytope-coverings-four-extra-translates.pdf",
@@ -10,6 +10,9 @@
     ],
     "declarations": [
       "JoosGeometry.joos_conjecture_three",
+      "JoosSlice.finite_attainment_four_extra",
+      "JoosSlice.halfPointWitnesses_card",
+      "JoosSlice.halfPointWitnesses_mass",
       "JoosSlice.smallCover_has_three_cube",
       "JoosSlice.active_planes_at_maximum",
       "JoosCube.checked_record_enumeration",
@@ -17,7 +20,7 @@
     ]
   },
   "file_sha256": {
-    "manuscripts/crosspolytope-coverings-four-extra-translates.pdf": "e8e2668f7a28e180d88f78857087831c0d10b898647d9c28b1d431261ae38130",
-    "manuscripts/sources/crosspolytope-coverings-four-extra-translates.zip": "084bbd5594ff0d5e402f9c8d17fdf0784f831746c8200a8e533c257558dcdb8c"
+    "manuscripts/crosspolytope-coverings-four-extra-translates.pdf": "7a2b698c0db667a0f18d3eb95be907a163d64e4df1a3987b5dda5b38cbbf4041",
+    "manuscripts/sources/crosspolytope-coverings-four-extra-translates.zip": "ebe94a029bf3803a169269dcba7c20cd87699d9549f3dda49fa7983c145781ee"
   }
 }

@@ -1,0 +1,20 @@
+{
+  "entry": {
+    "id": "finite-attainment-in-polytope-coverings",
+    "title": "A Finite Attainment Criterion for Polytope Coverings",
+    "scope": "Lean 4.36.0 checks both directions of the affine criterion and the exact-radius specialization for bounded polytopes with real facet data. The decision procedure uses standard linear quantifier elimination as a separate theorem.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/finite-attainment-in-polytope-coverings.pdf",
+      "manuscripts/sources/finite-attainment-in-polytope-coverings.zip"
+    ],
+    "declarations": [
+      "FiniteAffineWitness.finite_witness_iff",
+      "FiniteAffineWitness.polytope_finite_attainment_iff"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/finite-attainment-in-polytope-coverings.pdf": "3082e5d83ffb23bdeb884f7a0dbd8e3fbda86f4b3a2a159273b2bf97a3371b59",
+    "manuscripts/sources/finite-attainment-in-polytope-coverings.zip": "9d59798eb7a8cc7214d45faaeb62d96acbd332bffe1ab002c776316b256771a5"
+  }
+}

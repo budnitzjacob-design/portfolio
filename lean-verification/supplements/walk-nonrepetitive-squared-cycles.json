@@ -2,7 +2,7 @@
   "entry": {
     "id": "walk-nonrepetitive-squared-cycles",
     "title": "Exact walk-nonrepetitive coloring of squared cycles through order 34",
-    "scope": "Lean 4.36.0 gives the exact squared-cycle classification through order 34, proves the antipodal formula at 4r+2 and proves that the rth power of the cycle on 4r+3 vertices needs exactly 3r+2 colors for every positive radius. All proof modules for the new theorem passed kernel replay.",
+    "scope": "Lean 4.36.0 gives the exact squared-cycle classification through order 34. It checks both directions for the cycle-power formulas at orders 4r+2, 4r+3, and 4r+4, with r≥2 at the last order. The expanded source passed compilation and kernel replay.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/walk-nonrepetitive-squared-cycles.pdf",
@@ -17,11 +17,15 @@
       "Cycles.first_sparse_rim_lower",
       "Cycles.sparse_rim_upper",
       "Cycles.NextRim.next_rim_lower",
-      "Cycles.NextRim.next_rim_exact"
+      "Cycles.NextRim.next_rim_exact",
+      "CycleFrontier.step_between_blocks",
+      "Cycles.EvenRim.singleton_budget",
+      "Cycles.EvenRim.exact_from_three",
+      "Cycles.even_rim_exact"
     ]
   },
   "file_sha256": {
-    "manuscripts/walk-nonrepetitive-squared-cycles.pdf": "19204a1df86d7d2f18e81920c3546da7e8d32d6ae2bef1d428dc1ce8aa9925fa",
-    "manuscripts/sources/walk-nonrepetitive-squared-cycles.zip": "e32b50c7f9a16064a71fa5271206c26611768e2d7f80618a011307968a13b8e7"
+    "manuscripts/walk-nonrepetitive-squared-cycles.pdf": "3b33ecc537071837b70f562dde8582b74193a18d12c3770ddcad13405c93731d",
+    "manuscripts/sources/walk-nonrepetitive-squared-cycles.zip": "aa275854dfeb47a2919e40b789a5488b50bf129a6fc50a031bd6416f7a4aa6a6"
   }
 }

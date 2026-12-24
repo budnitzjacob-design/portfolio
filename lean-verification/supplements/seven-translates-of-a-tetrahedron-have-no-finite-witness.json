@@ -1,0 +1,21 @@
+{
+  "entry": {
+    "id": "seven-translates-of-a-tetrahedron-have-no-finite-witness",
+    "title": "Seven Translates of a Tetrahedron Have No Finite Witness",
+    "scope": "Lean 4.36.0 checks strict improvement for every finite subset and the exact real tetrahedron radius. The lower bound replays Fischetti’s proof with a verified real-field bridge.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/seven-translates-of-a-tetrahedron-have-no-finite-witness.pdf",
+      "manuscripts/sources/seven-translates-of-a-tetrahedron-have-no-finite-witness.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.every_finite_seven_smaller",
+      "SimplexWitness.exact_seven",
+      "SimplexWitness.no_seven_finite_attainment"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/seven-translates-of-a-tetrahedron-have-no-finite-witness.pdf": "75c50182cd162dec3be32e6523af7be2708afe26007649a8469376c98d9de33a",
+    "manuscripts/sources/seven-translates-of-a-tetrahedron-have-no-finite-witness.zip": "a474174d3aa720eb8d9317514a4f1cb7feea81b60e8b5c405aaa575c7c780afa"
+  }
+}

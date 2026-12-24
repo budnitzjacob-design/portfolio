@@ -1,0 +1,25 @@
+{
+  "entry": {
+    "id": "subquadratic-rook-colorings",
+    "title": "Subquadratic nonrepetitive colorings of rook graphs",
+    "scope": "Lean 4.36.0 checks the coordinate recovery identity, exclusion of repetitive strolls, palette bound and subquadratic theorem for all sufficiently large board sizes. Kernel replay passed with compiled imports.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/subquadratic-rook-colorings.pdf",
+      "manuscripts/sources/subquadratic-rook-colorings.zip"
+    ],
+    "declarations": [
+      "Rook.subquadratic",
+      "Rook.block",
+      "Rook.budget",
+      "Rook.safe",
+      "Rook.sameKey",
+      "Rook.Pair.cross",
+      "Rook.pull"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/subquadratic-rook-colorings.pdf": "623c470d0f4f8de878151d64322cea5b61d2d8f3055e22cb8d8aeadd19cd2ce8",
+    "manuscripts/sources/subquadratic-rook-colorings.zip": "451f4563c130045608b3f5c4346188e72ce9d552258d5edd8064e712b9d970bc"
+  }
+}

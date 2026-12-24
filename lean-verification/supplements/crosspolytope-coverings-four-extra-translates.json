@@ -2,21 +2,22 @@
   "entry": {
     "id": "crosspolytope-coverings-four-extra-translates",
     "title": "Crosspolytope Coverings with Four Extra Translates",
-    "scope": "Lean 4.36.0 checks both directions of the exact real-radius statement in dimensions five, six and seven. The geometric reduction and construction are deductive. The three graph refutations use native evaluation of the verified LRAT checker.",
+    "scope": "Lean 4.36.0 checks both directions for every integer dimension at least three and every real radius. The proof uses native evaluation for finite indexing, the 182-record enumeration and the four-mask obstruction.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/crosspolytope-coverings-four-extra-translates.pdf",
       "manuscripts/sources/crosspolytope-coverings-four-extra-translates.zip"
     ],
     "declarations": [
-      "JoosGeometry.joos_conjecture_three_small_dimensions",
-      "JoosGeometry.exact_from_no_color",
-      "JoosGeometry.lower_reduction",
-      "JoosGeometry.upper_scaled"
+      "JoosGeometry.joos_conjecture_three",
+      "JoosSlice.smallCover_has_three_cube",
+      "JoosSlice.active_planes_at_maximum",
+      "JoosCube.checked_record_enumeration",
+      "JoosSlice.no_three_cube"
     ]
   },
   "file_sha256": {
-    "manuscripts/crosspolytope-coverings-four-extra-translates.pdf": "e166c9e75f04dff334176992e12eeef41116793c38027610ad99b6ddcb8a6760",
-    "manuscripts/sources/crosspolytope-coverings-four-extra-translates.zip": "bf5545d10cdd629285fdd4454fdc9e35583af3b63f153a2cd2e5e9cb87818ec8"
+    "manuscripts/crosspolytope-coverings-four-extra-translates.pdf": "e8e2668f7a28e180d88f78857087831c0d10b898647d9c28b1d431261ae38130",
+    "manuscripts/sources/crosspolytope-coverings-four-extra-translates.zip": "084bbd5594ff0d5e402f9c8d17fdf0784f831746c8200a8e533c257558dcdb8c"
   }
 }

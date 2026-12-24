@@ -1,0 +1,22 @@
+{
+  "entry": {
+    "id": "finite-witnesses-for-simplex-coverings",
+    "title": "Finite Witnesses for Simplex Coverings with Two Extra Translates",
+    "scope": "Lean 4.36.0 checks both exact covering equivalences for arbitrary real scales and translations, the barycentric translation model, and the finite witness construction and size bound. The proofs are deductive.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/finite-witnesses-for-simplex-coverings.pdf",
+      "manuscripts/sources/finite-witnesses-for-simplex-coverings.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.exact_two_extra",
+      "SimplexWitness.exact_five_triangle",
+      "SimplexWitness.simplexWitness_card_bound",
+      "SimplexWitness.corner_is_translate"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/finite-witnesses-for-simplex-coverings.pdf": "cbe5aad95fa8e12dba3c5c25ecaac0d763bd3750e35896a87f6485b407892cca",
+    "manuscripts/sources/finite-witnesses-for-simplex-coverings.zip": "849b5d1493ebd460406b32b5ccfd7b3ce6cc30dc01eb872219932248de3b011e"
+  }
+}

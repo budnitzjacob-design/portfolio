@@ -1,0 +1,28 @@
+{
+  "entry": {
+    "id": "dilation-spectra-pruned-grid-strips",
+    "title": "Shorter grid strips for exact binary dilation spectra",
+    "scope": "Lean 4.36.0 verifies slice-indicator restoration, edge lifetime and lane conditions, the full spectrum classification and witness bounds, and the degree-preserving projection of arbitrary Markov move paths. All 95 modules passed kernel replay.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/dilation-spectra-pruned-grid-strips.pdf",
+      "manuscripts/sources/dilation-spectra-pruned-grid-strips.zip"
+    ],
+    "declarations": [
+      "PruneStrip.rectangle_classification",
+      "PruneStrip.rectangle_spectra",
+      "PruneStrip.rectangle_delay",
+      "PruneStrip.rectangle_markov",
+      "Pruned.recover",
+      "Pruned.lower_shifted",
+      "Pruned.project_moves",
+      "PruneSchedule.no_overlap",
+      "PruneEdges.edges",
+      "PruneRolling.project_paths"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/dilation-spectra-pruned-grid-strips.pdf": "779a5573f94c58aba4ec826468a8effa89c214dfd11bcbfc90a03f54d1440109",
+    "manuscripts/sources/dilation-spectra-pruned-grid-strips.zip": "b4c140596c688ae071e19cf074d4645954c74d2e262a765b6dd7b00e3ddd284f"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "entry": {
+    "id": "dilation-spectra-grid-strips",
+    "title": "Dilation spectra and exponential Markov width on grid strips",
+    "scope": "Lean 4.36.0 verifies the ordinary rectangle coordinates and adjacency, exact spectrum classification, width and row bounds, and both exponential lower bounds. The proof projects arbitrary move paths from the full rectangular grid. Kernel replay passed.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/dilation-spectra-grid-strips.pdf",
+      "manuscripts/sources/dilation-spectra-grid-strips.zip"
+    ],
+    "declarations": [
+      "GridStrip.rectangle_classification",
+      "GridStrip.rectangle_spectra",
+      "GridStrip.rectangle_delay",
+      "GridStrip.rectangle_markov",
+      "GridStrip.coordinate_isomorphism",
+      "Rolling.project_paths"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/dilation-spectra-grid-strips.pdf": "52b6b65ee6b68cf3a874ce9963dd351205f398156d7b49b28fad13fa64a2f33a",
+    "manuscripts/sources/dilation-spectra-grid-strips.zip": "fd2face2188fcba47d466bd92c9546f5a4f53f0d8c617558fc4aa5f62e5ea246"
+  }
+}

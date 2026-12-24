@@ -1,0 +1,24 @@
+{
+  "entry": {
+    "id": "dilation-spectra-bounded-pathwidth",
+    "title": "Dilation spectra and Markov width at bounded pathwidth",
+    "scope": "Lean 4.36.0 verifies both directions of the spectrum classification, the exact size bounds, all conditions of a path decomposition of width at most 82, and both exponential lower-bound families. Kernel replay passed.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/dilation-spectra-bounded-pathwidth.pdf",
+      "manuscripts/sources/dilation-spectra-bounded-pathwidth.zip"
+    ],
+    "declarations": [
+      "StripOrder.classification",
+      "StripOrder.bounded_spectra",
+      "StripOrder.bounded_pathwidth",
+      "StripOrder.exponential_delay",
+      "Sparse.near_is_graph",
+      "StripMoves.exponential_markov"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/dilation-spectra-bounded-pathwidth.pdf": "cd7f69cf63b6f80e3f480f54504b3e61bc29afa5d1d313e4c01068558c93ad7c",
+    "manuscripts/sources/dilation-spectra-bounded-pathwidth.zip": "4971752d397163409c5b3550caee83b08d2d66a2bbf420bfe417cd4d5926ed04"
+  }
+}

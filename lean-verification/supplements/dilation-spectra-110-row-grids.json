@@ -1,0 +1,26 @@
+{
+  "entry": {
+    "id": "dilation-spectra-110-row-grids",
+    "title": "A 110-row grid for binary dilation spectra and exponential Markov width",
+    "scope": "Lean 4.36.0 verifies the compact tile, label lifetimes, collision-free lanes, ordinary grid adjacency, exact spectrum classification, explicit width and mass bounds, and both exponential lower bounds. Kernel replay passed.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/dilation-spectra-110-row-grids.pdf",
+      "manuscripts/sources/dilation-spectra-110-row-grids.zip"
+    ],
+    "declarations": [
+      "PeriodStrip.rectangle_classification",
+      "PeriodStrip.rectangle_spectra",
+      "PeriodStrip.rectangle_delay",
+      "PeriodStrip.rectangle_markov",
+      "Schedule.no_overlap",
+      "SlotProof.edges",
+      "Compact.cross",
+      "PeriodRolling.project_paths"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/dilation-spectra-110-row-grids.pdf": "0e7de934a85cf52741c3946b16aa06a178537fc8c29f25e4bede8a4cead758bc",
+    "manuscripts/sources/dilation-spectra-110-row-grids.zip": "6347f4b4fc8492da8ae6f17756f333336b21cad351f48a2a6880e303e4aced32"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "entry": {
+    "id": "dilation-spectra-581-row-grids",
+    "title": "A 581-row grid for binary dilation spectra and exponential Markov width",
+    "scope": "Lean 4.36.0 verifies the ordinary rectangle coordinates and adjacency, the exact spectrum classification, the improved width and row bounds, and both exponential lower bounds. Kernel replay passed.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/dilation-spectra-581-row-grids.pdf",
+      "manuscripts/sources/dilation-spectra-581-row-grids.zip"
+    ],
+    "declarations": [
+      "ShortStrip.rectangle_classification",
+      "ShortStrip.rectangle_spectra",
+      "ShortStrip.rectangle_delay",
+      "ShortStrip.rectangle_markov",
+      "ShortStrip.coordinate_isomorphism",
+      "ShortRolling.project_paths"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/dilation-spectra-581-row-grids.pdf": "e8ba9dd9259d0a70aa77a9493a69a147acd53e24c4a604d421fe44a7684f5dad",
+    "manuscripts/sources/dilation-spectra-581-row-grids.zip": "7fa1fe2171dd2612055e3a2ae23c9719b303964bf9dc821fc9dccd9c9db51d3f"
+  }
+}

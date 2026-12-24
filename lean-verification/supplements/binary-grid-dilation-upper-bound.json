@@ -1,0 +1,28 @@
+{
+  "entry": {
+    "id": "binary-grid-dilation-upper-bound",
+    "title": "An exponential upper bound for binary grid dilations",
+    "scope": "Lean 4.36.0 verifies the bound for every integer margin with a positive feasible dilation, including the count formulation, integer gluing, column norm bound and determinant step. All 11 modules passed kernel replay.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/binary-grid-dilation-upper-bound.pdf",
+      "manuscripts/sources/binary-grid-dilation-upper-bound.zip"
+    ],
+    "declarations": [
+      "StripUpper.grid_dilation_upper",
+      "StripUpper.fixed_height_exponential",
+      "StripUpper.card_obs",
+      "StripUpper.col_norm",
+      "StripUpper.chain_glue",
+      "StripUpper.word_measure",
+      "StripUpper.read_vector",
+      "StripUpper.conic_dilation_bound",
+      "StripUpper.det_natAbs_le",
+      "StripUpper.independent_support"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/binary-grid-dilation-upper-bound.pdf": "3d2fd16e1ba43247b86a8a02b2db6a2334c882a5f23a3aa27de1242b2f70bd8b",
+    "manuscripts/sources/binary-grid-dilation-upper-bound.zip": "7f32507c124b017a17e5a2e87b89482ddec3e7289cdb43c2ac17cf0089059652"
+  }
+}

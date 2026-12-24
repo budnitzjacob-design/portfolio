@@ -1,0 +1,22 @@
+{
+  "entry": {
+    "id": "crosspolytope-coverings-four-extra-translates",
+    "title": "Crosspolytope Coverings with Four Extra Translates",
+    "scope": "Lean 4.36.0 checks both directions of the exact real-radius statement in dimensions five, six and seven. The geometric reduction and construction are deductive. The three graph refutations use native evaluation of the verified LRAT checker.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/crosspolytope-coverings-four-extra-translates.pdf",
+      "manuscripts/sources/crosspolytope-coverings-four-extra-translates.zip"
+    ],
+    "declarations": [
+      "JoosGeometry.joos_conjecture_three_small_dimensions",
+      "JoosGeometry.exact_from_no_color",
+      "JoosGeometry.lower_reduction",
+      "JoosGeometry.upper_scaled"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/crosspolytope-coverings-four-extra-translates.pdf": "e166c9e75f04dff334176992e12eeef41116793c38027610ad99b6ddcb8a6760",
+    "manuscripts/sources/crosspolytope-coverings-four-extra-translates.zip": "bf5545d10cdd629285fdd4454fdc9e35583af3b63f153a2cd2e5e9cb87818ec8"
+  }
+}

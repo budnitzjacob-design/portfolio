@@ -1,0 +1,26 @@
+{
+  "entry": {
+    "id": "nonrepetitive-coloring-cutoffs-squared-paths",
+    "title": "Exact nonrepetitive coloring cutoffs for squared paths",
+    "scope": "Lean 4.36.0 checks both cutoff theorems for all n, including both complete finite obstructions and absence of forbidden walks of arbitrary length in the two positive witnesses.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/nonrepetitive-coloring-cutoffs-squared-paths.pdf",
+      "manuscripts/sources/nonrepetitive-coloring-cutoffs-squared-paths.zip"
+    ],
+    "declarations": [
+      "PathSquares.six_color_walk_cutoff",
+      "PathSquares.five_color_stroll_cutoff",
+      "PathSquares.walk_lower",
+      "PathSquares.stroll_lower",
+      "PathSquares.walk_upper",
+      "PathSquares.stroll_upper",
+      "PathSquares.check_sound",
+      "PathSquares.no_repetition_of_check"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/nonrepetitive-coloring-cutoffs-squared-paths.pdf": "9f4d181f33affaf44f5eac269df04aa0bab0f3b0fc8c7ab7d215abbd512de893",
+    "manuscripts/sources/nonrepetitive-coloring-cutoffs-squared-paths.zip": "f5e6b30d80050464e9041db42815d124881a7c0aa82c98bb93cd1a418b6b254d"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "entry": {
+    "id": "path-and-stroll-coloring-cutoffs",
+    "title": "Exact path and stroll coloring cutoffs for powers of paths",
+    "scope": "Lean 4.36.0 checks the full cutoffs at all orders, both chromatic numbers on cubed paths of orders 10 to 21 and the three exact minima on squared paths of orders 17 to 19. The source checks complete prefix coverage and the positive simple-path and pair-component certificates.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/path-and-stroll-coloring-cutoffs.pdf",
+      "manuscripts/sources/path-and-stroll-coloring-cutoffs.zip"
+    ],
+    "declarations": [
+      "PowerPaths.squared_path_five_cutoff",
+      "PowerPaths.cubed_path_seven_cutoff",
+      "PowerPaths.cubed_stroll_seven_cutoff",
+      "PowerPaths.cubed_exact_seven",
+      "PowerPaths.squared_three_values",
+      "PowerPaths.simple_meaning",
+      "PowerPaths.vertices_permutation",
+      "PowerPaths.simple_obstruction",
+      "PowerPaths.simple_found"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/path-and-stroll-coloring-cutoffs.pdf": "3b06bb8d5aebbcc4ca6c05ce9672cbf01f6be4e44eea6aeaf5a98a66bd4b4218",
+    "manuscripts/sources/path-and-stroll-coloring-cutoffs.zip": "1dceab945e34b65b5b7ceae6e28741dea505eef0229b72927b81c171f004cceb"
+  }
+}

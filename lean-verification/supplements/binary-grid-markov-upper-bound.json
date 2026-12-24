@@ -1,0 +1,26 @@
+{
+  "entry": {
+    "id": "binary-grid-markov-upper-bound",
+    "title": "An exponential upper bound for binary grid Markov width",
+    "scope": "Lean 4.36.0 verifies the full fiber-connectivity theorem, including bounded sign-compatible integer steps, the lift from arbitrary tables, and degree-two suffix swaps. All 18 modules passed kernel replay.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/binary-grid-markov-upper-bound.pdf",
+      "manuscripts/sources/binary-grid-markov-upper-bound.zip"
+    ],
+    "declarations": [
+      "StripUpper.grid_markov_upper",
+      "StripUpper.card_col",
+      "StripUpper.card_obs",
+      "StripUpper.col_norm",
+      "StripUpper.bounded_segment",
+      "StripUpper.lift_vector_step",
+      "StripUpper.cover",
+      "StripUpper.same_vector_swaps"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/binary-grid-markov-upper-bound.pdf": "396b523c522db7668730f3483d1f126110cab5929f5ffcbac2af6670c06e2439",
+    "manuscripts/sources/binary-grid-markov-upper-bound.zip": "47cf357e7ab0a56aa7cf97537d31036a8c4ffabac39c025f3f3671854d7b7372"
+  }
+}

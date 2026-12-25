@@ -1,0 +1,21 @@
+{
+  "entry": {
+    "id": "classification-of-optimal-balanced-simplex-coverings",
+    "title": "Classification of Optimal Balanced Simplex Coverings",
+    "scope": "Lean 4.36.0 checks the classification of all optimal affine translation tuples for n+k translates of every n-vertex simplex with n at least 3 and n at least k squared.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/classification-of-optimal-balanced-simplex-coverings.pdf",
+      "manuscripts/sources/classification-of-optimal-balanced-simplex-coverings.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.exact_balanced_translation_classification",
+      "SimplexWitness.balanced_original_rows_rigid",
+      "SimplexWitness.balanced_residual_rigidity"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/classification-of-optimal-balanced-simplex-coverings.pdf": "bf23ce95b012877bfd38d8cd357be98f91a78935a385363f9b704cb3c9f8560b",
+    "manuscripts/sources/classification-of-optimal-balanced-simplex-coverings.zip": "c1307230cd5d8c13544a64248c60bfe1f8cb62b604dd2094933ce36a5f17dcc1"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "entry": {
+    "id": "finite-witnesses-for-balanced-simplex-coverings",
+    "title": "Finite Witnesses for Balanced Simplex Coverings",
+    "scope": "Lean 4.36.0 checks finite attainment for n+k translates of every n-vertex simplex with n at least 3, k positive, and n at least k squared, at every positive real scale.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/finite-witnesses-for-balanced-simplex-coverings.pdf",
+      "manuscripts/sources/finite-witnesses-for-balanced-simplex-coverings.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.exact_balanced_finite_attainment",
+      "SimplexWitness.balanced_finite_barycentric",
+      "SimplexWitness.exact_balanced_simplex"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/finite-witnesses-for-balanced-simplex-coverings.pdf": "df5e7effae177001e163b9a3ef907cbb960432910d23b56c6bdf7f58d98753ce",
+    "manuscripts/sources/finite-witnesses-for-balanced-simplex-coverings.zip": "0642a43dd0ba13427644786d50b5a7223a639100c2e3ea4f7ea30b752c0d8135"
+  }
+}

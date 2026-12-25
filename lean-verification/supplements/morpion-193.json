@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "morpion-193",
+    "title": "A 193-move grid for Morpion Solitaire 5T# (World Record Candidate)",
+    "status": "Main theorem checked",
+    "scope": "Lean verifies 193 legal moves from 36 distinct starting dots. Python checks the diagram, coordinates and run counts. Priority and global optimality are outside the proof.",
+    "artifacts": [
+      "manuscripts/sources/morpion-193.zip",
+      "manuscripts/morpion-193.pdf"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/sources/morpion-193.zip": "3c029308b253d6c9ab6d179abf044a3b3ad13b057382aa18e9bb8b469722e21b",
+    "manuscripts/morpion-193.pdf": "724cf6731e2405029fd8bd284b18c855b46f29154df4ba162e2ecae8e841517f"
+  }
+}

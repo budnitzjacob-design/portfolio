@@ -1,0 +1,25 @@
+{
+  "entry": {
+    "id": "finite-witness-for-eight-translates-of-a-four-dimensional-simplex",
+    "title": "A Finite Witness for Eight Translates of a Four-Dimensional Simplex",
+    "scope": "Lean 4.36.0 proves the exact scale 67/93 for eight translates of every affine four-dimensional simplex, and proves that an explicit finite rational set attains this scale.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/finite-witness-for-eight-translates-of-a-four-dimensional-simplex.pdf",
+      "manuscripts/sources/finite-witness-for-eight-translates-of-a-four-dimensional-simplex.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.FourDimension.affine_exact",
+      "SimplexWitness.FourDimension.affine_finite_attainment"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/finite-witness-for-eight-translates-of-a-four-dimensional-simplex.pdf": "142ecd3a422ebeafc064f31deac4aa5cee7625f904208aa5b8b3a9b6672a43b5",
+    "manuscripts/sources/finite-witness-for-eight-translates-of-a-four-dimensional-simplex.zip": "6752953a908ffca798f17ce12a756adb4aa6f528414f687a91cea561a4c9a89a"
+  }
+}

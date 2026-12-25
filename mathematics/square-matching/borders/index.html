@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adding borders to square packings — Jacob Budnitz</title>
+<link rel="canonical" href="https://jacobbudnitz.com/mathematics/square-matching/borders">
+<style>
+body{margin:0 auto;max-width:43em;padding:2em 5% 4em;font:1.08rem/1.48 "Latin Modern Roman","Times New Roman",serif;color:#111}
+a{color:#205da1}header{text-align:center}h1{font-size:1.62em;line-height:1.14;text-transform:uppercase;letter-spacing:.025em;margin:1.2em 0 .55em}
+h2{font-size:1.17em;margin:1.6em 0 .4em}header p{font-variant:small-caps;letter-spacing:.065em;margin:.2em}aside{font-size:.92em;margin:1.5em 6%}aside b{font-variant:small-caps}p{margin:.75em 0}.eq{text-align:center;font-size:1.08em}.table{overflow:auto}table{font-size:.88em;border-collapse:collapse;margin:auto;font-variant-numeric:tabular-nums}td,th{padding:.3em .6em;white-space:nowrap;text-align:right}th{border-bottom:1px solid}td:last-child,th:last-child{text-align:left}tbody{border-bottom:1px solid}footer{font-size:.83em;margin-top:2em} @media print{nav{display:none}body{font-size:11pt}a{color:inherit;text-decoration:none}table{break-inside:avoid}}
+</style></head><body><nav><a href="/mathematics/">Proof Archive</a> · <a href="/mathematics/square-matching">Matching and refining square packings</a></nav>
+<main><header><h1>Adding borders to square packings</h1><p>Jacob Budnitz</p></header>
+<aside><b>Abstract.</b> A packing of nine more squares than a 9 by 9 grid on a board of side less than ten yields a packing of nine more squares than a 10 by 10 grid on a board of side less than eleven. We prove the general construction and compute the cost in unused area. A table compares seven of our 62 certified placements with the Kingbird catalogue.</aside>
+<h2>The construction</h2>
+<p>Write <i>s</i>(<i>n</i>) for the least side of a square containing <i>n</i> unit squares with disjoint interiors. Each square may be rotated independently. For example, the first placement below fits 90 squares on side 9.99403876658287056. Adding a column of nine and a row of ten gives 109 squares on side 10.99403876658287056.</p>
+<p><b>Theorem.</b> <i>Suppose n unit squares fit on side L. For nonnegative integers k and r with k ≤ L,</i></p>
+<p class="eq"><i>s</i>(<i>n</i> + 2<i>kr</i> + <i>r</i>²) ≤ <i>L</i> + <i>r</i>.</p>
+<p><i>Proof.</i> Place the original board at the lower left of a board of side <i>L</i> + 1. Add axis-parallel unit squares with lower left corners</p>
+<p class="eq">(<i>L</i>, <i>j</i>) for 0 ≤ <i>j</i> &lt; <i>k</i>, &emsp; (<i>i</i>, <i>L</i>) for 0 ≤ <i>i</i> ≤ <i>k</i>,</p>
+<p>where the indices are integers. Each new interior misses the old board. The column ends at height <i>k</i> ≤ <i>L</i>, where the row can begin without an interior intersection. The right edge of the row is at <i>k</i> + 1 ≤ <i>L</i> + 1.</p>
+<p>Repeat with both <i>k</i> and <i>L</i> increased by one. At step <i>j</i> + 1 we add 2(<i>k</i> + <i>j</i>) + 1 squares. Their total over <i>r</i> steps is (<i>k</i> + <i>r</i>)² − <i>k</i>². <span style="float:right">□</span></p>
+<h2>What transfers</h2>
+<p>If the enlarged count cannot fit on side <i>L</i> + <i>r</i>, then the original count cannot fit on side <i>L</i>. To see the cost of this implication, set <i>L</i> = <i>k</i> + <i>t</i>. The unused area satisfies</p>
+<p class="eq">(<i>L</i> + <i>r</i>)² − (<i>n</i> + 2<i>kr</i> + <i>r</i>²) = <i>L</i>² − <i>n</i> + 2<i>rt</i>.</p>
+<p>Thus a lower bound on unused area at the larger side loses 2<i>rt</i> when carried back. In the example above, a single border costs nearly two units of area even though the excess count stays at nine.</p>
+<h2>Selected placements</h2>
+<p>The middle columns compare <a href="https://kingbird.myphotos.cc/packing/squares_in_squares.html">David Ellsworth’s catalogue</a> on December 25, 2026 with feasible sides rounded upward. For 90, 183, 211 and 308 the comparison uses the ordinary grid under the catalogue convention for unpictured counts through 324. Each count links to its Squares Project entry.</p>
+<div class="table"><table><thead><tr><th><i>n</i></th><th>Catalogue</th><th>Certified side</th><th>Arrangement credit</th></tr></thead><tbody>
+<tr><td><a href="https://squaremath.org/cases/90.html">90</a></td><td>10</td><td>9.99403876658287056</td><td>jazivxt &amp; de Winter</td></tr>
+<tr><td><a href="https://squaremath.org/cases/110.html">110</a></td><td>10.99679327401957</td><td>10.99456612750232176</td><td>de Winter</td></tr>
+<tr><td><a href="https://squaremath.org/cases/183.html">183</a></td><td>14</td><td>13.99958017873625251</td><td>Daniel</td></tr>
+<tr><td><a href="https://squaremath.org/cases/211.html">211</a></td><td>15</td><td>14.99326968439367477</td><td>de Winter</td></tr>
+<tr><td><a href="https://squaremath.org/cases/237.html">237</a></td><td>15.91421356237309</td><td>15.89380558056926331</td><td>Özden</td></tr>
+<tr><td><a href="https://squaremath.org/cases/269.html">269</a></td><td>16.90596764828402</td><td>16.88973007359229837</td><td>Özden</td></tr>
+<tr><td><a href="https://squaremath.org/cases/308.html">308</a></td><td>18</td><td>17.99324895682399891</td><td>Daniel &amp; de Winter</td></tr>
+</tbody></table></div>
+<p>The differences include the work of the credited arrangement authors. My contribution to the placements is the rational refinement and formal verification. These comparisons establish neither optimality nor priority.</p>
+<h2>Verification</h2>
+<p>Lean 4.36.0 checked the border construction, iteration, contrapositive and area identity directly for rotated tiles. The <a href="/manuscripts/sources/square-matching.zip">earlier source archive</a> contains the 62 placement certificates, coordinates and diagrams in <i>Squares-Lean.zip</i>. The catalogue comparisons use published data. The numerical lower bounds from the separate periodic approach are outside the scope of this proof.</p></main>
+<footer>December 25, 2026 · OpenAI Codex assisted with the formalization, computations and preparation of this note.</footer></body></html>

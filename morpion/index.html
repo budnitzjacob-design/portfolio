@@ -1042,6 +1042,88 @@
     text-align: right;
   }
 
+  /* Leaderboard: a centered popup on desktop, the whole screen on phones */
+  .popover.lb-popover {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 560px;
+    max-width: calc(100vw - 48px);
+    max-height: min(680px, calc(100dvh - 64px));
+    flex-direction: column;
+    z-index: 180;
+    box-shadow: 0 0 0 100vmax rgba(5, 6, 8, 0.74), 0 26px 72px rgba(0, 0, 0, 0.9);
+  }
+
+  .popover.lb-popover.open {
+    display: flex;
+  }
+
+  .lb-head {
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+
+  .lb-cur {
+    margin-left: auto;
+  }
+
+  .lb-close {
+    border-radius: 1px;
+    padding: 4px 12px;
+    font-size: 13px;
+  }
+
+  .lb-form,
+  .lb-foot {
+    flex-shrink: 0;
+  }
+
+  .lb-table-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  /* Score card: player on top, game name bottom left */
+  .sc-head {
+    justify-content: flex-start;
+  }
+
+  .sc-player {
+    display: flex;
+    flex: 1;
+    gap: 12px;
+    font-size: 26px;
+    line-height: 1.15;
+  }
+
+  .sc-player .flag-img {
+    width: 33px;
+    height: 22px;
+    vertical-align: 0;
+  }
+
+  .sc-player-name {
+    max-width: none;
+    min-width: 0;
+  }
+
+  .sc-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .sc-title {
+    font-size: 14px;
+    color: var(--subtle);
+    white-space: nowrap;
+  }
+
   /* Score card: replay, centered URL, export + share */
   .sc-board-wrap {
     height: auto;
@@ -1196,9 +1278,8 @@
       pointer-events: none;
     }
 
-    /* Save / Load / Leaderboard open as bottom sheets */
-    .popover,
-    .popover.lb-popover {
+    /* Save / Load open as bottom sheets */
+    .popover {
       position: fixed;
       top: auto;
       left: 10px;
@@ -1209,6 +1290,23 @@
       max-height: 78dvh;
       overflow-y: auto;
       z-index: 160;
+    }
+
+    /* The leaderboard takes the whole screen */
+    .popover.lb-popover {
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      transform: none;
+      width: auto;
+      max-width: none;
+      height: 100dvh;
+      max-height: none;
+      border: 0;
+      box-shadow: none;
+      overflow: hidden;
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
     }
 
     .popover button,
@@ -1296,9 +1394,23 @@
       gap: 6px;
     }
 
-    .sc-title,
     .sc-player {
-      font-size: 14px;
+      font-size: 22px;
+      gap: 10px;
+    }
+
+    .sc-player .flag-img {
+      width: 28px;
+      height: 19px;
+    }
+
+    .sc-title {
+      font-size: 12.5px;
+    }
+
+    .sc-foot .modal-actions button {
+      padding-left: 10px;
+      padding-right: 10px;
     }
 
     .sc-board-wrap {
@@ -1338,10 +1450,6 @@
       display: grid;
       grid-template-columns: repeat(3, auto);
       justify-content: space-between;
-    }
-
-    .popover.lb-popover {
-      padding: 16px 14px 14px 14px;
     }
 
     .sc-share {
@@ -1423,6 +1531,7 @@
           <div class="lb-head">
             <div class="lb-caption">Leaderboard<em>5T#</em></div>
             <div class="lb-cur" id="lbCurrentScore">Current: 0 moves</div>
+            <button type="button" class="lb-close" id="btnLbClose" aria-label="Close leaderboard">Close</button>
           </div>
           <div class="lb-form">
             <div class="flag-picker" id="lbFlagPicker"></div>
@@ -1520,7 +1629,6 @@
 <div class="modal-backdrop" id="modalScoreCard" role="dialog" aria-modal="true" aria-labelledby="scHeading">
   <div class="modal-card score-card">
     <div class="sc-head">
-      <div class="sc-title" id="scHeading">Morpion Solitaire 5T#</div>
       <div class="sc-player">
         <span id="scFlagSlot"></span>
         <span class="sc-player-name" id="scName"></span>
@@ -1555,9 +1663,12 @@
         <button id="btnScStory" title="Tall 9:16 replay for Instagram Stories">Instagram Story</button>
       </div>
       <div class="sc-export-status" id="scExportStatus" role="status"></div>
-      <div class="modal-actions">
-        <button id="btnScLeaderboard">Leaderboard</button>
-        <button id="btnScClose" class="primary">Close</button>
+      <div class="sc-foot">
+        <div class="sc-title" id="scHeading">Morpion Solitaire 5T#</div>
+        <div class="modal-actions">
+          <button id="btnScLeaderboard">Leaderboard</button>
+          <button id="btnScClose" class="primary">Close</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2088,6 +2199,7 @@
   // ---- Score card replay ----------------------------------------------------
   const SERIF = '"Latin Modern Roman", "STIXTwoText", "STIX Two Text", "CMU Serif", Georgia, serif';
   const SITE_LABEL = "jacobbudnitz.com/morpion";
+  const GAME_TITLE = "Morpion Solitaire 5T#";
   const SITE_URL = "https://jacobbudnitz.com/morpion";
 
   // One pass of the replay: a short pause on the starting dots, every move in
@@ -2241,7 +2353,7 @@
         c.drawImage(flag, x0, y - size * 0.36 - fh / 2, fw, fh);
       }
       c.textAlign = "left";
-      c.fillStyle = "rgba(255, 255, 255, 0.86)";
+      c.fillStyle = "#F4F6FA";
       c.fillText(name, x0 + fw + gap, y);
     };
 
@@ -2249,10 +2361,8 @@
 
     if (!portrait) {
       const mX = 56 * u;
-      c.textAlign = "left";
-      c.fillStyle = "#F4F6FA";
-      c.font = `${31 * u}px ${SERIF}`;
-      c.fillText("Morpion Solitaire 5T#", mX, 66 * u);
+      // Player, large, top left
+      drawPlayer(mX, 68 * u, 38 * u, W - 2 * mX - 260 * u, "left");
       drawScore(W - mX, 66 * u, 36 * u, 21 * u, false);
       drawBar(W - mX - 200 * u, 84 * u, 200 * u);
 
@@ -2269,27 +2379,31 @@
       c.fillStyle = "#F4F6FA";
       c.fillText(SITE_LABEL, W / 2, yB);
       const sideW = W / 2 - urlW / 2 - mX - 28 * u;
-      drawPlayer(mX, yB, 22 * u, sideW, "left");
+      c.font = `${22 * u}px ${SERIF}`;
+      c.textAlign = "left";
+      c.fillStyle = "rgba(255, 255, 255, 0.86)";
+      c.fillText(clipText(c, GAME_TITLE, sideW), mX, yB);
       c.font = `italic ${20 * u}px ${SERIF}`;
       c.textAlign = "right";
       c.fillStyle = muted;
       c.fillText(stats, W - mX, yB);
     } else {
       // Kept inside the area Instagram leaves clear of its own controls
-      c.textAlign = "center";
-      c.fillStyle = "#F4F6FA";
-      c.font = `${52 * u}px ${SERIF}`;
-      c.fillText("Morpion Solitaire 5T#", W / 2, 312 * u);
-      drawPlayer(W / 2, 378 * u, 32 * u, W - 200 * u, "center");
+      drawPlayer(W / 2, 350 * u, 62 * u, W - 140 * u, "center");
       drawScore(W / 2, 478 * u, 68 * u, 36 * u, true);
       drawBar(W / 2 - 150 * u, 500 * u, 300 * u);
 
       drawReplayBoard(c, 40 * u, 524 * u, W - 80 * u, 880 * u, d, k, lastT, true);
 
-      c.textAlign = "center";
+      c.font = `${31 * u}px ${SERIF}`;
+      c.textAlign = "left";
+      c.fillStyle = "rgba(255, 255, 255, 0.86)";
+      c.fillText(GAME_TITLE, 90 * u, 1466 * u);
       c.font = `italic ${31 * u}px ${SERIF}`;
+      c.textAlign = "right";
       c.fillStyle = muted;
-      c.fillText(stats, W / 2, 1466 * u);
+      c.fillText(stats, W - 90 * u, 1466 * u);
+      c.textAlign = "center";
       c.font = `${50 * u}px ${SERIF}`;
       c.fillStyle = "#F4F6FA";
       c.fillText(SITE_LABEL, W / 2, 1546 * u);
@@ -2602,16 +2716,39 @@
     setExportStatus(savedNote);
   }
 
+  // iPhone and iPad: a web page cannot write to Photos itself, and a plain
+  // download lands in the Files app. The share sheet's "Save Video" / "Save
+  // Image" is the route into the camera roll, so the file is handed to it with
+  // nothing else attached. Android downloads already show up in the gallery.
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent)
+    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  async function saveFile(file, savedNote) {
+    if (isIOS && navigator.canShare && navigator.canShare({ files: [file] })) {
+      const what = file.type.startsWith("video/") ? "Save Video" : "Save Image";
+      try {
+        await navigator.share({ files: [file] });
+        setExportStatus("");
+      } catch (err) {
+        if (err && err.name === "AbortError") { setExportStatus(""); return; }
+        // iOS wants a fresh tap once the file is ready
+        setExportStatus(`Ready. Tap the button again, then choose ${what}.`);
+      }
+      return;
+    }
+    downloadFile(file);
+    setExportStatus(savedNote);
+  }
+
   document.getElementById("btnScGif").addEventListener("click", async () => {
     const file = await getExport("gif");
-    if (file) { downloadFile(file); setExportStatus(`Saved ${file.name}`); }
+    if (file) await saveFile(file, `Saved ${file.name}`);
   });
 
   document.getElementById("btnScMp4").addEventListener("click", async () => {
     const file = await getExport("video");
     if (!file) return;
-    downloadFile(file);
-    setExportStatus(file.type === "video/mp4"
+    await saveFile(file, file.type === "video/mp4"
       ? `Saved ${file.name}`
       : `This browser cannot write MP4. Saved ${file.name} instead.`);
   });
@@ -2931,8 +3068,15 @@
   function getSortedLeaderboard() {
     const shared = remoteScores || [];
     const sharedIds = new Set(shared.map(s => s.id));
-    // A device's own entry is dropped once the shared copy of it is in the list
-    const mine = getUserLeaderboard().filter(e => !(e.rid && sharedIds.has(e.rid)));
+    // A device's own entry is dropped once the shared copy of it is in the list.
+    // Entries from before the shared board have no link to their shared copy, so
+    // they are matched on player, flag and score.
+    const sharedKeys = new Set(shared.map(s => `${s.name}|${s.flag}|${s.score}`));
+    const mine = getUserLeaderboard().filter(e => {
+      if (e.rid) return !sharedIds.has(e.rid);
+      if (e.pend) return true;
+      return !sharedKeys.has(`${e.name}|${normalizeCountryCode(e.flag)}|${e.score}`);
+    });
     return [
       ...OFFICIAL_RECORDS,
       ...shared.map(e => ({ ...e, official: false })),
@@ -3234,6 +3378,10 @@
   });
 
   btnScClose.addEventListener("click", closeScoreCardModal);
+  document.getElementById("btnLbClose").addEventListener("click", (e) => {
+    e.stopPropagation();
+    closePopovers();
+  });
 
   modalScoreCard.addEventListener("click", (e) => {
     if (e.target === modalScoreCard) closeScoreCardModal();

@@ -1,0 +1,62 @@
+{
+  "entry": {
+    "id": "exact-covering-scale-for-eleven-translates-of-a-tetrahedron",
+    "title": "The Exact Covering Scale for Eleven Translates of a Tetrahedron",
+    "scope": "Lean 4.36.0 checks the exact scale 5/9 and finite nonattainment for arbitrary nondegenerate tetrahedra. Native decisions check finite symmetry, integer duals, and LRAT refutations.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-covering-scale-for-eleven-translates-of-a-tetrahedron.pdf",
+      "manuscripts/sources/exact-covering-scale-for-eleven-translates-of-a-tetrahedron.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.exact_eleven",
+      "SimplexWitness.exact_eleven_translates",
+      "SimplexWitness.every_finite_eleven_smaller",
+      "SimplexWitness.no_eleven_finite_attainment",
+      "SimplexWitness.exact_eleven_tetrahedron",
+      "SimplexWitness.every_finite_eleven_smaller_tetrahedron",
+      "SimplexWitness.no_eleven_finite_attainment_tetrahedron",
+      "SimplexWitness.Eleven.extra_verified",
+      "SimplexWitness.Eleven.symmetry_verified",
+      "SimplexWitness.Eleven.direct_verified"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/exact-covering-scale-for-eleven-translates-of-a-tetrahedron.pdf": "a3d0740e0949d0e1cea5be20a8a56c8e17f3620414c84b9671c7f171639af1fa",
+    "manuscripts/sources/exact-covering-scale-for-eleven-translates-of-a-tetrahedron.zip": "6f34783af2a34d23996c6d0ee627c1751eaf434fefe0286c5d8d382e0b91cceb"
+  },
+  "certificate_tables": [
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-eleven-translates-of-a-tetrahedron-tables-01.zip",
+      "sha256": "84c1bc7b6ddbe83b6bfb3fbeee649f51986da33b65a8dce755dab43af50e829f"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-eleven-translates-of-a-tetrahedron-tables-02.zip",
+      "sha256": "abc65b58e59a035a8ef95883b1a60eabd5253e486e03d9c9fc7306eece8eaec3"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-eleven-translates-of-a-tetrahedron-tables-03.zip",
+      "sha256": "6b5094522e0a026eedcaf26166f61f3f49b8ff1e6da5e02cca3682793fadc112"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-eleven-translates-of-a-tetrahedron-tables-04.zip",
+      "sha256": "507392c5f621ddafbbb632949f59b903849dc56d2623800df4928faa101d4a0b"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-eleven-translates-of-a-tetrahedron-tables-05.zip",
+      "sha256": "a4e719772142efe9488f199f0954900c02fbc52035d859fd24b34a66cbcd1723"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-eleven-translates-of-a-tetrahedron-tables-06.zip",
+      "sha256": "f772c0c0d3b8ce90166976f62ca228d0a6e4daaa46fd08b76c3a3eeba29247a6"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-eleven-translates-of-a-tetrahedron-tables-07.zip",
+      "sha256": "e8f387aca00815ab7ad7b829f1a38f5ebc03a5ed4adc7846d5cba5749a717421"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-eleven-translates-of-a-tetrahedron-tables-08.zip",
+      "sha256": "a2e4f2c5b52159ac9d51a2c47586e3a226b0a78976e2decfcbafb2a51306eb38"
+    }
+  ]
+}

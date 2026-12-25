@@ -12,6 +12,7 @@
 </script>
 <script src="./pdfjs/pdf.min.js"></script>
 <script src="./statcheck_engine.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
   :root {
     --xp-bg: #ECE9D8;
@@ -1526,6 +1527,26 @@
 
       <!-- Tab 3: Accounts & Passcodes -->
       <div class="xp-admin-tab-panel" id="admin-tab-accounts">
+        <div class="admin-section" id="adminGoogleCfgSection" style="max-width:860px; display:none;">
+          <div class="admin-section-hdr">
+            <span>Google Sign-In (OAuth 2.0)</span>
+            <span style="font-weight:normal; font-size:10px;">Authorized JavaScript origin: https://jacobbudnitz.com (no client secret needed)</span>
+          </div>
+          <div style="padding:10px; display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <label style="font-weight:bold; color:#003C74; min-width:110px;">Google Client ID:</label>
+              <input type="text" id="adminGoogleCid" class="xp-input" placeholder="1234567890-xxxx.apps.googleusercontent.com" style="flex:1; min-width:280px;" />
+              <label style="display:inline-flex; align-items:center; gap:4px; font-size:11px; color:#333; cursor:pointer;">
+                <input type="checkbox" id="adminRequireGoogle" /> Require Google for reviewers
+              </label>
+              <button class="xp-btn active" id="adminSaveGoogleBtn">Save Google Settings</button>
+              <span id="adminGoogleMsg" style="font-size:10.5px; color:var(--xp-green);"></span>
+            </div>
+            <div style="font-size:10.5px; color:#4A4A4A;">
+              Once saved, assign each collaborator's Google email in the allowlist below. Only verified allowlisted emails can sign in. (Administrator passcode always stays active as recovery fallback.)
+            </div>
+          </div>
+        </div>
         <div class="admin-section" style="max-width:860px;">
           <div class="admin-section-hdr">
             <span>User Accounts, Google Allowlist &amp; Passcodes</span>
@@ -2151,6 +2172,10 @@
       if (url === "/api/admin/update-user") {
         if (gh.currentUser.role !== "admin") throw new Error("Forbidden");
         return gh.updateUserAccount(body.username, body.display_name, body.email, body.new_passcode);
+      }
+      if (url === "/api/admin/update-google") {
+        if (gh.currentUser.role !== "admin") throw new Error("Forbidden");
+        return gh.updateGoogleConfig(body.google_client_id, body.require_google);
       }
       if (url === "/api/admin/import-bundle") {
         if (gh.currentUser.role !== "admin") throw new Error("Forbidden");
@@ -3719,6 +3744,85 @@
     admin: { sub: "Administrator (Progress & Oversight)", icon: "🛡️", cls: "adm" },
   };
 
+  function mountGitHubGoogleSignIn(gh, clientId, requireGoogle, containerEl) {
+    const gWrap = document.createElement("div");
+    gWrap.className = "xp-google-wrap";
+    gWrap.innerHTML = `
+      <div id="ghGsiBtnSlot" style="display:flex; justify-content:center; min-height:42px; align-items:center;">
+        <span style="font-size:11px; color:#D4E4FF;">Loading Google Sign-In...</span>
+      </div>
+      <div id="ghGsiErr" class="xp-login-err" style="margin-top:8px;"></div>
+      <div id="ghGsiRolePicker" style="display:none; margin-top:8px; background:rgba(0,35,117,0.55); border:1px solid #9CC2FF; border-radius:4px; padding:8px;"></div>
+      <div style="text-align:center; font-size:10px; color:#D4E4FF; margin-top:8px;">
+        ${requireGoogle ? "— Administrator passcode recovery below —" : "— or select your account &amp; passcode —"}
+      </div>
+    `;
+    containerEl.appendChild(gWrap);
+
+    const slot = gWrap.querySelector("#ghGsiBtnSlot");
+    const errEl = gWrap.querySelector("#ghGsiErr");
+    const pickerEl = gWrap.querySelector("#ghGsiRolePicker");
+
+    const handleCredential = async (response) => {
+      errEl.style.display = "none";
+      pickerEl.style.display = "none";
+      try {
+        const res = await gh.loginWithGoogle(response.credential);
+        if (res.ok && res.user) {
+          await enterAuthenticatedApp(res.user);
+          return;
+        }
+        if (res.choose_role && res.matched_users) {
+          pickerEl.innerHTML = `<div style="font-size:11px; margin-bottom:6px;">Signed in as <strong>${escHtml(res.email)}</strong>. Choose account:</div>` +
+            `<div style="display:flex; gap:6px; flex-wrap:wrap;">` +
+            res.matched_users.map(u => `<button type="button" class="xp-btn active" data-pick-user="${escHtml(u.username)}">${escHtml(u.display_name)}</button>`).join("") +
+            `</div>`;
+          pickerEl.style.display = "block";
+          pickerEl.querySelectorAll("[data-pick-user]").forEach(btn => {
+            btn.addEventListener("click", async () => {
+              btn.disabled = true;
+              try {
+                const r2 = await gh.loginWithGoogle(response.credential, btn.dataset.pickUser);
+                if (r2.ok && r2.user) await enterAuthenticatedApp(r2.user);
+              } catch (e2) {
+                errEl.textContent = e2.message;
+                errEl.style.display = "block";
+              }
+            });
+          });
+        }
+      } catch (err) {
+        errEl.textContent = err.message || "Google sign-in failed.";
+        errEl.style.display = "block";
+      }
+    };
+
+    let tries = 0;
+    const tryRenderGsi = () => {
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        slot.innerHTML = "";
+        window.google.accounts.id.initialize({
+          client_id: clientId,
+          callback: handleCredential,
+          auto_select: false,
+          ux_mode: "popup",
+        });
+        window.google.accounts.id.renderButton(slot, {
+          theme: "outline",
+          size: "large",
+          text: "signin_with",
+          shape: "rectangular",
+          width: 318,
+        });
+      } else if (++tries < 40) {
+        setTimeout(tryRenderGsi, 150);
+      } else {
+        slot.innerHTML = '<span style="font-size:11px; color:#FFE082;">Google Sign-In script blocked or offline — use passcode below.</span>';
+      }
+    };
+    tryRenderGsi();
+  }
+
   function renderUserTiles(users) {
     users.forEach((u) => {
       const meta = ROLE_META[u.role] || { sub: u.role, icon: "👤", cls: "r1" };
@@ -3787,9 +3891,10 @@
           <input type="text" id="ghRepoInput" class="xp-tile-pw-input" value="${escHtml(savedRepo)}" placeholder="budnitzjacob-design/statcheck-data" />
           <label style="font-size:10.5px; color:#D4E4FF;">GitHub Access Token (Contents: Read &amp; Write)</label>
           <input type="password" id="ghTokenInput" class="xp-tile-pw-input" value="${escHtml(savedTok)}" placeholder="github_pat_... or ghp_..." autocomplete="off" />
-          <div style="display:flex; gap:6px; align-items:center; margin-top:4px;">
+          <div style="display:flex; gap:8px; align-items:center; margin-top:4px; flex-wrap:wrap;">
             <button type="button" id="ghConnectBtn" class="xp-btn active" style="padding:5px 14px;">Connect Repo →</button>
-            <a href="https://github.com/new?name=statcheck-data&visibility=private" target="_blank" rel="noopener" style="color:#FFE082; font-size:10.5px;">Create Private Repo ↗</a>
+            <a href="https://github.com/new?name=statcheck-data&visibility=private" target="_blank" rel="noopener" style="color:#FFE082; font-size:10.5px;">1. New Private Repo ↗</a>
+            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:#FFE082; font-size:10.5px;">2. New Token ↗</a>
           </div>
           ${errMsg ? `<div class="xp-login-err" style="display:block;">${escHtml(errMsg)}</div>` : ""}
         </div>
@@ -3878,7 +3983,13 @@
         bar.innerHTML = `<span>${info.private ? "🔒" : "⚠"} ${escHtml(info.full_name)}</span><button type="button" id="ghChangeBtn" style="background:none; border:none; color:#FFE082; cursor:pointer; font-size:10.5px; text-decoration:underline;">Change repo</button>`;
         bar.querySelector("#ghChangeBtn").addEventListener("click", () => renderGitHubConnectCard());
         loginUserList.appendChild(bar);
-        renderUserTiles(acc.users);
+        if (acc.google_client_id) {
+          mountGitHubGoogleSignIn(gh, acc.google_client_id, acc.require_google, loginUserList);
+        }
+        const visibleUsers = (acc.google_client_id && acc.require_google)
+          ? acc.users.filter(u => u.role === "admin")
+          : acc.users;
+        renderUserTiles(visibleUsers);
       } catch (err) {
         renderGitHubConnectCard(err.message || "Could not connect to GitHub repo.");
       }
@@ -4060,7 +4171,18 @@
       </tr>
     `).join("") : '<tr><td colspan="7" style="text-align:center; color:#666; padding:12px;">No reviews logged yet.</td></tr>';
 
-    // 5. Accounts & Passcodes Management
+    // 5. Google OAuth Settings (GitHub mode) + Accounts & Passcodes Management
+    const gSec = document.getElementById("adminGoogleCfgSection");
+    if (gSec) {
+      if (IS_GITHUB_MODE) {
+        gSec.style.display = "block";
+        document.getElementById("adminGoogleCid").value = data.google_client_id || "";
+        document.getElementById("adminRequireGoogle").checked = Boolean(data.require_google);
+      } else {
+        gSec.style.display = "none";
+      }
+    }
+
     const accBox = document.getElementById("adminAccountsBox");
     accBox.innerHTML = (data.users || []).map(u => `
       <div style="display:flex; gap:8px; align-items:center; padding:6px 0; border-bottom:1px solid #E5EBF5; flex-wrap:wrap;" data-acc-row="${escHtml(u.username)}">
@@ -4161,6 +4283,28 @@
         setTimeout(() => { adminInviteBtn.textContent = "🔗 Copy Invite Link"; }, 2200);
       } catch (_) {
         prompt("Share this private collaborator link (token stays in URL fragment, never sent to servers):", link);
+      }
+    });
+  }
+
+  const adminSaveGoogleBtn = document.getElementById("adminSaveGoogleBtn");
+  if (adminSaveGoogleBtn) {
+    adminSaveGoogleBtn.addEventListener("click", async () => {
+      const cid = document.getElementById("adminGoogleCid").value.trim();
+      const reqG = document.getElementById("adminRequireGoogle").checked;
+      const msg = document.getElementById("adminGoogleMsg");
+      adminSaveGoogleBtn.disabled = true;
+      try {
+        await apiPost("/api/admin/update-google", { google_client_id: cid, require_google: reqG });
+        msg.style.color = "var(--xp-green)";
+        msg.textContent = cid ? "Saved ✓ (Google Sign-In Active)" : "Saved ✓ (Google Sign-In Disabled)";
+        setTimeout(() => { msg.textContent = ""; }, 2500);
+        await loadAdminOverview();
+      } catch (err) {
+        msg.style.color = "var(--xp-red)";
+        msg.textContent = err.message;
+      } finally {
+        adminSaveGoogleBtn.disabled = false;
       }
     });
   }

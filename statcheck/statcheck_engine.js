@@ -1441,8 +1441,10 @@
     constructor(repoFullName, token) {
       this.repo = String(repoFullName || "").trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\.git$/i, "").replace(/^\/+|\/+$/g, "");
       this.token = String(token || "").trim();
-      this.accounts = null;       // [{username, role, display_name, pin_salt, pin_hash}]
+      this.accounts = null;       // [{username, role, display_name, email, pin_salt, pin_hash}]
       this.accountsSha = null;
+      this.googleClientId = "";
+      this.requireGoogle = false;
       this.bundle = null;         // {items: [...], table_rows: [...], module_totals: {...}}
       this.bundleSha = null;
       this.verdicts = { reviewer1: {}, reviewer2: {}, supervisor: {} };
@@ -1519,12 +1521,16 @@
     async loadAccounts() {
       const res = await this._readJsonFile("config/accounts.json", null);
       if (!res.exists || !res.data || !Array.isArray(res.data.users)) {
-        return { initialized: false, users: [] };
+        return { initialized: false, users: [], google_client_id: "", require_google: false };
       }
       this.accounts = res.data.users;
       this.accountsSha = res.sha;
+      this.googleClientId = String(res.data.google_client_id || "").trim();
+      this.requireGoogle = Boolean(res.data.require_google);
       return {
         initialized: true,
+        google_client_id: this.googleClientId,
+        require_google: this.requireGoogle,
         users: this.accounts.map(u => ({ username: u.username, role: u.role, display_name: u.display_name })),
       };
     }
@@ -1533,11 +1539,18 @@
       const users = [];
       for (const spec of DEFAULT_USERS_SPEC) {
         const { pin_salt, pin_hash } = await hashPasscode(spec.default_pin);
-        users.push({ username: spec.username, role: spec.role, display_name: spec.display_name, pin_salt, pin_hash });
+        users.push({ username: spec.username, role: spec.role, display_name: spec.display_name, email: "", pin_salt, pin_hash });
       }
       const accExisting = await this._readJsonFile("config/accounts.json", null);
-      this.accountsSha = await this._writeJsonFile("config/accounts.json", { schema_version: 1, users }, "Initialize Statcheck accounts", accExisting.sha);
+      this.accountsSha = await this._writeJsonFile(
+        "config/accounts.json",
+        { schema_version: 1, google_client_id: "", require_google: false, users },
+        "Initialize Statcheck accounts",
+        accExisting.sha
+      );
       this.accounts = users;
+      this.googleClientId = "";
+      this.requireGoogle = false;
 
       const bExisting = await this._readJsonFile("data/sample_bundle.json", null);
       if (!bExisting.exists) {
@@ -1560,10 +1573,60 @@
       if (!this.accounts) await this.loadAccounts();
       const u = (this.accounts || []).find(x => x.username === username);
       if (!u) throw new Error("Incorrect username or passcode.");
+      if (this.requireGoogle && this.googleClientId && u.role !== "admin") {
+        throw new Error("Passcode login is disabled for reviewers — please use Sign in with Google.");
+      }
       const { pin_hash } = await hashPasscode(passcode, u.pin_salt);
       if (pin_hash !== u.pin_hash) throw new Error("Incorrect username or passcode.");
-      this.currentUser = { username: u.username, role: u.role, display_name: u.display_name };
+      this.currentUser = { username: u.username, role: u.role, display_name: u.display_name, email: u.email || "" };
       await this.syncDataForRole(u.role);
+      return { ok: true, user: this.currentUser };
+    }
+
+    async verifyGoogleIdToken(idToken) {
+      if (!this.accounts) await this.loadAccounts();
+      if (!this.googleClientId) throw new Error("Google Sign-In is not configured yet.");
+      if (!idToken) throw new Error("Missing Google credential token.");
+      const r = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`, { cache: "no-store" });
+      if (!r.ok) throw new Error("Google could not verify your sign-in token. Please try again.");
+      const info = await r.json();
+      if (String(info.aud || "") !== this.googleClientId) {
+        throw new Error("Google token audience mismatch (check Client ID).");
+      }
+      const iss = String(info.iss || "");
+      if (iss !== "https://accounts.google.com" && iss !== "accounts.google.com") {
+        throw new Error("Invalid Google token issuer.");
+      }
+      const verified = info.email_verified === true || String(info.email_verified).toLowerCase() === "true";
+      const email = String(info.email || "").trim().toLowerCase();
+      if (!verified || !email) throw new Error("Google account email is not verified.");
+      if (info.exp && Number(info.exp) * 1000 < Date.now() - 30000) {
+        throw new Error("Google sign-in token expired. Please try again.");
+      }
+      const matched = (this.accounts || []).filter(u => String(u.email || "").trim().toLowerCase() === email);
+      if (!matched.length) {
+        throw new Error(`Access denied: ${email} is not on the authorized reviewer allowlist.`);
+      }
+      return {
+        email,
+        name: String(info.name || ""),
+        matched_users: matched.map(u => ({ username: u.username, role: u.role, display_name: u.display_name, email: u.email || "" })),
+      };
+    }
+
+    async loginWithGoogle(idToken, chosenUsername = null) {
+      const v = await this.verifyGoogleIdToken(idToken);
+      let target = null;
+      if (v.matched_users.length === 1) {
+        target = v.matched_users[0];
+      } else if (chosenUsername) {
+        target = v.matched_users.find(u => u.username === chosenUsername) || null;
+      }
+      if (!target) {
+        return { ok: false, choose_role: true, email: v.email, matched_users: v.matched_users };
+      }
+      this.currentUser = target;
+      await this.syncDataForRole(target.role);
       return { ok: true, user: this.currentUser };
     }
 
@@ -1881,6 +1944,8 @@
       return {
         has_main_db: false, overall: ov, modules: sup.modules, reviewers,
         recent_activity: recent.slice(0, 40),
+        google_client_id: this.googleClientId || "",
+        require_google: Boolean(this.requireGoogle),
         users: (this.accounts || []).map(u => ({ username: u.username, role: u.role, display_name: u.display_name, email: u.email || "" })),
       };
     }
@@ -1912,6 +1977,23 @@
       return { items: out };
     }
 
+    async updateGoogleConfig(googleClientId, requireGoogle) {
+      const latest = await this._readJsonFile("config/accounts.json", null);
+      const users = latest.data?.users || this.accounts || [];
+      const cid = String(googleClientId || "").trim();
+      const reqG = Boolean(requireGoogle) && Boolean(cid);
+      this.accountsSha = await this._writeJsonFile(
+        "config/accounts.json",
+        { schema_version: 1, google_client_id: cid, require_google: reqG, users },
+        "Admin updated Google Sign-In settings",
+        latest.sha
+      );
+      this.accounts = users;
+      this.googleClientId = cid;
+      this.requireGoogle = reqG;
+      return { ok: true, google_client_id: cid, require_google: reqG };
+    }
+
     async updateUserAccount(username, displayName, email, newPasscode) {
       const latest = await this._readJsonFile("config/accounts.json", null);
       const users = latest.data?.users || this.accounts || [];
@@ -1924,7 +2006,14 @@
         u.pin_salt = pin_salt;
         u.pin_hash = pin_hash;
       }
-      this.accountsSha = await this._writeJsonFile("config/accounts.json", { schema_version: 1, users }, `Admin updated account ${username}`, latest.sha);
+      const cid = latest.data?.google_client_id ?? this.googleClientId ?? "";
+      const reqG = Boolean(latest.data?.require_google ?? this.requireGoogle);
+      this.accountsSha = await this._writeJsonFile(
+        "config/accounts.json",
+        { schema_version: 1, google_client_id: cid, require_google: reqG, users },
+        `Admin updated account ${username}`,
+        latest.sha
+      );
       this.accounts = users;
       return { ok: true, user: { username: u.username, role: u.role, display_name: u.display_name, email: u.email || "" } };
     }

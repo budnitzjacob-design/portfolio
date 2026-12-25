@@ -1,0 +1,20 @@
+{
+  "entry": {
+    "id": "eleven-translates-of-a-seven-dimensional-simplex",
+    "title": "Eleven Translates of a Seven-Dimensional Simplex",
+    "scope": "Lean 4.36.0 proves the exact scale 31/37 for eleven translates of every affine seven-dimensional simplex and proves that a fixed finite subset attains that scale.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/eleven-translates-of-a-seven-dimensional-simplex.pdf",
+      "manuscripts/sources/eleven-translates-of-a-seven-dimensional-simplex.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.SevenDimension.affine_exact",
+      "SimplexWitness.SevenDimension.affine_finite_attainment"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/eleven-translates-of-a-seven-dimensional-simplex.pdf": "db32c73d5970e1e9ff851de03ba79ad6660c5876e87fc688c065382336a63f17",
+    "manuscripts/sources/eleven-translates-of-a-seven-dimensional-simplex.zip": "32bbbe7ddb3fef5e35c4dcc7e95f3aa44d4724a7b020d4bc03950872d9fb13f1"
+  }
+}

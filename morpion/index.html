@@ -1,0 +1,2737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Morpion Solitaire 5T#</title>
+<style>
+  :root {
+    --bg: #050608;
+    --panel: #0B0D12;
+    --panel-hover: #131720;
+    --white: #F4F6FA;
+    --silver: rgba(214, 221, 231, 0.72);
+    --muted: rgba(255, 255, 255, 0.56);
+    --subtle: rgba(255, 255, 255, 0.78);
+    --hairline: rgba(255, 255, 255, 0.11);
+    --luminal: #2FAA6E;
+    --emerald: #3DD794;
+    --yellow: #FFD22E;
+    --yellow-hi: #FFE86B;
+    --font-serif: "Latin Modern Roman", "STIXTwoText", "STIX Two Text", "CMU Serif", "Computer Modern", Georgia, serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    color: var(--white);
+    font-family: var(--font-serif);
+    overflow: hidden;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .shell {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+    padding: 24px 44px 18px 44px;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--hairline);
+    flex-shrink: 0;
+    gap: 20px;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: baseline;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: var(--white);
+    line-height: 1.1;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  button {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    color: var(--subtle);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 3px;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+    letter-spacing: 0.01em;
+  }
+
+  button:hover:not(:disabled) {
+    color: var(--white);
+    border-color: rgba(255, 255, 255, 0.42);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  button:disabled {
+    opacity: 0.32;
+    cursor: default;
+  }
+
+  button.active {
+    color: var(--bg);
+    background: var(--emerald);
+    border-color: var(--emerald);
+  }
+
+  button.active:hover {
+    background: #52E3A5;
+    border-color: #52E3A5;
+    color: var(--bg);
+  }
+
+  .status-msg {
+    font-size: 13.5px;
+    font-style: italic;
+    color: var(--emerald);
+    margin-left: 8px;
+    opacity: 0;
+    transition: opacity 0.25s;
+    white-space: nowrap;
+  }
+
+  .status-msg.show {
+    opacity: 1;
+  }
+
+  /* Score readout top-right */
+  .score-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 196px;
+  }
+
+  .score-line {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    line-height: 1;
+  }
+
+  .score-num {
+    font-size: 29px;
+    font-weight: 400;
+    color: var(--white);
+    font-variant-numeric: tabular-nums;
+    transition: color 0.2s;
+  }
+
+  .score-num.record {
+    color: var(--yellow-hi);
+  }
+
+  .score-den {
+    font-size: 17px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progress-wrap {
+    position: relative;
+    width: 196px;
+    height: 16px;
+    margin-top: 7px;
+  }
+
+  .progress-track {
+    position: absolute;
+    top: 3px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .progress-fill {
+    position: absolute;
+    top: 3px;
+    left: 0;
+    height: 2px;
+    background: var(--emerald);
+    width: 0%;
+    transition: width 0.12s ease-out, background 0.2s;
+  }
+
+  .progress-fill.record {
+    background: var(--yellow-hi);
+    height: 3px;
+    top: 2.5px;
+  }
+
+  .progress-tick {
+    position: absolute;
+    top: 0;
+    left: 98.45%;
+    width: 1px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  .progress-tick-label {
+    position: absolute;
+    top: 9px;
+    left: 98.45%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  /* Main interactive board */
+  .stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+  }
+
+  /* Minimal popover menus (Save / Load) */
+  .popover {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    width: 310px;
+    background: var(--panel);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 4px;
+    padding: 12px;
+    z-index: 50;
+    display: none;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.75);
+  }
+
+  .popover.open {
+    display: block;
+  }
+
+  .pop-title {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .pop-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .pop-row input,
+  .pop-row select {
+    background: var(--bg);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 3px;
+    color: var(--white);
+    font-family: var(--font-serif);
+    font-size: 13.5px;
+    padding: 5px 8px;
+    outline: none;
+  }
+
+  .pop-row input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pop-row select {
+    width: 96px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .pop-row input:focus,
+  .pop-row select:focus {
+    border-color: var(--emerald);
+  }
+
+  .pop-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 220px;
+    overflow-y: auto;
+    margin-bottom: 8px;
+  }
+
+  .pop-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.02);
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
+  }
+
+  .pop-item:hover {
+    background: var(--panel-hover);
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+
+  .pop-item-meta {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .pop-del {
+    border: none;
+    padding: 2px 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .pop-del:hover {
+    color: #F87171;
+    background: transparent;
+  }
+
+  .pop-sep {
+    height: 1px;
+    background: var(--hairline);
+    margin: 8px 0;
+  }
+
+  .pop-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .pop-actions button {
+    font-size: 12.5px;
+    padding: 4px 9px;
+  }
+
+  /* Actual flag images */
+  .flag-img {
+    display: inline-block;
+    width: 19px;
+    height: 13px;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 1px;
+    vertical-align: -2px;
+    flex-shrink: 0;
+    background: #10151f;
+  }
+
+  /* Custom Flag Image Picker */
+  .flag-picker {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .flag-picker-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 31px;
+    padding: 0 8px;
+    background: var(--bg);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 1px;
+    color: var(--white);
+    font-family: var(--font-serif);
+    font-size: 12.5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .flag-picker-btn:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .flag-picker-caret {
+    font-size: 9px;
+    color: var(--muted);
+    margin-left: 1px;
+  }
+
+  .flag-picker-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    width: 186px;
+    max-height: 224px;
+    overflow-y: auto;
+    background: #080A0F;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 1px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.88);
+    z-index: 120;
+    display: none;
+    padding: 3px 0;
+  }
+
+  .flag-picker.open .flag-picker-menu {
+    display: block;
+  }
+
+  .flag-picker-opt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--subtle);
+    font-family: var(--font-serif);
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .flag-picker-opt:hover,
+  .flag-picker-opt.selected {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--white);
+  }
+
+  /* LaTeX booktabs Leaderboard popover */
+  .popover.lb-popover {
+    width: 472px;
+    max-width: calc(100vw - 88px);
+    padding: 18px 20px 16px 20px;
+    background: #07090D;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 1px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.86);
+  }
+
+  .lb-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .lb-caption {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+
+  .lb-caption em {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 13px;
+    margin-left: 8px;
+  }
+
+  .lb-cur {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lb-cur.record {
+    color: var(--yellow-hi);
+  }
+
+  .lb-form {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+
+  .lb-form input {
+    flex: 1;
+    min-width: 0;
+    height: 31px;
+    background: var(--bg);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 1px;
+    color: var(--white);
+    font-family: var(--font-serif);
+    font-size: 13.5px;
+    padding: 0 9px;
+    outline: none;
+  }
+
+  .lb-form input:focus {
+    border-color: var(--emerald);
+  }
+
+  .lb-form button.lb-submit-btn {
+    height: 31px;
+    padding: 0 12px;
+    border-radius: 1px;
+    font-size: 13px;
+  }
+
+  .lb-table-scroll {
+    max-height: 280px;
+    overflow-y: auto;
+    border-top: 1.5px solid rgba(244, 246, 250, 0.85);
+    border-bottom: 1.5px solid rgba(244, 246, 250, 0.85);
+  }
+
+  table.latex-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  table.latex-table thead th {
+    font-weight: 400;
+    font-size: 12.5px;
+    font-style: italic;
+    color: rgba(244, 246, 250, 0.72);
+    padding: 7px 6px 6px 6px;
+    border-bottom: 0.75px solid rgba(244, 246, 250, 0.52);
+    text-align: left;
+    background: #07090D;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  table.latex-table thead th.col-rank {
+    width: 30px;
+    text-align: right;
+    padding-right: 10px;
+  }
+
+  table.latex-table thead th.col-score {
+    width: 56px;
+    text-align: right;
+  }
+
+  table.latex-table thead th.col-date {
+    width: 118px;
+    text-align: right;
+  }
+
+  table.latex-table thead th.col-act {
+    width: 20px;
+    padding: 0;
+  }
+
+  table.latex-table tbody tr {
+    transition: background 0.12s;
+  }
+
+  table.latex-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  table.latex-table tbody tr.rank-1 {
+    background: rgba(255, 210, 46, 0.045);
+  }
+
+  table.latex-table tbody tr.user-just-added {
+    background: rgba(61, 215, 148, 0.08);
+  }
+
+  table.latex-table tbody td {
+    padding: 6.5px 6px;
+    font-size: 13.5px;
+    color: var(--white);
+    border: none;
+    vertical-align: middle;
+  }
+
+  table.latex-table tbody tr:first-child td {
+    padding-top: 8px;
+  }
+
+  table.latex-table tbody tr:last-child td {
+    padding-bottom: 8px;
+  }
+
+  table.latex-table td.col-rank {
+    text-align: right;
+    padding-right: 10px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  table.latex-table tr.rank-1 td.col-rank,
+  table.latex-table tr.rank-1 td.col-score {
+    color: var(--yellow-hi);
+  }
+
+  table.latex-table td.col-player {
+    max-width: 195px;
+  }
+
+  .player-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .player-cell .lb-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  table.latex-table td.col-score {
+    text-align: right;
+    font-size: 14px;
+    letter-spacing: 0.01em;
+  }
+
+  table.latex-table td.col-date {
+    text-align: right;
+    font-size: 12.5px;
+    font-style: italic;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  table.latex-table td.col-act {
+    width: 20px;
+    padding: 0 2px;
+    text-align: center;
+  }
+
+  .lb-foot {
+    margin-top: 9px;
+    font-size: 11.5px;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.45);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .lb-foot a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .lb-foot a:hover {
+    color: var(--white);
+    text-decoration: underline;
+  }
+
+  /* Game Complete Modal (LaTeX aesthetic) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 6, 8, 0.74);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 20px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 416px;
+    max-width: 100%;
+    background: #07090D;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 1px;
+    padding: 22px 24px 20px 24px;
+    box-shadow: 0 26px 72px rgba(0, 0, 0, 0.9);
+  }
+
+  .modal-eyebrow {
+    font-size: 12.5px;
+    font-style: italic;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    margin-bottom: 10px;
+  }
+
+  .modal-rule-top {
+    height: 1.5px;
+    background: rgba(244, 246, 250, 0.82);
+    margin-bottom: 16px;
+  }
+
+  .modal-score-block {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .modal-score-num {
+    font-size: 46px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--white);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .modal-score-num.record {
+    color: var(--yellow-hi);
+  }
+
+  .modal-score-sub {
+    margin-top: 6px;
+    font-size: 13.5px;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .modal-prompt {
+    font-size: 13.5px;
+    color: var(--subtle);
+    margin-bottom: 10px;
+  }
+
+  .modal-note {
+    font-size: 12.5px;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .modal-rule-bot {
+    height: 1px;
+    background: var(--hairline);
+    margin: 14px 0 12px 0;
+  }
+
+  .modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .modal-actions button {
+    border-radius: 1px;
+    padding: 5px 13px;
+  }
+
+  .modal-actions button.primary {
+    color: var(--bg);
+    background: var(--emerald);
+    border-color: var(--emerald);
+  }
+
+  .modal-actions button.primary:hover:not(:disabled) {
+    background: #52E3A5;
+    border-color: #52E3A5;
+    color: var(--bg);
+  }
+
+  /* Shareable LaTeX Score Card Modal */
+  .modal-card.score-card {
+    width: 680px;
+    max-width: calc(100vw - 28px);
+    padding: 22px 26px 18px 26px;
+  }
+
+  .sc-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+
+  .sc-title {
+    font-size: 16px;
+    color: var(--white);
+    letter-spacing: 0.015em;
+  }
+
+  .sc-player {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    color: var(--white);
+    min-width: 0;
+  }
+
+  .sc-player-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 260px;
+  }
+
+  .sc-board-wrap {
+    width: 100%;
+    height: 220px;
+    background: #050608;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 12px 0 14px 0;
+    overflow: hidden;
+  }
+
+  .sc-board-wrap canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: default;
+  }
+
+  .sc-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba(244, 246, 250, 0.48);
+    border-bottom: 1.5px solid rgba(244, 246, 250, 0.85);
+    padding: 12px 4px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sc-stat-val {
+    font-size: 28px;
+    line-height: 1.1;
+    color: var(--white);
+  }
+
+  .sc-stat-val.record {
+    color: var(--yellow-hi);
+  }
+
+  .sc-stat-label {
+    margin-top: 4px;
+    font-size: 12px;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .sc-bottom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    gap: 12px;
+  }
+
+  .sc-url {
+    font-size: 11.5px;
+    font-style: italic;
+    color: rgba(244, 246, 250, 0.48);
+    letter-spacing: 0.02em;
+  }
+
+  /* Bottom overlay bar inside stage: Key (left) + Hint (right) */
+  .stage-bottom {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    right: 14px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    pointer-events: none;
+    flex-wrap: wrap;
+  }
+
+  .key-bar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 5px 10px;
+    background: rgba(5, 6, 8, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 3px;
+  }
+
+  .key-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.56);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .key-swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .key-swatch.init {
+    background: var(--white);
+  }
+
+  .key-swatch.move {
+    background: var(--bg);
+    border: 1.5px solid var(--white);
+  }
+
+  .key-swatch.latest {
+    background: var(--emerald);
+    box-shadow: 0 0 6px rgba(61, 215, 148, 0.55);
+  }
+
+  .key-swatch.record {
+    background: var(--yellow);
+    box-shadow: 0 0 6px rgba(255, 210, 46, 0.6);
+  }
+
+  .key-swatch.play {
+    background: transparent;
+    border: 1.4px solid rgba(61, 215, 148, 0.72);
+  }
+
+  .key-swatch.multi {
+    background: transparent;
+    border: 1.4px solid rgba(255, 210, 46, 0.78);
+  }
+
+  .corner-hint {
+    font-size: 12px;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.36);
+    pointer-events: none;
+    margin-left: auto;
+  }
+
+  /* Footer (exact match to animation — zero separator dots!) */
+  footer {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid var(--hairline);
+    font-size: 14.5px;
+    flex-shrink: 0;
+  }
+
+  .foot-left {
+    color: var(--subtle);
+    text-align: left;
+  }
+
+  .foot-center {
+    font-style: italic;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .foot-center a {
+    color: var(--luminal);
+    text-decoration: none;
+  }
+
+  .foot-center a:hover {
+    text-decoration: underline;
+  }
+
+  .foot-right {
+    color: var(--muted);
+    text-align: right;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="header-left">
+      <h1>Morpion Solitaire 5T#</h1>
+      <div class="controls" id="controlsWrap">
+        <button id="btnUndo" title="Undo (Ctrl+Z / Cmd+Z)">Undo</button>
+        <button id="btnReset" title="Reset moves back to starting dots">Reset</button>
+        <button id="btnSave" title="Save current position (Ctrl+S)">Save</button>
+        <button id="btnLoad" title="Load saved position, preset, or .txt file">Load</button>
+        <button id="btnEdit" title="Toggle initial-dot placement mode">Edit Dots</button>
+        <button id="btnHints" class="active" title="Show playable lattice points">Hints</button>
+        <button id="btnFit" title="Center and fit grid to window">Fit</button>
+        <button id="btnLeaderboard" title="Top scores and score submission">Leaderboard</button>
+        <span class="status-msg" id="statusMsg"></span>
+
+        <!-- Save Popover -->
+        <div class="popover" id="popSave">
+          <div class="pop-title">Save position locally</div>
+          <div class="pop-row">
+            <input type="text" id="saveName" placeholder="Position name" />
+            <button id="btnDoSave">Save</button>
+          </div>
+          <div class="pop-sep"></div>
+          <div class="pop-actions">
+            <button id="btnExportTxt">Download .txt</button>
+            <button id="btnCopyTxt">Copy .txt</button>
+          </div>
+        </div>
+
+        <!-- Load Popover -->
+        <div class="popover" id="popLoad">
+          <div class="pop-title">Saved positions</div>
+          <div class="pop-list" id="savedList"></div>
+          <div class="pop-sep"></div>
+          <div class="pop-title">Presets &amp; file</div>
+          <div class="pop-actions">
+            <button id="btnPreset193Start">193 Start (36 dots)</button>
+            <button id="btnPreset193End">193 Full (Undo to branch)</button>
+            <button id="btnPresetBlank">Blank 29 × 9 Board</button>
+            <button id="btnImportFile">Import .txt / .json</button>
+          </div>
+          <input type="file" id="fileInput" accept=".txt,.json" style="display:none" />
+        </div>
+
+        <!-- Leaderboard Popover (LaTeX booktabs style) -->
+        <div class="popover lb-popover" id="popLeaderboard">
+          <div class="lb-head">
+            <div class="lb-caption">Leaderboard<em>5T#</em></div>
+            <div class="lb-cur" id="lbCurrentScore">Current: 0 moves</div>
+          </div>
+          <div class="lb-form">
+            <div class="flag-picker" id="lbFlagPicker"></div>
+            <input type="text" id="lbName" placeholder="Your name" maxlength="32" />
+            <button id="btnSubmitScore" class="lb-submit-btn">Submit</button>
+          </div>
+          <div class="lb-table-scroll">
+            <table class="latex-table">
+              <thead>
+                <tr>
+                  <th class="col-rank">Rank</th>
+                  <th>Player</th>
+                  <th class="col-score">Score</th>
+                  <th class="col-date">Date</th>
+                  <th class="col-act"></th>
+                </tr>
+              </thead>
+              <tbody id="lbList"></tbody>
+            </table>
+          </div>
+          <div class="lb-foot">
+            <span>Source: <a href="http://www.morpionsolitaire.com/English/OtherRecordsGrids5T5D.htm" target="_blank" rel="noopener">morpionsolitaire.com</a></span>
+            <span>36 initial dots</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="score-box">
+      <div class="score-line">
+        <span class="score-num" id="scoreNum">0</span>
+        <span class="score-den" id="scoreDen">/ 193</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track"></div>
+        <div class="progress-fill" id="progressFill"></div>
+        <div class="progress-tick"></div>
+        <span class="progress-tick-label">190</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="stage" id="stage">
+    <canvas id="board"></canvas>
+    <div class="stage-bottom">
+      <div class="key-bar" aria-label="Board key">
+        <span class="key-item"><span class="key-swatch init"></span>Initial dot</span>
+        <span class="key-item"><span class="key-swatch move"></span>Move</span>
+        <span class="key-item"><span class="key-swatch latest"></span>Latest</span>
+        <span class="key-item"><span class="key-swatch record"></span>Record 191+</span>
+        <span class="key-item"><span class="key-swatch play"></span>Playable</span>
+        <span class="key-item"><span class="key-swatch multi"></span>Multiple lines</span>
+      </div>
+      <div class="corner-hint" id="cornerHint">Click to play &nbsp;&nbsp; Right-click or R to cycle line &nbsp;&nbsp; Scroll to zoom &nbsp;&nbsp; Drag to pan</div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-left">Jacob Budnitz</div>
+    <div class="foot-center">Compute sponsored by <a href="https://www.luminal.com/" target="_blank" rel="noopener">Luminal</a></div>
+    <div class="foot-right">December 25, 2026</div>
+  </footer>
+</div>
+
+<!-- Game Complete Modal -->
+<div class="modal-backdrop" id="modalGameOver" role="dialog" aria-modal="true" aria-labelledby="goTitle">
+  <div class="modal-card">
+    <div class="modal-eyebrow" id="goTitle">No legal moves remaining</div>
+    <div class="modal-rule-top"></div>
+    <div class="modal-score-block">
+      <div class="modal-score-num" id="goScore">0</div>
+      <div class="modal-score-sub" id="goSub">moves in 5T#</div>
+    </div>
+    <div class="modal-prompt" id="goPrompt">Submit your score to the leaderboard:</div>
+    <div class="modal-note" id="goNote" style="display:none"></div>
+    <div class="lb-form" id="goForm">
+      <div class="flag-picker" id="goFlagPicker"></div>
+      <input type="text" id="goName" placeholder="Your name" maxlength="32" />
+    </div>
+    <div class="modal-rule-bot"></div>
+    <div class="modal-actions">
+      <button id="btnGoUndo">Undo Move</button>
+      <button id="btnGoDismiss">Close</button>
+      <button id="btnGoSubmit" class="primary">Submit</button>
+    </div>
+  </div>
+</div>
+
+<!-- Score Card Modal (shown after leaderboard submission) -->
+<div class="modal-backdrop" id="modalScoreCard" role="dialog" aria-modal="true" aria-labelledby="scHeading">
+  <div class="modal-card score-card">
+    <div class="sc-head">
+      <div class="sc-title" id="scHeading">Morpion Solitaire 5T#</div>
+      <div class="sc-player">
+        <span id="scFlagSlot"></span>
+        <span class="sc-player-name" id="scName"></span>
+      </div>
+    </div>
+    <div class="modal-rule-top" style="margin-bottom:0"></div>
+    <div class="sc-board-wrap">
+      <canvas id="scoreCardCanvas"></canvas>
+    </div>
+    <div class="sc-stats">
+      <div>
+        <div class="sc-stat-val" id="scPlacements">0</div>
+        <div class="sc-stat-label">Placements</div>
+      </div>
+      <div>
+        <div class="sc-stat-val" id="scTime">0:00</div>
+        <div class="sc-stat-label">Time</div>
+      </div>
+      <div>
+        <div class="sc-stat-val" id="scRank">#1</div>
+        <div class="sc-stat-label">Leaderboard Rank</div>
+      </div>
+    </div>
+    <div class="sc-bottom-bar">
+      <div class="sc-url">jacobbudnitz.com/morpion</div>
+      <div class="modal-actions">
+        <button id="btnScDownload">Download PNG</button>
+        <button id="btnScLeaderboard">Leaderboard</button>
+        <button id="btnScClose" class="primary">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const RECORD_193 = {"inits":[[0,4],[1,4],[2,4],[2,5],[2,6],[2,8],[3,1],[3,2],[3,4],[3,6],[3,7],[3,8],[4,1],[4,2],[4,5],[4,8],[5,3],[5,6],[5,8],[6,7],[7,8],[8,1],[9,4],[9,7],[9,8],[11,2],[13,4],[13,7],[15,2],[17,4],[17,7],[19,2],[21,4],[21,7],[22,7],[23,2]],"moves":[[1,5,0,4,"\\"],[1,8,1,8,"-"],[2,7,2,4,"|"],[2,3,2,3,"\\"],[3,5,3,4,"|"],[4,4,0,4,"-"],[4,7,1,4,"\\"],[4,6,4,4,"|"],[5,0,1,4,"/"],[5,4,1,8,"/"],[5,5,1,5,"-"],[5,7,5,4,"|"],[1,3,1,3,"\\"],[6,4,2,8,"/"],[2,0,2,0,"\\"],[6,6,2,6,"-"],[7,7,3,7,"-"],[3,3,3,3,"\\"],[3,0,3,0,"|"],[4,3,1,3,"-"],[4,0,4,0,"|"],[2,2,0,4,"/"],[2,1,2,0,"|"],[1,0,1,0,"\\"],[6,0,2,0,"-"],[5,1,2,4,"/"],[5,2,5,0,"|"],[6,1,2,1,"-"],[6,2,2,2,"-"],[6,3,6,0,"|"],[7,0,3,4,"/"],[7,1,3,5,"/"],[7,4,3,0,"\\"],[6,5,3,8,"/"],[6,8,6,4,"|"],[8,4,4,4,"-"],[7,3,4,0,"\\"],[7,2,7,0,"|"],[7,5,4,8,"/"],[7,6,7,4,"|"],[8,3,5,0,"\\"],[8,5,5,8,"/"],[8,7,5,4,"\\"],[8,8,5,8,"-"],[8,6,8,4,"|"],[9,0,5,4,"/"],[9,3,5,3,"-"],[9,5,5,5,"-"],[9,6,9,4,"|"],[10,4,6,8,"/"],[8,2,6,0,"\\"],[8,0,8,0,"|"],[10,0,6,0,"-"],[9,1,6,4,"/"],[9,2,9,0,"|"],[10,1,6,1,"-"],[10,2,6,2,"-"],[10,3,10,0,"|"],[10,6,6,6,"-"],[10,8,6,4,"\\"],[11,0,7,4,"/"],[11,4,7,0,"\\"],[10,5,7,8,"/"],[10,7,10,4,"|"],[11,7,7,7,"-"],[11,8,7,4,"\\"],[12,4,8,4,"-"],[11,3,8,0,"\\"],[11,1,11,0,"|"],[11,5,8,8,"/"],[11,6,11,4,"|"],[12,0,8,4,"/"],[12,8,8,4,"\\"],[12,3,9,0,"\\"],[12,5,9,8,"/"],[13,3,9,3,"-"],[13,5,9,5,"-"],[13,8,9,8,"-"],[12,7,9,4,"\\"],[12,6,12,4,"|"],[13,6,13,4,"|"],[14,4,10,8,"/"],[12,2,10,0,"\\"],[12,1,12,0,"|"],[13,0,9,4,"/"],[14,0,10,0,"-"],[13,1,10,4,"/"],[13,2,13,0,"|"],[14,1,10,1,"-"],[14,2,10,2,"-"],[14,3,14,0,"|"],[14,6,10,6,"-"],[14,8,10,4,"\\"],[15,0,11,4,"/"],[15,4,11,0,"\\"],[14,5,11,8,"/"],[14,7,14,4,"|"],[15,7,11,7,"-"],[15,8,11,4,"\\"],[16,4,12,4,"-"],[15,3,12,0,"\\"],[15,1,15,0,"|"],[15,5,12,8,"/"],[15,6,15,4,"|"],[16,0,12,4,"/"],[16,8,12,4,"\\"],[16,3,13,0,"\\"],[16,5,13,8,"/"],[17,3,13,3,"-"],[17,5,13,5,"-"],[17,8,13,8,"-"],[16,7,13,4,"\\"],[16,6,16,4,"|"],[17,6,17,4,"|"],[18,4,14,8,"/"],[16,2,14,0,"\\"],[16,1,16,0,"|"],[17,0,13,4,"/"],[18,0,14,0,"-"],[17,1,14,4,"/"],[17,2,17,0,"|"],[18,1,14,1,"-"],[18,2,14,2,"-"],[18,3,18,0,"|"],[18,6,14,6,"-"],[18,8,14,4,"\\"],[19,0,15,4,"/"],[19,4,15,0,"\\"],[18,5,15,8,"/"],[18,7,18,4,"|"],[19,7,15,7,"-"],[19,8,15,4,"\\"],[20,4,16,4,"-"],[19,3,16,0,"\\"],[19,1,19,0,"|"],[19,5,16,8,"/"],[19,6,19,4,"|"],[20,0,16,4,"/"],[20,8,16,4,"\\"],[20,3,17,0,"\\"],[20,5,17,8,"/"],[21,3,17,3,"-"],[21,5,17,5,"-"],[21,8,17,8,"-"],[20,7,17,4,"\\"],[20,6,20,4,"|"],[21,6,21,4,"|"],[22,4,18,8,"/"],[20,2,18,0,"\\"],[20,1,20,0,"|"],[21,0,17,4,"/"],[22,0,18,0,"-"],[21,1,18,4,"/"],[21,2,21,0,"|"],[22,1,18,1,"-"],[22,2,18,2,"-"],[22,3,22,0,"|"],[22,8,18,4,"\\"],[23,0,19,4,"/"],[23,4,19,0,"\\"],[22,5,19,8,"/"],[22,6,22,4,"|"],[23,7,19,7,"-"],[23,8,19,4,"\\"],[24,4,20,4,"-"],[23,3,20,0,"\\"],[23,1,23,0,"|"],[23,5,20,8,"/"],[23,6,23,4,"|"],[24,0,20,4,"/"],[24,6,20,6,"-"],[24,8,20,4,"\\"],[25,8,21,8,"-"],[24,7,21,4,"\\"],[24,5,24,4,"|"],[25,4,21,8,"/"],[24,3,21,0,"\\"],[25,3,21,3,"-"],[25,5,21,5,"-"],[26,4,22,8,"/"],[24,2,22,0,"\\"],[24,1,24,0,"|"],[25,0,21,4,"/"],[26,0,22,0,"-"],[25,1,22,4,"/"],[25,2,25,0,"|"],[26,1,22,1,"-"],[26,2,22,2,"-"],[26,3,26,0,"|"],[27,0,23,4,"/"],[27,4,23,0,"\\"],[28,4,24,4,"-"],[27,3,24,0,"\\"]]};
+  const DIRS = {
+    "-": [1, 0],
+    "|": [0, 1],
+    "\\": [1, 1],
+    "/": [1, -1]
+  };
+  const DIR_KEYS = ["-", "|", "\\", "/"];
+  const BOARD_MIN_X = 0, BOARD_MAX_X = 28;
+  const BOARD_MIN_Y = 0, BOARD_MAX_Y = 8;
+  const inBounds = (x, y) => x >= BOARD_MIN_X && x <= BOARD_MAX_X && y >= BOARD_MIN_Y && y <= BOARD_MAX_Y;
+  const STORAGE_KEY = "morpion_5Thash_saved_positions_v1";
+
+  // Standard 36-dot Greek cross (centered cleanly)
+  function standardCross() {
+    const pts = [];
+    for (let x = 0; x <= 3; x++) { pts.push([x, -3]); pts.push([x, 6]); }
+    for (const y of [-2, -1, 4, 5]) { pts.push([0, y]); pts.push([3, y]); }
+    for (const x of [-3, -2, -1, 0, 3, 4, 5, 6]) { pts.push([x, 0]); pts.push([x, 3]); }
+    for (const y of [1, 2]) { pts.push([-3, y]); pts.push([6, y]); }
+    return pts.map(([x, y]) => [x + 12, y + 3]);
+  }
+
+  // State
+  let initDots = [];        // array of [x, y]
+  let moves = [];           // array of { px, py, sx, sy, dir, animT }
+  let undoStack = [];       // snapshots for Undo (supports both Play and Edit!)
+  let redoStack = [];
+  let editMode = false;
+  let showHints = true;
+
+  // Derived fast structures
+  let dotSet = new Set();
+  let edgeSet = new Set();
+  let legalByPoint = new Map(); // "x,y" -> array of { px, py, sx, sy, dir }
+
+  // Viewport (world coordinates -> canvas CSS pixels; y points UP like animation!)
+  let view = { cx: 14, cy: 4, scale: 54 };
+  let hoverPt = null;       // { x, y }
+  let hoverWorld = null;    // { wx, wy }
+  let cycleOffset = 0;
+  let isDragging = false;
+  let dragMoved = false;
+  let dragStart = { x: 0, y: 0, cx: 0, cy: 0 };
+
+  const canvas = document.getElementById("board");
+  const ctx = canvas.getContext("2d");
+  const stage = document.getElementById("stage");
+  const scoreNum = document.getElementById("scoreNum");
+  const scoreDen = document.getElementById("scoreDen");
+  const progressFill = document.getElementById("progressFill");
+  const btnUndo = document.getElementById("btnUndo");
+  const btnReset = document.getElementById("btnReset");
+  const btnSave = document.getElementById("btnSave");
+  const btnLoad = document.getElementById("btnLoad");
+  const btnEdit = document.getElementById("btnEdit");
+  const btnHints = document.getElementById("btnHints");
+  const btnFit = document.getElementById("btnFit");
+  const btnLeaderboard = document.getElementById("btnLeaderboard");
+  const popSave = document.getElementById("popSave");
+  const popLoad = document.getElementById("popLoad");
+  const popLeaderboard = document.getElementById("popLeaderboard");
+  const saveName = document.getElementById("saveName");
+  const savedList = document.getElementById("savedList");
+  const lbName = document.getElementById("lbName");
+  const lbList = document.getElementById("lbList");
+  const lbCurrentScore = document.getElementById("lbCurrentScore");
+  const btnSubmitScore = document.getElementById("btnSubmitScore");
+  const modalGameOver = document.getElementById("modalGameOver");
+  const goScore = document.getElementById("goScore");
+  const goSub = document.getElementById("goSub");
+  const goPrompt = document.getElementById("goPrompt");
+  const goNote = document.getElementById("goNote");
+  const goForm = document.getElementById("goForm");
+  const goName = document.getElementById("goName");
+  const btnGoSubmit = document.getElementById("btnGoSubmit");
+  const btnGoUndo = document.getElementById("btnGoUndo");
+  const btnGoDismiss = document.getElementById("btnGoDismiss");
+  const modalScoreCard = document.getElementById("modalScoreCard");
+  const scoreCardCanvas = document.getElementById("scoreCardCanvas");
+  const scFlagSlot = document.getElementById("scFlagSlot");
+  const scName = document.getElementById("scName");
+  const scPlacements = document.getElementById("scPlacements");
+  const scTime = document.getElementById("scTime");
+  const scRank = document.getElementById("scRank");
+  const btnScDownload = document.getElementById("btnScDownload");
+  const btnScLeaderboard = document.getElementById("btnScLeaderboard");
+  const btnScClose = document.getElementById("btnScClose");
+  const statusMsg = document.getElementById("statusMsg");
+  const cornerHint = document.getElementById("cornerHint");
+
+  const LB_STORAGE_KEY = "morpion_5Thash_leaderboard_v1";
+  const LB_PROFILE_KEY = "morpion_5Thash_profile_v1";
+
+  const FLAG_IMAGES = {"us":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAqCAMAAAATdiw4AAAAS1BMVEWzGUL///8KMWHsxtDZjKHGU3IMNGMgQ28nSXQ1VX1xXYBgeZiJnLP//v7CzNhGZIgRN2bl6e9RbY+xvc1wh6Prxc+Zqr709vhyX4F3rzwPAAABHklEQVRIx+2UwW7CMBQEzQD77MYkjgmh//+lvUAhFkplK4dWdA5W5rJStKvn+AFXCzYFUNcJwmSUXh+ofgBiBIZelF4fiBKBlAgkyWzp7Ou4OIBu9ODHDnQ+69lhV8fJgWGelOQNw/ulNwRaP4BiFAy9UfqhEgcxILoOEaJQ4Q2lQJgNbA6gadKz0xb4ai4351iJgw7AB7h9Lr2hlOtjLlej9IbZrA+7IRDyaGBjBs2znr2pFMMPKGkwjBCW3hDo+3wfcu49pTdcm2LYhTcdhxANLD6G/e20lbI27IbATJJ8kBKZlMgkcfeG4/DyDj68oRTvgdsjSq8O/PxYp/qXT7tNOW0feNlvysW9Ib+/5c0DjxvzB1o+bMz/cXgHvgD4OyGtUE286gAAAABJRU5ErkJggg==","fr":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1BAMAAAAkBnF3AAAAD1BMVEX///8AJlTOESbeYG5Wb42QNrxKAAAAJ0lEQVRIx2MQRAYODEiAWQkZMIwqHFU4qnBU4ajCUYWjCkcVUkEhAIQklyN0REMMAAAAAElFTkSuQmCC","gb":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAoCAMAAABevo0zAAAAM1BMVEX///+6w9fzytGrtc3WTWM3UInxxMvIEC4BIWnAyNqqtc22wNT0ztTs7vT109n88fPO1OI8OV3ZAAABE0lEQVRIx+3XtxaDMAwF0AfBlFD//2tDDbasYnIYMvAGBpd7WJAEihJbWlezeQHVHuDNn3EZumI5MWvrQyNt0Oe2wyppgSEHlIVB6qBrkYdCRhcoqYEcV7smWnRpoItepnE1lg2VlECWq1dQJ3lQ4A5QIzlQ5E5QJmNQ4XxQIimociHIkyFocBTkyN4He4ObwYZm6jEO5Zxh3C95IMKdfoquIyUeeE8ugdXNecAH/AX8/y+FKw5b9hLBgN/iwRWHuHzB79c5LV9kNy5fKtdxBVYnYXBsC9BIGJzQpGQSBie2UYmEwSmNnidhcOoowpEwOGNYiklE3MVxjpCtxSUMnIQ0uKSR2CctLnFoP0mLS/6tOMgPj+pDAxFVOjwAAAAASUVORK5CYII=","de":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAwAgMAAAD7ixVkAAAACVBMVEUAAADdAAD/zgDGIigcAAAAG0lEQVQoz2NgGAVUBaFYwKgg+YKrsIBRQbIFAbpUPtBQ8ZOVAAAAAElFTkSuQmCC","ca":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAoCAMAAABevo0zAAAAQlBMVEX/AAD/R0f/Y2P/29v/6Oj/Cgr/VFT/////Gxv/cnL/h4f/lZX/7+//srL/oKD/XFz/zs7/ycn/NTX/eXn/+Pj/u7s/V1YHAAABDUlEQVRIx+WWy3LDIAxFL0/xsgHb+f9f7aLO0KR2xgEt0qlWwNWcAWkkBBwYXTRctT8JVIoZmDMvUAGKFZiBzAXUmkgBgPpeDwOT8ckCQE4eiePJrgmOJYa2CZYFGJoQWIBTE27DwBqIdBMSUai9QB8LkUX8kRVHFGGJSvQdQAmYBcBM4n4uaAawGEB2AG/33dyA8TGYb8bQnDuYrqTIcwf5CUDlXnk49f4Np1cxnHqeXE7v6EpfpejlWF50b+lt9ki120Ath99iGOs2z6nZ0zHQvvyj5If74VOq3Siwwgk/121dtzp74VAGgXr/52Lc/0DNNIqEwDzbrCsz0HtmoJTMQGuZgUL8uxn7MvAL2t0iyxNQ808AAAAASUVORK5CYII=","jp":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1CAMAAADh9px2AAAAOVBMVEW8AC3ILFHUW3jbdY3DG0PghpvmoLH////kl6n55ur22uC/Czb+/Pzxy9TKNlntu8fPSWnrsb7MP2AZmjhmAAAA40lEQVRYw+3Wyw6EIAwF0PK0vETn/z92Nm6M0rGFZBZy1+SEQCgXlsGBCU7wtWDcvXN+j2PA4BQcUS50g1HDKTr2gR4uwR7QwU2cHNRwGyMFPTSCMrBAM0UCZtsGbRaAHoh4AbhS4MoHI5AJbNDRILLBjQY1G1xp8MMGLQ1aLpjhR/K/d7goGlSjb3ljg4YGHRssNBj5b1mJjpAAUfTyqHlIbHHNoomdWl4qg/8UL/31zOBfr3Ex2NMc6uUcU+3rNsGcyGR+1aUH7Qv1MXmsxv72daAVsYZHS5822DxL+wRfDX4B50xfz1QVWiYAAAAASUVORK5CYII=","cn":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1CAMAAADh9px2AAAANlBMVEXuHCX//wDwLyHyVBvuIiP5qw3xPx71dRX+5wP3jRL4mRD/9gHzXxnySxz7wQn6tgv7ygj80QdOKUmjAAAAwElEQVQYGe3BSXLDMAwEwBkQBFct+f9nbSVOpORIwYdUsRv/msKTmBS42lvEbYZTZKuKe2TFDytrwl2JgpME3LUy4TcxKIYpueKPHAsGaDgUsoXDghepjQtG9MbTh+FFLcaqGCE7v1VcFMUYReGnHHClGLfxkOBFGw8RXjqZK9kUV0EwKnJTWGbHSUKsQTBEc8KTxoiLQhaMMcOXjgvL2eBpEQlws8CTpFThKnLvcCSZ2wJHoj3BmWCapmmapumtHrOgA8RDdxj4AAAAAElFTkSuQmCC","kr":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1CAMAAADh9px2AAAA3lBMVEX///8AR6DNLjoAAADt7e0UFBQODg7p6em3t7fz8vP5+PhXV1egoKBOTk6np6caGhqamppCQkKRkZG8vLzj4+M7OzsJCQm0MEYRRJfAMUNcXFxkZGTHx8evr69xcXGzs7O6y+TRPUjonqRyOWgRU6bV1dVJSUk1NTVtlsnihY2lvt79/P0cRJL0zdDvub4sLCxfX19Gerrca3SQrtZfO3DV4O/XWGGCpNA3QITUcX1cicL21tlUhL/ki5KlMk6/v7+9r8UhX6xxb5+TNVf55edCPn8nTpi2cYnVo7HMzMwEGb/sAAACqUlEQVRYw+2XaXOiQBCGgR5uDUQELxCjxgtjvHJnk72P//+HdoaIjgrMSKVqa6vSVX4Q22d46aH7HUH4iP8imhW+vIrJl3cG4PDkaQBnPHmqDGXDZSId1yiDrHIAcRpqg4dQXhJSPWgjvDSbVwIIfICKppSyk2xFqwD4WHSJxasqYOoWuLoM59lZ51jFECyjeX3JApLUFnjVJijV/GWrAC2dWWkbQHOIYIYY8mCw6FeHUemqB3MiGD/uAXX5qjteLsfdmbFXOsEFSzdBUXMFWzoRXKbS9PGFtImL7hapDn2El28ha2/pY8EOFmufUUK6W1yMnO1UK1qSnwm8vG6R6qq7/aUvpYMYR5ufBmAhomg+zKu0PsfVpQTfSkfxQFfaI5XOf0HlEhYcbL59klKiu3vnA1vWWBsRGTIke+tJSo0rqtKI42X23STrVzrwNqm065/UFqNOQ8q/xVPjawZPGhcE/jwEfev1XuLdWIx3I9ZoWmNdF3H8IBe/FwJ2xDXFq03Ft6jXij7EiSi+HPMwsSHNigLriehaXdxFryDwhtxNj2ydRo/miVPpqVhV+vHf79f34kE0omLARzEjHgruw0kW8PdpHH+4eZejL+m86aZvo+EfDhzdbTrpwM+ndJsg7ofJABil8e6oyVdi9UMdz2OV8izPx7znpHnhjo0/zbyOjWcKHqAmNUSjo3t8jChLYIKsz3PcA5liWHAYUFNv0qdx/RU19cIQ54V5Uy+ey3jlvfFtrLbI/kin5zK2BOX8uUwm2byqtNV9o2Z0VqPFYnHX2Td9gtpWVIZzIJULUSDbAYe3sa0QOUwXSwRzui+Px32R1CafPyRWicMfEjFvhi7fwYbEzIUcDvZEjz3gOQUQU+wyHUZ8ClB4TgHvfk4RBPOdT1If8a/jL1S9MUKKtUGPAAAAAElFTkSuQmCC","in":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1CAMAAADh9px2AAAAP1BMVEX///8Eajj/aCBDj2r/jljo6PUOCpDa2u60s92IhslfXLbQz+rEw+RubL2mpdf39/w7OaZ/fcQkIZpST7CVk8+BV7XQAAAA3klEQVRYw+3UyW0EMQxE0bbHxZ3a84/Vh05gAOmoH8ADoYXP7+GeC17wghe84Av+He75JpQ+Zy94DhWDmlmjEWc8pc5ABXfSE15pUhGMAKSVfQ+kzEUkQhxK++fYJ1iKZq4Sjtm3wRYVmlN1pqLG3PUqMcvKJMpcwkz7TwYuSyeR6RLH8O0JnWVljpG5hJ3q7ohDKnSaqpmiyti+FGtwKWqmJZybbYNOnb2ESIijkx/4KcMrgjkAp3Li7xl1BgDuZGe2A7d32zQ+tb8eXmbrS+5zuOfncBe84AUveMG3f5ZgHCG26UDJAAAAAElFTkSuQmCC","au":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAoCAMAAABevo0zAAAAXVBMVEXkACvv8fZ+jrMIKG4OLHFBWY9Va5sBIWn////rQGD4v8ntvMkqRYGAkLR2h64zTYdKYZX3+Pujr8keO3rX2+e7w9fwcIiPnb0CImrr5exgdKGWo8H6z9erts7yzddHEiheAAABrklEQVRIx+2VyZKEIBBEQVASGwH3trf//8w5uAu2xAzHqYMRlvCiCrJSInOAJlzMkYEQQpAtCZ7cJJG5CAwiicwBqrkfyPVtXBEMTKYNc5U7IF+/BgMFL3bIDXDFFdy39373AsUeuQCvcEKk6Qlwh3yMwMcljlVtWzEXmI5hq08nuxdQjsBheqvstMBt+An0btMEThBCPFlnp9KAVi4wNNye66SoRUwgE4JFBZ7oMDrw15eyFST3yaYEXp3shhE4vX3OZbO6R//uC0fYFMglkbdV2HPmKGx34CrgcRi9BbcbPR+ScZvy/eXaFuVbbc1hgzuYgwfZDkN7qNDoTYYU5bRJ++xLz0g9H1gFHCe4FpuaybY6n8HOVc4DZ8syVd9ks8d5fwEUyOVSjrX1d4P9WxgTF6goVXErfD4jtxx0hkpFBhZJRGCaMdE0gmVpJCBr6BuoaMNitZyO9meinSFvAKDhkYAsoWOFVF/3zNgl8K503wJA2+urppnKrGIBsjEoS4Qo8UlpH6LDDNZuzOZ8jBugMQFAnQmR6WsgM8NgQlqul8f3uNfG1PH98B8oxA8n5FdQBY0ijQAAAABJRU5ErkJggg==","br":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA4CAMAAABdaI+oAAAAw1BMVEUAlED/ywAwJoEHlj4SmDs3LHv7yAKnuBZYpypCoi5trCXtyATixQYgmjf9ygG8lSk2LYT0xwQyKIE+NIdNPW5MRJGKsh25uxHHvg4vnjPWwgpmX6JFN3OsiDNgTWJeV5y74syKbUjYrBh8da5VRGmdu7vX7OGopsql2rzJnyGMhre0tdDI59aZtRp6riKVkL2V0rBWUJj4/PpaUpq018h5fKppwI7Q3d7Mx8CNpa58iqulycCjkISAdpbVrS9uaKTPuH6BIXwtAAACKElEQVRYw+1XaXOiQBDNtGJAUUaORMUDRQHFRI3mzm72//+qpYZhist1RKitVPm+WGrXq+7pN697bm6uuCJCrVYunyTLUol09VsU4LZeFp/YQgQtsRS69j1iuG9fztfsohi6zQvp+j2UQq9/iVbuOiiDzl1hBUkDwtBYTse6IOjj6bJBfhgUU1D9IaQbDYFhOAopHwooSJRJfYoOCegKOQVZLCRlhBQBUhCU8J/zZN6kUlYgB5Sxxa+gdqSVmZBHKMxou3t8Mq89NihfYw65mLOARw4F9QdMcSM4ghELGfTPkHL3fbE4bA+fi/fNs4njhMMur8wlOXYl/ljW1vLWznb99PLkLD522M2mGChIOqkVii/b3BsYG3vT/nBf15538E1KOE0EHlNQZHsRxuDGyjRdxwvynJAv42RkrlHGbS/EMN0L03deLEKpp2OzRpm0PYKMCCeq4QeHGuQtZIIzRvkPwlWcdOdvnU+Dg/BUyapKP8FeW9av0yXnNgUwaFG5E8ZtvHpvHE3JyKYzBdhQPtWIV47dNy7ZpIW9NOygwlV4RzRGt9Iw/OYTdurqdeYxpugMg+K1/fycCRMzB+KGz0BStG1W8CZyRB5zSNhXmCL4lEkzQd1puw2wBLns67jBYgzfGGvMYFGvfeEI0FYwMYuMgLwhRZtiGMWGFBujaJYeo2G9svj/B335q0gFy1L561wFC2cFK3H5S3sFz4ryHz4VPM2u+NH4C4s2LLeHO8TWAAAAAElFTkSuQmCC","it":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1BAMAAAAkBnF3AAAAD1BMVEXOKzcAkkb///9VtoPecHj7ZEZ0AAAAJklEQVRIx2MQRAZGSkhAhQEFjCocVTiqcFThqMJRhaMKRxVSQSEA6aGUCJuKIGMAAAAASUVORK5CYII=","es":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1CAMAAADh9px2AAAA3lBMVEX6vQCtFRnnkwabMRKZPA30tQH4uwGXKhDuswC+OxmrqKnjqQOuAyOcSQZ6bh+2TQ6bXAjFlwrvrQTSpyHnnQWzpXigIBCqoY5EZHlqbkeKVBK6ZCKHLxKoggWrWl/Sr0qUFBe8jKamiSDTnhKfUzLjsh/OWwo8MHOrcA6sKxiRdAmyXUfSZauEf1KvjHjccwvLhg+1rZixCiCjFB9BWGODIA7Zggeynaf5vwtvf2zJfwarbly2GxyyiwSuREt5G02qMkCjgCmvl4dxRwB7XgClO0cQP5Wpdl68fpO9fp8nzyHlAAABfklEQVRYw+3Wx26DQBAG4MVb6RhMM8Vg494r7o5byvu/UC5RTrktUpSI/7aXTzPSzGqAUHBACZZgCf4PsFJwwF9OtVBtyyxNbm+L4nDLauFIlq2WXFC300BfXBUxmFZJIWBPWTiC03ccRS+maxktIUWUOmjPj5m6iIFsDAbGQDNmANT2JifY6+HKxkAhzXpXyyKzqMUHsijCupKslaEkTdwbO0W8A2nbRFfu92T4no5SlzXsNp9H5jbRk8djPcxHo9xlDYkT3JxfxL6iackwl0apKwh9EXMtyTF+24jrgZZ0L+lH6naCuN/hqlC8HTr6Mgy7q1Us5W5NlPgqBDhWpnVKw+7q1TFUVFs8+caGiOcJqUMIl90LRQiyRnyscYmduU3qEEIEVUNTEWtIAeYemy9QrSNkco+N3Gwyg0KIMlWAKsKnJuemjH2/aYYUoskTITizfM3nA33PGwM5yMa73SGrgKrnedyfLAEAYGYy/P36zRR+OZTnXAmWYAn+lE9C+ywNWkwjFAAAAABJRU5ErkJggg==","nl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1BAMAAAAkBnF3AAAAD1BMVEWuHCj///8hRovIZm5rhLLyO+d3AAAAK0lEQVRIx2NgGAWjYCgCYyIBgyCRYFThqMJBpdCFSMCgRCQYVTiqcDApBADNaJoRWwlNAgAAAABJRU5ErkJggg==","se":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAyAQMAAADx486/AAAABlBMVEX+ywAAUpP1seVEAAAAGUlEQVQoz2P4//9/g/x/EGAYdkz6gmEckgAAyVeo4S7DWgAAAABJRU5ErkJggg==","ch":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQAgMAAADzfxo+AAAADFBMVEX/AAD/////gID/wMCov4oYAAAANklEQVQ4y2NgGAWUgqmhoWGjgrQTZFoFBFdDQ8NBdANUkDEUCTiMCmIXxBp0owmMXoKjgFQAAH/3gHGvQgbmAAAAAElFTkSuQmCC","pl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAyAQMAAADx486/AAAABlBMVEXcFDz////vuDXSAAAAE0lEQVQoz2P4DwcMo0wIcxSgAwBb0PkHxoHwIwAAAABJRU5ErkJggg==","ru":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1BAMAAAAkBnF3AAAAD1BMVEXVKx4AOab///+OMEuqveHhfiP9AAAAKUlEQVRIx2NUYiAOMDGMKhxVOHgUshCbcBkFR8NxVOFwTuGjYBQMSQAASsMAwmh8IyAAAAAASUVORK5CYII=","ua":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1AgMAAACrRoTXAAAACVBMVEUAW7v/1QCAmF1B+3A0AAAAG0lEQVQ4y2NgGAWjAC9YhQUwhGIBo4KjgnAAAA8AufGM9Lq4AAAAAElFTkSuQmCC","il":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA6BAMAAADVUMOiAAAAKlBMVEUAOLh/m9v////Azu4/ackXSb5tjdfR2/MlVcL4+f6uwOnr7/oHPbqXruPdtE6WAAAAvklEQVRIx2NQIhIwDAWFgkQChlFAHUB0gFMS19qbiFSolkSkwgJ2IhU6sBCnUIs1YBFRCqfyXogkqFDd2Ng4IdiUDUgV4VWoiIgJIbwKNRtCfDhcXBqOuHJMwu/GBdEGp5WU9jBv5SLgGRW2BqCdihwJTgQUqjOA7NQM4CkiFDwJYDsXsClRS6E6AytxVhPtmQWR4OBhJxQ8RAc40VFIdKIgOplBEu6BRdTNCsRnLqKzK9EFwGitMHJqhcGmEAAQqucejHoR0gAAAABJRU5ErkJggg==","mx":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAuCAMAAACI524uAAAAvVBMVEX////OESYAaEfeYG5Wm4VoPyX8+vL29PFySSzp59vV171SMR2SYjvMzbHi3byxs4nJxaCafFv9/fykqXmFUi6ciG/F39+jbkfAqpKQlVvn7ez779rRsY1zUDg7iIe9v5urekzp1JKnlYx6WT7avGm6qnvMoGEff4LEubT15si/l225h1Bdm53PycPQsVmJtrSyz8t0ra3g0cfPrqp4zON8a2Gux7xCvdQ7d3z3taH0mYzcj56bsLXqj49sj38YYbFcAAABMElEQVRIx+3VRXbFIBQGYCo4JCHuLs9d6vtfVlfwJiWDDvgX8J1z4Qp4fphX8DAvTw8DDGhAAxrw7yBy6zqKTjOBLkV5HAuf+2oekFl5VEdKcAjbOUCXOn2/XnWCQw5Ps7whHpwxKiDhBAp90G1o5axqwaFPfJ8sZihZDiBfCyJURyCMNUGMEGZD3xREkGDbqm4BkBZos+U7k7vdyi84jHF7pdLTAy38ebODZq0Ih0WQtriqtMClBTbT4TvDeNtdSRFIwDItENkyPZZvm7ej2vXbw0dWJVjvlysPZeF+P01lWW6mL+TZmm2DGgeEl0uelz/hcQ+YhbQb2/PS8D6OaryHwE5S/UmhtrUM4yAYDtKqrDlmGTEvcW5nmSQ0m2fBupiy84JKao6UAQ1owP8D/gJ9tyjbzL3r/gAAAABJRU5ErkJggg==","ar":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAyCAMAAAD886zOAAAATlBMVEX////r0av9/PzpzKHs1bby5tnoyJR0rN+jyOqiyOrt28XkwYnNiRfalhblnwnfuYXjuXPdsGbWpmTQlkD59fXbql7r18DXoErvrAz2tA6P72NOAAAAvElEQVRIx+2Viw3DIAwFMTZuy5+QQNh/0TbtCpaiSr4BTn56NpiHMEaFKlShCv9U+BLG3IJ1w/vhrJRvJwAERtqF5mPgUlsAYBGjBajt6P1olUgitWMsPaYUZ0V2AkLisMVzrTNugUliwlFKyh/SVshJrAyVmVbOK/UyRCKPK3LOV2QkmVK2eZXSG4mUYoDqcfT5WRsvsjZmD4ih1cCDhY7PEjIhgNTpfZv2zrt7XibzFEZ/PRWqUIUq/PEGSu1SsRKhYjsAAAAASUVORK5CYII=","sg":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1CAMAAADh9px2AAAANlBMVEXtKTnza3b+7e/94uXuMUDwSljvPEr////2k5vxXGj82Nv0eYP3nqX6ub/1i5P/+/z7ys74rLPXG5EHAAAA50lEQVRYw+3US3LEIAxF0cf3trANeP+bzcDuBaTEKEEjlwenkJ5A+u+VrR9lHXe0QQp5FVcmjPPhwgLvM6CZJMmOae7GcwI+z7dFLnfjN9C+SkuH16sDOCRZlbLJvIMMAEXVrtOecxZLwRyRAFFSH/E9WL1ojmQmcEmy2er767yno+UIdElF+QsWVUfUFzBXXuIOjHd4byg+8E1Zkvqzg8252gk4n3C5sywSfcttA4ZJqjFmST3dzimeQMqS1VIkBfeLk79Nr6sQIYalpPUrzqNk7frVu7W4xOLa4AY3uMENbnCDfxj8AW3FQWspoZQjAAAAAElFTkSuQmCC","tw":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1CAMAAADh9px2AAAAP1BMVEX+AAAAAJT///9+AEpcXLsVFZ2IiM2/v+SYmNTd3fGmptoGBpZGRrFtbcLy8vo2NqsnJ6S0tODNzep6eseAAUuSmwktAAAA40lEQVRYw+2Vy47DIAxFE9fGmGdI+v/fWtKhI7WrqPZmNBzJgrA4iq8sWNaLLFf5k0IiQ2HshTg2FkLXRd53n7MSclxF1shWwgq8tUYM1UC45W2Nko8Qjizx+an8QwRxuUCnZCeA+pYREH4o+O77NsPUhhBassiwuf0l3F3TZphCgZ7cQByUkLQtV+TflrEaZEjBv4Q+kF5IO/hh7OtOWiFxQHJeShHvCQOTVngWcEJMDDQOlHMYEVKEEtPHWH9/OZyTwnzOkNVt0+s4xsbqCaj13716OuH9do1lMplMJpPJxJwHsl0KN0b9RbUAAAAASUVORK5CYII=","nz":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAoCAMAAABevo0zAAAAe1BMVEUBIWnnv8rv8faCkbTWTGNAWI9Wa5vIEC7///8OLHF+j7PVS2Hxw8ryxs1ldqJ4h65OY5Z9jbLheYrMIz/IlqrXiJr19vqhrMYySYMGJmzEgJbLGTXx0dilobzRprfXYXbRN0+vhZ+qfZm0tMv21drIr8AaN3jy3+Tz3+SkGER9AAABWElEQVRIx+2V2ZKDIBBFiRppYgIat7hnm+X/v3AI7oIpx+JhpspbvtAlx772FZF1AjA8glrZgLnA7grE21nYOaKlsrBAMqIGEiZwAIuBr+cL5IHIQHJocIa3GIiI2SKF8QGwx5kE/UY9knfZAVfjJkhaA+kCnO2qqvtabpyfrfMTIKqB33yV81XsNjcott5uKiBIEkBJ0kYWZlnIZCBeKHmn6/sqz+uBxf1eaAVexKUROKPVQxnE51MZmwjgybPyVQP56pWj/F1sWgVMEWwD4MSzveuDzStHh1ekYNNJkEvf/7jM4Uaf3gyynHS7vzpEjZMPBxmZxME1LEf5K1w2bNqMGhxTHV+sRXavKUmxPzHIi6Mp992pDlivQfYjSKt3E0JjnOoXUBvvOqSI2EizErRp058RIZrjTanmDtNUq99HlWXVQ6drE2NTq+MgDAOtQD4StkX9X+gHmdQbc6cgImIAAAAASUVORK5CYII=","ie":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAoBAMAAACbTmAyAAAAD1BMVEUWm2L/iD7///9jvJb/r33nPMM8AAAAI0lEQVQ4y2NgQAZGSkhARRAZMIwqHFU4qnBU4ajCUYWkKwQAMLBvuQLjteUAAAAASUVORK5CYII=","no":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA6BAMAAADVUMOiAAAAIVBMVEUAIFu6DC/////MSWNBWYV/j6x0haXTZHrGN1T//v7ei5sR6cc6AAAAWklEQVRIx2MQhAMJJTUGBgYnpUJBbIBhVOGowlGFpCk0hgNzqMLFxtgAgxISgCjECjRpoDAUCYQAFbKGYgcMIxO4IAEHIJ/FBTsYyCgkOpmNZtdRhaMKaaMQAO8ZzJXM+UJqAAAAAElFTkSuQmCC","dk":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA9BAMAAADIVfMaAAAAFVBMVEXIEC7////xxMvLHTnpnqr//v766Opz5UdkAAAAOklEQVRIx2NgQALMgkDgwEAYjCocVTiqcIQpVEIGIIVJSlgBgyBxQHSEKiQ6HEfT46jCUYWjCgkqBACPZDi5z2Vb2gAAAABJRU5ErkJggg==","fi":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAxBAMAAAC/lzNhAAAAD1BMVEUAL2z///+/yto4XIxviqwRGMjzAAAAMklEQVQ4y2MQRAADBhBgEcQKGEYVjiocTAqVEACqUAkrYBgFowADEJ16RnPhqMKhqBAAZ9pal1I6oX4AAAAASUVORK5CYII=","be":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABFBAMAAAAvJHy2AAAAD1BMVEUAAADvM0D92iXzazZVSgz2L4TiAAAAK0lEQVRIx+3KMREAIAwEsLdQC+AE/6JYX0MvmZO0d8qdFlEURVEURVFcFj+GqMTD+NqXTQAAAABJRU5ErkJggg==","at":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1AgMAAACrRoTXAAAACVBMVEXIEC7////bYHQgqVWYAAAAH0lEQVQ4y2NgGAW0B6uwAIZQLGBUkMqCWEN+FNAeAAA7xIt1Gd2jZQAAAABJRU5ErkJggg==","pt":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1CAMAAADh9px2AAAA+VBMVEX/AAAAZgD////8AAABYgDY1wD3AQDf3gD6+vvR0QLpBABbfL7BxgCwvgCZsADZfADueXd5nwJslgCSqQCiuADv7gAAXADIzQDyGQ/zOjfdZVDWvAA4fQDn5wDBYgDvgX/vTkvJUgDeXUHTjwC/hADOggisvN7mOAHdUALXpgDUxQDBrwPMdQDTmgDrXFdzj8eEogDZhwDUZgDZbQDZrwC5iVS5ewDdgldViQDfXwDG0eiVqtXsamX8/ADcIgCii1neeWLRoQDMjlTLwgD//wC3ngDXnHzb4vDst7XrpqPi6PTTqljfxlmmtWbKtFIYbACDfUWaeVTIRABJHBxHAAACP0lEQVRYw+3WV5PaMBAAYIEsyXKv2NjY2Mamdwh3cNxxhevp///HRE6YvGYieEhm2NHo8Zu1tdIuqPwhwN/GGTyDZ/BfBAV8QlCoWJb9uFhL8CSgYKmIUOUhRLS3xseDlwpRp42a1pIkPSTLzrGgHakNgaWptVhycN0ni+NAJ9p9+1DG/f0FiyC4j2ZHgILlqVmcYghxHJd7GgcDGvODNvG0LM/Z4eI8Lz85z4PhgxJDTrCGrvduNpz79Xq9KNjmzxfZ99wbSHygYFEPRWMAmuIhDADGo1mP3HBmqCHkKgkDq9WqLIvVaglKQEI6Z4aeZnpRAg9g9QBCuOxhLvALmlqOl6XdEmy3S7CbBuGdPupLXOAlpaptZqtVs331dsVW21itguEoROiGC5wqdq0mZEXRnEw2sryRJ0ZRBBhLd96KL0OkUGeaQNhsy+JkIsptA8LxsBX2vZTvUIhmaSorG4P9vs2GbVsAti19MUIS5yk7QkUIAEgOZSPWAbjo+XgZYt46rFWEHfQ7L7/K5rXj44/XYYfMOAu7EdkOpfX5UH8Rn5/FV304TwbXe4o6vHdZQZ5jfk3vdJgYRgL0UcoSdPe8d7lSMani2Je73wl1b1sDqrgx/wNru6pC0Oetzx4s6G/f+4g+RI+QHxQcV2uYpvnp6fb26b3QF92eO4NH9RQzUsqeUrNbrInC7pLMj+16DZU45s+u5+tLMro5UV9GSr9PUK+LTzM5CNZUHehrCZ9ytoEnnG3OA+cZPIP/D/gDi5JASRpy9TcAAAAASUVORK5CYII=","gr":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1BAMAAAAkBnF3AAAAIVBMVEX///8NXq9Kh8PD1+uGr9fL3e4xdrtnms2lw+GXut11pNKU2lP+AAAAaklEQVRIx2MQBAExBgZWQfyAYRgrFGfACYaCQiUQUAcqBDO0jHEBNG0cuINnKCgEe8kUqAbMsFTCBeDhyDwc4hpVoZgLLjC8sivYS55AhS74AcOwAkpEAgZBIsGQUGhMJBhecT2sopBYhQBrinTBHs9DVgAAAABJRU5ErkJggg==","tr":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1CAMAAADh9px2AAAASFBMVEXjChfoLDf3trrlFCH1oabpN0L+8fH////mHyvsUVr85ebrSlTwcXjxho32q6/72tztXGXzlZv4wcTykJX++PnqRE7weoH6z9HJeFUyAAAA7ElEQVRYw+2W2RKDIAxFAZFFFhG3///TjmBb21JHIY/cF2dk5pjchESEqqqqqq5LuIUSaxQQThK+ayJtOa6x/CiCC3m4jyBmFyUQVrQrS1x0kUfFK+JRlvBifP2Hda3IB0b/ui9Ck81rY76p0uIsKg28IdlLNAfIAjBpmeRue9wruQw8/+eMYUmZvgU0AWhOPkZyLNRJB1mq/Neaxv28V3u3c32zJgN0hMuJh3OOhzN0lcH7EP6mgN9lNAJPG9SsgbiCzcPnhJ3evVM2sQ87xRsZd4orXXsGduttaQ8T5F4OSG29h/tzqKqqqnoAliYK+q/+x14AAAAASUVORK5CYII=","za":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1CAMAAADh9px2AAAAh1BMVEUAd0ngPDEAFIn///8AAAD/uBw/mHZAT6fobWUffkP1th0mGwP3+/luspfr7/Ufh1/U6OCLwaxylDTIqiVkkDe8pycCd0hcabQwkWv98vHjTUPC39NvUAvsgnt7WA3GjxUWKJT2sRqyuNwKfFD2x8TQlha2vN32xMHMkxYYKpVBmXc/LgftiYK6uY87AAABU0lEQVRYw63XiVaDMBCF4REnKFBrW0HrVmsX9/d/PhMiCtlMMnMf4D/fCYUCwLD98lTt9e6ENBitnKvi7SNbkAUJ05ULKtII0pFgbU1DwspOauQhDwniqmJFghD16tpGznKRMihYkXBURRfyYpZ1uQE3ghUJiM0/yLSTlEEMIO+TkX0Qmzc2pA4GkJeJyCHIhvwNSuRzGPl1HrNREJunMDJq4yDiQ/gk04MMSCMokd6TLGP2YQUDyLihPS8yN0hDonMEpDuIn/0PqK54hV3Fe4Yt71XuuK4yiecIenl5d4qfl3cv66dNx/W0ofOmwU2YN785i5n5n+Ll7d6LqEEsryhSgj8vD17ey7ZICrLxdJCR1wf9vEUyTwWPPBf3L+jhrbN4Oli3vnfstNMbgpw8FWx93yk5PBVk5bmCmrfbFjzBksYzg3sqzwjqL3oKbxLk4Ml9A6WBNBfZU3I6AAAAAElFTkSuQmCC","other":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Crect width='24' height='16' fill='%2310151f'/%3E%3Ccircle cx='12' cy='8' r='5.2' fill='none' stroke='%23d6dde7' stroke-width='1.1'/%3E%3Cellipse cx='12' cy='8' rx='2.4' ry='5.2' fill='none' stroke='%23d6dde7' stroke-width='0.9'/%3E%3Cline x1='6.8' y1='8' x2='17.2' y2='8' stroke='%23d6dde7' stroke-width='0.9'/%3E%3C/svg%3E"};
+
+  const COUNTRIES = [
+    ["us", "USA", "United States"],
+    ["fr", "FRA", "France"],
+    ["gb", "GBR", "United Kingdom"],
+    ["de", "DEU", "Germany"],
+    ["ca", "CAN", "Canada"],
+    ["jp", "JPN", "Japan"],
+    ["cn", "CHN", "China"],
+    ["kr", "KOR", "South Korea"],
+    ["in", "IND", "India"],
+    ["au", "AUS", "Australia"],
+    ["br", "BRA", "Brazil"],
+    ["it", "ITA", "Italy"],
+    ["es", "ESP", "Spain"],
+    ["nl", "NLD", "Netherlands"],
+    ["se", "SWE", "Sweden"],
+    ["ch", "CHE", "Switzerland"],
+    ["pl", "POL", "Poland"],
+    ["ru", "RUS", "Russia"],
+    ["ua", "UKR", "Ukraine"],
+    ["il", "ISR", "Israel"],
+    ["mx", "MEX", "Mexico"],
+    ["ar", "ARG", "Argentina"],
+    ["sg", "SGP", "Singapore"],
+    ["tw", "TWN", "Taiwan"],
+    ["nz", "NZL", "New Zealand"],
+    ["ie", "IRL", "Ireland"],
+    ["no", "NOR", "Norway"],
+    ["dk", "DNK", "Denmark"],
+    ["fi", "FIN", "Finland"],
+    ["be", "BEL", "Belgium"],
+    ["at", "AUT", "Austria"],
+    ["pt", "PRT", "Portugal"],
+    ["gr", "GRC", "Greece"],
+    ["tr", "TUR", "Turkey"],
+    ["za", "ZAF", "South Africa"],
+    ["other", "INT", "Other"]
+  ];
+
+  const COUNTRY_BY_CODE = Object.fromEntries(COUNTRIES.map(([c, s, n]) => [c, { code: c, abbr: s, name: n }]));
+  const EMOJI_TO_CODE = {
+    "🇺🇸":"us","🇫🇷":"fr","🇬🇧":"gb","🇩🇪":"de","🇨🇦":"ca","🇯🇵":"jp","🇨🇳":"cn",
+    "🇰🇷":"kr","🇮🇳":"in","🇦🇺":"au","🇧🇷":"br","🇮🇹":"it","🇪🇸":"es","🇳🇱":"nl",
+    "🇸🇪":"se","🇨🇭":"ch","🇵🇱":"pl","🇷🇺":"ru","🇺🇦":"ua","🇮🇱":"il","🇲🇽":"mx",
+    "🇦🇷":"ar","🇸🇬":"sg","🇹🇼":"tw","🇳🇿":"nz","🇮🇪":"ie","🇳🇴":"no","🇩🇰":"dk",
+    "🇫🇮":"fi","🇧🇪":"be","🇦🇹":"at","🇵🇹":"pt","🇬🇷":"gr","🇹🇷":"tr","🇿🇦":"za","🌐":"other"
+  };
+
+  function normalizeCountryCode(val) {
+    if (!val) return "other";
+    const lower = String(val).toLowerCase();
+    if (FLAG_IMAGES[lower]) return lower;
+    if (EMOJI_TO_CODE[val]) return EMOJI_TO_CODE[val];
+    return "other";
+  }
+
+  function makeFlagImg(code) {
+    const norm = normalizeCountryCode(code);
+    const info = COUNTRY_BY_CODE[norm] || COUNTRY_BY_CODE.other;
+    const img = document.createElement("img");
+    img.className = "flag-img";
+    img.src = FLAG_IMAGES[norm] || FLAG_IMAGES.other;
+    img.alt = info.name;
+    img.title = info.name;
+    return img;
+  }
+
+  // Official verified 5T# world records (morpionsolitaire.com)
+  const OFFICIAL_RECORDS = [
+    { id: "rec-193", name: "Jacob Budnitz", flag: "us", score: 193, date: "December, 2026", official: true, order: 1 },
+    { id: "rec-190", name: "Christian Boyer", flag: "fr", score: 190, date: "November, 2013", official: true, order: 2 },
+    { id: "rec-187", name: "Marc Lapierre", flag: "fr", score: 187, date: "February, 2008", official: true, order: 3 },
+    { id: "rec-185", name: "Robert Féron", flag: "fr", score: 185, date: "November, 1975", official: true, order: 4 },
+    { id: "rec-182", name: "Michel Duloquin", flag: "fr", score: 182, date: "May, 1975", official: true, order: 5 },
+    { id: "rec-178", name: "Christopher D. Rosin", flag: "us", score: 178, date: "August, 2011", official: true, order: 6 }
+  ];
+
+  let lastSubmittedId = null;
+  let lastScoreCardData = null;
+  let selectedFlagCode = "us";
+  let gameOverTimer = null;
+  let timerStartMs = null;
+  let timerFrozenMs = null;
+  const flagPickerUpdaters = [];
+
+  function resetTimer() {
+    timerStartMs = null;
+    timerFrozenMs = null;
+  }
+
+  function startTimerIfNeeded() {
+    if (timerStartMs === null) {
+      timerStartMs = Date.now();
+      timerFrozenMs = null;
+    } else if (timerFrozenMs !== null) {
+      timerStartMs = Date.now() - timerFrozenMs;
+      timerFrozenMs = null;
+    }
+  }
+
+  function getElapsedMs() {
+    if (timerFrozenMs !== null) return timerFrozenMs;
+    if (timerStartMs === null) return 0;
+    return Math.max(0, Date.now() - timerStartMs);
+  }
+
+  function freezeTimer() {
+    timerFrozenMs = getElapsedMs();
+  }
+
+  function formatElapsed(ms) {
+    const totalSec = Math.floor(Math.max(0, ms) / 1000);
+    const hrs = Math.floor(totalSec / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+    const ss = String(secs).padStart(2, "0");
+    if (hrs > 0) return `${hrs}:${String(mins).padStart(2, "0")}:${ss}`;
+    return `${mins}:${ss}`;
+  }
+
+  function setSelectedFlag(code) {
+    selectedFlagCode = normalizeCountryCode(code);
+    for (const fn of flagPickerUpdaters) fn(selectedFlagCode);
+  }
+
+  function closeFlagMenus() {
+    document.querySelectorAll(".flag-picker.open").forEach(el => el.classList.remove("open"));
+  }
+
+  function initFlagPicker(containerEl) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "flag-picker-btn";
+    btn.setAttribute("aria-label", "Select country flag");
+
+    const btnImg = makeFlagImg(selectedFlagCode);
+    const btnLabel = document.createElement("span");
+    const caret = document.createElement("span");
+    caret.className = "flag-picker-caret";
+    caret.textContent = "▾";
+
+    btn.appendChild(btnImg);
+    btn.appendChild(btnLabel);
+    btn.appendChild(caret);
+
+    const menu = document.createElement("div");
+    menu.className = "flag-picker-menu";
+
+    const optNodes = [];
+    COUNTRIES.forEach(([code, abbr, name]) => {
+      const opt = document.createElement("button");
+      opt.type = "button";
+      opt.className = "flag-picker-opt";
+      opt.dataset.code = code;
+      opt.appendChild(makeFlagImg(code));
+      const span = document.createElement("span");
+      span.textContent = name;
+      opt.appendChild(span);
+      opt.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setSelectedFlag(code);
+        closeFlagMenus();
+      });
+      menu.appendChild(opt);
+      optNodes.push(opt);
+    });
+
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const wasOpen = containerEl.classList.contains("open");
+      closeFlagMenus();
+      if (!wasOpen) containerEl.classList.add("open");
+    });
+
+    containerEl.appendChild(btn);
+    containerEl.appendChild(menu);
+
+    const update = (code) => {
+      const info = COUNTRY_BY_CODE[code] || COUNTRY_BY_CODE.other;
+      btnImg.src = FLAG_IMAGES[code] || FLAG_IMAGES.other;
+      btnImg.alt = info.name;
+      btnLabel.textContent = info.abbr;
+      optNodes.forEach(o => o.classList.toggle("selected", o.dataset.code === code));
+    };
+    flagPickerUpdaters.push(update);
+    update(selectedFlagCode);
+  }
+
+  initFlagPicker(document.getElementById("lbFlagPicker"));
+  initFlagPicker(document.getElementById("goFlagPicker"));
+
+  try {
+    const prof = JSON.parse(localStorage.getItem(LB_PROFILE_KEY) || "null");
+    if (prof && prof.flag) setSelectedFlag(prof.flag);
+    if (prof && prof.name) {
+      lbName.value = prof.name;
+      goName.value = prof.name;
+    }
+  } catch {}
+
+  const pk = (x, y) => `${x},${y}`;
+  const ek = (x, y, d) => `${x},${y},${d}`;
+
+  let statusTimer = null;
+  function flashStatus(msg) {
+    statusMsg.textContent = msg;
+    statusMsg.classList.add("show");
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => statusMsg.classList.remove("show"), 2200);
+  }
+
+  function cloneState() {
+    return {
+      initDots: initDots.map(p => [p[0], p[1]]),
+      moves: moves.map(m => ({ px: m.px, py: m.py, sx: m.sx, sy: m.sy, dir: m.dir }))
+    };
+  }
+
+  function pushUndo() {
+    undoStack.push(cloneState());
+    if (undoStack.length > 400) undoStack.shift();
+    redoStack = [];
+  }
+
+  function rebuildDerived() {
+    dotSet = new Set();
+    edgeSet = new Set();
+    for (const [x, y] of initDots) dotSet.add(pk(x, y));
+    for (const m of moves) {
+      dotSet.add(pk(m.px, m.py));
+      const [dx, dy] = DIRS[m.dir];
+      for (let k = 0; k < 4; k++) edgeSet.add(ek(m.sx + k * dx, m.sy + k * dy, m.dir));
+    }
+
+    // Compute ALL legal 5T moves from current state
+    legalByPoint = new Map();
+    const checked = new Set();
+    for (const key of dotSet) {
+      const [x, y] = key.split(",").map(Number);
+      for (const d of DIR_KEYS) {
+        const [dx, dy] = DIRS[d];
+        for (let sh = 0; sh < 5; sh++) {
+          const sx = x - sh * dx;
+          const sy = y - sh * dy;
+          const sk = ek(sx, sy, d);
+          if (checked.has(sk)) continue;
+          checked.add(sk);
+
+          let edgeBlocked = false;
+          for (let k = 0; k < 4; k++) {
+            if (edgeSet.has(ek(sx + k * dx, sy + k * dy, d))) { edgeBlocked = true; break; }
+          }
+          if (edgeBlocked) continue;
+
+          let miss = null, nmiss = 0, outOfBounds = false;
+          for (let k = 0; k < 5; k++) {
+            const qx = sx + k * dx, qy = sy + k * dy;
+            if (!inBounds(qx, qy)) { outOfBounds = true; break; }
+            if (!dotSet.has(pk(qx, qy))) {
+              miss = [qx, qy];
+              nmiss++;
+              if (nmiss > 1) break;
+            }
+          }
+          if (!outOfBounds && nmiss === 1) {
+            const mk = pk(miss[0], miss[1]);
+            if (!legalByPoint.has(mk)) legalByPoint.set(mk, []);
+            legalByPoint.get(mk).push({ px: miss[0], py: miss[1], sx, sy, dir: d });
+          }
+        }
+      }
+    }
+    updateHUD();
+  }
+
+  function updateHUD() {
+    const M = moves.length;
+    if (editMode) {
+      scoreNum.textContent = initDots.length;
+      scoreDen.textContent = "/ 36 dots";
+      scoreNum.classList.toggle("record", initDots.length === 36);
+      progressFill.style.width = `${Math.min(100, (initDots.length / 36) * 100)}%`;
+      progressFill.classList.toggle("record", initDots.length === 36);
+      cornerHint.textContent = "Click any lattice point to toggle initial dot   Click Edit Dots when ready to play";
+    } else {
+      scoreNum.textContent = M;
+      scoreDen.textContent = "/ 193";
+      const isRec = M >= 191;
+      scoreNum.classList.toggle("record", isRec);
+      progressFill.style.width = `${Math.min(100, (M / 193) * 100)}%`;
+      progressFill.classList.toggle("record", isRec);
+      const legalCount = legalByPoint.size;
+      cornerHint.textContent = legalCount > 0
+        ? `${legalCount} playable point${legalCount === 1 ? "" : "s"}   Click to play   Right-click or R to cycle line   Ctrl+Z to undo`
+        : "No legal moves remaining   Press Ctrl+Z to undo";
+    }
+    btnUndo.disabled = undoStack.length === 0;
+    btnReset.disabled = moves.length === 0 && !editMode;
+    btnEdit.classList.toggle("active", editMode);
+    btnEdit.textContent = editMode ? `Done (${initDots.length})` : "Edit Dots";
+    btnHints.classList.toggle("active", showHints);
+    lbCurrentScore.textContent = `Current: ${M} move${M === 1 ? "" : "s"}`;
+    lbCurrentScore.classList.toggle("record", M >= 191 && initDots.length === 36);
+  }
+
+  function fitView() {
+    const rect = stage.getBoundingClientRect();
+    const minx = BOARD_MIN_X - 2.2;
+    const maxx = BOARD_MAX_X + 2.2;
+    const miny = BOARD_MIN_Y - 2.0;
+    const maxy = BOARD_MAX_Y + 2.0;
+    const spanX = maxx - minx;
+    const spanY = maxy - miny;
+    view.cx = (minx + maxx) / 2;
+    view.cy = (miny + maxy) / 2;
+    view.scale = Math.max(18, Math.min(72, Math.min(rect.width / spanX, rect.height / spanY)));
+  }
+
+  function worldToScreen(wx, wy) {
+    const rect = stage.getBoundingClientRect();
+    return {
+      x: rect.width / 2 + (wx - view.cx) * view.scale,
+      y: rect.height / 2 - (wy - view.cy) * view.scale
+    };
+  }
+
+  function screenToWorld(sx, sy) {
+    const rect = stage.getBoundingClientRect();
+    return {
+      wx: view.cx + (sx - rect.width / 2) / view.scale,
+      wy: view.cy - (sy - rect.height / 2) / view.scale
+    };
+  }
+
+  // Pick which legal segment at hoverPt is active (using cursor direction + cycleOffset)
+  function getSelectedCandidate() {
+    if (!hoverPt || editMode) return null;
+    const cands = legalByPoint.get(pk(hoverPt.x, hoverPt.y));
+    if (!cands || cands.length === 0) return null;
+    if (cands.length === 1) return cands[0];
+    // Sort by proximity of segment centroid to actual mouse world position, then apply cycleOffset
+    if (hoverWorld) {
+      const ranked = cands.map((c, idx) => {
+        const [dx, dy] = DIRS[c.dir];
+        const mx = c.sx + 2 * dx, my = c.sy + 2 * dy;
+        const vx = mx - hoverPt.x, vy = my - hoverPt.y;
+        const ux = hoverWorld.wx - hoverPt.x, uy = hoverWorld.wy - hoverPt.y;
+        const vlen = Math.hypot(vx, vy) || 1;
+        const dot = (vx * ux + vy * uy) / vlen;
+        return { c, score: dot, idx };
+      }).sort((a, b) => b.score - a.score);
+      return ranked[((cycleOffset % ranked.length) + ranked.length) % ranked.length].c;
+    }
+    return cands[((cycleOffset % cands.length) + cands.length) % cands.length];
+  }
+
+  function closeScoreCardModal() {
+    modalScoreCard.classList.remove("open");
+  }
+
+  function renderBoardSnapshot(targetCanvas, snapshotInits, snapshotMoves) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = targetCanvas.getBoundingClientRect();
+    const W = Math.max(320, Math.round(rect.width || 626));
+    const H = Math.max(160, Math.round(rect.height || 220));
+    targetCanvas.width = Math.round(W * dpr);
+    targetCanvas.height = Math.round(H * dpr);
+    const tCtx = targetCanvas.getContext("2d");
+    tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const pad = 0.55;
+    const spanX = (BOARD_MAX_X - BOARD_MIN_X) + 3.4;
+    const spanY = (BOARD_MAX_Y - BOARD_MIN_Y) + 3.6;
+    const sc = Math.min(W / spanX, H / spanY);
+    const snapView = {
+      cx: (BOARD_MIN_X + BOARD_MAX_X) / 2,
+      cy: (BOARD_MIN_Y + BOARD_MAX_Y) / 2,
+      scale: sc
+    };
+    drawBoardCore(tCtx, W, H, snapView, snapshotInits, snapshotMoves, false);
+  }
+
+  function openScoreCardModal(cardData) {
+    closePopovers();
+    closeGameOverModal();
+    lastScoreCardData = cardData;
+    scFlagSlot.innerHTML = "";
+    scFlagSlot.appendChild(makeFlagImg(cardData.flag));
+    scName.textContent = cardData.name;
+    scPlacements.textContent = String(cardData.score);
+    scPlacements.classList.toggle("record", cardData.score >= 191 || cardData.rank === 1);
+    scTime.textContent = cardData.timeStr;
+    scRank.textContent = `#${cardData.rank}`;
+    scRank.classList.toggle("record", cardData.rank === 1);
+    modalScoreCard.classList.add("open");
+    requestAnimationFrame(() => {
+      renderBoardSnapshot(scoreCardCanvas, cardData.inits, cardData.moves);
+    });
+  }
+
+  function downloadScoreCardPng() {
+    if (!lastScoreCardData) return;
+    const d = lastScoreCardData;
+    const scale = 2;
+    const W = 740, H = 480;
+    const off = document.createElement("canvas");
+    off.width = W * scale;
+    off.height = H * scale;
+    const c = off.getContext("2d");
+    c.scale(scale, scale);
+
+    // Obsidian card background & hairline frame
+    c.fillStyle = "#07090D";
+    c.fillRect(0, 0, W, H);
+    c.strokeStyle = "rgba(255, 255, 255, 0.24)";
+    c.lineWidth = 1;
+    c.strokeRect(0.5, 0.5, W - 1, H - 1);
+
+    const mx = 30;
+    const serif = '"Latin Modern Roman", "STIXTwoText", "STIX Two Text", Georgia, serif';
+
+    // Top header: title left, flag + player name right
+    c.fillStyle = "#F4F6FA";
+    c.font = `400 18px ${serif}`;
+    c.textAlign = "left";
+    c.textBaseline = "alphabetic";
+    c.fillText("Morpion Solitaire 5T#", mx, 42);
+
+    c.font = `400 17px ${serif}`;
+    c.textAlign = "right";
+    const nameW = c.measureText(d.name).width;
+    c.fillText(d.name, W - mx, 42);
+
+    // Draw actual flag image cleanly to the left of the player name
+    const drawRest = (flagImgEl) => {
+      if (flagImgEl) {
+        const fw = 22, fh = 15;
+        const fx = W - mx - nameW - fw - 9;
+        const fy = 29;
+        c.drawImage(flagImgEl, fx, fy, fw, fh);
+        c.strokeStyle = "rgba(255, 255, 255, 0.25)";
+        c.lineWidth = 0.8;
+        c.strokeRect(fx, fy, fw, fh);
+      }
+
+      // LaTeX \toprule
+      c.fillStyle = "rgba(244, 246, 250, 0.84)";
+      c.fillRect(mx, 54, W - 2 * mx, 1.5);
+
+      // Gameboard area
+      const bx = mx, by = 68, bw = W - 2 * mx, bh = 250;
+      c.save();
+      c.translate(bx, by);
+      c.beginPath();
+      c.rect(0, 0, bw, bh);
+      c.clip();
+      const spanX = (BOARD_MAX_X - BOARD_MIN_X) + 3.4;
+      const spanY = (BOARD_MAX_Y - BOARD_MIN_Y) + 3.6;
+      const snapView = {
+        cx: (BOARD_MIN_X + BOARD_MAX_X) / 2,
+        cy: (BOARD_MIN_Y + BOARD_MAX_Y) / 2,
+        scale: Math.min(bw / spanX, bh / spanY)
+      };
+      drawBoardCore(c, bw, bh, snapView, d.inits, d.moves, false);
+      c.restore();
+      c.strokeStyle = "rgba(255, 255, 255, 0.11)";
+      c.lineWidth = 1;
+      c.strokeRect(bx + 0.5, by + 0.5, bw - 1, bh - 1);
+
+      // LaTeX \midrule
+      const sy = 332;
+      c.fillStyle = "rgba(244, 246, 250, 0.50)";
+      c.fillRect(mx, sy, W - 2 * mx, 1);
+
+      // 3-column metrics
+      const cols = [
+        { val: String(d.score), label: "Placements", hi: d.score >= 191 || d.rank === 1 },
+        { val: d.timeStr, label: "Time", hi: false },
+        { val: `#${d.rank}`, label: "Leaderboard Rank", hi: d.rank === 1 }
+      ];
+      const colW = (W - 2 * mx) / 3;
+      cols.forEach((col, i) => {
+        const cx = mx + colW * (i + 0.5);
+        c.textAlign = "center";
+        c.textBaseline = "alphabetic";
+        c.font = `400 32px ${serif}`;
+        c.fillStyle = col.hi ? "#FFE86B" : "#F4F6FA";
+        c.fillText(col.val, cx, sy + 44);
+        c.font = `italic 13px ${serif}`;
+        c.fillStyle = "rgba(255, 255, 255, 0.56)";
+        c.fillText(col.label, cx, sy + 66);
+      });
+
+      // LaTeX \bottomrule
+      const byBot = sy + 82;
+      c.fillStyle = "rgba(244, 246, 250, 0.85)";
+      c.fillRect(mx, byBot, W - 2 * mx, 1.5);
+
+      // Bottom website address & date (small text, zero separator dots)
+      c.font = `italic 12.5px ${serif}`;
+      c.fillStyle = "rgba(244, 246, 250, 0.52)";
+      c.textAlign = "left";
+      c.fillText("jacobbudnitz.com/morpion", mx, H - 24);
+      c.textAlign = "right";
+      c.fillText(d.date, W - mx, H - 24);
+
+      const url = off.toDataURL("image/png");
+      const a = document.createElement("a");
+      const safeName = d.name.replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 24) || "player";
+      a.href = url;
+      a.download = `morpion_5Thash_${d.score}_${safeName}.png`;
+      a.click();
+    };
+
+    const img = new Image();
+    img.onload = () => drawRest(img);
+    img.onerror = () => drawRest(null);
+    img.src = FLAG_IMAGES[normalizeCountryCode(d.flag)] || FLAG_IMAGES.other;
+  }
+
+  function closeGameOverModal() {
+    clearTimeout(gameOverTimer);
+    modalGameOver.classList.remove("open");
+    closeFlagMenus();
+  }
+
+  function openGameOverModal() {
+    closePopovers();
+    freezeTimer();
+    const M = moves.length;
+    const valid5T = initDots.length === 36;
+    goScore.textContent = String(M);
+    goScore.classList.toggle("record", M >= 191 && valid5T);
+    const tStr = formatElapsed(getElapsedMs());
+    goSub.textContent = `${M === 1 ? "placement" : "placements"} in 5T#   Time ${tStr}`;
+    if (valid5T) {
+      goPrompt.style.display = "";
+      goForm.style.display = "flex";
+      goNote.style.display = "none";
+      btnGoSubmit.style.display = "";
+      btnGoSubmit.disabled = false;
+    } else {
+      goPrompt.style.display = "none";
+      goForm.style.display = "none";
+      goNote.style.display = "";
+      goNote.textContent = `Custom grid (${initDots.length} initial dots) cannot be submitted; 5T# requires 36 initial dots.`;
+      btnGoSubmit.style.display = "none";
+    }
+    goName.value = lbName.value;
+    setSelectedFlag(selectedFlagCode);
+    modalGameOver.classList.add("open");
+    if (valid5T && !goName.value) setTimeout(() => goName.focus(), 40);
+  }
+
+  // Actions
+  function doReset() {
+    closeGameOverModal();
+    closeScoreCardModal();
+    closePopovers();
+    if (moves.length === 0 && !editMode) return;
+    pushUndo();
+    moves = [];
+    editMode = false;
+    resetTimer();
+    rebuildDerived();
+    fitView();
+    flashStatus("Board reset");
+  }
+
+  function doUndo() {
+    closeGameOverModal();
+    if (undoStack.length === 0) return;
+    redoStack.push(cloneState());
+    const prev = undoStack.pop();
+    initDots = prev.initDots;
+    moves = prev.moves.map(m => ({ ...m, animT: 1 }));
+    if (moves.length === 0) resetTimer();
+    else if (timerFrozenMs !== null) startTimerIfNeeded();
+    rebuildDerived();
+  }
+
+  function doRedo() {
+    closeGameOverModal();
+    if (redoStack.length === 0) return;
+    undoStack.push(cloneState());
+    const nxt = redoStack.pop();
+    initDots = nxt.initDots;
+    moves = nxt.moves.map(m => ({ ...m, animT: 1 }));
+    rebuildDerived();
+  }
+
+  function playCandidate(cand) {
+    if (!cand) return;
+    closeGameOverModal();
+    startTimerIfNeeded();
+    pushUndo();
+    moves.push({ ...cand, animT: 0.01 });
+    cycleOffset = 0;
+    rebuildDerived();
+    if (!editMode && moves.length > 0 && legalByPoint.size === 0) {
+      freezeTimer();
+      clearTimeout(gameOverTimer);
+      gameOverTimer = setTimeout(() => {
+        if (!editMode && moves.length > 0 && legalByPoint.size === 0) {
+          openGameOverModal();
+        }
+      }, 380);
+    }
+  }
+
+  function toggleInitDot(x, y) {
+    if (!inBounds(x, y)) {
+      flashStatus("Place dots within the 29 × 9 board");
+      return;
+    }
+    if (moves.length > 0) {
+      flashStatus("Undo moves or clear board before editing initial dots");
+      return;
+    }
+    pushUndo();
+    const idx = initDots.findIndex(p => p[0] === x && p[1] === y);
+    if (idx >= 0) initDots.splice(idx, 1);
+    else initDots.push([x, y]);
+    rebuildDerived();
+  }
+
+  // Serialization (.txt compatible with verify_193.py & Lean 4!)
+  function exportTxt() {
+    const lines = [
+      `# Morpion Solitaire 5T# position (I=${initDots.length}, M=${moves.length})`,
+      `INIT ${initDots.length}`
+    ];
+    for (const [x, y] of initDots) lines.push(`${x} ${y}`);
+    lines.push(`MOVES ${moves.length}`);
+    for (const m of moves) lines.push(`${m.px} ${m.py} ${m.sx} ${m.sy} ${m.dir}`);
+    return lines.join("\n") + "\n";
+  }
+
+  function importData(text) {
+    let parsedInits = [], parsedMoves = [];
+    const trimmed = text.trim();
+    if (trimmed.startsWith("{")) {
+      const obj = JSON.parse(trimmed);
+      parsedInits = (obj.initial_dots || obj.inits || []).map(p => [Number(p[0]), Number(p[1])]);
+      const rawM = obj.moves || [];
+      parsedMoves = rawM.map(m => Array.isArray(m)
+        ? { px: m[0], py: m[1], sx: m[2], sy: m[3], dir: m[4] }
+        : { px: m.new_dot[0], py: m.new_dot[1], sx: m.start[0], sy: m.start[1], dir: m.dir });
+    } else {
+      let mode = "";
+      for (const raw of trimmed.split(/\r?\n/)) {
+        const s = raw.trim();
+        if (!s || s.startsWith("#")) continue;
+        if (s.startsWith("INIT")) { mode = "I"; continue; }
+        if (s.startsWith("MOVES")) { mode = "M"; continue; }
+        const p = s.split(/\s+/);
+        if (mode === "I" && p.length === 2) parsedInits.push([parseInt(p[0], 10), parseInt(p[1], 10)]);
+        else if (mode === "M" && p.length === 5) {
+          parsedMoves.push({ px: parseInt(p[0], 10), py: parseInt(p[1], 10), sx: parseInt(p[2], 10), sy: parseInt(p[3], 10), dir: p[4] });
+        }
+      }
+    }
+    // Validate strictly before loading
+    const ds = new Set();
+    const es = new Set();
+    for (const [x, y] of parsedInits) {
+      if (!inBounds(x, y)) throw new Error(`Initial dot (${x}, ${y}) outside 29 × 9 board`);
+      if (ds.has(pk(x, y))) throw new Error("Duplicate initial dot");
+      ds.add(pk(x, y));
+    }
+    for (let i = 0; i < parsedMoves.length; i++) {
+      const m = parsedMoves[i];
+      const vec = DIRS[m.dir];
+      if (!vec) throw new Error(`Invalid direction at move ${i + 1}`);
+      const [dx, dy] = vec;
+      if (!inBounds(m.px, m.py)) throw new Error(`Move ${i + 1} outside 29 × 9 board`);
+      if (ds.has(pk(m.px, m.py))) throw new Error(`Duplicate dot at move ${i + 1}`);
+      let onSeg = false, have = 0;
+      for (let k = 0; k < 5; k++) {
+        const qx = m.sx + k * dx, qy = m.sy + k * dy;
+        if (!inBounds(qx, qy)) throw new Error(`Segment at move ${i + 1} outside 29 × 9 board`);
+        if (qx === m.px && qy === m.py) onSeg = true;
+        else if (ds.has(pk(qx, qy))) have++;
+      }
+      if (!onSeg || have !== 4) throw new Error(`Illegal 5-dot segment at move ${i + 1}`);
+      for (let k = 0; k < 4; k++) {
+        const e = ek(m.sx + k * dx, m.sy + k * dy, m.dir);
+        if (es.has(e)) throw new Error(`Overlapping unit edge at move ${i + 1}`);
+        es.add(e);
+      }
+      ds.add(pk(m.px, m.py));
+    }
+    pushUndo();
+    initDots = parsedInits;
+    moves = parsedMoves.map(m => ({ ...m, animT: 1 }));
+    editMode = false;
+    rebuildDerived();
+    fitView();
+  }
+
+  // LocalStorage Save/Load
+  function getSavedMap() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+    catch { return []; }
+  }
+  function setSavedMap(arr) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+  }
+
+  function renderSavedList() {
+    const arr = getSavedMap();
+    savedList.innerHTML = "";
+    if (arr.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "pop-item-meta";
+      empty.style.padding = "4px 2px";
+      empty.textContent = "No saved positions yet";
+      savedList.appendChild(empty);
+      return;
+    }
+    arr.forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = "pop-item";
+      const left = document.createElement("div");
+      left.innerHTML = `<div>${item.name}</div><div class="pop-item-meta">I = ${item.inits.length}   M = ${item.moves.length}   ${item.time}</div>`;
+      row.appendChild(left);
+      const del = document.createElement("button");
+      del.className = "pop-del";
+      del.textContent = "×";
+      del.title = "Delete";
+      del.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const next = getSavedMap();
+        next.splice(idx, 1);
+        setSavedMap(next);
+        renderSavedList();
+      });
+      row.appendChild(del);
+      row.addEventListener("click", () => {
+        pushUndo();
+        initDots = item.inits.map(p => [p[0], p[1]]);
+        moves = item.moves.map(m => ({ ...m, animT: 1 }));
+        editMode = false;
+        rebuildDerived();
+        fitView();
+        closePopovers();
+        flashStatus(`Loaded "${item.name}"`);
+      });
+      savedList.appendChild(row);
+    });
+  }
+
+  function getUserLeaderboard() {
+    try { return JSON.parse(localStorage.getItem(LB_STORAGE_KEY) || "[]"); }
+    catch { return []; }
+  }
+  function setUserLeaderboard(arr) {
+    localStorage.setItem(LB_STORAGE_KEY, JSON.stringify(arr));
+  }
+
+  function formatMonthYear(d) {
+    const months = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+    return `${months[d.getMonth()]}, ${d.getFullYear()}`;
+  }
+
+  function getSortedLeaderboard() {
+    const userEntries = getUserLeaderboard();
+    return [
+      ...OFFICIAL_RECORDS,
+      ...userEntries.map(e => ({ ...e, official: false }))
+    ].sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      if (a.official !== b.official) return a.official ? -1 : 1;
+      if (a.official && b.official) return a.order - b.order;
+      return (b.ts || 0) - (a.ts || 0);
+    });
+  }
+
+  function renderLeaderboard() {
+    const combined = getSortedLeaderboard();
+
+    lbList.innerHTML = "";
+    combined.forEach((entry, idx) => {
+      const tr = document.createElement("tr");
+      if (idx === 0) tr.classList.add("rank-1");
+      if (lastSubmittedId && entry.id === lastSubmittedId) tr.classList.add("user-just-added");
+
+      const tdRank = document.createElement("td");
+      tdRank.className = "col-rank";
+      tdRank.textContent = String(idx + 1);
+
+      const tdPlayer = document.createElement("td");
+      tdPlayer.className = "col-player";
+      const wrap = document.createElement("div");
+      wrap.className = "player-cell";
+      wrap.appendChild(makeFlagImg(entry.flag));
+      const nameSpan = document.createElement("span");
+      nameSpan.className = "lb-name";
+      nameSpan.textContent = entry.name;
+      nameSpan.title = entry.name;
+      wrap.appendChild(nameSpan);
+      tdPlayer.appendChild(wrap);
+
+      const tdScore = document.createElement("td");
+      tdScore.className = "col-score";
+      tdScore.textContent = String(entry.score);
+
+      const tdDate = document.createElement("td");
+      tdDate.className = "col-date";
+      tdDate.textContent = entry.date;
+
+      const tdAct = document.createElement("td");
+      tdAct.className = "col-act";
+      if (!entry.official) {
+        const del = document.createElement("button");
+        del.className = "pop-del";
+        del.textContent = "×";
+        del.title = "Remove entry";
+        del.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const next = getUserLeaderboard().filter(x => x.id !== entry.id);
+          setUserLeaderboard(next);
+          if (lastSubmittedId === entry.id) lastSubmittedId = null;
+          renderLeaderboard();
+        });
+        tdAct.appendChild(del);
+      }
+
+      tr.appendChild(tdRank);
+      tr.appendChild(tdPlayer);
+      tr.appendChild(tdScore);
+      tr.appendChild(tdDate);
+      tr.appendChild(tdAct);
+      lbList.appendChild(tr);
+    });
+  }
+
+  function closePopovers() {
+    popSave.classList.remove("open");
+    popLoad.classList.remove("open");
+    popLeaderboard.classList.remove("open");
+    closeFlagMenus();
+  }
+
+  // Button wiring
+  btnUndo.addEventListener("click", doUndo);
+  btnReset.addEventListener("click", doReset);
+  btnFit.addEventListener("click", fitView);
+  btnHints.addEventListener("click", () => {
+    showHints = !showHints;
+    updateHUD();
+  });
+  btnEdit.addEventListener("click", () => {
+    if (!editMode && moves.length > 0) {
+      if (!confirm("Entering Edit Dots mode will clear the current moves (you can Undo to restore). Continue?")) return;
+      pushUndo();
+      moves = [];
+    }
+    editMode = !editMode;
+    rebuildDerived();
+  });
+
+  btnSave.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const wasOpen = popSave.classList.contains("open");
+    closePopovers();
+    if (!wasOpen) {
+      saveName.value = `Position M=${moves.length}`;
+      popSave.classList.add("open");
+      saveName.focus();
+      saveName.select();
+    }
+  });
+
+  btnLoad.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const wasOpen = popLoad.classList.contains("open");
+    closePopovers();
+    if (!wasOpen) {
+      renderSavedList();
+      popLoad.classList.add("open");
+    }
+  });
+
+  btnLeaderboard.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const wasOpen = popLeaderboard.classList.contains("open");
+    closePopovers();
+    if (!wasOpen) {
+      renderLeaderboard();
+      popLeaderboard.classList.add("open");
+      if (!lbName.value) lbName.focus();
+    }
+  });
+
+  function submitScoreFrom(nameInput) {
+    const name = nameInput.value.trim();
+    if (!name) {
+      flashStatus("Enter your name to submit");
+      nameInput.focus();
+      return null;
+    }
+    if (initDots.length !== 36) {
+      flashStatus("5T# leaderboard requires 36 initial dots");
+      return null;
+    }
+    if (moves.length === 0) {
+      flashStatus("Play at least one move before submitting");
+      return null;
+    }
+    const flag = selectedFlagCode || "other";
+    const timeStr = formatElapsed(getElapsedMs());
+    const dateStr = formatMonthYear(new Date());
+    const entry = {
+      id: `user-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      name,
+      flag,
+      score: moves.length,
+      timeStr,
+      date: dateStr,
+      ts: Date.now()
+    };
+    const arr = getUserLeaderboard();
+    arr.push(entry);
+    setUserLeaderboard(arr);
+    lbName.value = name;
+    goName.value = name;
+    try {
+      localStorage.setItem(LB_PROFILE_KEY, JSON.stringify({ name, flag }));
+    } catch {}
+    lastSubmittedId = entry.id;
+    const sorted = getSortedLeaderboard();
+    const rank = Math.max(1, sorted.findIndex(x => x.id === entry.id) + 1);
+    renderLeaderboard();
+    flashStatus(`Submitted ${entry.score} (#${rank}) for ${entry.name}`);
+    return {
+      ...entry,
+      rank,
+      inits: initDots.map(p => [p[0], p[1]]),
+      moves: moves.map(m => ({ px: m.px, py: m.py, sx: m.sx, sy: m.sy, dir: m.dir, animT: 1 }))
+    };
+  }
+
+  btnSubmitScore.addEventListener("click", () => {
+    const res = submitScoreFrom(lbName);
+    if (res) openScoreCardModal(res);
+  });
+
+  lbName.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") btnSubmitScore.click();
+  });
+
+  btnGoSubmit.addEventListener("click", () => {
+    const res = submitScoreFrom(goName);
+    if (res) openScoreCardModal(res);
+  });
+
+  goName.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") btnGoSubmit.click();
+  });
+
+  btnGoUndo.addEventListener("click", () => {
+    doUndo();
+  });
+
+  btnGoDismiss.addEventListener("click", () => {
+    closeGameOverModal();
+  });
+
+  modalGameOver.addEventListener("click", (e) => {
+    if (e.target === modalGameOver) closeGameOverModal();
+    else if (!e.target.closest(".flag-picker")) closeFlagMenus();
+  });
+
+  btnScDownload.addEventListener("click", downloadScoreCardPng);
+
+  btnScLeaderboard.addEventListener("click", (e) => {
+    e.stopPropagation();
+    closeScoreCardModal();
+    renderLeaderboard();
+    popLeaderboard.classList.add("open");
+  });
+
+  btnScClose.addEventListener("click", closeScoreCardModal);
+
+  modalScoreCard.addEventListener("click", (e) => {
+    if (e.target === modalScoreCard) closeScoreCardModal();
+  });
+
+  document.getElementById("btnDoSave").addEventListener("click", () => {
+    const name = saveName.value.trim() || `Position M=${moves.length}`;
+    const arr = getSavedMap();
+    const now = new Date();
+    const tstr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    arr.unshift({
+      name,
+      time: tstr,
+      inits: initDots.map(p => [p[0], p[1]]),
+      moves: moves.map(m => ({ px: m.px, py: m.py, sx: m.sx, sy: m.sy, dir: m.dir }))
+    });
+    if (arr.length > 30) arr.pop();
+    setSavedMap(arr);
+    closePopovers();
+    flashStatus(`Saved "${name}"`);
+  });
+
+  saveName.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") document.getElementById("btnDoSave").click();
+  });
+
+  document.getElementById("btnExportTxt").addEventListener("click", () => {
+    const blob = new Blob([exportTxt()], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `morpion_5Thash_I${initDots.length}_M${moves.length}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+    closePopovers();
+    flashStatus("Downloaded .txt");
+  });
+
+  document.getElementById("btnCopyTxt").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(exportTxt());
+      closePopovers();
+      flashStatus("Copied .txt to clipboard");
+    } catch {
+      flashStatus("Clipboard unavailable");
+    }
+  });
+
+  document.getElementById("btnPreset193Start").addEventListener("click", () => {
+    pushUndo();
+    initDots = RECORD_193.inits.map(p => [p[0], p[1]]);
+    moves = [];
+    editMode = false;
+    resetTimer();
+    rebuildDerived();
+    fitView();
+    closePopovers();
+    flashStatus("Loaded 193-move starting position");
+  });
+
+  document.getElementById("btnPreset193End").addEventListener("click", () => {
+    pushUndo();
+    initDots = RECORD_193.inits.map(p => [p[0], p[1]]);
+    moves = RECORD_193.moves.map(m => ({ px: m[0], py: m[1], sx: m[2], sy: m[3], dir: m[4], animT: 1 }));
+    editMode = false;
+    resetTimer();
+    rebuildDerived();
+    fitView();
+    closePopovers();
+    flashStatus("Loaded 193-move record (Ctrl+Z to branch)");
+  });
+
+  document.getElementById("btnPresetBlank").addEventListener("click", () => {
+    pushUndo();
+    initDots = [];
+    moves = [];
+    editMode = true;
+    resetTimer();
+    rebuildDerived();
+    fitView();
+    closePopovers();
+    flashStatus("Blank 29 × 9 board — click inside borders to place initial dots");
+  });
+
+  const fileInput = document.getElementById("fileInput");
+  document.getElementById("btnImportFile").addEventListener("click", () => fileInput.click());
+  fileInput.addEventListener("change", (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        importData(reader.result);
+        closePopovers();
+        flashStatus(`Loaded ${f.name} (M=${moves.length})`);
+      } catch (err) {
+        flashStatus(`Invalid file: ${err.message}`);
+      }
+    };
+    reader.readAsText(f);
+    fileInput.value = "";
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".flag-picker")) closeFlagMenus();
+    if (!document.getElementById("controlsWrap").contains(e.target)) closePopovers();
+  });
+
+  // Keyboard shortcuts
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closePopovers();
+      closeGameOverModal();
+      closeScoreCardModal();
+      return;
+    }
+    const tag = document.activeElement && document.activeElement.tagName;
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+      e.preventDefault();
+      if (e.shiftKey) doRedo();
+      else doUndo();
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") {
+      e.preventDefault();
+      doRedo();
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+      e.preventDefault();
+      btnSave.click();
+    } else if (e.key.toLowerCase() === "r" || e.key === "Tab") {
+      if (hoverPt && !editMode) {
+        const cands = legalByPoint.get(pk(hoverPt.x, hoverPt.y));
+        if (cands && cands.length > 1) {
+          e.preventDefault();
+          cycleOffset++;
+        }
+      }
+    }
+  });
+
+  // Mouse interaction on canvas
+  canvas.addEventListener("mousedown", (e) => {
+    if (e.button === 2) return;
+    isDragging = true;
+    dragMoved = false;
+    dragStart = { x: e.clientX, y: e.clientY, cx: view.cx, cy: view.cy };
+  });
+
+  window.addEventListener("mousemove", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const sx = e.clientX - rect.left;
+    const sy = e.clientY - rect.top;
+    if (isDragging) {
+      const dx = e.clientX - dragStart.x;
+      const dy = e.clientY - dragStart.y;
+      if (Math.hypot(dx, dy) > 4) dragMoved = true;
+      if (dragMoved) {
+        view.cx = dragStart.cx - dx / view.scale;
+        view.cy = dragStart.cy + dy / view.scale;
+      }
+      return;
+    }
+    if (sx >= 0 && sy >= 0 && sx <= rect.width && sy <= rect.height) {
+      const w = screenToWorld(sx, sy);
+      hoverWorld = w;
+      const gx = Math.round(w.wx);
+      const gy = Math.round(w.wy);
+      if (Math.hypot(w.wx - gx, w.wy - gy) < 0.44) {
+        if (!hoverPt || hoverPt.x !== gx || hoverPt.y !== gy) {
+          hoverPt = { x: gx, y: gy };
+          cycleOffset = 0;
+        }
+      } else {
+        hoverPt = null;
+      }
+    } else {
+      hoverPt = null;
+    }
+  });
+
+  window.addEventListener("mouseup", (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    if (dragMoved || e.button !== 0) return;
+    const rect = canvas.getBoundingClientRect();
+    const sx = e.clientX - rect.left;
+    const sy = e.clientY - rect.top;
+    if (sx < 0 || sy < 0 || sx > rect.width || sy > rect.height) return;
+    const w = screenToWorld(sx, sy);
+    const gx = Math.round(w.wx);
+    const gy = Math.round(w.wy);
+    if (Math.hypot(w.wx - gx, w.wy - gy) >= 0.44) return;
+    hoverPt = { x: gx, y: gy };
+    hoverWorld = w;
+    if (editMode) {
+      toggleInitDot(gx, gy);
+    } else {
+      const cand = getSelectedCandidate();
+      if (cand) playCandidate(cand);
+    }
+  });
+
+  canvas.addEventListener("contextmenu", (e) => {
+    e.preventDefault();
+    if (hoverPt && !editMode) {
+      const cands = legalByPoint.get(pk(hoverPt.x, hoverPt.y));
+      if (cands && cands.length > 1) cycleOffset++;
+    }
+  });
+
+  canvas.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const sx = e.clientX - rect.left;
+    const sy = e.clientY - rect.top;
+    const before = screenToWorld(sx, sy);
+    const factor = e.deltaY < 0 ? 1.1 : 1 / 1.1;
+    view.scale = Math.max(16, Math.min(110, view.scale * factor));
+    const after = screenToWorld(sx, sy);
+    view.cx += before.wx - after.wx;
+    view.cy += before.wy - after.wy;
+  }, { passive: false });
+
+  // Rendering loop (crisp Retina HiDPI + smooth pop-in animations)
+  function resizeCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = stage.getBoundingClientRect();
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", () => { resizeCanvas(); });
+
+  function easeOutCubic(t) {
+    const u = Math.max(0, Math.min(1, t));
+    return 1 - Math.pow(1 - u, 3);
+  }
+
+  function drawBoardCore(tCtx, W, H, vSpec, curInits, curMoves, interactive) {
+    const w2s = (wx, wy) => ({
+      x: W / 2 + (wx - vSpec.cx) * vSpec.scale,
+      y: H / 2 - (wy - vSpec.cy) * vSpec.scale
+    });
+
+    tCtx.fillStyle = "#050608";
+    tCtx.fillRect(0, 0, W, H);
+
+    // 1. Bounded 29 x 9 playing lattice and crisp white-labeled borders
+    const pad = 0.55;
+    const bTL = w2s(BOARD_MIN_X - pad, BOARD_MAX_Y + pad);
+    const bBR = w2s(BOARD_MAX_X + pad, BOARD_MIN_Y - pad);
+    const bw = bBR.x - bTL.x;
+    const bh = bBR.y - bTL.y;
+
+    tCtx.fillStyle = "rgba(255, 255, 255, 0.012)";
+    tCtx.fillRect(bTL.x, bTL.y, bw, bh);
+
+    tCtx.strokeStyle = "rgba(255, 255, 255, 0.085)";
+    tCtx.lineWidth = interactive ? 0.8 : 0.65;
+    tCtx.beginPath();
+    for (let x = BOARD_MIN_X; x <= BOARD_MAX_X; x++) {
+      const p = w2s(x, 0);
+      tCtx.moveTo(p.x, bTL.y); tCtx.lineTo(p.x, bBR.y);
+    }
+    for (let y = BOARD_MIN_Y; y <= BOARD_MAX_Y; y++) {
+      const p = w2s(0, y);
+      tCtx.moveTo(bTL.x, p.y); tCtx.lineTo(bBR.x, p.y);
+    }
+    tCtx.stroke();
+
+    tCtx.save();
+    tCtx.strokeStyle = "rgba(244, 246, 250, 0.55)";
+    tCtx.lineWidth = interactive ? 1.15 : 0.9;
+    tCtx.strokeRect(bTL.x, bTL.y, bw, bh);
+
+    const tick = Math.min(12, Math.max(4.5, vSpec.scale * 0.24));
+    tCtx.strokeStyle = "#F4F6FA";
+    tCtx.lineWidth = interactive ? 1.5 : 1.15;
+    tCtx.beginPath();
+    tCtx.moveTo(bTL.x, bTL.y + tick); tCtx.lineTo(bTL.x, bTL.y); tCtx.lineTo(bTL.x + tick, bTL.y);
+    tCtx.moveTo(bBR.x - tick, bTL.y); tCtx.lineTo(bBR.x, bTL.y); tCtx.lineTo(bBR.x, bTL.y + tick);
+    tCtx.moveTo(bTL.x, bBR.y - tick); tCtx.lineTo(bTL.x, bBR.y); tCtx.lineTo(bTL.x + tick, bBR.y);
+    tCtx.moveTo(bBR.x - tick, bBR.y); tCtx.lineTo(bBR.x, bBR.y); tCtx.lineTo(bBR.x, bBR.y - tick);
+    tCtx.stroke();
+
+    const cols = BOARD_MAX_X - BOARD_MIN_X + 1;
+    const rows = BOARD_MAX_Y - BOARD_MIN_Y + 1;
+    tCtx.fillStyle = "#F4F6FA";
+
+    const spanFont = interactive ? 13 : 10.5;
+    tCtx.font = `italic ${spanFont}px "Latin Modern Roman", "STIXTwoText", "STIX Two Text", Georgia, serif`;
+    tCtx.textAlign = "center";
+    tCtx.textBaseline = "bottom";
+    tCtx.fillText(String(cols), (bTL.x + bBR.x) / 2, bTL.y - (interactive ? 7 : 4));
+
+    tCtx.textAlign = "left";
+    tCtx.textBaseline = "middle";
+    tCtx.fillText(String(rows), bBR.x + (interactive ? 9 : 6), (bTL.y + bBR.y) / 2);
+
+    const step = vSpec.scale < 17 ? 5 : vSpec.scale < 28 ? 2 : 1;
+    const coordFont = interactive ? 11.5 : 8.5;
+    tCtx.font = `${coordFont}px "Latin Modern Roman", "STIXTwoText", "STIX Two Text", Georgia, serif`;
+    tCtx.textAlign = "center";
+    tCtx.textBaseline = "top";
+    for (let x = BOARD_MIN_X; x <= BOARD_MAX_X; x++) {
+      if ((x - BOARD_MIN_X) % step !== 0 && x !== BOARD_MAX_X) continue;
+      const p = w2s(x, BOARD_MIN_Y - pad);
+      tCtx.fillText(String(x), p.x, bBR.y + (interactive ? 7 : 4));
+    }
+    tCtx.textAlign = "right";
+    tCtx.textBaseline = "middle";
+    for (let y = BOARD_MIN_Y; y <= BOARD_MAX_Y; y++) {
+      if ((y - BOARD_MIN_Y) % step !== 0 && y !== BOARD_MAX_Y) continue;
+      const p = w2s(BOARD_MIN_X - pad, y);
+      tCtx.fillText(String(y), bTL.x - (interactive ? 8 : 5), p.y);
+    }
+    tCtx.restore();
+
+    // 2. Drawn 5-dot segments
+    tCtx.lineCap = "round";
+    const sScale = vSpec.scale / 60.5;
+    const lastIdx = curMoves.length - 1;
+    for (let i = 0; i < curMoves.length; i++) {
+      const m = curMoves[i];
+      if (interactive && m.animT < 1) m.animT = Math.min(1, m.animT + 0.09);
+      const ep = interactive ? easeOutCubic(m.animT) : 1;
+      const [dx, dy] = DIRS[m.dir];
+      const a = w2s(m.sx, m.sy);
+      const bFull = w2s(m.sx + 4 * dx, m.sy + 4 * dy);
+      const b = { x: a.x + (bFull.x - a.x) * ep, y: a.y + (bFull.y - a.y) * ep };
+
+      const moveNum = i + 1;
+      const isRec = moveNum >= 191;
+      const isLatest = (i === lastIdx && (!interactive || !editMode));
+
+      if (isRec) {
+        tCtx.strokeStyle = "rgba(255, 232, 107, 0.30)";
+        tCtx.lineWidth = Math.max(2.5, 8.2 * sScale);
+        tCtx.beginPath(); tCtx.moveTo(a.x, a.y); tCtx.lineTo(b.x, b.y); tCtx.stroke();
+
+        tCtx.strokeStyle = "#FFD22E";
+        tCtx.lineWidth = Math.max(1.2, 2.6 * sScale);
+        tCtx.beginPath(); tCtx.moveTo(a.x, a.y); tCtx.lineTo(b.x, b.y); tCtx.stroke();
+      } else if (isLatest) {
+        tCtx.strokeStyle = "rgba(61, 215, 148, 0.28)";
+        tCtx.lineWidth = Math.max(2.2, 7.2 * sScale);
+        tCtx.beginPath(); tCtx.moveTo(a.x, a.y); tCtx.lineTo(b.x, b.y); tCtx.stroke();
+
+        tCtx.strokeStyle = "#3DD794";
+        tCtx.lineWidth = Math.max(1.1, 2.4 * sScale);
+        tCtx.beginPath(); tCtx.moveTo(a.x, a.y); tCtx.lineTo(b.x, b.y); tCtx.stroke();
+      } else {
+        tCtx.strokeStyle = "rgba(214, 221, 231, 0.72)";
+        tCtx.lineWidth = Math.max(0.85, 1.85 * sScale);
+        tCtx.beginPath(); tCtx.moveTo(a.x, a.y); tCtx.lineTo(b.x, b.y); tCtx.stroke();
+      }
+    }
+
+    // 3. Playable hints (live board only)
+    if (interactive && showHints && !editMode) {
+      const hr = Math.max(3.5, 6.2 * sScale);
+      for (const [key, cands] of legalByPoint.entries()) {
+        const [hx, hy] = key.split(",").map(Number);
+        const p = w2s(hx, hy);
+        tCtx.strokeStyle = cands.length > 1 ? "rgba(255, 210, 46, 0.55)" : "rgba(61, 215, 148, 0.42)";
+        tCtx.lineWidth = 1.2;
+        tCtx.beginPath();
+        tCtx.arc(p.x, p.y, hr, 0, Math.PI * 2);
+        tCtx.stroke();
+      }
+    }
+
+    // 4. Hover preview (live board only)
+    const sel = interactive ? getSelectedCandidate() : null;
+    if (sel) {
+      const allAtPt = legalByPoint.get(pk(sel.px, sel.py)) || [];
+      for (const alt of allAtPt) {
+        if (alt === sel) continue;
+        const [dx, dy] = DIRS[alt.dir];
+        const a = w2s(alt.sx, alt.sy);
+        const b = w2s(alt.sx + 4 * dx, alt.sy + 4 * dy);
+        tCtx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+        tCtx.lineWidth = 1.6 * sScale;
+        tCtx.setLineDash([4, 4]);
+        tCtx.beginPath(); tCtx.moveTo(a.x, a.y); tCtx.lineTo(b.x, b.y); tCtx.stroke();
+        tCtx.setLineDash([]);
+      }
+      const [dx, dy] = DIRS[sel.dir];
+      const a = w2s(sel.sx, sel.sy);
+      const b = w2s(sel.sx + 4 * dx, sel.sy + 4 * dy);
+      const nextNum = curMoves.length + 1;
+      const previewRec = nextNum >= 191;
+      tCtx.strokeStyle = previewRec ? "rgba(255, 232, 107, 0.35)" : "rgba(61, 215, 148, 0.30)";
+      tCtx.lineWidth = 8.0 * sScale;
+      tCtx.beginPath(); tCtx.moveTo(a.x, a.y); tCtx.lineTo(b.x, b.y); tCtx.stroke();
+
+      tCtx.strokeStyle = previewRec ? "#FFE86B" : "#3DD794";
+      tCtx.lineWidth = 2.4 * sScale;
+      tCtx.beginPath(); tCtx.moveTo(a.x, a.y); tCtx.lineTo(b.x, b.y); tCtx.stroke();
+    } else if (interactive && editMode && hoverPt && inBounds(hoverPt.x, hoverPt.y)) {
+      const p = w2s(hoverPt.x, hoverPt.y);
+      tCtx.strokeStyle = "rgba(61, 215, 148, 0.75)";
+      tCtx.lineWidth = 1.5;
+      tCtx.beginPath();
+      tCtx.arc(p.x, p.y, 9.5 * sScale, 0, Math.PI * 2);
+      tCtx.stroke();
+    }
+
+    // 5. Initial solid white constellation dots
+    const initR = interactive ? Math.max(3.5, 7.4 * sScale) : Math.max(2.1, 7.4 * sScale);
+    for (const [ix, iy] of curInits) {
+      const p = w2s(ix, iy);
+      tCtx.fillStyle = "#050608";
+      tCtx.beginPath(); tCtx.arc(p.x, p.y, initR + Math.max(0.8, 2.0 * sScale), 0, Math.PI * 2); tCtx.fill();
+      tCtx.fillStyle = "#F4F6FA";
+      tCtx.beginPath(); tCtx.arc(p.x, p.y, initR, 0, Math.PI * 2); tCtx.fill();
+    }
+
+    // 6. Move nodes with centered LaTeX numerals
+    const nodeR = interactive ? Math.max(7, 15.2 * sScale) : Math.max(3.6, 15.2 * sScale);
+    tCtx.textAlign = "center";
+    tCtx.textBaseline = "middle";
+    for (let i = 0; i < curMoves.length; i++) {
+      const m = curMoves[i];
+      const p = w2s(m.px, m.py);
+      const moveNum = i + 1;
+      const isRec = moveNum >= 191;
+      const isLatest = (i === lastIdx && (!interactive || !editMode));
+      const r = interactive ? nodeR * (0.65 + 0.35 * easeOutCubic(m.animT)) : nodeR;
+
+      if (isRec) {
+        tCtx.fillStyle = "#FFD22E";
+        tCtx.strokeStyle = "#FFE86B";
+        tCtx.lineWidth = Math.max(0.8, 1.5 * sScale);
+      } else if (isLatest) {
+        tCtx.fillStyle = "#3DD794";
+        tCtx.strokeStyle = "#3DD794";
+        tCtx.lineWidth = Math.max(0.8, 1.5 * sScale);
+      } else {
+        tCtx.fillStyle = "#050608";
+        tCtx.strokeStyle = "rgba(244, 246, 250, 0.86)";
+        tCtx.lineWidth = Math.max(0.75, 1.3 * sScale);
+      }
+
+      tCtx.beginPath(); tCtx.arc(p.x, p.y, r, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+
+      if (vSpec.scale >= 24) {
+        const fsize = (moveNum >= 100 ? 11.4 : 13.5) * sScale;
+        const weight = (isRec || isLatest) ? "600 " : "400 ";
+        tCtx.font = `${weight}${fsize}px "Latin Modern Roman", "STIXTwoText", "STIX Two Text", Georgia, serif`;
+        tCtx.fillStyle = (isRec || isLatest) ? "#050608" : "#F4F6FA";
+        tCtx.fillText(String(moveNum), p.x, p.y + 0.5 * sScale);
+      }
+    }
+
+    // 7. Hover preview circle on top (live board only)
+    if (sel) {
+      const p = w2s(sel.px, sel.py);
+      const nextNum = curMoves.length + 1;
+      const previewRec = nextNum >= 191;
+      tCtx.fillStyle = previewRec ? "rgba(255, 210, 46, 0.22)" : "rgba(61, 215, 148, 0.18)";
+      tCtx.strokeStyle = previewRec ? "#FFE86B" : "#3DD794";
+      tCtx.lineWidth = 1.6 * sScale;
+      tCtx.beginPath(); tCtx.arc(p.x, p.y, nodeR, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
+
+      if (vSpec.scale >= 24) {
+        const fsize = (nextNum >= 100 ? 11.4 : 13.5) * sScale;
+        tCtx.font = `400 ${fsize}px "Latin Modern Roman", "STIXTwoText", "STIX Two Text", Georgia, serif`;
+        tCtx.fillStyle = previewRec ? "#FFE86B" : "#3DD794";
+        tCtx.fillText(String(nextNum), p.x, p.y + 0.5 * sScale);
+      }
+    }
+  }
+
+  function draw() {
+    const rect = stage.getBoundingClientRect();
+    drawBoardCore(ctx, rect.width, rect.height, view, initDots, moves, true);
+    requestAnimationFrame(draw);
+  }
+
+  // Initialize with our 193-move starting 36 dots (ready to play immediately!)
+  initDots = RECORD_193.inits.map(p => [p[0], p[1]]);
+  moves = [];
+  resizeCanvas();
+  rebuildDerived();
+  fitView();
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

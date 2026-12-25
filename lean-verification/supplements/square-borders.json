@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "square-borders",
+    "title": "Adding borders to square packings",
+    "status": "Main theorem checked",
+    "scope": "Lean proves the border construction for arbitrary rotations, its iteration, the transfer by contraposition and the unused-area identity. The 62 placement certificates come from Matching and refining square packings. Catalogue comparisons are numerical.",
+    "artifacts": [
+      "manuscripts/sources/square-borders.zip",
+      "manuscripts/square-borders.pdf"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/sources/square-borders.zip": "2638a6bd870c4aca092818c68237b5a586a2afe13de88bccc08ec114ada35510",
+    "manuscripts/square-borders.pdf": "eae70921f4a8b8dfb21546167316fc94e18c69fed7c607292fc80cd11713f8a2"
+  }
+}

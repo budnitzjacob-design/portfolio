@@ -1,0 +1,16 @@
+{
+  "entry": {
+    "id": "square-configurations",
+    "title": "Packing consecutive Ls and covering squares",
+    "status": "Partial Lean proof",
+    "scope": "Lean checks all fifteen integer packings and six conservative coverings of rational points. Closedness extends coverage to real points. Exact rational Python checks give the stronger disk bounds.",
+    "artifacts": [
+      "manuscripts/square-configurations.pdf",
+      "manuscripts/sources/square-configurations.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/square-configurations.pdf": "ed6e853fa423a46250c0f38fdcfde918048e8787d2939cf2c4f6feb0f56ba34f",
+    "manuscripts/sources/square-configurations.zip": "3f446c9a2e03ff521bd4e70370211eff84fa1172f704c8197d486601c7734fa6"
+  }
+}

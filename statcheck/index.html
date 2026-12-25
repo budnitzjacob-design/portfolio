@@ -228,6 +228,7 @@
   }
   .xp-user-avatar.r1 { background: linear-gradient(135deg, #BBDEFB 0%, #2196F3 100%); }
   .xp-user-avatar.r2 { background: linear-gradient(135deg, #C8E6C9 0%, #43A047 100%); }
+  .xp-user-avatar.r3 { background: linear-gradient(135deg, #B2EBF2 0%, #0097A7 100%); }
   .xp-user-avatar.sup { background: linear-gradient(135deg, #FFE082 0%, #FB8C00 100%); }
   .xp-user-avatar.adm { background: linear-gradient(135deg, #E1BEE7 0%, #7B1FA2 100%); }
   .xp-user-info { flex: 1 1 auto; min-width: 0; }
@@ -383,7 +384,7 @@
   .xp-admin-tab-panel.active { display: block; }
   .admin-cards-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
     gap: 10px;
     margin-bottom: 12px;
   }
@@ -1449,7 +1450,7 @@
         <div class="admin-section">
           <div class="admin-section-hdr">
             <span>Progress &amp; Consensus by Error Type</span>
-            <span style="font-weight:normal; font-size:10px;">Live counts across Reviewer 1, Reviewer 2, and Supervisor</span>
+            <span style="font-weight:normal; font-size:10px;">Live counts across Reviewer 1, Reviewer 2, Reviewer 3, and Supervisor</span>
           </div>
           <div style="overflow-x:auto;">
             <table class="admin-table" id="adminModulesTable">
@@ -1459,7 +1460,8 @@
                   <th class="num">Sample</th>
                   <th class="num">R1 Done</th>
                   <th class="num">R2 Done</th>
-                  <th class="num">Both</th>
+                  <th class="num">R3 Done</th>
+                  <th class="num">2+ Rev</th>
                   <th class="num">Agree %</th>
                   <th class="num">κ</th>
                   <th class="num">Disag.</th>
@@ -1518,7 +1520,7 @@
           <div style="max-height:calc(100vh - 190px); overflow:auto;">
             <table class="admin-table" id="adminAuditTable">
               <thead>
-                <tr><th>Type</th><th>#</th><th>PMID</th><th>Flagged Error</th><th>Reviewer 1</th><th>Reviewer 2</th><th>Supervisor</th><th>Final</th></tr>
+                <tr><th>Type</th><th>#</th><th>PMID</th><th>Flagged Error</th><th>Reviewer 1</th><th>Reviewer 2</th><th>Reviewer 3</th><th>Supervisor</th><th>Final</th></tr>
               </thead>
               <tbody></tbody>
             </table>
@@ -1869,6 +1871,7 @@
     <div class="adj-strip" id="adjStrip">
       <div class="adj-rev-card" id="adjR1Card"></div>
       <div class="adj-rev-card" id="adjR2Card"></div>
+      <div class="adj-rev-card" id="adjR3Card"></div>
       <div class="adj-rev-card" id="adjConsCard" style="font-weight:bold;"></div>
     </div>
 
@@ -2052,6 +2055,7 @@
   const adjStrip = document.getElementById("adjStrip");
   const adjR1Card = document.getElementById("adjR1Card");
   const adjR2Card = document.getElementById("adjR2Card");
+  const adjR3Card = document.getElementById("adjR3Card");
   const adjConsCard = document.getElementById("adjConsCard");
   const errText = document.getElementById("errText");
   const expText = document.getElementById("expText");
@@ -2099,7 +2103,7 @@
 
   function roleName(r) {
     return (state.summary?.reviewer_names && state.summary.reviewer_names[r]) ||
-      (r === "reviewer1" ? "Reviewer 1" : r === "reviewer2" ? "Reviewer 2" : r === "supervisor" ? "Supervisor" : "Administrator");
+      (r === "reviewer1" ? "Reviewer 1" : r === "reviewer2" ? "Reviewer 2" : r === "reviewer3" ? "Reviewer 3" : r === "supervisor" ? "Supervisor" : "Administrator");
   }
 
   function setSaveStatus(text, isSaving = false) {
@@ -2296,7 +2300,7 @@
       const kStr = cur.kappa !== null && cur.kappa !== undefined ? `κ=${cur.kappa}` : "κ=—";
       const agreeStr = cur.pct_agreement != null ? `${cur.pct_agreement}% (${kStr})` : "—";
       currentStatsGrid.innerHTML = `
-        <div class="stat-cell"><span class="stat-lbl">R1 / R2</span><span class="stat-val">${cur.r1_checked ?? 0} / ${cur.r2_checked ?? 0}</span></div>
+        <div class="stat-cell"><span class="stat-lbl">R1 / R2 / R3</span><span class="stat-val">${cur.r1_checked ?? 0} / ${cur.r2_checked ?? 0} / ${cur.r3_checked ?? 0}</span></div>
         <div class="stat-cell"><span class="stat-lbl">Pending ⚡</span><span class="stat-val amber">${cur.pending_adjudication ?? 0}</span></div>
         <div class="stat-cell"><span class="stat-lbl">Final ✓</span><span class="stat-val green">${cur.confirmed ?? 0}</span></div>
         <div class="stat-cell"><span class="stat-lbl">Final ✕</span><span class="stat-val red">${cur.rejected ?? 0}</span></div>
@@ -2429,6 +2433,7 @@
       };
       adjR1Card.innerHTML = fmtRev(roleName("reviewer1"), item.r1_status, item.r1_reason);
       adjR2Card.innerHTML = fmtRev(roleName("reviewer2"), item.r2_status, item.r2_reason);
+      if (adjR3Card) adjR3Card.innerHTML = fmtRev(roleName("reviewer3"), item.r3_status || "unreviewed", item.r3_reason || "");
       if (item.status === "confirmed") adjConsCard.innerHTML = '<span style="color:var(--xp-green);">Supervisor: Confirmed</span>';
       else if (item.status === "rejected") adjConsCard.innerHTML = '<span style="color:var(--xp-red);">Supervisor: Rejected</span>';
       else if (item.is_disagreement) adjConsCard.innerHTML = '<span style="color:var(--xp-amber);">⚡ Tie-Break Needed</span>';
@@ -3741,6 +3746,7 @@
   const ROLE_META = {
     reviewer1: { sub: "Blind Reviewer", icon: "👤", cls: "r1" },
     reviewer2: { sub: "Blind Reviewer", icon: "👤", cls: "r2" },
+    reviewer3: { sub: "Blind Reviewer", icon: "👤", cls: "r3" },
     supervisor: { sub: "Supervisor (Tie-Breaker)", icon: "⚖️", cls: "sup" },
     admin: { sub: "Administrator (Progress & Oversight)", icon: "🛡️", cls: "adm" },
   };
@@ -4293,6 +4299,7 @@
         <td class="num">${m.sample_total}</td>
         <td class="num">${m.r1_checked}/${m.sample_total}</td>
         <td class="num">${m.r2_checked}/${m.sample_total}</td>
+        <td class="num">${m.r3_checked ?? 0}/${m.sample_total}</td>
         <td class="num">${m.both_reviewed}</td>
         <td class="num">${m.pct_agreement != null ? m.pct_agreement + "%" : "—"}</td>
         <td class="num">${m.kappa != null ? m.kappa : "—"}</td>
@@ -4387,10 +4394,11 @@
         <td title="${escHtml(it.expected_short)}">${escHtml(it.error_short)}</td>
         <td>${fmtBadge(it.r1_status, it.r1_reason)}</td>
         <td>${fmtBadge(it.r2_status, it.r2_reason)}</td>
+        <td>${fmtBadge(it.r3_status || "unreviewed", it.r3_reason || "")}</td>
         <td>${fmtBadge(it.sup_status, it.sup_reason)}</td>
         <td>${fmtBadge(it.final_status)}</td>
       </tr>
-    `).join("") : '<tr><td colspan="8" style="text-align:center; color:#666; padding:14px;">No matching items.</td></tr>';
+    `).join("") : '<tr><td colspan="9" style="text-align:center; color:#666; padding:14px;">No matching items.</td></tr>';
   }
 
   document.querySelectorAll("[data-admin-tab]").forEach(btn => {

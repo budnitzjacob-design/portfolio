@@ -18,9 +18,11 @@
   const DEFAULT_USERS_SPEC = [
     { username: "reviewer1", role: "reviewer1", display_name: "Reviewer 1", default_pin: "rev1" },
     { username: "reviewer2", role: "reviewer2", display_name: "Reviewer 2", default_pin: "rev2" },
+    { username: "reviewer3", role: "reviewer3", display_name: "Reviewer 3", default_pin: "rev3" },
     { username: "supervisor", role: "supervisor", display_name: "Supervisor", default_pin: "super" },
     { username: "admin", role: "admin", display_name: "Administrator", default_pin: "admin" },
   ];
+  const BLIND_ROLES = new Set(["reviewer1", "reviewer2", "reviewer3"]);
 
   /* ======================================================================
    * 1. Exact Mathematical & Statistical Distributions (Pure JS)
@@ -1373,18 +1375,27 @@
   /* ======================================================================
    * 7. Consensus & Passcode Crypto Helpers
    * ====================================================================== */
-  function computeConsensus(r1S, r1R, r2S, r2R, supS, supR) {
-    const r1Done = r1S === "confirmed" || r1S === "rejected";
-    const r2Done = r2S === "confirmed" || r2S === "rejected";
-    const isDis = r1Done && r2Done && r1S !== r2S;
+  function computeConsensus(r1S, r1R, r2S, r2R, supS, supR, r3S = "unreviewed", r3R = "") {
+    const blind = [
+      [r1S, r1R],
+      [r2S, r2R],
+      [r3S, r3R],
+    ].filter(([s]) => s === "confirmed" || s === "rejected");
+    const uniqueStatuses = new Set(blind.map(([s]) => s));
+    const isDis = blind.length >= 2 && uniqueStatuses.size > 1;
+    const joinedReasons = blind.map(([, r]) => r).filter(Boolean).join(" | ");
+
     if (supS === "confirmed" || supS === "rejected") {
-      return [supS === "confirmed" ? "adjudicated_confirm" : "adjudicated_reject", supS, supR || (supS === "rejected" ? (r1R || r2R) : ""), isDis];
+      return [supS === "confirmed" ? "adjudicated_confirm" : "adjudicated_reject", supS, supR || (supS === "rejected" ? joinedReasons : ""), isDis];
     }
-    if (r1Done && r2Done) {
-      if (r1S === r2S) return [r1S === "confirmed" ? "agreed_confirm" : "agreed_reject", r1S, r1R || r2R, false];
+    if (blind.length >= 2) {
+      if (uniqueStatuses.size === 1) {
+        const unanimous = blind[0][0];
+        return [unanimous === "confirmed" ? "agreed_confirm" : "agreed_reject", unanimous, joinedReasons, false];
+      }
       return ["disagreement", "disagreement", "", true];
     }
-    if (r1Done || r2Done) return ["single_reviewed", "pending", "", false];
+    if (blind.length === 1) return ["single_reviewed", "pending", "", false];
     return ["unreviewed", "unreviewed", "", false];
   }
 
@@ -1447,8 +1458,8 @@
       this.requireGoogle = false;
       this.bundle = null;         // {items: [...], table_rows: [...], module_totals: {...}}
       this.bundleSha = null;
-      this.verdicts = { reviewer1: {}, reviewer2: {}, supervisor: {} };
-      this.verdictShas = { reviewer1: null, reviewer2: null, supervisor: null };
+      this.verdicts = { reviewer1: {}, reviewer2: {}, reviewer3: {}, supervisor: {} };
+      this.verdictShas = { reviewer1: null, reviewer2: null, reviewer3: null, supervisor: null };
       this.pdfIndex = null;       // Map<filename, sha> cached from /contents/pdfs
       this.currentUser = null;
       this._writeQueue = Promise.resolve();
@@ -1559,7 +1570,7 @@
         this.bundleSha = await this._writeJsonFile("data/sample_bundle.json", emptyBundle, "Initialize empty sample queue (0 items)", null);
         this.bundle = emptyBundle;
       }
-      for (const role of ["reviewer1", "reviewer2", "supervisor"]) {
+      for (const role of ["reviewer1", "reviewer2", "reviewer3", "supervisor"]) {
         const vPath = `data/verdicts_${role}.json`;
         const vEx = await this._readJsonFile(vPath, null);
         if (!vEx.exists) {
@@ -1633,7 +1644,7 @@
 
     logout() {
       this.currentUser = null;
-      this.verdicts = { reviewer1: {}, reviewer2: {}, supervisor: {} };
+      this.verdicts = { reviewer1: {}, reviewer2: {}, reviewer3: {}, supervisor: {} };
     }
 
     async syncDataForRole(role) {
@@ -1651,9 +1662,9 @@
       });
 
       // STRICT BLINDING: Blind reviewers ONLY fetch their own verdict file!
-      const rolesToFetch = (role === "reviewer1" || role === "reviewer2")
+      const rolesToFetch = BLIND_ROLES.has(role)
         ? [role]
-        : ["reviewer1", "reviewer2", "supervisor"];
+        : ["reviewer1", "reviewer2", "reviewer3", "supervisor"];
 
       await Promise.all(rolesToFetch.map(async (r) => {
         const res = await this._readJsonFile(`data/verdicts_${r}.json`, {});
@@ -1673,7 +1684,7 @@
       const totalsMap = this.bundle?.module_totals || {};
       const names = this._displayNamesMap();
 
-      if (role === "reviewer1" || role === "reviewer2") {
+      if (BLIND_ROLES.has(role)) {
         const vMap = this.verdicts[role] || {};
         const byMod = {};
         for (const [k] of MODULE_CATALOG) byMod[k] = { sample_total: 0, confirmed: 0, rejected: 0 };
@@ -1712,12 +1723,16 @@
       // Supervisor / Admin consensus view
       const v1 = this.verdicts.reviewer1 || {};
       const v2 = this.verdicts.reviewer2 || {};
+      const v3 = this.verdicts.reviewer3 || {};
       const vs = this.verdicts.supervisor || {};
       const perMod = {};
       for (const [k] of MODULE_CATALOG) {
         perMod[k] = {
-          sample_total: 0, r1_checked: 0, r1_confirmed: 0, r1_rejected: 0,
-          r2_checked: 0, r2_confirmed: 0, r2_rejected: 0, both_reviewed: 0,
+          sample_total: 0,
+          r1_checked: 0, r1_confirmed: 0, r1_rejected: 0,
+          r2_checked: 0, r2_confirmed: 0, r2_rejected: 0,
+          r3_checked: 0, r3_confirmed: 0, r3_rejected: 0,
+          both_reviewed: 0, agreed_multi: 0,
           cc: 0, cr: 0, rc: 0, rr: 0, disagreements: 0, resolved: 0,
           pending_adjudication: 0, sup_confirmed: 0, sup_rejected: 0,
           final_confirmed: 0, final_rejected: 0,
@@ -1729,24 +1744,31 @@
         m.sample_total += 1;
         const r1 = v1[String(it.id)]?.status || "unreviewed";
         const r2 = v2[String(it.id)]?.status || "unreviewed";
+        const r3 = v3[String(it.id)]?.status || "unreviewed";
         const sup = vs[String(it.id)]?.status || "unreviewed";
         if (r1 === "confirmed") { m.r1_checked++; m.r1_confirmed++; }
         else if (r1 === "rejected") { m.r1_checked++; m.r1_rejected++; }
         if (r2 === "confirmed") { m.r2_checked++; m.r2_confirmed++; }
         else if (r2 === "rejected") { m.r2_checked++; m.r2_rejected++; }
+        if (r3 === "confirmed") { m.r3_checked++; m.r3_confirmed++; }
+        else if (r3 === "rejected") { m.r3_checked++; m.r3_rejected++; }
         if (sup === "confirmed") m.sup_confirmed++;
         else if (sup === "rejected") m.sup_rejected++;
 
+        const blindDone = [r1, r2, r3].filter(s => s === "confirmed" || s === "rejected");
+        if (blindDone.length >= 2) {
+          m.both_reviewed++;
+          if (new Set(blindDone).size === 1) m.agreed_multi++;
+        }
         const r1d = r1 === "confirmed" || r1 === "rejected";
         const r2d = r2 === "confirmed" || r2 === "rejected";
         if (r1d && r2d) {
-          m.both_reviewed++;
           if (r1 === "confirmed" && r2 === "confirmed") m.cc++;
           else if (r1 === "confirmed" && r2 === "rejected") m.cr++;
           else if (r1 === "rejected" && r2 === "confirmed") m.rc++;
           else if (r1 === "rejected" && r2 === "rejected") m.rr++;
         }
-        const [, finalV, , isDis] = computeConsensus(r1, "", r2, "", sup, "");
+        const [, finalV, , isDis] = computeConsensus(r1, "", r2, "", sup, "", r3, "");
         if (isDis) {
           m.disagreements++;
           if (sup === "confirmed" || sup === "rejected") m.resolved++;
@@ -1762,13 +1784,14 @@
         const m = perMod[k];
         Object.keys(ov).forEach(fk => { ov[fk] += m[fk]; });
         const finalTot = m.final_confirmed + m.final_rejected;
-        const agreed = m.cc + m.rr;
+        const agreed = m.agreed_multi;
         return {
           key: k, label, total_in_db: totalsMap[k] || 0,
           sample_total: m.sample_total, checked: m.resolved, outstanding: m.pending_adjudication,
           confirmed: m.final_confirmed, rejected: m.final_rejected,
           r1_checked: m.r1_checked, r1_confirmed: m.r1_confirmed, r1_rejected: m.r1_rejected,
           r2_checked: m.r2_checked, r2_confirmed: m.r2_confirmed, r2_rejected: m.r2_rejected,
+          r3_checked: m.r3_checked, r3_confirmed: m.r3_confirmed, r3_rejected: m.r3_rejected,
           sup_confirmed: m.sup_confirmed, sup_rejected: m.sup_rejected,
           both_reviewed: m.both_reviewed, agreed, agreed_confirm: m.cc, agreed_reject: m.rr,
           disagreements: m.disagreements, resolved: m.resolved, pending_adjudication: m.pending_adjudication,
@@ -1779,7 +1802,7 @@
         };
       });
       const ovFinalTot = ov.final_confirmed + ov.final_rejected;
-      const ovAgreed = ov.cc + ov.rr;
+      const ovAgreed = ov.agreed_multi;
       return {
         reviewer: "supervisor", blind_mode: false, has_main_db: false, reviewer_names: names, modules,
         overall: {
@@ -1787,6 +1810,7 @@
           confirmed: ov.final_confirmed, rejected: ov.final_rejected,
           r1_checked: ov.r1_checked, r1_confirmed: ov.r1_confirmed, r1_rejected: ov.r1_rejected,
           r2_checked: ov.r2_checked, r2_confirmed: ov.r2_confirmed, r2_rejected: ov.r2_rejected,
+          r3_checked: ov.r3_checked, r3_confirmed: ov.r3_confirmed, r3_rejected: ov.r3_rejected,
           sup_confirmed: ov.sup_confirmed, sup_rejected: ov.sup_rejected,
           both_reviewed: ov.both_reviewed, agreed: ovAgreed, agreed_confirm: ov.cc, agreed_reject: ov.rr,
           disagreements: ov.disagreements, resolved: ov.resolved, pending_adjudication: ov.pending_adjudication,
@@ -1802,6 +1826,7 @@
       const items = (this.bundle?.items || []).filter(it => it.module === modKey).sort((a, b) => (a.position || 0) - (b.position || 0));
       const v1 = this.verdicts.reviewer1 || {};
       const v2 = this.verdicts.reviewer2 || {};
+      const v3 = this.verdicts.reviewer3 || {};
       const vs = this.verdicts.supervisor || {};
       const out = [];
 
@@ -1809,14 +1834,14 @@
         const d = Object.assign({}, raw, formatConciseErrorJS(raw));
         delete d.details_json;
         const key = String(d.id);
-        if (role === "reviewer1" || role === "reviewer2") {
-          const v = (role === "reviewer1" ? v1 : v2)[key] || {};
+        if (BLIND_ROLES.has(role)) {
+          const v = (this.verdicts[role] || {})[key] || {};
           d.status = v.status || "unreviewed";
           d.reject_reason = v.reject_reason || "";
           d.updated_at = v.updated_at || null;
           out.push(d);
         } else {
-          const r1 = v1[key] || {}, r2 = v2[key] || {}, sp = vs[key] || {};
+          const r1 = v1[key] || {}, r2 = v2[key] || {}, r3 = v3[key] || {}, sp = vs[key] || {};
           d.status = sp.status || "unreviewed";
           d.reject_reason = sp.reject_reason || "";
           d.updated_at = sp.updated_at || null;
@@ -1824,7 +1849,9 @@
           d.r1_reason = r1.reject_reason || "";
           d.r2_status = r2.status || "unreviewed";
           d.r2_reason = r2.reject_reason || "";
-          const [code, finalV, , isDis] = computeConsensus(d.r1_status, d.r1_reason, d.r2_status, d.r2_reason, d.status, d.reject_reason);
+          d.r3_status = r3.status || "unreviewed";
+          d.r3_reason = r3.reject_reason || "";
+          const [code, finalV, , isDis] = computeConsensus(d.r1_status, d.r1_reason, d.r2_status, d.r2_reason, d.status, d.reject_reason, d.r3_status, d.r3_reason);
           d.consensus_code = code;
           d.final_status = finalV;
           d.is_disagreement = isDis;
@@ -1898,7 +1925,7 @@
 
       const lastMap = {};
       const recent = [];
-      for (const role of ["reviewer1", "reviewer2", "supervisor"]) {
+      for (const role of ["reviewer1", "reviewer2", "reviewer3", "supervisor"]) {
         const vm = this.verdicts[role] || {};
         for (const [sid, v] of Object.entries(vm)) {
           if (!v || !v.updated_at || (v.status !== "confirmed" && v.status !== "rejected")) continue;
@@ -1934,6 +1961,14 @@
           last_active: lastMap.reviewer2 || null,
         },
         {
+          username: "reviewer3", role: "reviewer3", display_name: names.reviewer3 || "Reviewer 3",
+          checked: ov.r3_checked, total: tot, outstanding: Math.max(0, tot - ov.r3_checked),
+          pct_done: tot > 0 ? roundTo(100 * ov.r3_checked / tot, 1) : 0,
+          confirmed: ov.r3_confirmed, rejected: ov.r3_rejected,
+          ppv: ov.r3_checked > 0 ? roundTo(100 * ov.r3_confirmed / ov.r3_checked, 1) : null,
+          last_active: lastMap.reviewer3 || null,
+        },
+        {
           username: "supervisor", role: "supervisor", display_name: names.supervisor || "Supervisor",
           checked: ov.resolved, total: ov.disagreements, outstanding: ov.pending_adjudication,
           pct_done: ov.disagreements > 0 ? roundTo(100 * ov.resolved / ov.disagreements, 1) : 100,
@@ -1953,17 +1988,17 @@
 
     getAdminAudit(mod = "ALL", filterMode = "all") {
       const items = (this.bundle?.items || []).filter(it => mod === "ALL" || it.module === mod);
-      const v1 = this.verdicts.reviewer1 || {}, v2 = this.verdicts.reviewer2 || {}, vs = this.verdicts.supervisor || {};
+      const v1 = this.verdicts.reviewer1 || {}, v2 = this.verdicts.reviewer2 || {}, v3 = this.verdicts.reviewer3 || {}, vs = this.verdicts.supervisor || {};
       const out = [];
       for (const it of items) {
         const key = String(it.id);
-        const r1 = v1[key] || {}, r2 = v2[key] || {}, sp = vs[key] || {};
-        const r1s = r1.status || "unreviewed", r2s = r2.status || "unreviewed", sps = sp.status || "unreviewed";
-        const [code, finalV, , isDis] = computeConsensus(r1s, r1.reject_reason || "", r2s, r2.reject_reason || "", sps, sp.reject_reason || "");
+        const r1 = v1[key] || {}, r2 = v2[key] || {}, r3 = v3[key] || {}, sp = vs[key] || {};
+        const r1s = r1.status || "unreviewed", r2s = r2.status || "unreviewed", r3s = r3.status || "unreviewed", sps = sp.status || "unreviewed";
+        const [code, finalV, , isDis] = computeConsensus(r1s, r1.reject_reason || "", r2s, r2.reject_reason || "", sps, sp.reject_reason || "", r3s, r3.reject_reason || "");
         if (filterMode === "disagreements" && !isDis) continue;
         if (filterMode === "pending_tiebreak" && !(isDis && sps === "unreviewed")) continue;
-        if (filterMode === "reviewed" && r1s === "unreviewed" && r2s === "unreviewed") continue;
-        if (filterMode === "rejected" && finalV !== "rejected" && r1s !== "rejected" && r2s !== "rejected") continue;
+        if (filterMode === "reviewed" && r1s === "unreviewed" && r2s === "unreviewed" && r3s === "unreviewed") continue;
+        if (filterMode === "rejected" && finalV !== "rejected" && r1s !== "rejected" && r2s !== "rejected" && r3s !== "rejected") continue;
         const c = formatConciseErrorJS(it);
         out.push({
           id: it.id, module: it.module, module_label: MODULE_LABELS[it.module] || it.module,
@@ -1971,6 +2006,7 @@
           error_short: c.error_short, expected_short: c.expected_short,
           r1_status: r1s, r1_reason: r1.reject_reason || "",
           r2_status: r2s, r2_reason: r2.reject_reason || "",
+          r3_status: r3s, r3_reason: r3.reject_reason || "",
           sup_status: sps, sup_reason: sp.reject_reason || "",
           consensus_code: code, final_status: finalV, is_disagreement: isDis,
         });
@@ -2092,25 +2128,25 @@
 
     exportCsvText(role) {
       const items = (this.bundle?.items || []).slice().sort((a, b) => (a.module || "").localeCompare(b.module || "") || (a.position || 0) - (b.position || 0));
-      const v1 = this.verdicts.reviewer1 || {}, v2 = this.verdicts.reviewer2 || {}, vs = this.verdicts.supervisor || {};
+      const v1 = this.verdicts.reviewer1 || {}, v2 = this.verdicts.reviewer2 || {}, v3 = this.verdicts.reviewer3 || {}, vs = this.verdicts.supervisor || {};
       const escCsv = (v) => {
         const s = String(v ?? "");
         return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
       };
       const lines = [];
-      if (role === "reviewer1" || role === "reviewer2") {
-        const vm = role === "reviewer1" ? v1 : v2;
+      if (BLIND_ROLES.has(role)) {
+        const vm = this.verdicts[role] || {};
         lines.push(["module", "position", "check_id", "pmid", "pmcid", "pub_year", "journal", "location", "reported_value", "expected_value", "reviewer", "status", "reject_reason", "updated_at"].join(","));
         for (const it of items) {
           const v = vm[String(it.id)] || {};
           lines.push([it.module, it.position, it.check_id, it.pmid, it.pmcid, it.pub_year, it.journal, it.location, it.reported_value, it.expected_value, role, v.status || "unreviewed", v.reject_reason || "", v.updated_at || ""].map(escCsv).join(","));
         }
       } else {
-        lines.push(["module", "position", "check_id", "pmid", "pmcid", "pub_year", "journal", "location", "reported_value", "expected_value", "r1_status", "r1_reason", "r2_status", "r2_reason", "supervisor_status", "supervisor_reason", "consensus_code", "final_status"].join(","));
+        lines.push(["module", "position", "check_id", "pmid", "pmcid", "pub_year", "journal", "location", "reported_value", "expected_value", "r1_status", "r1_reason", "r2_status", "r2_reason", "r3_status", "r3_reason", "supervisor_status", "supervisor_reason", "consensus_code", "final_status"].join(","));
         for (const it of items) {
-          const r1 = v1[String(it.id)] || {}, r2 = v2[String(it.id)] || {}, sp = vs[String(it.id)] || {};
-          const [code, finalV] = computeConsensus(r1.status || "unreviewed", r1.reject_reason || "", r2.status || "unreviewed", r2.reject_reason || "", sp.status || "unreviewed", sp.reject_reason || "");
-          lines.push([it.module, it.position, it.check_id, it.pmid, it.pmcid, it.pub_year, it.journal, it.location, it.reported_value, it.expected_value, r1.status || "unreviewed", r1.reject_reason || "", r2.status || "unreviewed", r2.reject_reason || "", sp.status || "unreviewed", sp.reject_reason || "", code, finalV].map(escCsv).join(","));
+          const r1 = v1[String(it.id)] || {}, r2 = v2[String(it.id)] || {}, r3 = v3[String(it.id)] || {}, sp = vs[String(it.id)] || {};
+          const [code, finalV] = computeConsensus(r1.status || "unreviewed", r1.reject_reason || "", r2.status || "unreviewed", r2.reject_reason || "", sp.status || "unreviewed", sp.reject_reason || "", r3.status || "unreviewed", r3.reject_reason || "");
+          lines.push([it.module, it.position, it.check_id, it.pmid, it.pmcid, it.pub_year, it.journal, it.location, it.reported_value, it.expected_value, r1.status || "unreviewed", r1.reject_reason || "", r2.status || "unreviewed", r2.reject_reason || "", r3.status || "unreviewed", r3.reject_reason || "", sp.status || "unreviewed", sp.reject_reason || "", code, finalV].map(escCsv).join(","));
         }
       }
       return lines.join("\r\n");

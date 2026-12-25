@@ -6,10 +6,12 @@
 <meta name="robots" content="noindex, nofollow, noarchive" />
 <title>Error Review Workbench — Research Checker</title>
 <script>
-  window.STATCHECK_API_BASE = "https://jb-statcheck.fly.dev";
+  window.STATCHECK_MODE = "github";
+  window.STATCHECK_DEFAULT_REPO = "budnitzjacob-design/statcheck-data";
   window.STATCHECK_PDFJS_BASE = "./pdfjs";
 </script>
 <script src="./pdfjs/pdf.min.js"></script>
+<script src="./statcheck_engine.js"></script>
 <style>
   :root {
     --xp-bg: #ECE9D8;
@@ -1427,6 +1429,7 @@
       </div>
       <div style="display:flex; gap:5px; align-items:center;">
         <input type="file" id="adminImportFile" accept=".json,application/json" style="display:none;" />
+        <button class="xp-btn" id="adminInviteBtn" style="display:none;" title="Copy private collaborator setup link (repo + token in URL fragment)">🔗 Copy Invite Link</button>
         <button class="xp-btn" id="adminImportBtn" title="Import a JSON error sample bundle into the review queue">📤 Import Sample JSON</button>
         <button class="xp-btn" id="adminRefreshBtn">↻ Refresh</button>
         <button class="xp-btn active" id="adminExportBtn">📥 Export Full CSV</button>
@@ -1890,7 +1893,7 @@
 
 <script>
 (() => {
-  // Resolve API base (same-origin "" locally, or configured backend URL when hosted on jacobbudnitz.com/statcheck)
+  // Resolve mode: "github" (100% GitHub-hosted via private repo API) or "server" (local Python review_app.py)
   const urlParams = new URLSearchParams(window.location.search);
   if (urlParams.has("api")) {
     const reqApi = (urlParams.get("api") || "").trim();
@@ -1899,17 +1902,35 @@
   }
   let API_BASE = (sessionStorage.getItem("rc_xp_api_base") || window.STATCHECK_API_BASE || "").replace(/\/+$/, "");
   const PDFJS_BASE = (window.STATCHECK_PDFJS_BASE || "/static/pdfjs").replace(/\/+$/, "");
+  const IS_GITHUB_MODE = !API_BASE && window.STATCHECK_MODE === "github";
+  const DEFAULT_GH_REPO = window.STATCHECK_DEFAULT_REPO || "budnitzjacob-design/statcheck-data";
 
-  // Capture #auth_token=... from Google OAuth callback redirect and remove from URL
-  if (window.location.hash && window.location.hash.includes("auth_token=")) {
+  // Capture #auth_token=... (OAuth) or #gh_repo=...&gh_token=... (GitHub invite link) and strip URL fragment
+  if (window.location.hash && window.location.hash.length > 1) {
     const hashParams = new URLSearchParams(window.location.hash.slice(1));
+    let dirtyHash = false;
     const hTok = hashParams.get("auth_token");
-    if (hTok) {
-      sessionStorage.setItem("rc_xp_token", hTok);
-      try {
-        history.replaceState(null, "", window.location.pathname + window.location.search);
-      } catch (_) {}
+    if (hTok) { sessionStorage.setItem("rc_xp_token", hTok); dirtyHash = true; }
+    const hGhRepo = hashParams.get("gh_repo");
+    const hGhTok = hashParams.get("gh_token");
+    if (hGhRepo) { localStorage.setItem("rc_xp_gh_repo", hGhRepo.trim()); dirtyHash = true; }
+    if (hGhTok) { localStorage.setItem("rc_xp_gh_token", hGhTok.trim()); dirtyHash = true; }
+    if (dirtyHash) {
+      try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (_) {}
     }
+  }
+
+  let ghBackend = null;
+  function getSavedGhRepo() { return (localStorage.getItem("rc_xp_gh_repo") || DEFAULT_GH_REPO).trim(); }
+  function getSavedGhToken() { return (localStorage.getItem("rc_xp_gh_token") || "").trim(); }
+  function ensureGhBackend() {
+    const repo = getSavedGhRepo();
+    const tok = getSavedGhToken();
+    if (!repo || !tok) return null;
+    if (!ghBackend || ghBackend.repo !== repo || ghBackend.token !== tok) {
+      ghBackend = new window.StatcheckEngine.GitHubRepoBackend(repo, tok);
+    }
+    return ghBackend;
   }
 
   function apiUrl(path) {
@@ -2065,6 +2086,44 @@
   }
 
   async function apiGet(url) {
+    if (IS_GITHUB_MODE) {
+      const gh = ensureGhBackend();
+      if (!gh || !gh.currentUser) { showLoginScreen(); throw new Error("Please sign in."); }
+      const u = new URL(url, "https://local.invalid");
+      const p = u.pathname;
+      const role = gh.currentUser.role;
+      const effRole = role === "admin" ? "supervisor" : role;
+      if (p === "/api/admin/overview") return gh.getAdminOverview();
+      if (p === "/api/admin/audit") return gh.getAdminAudit(u.searchParams.get("module") || "ALL", u.searchParams.get("filter") || "all");
+      if (p === "/api/review/state") {
+        await gh.syncDataForRole(role);
+        return gh.getSummary(effRole);
+      }
+      if (p === "/api/review/items") {
+        const mod = u.searchParams.get("module") || "count_pct";
+        const fmode = u.searchParams.get("filter") || (effRole === "supervisor" ? "disagreements" : "all");
+        return { module: mod, reviewer: effRole, filter: fmode, items: gh.getModuleItems(mod, effRole, fmode) };
+      }
+      if (p === "/api/review/table-rows") {
+        return gh.getTableRows(u.searchParams.get("pmid") || "", u.searchParams.get("table_id") || "");
+      }
+      if (p.startsWith("/api/review/paper/")) {
+        const pmid = decodeURIComponent(p.slice("/api/review/paper/".length));
+        const pmcid = u.searchParams.get("pmcid") || "";
+        return window.StatcheckEngine.fetchPaperDirectFromPmc(pmid, pmcid);
+      }
+      if (p.startsWith("/api/review/pdf-info/")) {
+        const pmid = decodeURIComponent(p.slice("/api/review/pdf-info/".length));
+        const pmcid = u.searchParams.get("pmcid") || "";
+        const res = await gh.fetchRepoPdfBytes(pmid, pmcid);
+        if (res.available) {
+          return { available: true, pmid, pmcid: res.pmcid, source: res.source, pdf_bytes: res.bytes, pdf_url: `gh:${res.pmcid}` };
+        }
+        return { available: false, pmid, pmcid: res.pmcid, source: "none" };
+      }
+      throw new Error(`Unsupported GitHub-mode GET: ${p}`);
+    }
+
     const resp = await fetch(apiUrl(url), { cache: "no-store", headers: authHeaders() });
     if (resp.status === 401) {
       setAuthToken("");
@@ -2076,6 +2135,30 @@
   }
 
   async function apiPost(url, body) {
+    if (IS_GITHUB_MODE) {
+      const gh = ensureGhBackend();
+      if (url === "/api/auth/login") {
+        if (!gh) throw new Error("Connect your private GitHub repository first.");
+        return gh.login(body.username, body.passcode);
+      }
+      if (!gh || !gh.currentUser) { showLoginScreen(); throw new Error("Please sign in."); }
+      if (url === "/api/review/calc") {
+        return window.StatcheckEngine.runCalculatorJS(body.calc_type, body);
+      }
+      if (url === "/api/review/save") {
+        return gh.saveVerdict(body.sample_id, body.status, body.reject_reason || "", gh.currentUser.role);
+      }
+      if (url === "/api/admin/update-user") {
+        if (gh.currentUser.role !== "admin") throw new Error("Forbidden");
+        return gh.updateUserAccount(body.username, body.display_name, body.email, body.new_passcode);
+      }
+      if (url === "/api/admin/import-bundle") {
+        if (gh.currentUser.role !== "admin") throw new Error("Forbidden");
+        return gh.importBundle(body, Boolean(body.replace_existing));
+      }
+      throw new Error(`Unsupported GitHub-mode POST: ${url}`);
+    }
+
     const resp = await fetch(apiUrl(url), {
       method: "POST",
       headers: authHeaders({ "Content-Type": "application/json" }),
@@ -2333,7 +2416,13 @@
 
     const links = [];
     if (item.pmid) links.push(`<a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(item.pmid)}/" target="_blank" rel="noopener">PMID ${escHtml(item.pmid)}</a>`);
-    if (item.pmcid) links.push(`<a href="https://pmc.ncbi.nlm.nih.gov/articles/${encodeURIComponent(item.pmcid)}/" target="_blank" rel="noopener">${escHtml(item.pmcid)} ↗</a>`);
+    if (item.pmcid) {
+      const cleanCid = String(item.pmcid).trim().toUpperCase();
+      links.push(`<a href="https://pmc.ncbi.nlm.nih.gov/articles/${encodeURIComponent(cleanCid)}/" target="_blank" rel="noopener">${escHtml(cleanCid)} ↗</a>`);
+      if (IS_GITHUB_MODE) {
+        links.push(`<a href="https://pmc-oa-opendata.s3.amazonaws.com/${encodeURIComponent(cleanCid)}.1/${encodeURIComponent(cleanCid)}.1.pdf" target="_blank" rel="noopener">NIH PDF ↗</a>`);
+      }
+    }
     paperLinks.innerHTML = links.join(" · ");
 
     confirmBtn.classList.toggle("selected", item.status === "confirmed");
@@ -2425,12 +2514,13 @@
       }
     }
 
-    async load(pdfUrl, flagSpec) {
+    async load(pdfSource, flagSpec) {
       const token = ++this.loadToken;
       this.show();
+      const sourceKey = typeof pdfSource === "string" ? pdfSource : (pdfSource?.key || "");
 
       // If same PDF is already loaded, just recompute flag target & jump!
-      if (this.pdfDoc && this.loadedUrl === pdfUrl && this.pageEntries.length) {
+      if (this.pdfDoc && sourceKey && this.loadedUrl === sourceKey && this.pageEntries.length) {
         this._locateAndHighlightFlag(flagSpec);
         this.jumpToFlag(true);
         return;
@@ -2449,15 +2539,20 @@
       this.flagPill.style.display = "none";
 
       if (!window.pdfjsLib) throw new Error("PDF.js not loaded");
-      const fullPdfUrl = apiUrl(pdfUrl);
-      const docOpts = { url: fullPdfUrl };
-      const tok = getAuthToken();
-      if (tok) docOpts.httpHeaders = { Authorization: `Bearer ${tok}` };
+      let docOpts;
+      if (pdfSource && pdfSource.bytes instanceof Uint8Array) {
+        docOpts = { data: pdfSource.bytes.slice() };
+      } else {
+        const fullPdfUrl = apiUrl(String(pdfSource || ""));
+        docOpts = { url: fullPdfUrl };
+        const tok = getAuthToken();
+        if (tok) docOpts.httpHeaders = { Authorization: `Bearer ${tok}` };
+      }
       const doc = await window.pdfjsLib.getDocument(docOpts).promise;
       if (token !== this.loadToken) return;
 
       this.pdfDoc = doc;
-      this.loadedUrl = pdfUrl;
+      this.loadedUrl = sourceKey;
       const nPages = doc.numPages;
 
       // Compute clean fit-width scale from page 1
@@ -3046,7 +3141,8 @@
           matchedPaperScroll.style.display = "none";
           const sigBits = (item.calc_prefill?.signature_preview || "").split(",").map(s => s.trim()).filter(s => s.length >= 4);
           const mTblCue = (item.matched_table || "").match(/(\d+)/) ? `Table ${(item.matched_table || "").match(/(\d+)/)[1]}` : "";
-          await matchedPdf.load(pdfInfo.pdf_url, { needles: sigBits.slice(0, 3), tableCue: mTblCue });
+          const mPdfSrc = pdfInfo.pdf_bytes ? { key: pdfInfo.pdf_url, bytes: pdfInfo.pdf_bytes } : pdfInfo.pdf_url;
+          await matchedPdf.load(mPdfSrc, { needles: sigBits.slice(0, 3), tableCue: mTblCue });
           state.matchedLoadedPmid = item.matched_pmid;
           return;
         }
@@ -3171,20 +3267,23 @@
 
         if (pdfInfo && pdfInfo.available) {
           paperScroll.style.display = "none";
-          await primaryPdf.load(pdfInfo.pdf_url, {
+          const pdfSrc = pdfInfo.pdf_bytes ? { key: pdfInfo.pdf_url, bytes: pdfInfo.pdf_bytes } : pdfInfo.pdf_url;
+          await primaryPdf.load(pdfSrc, {
             needles: latest.pdf_needles || [latest.search_hint, latest.raw_text, latest.reported_value],
             tableCue: latest.pdf_table_cue || "",
           });
           if (currentItem()?.pmid !== reqPmid || state.viewMode !== "pdf") return;
           state.currentPaperPmid = reqPmid;
-          const pdfSrcMap = { pdf_cache: "PMC PDF (cached)", pmc_s3: "PMC PDF (NIH S3)", openalex_oa: "OA PDF (cached)" };
+          const pdfSrcMap = { pdf_cache: "PMC PDF (cached)", pmc_s3: "PMC PDF (NIH S3)", openalex_oa: "OA PDF (cached)", github_pdf: "PMC PDF (GitHub Repo)" };
           statusSource.textContent = pdfSrcMap[pdfInfo.source] || "PMC PDF";
           if (paperSearch.value.trim()) runPaperSearch(paperSearch.value);
           if (state.splitOpen && latest.matched_pmid) openSplitViewForItem(latest);
           prefetchNeighbor();
           return;
         }
-        pdfFallbackNotice = `No open-access PDF archived for ${item.pmcid || "PMID " + reqPmid} — displaying exact PMC Article view (auto-highlighted).`;
+        pdfFallbackNotice = IS_GITHUB_MODE
+          ? `Showing live PubMed Central Article view for ${item.pmcid || "PMID " + reqPmid} (auto-highlighted). Use "NIH PDF ↗" above or sync PDFs into your private GitHub repo's pdfs/ folder for inline PDF mode.`
+          : `No open-access PDF archived for ${item.pmcid || "PMID " + reqPmid} — displaying exact PMC Article view (auto-highlighted).`;
       } catch (err) {
         pdfFallbackNotice = `PDF render fallback (${err.message || "unavailable"}) — displaying exact PMC Article view.`;
       }
@@ -3620,6 +3719,98 @@
     admin: { sub: "Administrator (Progress & Oversight)", icon: "🛡️", cls: "adm" },
   };
 
+  function renderUserTiles(users) {
+    users.forEach((u) => {
+      const meta = ROLE_META[u.role] || { sub: u.role, icon: "👤", cls: "r1" };
+      const tile = document.createElement("div");
+      tile.className = "xp-user-tile";
+      tile.dataset.username = u.username;
+      tile.innerHTML = `
+        <div class="xp-user-avatar ${meta.cls}">${meta.icon}</div>
+        <div class="xp-user-info">
+          <div class="xp-user-name">${escHtml(u.display_name)}</div>
+          <div class="xp-user-role">${escHtml(meta.sub)}</div>
+          <div class="xp-tile-pw-row">
+            <input type="password" class="xp-tile-pw-input" placeholder="Enter passcode" autocomplete="current-password" />
+            <button type="button" class="xp-tile-go-btn" title="Log On">→</button>
+          </div>
+          <div class="xp-login-err"></div>
+        </div>
+      `;
+      const pwInput = tile.querySelector(".xp-tile-pw-input");
+      const goBtn = tile.querySelector(".xp-tile-go-btn");
+      const errBox = tile.querySelector(".xp-login-err");
+
+      tile.addEventListener("click", (ev) => {
+        if (ev.target === pwInput || ev.target === goBtn) return;
+        loginUserList.querySelectorAll(".xp-user-tile").forEach(t => t.classList.remove("selected"));
+        tile.classList.add("selected");
+        errBox.style.display = "none";
+        pwInput.focus();
+        pwInput.select();
+      });
+
+      const doSubmit = async () => {
+        errBox.style.display = "none";
+        goBtn.disabled = true;
+        try {
+          const res = await apiPost("/api/auth/login", { username: u.username, passcode: pwInput.value });
+          if (res.token) setAuthToken(res.token);
+          pwInput.value = "";
+          await enterAuthenticatedApp(res.user);
+        } catch (err) {
+          errBox.textContent = err.message || "Incorrect passcode.";
+          errBox.style.display = "block";
+          pwInput.select();
+        } finally {
+          goBtn.disabled = false;
+        }
+      };
+
+      goBtn.addEventListener("click", doSubmit);
+      pwInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); doSubmit(); } });
+      loginUserList.appendChild(tile);
+    });
+  }
+
+  function renderGitHubConnectCard(errMsg = "") {
+    const savedRepo = getSavedGhRepo();
+    const savedTok = getSavedGhToken();
+    loginUserList.innerHTML = `
+      <div class="xp-login-offline">
+        <h3>Connect Private GitHub Database</h3>
+        <div style="font-size:11px; color:#E6EEFF; margin-bottom:10px;">
+          100% GitHub-hosted review storage. Enter your private data repo and Fine-Grained PAT (stored only in your browser).
+        </div>
+        <div style="display:flex; flex-direction:column; gap:7px;">
+          <label style="font-size:10.5px; color:#D4E4FF;">Private Repository (owner/repo)</label>
+          <input type="text" id="ghRepoInput" class="xp-tile-pw-input" value="${escHtml(savedRepo)}" placeholder="budnitzjacob-design/statcheck-data" />
+          <label style="font-size:10.5px; color:#D4E4FF;">GitHub Access Token (Contents: Read &amp; Write)</label>
+          <input type="password" id="ghTokenInput" class="xp-tile-pw-input" value="${escHtml(savedTok)}" placeholder="github_pat_... or ghp_..." autocomplete="off" />
+          <div style="display:flex; gap:6px; align-items:center; margin-top:4px;">
+            <button type="button" id="ghConnectBtn" class="xp-btn active" style="padding:5px 14px;">Connect Repo →</button>
+            <a href="https://github.com/new?name=statcheck-data&visibility=private" target="_blank" rel="noopener" style="color:#FFE082; font-size:10.5px;">Create Private Repo ↗</a>
+          </div>
+          ${errMsg ? `<div class="xp-login-err" style="display:block;">${escHtml(errMsg)}</div>` : ""}
+        </div>
+      </div>
+    `;
+    const repoInp = loginUserList.querySelector("#ghRepoInput");
+    const tokInp = loginUserList.querySelector("#ghTokenInput");
+    const btn = loginUserList.querySelector("#ghConnectBtn");
+    const doConnect = async () => {
+      const r = (repoInp.value || "").trim();
+      const t = (tokInp.value || "").trim();
+      if (!r || !t) { renderGitHubConnectCard("Enter both repository and access token."); return; }
+      localStorage.setItem("rc_xp_gh_repo", r);
+      localStorage.setItem("rc_xp_gh_token", t);
+      ghBackend = null;
+      await showLoginScreen();
+    };
+    btn.addEventListener("click", doConnect);
+    tokInp.addEventListener("keydown", e => { if (e.key === "Enter") doConnect(); });
+  }
+
   async function showLoginScreen() {
     state.user = null;
     state.summary = null;
@@ -3633,9 +3824,65 @@
 
     const footerRight = document.getElementById("loginFooterRight");
     if (footerRight) {
-      footerRight.textContent = API_BASE
-        ? `Private Review Portal · Backend: ${API_BASE}`
-        : "Default passcodes: rev1 / rev2 / super / admin (change in Administrator)";
+      if (IS_GITHUB_MODE) footerRight.textContent = `100% GitHub-Hosted · Private Repo: ${getSavedGhRepo()}`;
+      else if (API_BASE) footerRight.textContent = `Private Review Portal · Backend: ${API_BASE}`;
+      else footerRight.textContent = "Default passcodes: rev1 / rev2 / super / admin (change in Administrator)";
+    }
+
+    if (IS_GITHUB_MODE) {
+      const gh = ensureGhBackend();
+      if (!gh) {
+        renderGitHubConnectCard();
+        return;
+      }
+      loginUserList.innerHTML = '<div style="color:#E6EEFF; font-size:12px;">Connecting to private GitHub repo...</div>';
+      try {
+        const info = await gh.verifyRepoAccess();
+        const acc = await gh.loadAccounts();
+        loginUserList.innerHTML = "";
+        if (!acc.initialized) {
+          loginUserList.innerHTML = `
+            <div class="xp-login-offline">
+              <h3>Empty Private Repo Connected</h3>
+              <div>Connected to <strong>${escHtml(info.full_name)}</strong> (${info.private ? "🔒 Private" : "⚠ Public"}).</div>
+              <div style="margin-top:6px; font-size:11px; color:#D4E4FF;">
+                Initialize the empty review structure (4 accounts + 0 errors loaded) directly in this repo:
+              </div>
+              <div style="display:flex; gap:8px; margin-top:10px; align-items:center;">
+                <button type="button" id="ghInitBtn" class="xp-btn active" style="padding:5px 12px;">Initialize Empty Review Repo</button>
+                <button type="button" id="ghSwitchRepoBtn" class="xp-btn">Switch Repo</button>
+              </div>
+              <div id="ghInitErr" class="xp-login-err"></div>
+            </div>
+          `;
+          loginUserList.querySelector("#ghSwitchRepoBtn").addEventListener("click", () => renderGitHubConnectCard());
+          loginUserList.querySelector("#ghInitBtn").addEventListener("click", async (ev) => {
+            const b = ev.currentTarget;
+            b.disabled = true;
+            b.textContent = "Initializing...";
+            try {
+              await gh.initializeEmptyRepo();
+              await showLoginScreen();
+            } catch (err) {
+              const eb = loginUserList.querySelector("#ghInitErr");
+              eb.textContent = err.message;
+              eb.style.display = "block";
+              b.disabled = false;
+              b.textContent = "Initialize Empty Review Repo";
+            }
+          });
+          return;
+        }
+        const bar = document.createElement("div");
+        bar.style.cssText = "display:flex; justify-content:space-between; align-items:center; font-size:10.5px; color:#D4E4FF; padding:0 4px 6px 4px; border-bottom:1px solid rgba(255,255,255,0.25); margin-bottom:4px;";
+        bar.innerHTML = `<span>${info.private ? "🔒" : "⚠"} ${escHtml(info.full_name)}</span><button type="button" id="ghChangeBtn" style="background:none; border:none; color:#FFE082; cursor:pointer; font-size:10.5px; text-decoration:underline;">Change repo</button>`;
+        bar.querySelector("#ghChangeBtn").addEventListener("click", () => renderGitHubConnectCard());
+        loginUserList.appendChild(bar);
+        renderUserTiles(acc.users);
+      } catch (err) {
+        renderGitHubConnectCard(err.message || "Could not connect to GitHub repo.");
+      }
+      return;
     }
 
     try {
@@ -3661,67 +3908,14 @@
         loginUserList.appendChild(gWrap);
       }
 
-      users.forEach((u) => {
-        const meta = ROLE_META[u.role] || { sub: u.role, icon: "👤", cls: "r1" };
-        const tile = document.createElement("div");
-        tile.className = "xp-user-tile";
-        tile.dataset.username = u.username;
-        tile.innerHTML = `
-          <div class="xp-user-avatar ${meta.cls}">${meta.icon}</div>
-          <div class="xp-user-info">
-            <div class="xp-user-name">${escHtml(u.display_name)}</div>
-            <div class="xp-user-role">${escHtml(meta.sub)}</div>
-            <div class="xp-tile-pw-row">
-              <input type="password" class="xp-tile-pw-input" placeholder="Enter passcode" autocomplete="current-password" />
-              <button type="button" class="xp-tile-go-btn" title="Log On">→</button>
-            </div>
-            <div class="xp-login-err"></div>
-          </div>
-        `;
-        const pwInput = tile.querySelector(".xp-tile-pw-input");
-        const goBtn = tile.querySelector(".xp-tile-go-btn");
-        const errBox = tile.querySelector(".xp-login-err");
-
-        tile.addEventListener("click", (ev) => {
-          if (ev.target === pwInput || ev.target === goBtn) return;
-          loginUserList.querySelectorAll(".xp-user-tile").forEach(t => t.classList.remove("selected"));
-          tile.classList.add("selected");
-          errBox.style.display = "none";
-          pwInput.focus();
-          pwInput.select();
-        });
-
-        const doSubmit = async () => {
-          errBox.style.display = "none";
-          goBtn.disabled = true;
-          try {
-            const res = await apiPost("/api/auth/login", { username: u.username, passcode: pwInput.value });
-            if (res.token) setAuthToken(res.token);
-            pwInput.value = "";
-            await enterAuthenticatedApp(res.user);
-          } catch (err) {
-            errBox.textContent = err.message || "Incorrect passcode.";
-            errBox.style.display = "block";
-            pwInput.select();
-          } finally {
-            goBtn.disabled = false;
-          }
-        };
-
-        goBtn.addEventListener("click", doSubmit);
-        pwInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); doSubmit(); } });
-        loginUserList.appendChild(tile);
-      });
+      renderUserTiles(users);
     } catch (err) {
       loginUserList.innerHTML = `
         <div class="xp-login-offline">
           <h3>Review Server Not Connected</h3>
           <div>Could not reach <strong>${escHtml(API_BASE || window.location.origin)}</strong>.</div>
-          <div style="margin-top:6px; font-size:11px; color:#D4E4FF;">
-            Deploy the empty backend from <code>deploy/statcheck/</code> to Fly.io, or connect to a running server URL below:
-          </div>
           <div style="display:flex; gap:6px; margin-top:10px;">
-            <input type="text" id="customApiInput" class="xp-tile-pw-input" value="${escHtml(API_BASE || "http://127.0.0.1:8766")}" placeholder="https://jb-statcheck.fly.dev" />
+            <input type="text" id="customApiInput" class="xp-tile-pw-input" value="${escHtml(API_BASE || "http://127.0.0.1:8766")}" placeholder="http://127.0.0.1:8766" />
             <button type="button" id="customApiBtn" class="xp-tile-go-btn" title="Connect">→</button>
           </div>
         </div>
@@ -3764,8 +3958,12 @@
 
   logOffBtn.addEventListener("click", async () => {
     await flushPendingSave();
-    await fetch(apiUrl("/api/auth/logout"), { method: "POST", headers: authHeaders() }).catch(() => {});
-    setAuthToken("");
+    if (IS_GITHUB_MODE) {
+      if (ghBackend) ghBackend.logout();
+    } else {
+      await fetch(apiUrl("/api/auth/logout"), { method: "POST", headers: authHeaders() }).catch(() => {});
+      setAuthToken("");
+    }
     showLoginScreen();
   });
 
@@ -3931,8 +4129,40 @@
     if (document.getElementById("admin-tab-audit").classList.contains("active")) loadAdminAudit();
   });
   function openCsvDownload() {
+    if (IS_GITHUB_MODE && ghBackend && ghBackend.currentUser) {
+      const csvText = ghBackend.exportCsvText(ghBackend.currentUser.role);
+      const blob = new Blob([csvText], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `error_review_${ghBackend.currentUser.role}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      return;
+    }
     const tok = getAuthToken();
     window.location.href = apiUrl("/api/review/export.csv") + (tok ? `?token=${encodeURIComponent(tok)}` : "");
+  }
+
+  const adminInviteBtn = document.getElementById("adminInviteBtn");
+  if (adminInviteBtn && IS_GITHUB_MODE) {
+    adminInviteBtn.style.display = "inline-flex";
+    adminInviteBtn.addEventListener("click", async () => {
+      const repo = getSavedGhRepo();
+      const tok = getSavedGhToken();
+      if (!repo || !tok) return;
+      const base = window.location.origin + window.location.pathname;
+      const link = `${base}#gh_repo=${encodeURIComponent(repo)}&gh_token=${encodeURIComponent(tok)}`;
+      try {
+        await navigator.clipboard.writeText(link);
+        adminInviteBtn.textContent = "✓ Link Copied";
+        setTimeout(() => { adminInviteBtn.textContent = "🔗 Copy Invite Link"; }, 2200);
+      } catch (_) {
+        prompt("Share this private collaborator link (token stays in URL fragment, never sent to servers):", link);
+      }
+    });
   }
 
   document.getElementById("adminExportBtn").addEventListener("click", openCsvDownload);
@@ -4178,6 +4408,10 @@
 
   /* ---------- Bootstrap: Check Session or Show Windows XP Log On Screen ---------- */
   async function init() {
+    if (IS_GITHUB_MODE) {
+      await showLoginScreen();
+      return;
+    }
     try {
       const me = await fetch(apiUrl("/api/auth/me"), { cache: "no-store", headers: authHeaders() }).then(r => r.json());
       if (me && me.authenticated && me.user) {

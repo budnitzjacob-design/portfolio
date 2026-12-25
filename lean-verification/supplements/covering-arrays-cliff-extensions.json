@@ -1,0 +1,44 @@
+{
+  "entry": {
+    "id": "covering-arrays-cliff-extensions",
+    "title": "Covering Array Upper Bounds via Cliff Extension and Kernel-Checked Certificates",
+    "scope": "Lean 4.37.1 Core verifies all 26 strictly non-dominated covering arrays across strengths t in {2, 3, 4} and alphabets v in {3..9} via bit-packed big-integer indicator certificates and column-sharded pure-kernel decide proofs with zero sorry, zero native_decide, and strictly standard axioms [propext, Classical.choice, Quot.sound]. All 26 arrays also pass ca_verify and ca_crosscheck in ca-tools PR #400.",
+    "status": "All stated results checked",
+    "artifacts": [
+      "manuscripts/covering-arrays-cliff-extensions.pdf",
+      "manuscripts/sources/covering-arrays-cliff-extensions.zip"
+    ],
+    "declarations": [
+      "CA_379_4_40_3_verified",
+      "CA_184_3_66_4_verified",
+      "CA_204_3_67_4_verified",
+      "CA_213_3_68_4_verified",
+      "CA_224_3_69_4_verified",
+      "CA_231_3_70_4_verified",
+      "CA_246_3_87_4_verified",
+      "CA_260_3_133_4_verified",
+      "CA_262_3_134_4_verified",
+      "CA_266_3_135_4_verified",
+      "CA_273_3_136_4_verified",
+      "CA_278_3_137_4_verified",
+      "CA_283_3_138_4_verified",
+      "CA_289_3_139_4_verified",
+      "CA_538_3_158_5_verified",
+      "CA_879_3_129_6_verified",
+      "CA_1138_3_97_7_verified",
+      "CA_144_2_157_8_verified",
+      "CA_145_2_158_8_verified",
+      "CA_146_2_159_8_verified",
+      "CA_160_2_303_8_verified",
+      "CA_136_2_31_9_verified",
+      "CA_142_2_32_9_verified",
+      "CA_189_2_284_9_verified",
+      "CA_190_2_285_9_verified",
+      "CA_191_2_286_9_verified"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/covering-arrays-cliff-extensions.pdf": "49e423e34f1af3f42f0d34879f5ea3b970e3c33e6c9ce306b1d5c468583f5dc0",
+    "manuscripts/sources/covering-arrays-cliff-extensions.zip": "cac5036e6b5f01d7629be8f570a733cea454939fecdaed1b59965b135bed0375"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "entry": {
+    "id": "degree-diameter-nonabelian-cayley",
+    "title": "Degree-Diameter Bounds from Non-Abelian Semidirect-Product Cayley Graphs",
+    "scope": "Lean 4.37.1 Core verifies all 17 semidirect-product Cayley graphs (4 unrestricted general diameter-3 records, 11 consecutive diameter-3 Cayley records d=10..20, and 6 diameter-2 Cayley records) via group-law validation, inverse-closed generator checks, and O(N) shortest-word diameter certificates with zero sorry, zero native_decide, and strictly standard axioms [propext, Classical.choice, Quot.sound].",
+    "status": "All stated results checked",
+    "artifacts": [
+      "manuscripts/degree-diameter-nonabelian-cayley.pdf",
+      "manuscripts/sources/degree-diameter-nonabelian-cayley.zip"
+    ],
+    "declarations": [
+      "Cayley_d10_k3_N420_verified",
+      "Cayley_d11_k3_N506_verified",
+      "Cayley_d12_k3_N657_verified",
+      "Cayley_d13_k3_N756_verified",
+      "Cayley_d14_k3_N981_verified",
+      "Cayley_d15_k3_N1050_verified",
+      "Cayley_d16_k3_N1281_verified",
+      "Cayley_d17_k3_N1456_verified",
+      "Cayley_d18_k2_N208_verified",
+      "Cayley_d18_k3_N1791_verified",
+      "Cayley_d19_k2_N240_verified",
+      "Cayley_d19_k3_N1870_verified",
+      "Cayley_d20_k2_N240_verified",
+      "Cayley_d20_k3_N2223_verified",
+      "Cayley_d26_k2_N424_verified",
+      "Cayley_d27_k2_N432_verified",
+      "Cayley_d36_k2_N728_verified"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/degree-diameter-nonabelian-cayley.pdf": "06b8ed7b0f88268cdfce6bc6fa668fdd0db71c18df23fc732ac0c8e1dbcfc00b",
+    "manuscripts/sources/degree-diameter-nonabelian-cayley.zip": "b7cd1b5b8c5b9ff4ae57b9fdf77794ddefb0f512a7cb4ef5eb7bb534af5395e9"
+  }
+}

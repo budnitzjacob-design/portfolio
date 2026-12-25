@@ -1,0 +1,25 @@
+{
+  "entry": {
+    "id": "nine-translates-of-a-five-dimensional-simplex",
+    "title": "Nine Translates of a Five-Dimensional Simplex",
+    "scope": "Lean 4.36.0 proves the exact scale 83/107 for nine translates of every affine five-dimensional simplex, and proves that an explicit finite rational set attains this scale.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/nine-translates-of-a-five-dimensional-simplex.pdf",
+      "manuscripts/sources/nine-translates-of-a-five-dimensional-simplex.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.FiveDimension.affine_exact",
+      "SimplexWitness.FiveDimension.affine_finite_attainment"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/nine-translates-of-a-five-dimensional-simplex.pdf": "3150a62f6ef3f45911001d13bb8551f9bed765a72e69f622dca2254fa683b43a",
+    "manuscripts/sources/nine-translates-of-a-five-dimensional-simplex.zip": "6a8d8b22a0fac333e00ff5526113d4e59b45ed317b32ac7b3544649b5a79c262"
+  }
+}

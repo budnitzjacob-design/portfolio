@@ -1,0 +1,17 @@
+{
+  "entry": {
+    "id": "bidigit-primes",
+    "title": "Two 4,001-Digit Primes with a Bi-Digit Product",
+    "status": "Written proof",
+    "scope": "The paper proves the digit identities and primality criteria. Python and PARI independently check the 403 large pairs. The archive includes PARI certificates for lengths 23 through 200, and C++ enumeration and Lucas certificates for the small table. No Lean proof is claimed.",
+    "artifacts": [
+      "manuscripts/bidigit-primes.pdf",
+      "manuscripts/sources/bidigit-primes.zip"
+    ],
+    "declarations": []
+  },
+  "file_sha256": {
+    "manuscripts/bidigit-primes.pdf": "6683fc3db5b1327972dfa84647a7028197fbb8803b987d2fc48220543aae46f0",
+    "manuscripts/sources/bidigit-primes.zip": "222a60fdea750254b137a397afc47c63346ac5a55773fd70e488835553f3af74"
+  }
+}

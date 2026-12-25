@@ -1,0 +1,25 @@
+{
+  "entry": {
+    "id": "prime-squares",
+    "title": "The First 66 Primes in a Six-by-Six Square",
+    "status": "Partial Lean proof",
+    "scope": "Lean 4.37.1 checks the 66 readings and the scores and orbit sizes of the listed smaller representatives. Independent C++ and Python enumerations establish the two classifications. The distance bound is computational.",
+    "artifacts": [
+      "manuscripts/prime-squares.pdf",
+      "manuscripts/sources/prime-squares.zip"
+    ],
+    "declarations": [
+      "Puzzle771.coverage",
+      "PrimeGrid.scores3",
+      "PrimeGrid.orbits3",
+      "PrimeGrid.scores4",
+      "PrimeGrid.orbits4",
+      "PrimeGrid.scores5",
+      "PrimeGrid.orbits5"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/prime-squares.pdf": "a921053957c5293f62a8f6135ad10ba20a4403cba3f239143bd29e2a0454a74a",
+    "manuscripts/sources/prime-squares.zip": "c2a240c2b19d3c2d6fd968d9ec8fe59909be11702eba8de73fa13d91012a50ad"
+  }
+}

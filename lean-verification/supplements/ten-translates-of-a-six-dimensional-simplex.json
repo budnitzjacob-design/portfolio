@@ -1,0 +1,20 @@
+{
+  "entry": {
+    "id": "ten-translates-of-a-six-dimensional-simplex",
+    "title": "Ten Translates of a Six-Dimensional Simplex",
+    "scope": "Lean 4.36.0 proves the exact scale 13/16 for ten translates of every affine six-dimensional simplex and proves that a fixed finite subset attains that scale.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/ten-translates-of-a-six-dimensional-simplex.pdf",
+      "manuscripts/sources/ten-translates-of-a-six-dimensional-simplex.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.SixDimension.affine_exact",
+      "SimplexWitness.SixDimension.affine_finite_attainment"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/ten-translates-of-a-six-dimensional-simplex.pdf": "9be4b31d8604a6d46d585cac24d860f7965c130dea76c825f975c8f1bb3f90c8",
+    "manuscripts/sources/ten-translates-of-a-six-dimensional-simplex.zip": "bec9cb537f03b468d5a2bbaf19c3866fef619559f6a9d917e975077a7b5e8944"
+  }
+}

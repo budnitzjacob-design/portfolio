@@ -1152,7 +1152,6 @@
     <div class="sc-bottom-bar">
       <div class="sc-url">jacobbudnitz.com/morpion</div>
       <div class="modal-actions">
-        <button id="btnScDownload">Download PNG</button>
         <button id="btnScLeaderboard">Leaderboard</button>
         <button id="btnScClose" class="primary">Close</button>
       </div>
@@ -1247,7 +1246,6 @@
   const scPlacements = document.getElementById("scPlacements");
   const scTime = document.getElementById("scTime");
   const scRank = document.getElementById("scRank");
-  const btnScDownload = document.getElementById("btnScDownload");
   const btnScLeaderboard = document.getElementById("btnScLeaderboard");
   const btnScClose = document.getElementById("btnScClose");
   const statusMsg = document.getElementById("statusMsg");
@@ -1656,126 +1654,6 @@
     requestAnimationFrame(() => {
       renderBoardSnapshot(scoreCardCanvas, cardData.inits, cardData.moves);
     });
-  }
-
-  function downloadScoreCardPng() {
-    if (!lastScoreCardData) return;
-    const d = lastScoreCardData;
-    const scale = 2;
-    const W = 740, H = 480;
-    const off = document.createElement("canvas");
-    off.width = W * scale;
-    off.height = H * scale;
-    const c = off.getContext("2d");
-    c.scale(scale, scale);
-
-    // Obsidian card background & hairline frame
-    c.fillStyle = "#07090D";
-    c.fillRect(0, 0, W, H);
-    c.strokeStyle = "rgba(255, 255, 255, 0.24)";
-    c.lineWidth = 1;
-    c.strokeRect(0.5, 0.5, W - 1, H - 1);
-
-    const mx = 30;
-    const serif = '"Latin Modern Roman", "STIXTwoText", "STIX Two Text", Georgia, serif';
-
-    // Top header: title left, flag + player name right
-    c.fillStyle = "#F4F6FA";
-    c.font = `400 18px ${serif}`;
-    c.textAlign = "left";
-    c.textBaseline = "alphabetic";
-    c.fillText("Morpion Solitaire 5T#", mx, 42);
-
-    c.font = `400 17px ${serif}`;
-    c.textAlign = "right";
-    const nameW = c.measureText(d.name).width;
-    c.fillText(d.name, W - mx, 42);
-
-    // Draw actual flag image cleanly to the left of the player name
-    const drawRest = (flagImgEl) => {
-      if (flagImgEl) {
-        const fw = 22, fh = 15;
-        const fx = W - mx - nameW - fw - 9;
-        const fy = 29;
-        c.drawImage(flagImgEl, fx, fy, fw, fh);
-        c.strokeStyle = "rgba(255, 255, 255, 0.25)";
-        c.lineWidth = 0.8;
-        c.strokeRect(fx, fy, fw, fh);
-      }
-
-      // LaTeX \toprule
-      c.fillStyle = "rgba(244, 246, 250, 0.84)";
-      c.fillRect(mx, 54, W - 2 * mx, 1.5);
-
-      // Gameboard area
-      const bx = mx, by = 68, bw = W - 2 * mx, bh = 250;
-      c.save();
-      c.translate(bx, by);
-      c.beginPath();
-      c.rect(0, 0, bw, bh);
-      c.clip();
-      const spanX = (BOARD_MAX_X - BOARD_MIN_X) + 3.4;
-      const spanY = (BOARD_MAX_Y - BOARD_MIN_Y) + 3.6;
-      const snapView = {
-        cx: (BOARD_MIN_X + BOARD_MAX_X) / 2,
-        cy: (BOARD_MIN_Y + BOARD_MAX_Y) / 2,
-        scale: Math.min(bw / spanX, bh / spanY)
-      };
-      drawBoardCore(c, bw, bh, snapView, d.inits, d.moves, false);
-      c.restore();
-      c.strokeStyle = "rgba(255, 255, 255, 0.11)";
-      c.lineWidth = 1;
-      c.strokeRect(bx + 0.5, by + 0.5, bw - 1, bh - 1);
-
-      // LaTeX \midrule
-      const sy = 332;
-      c.fillStyle = "rgba(244, 246, 250, 0.50)";
-      c.fillRect(mx, sy, W - 2 * mx, 1);
-
-      // 3-column metrics
-      const cols = [
-        { val: String(d.score), label: "Placements", hi: d.score >= 191 || d.rank === 1 },
-        { val: d.timeStr, label: "Time", hi: false },
-        { val: `#${d.rank}`, label: "Leaderboard Rank", hi: d.rank === 1 }
-      ];
-      const colW = (W - 2 * mx) / 3;
-      cols.forEach((col, i) => {
-        const cx = mx + colW * (i + 0.5);
-        c.textAlign = "center";
-        c.textBaseline = "alphabetic";
-        c.font = `400 32px ${serif}`;
-        c.fillStyle = col.hi ? "#FFE86B" : "#F4F6FA";
-        c.fillText(col.val, cx, sy + 44);
-        c.font = `italic 13px ${serif}`;
-        c.fillStyle = "rgba(255, 255, 255, 0.56)";
-        c.fillText(col.label, cx, sy + 66);
-      });
-
-      // LaTeX \bottomrule
-      const byBot = sy + 82;
-      c.fillStyle = "rgba(244, 246, 250, 0.85)";
-      c.fillRect(mx, byBot, W - 2 * mx, 1.5);
-
-      // Bottom website address & date (small text, zero separator dots)
-      c.font = `italic 12.5px ${serif}`;
-      c.fillStyle = "rgba(244, 246, 250, 0.52)";
-      c.textAlign = "left";
-      c.fillText("jacobbudnitz.com/morpion", mx, H - 24);
-      c.textAlign = "right";
-      c.fillText(d.date, W - mx, H - 24);
-
-      const url = off.toDataURL("image/png");
-      const a = document.createElement("a");
-      const safeName = d.name.replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 24) || "player";
-      a.href = url;
-      a.download = `morpion_5Thash_${d.score}_${safeName}.png`;
-      a.click();
-    };
-
-    const img = new Image();
-    img.onload = () => drawRest(img);
-    img.onerror = () => drawRest(null);
-    img.src = FLAG_IMAGES[normalizeCountryCode(d.flag)] || FLAG_IMAGES.other;
   }
 
   function closeGameOverModal() {
@@ -2234,8 +2112,6 @@
     if (e.target === modalGameOver) closeGameOverModal();
     else if (!e.target.closest(".flag-picker")) closeFlagMenus();
   });
-
-  btnScDownload.addEventListener("click", downloadScoreCardPng);
 
   btnScLeaderboard.addEventListener("click", (e) => {
     e.stopPropagation();

@@ -6,12 +6,11 @@
 <meta name="robots" content="noindex, nofollow, noarchive" />
 <title>Error Review Workbench — Research Checker</title>
 <script>
-  window.STATCHECK_MODE = "github";
-  window.STATCHECK_DEFAULT_REPO = "budnitzjacob-design/statcheck-data";
+  window.STATCHECK_API_BASE = "https://jb-statcheck.fly.dev";
   window.STATCHECK_PDFJS_BASE = "./pdfjs";
 </script>
 <script src="./pdfjs/pdf.min.js"></script>
-<script src="./statcheck_engine.js?v=20261225r3"></script>
+<script src="./statcheck_engine.js?v=20261225fly1"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
   :root {
@@ -3765,7 +3764,7 @@
   function updateRoleSwitcher(matchedUsers, activeUser) {
     const sel = document.getElementById("roleSwitchSelect");
     if (!sel) return;
-    if (!IS_GITHUB_MODE || !matchedUsers || matchedUsers.length <= 1) {
+    if (!matchedUsers || matchedUsers.length <= 1 || !activeUser) {
       sel.style.display = "none";
       sel.innerHTML = "";
       return;
@@ -3774,7 +3773,7 @@
     sel.style.display = "inline-block";
   }
 
-  function mountGitHubGoogleSignIn(gh, clientId, requireGoogle, containerEl) {
+  function mountGoogleSignIn(clientId, requireGoogle, containerEl, verifyCredentialFn) {
     const gWrap = document.createElement("div");
     gWrap.className = "xp-google-wrap";
     gWrap.style.borderBottom = requireGoogle ? "none" : "";
@@ -3798,18 +3797,24 @@
     const errEl = gWrap.querySelector("#ghGsiErr");
     const pickerEl = gWrap.querySelector("#ghGsiRolePicker");
 
+    const finishLogin = async (res, fallbackMatched = null) => {
+      if (res.token) setAuthToken(res.token);
+      const matched = res.matched_users || fallbackMatched || [res.user];
+      if (IS_GITHUB_MODE) saveGhSession(res.user, matched);
+      updateRoleSwitcher(matched, res.user);
+      await enterAuthenticatedApp(res.user);
+    };
+
     const handleCredential = async (response) => {
       errEl.style.display = "none";
       pickerEl.style.display = "none";
       statusEl.textContent = "Verifying Google account...";
       statusEl.style.display = "block";
       try {
-        const res = await gh.loginWithGoogle(response.credential);
+        const res = await verifyCredentialFn(response.credential, "");
         statusEl.style.display = "none";
         if (res.ok && res.user) {
-          saveGhSession(res.user, [res.user]);
-          updateRoleSwitcher([res.user], res.user);
-          await enterAuthenticatedApp(res.user);
+          await finishLogin(res);
           return;
         }
         if (res.choose_role && res.matched_users) {
@@ -3829,12 +3834,10 @@
               statusEl.textContent = `Opening ${u.display_name}...`;
               statusEl.style.display = "block";
               try {
-                const r2 = await gh.loginWithGoogle(response.credential, u.username);
+                const r2 = await verifyCredentialFn(response.credential, u.username);
                 statusEl.style.display = "none";
                 if (r2.ok && r2.user) {
-                  saveGhSession(r2.user, res.matched_users);
-                  updateRoleSwitcher(res.matched_users, r2.user);
-                  await enterAuthenticatedApp(r2.user);
+                  await finishLogin(r2, res.matched_users);
                 }
               } catch (e2) {
                 statusEl.style.display = "none";
@@ -3877,6 +3880,54 @@
       }
     };
     tryRenderGsi();
+  }
+
+  function mountGitHubGoogleSignIn(gh, clientId, requireGoogle, containerEl) {
+    mountGoogleSignIn(clientId, requireGoogle, containerEl, (cred, uname) => gh.loginWithGoogle(cred, uname || undefined));
+  }
+
+  function mountAdminRecoveryControl(users, recoveryWrap) {
+    const adminOnly = (users || []).filter(u => u.role === "admin");
+    adminOnly.forEach(u => {
+      const meta = ROLE_META[u.role] || { sub: u.role, icon: "🛡️", cls: "adm" };
+      const tile = document.createElement("div");
+      tile.className = "xp-user-tile selected";
+      tile.innerHTML = `
+        <div class="xp-user-avatar ${meta.cls}">${meta.icon}</div>
+        <div class="xp-user-info">
+          <div class="xp-user-name">${escHtml(u.display_name)} (Recovery)</div>
+          <div class="xp-tile-pw-row" style="display:flex;">
+            <input type="password" class="xp-tile-pw-input" placeholder="Admin passcode" autocomplete="current-password" />
+            <button type="button" class="xp-tile-go-btn" title="Log On">→</button>
+          </div>
+          <div class="xp-login-err"></div>
+        </div>
+      `;
+      const pwInput = tile.querySelector(".xp-tile-pw-input");
+      const goBtn = tile.querySelector(".xp-tile-go-btn");
+      const errBox = tile.querySelector(".xp-login-err");
+      const doSub = async () => {
+        errBox.style.display = "none";
+        goBtn.disabled = true;
+        try {
+          const res = await apiPost("/api/auth/login", { username: u.username, passcode: pwInput.value });
+          if (res.token) setAuthToken(res.token);
+          if (IS_GITHUB_MODE) saveGhSession(res.user, [res.user]);
+          updateRoleSwitcher(res.matched_users || [res.user], res.user);
+          pwInput.value = "";
+          await enterAuthenticatedApp(res.user);
+        } catch (err) {
+          errBox.textContent = err.message || "Incorrect passcode.";
+          errBox.style.display = "block";
+        } finally {
+          goBtn.disabled = false;
+        }
+      };
+      goBtn.addEventListener("click", doSub);
+      pwInput.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); doSub(); } });
+      recoveryWrap.appendChild(tile);
+      pwInput.focus();
+    });
   }
 
   function renderUserTiles(users) {
@@ -4142,7 +4193,51 @@
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const data = await resp.json();
       const users = data.users || [];
+      const loginSubText = document.getElementById("loginSubText");
       loginUserList.innerHTML = "";
+
+      if (data.gis_enabled && data.google_client_id) {
+        const verifyServerGoogle = async (idToken, uname) => {
+          const r = await fetch(apiUrl("/api/auth/google/verify"), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id_token: idToken, username: uname || "" }),
+          });
+          const body = await r.json().catch(() => ({}));
+          if (!r.ok) throw new Error(body.error || `HTTP ${r.status}`);
+          return body;
+        };
+        if (data.require_google) {
+          if (loginSubText) {
+            loginSubText.innerHTML = "To begin, sign in with your authorized Google account.<br/><br/>Blind reviewers review independently; disagreements are routed automatically to the Supervisor.";
+          }
+          mountGoogleSignIn(data.google_client_id, true, loginUserList, verifyServerGoogle);
+
+          const recoveryWrap = document.createElement("div");
+          recoveryWrap.id = "srvAdminRecoveryWrap";
+          recoveryWrap.style.display = "none";
+          recoveryWrap.style.marginTop = "8px";
+          loginUserList.appendChild(recoveryWrap);
+
+          if (footerRight) {
+            footerRight.innerHTML = `<span>Private Review Portal · Google Auth Enforced</span> &nbsp;·&nbsp; <button type="button" id="srvAdminRecoveryBtn" style="background:none; border:none; color:#FFE082; cursor:pointer; font-size:10.5px; text-decoration:underline; padding:0;">Admin Sign-In</button>`;
+            footerRight.querySelector("#srvAdminRecoveryBtn").addEventListener("click", () => {
+              const show = recoveryWrap.style.display === "none";
+              recoveryWrap.style.display = show ? "block" : "none";
+              if (show && !recoveryWrap.children.length) {
+                mountAdminRecoveryControl(users, recoveryWrap);
+              }
+            });
+          }
+          return;
+        }
+        if (loginSubText) {
+          loginSubText.innerHTML = "To begin, sign in with Google or click your user account and enter your passcode.<br/><br/>Blind reviewers review independently; disagreements are routed automatically to the Supervisor.";
+        }
+        mountGoogleSignIn(data.google_client_id, false, loginUserList, verifyServerGoogle);
+        renderUserTiles(users);
+        return;
+      }
 
       if (data.google_enabled) {
         const gWrap = document.createElement("div");
@@ -4218,6 +4313,8 @@
     } else {
       await fetch(apiUrl("/api/auth/logout"), { method: "POST", headers: authHeaders() }).catch(() => {});
       setAuthToken("");
+      updateRoleSwitcher([], null);
+      try { window.google?.accounts?.id?.disableAutoSelect(); } catch (_) {}
     }
     showLoginScreen();
   });
@@ -4225,18 +4322,33 @@
   const roleSwitchSelect = document.getElementById("roleSwitchSelect");
   if (roleSwitchSelect) {
     roleSwitchSelect.addEventListener("change", async () => {
-      if (!IS_GITHUB_MODE || !ghBackend) return;
-      const saved = loadGhSession();
-      const target = (saved?.matched_users || []).find(u => u.username === roleSwitchSelect.value);
-      if (!target) return;
       await flushPendingSave();
-      ghBackend.currentUser = target;
-      await ghBackend.syncDataForRole(target.role);
-      saveGhSession(target, saved.matched_users);
-      state.itemsByKey = {};
-      state.indexByKey = {};
-      state.currentPaperPmid = null;
-      await enterAuthenticatedApp(target);
+      if (IS_GITHUB_MODE) {
+        if (!ghBackend) return;
+        const saved = loadGhSession();
+        const target = (saved?.matched_users || []).find(u => u.username === roleSwitchSelect.value);
+        if (!target) return;
+        ghBackend.currentUser = target;
+        await ghBackend.syncDataForRole(target.role);
+        saveGhSession(target, saved.matched_users);
+        state.itemsByKey = {};
+        state.indexByKey = {};
+        state.currentPaperPmid = null;
+        await enterAuthenticatedApp(target);
+        return;
+      }
+      try {
+        const res = await apiPost("/api/auth/switch-role", { username: roleSwitchSelect.value });
+        if (res.token) setAuthToken(res.token);
+        updateRoleSwitcher(res.matched_users || [res.user], res.user);
+        state.itemsByKey = {};
+        state.indexByKey = {};
+        state.currentPaperPmid = null;
+        await enterAuthenticatedApp(res.user);
+      } catch (err) {
+        alert(err.message || "Could not switch role.");
+        if (state.user) roleSwitchSelect.value = state.user.username;
+      }
     });
   }
 
@@ -4737,6 +4849,7 @@
     try {
       const me = await fetch(apiUrl("/api/auth/me"), { cache: "no-store", headers: authHeaders() }).then(r => r.json());
       if (me && me.authenticated && me.user) {
+        updateRoleSwitcher(me.matched_users || [me.user], me.user);
         await enterAuthenticatedApp(me.user);
       } else {
         await showLoginScreen();

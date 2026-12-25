@@ -1047,7 +1047,6 @@
                   <th>Player</th>
                   <th class="col-score">Score</th>
                   <th class="col-date">Date</th>
-                  <th class="col-act"></th>
                 </tr>
               </thead>
               <tbody id="lbList"></tbody>
@@ -1950,28 +1949,10 @@
       tdDate.className = "col-date";
       tdDate.textContent = entry.date;
 
-      const tdAct = document.createElement("td");
-      tdAct.className = "col-act";
-      if (!entry.official) {
-        const del = document.createElement("button");
-        del.className = "pop-del";
-        del.textContent = "×";
-        del.title = "Remove entry";
-        del.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const next = getUserLeaderboard().filter(x => x.id !== entry.id);
-          setUserLeaderboard(next);
-          if (lastSubmittedId === entry.id) lastSubmittedId = null;
-          renderLeaderboard();
-        });
-        tdAct.appendChild(del);
-      }
-
       tr.appendChild(tdRank);
       tr.appendChild(tdPlayer);
       tr.appendChild(tdScore);
       tr.appendChild(tdDate);
-      tr.appendChild(tdAct);
       lbList.appendChild(tr);
     });
   }

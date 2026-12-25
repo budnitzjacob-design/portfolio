@@ -1,0 +1,150 @@
+{
+  "entry": {
+    "id": "exact-covering-scale-for-twelve-translates-of-a-tetrahedron",
+    "title": "The Exact Covering Scale for Twelve Translates of a Tetrahedron",
+    "scope": "Lean 4.36.0 checks the exact scale 7/13 and finite nonattainment for arbitrary nondegenerate tetrahedra. Native decisions check finite symmetry, integer duals, and LRAT refutations.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-covering-scale-for-twelve-translates-of-a-tetrahedron.pdf",
+      "manuscripts/sources/exact-covering-scale-for-twelve-translates-of-a-tetrahedron.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.exact_twelve",
+      "SimplexWitness.exact_twelve_translates",
+      "SimplexWitness.every_finite_twelve_smaller",
+      "SimplexWitness.no_twelve_finite_attainment",
+      "SimplexWitness.exact_twelve_tetrahedron",
+      "SimplexWitness.every_finite_twelve_smaller_tetrahedron",
+      "SimplexWitness.no_twelve_finite_attainment_tetrahedron",
+      "SimplexWitness.Twelve.extra_verified",
+      "SimplexWitness.Twelve.symmetry_verified",
+      "SimplexWitness.Twelve.rawTables_valid"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/exact-covering-scale-for-twelve-translates-of-a-tetrahedron.pdf": "c51d8ed99bee2bf6722a16a5aa5e8a2fba6db721c65e9d31fb27a70f295d742f",
+    "manuscripts/sources/exact-covering-scale-for-twelve-translates-of-a-tetrahedron.zip": "f487ea90754b68c0a0495f6467001d4fea550a8a982d35ef9a0c415dd132985f"
+  },
+  "certificate_tables": [
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-01.zip",
+      "sha256": "f2a817a46ce65014756b20800f1af1400b7bdedb5daf215cedeb81c08c66c9f8"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-02.zip",
+      "sha256": "e996c5cba6e7f3407ec41bed2b3c140734c18a6a725493834cbda0f3d280f75a"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-03.zip",
+      "sha256": "c2102e052e3bc05bb0ffa8e27783822845bc0b70a6f284b5a3b5dfd8d4b059df"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-04.zip",
+      "sha256": "fe7628fb002c205eaeff4280d785f38d212a137790850f8bd084d31f6178d7cc"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-05.zip",
+      "sha256": "3437b91e1df810511bb7a0055ae3a52ed8eeaaea945e017cfbf31f15a9d5f309"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-06.zip",
+      "sha256": "f0ef4f2fe02ba02e8572e048cb6776fa9c90a725560c893093ef525b805882aa"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-07.zip",
+      "sha256": "555aa33b4f10a2e4212752b11b90eeabd3b6b70a6c6e5b9951453556844dc8c0"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-08.zip",
+      "sha256": "887a976ff7e25625aadb65b25d1c0aa8ad76081ad0ecad013af32f6c7ea1c77b"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-09.zip",
+      "sha256": "0ff624c4baa7c8fd6245e1b2ea40a673078637ab1a10abeae1832249cd42cac1"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-10.zip",
+      "sha256": "8697cf94849ab51d4b7457b138d5682c48fd18438e8997a112250498cf08aa47"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-11.zip",
+      "sha256": "4e6ed630d80b868a4dcd59b54d9c4ff930c9d52e4d817a53455db3384b4f142b"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-12.zip",
+      "sha256": "358dd5a5182ee5938b32bf179d33043271daa48b4f866292faea6bd01aaf35f5"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-13.zip",
+      "sha256": "78e148b4ccc21071a70fe5bc0b27b4010b91ea4fb4dd1339d43528b79cedc5d4"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-14.zip",
+      "sha256": "1189e7ce960d67b8a09af8e10f7efeb24e6b96d4783c942e63dee3ebf61c6a54"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-15.zip",
+      "sha256": "8d9747b4e6bea8ab7efa82abcba8297c3283bef6b8d9dc609235779a6cbe70eb"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-16.zip",
+      "sha256": "1dab1312e32e190bca40e7f2a800b39b60c74b5fcd9dc7a814a2f4314f1e84bb"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-17.zip",
+      "sha256": "fb9681e10256939bf29534852bfc789fc6f3f610c369f058f7e0504971d9d4aa"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-18.zip",
+      "sha256": "5176d058651a97897be347a2e05678bacc65346266d8f7bf0448da24cbeb6c69"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-19.zip",
+      "sha256": "8ce700ce18a774ad592303f47e905d42471417d9c7357ea82acdb6e76cca1553"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-20.zip",
+      "sha256": "2d5a975146a14c39c047ecac46b5492f61f17e972b29f750ae14562b2aed1280"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-21.zip",
+      "sha256": "bcb9080f4640a832e3c334a29607fd348cdd2408829ea7ce6bac587bbec716ab"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-22.zip",
+      "sha256": "50479e0c65a72338ebb6011cd8358c93b54ccb42314c59a39da780cd2ce1812d"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-23.zip",
+      "sha256": "9fe278c49fd57f6abd613d1c7c4764b41e269ae09462ab408d55858f5e22ad0e"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-24.zip",
+      "sha256": "09627d2f7f4471b99081ce5128362af8624da71bdcade8f11b8f5eaac29e3345"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-25.zip",
+      "sha256": "954bb0d224141e3bdc9bcbd4063457ad538bb0377fd89fa5c745d4e50a789df6"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-26.zip",
+      "sha256": "c2a7e53d85646c6e4518980d37d8a2263e435b8b0b6a54f3db435ca98f07cfda"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-27.zip",
+      "sha256": "603ff3fa60c006be6a736d181a1114574d928eedc2b02c134b210e346d8143f0"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-28.zip",
+      "sha256": "b65432572b83d069e3344265137fd8336578c53fca3cbc62b194a9b6ddac78c0"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-29.zip",
+      "sha256": "a0b048883801493a58d3ca5e10a9d49d442db56c9a4e3dd16c100686e34b324c"
+    },
+    {
+      "path": "lean-verification/data/exact-covering-scale-for-twelve-translates-of-a-tetrahedron-tables-30.zip",
+      "sha256": "c4b645bbcadd51274056a4d035563090b910a8919155901a128ac172e8fb93eb"
+    }
+  ]
+}

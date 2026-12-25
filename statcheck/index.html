@@ -1389,7 +1389,7 @@
   <div class="xp-login-mid">
     <div class="xp-login-left">
       <div class="xp-login-brand">Error Review Workbench</div>
-      <div class="xp-login-sub">
+      <div class="xp-login-sub" id="loginSubText">
         To begin, click your user account and enter your passcode.<br/><br/>
         Blind reviewers review independently; disagreements are routed automatically to the Supervisor.
       </div>
@@ -1411,6 +1411,7 @@
       <span class="blind-badge blind" id="blindBadge">Not signed in</span>
     </div>
     <div class="xp-title-right">
+      <select id="roleSwitchSelect" class="xp-select" style="display:none; font-size:10.5px; padding:1px 5px; height:21px; border-color:#9CC2FF;" title="Switch between your authorized roles"></select>
       <button class="xp-logoff-btn" id="logOffBtn" title="Sign out and switch account">Log Off</button>
       <div class="xp-win-controls" aria-hidden="true">
         <div class="xp-win-btn">_</div>
@@ -1430,7 +1431,7 @@
       </div>
       <div style="display:flex; gap:5px; align-items:center;">
         <input type="file" id="adminImportFile" accept=".json,application/json" style="display:none;" />
-        <button class="xp-btn" id="adminInviteBtn" style="display:none;" title="Copy private collaborator setup link (repo + token in URL fragment)">🔗 Copy Invite Link</button>
+        <button class="xp-btn" id="adminInviteBtn" style="display:none;" title="Copy private 1-click Google Sign-In link for reviewers">🔗 Copy Reviewer Sign-In Link</button>
         <button class="xp-btn" id="adminImportBtn" title="Import a JSON error sample bundle into the review queue">📤 Import Sample JSON</button>
         <button class="xp-btn" id="adminRefreshBtn">↻ Refresh</button>
         <button class="xp-btn active" id="adminExportBtn">📥 Export Full CSV</button>
@@ -3744,54 +3745,103 @@
     admin: { sub: "Administrator (Progress & Oversight)", icon: "🛡️", cls: "adm" },
   };
 
+  function saveGhSession(user, matchedUsers = null) {
+    if (!IS_GITHUB_MODE) return;
+    if (!user) { sessionStorage.removeItem("rc_xp_gh_session"); return; }
+    sessionStorage.setItem("rc_xp_gh_session", JSON.stringify({ user, matched_users: matchedUsers || [user] }));
+  }
+
+  function loadGhSession() {
+    if (!IS_GITHUB_MODE) return null;
+    try { return JSON.parse(sessionStorage.getItem("rc_xp_gh_session") || "null"); } catch (_) { return null; }
+  }
+
+  function updateRoleSwitcher(matchedUsers, activeUser) {
+    const sel = document.getElementById("roleSwitchSelect");
+    if (!sel) return;
+    if (!IS_GITHUB_MODE || !matchedUsers || matchedUsers.length <= 1) {
+      sel.style.display = "none";
+      sel.innerHTML = "";
+      return;
+    }
+    sel.innerHTML = matchedUsers.map(u => `<option value="${escHtml(u.username)}" ${u.username === activeUser.username ? "selected" : ""}>Role: ${escHtml(u.display_name)}</option>`).join("");
+    sel.style.display = "inline-block";
+  }
+
   function mountGitHubGoogleSignIn(gh, clientId, requireGoogle, containerEl) {
     const gWrap = document.createElement("div");
     gWrap.className = "xp-google-wrap";
+    gWrap.style.borderBottom = requireGoogle ? "none" : "";
     gWrap.innerHTML = `
-      <div id="ghGsiBtnSlot" style="display:flex; justify-content:center; min-height:42px; align-items:center;">
-        <span style="font-size:11px; color:#D4E4FF;">Loading Google Sign-In...</span>
+      <div style="background:rgba(0,35,117,0.42); border:1px solid #9CC2FF; border-radius:6px; padding:16px 16px 14px 16px;">
+        <div style="font-size:13px; font-weight:bold; color:#FFFFFF; margin-bottom:5px; text-align:center;">Sign in with your Google Account</div>
+        <div style="font-size:11px; color:#D4E4FF; margin-bottom:12px; text-align:center;">Authorized reviewers are routed automatically to their workspace.</div>
+        <div id="ghGsiBtnSlot" style="display:flex; justify-content:center; min-height:44px; align-items:center;">
+          <span style="font-size:11px; color:#D4E4FF;">Loading Google Sign-In...</span>
+        </div>
+        <div id="ghGsiStatus" style="display:none; text-align:center; font-size:11px; color:#FFE082; margin-top:8px;"></div>
+        <div id="ghGsiErr" class="xp-login-err" style="margin-top:8px;"></div>
       </div>
-      <div id="ghGsiErr" class="xp-login-err" style="margin-top:8px;"></div>
-      <div id="ghGsiRolePicker" style="display:none; margin-top:8px; background:rgba(0,35,117,0.55); border:1px solid #9CC2FF; border-radius:4px; padding:8px;"></div>
-      <div style="text-align:center; font-size:10px; color:#D4E4FF; margin-top:8px;">
-        ${requireGoogle ? "— Administrator passcode recovery below —" : "— or select your account &amp; passcode —"}
-      </div>
+      <div id="ghGsiRolePicker" style="display:none; margin-top:10px;"></div>
+      ${requireGoogle ? "" : '<div style="text-align:center; font-size:10px; color:#D4E4FF; margin-top:10px;">— or select your account &amp; passcode —</div>'}
     `;
     containerEl.appendChild(gWrap);
 
     const slot = gWrap.querySelector("#ghGsiBtnSlot");
+    const statusEl = gWrap.querySelector("#ghGsiStatus");
     const errEl = gWrap.querySelector("#ghGsiErr");
     const pickerEl = gWrap.querySelector("#ghGsiRolePicker");
 
     const handleCredential = async (response) => {
       errEl.style.display = "none";
       pickerEl.style.display = "none";
+      statusEl.textContent = "Verifying Google account...";
+      statusEl.style.display = "block";
       try {
         const res = await gh.loginWithGoogle(response.credential);
+        statusEl.style.display = "none";
         if (res.ok && res.user) {
+          saveGhSession(res.user, [res.user]);
+          updateRoleSwitcher([res.user], res.user);
           await enterAuthenticatedApp(res.user);
           return;
         }
         if (res.choose_role && res.matched_users) {
-          pickerEl.innerHTML = `<div style="font-size:11px; margin-bottom:6px;">Signed in as <strong>${escHtml(res.email)}</strong>. Choose account:</div>` +
-            `<div style="display:flex; gap:6px; flex-wrap:wrap;">` +
-            res.matched_users.map(u => `<button type="button" class="xp-btn active" data-pick-user="${escHtml(u.username)}">${escHtml(u.display_name)}</button>`).join("") +
-            `</div>`;
-          pickerEl.style.display = "block";
-          pickerEl.querySelectorAll("[data-pick-user]").forEach(btn => {
-            btn.addEventListener("click", async () => {
-              btn.disabled = true;
+          pickerEl.innerHTML = `<div style="font-size:11.5px; color:#E6EEFF; margin:0 0 6px 4px;">Signed in as <strong>${escHtml(res.email)}</strong> — click a workspace to open:</div>`;
+          res.matched_users.forEach((u) => {
+            const meta = ROLE_META[u.role] || { sub: u.role, icon: "👤", cls: "r1" };
+            const tile = document.createElement("div");
+            tile.className = "xp-user-tile";
+            tile.innerHTML = `
+              <div class="xp-user-avatar ${meta.cls}">${meta.icon}</div>
+              <div class="xp-user-info">
+                <div class="xp-user-name">${escHtml(u.display_name)}</div>
+                <div class="xp-user-role">${escHtml(meta.sub)} · Click to enter →</div>
+              </div>
+            `;
+            tile.addEventListener("click", async () => {
+              statusEl.textContent = `Opening ${u.display_name}...`;
+              statusEl.style.display = "block";
               try {
-                const r2 = await gh.loginWithGoogle(response.credential, btn.dataset.pickUser);
-                if (r2.ok && r2.user) await enterAuthenticatedApp(r2.user);
+                const r2 = await gh.loginWithGoogle(response.credential, u.username);
+                statusEl.style.display = "none";
+                if (r2.ok && r2.user) {
+                  saveGhSession(r2.user, res.matched_users);
+                  updateRoleSwitcher(res.matched_users, r2.user);
+                  await enterAuthenticatedApp(r2.user);
+                }
               } catch (e2) {
+                statusEl.style.display = "none";
                 errEl.textContent = e2.message;
                 errEl.style.display = "block";
               }
             });
+            pickerEl.appendChild(tile);
           });
+          pickerEl.style.display = "block";
         }
       } catch (err) {
+        statusEl.style.display = "none";
         errEl.textContent = err.message || "Google sign-in failed.";
         errEl.style.display = "block";
       }
@@ -3812,12 +3862,12 @@
           size: "large",
           text: "signin_with",
           shape: "rectangular",
-          width: 318,
+          width: 300,
         });
       } else if (++tries < 40) {
         setTimeout(tryRenderGsi, 150);
       } else {
-        slot.innerHTML = '<span style="font-size:11px; color:#FFE082;">Google Sign-In script blocked or offline — use passcode below.</span>';
+        slot.innerHTML = '<span style="font-size:11px; color:#FFE082;">Google Sign-In could not load (check ad-blocker or connection).</span>';
       }
     };
     tryRenderGsi();
@@ -3860,6 +3910,10 @@
         try {
           const res = await apiPost("/api/auth/login", { username: u.username, passcode: pwInput.value });
           if (res.token) setAuthToken(res.token);
+          if (IS_GITHUB_MODE) {
+            saveGhSession(res.user, [res.user]);
+            updateRoleSwitcher([res.user], res.user);
+          }
           pwInput.value = "";
           await enterAuthenticatedApp(res.user);
         } catch (err) {
@@ -3877,36 +3931,49 @@
     });
   }
 
-  function renderGitHubConnectCard(errMsg = "") {
+  function renderGitHubConnectCard(errMsg = "", showManualForm = false) {
     const savedRepo = getSavedGhRepo();
     const savedTok = getSavedGhToken();
+    const expandForm = showManualForm || Boolean(errMsg) || Boolean(savedTok);
     loginUserList.innerHTML = `
       <div class="xp-login-offline">
-        <h3>Connect Private GitHub Database</h3>
-        <div style="font-size:11px; color:#E6EEFF; margin-bottom:10px;">
-          100% GitHub-hosted review storage. Enter your private data repo and Fine-Grained PAT (stored only in your browser).
-        </div>
-        <div style="display:flex; flex-direction:column; gap:7px;">
-          <label style="font-size:10.5px; color:#D4E4FF;">Private Repository (owner/repo)</label>
-          <input type="text" id="ghRepoInput" class="xp-tile-pw-input" value="${escHtml(savedRepo)}" placeholder="budnitzjacob-design/statcheck-data" />
-          <label style="font-size:10.5px; color:#D4E4FF;">GitHub Access Token (Contents: Read &amp; Write)</label>
-          <input type="password" id="ghTokenInput" class="xp-tile-pw-input" value="${escHtml(savedTok)}" placeholder="github_pat_... or ghp_..." autocomplete="off" />
-          <div style="display:flex; gap:8px; align-items:center; margin-top:4px; flex-wrap:wrap;">
-            <button type="button" id="ghConnectBtn" class="xp-btn active" style="padding:5px 14px;">Connect Repo →</button>
-            <a href="https://github.com/new?name=statcheck-data&visibility=private" target="_blank" rel="noopener" style="color:#FFE082; font-size:10.5px;">1. New Private Repo ↗</a>
-            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:#FFE082; font-size:10.5px;">2. New Token ↗</a>
+        <h3>${expandForm ? "Connect Private Study Database" : "Authorized Reviewer Access"}</h3>
+        ${!expandForm ? `
+          <div style="font-size:12px; color:#E6EEFF; line-height:1.5; margin-bottom:12px;">
+            To sign in with Google for the first time on this browser, open the <strong>private invite link</strong> sent by your study administrator.
           </div>
-          ${errMsg ? `<div class="xp-login-err" style="display:block;">${escHtml(errMsg)}</div>` : ""}
-        </div>
+          <button type="button" id="ghShowManualBtn" class="xp-btn" style="font-size:10.5px;">Administrator: Connect Repo Manually</button>
+        ` : `
+          <div style="font-size:11px; color:#E6EEFF; margin-bottom:10px;">
+            Enter your private GitHub data repo and Fine-Grained PAT (stored only in your browser).
+          </div>
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            <label style="font-size:10.5px; color:#D4E4FF;">Private Repository (owner/repo)</label>
+            <input type="text" id="ghRepoInput" class="xp-tile-pw-input" value="${escHtml(savedRepo)}" placeholder="budnitzjacob-design/statcheck-data" />
+            <label style="font-size:10.5px; color:#D4E4FF;">GitHub Access Token (Contents: Read &amp; Write)</label>
+            <input type="password" id="ghTokenInput" class="xp-tile-pw-input" value="${escHtml(savedTok)}" placeholder="github_pat_... or ghp_..." autocomplete="off" />
+            <div style="display:flex; gap:8px; align-items:center; margin-top:4px; flex-wrap:wrap;">
+              <button type="button" id="ghConnectBtn" class="xp-btn active" style="padding:5px 14px;">Connect Repo →</button>
+              <a href="https://github.com/new?name=statcheck-data&visibility=private" target="_blank" rel="noopener" style="color:#FFE082; font-size:10.5px;">1. New Private Repo ↗</a>
+              <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:#FFE082; font-size:10.5px;">2. New Token ↗</a>
+            </div>
+            ${errMsg ? `<div class="xp-login-err" style="display:block;">${escHtml(errMsg)}</div>` : ""}
+          </div>
+        `}
       </div>
     `;
+    const manualBtn = loginUserList.querySelector("#ghShowManualBtn");
+    if (manualBtn) {
+      manualBtn.addEventListener("click", () => renderGitHubConnectCard("", true));
+      return;
+    }
     const repoInp = loginUserList.querySelector("#ghRepoInput");
     const tokInp = loginUserList.querySelector("#ghTokenInput");
     const btn = loginUserList.querySelector("#ghConnectBtn");
     const doConnect = async () => {
       const r = (repoInp.value || "").trim();
       const t = (tokInp.value || "").trim();
-      if (!r || !t) { renderGitHubConnectCard("Enter both repository and access token."); return; }
+      if (!r || !t) { renderGitHubConnectCard("Enter both repository and access token.", true); return; }
       localStorage.setItem("rc_xp_gh_repo", r);
       localStorage.setItem("rc_xp_gh_token", t);
       ghBackend = null;
@@ -3978,18 +4045,86 @@
           });
           return;
         }
-        const bar = document.createElement("div");
-        bar.style.cssText = "display:flex; justify-content:space-between; align-items:center; font-size:10.5px; color:#D4E4FF; padding:0 4px 6px 4px; border-bottom:1px solid rgba(255,255,255,0.25); margin-bottom:4px;";
-        bar.innerHTML = `<span>${info.private ? "🔒" : "⚠"} ${escHtml(info.full_name)}</span><button type="button" id="ghChangeBtn" style="background:none; border:none; color:#FFE082; cursor:pointer; font-size:10.5px; text-decoration:underline;">Change repo</button>`;
-        bar.querySelector("#ghChangeBtn").addEventListener("click", () => renderGitHubConnectCard());
-        loginUserList.appendChild(bar);
-        if (acc.google_client_id) {
-          mountGitHubGoogleSignIn(gh, acc.google_client_id, acc.require_google, loginUserList);
+        const loginSubText = document.getElementById("loginSubText");
+        if (acc.google_client_id && acc.require_google) {
+          if (loginSubText) {
+            loginSubText.innerHTML = "To begin, sign in with your authorized Google account.<br/><br/>Blind reviewers review independently; disagreements are routed automatically to the Supervisor.";
+          }
+          mountGitHubGoogleSignIn(gh, acc.google_client_id, true, loginUserList);
+
+          // Tuck Admin recovery & repo switch neatly into the footer so collaborators see a clean Google Sign-In screen
+          const recoveryWrap = document.createElement("div");
+          recoveryWrap.id = "ghAdminRecoveryWrap";
+          recoveryWrap.style.display = "none";
+          recoveryWrap.style.marginTop = "8px";
+          loginUserList.appendChild(recoveryWrap);
+
+          if (footerRight) {
+            footerRight.innerHTML = `<span>Private Review Portal · Google Auth Enforced</span> &nbsp;·&nbsp; <button type="button" id="ghAdminRecoveryBtn" style="background:none; border:none; color:#FFE082; cursor:pointer; font-size:10.5px; text-decoration:underline; padding:0;">Admin Sign-In</button> &nbsp;·&nbsp; <button type="button" id="ghFooterRepoBtn" style="background:none; border:none; color:#C5D9FF; cursor:pointer; font-size:10.5px; text-decoration:underline; padding:0;">Repo</button>`;
+            footerRight.querySelector("#ghAdminRecoveryBtn").addEventListener("click", () => {
+              const show = recoveryWrap.style.display === "none";
+              recoveryWrap.style.display = show ? "block" : "none";
+              if (show && !recoveryWrap.children.length) {
+                const origAppend = loginUserList.appendChild.bind(loginUserList);
+                const adminOnly = acc.users.filter(u => u.role === "admin");
+                adminOnly.forEach(u => {
+                  const meta = ROLE_META[u.role] || { sub: u.role, icon: "🛡️", cls: "adm" };
+                  const tile = document.createElement("div");
+                  tile.className = "xp-user-tile selected";
+                  tile.innerHTML = `
+                    <div class="xp-user-avatar ${meta.cls}">${meta.icon}</div>
+                    <div class="xp-user-info">
+                      <div class="xp-user-name">${escHtml(u.display_name)} (Recovery)</div>
+                      <div class="xp-tile-pw-row" style="display:flex;">
+                        <input type="password" class="xp-tile-pw-input" placeholder="Admin passcode" autocomplete="current-password" />
+                        <button type="button" class="xp-tile-go-btn" title="Log On">→</button>
+                      </div>
+                      <div class="xp-login-err"></div>
+                    </div>
+                  `;
+                  const pwInput = tile.querySelector(".xp-tile-pw-input");
+                  const goBtn = tile.querySelector(".xp-tile-go-btn");
+                  const errBox = tile.querySelector(".xp-login-err");
+                  const doSub = async () => {
+                    errBox.style.display = "none";
+                    goBtn.disabled = true;
+                    try {
+                      const res = await apiPost("/api/auth/login", { username: u.username, passcode: pwInput.value });
+                      saveGhSession(res.user, [res.user]);
+                      updateRoleSwitcher([res.user], res.user);
+                      pwInput.value = "";
+                      await enterAuthenticatedApp(res.user);
+                    } catch (err) {
+                      errBox.textContent = err.message || "Incorrect passcode.";
+                      errBox.style.display = "block";
+                    } finally {
+                      goBtn.disabled = false;
+                    }
+                  };
+                  goBtn.addEventListener("click", doSub);
+                  pwInput.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); doSub(); } });
+                  recoveryWrap.appendChild(tile);
+                  pwInput.focus();
+                });
+                void origAppend;
+              }
+            });
+            footerRight.querySelector("#ghFooterRepoBtn").addEventListener("click", () => renderGitHubConnectCard("", true));
+          }
+        } else {
+          if (loginSubText) {
+            loginSubText.innerHTML = "To begin, sign in with Google or click your user account and enter your passcode.<br/><br/>Blind reviewers review independently; disagreements are routed automatically to the Supervisor.";
+          }
+          const bar = document.createElement("div");
+          bar.style.cssText = "display:flex; justify-content:space-between; align-items:center; font-size:10.5px; color:#D4E4FF; padding:0 4px 6px 4px; border-bottom:1px solid rgba(255,255,255,0.25); margin-bottom:4px;";
+          bar.innerHTML = `<span>${info.private ? "🔒" : "⚠"} ${escHtml(info.full_name)}</span><button type="button" id="ghChangeBtn" style="background:none; border:none; color:#FFE082; cursor:pointer; font-size:10.5px; text-decoration:underline;">Change repo</button>`;
+          bar.querySelector("#ghChangeBtn").addEventListener("click", () => renderGitHubConnectCard("", true));
+          loginUserList.appendChild(bar);
+          if (acc.google_client_id) {
+            mountGitHubGoogleSignIn(gh, acc.google_client_id, false, loginUserList);
+          }
+          renderUserTiles(acc.users);
         }
-        const visibleUsers = (acc.google_client_id && acc.require_google)
-          ? acc.users.filter(u => u.role === "admin")
-          : acc.users;
-        renderUserTiles(visibleUsers);
       } catch (err) {
         renderGitHubConnectCard(err.message || "Could not connect to GitHub repo.");
       }
@@ -4071,12 +4206,33 @@
     await flushPendingSave();
     if (IS_GITHUB_MODE) {
       if (ghBackend) ghBackend.logout();
+      saveGhSession(null);
+      updateRoleSwitcher([], null);
+      try { window.google?.accounts?.id?.disableAutoSelect(); } catch (_) {}
     } else {
       await fetch(apiUrl("/api/auth/logout"), { method: "POST", headers: authHeaders() }).catch(() => {});
       setAuthToken("");
     }
     showLoginScreen();
   });
+
+  const roleSwitchSelect = document.getElementById("roleSwitchSelect");
+  if (roleSwitchSelect) {
+    roleSwitchSelect.addEventListener("change", async () => {
+      if (!IS_GITHUB_MODE || !ghBackend) return;
+      const saved = loadGhSession();
+      const target = (saved?.matched_users || []).find(u => u.username === roleSwitchSelect.value);
+      if (!target) return;
+      await flushPendingSave();
+      ghBackend.currentUser = target;
+      await ghBackend.syncDataForRole(target.role);
+      saveGhSession(target, saved.matched_users);
+      state.itemsByKey = {};
+      state.indexByKey = {};
+      state.currentPaperPmid = null;
+      await enterAuthenticatedApp(target);
+    });
+  }
 
   /* ---------- Admin Control Panel Logic ---------- */
   function fmtBadge(st, reason = "") {
@@ -4279,10 +4435,10 @@
       const link = `${base}#gh_repo=${encodeURIComponent(repo)}&gh_token=${encodeURIComponent(tok)}`;
       try {
         await navigator.clipboard.writeText(link);
-        adminInviteBtn.textContent = "✓ Link Copied";
-        setTimeout(() => { adminInviteBtn.textContent = "🔗 Copy Invite Link"; }, 2200);
+        adminInviteBtn.textContent = "✓ Copied! Send to Reviewers";
+        setTimeout(() => { adminInviteBtn.textContent = "🔗 Copy Reviewer Sign-In Link"; }, 3000);
       } catch (_) {
-        prompt("Share this private collaborator link (token stays in URL fragment, never sent to servers):", link);
+        prompt("Send this private 1-click Google Sign-In link to your reviewers:", link);
       }
     });
   }
@@ -4553,6 +4709,20 @@
   /* ---------- Bootstrap: Check Session or Show Windows XP Log On Screen ---------- */
   async function init() {
     if (IS_GITHUB_MODE) {
+      const gh = ensureGhBackend();
+      const saved = loadGhSession();
+      if (gh && saved && saved.user) {
+        try {
+          await gh.loadAccounts();
+          gh.currentUser = saved.user;
+          await gh.syncDataForRole(saved.user.role);
+          updateRoleSwitcher(saved.matched_users || [saved.user], saved.user);
+          await enterAuthenticatedApp(saved.user);
+          return;
+        } catch (_) {
+          saveGhSession(null);
+        }
+      }
       await showLoginScreen();
       return;
     }

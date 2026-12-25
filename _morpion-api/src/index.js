@@ -11,6 +11,7 @@
 const SITE = "https://jacobbudnitz.com";
 const MIN_X = 0, MAX_X = 28, MIN_Y = 0, MAX_Y = 8;
 const DIRS = { "-": [1, 0], "|": [0, 1], "\\": [1, 1], "/": [1, -1] };
+const SMILEY = `${SITE}/images/webclip.png?v=20260606`; // the site's own preview image, used when a score has no card
 const OFFICIAL = [193, 190, 187, 185, 182, 178]; // verified records listed on the page
 const MAX_BODY = 1_200_000;
 const MAX_CARD = 700_000;
@@ -193,7 +194,13 @@ async function sharePage(env, id) {
 <meta property="og:image:alt" content="${esc(title)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${img}">` : `
-<meta name="twitter:card" content="summary">`;
+<meta property="og:image" content="${SMILEY}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Smiley face icon">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="${SMILEY}">`;
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>

@@ -1,0 +1,17 @@
+{
+  "entry": {
+    "id": "square-matching",
+    "title": "Matching and refining square packings",
+    "status": "Main theorem checked",
+    "scope": "Lean verifies both matching bounds, the rounding corollary and all 62 packing comparisons. The lower bounds for 28 and 354 still use external single-tile coverage checks.",
+    "artifacts": [
+      "manuscripts/square-matching.pdf",
+      "manuscripts/sources/square-matching.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/square-matching.pdf": "fa9d0485503fadbf8578c477d1ba34f5b5f174918cdc89ed58efff360bd6d4d6",
+    "manuscripts/sources/square-matching.zip": "9a1f24fbe1e8280226a3ca35f740a247850dfb169e1a84afdedc7c3cdb7af1eb"
+  },
+  "verification": "Lean 4.36.0. Local kernel replay of 13 additions, one module per process. See enclosed logs and reproduction scripts. Single-tile coverage hypotheses for both global bounds remain external."
+}

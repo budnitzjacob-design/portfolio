@@ -1,0 +1,4197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<title>Error Review Workbench — Research Checker</title>
+<script>
+  window.STATCHECK_API_BASE = "https://jb-statcheck.fly.dev";
+  window.STATCHECK_PDFJS_BASE = "./pdfjs";
+</script>
+<script src="./pdfjs/pdf.min.js"></script>
+<style>
+  :root {
+    --xp-bg: #ECE9D8;
+    --xp-bg-dark: #D8D2BD;
+    --xp-border-light: #FFFFFF;
+    --xp-border-mid: #ACA899;
+    --xp-border-dark: #716F64;
+    --xp-blue-border: #0054E3;
+    --xp-btn-border: #003C74;
+    --xp-panel-bg: #D6DFF7;
+    --xp-text: #000000;
+    --xp-muted: #4A4A4A;
+    --xp-green: #1E7A1E;
+    --xp-red: #B91C1C;
+    --xp-amber: #B45309;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: Tahoma, "MS Sans Serif", "Segoe UI", Arial, sans-serif;
+    font-size: 11px;
+    color: var(--xp-text);
+    background: #3A6EA5;
+  }
+
+  .xp-window {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    background: var(--xp-bg);
+    border: 3px solid var(--xp-blue-border);
+    box-shadow: inset 1px 1px 0 #3D95FF, inset -1px -1px 0 #00138C;
+  }
+
+  /* Luna Blue Title Bar */
+  .xp-titlebar {
+    height: 30px;
+    flex: 0 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px 0 8px;
+    background: linear-gradient(
+      180deg,
+      #0997FF 0%,
+      #0053EE 8%,
+      #0050EE 40%,
+      #0066FF 88%,
+      #005BFF 95%,
+      #003DD7 100%
+    );
+    color: #FFFFFF;
+    user-select: none;
+    gap: 8px;
+  }
+
+  .xp-title-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: bold;
+    font-size: 12px;
+    text-shadow: 1px 1px 1px #0A1883;
+    min-width: 0;
+  }
+
+  .xp-app-icon {
+    width: 16px;
+    height: 16px;
+    border-radius: 2px;
+    background: linear-gradient(135deg, #FFF59D 0%, #FFB300 60%, #E65100 100%);
+    border: 1px solid #002375;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #002375;
+    font-weight: bold;
+    text-shadow: none;
+    flex-shrink: 0;
+  }
+
+  .blind-badge {
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 3px;
+    text-shadow: none;
+    letter-spacing: 0.2px;
+    border: 1px solid rgba(255,255,255,0.55);
+  }
+  .blind-badge.blind { background: #143D99; color: #E0EEFF; }
+  .blind-badge.adj { background: #D97706; color: #FFFFFF; border-color: #FEF3C7; }
+  .blind-badge.admin { background: #1E7A1E; color: #FFFFFF; border-color: #BBF7D0; }
+
+  .xp-title-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .xp-logoff-btn {
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    color: #FFFFFF;
+    padding: 2px 9px;
+    border-radius: 3px;
+    border: 1px solid #FFD199;
+    background: linear-gradient(180deg, #F5A54A 0%, #D96B14 55%, #B84D06 100%);
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
+  }
+  .xp-logoff-btn:hover {
+    background: linear-gradient(180deg, #FFBC6B 0%, #EB7B1E 55%, #C95809 100%);
+  }
+
+  /* Classic Windows XP Welcome / Log On Screen */
+  .xp-login-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    background: #5A7EDC;
+    color: #FFFFFF;
+    user-select: none;
+  }
+  .xp-login-screen.hidden { display: none; }
+  .xp-login-top {
+    height: 68px;
+    flex: 0 0 68px;
+    background: #00309C;
+    border-bottom: 2px solid #FFFFFF;
+    box-shadow: 0 2px 0 #E59700;
+    display: flex;
+    align-items: center;
+    padding: 0 28px;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+  }
+  .xp-login-mid {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 22% 28%, #8BA9F2 0%, #5A7EDC 42%, #4869C8 100%);
+    padding: 24px;
+    gap: 36px;
+  }
+  .xp-login-left {
+    width: 310px;
+    text-align: right;
+    padding-right: 28px;
+    border-right: 1px solid rgba(255,255,255,0.45);
+  }
+  .xp-login-brand {
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow: 1px 2px 3px rgba(0,25,95,0.65);
+    margin-bottom: 8px;
+  }
+  .xp-login-sub {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #E6EEFF;
+  }
+  .xp-login-right {
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .xp-user-tile {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .xp-user-tile:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .xp-user-tile.selected {
+    background: linear-gradient(90deg, #1042A8 0%, rgba(16, 66, 168, 0.55) 100%);
+    border: 1px solid #9CC2FF;
+    box-shadow: 0 2px 6px rgba(0, 20, 80, 0.35);
+    cursor: default;
+  }
+  .xp-user-avatar {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border-radius: 5px;
+    border: 2px solid #FFFFFF;
+    box-shadow: 1px 2px 4px rgba(0,0,0,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    background: linear-gradient(135deg, #FFF59D 0%, #FFB74D 100%);
+  }
+  .xp-user-avatar.r1 { background: linear-gradient(135deg, #BBDEFB 0%, #2196F3 100%); }
+  .xp-user-avatar.r2 { background: linear-gradient(135deg, #C8E6C9 0%, #43A047 100%); }
+  .xp-user-avatar.sup { background: linear-gradient(135deg, #FFE082 0%, #FB8C00 100%); }
+  .xp-user-avatar.adm { background: linear-gradient(135deg, #E1BEE7 0%, #7B1FA2 100%); }
+  .xp-user-info { flex: 1 1 auto; min-width: 0; }
+  .xp-user-name { font-size: 15px; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,20,80,0.6); }
+  .xp-user-role { font-size: 11px; color: #D4E4FF; margin-top: 1px; }
+  .xp-tile-pw-row {
+    display: none;
+    margin-top: 8px;
+    gap: 6px;
+    align-items: center;
+  }
+  .xp-user-tile.selected .xp-tile-pw-row { display: flex; }
+  .xp-tile-pw-input {
+    flex: 1;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 12px;
+    padding: 4px 7px;
+    border: 1px solid #003C74;
+    border-radius: 3px;
+    background: #FFFFFF;
+    color: #000000;
+    outline: none;
+  }
+  .xp-tile-go-btn {
+    width: 28px;
+    height: 26px;
+    border-radius: 4px;
+    border: 1px solid #FFFFFF;
+    background: linear-gradient(180deg, #52C41A 0%, #2F8E16 100%);
+    color: #FFFFFF;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.35);
+  }
+  .xp-tile-go-btn:hover { background: linear-gradient(180deg, #6BD932 0%, #3CA81E 100%); }
+  .xp-login-err {
+    margin-top: 6px;
+    padding: 4px 8px;
+    background: #FFF2F0;
+    border: 1px solid #CF1322;
+    color: #A8071A;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: bold;
+    display: none;
+  }
+  .xp-google-wrap {
+    margin-bottom: 6px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+  }
+  .xp-google-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 8px 14px;
+    border-radius: 4px;
+    border: 1px solid #003C74;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F4F3EE 60%, #E3E1D8 100%);
+    color: #1F2937;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,20,80,0.35), inset 0 1px 0 #FFFFFF;
+  }
+  .xp-google-btn:hover {
+    box-shadow: inset 0 0 0 1px #FCC246, 0 2px 6px rgba(0,20,80,0.45);
+  }
+  .xp-google-g {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    color: #4285F4;
+    font-weight: bold;
+    font-size: 12px;
+  }
+  .xp-login-offline {
+    background: rgba(0, 35, 117, 0.55);
+    border: 1px solid #9CC2FF;
+    border-radius: 6px;
+    padding: 14px 16px;
+    color: #FFFFFF;
+    line-height: 1.5;
+    font-size: 12px;
+  }
+  .xp-login-offline h3 {
+    margin: 0 0 6px 0;
+    font-size: 14px;
+    color: #FFE082;
+  }
+  .xp-admin-empty-banner {
+    display: none;
+    background: #FFFBE6;
+    border: 1px solid #D97706;
+    border-radius: 3px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    color: #7A4B00;
+    font-size: 11.5px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .xp-admin-empty-banner.show { display: flex; }
+  .xp-login-bot {
+    height: 54px;
+    flex: 0 0 54px;
+    background: #00309C;
+    border-top: 2px solid #E59700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    font-size: 11px;
+    color: #C5D9FF;
+  }
+
+  /* Windows XP Administrator Control Panel */
+  .xp-admin-shell {
+    flex: 1 1 auto;
+    display: none;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--xp-bg);
+    overflow: hidden;
+  }
+  .xp-admin-shell.active { display: flex; }
+  .xp-admin-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background: linear-gradient(180deg, #F7F6F0 0%, #ECE9D8 65%, #DFDBC7 100%);
+    border-bottom: 1px solid var(--xp-border-mid);
+    gap: 8px;
+  }
+  .xp-admin-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 12px 14px 24px 14px;
+  }
+  .xp-admin-tab-panel { display: none; }
+  .xp-admin-tab-panel.active { display: block; }
+  .admin-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .admin-rev-card {
+    background: #FFFFFF;
+    border: 1px solid #7F9DB9;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .admin-rev-hdr {
+    padding: 6px 10px;
+    background: linear-gradient(90deg, #215DC6 0%, #3E77E5 100%);
+    color: #FFFFFF;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .admin-rev-body { padding: 9px 10px; }
+  .xp-prog-track {
+    height: 14px;
+    background: #FFFFFF;
+    border: 1px inset #7F9DB9;
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 6px 0;
+    padding: 1px;
+  }
+  .xp-prog-fill {
+    height: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      #2EB82E 0px,
+      #2EB82E 7px,
+      #FFFFFF 7px,
+      #FFFFFF 9px
+    );
+    transition: width 0.25s;
+  }
+  .admin-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .admin-kpi {
+    background: #FFFFFF;
+    border: 1px solid #9CB0CE;
+    padding: 7px 9px;
+    border-radius: 3px;
+  }
+  .admin-kpi-lbl { font-size: 10px; color: #3D5280; text-transform: uppercase; }
+  .admin-kpi-val { font-size: 16px; font-weight: bold; color: #002375; margin-top: 2px; }
+  .admin-section {
+    background: #FFFFFF;
+    border: 1px solid #9CB0CE;
+    border-radius: 3px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .admin-section-hdr {
+    background: linear-gradient(90deg, #EEF3FC 0%, #DCE6F7 100%);
+    border-bottom: 1px solid #B6C7E0;
+    padding: 6px 10px;
+    font-weight: bold;
+    color: #003C74;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  .admin-table th, .admin-table td {
+    padding: 5px 7px;
+    border-bottom: 1px solid #E5EBF5;
+    text-align: left;
+  }
+  .admin-table th {
+    background: #F4F7FC;
+    color: #1A3A6E;
+    font-weight: bold;
+    border-bottom: 1px solid #B6C7E0;
+  }
+  .admin-table tr:nth-child(even) td { background: #FAFBFD; }
+  .admin-table td.num, .admin-table th.num { text-align: right; }
+
+  .xp-win-controls { display: flex; gap: 3px; }
+  .xp-win-btn {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    border: 1px solid #FFFFFF;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 17px;
+    text-align: center;
+    background: linear-gradient(180deg, #5AA2FF 0%, #2468E6 50%, #1450CA 100%);
+    box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.3);
+  }
+  .xp-win-btn.close {
+    background: linear-gradient(180deg, #F08B73 0%, #D94626 50%, #B82914 100%);
+  }
+
+  /* Classic XP Buttons */
+  .xp-btn {
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 11px;
+    color: #000000;
+    padding: 3px 8px;
+    border: 1px solid var(--xp-btn-border);
+    border-radius: 3px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F4F3EE 45%, #E3E1D8 90%, #D6D3C8 100%);
+    box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -1px 0 #C9C6B8;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .xp-btn:hover:not(:disabled) {
+    box-shadow: inset 0 0 0 1px #FCC246, inset 0 -2px 2px #F5A724;
+  }
+  .xp-btn:active:not(:disabled) {
+    background: linear-gradient(180deg, #D5D2C6 0%, #E7E5DC 100%);
+    box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.25);
+  }
+  .xp-btn:disabled {
+    color: #8D8A7E;
+    border-color: #A09E93;
+    background: #ECE9D8;
+    cursor: not-allowed;
+  }
+  .xp-btn.active {
+    background: linear-gradient(180deg, #FFF8E1 0%, #FFE082 55%, #FBC02D 100%);
+    border-color: #003C74;
+    font-weight: bold;
+    box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -2px 0 #E59700;
+  }
+
+  .xp-btn-confirm {
+    font-weight: bold;
+    padding: 6px 15px;
+    font-size: 12px;
+    border-color: #1B5E20;
+    background: linear-gradient(180deg, #E8F8E8 0%, #B8E6B8 48%, #8ED38E 100%);
+    color: #0D3B0D;
+  }
+  .xp-btn-confirm:hover:not(:disabled) {
+    box-shadow: inset 0 0 0 1px #4CAF50, 0 0 0 1px #1B5E20;
+  }
+  .xp-btn-confirm.selected {
+    background: linear-gradient(180deg, #2E7D32 0%, #1B5E20 100%);
+    color: #FFFFFF;
+    box-shadow: inset 1px 1px 2px rgba(0,0,0,0.4);
+  }
+
+  .xp-btn-reject {
+    font-weight: bold;
+    padding: 6px 15px;
+    font-size: 12px;
+    border-color: #8B1A1A;
+    background: linear-gradient(180deg, #FDECEC 0%, #F7C2C2 48%, #ECA3A3 100%);
+    color: #5C0B0B;
+  }
+  .xp-btn-reject:hover:not(:disabled) {
+    box-shadow: inset 0 0 0 1px #E53935, 0 0 0 1px #8B1A1A;
+  }
+  .xp-btn-reject.selected {
+    background: linear-gradient(180deg, #C62828 0%, #8E0000 100%);
+    color: #FFFFFF;
+    box-shadow: inset 1px 1px 2px rgba(0,0,0,0.4);
+  }
+
+  /* Top Error-Type Toolbar */
+  .xp-type-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 8px;
+    background: linear-gradient(180deg, #F7F6F0 0%, #ECE9D8 65%, #DFDBC7 100%);
+    border-bottom: 1px solid var(--xp-border-mid);
+  }
+
+  .type-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    min-width: 0;
+  }
+
+  .type-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .xp-sep {
+    width: 1px;
+    height: 20px;
+    background: var(--xp-border-mid);
+    border-right: 1px solid #FFFFFF;
+    margin: 0 2px;
+    flex-shrink: 0;
+  }
+
+  .type-badge {
+    font-size: 10px;
+    font-weight: normal;
+    padding: 0 4px;
+    border-radius: 2px;
+    background: rgba(0, 60, 116, 0.1);
+    color: #003C74;
+  }
+  .type-badge.alert {
+    background: #FDE68A;
+    color: #92400E;
+    font-weight: bold;
+  }
+  .xp-btn.active .type-badge {
+    background: rgba(0, 0, 0, 0.14);
+    color: #000000;
+    font-weight: bold;
+  }
+
+  /* Sub-toolbar: Navigation + Search */
+  .xp-nav-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 8px;
+    background: var(--xp-bg);
+    border-bottom: 1px solid var(--xp-border-mid);
+    box-shadow: inset 0 1px 0 #FFFFFF;
+    flex-wrap: wrap;
+  }
+
+  .nav-group { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .nav-pos {
+    min-width: 62px;
+    text-align: center;
+    font-weight: bold;
+    padding: 2px 6px;
+    background: #FFFFFF;
+    border: 1px solid #7F9DB9;
+    color: #003C74;
+  }
+  .paper-meta-links { display: flex; align-items: center; gap: 5px; color: var(--xp-muted); margin-left: 2px; }
+  .paper-meta-links a { color: #0046D5; text-decoration: none; }
+  .paper-meta-links a:hover { text-decoration: underline; }
+
+  .search-group { display: flex; align-items: center; gap: 3px; }
+  .xp-input, .xp-select {
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 11px;
+    padding: 3px 5px;
+    border: 1px solid #7F9DB9;
+    background: #FFFFFF;
+    color: #000000;
+    outline: none;
+  }
+  .xp-input:focus, .xp-select:focus {
+    border-color: #0054E3;
+    box-shadow: 0 0 0 1px #6FA3F7;
+  }
+  #paperSearch { width: 185px; }
+  .search-count { min-width: 40px; text-align: center; color: var(--xp-muted); font-size: 10px; }
+
+  /* Main 3-Pane Workspace */
+  .xp-main {
+    flex: 1 1 auto;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Left Collapsible XP Directory */
+  .xp-directory {
+    width: 256px;
+    flex: 0 0 256px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 7px;
+    background: linear-gradient(180deg, #7BA2E7 0%, #6375D6 100%);
+    border-right: 1px solid #003C74;
+    overflow-y: auto;
+  }
+  .xp-directory.collapsed { display: none; }
+
+  .xp-card {
+    border-radius: 4px 4px 0 0;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
+  }
+  .xp-card.grow {
+    flex: 1 1 auto;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+  }
+  .xp-card-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    font-weight: bold;
+    font-size: 11px;
+    color: #215DC6;
+    background: linear-gradient(90deg, #FFFFFF 0%, #C6D3F7 100%);
+    border: 1px solid #FFFFFF;
+    border-bottom: none;
+    cursor: pointer;
+    user-select: none;
+  }
+  .xp-card-hdr.dark {
+    color: #FFFFFF;
+    background: linear-gradient(90deg, #215DC6 0%, #2763D5 70%, #3E77E5 100%);
+    border-color: #4A82EB;
+  }
+  .xp-card-body {
+    background: var(--xp-panel-bg);
+    border: 1px solid #FFFFFF;
+    border-top: none;
+    padding: 6px 7px;
+  }
+  .xp-card.grow .xp-card-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 3px;
+    background: #FFFFFF;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+  .stat-cell {
+    background: #FFFFFF;
+    border: 1px solid #A8BCEB;
+    padding: 3px 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .stat-lbl { color: #3D5280; font-size: 10px; }
+  .stat-val { font-weight: bold; font-size: 11.5px; color: #002375; }
+  .stat-val.green { color: var(--xp-green); }
+  .stat-val.red { color: var(--xp-red); }
+  .stat-val.amber { color: var(--xp-amber); }
+
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+    background: #FFFFFF;
+    border: 1px solid #A8BCEB;
+  }
+  .summary-table th, .summary-table td {
+    padding: 2.5px 4px;
+    border-bottom: 1px solid #E2E9FA;
+    text-align: right;
+  }
+  .summary-table th:first-child, .summary-table td:first-child { text-align: left; }
+  .summary-table th { background: #EEF3FC; color: #215DC6; font-weight: bold; }
+  .summary-table tr.clickable:hover { background: #FFF6D6; cursor: pointer; }
+  .summary-table tr.current-mod { background: #DCE8FC; font-weight: bold; }
+
+  .dir-actions { display: flex; gap: 4px; margin-top: 6px; }
+  .dir-actions .xp-btn { flex: 1; justify-content: center; font-size: 10px; padding: 3px 5px; }
+
+  .queue-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 5px;
+    border-bottom: 1px solid #EFEFEF;
+    cursor: pointer;
+    font-size: 11px;
+  }
+  .queue-item:hover { background: #EEF4FF; }
+  .queue-item.active { background: #316AC5; color: #FFFFFF; }
+  .queue-item.active .q-sub { color: #DCE8FF; }
+  .q-icon { width: 14px; text-align: center; font-weight: bold; flex-shrink: 0; }
+  .q-icon.confirmed { color: var(--xp-green); }
+  .q-icon.rejected { color: var(--xp-red); }
+  .q-icon.disagreement { color: #D97706; }
+  .q-icon.unreviewed { color: #8A8A8A; }
+  .queue-item.active .q-icon { color: #FFFFFF; }
+  .q-num { width: 22px; flex-shrink: 0; font-weight: bold; font-size: 10px; }
+  .q-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+  .q-sub { font-size: 10px; color: #666666; }
+
+  /* Center Paper Viewport (+ optional Side-by-Side Split) */
+  .xp-paper-pane {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    gap: 6px;
+    padding: 6px;
+    background: var(--xp-bg);
+    overflow: hidden;
+  }
+
+  .paper-col {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .paper-col-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3px 7px;
+    background: linear-gradient(90deg, #215DC6 0%, #3E77E5 100%);
+    color: #FFFFFF;
+    font-weight: bold;
+    font-size: 11px;
+    border: 1px solid #003C74;
+    border-bottom: none;
+  }
+  .xp-paper-pane.split .paper-col-bar { display: flex; }
+
+  .paper-scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    background: #FFFFFF;
+    border: 2px inset #ACA899;
+    padding: 18px 28px 36px 28px;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.62;
+    color: #212121;
+  }
+
+  /* Windows XP-Themed Custom PDF.js Viewer */
+  .xp-pdf-viewer {
+    flex: 1 1 auto;
+    display: none;
+    flex-direction: column;
+    min-height: 0;
+    border: 2px inset #ACA899;
+    background: var(--xp-bg);
+    overflow: hidden;
+  }
+  .xp-pdf-toolbar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 4px 6px;
+    background: linear-gradient(180deg, #F7F6F0 0%, #ECE9D8 65%, #DFDBC7 100%);
+    border-bottom: 1px solid var(--xp-border-mid);
+    flex-wrap: wrap;
+  }
+  .xp-pdf-tb-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .xp-pdf-page-ind {
+    font-size: 11px;
+    font-weight: bold;
+    color: #003C74;
+    background: #FFFFFF;
+    border: 1px solid #7F9DB9;
+    padding: 2px 6px;
+    min-width: 62px;
+    text-align: center;
+  }
+  .xp-pdf-zoom-lbl {
+    font-size: 10.5px;
+    font-weight: bold;
+    color: #333333;
+    min-width: 38px;
+    text-align: center;
+  }
+  .xp-pdf-flag-pill {
+    font-size: 10.5px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 3px;
+    border: 1px solid #D97706;
+    background: linear-gradient(180deg, #FFFBE6 0%, #FDE68A 100%);
+    color: #92400E;
+    cursor: pointer;
+    display: none;
+  }
+  .xp-pdf-flag-pill:hover {
+    background: linear-gradient(180deg, #FFFDF0 0%, #FCD34D 100%);
+  }
+  .xp-pdf-flag-pill.miss {
+    border-color: #9CB0CE;
+    background: #EEF3FC;
+    color: #3D5280;
+    cursor: default;
+  }
+  .xp-pdf-body {
+    flex: 1 1 auto;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .xp-pdf-sidebar {
+    width: 118px;
+    flex: 0 0 118px;
+    background: linear-gradient(180deg, #D6DFF7 0%, #C2D0F0 100%);
+    border-right: 1px solid #7F9DB9;
+    overflow-y: auto;
+    padding: 6px 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .xp-pdf-sidebar.collapsed {
+    display: none;
+  }
+  .xp-pdf-thumb {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 4px;
+    border: 1px solid #9CB0CE;
+    border-radius: 3px;
+    background: #F4F7FC;
+    cursor: pointer;
+    position: relative;
+  }
+  .xp-pdf-thumb:hover {
+    background: #FFF6D6;
+    border-color: #E59700;
+  }
+  .xp-pdf-thumb.active {
+    background: #316AC5;
+    border-color: #002868;
+    color: #FFFFFF;
+  }
+  .xp-pdf-thumb canvas {
+    display: block;
+    background: #FFFFFF;
+    border: 1px solid #8A9AB8;
+    max-width: 92px;
+    height: auto;
+  }
+  .xp-pdf-thumb-lbl {
+    font-size: 10px;
+    font-weight: bold;
+  }
+  .xp-pdf-thumb-flag {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    font-size: 9px;
+    background: #F59E0B;
+    color: #FFFFFF;
+    padding: 0 3px;
+    border-radius: 2px;
+    border: 1px solid #92400E;
+    font-weight: bold;
+  }
+  .xp-pdf-scroll {
+    flex: 1 1 auto;
+    overflow: auto;
+    background: #7A8EA8;
+    box-shadow: inset 1px 1px 4px rgba(0, 0, 0, 0.28);
+    padding: 12px 14px 28px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .xp-pdf-page {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid #4A5A70;
+    box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.28);
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .xp-pdf-page canvas {
+    display: block;
+  }
+  .xp-pdf-textlayer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    line-height: 1;
+    user-select: text;
+    -webkit-user-select: text;
+    z-index: 2;
+  }
+  .xp-pdf-textlayer span {
+    position: absolute;
+    white-space: pre;
+    color: transparent;
+    transform-origin: 0% 0%;
+    cursor: text;
+  }
+  .xp-pdf-textlayer ::selection {
+    background: rgba(49, 106, 197, 0.35);
+    color: transparent;
+  }
+  .xp-pdf-highlights {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .pdf-flag-box {
+    position: absolute;
+    background: rgba(255, 213, 79, 0.42);
+    border: 2px solid #D97706;
+    border-radius: 2px;
+    box-shadow: 0 0 0 2px rgba(254, 243, 199, 0.85);
+    pointer-events: none;
+  }
+  .pdf-flag-box.pulse {
+    animation: pdfFlagPulse 0.7s ease-in-out 2;
+  }
+  @keyframes pdfFlagPulse {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(254, 243, 199, 0.85); }
+    50% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0.65); }
+  }
+  .pdf-search-box {
+    position: absolute;
+    background: rgba(255, 255, 0, 0.45);
+    border: 1px solid #CA8A04;
+    border-radius: 1px;
+    pointer-events: none;
+  }
+  .pdf-search-box.current {
+    background: rgba(255, 150, 50, 0.58);
+    border: 2px solid #B45309;
+  }
+
+  .pmc-top-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #F0F4F8;
+    border: 1px solid #C6D5E6;
+    border-top: 3px solid #20558A;
+    padding: 6px 12px;
+    margin-bottom: 14px;
+    font-size: 11.5px;
+    color: #20558A;
+  }
+  .pmc-top-strip .pmc-brand { font-weight: bold; letter-spacing: 0.2px; }
+  .pmc-top-strip .pmc-ids { color: #4A5568; font-size: 11px; }
+
+  .pmc-fallback-bar {
+    background: #FFFBE6;
+    border: 1px solid #E5C365;
+    color: #7A5400;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 11px;
+    padding: 5px 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .paper-header {
+    border-bottom: 1px solid #D8DEE6;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  .paper-title { margin: 0 0 6px 0; font-size: 19px; line-height: 1.3; color: #112E51; font-weight: 700; }
+  .paper-byline { font-size: 12px; color: #4A5568; line-height: 1.4; }
+  .paper-loading { font-family: Tahoma, Arial, sans-serif; font-size: 12px; color: #003C74; padding: 28px; text-align: center; }
+
+  /* Authentic PMC Article Content Styling */
+  .jats-h2 { font-size: 16px; font-weight: 700; color: #112E51; border-bottom: 1px solid #D8DEE6; padding-bottom: 4px; margin: 22px 0 10px 0; }
+  .jats-h3 { font-size: 14px; font-weight: 700; color: #20558A; margin: 15px 0 6px 0; }
+  .jats-h4 { font-size: 13px; font-weight: 700; color: #333333; margin: 12px 0 4px 0; }
+  .paper-scroll p { margin: 0 0 11px 0; }
+  .jats-abstract { background: #F8FAFC; border: 1px solid #DCE4EE; border-left: 4px solid #20558A; padding: 10px 16px; margin-bottom: 16px; }
+  .jats-abstract .jats-h2 { margin-top: 2px; border-bottom: none; font-size: 15px; }
+  .jats-notice { font-family: Tahoma, Arial, sans-serif; font-size: 11px; background: #FFFBE6; border: 1px solid #E5C365; padding: 6px 9px; margin-bottom: 10px; }
+  .jats-table-wrap { margin: 16px 0; border: 1px solid #C6D5E6; background: #FFFFFF; font-size: 12px; }
+  .jats-table-wrap.flag-target { border: 2px solid #D97706; box-shadow: 0 0 0 3px #FEF3C7; }
+  .jats-table-header { background: #EEF3F8; padding: 7px 10px; border-bottom: 1px solid #C6D5E6; line-height: 1.4; }
+  .jats-table-label { font-weight: 700; color: #20558A; }
+  .jats-table-scroll { overflow-x: auto; }
+  .jats-table { width: 100%; border-collapse: collapse; background: #FFFFFF; font-size: 12px; }
+  .jats-table th, .jats-table td { border-top: 1px solid #D8DEE6; border-bottom: 1px solid #D8DEE6; border-left: 1px solid #E8EDF3; border-right: 1px solid #E8EDF3; padding: 5px 8px; vertical-align: top; text-align: left; }
+  .jats-table thead th { background: #F4F7FA; border-top: 2px solid #20558A; border-bottom: 2px solid #9EB3C8; font-weight: 700; color: #112E51; }
+  .jats-table tr:nth-child(even) td { background: #FAFBFD; }
+  .jats-table-foot { padding: 6px 10px; font-size: 11px; color: #555555; border-top: 1px solid #D8DEE6; background: #FAFBFD; }
+  .jats-table-empty { padding: 9px; color: #666666; font-style: italic; }
+  .jats-fig { font-size: 12px; background: #F8FAFC; border: 1px solid #DCE4EE; padding: 8px 10px; margin: 12px 0; }
+  .jats-box { border-left: 3px solid #20558A; margin: 10px 0; padding: 6px 12px; background: #F8FAFC; }
+  .xref-link { color: #20558A; text-decoration: none; }
+  .xref-link:hover { text-decoration: underline; }
+  .xref-bibr { color: #20558A; font-size: 0.85em; }
+
+  .view-mode-group { display: inline-flex; align-items: center; gap: 2px; margin: 0 2px; }
+
+  .jats-table td.flag-cell, .jats-table th.flag-cell { background: #FFE58F !important; outline: 2px solid #D97706; }
+  mark.flag-hit { background: #FFE58F; color: #000000; outline: 2px solid #D97706; border-radius: 2px; padding: 0 1px; }
+  mark.search-hit { background: #FFFF00; color: #000000; padding: 0; }
+  mark.search-hit.current { background: #FF9632; color: #000000; outline: 1px solid #A84300; }
+
+  /* Right Collapsible XP Stat Calculator Dock */
+  .xp-calc-dock {
+    width: 325px;
+    flex: 0 0 325px;
+    display: flex;
+    flex-direction: column;
+    background: var(--xp-bg);
+    border-left: 1px solid var(--xp-border-mid);
+    box-shadow: inset 1px 0 0 #FFFFFF;
+    overflow: hidden;
+  }
+  .xp-calc-dock.collapsed { display: none; }
+
+  .calc-dock-hdr {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    background: linear-gradient(90deg, #215DC6 0%, #3E77E5 100%);
+    color: #FFFFFF;
+    font-weight: bold;
+    font-size: 11px;
+  }
+
+  .calc-tabs {
+    flex: 0 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 5px 6px 0 6px;
+    background: #DFDBC7;
+    border-bottom: 1px solid #919B9C;
+  }
+
+  .calc-tab {
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 10.5px;
+    padding: 4px 7px;
+    border: 1px solid #919B9C;
+    border-bottom: none;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(180deg, #FFFFFF 0%, #ECE9D8 100%);
+    color: #333333;
+    cursor: pointer;
+    position: relative;
+    top: 1px;
+  }
+  .calc-tab:hover { background: #FFFDF0; }
+  .calc-tab.active {
+    background: #FCFCFA;
+    color: #003C74;
+    font-weight: bold;
+    border-top: 2px solid #E59700;
+    padding-bottom: 5px;
+    z-index: 2;
+  }
+
+  .calc-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 8px;
+    background: #FCFCFA;
+  }
+
+  .calc-panel { display: none; }
+  .calc-panel.active { display: block; }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    margin-bottom: 7px;
+  }
+  .calc-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .calc-field { display: flex; flex-direction: column; gap: 2px; }
+  .calc-field label { font-size: 10px; font-weight: bold; color: #3D5280; }
+  .calc-field input, .calc-field select { width: 100%; }
+
+  .calc-res-box {
+    background: #F4F7FC;
+    border: 1px solid #9CB0CE;
+    border-radius: 3px;
+    padding: 7px 8px;
+    margin-top: 6px;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+  .calc-res-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 2px 0;
+    border-bottom: 1px dotted #D2DCEB;
+    gap: 6px;
+  }
+  .calc-res-row:last-child { border-bottom: none; }
+  .calc-k { color: #3D5280; font-size: 10.5px; }
+  .calc-v { font-weight: bold; color: #002375; text-align: right; }
+  .calc-v.ok { color: var(--xp-green); }
+  .calc-v.bad { color: var(--xp-red); }
+  .calc-v.warn { color: var(--xp-amber); }
+
+  .calc-chip {
+    display: inline-block;
+    font-size: 10px;
+    padding: 1px 5px;
+    margin: 2px 3px 0 0;
+    border-radius: 2px;
+    border: 1px solid #7F9DB9;
+    background: #FFFFFF;
+    color: #003C74;
+    cursor: pointer;
+  }
+  .calc-chip:hover { background: #FFF6D6; border-color: #E59700; }
+
+  .calc-mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+    margin-top: 5px;
+    background: #FFFFFF;
+    border: 1px solid #B6C7E0;
+  }
+  .calc-mini-table th, .calc-mini-table td {
+    border: 1px solid #D6DEEB;
+    padding: 2.5px 3px;
+    text-align: left;
+  }
+  .calc-mini-table th { background: #EEF3FC; color: #003C74; }
+  .calc-mini-table input[type="text"], .calc-mini-table input[type="number"] {
+    width: 100%;
+    font-size: 10px;
+    padding: 1px 2px;
+    border: 1px solid #C5D2E6;
+  }
+
+  .fp-match-banner {
+    display: none;
+    background: #FFFBE6;
+    border: 1px solid #D97706;
+    border-radius: 3px;
+    padding: 7px 8px;
+    margin-bottom: 8px;
+    font-size: 11px;
+  }
+  .fp-match-banner.show { display: block; }
+
+  /* Classic XP Basic Calculator Keypad */
+  .xp-keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .xp-keypad .xp-btn { justify-content: center; padding: 5px 4px; font-weight: bold; }
+  .calc-tape {
+    margin-top: 7px;
+    max-height: 120px;
+    overflow-y: auto;
+    background: #FFFFFF;
+    border: 1px inset #ACA899;
+    padding: 4px 6px;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+  }
+
+  /* Bottom Error Panel + Adjudication Strip + Actions */
+  .xp-bottom {
+    flex: 0 0 auto;
+    background: var(--xp-bg);
+    border-top: 2px solid #FFFFFF;
+    box-shadow: inset 0 1px 0 var(--xp-border-mid);
+    padding: 6px 8px 7px 8px;
+  }
+
+  .adj-strip {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 5px 10px;
+    margin-bottom: 5px;
+    background: #FFFBEB;
+    border: 1px solid #D97706;
+    border-radius: 3px;
+    font-size: 11px;
+    flex-wrap: wrap;
+  }
+  .adj-strip.show { display: flex; }
+  .adj-rev-card { display: flex; align-items: center; gap: 5px; }
+  .adj-tag {
+    font-weight: bold;
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .adj-tag.confirmed { background: #DCFCE7; color: #14532D; border: 1px solid #227D22; }
+  .adj-tag.rejected { background: #FEE2E2; color: #7F1D1D; border: 1px solid #B91C1C; }
+  .adj-tag.unreviewed { background: #ECE9D8; color: #555555; border: 1px solid #ACA899; }
+
+  .xp-error-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 1px solid #B5B2A5;
+    border-radius: 4px;
+    background: #F5F4EE;
+    box-shadow: inset 1px 1px 0 #FFFFFF;
+    padding: 7px 11px;
+  }
+
+  .err-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .err-row { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+  .err-tag { display: inline-block; min-width: 60px; font-weight: bold; font-size: 11px; color: #003C74; text-transform: uppercase; }
+  .err-val { font-size: 13px; font-weight: bold; color: #9A1B1B; word-break: break-word; }
+  .exp-val { font-size: 13px; font-weight: bold; color: #165B16; word-break: break-word; }
+  .loc-pill { font-size: 10px; padding: 1px 5px; background: #E2E9FA; border: 1px solid #9CB0CE; color: #003C74; border-radius: 2px; }
+  .verdict-pill { font-size: 10px; font-weight: bold; padding: 1px 6px; border-radius: 2px; text-transform: uppercase; }
+  .verdict-pill.confirmed { background: #DCFCE7; border: 1px solid #227D22; color: #14532D; }
+  .verdict-pill.rejected { background: #FEE2E2; border: 1px solid #B91C1C; color: #7F1D1D; }
+
+  .err-actions-wrap { flex: 0 0 auto; display: flex; align-items: flex-end; gap: 8px; }
+  .reject-box-wrap { display: none; flex-direction: column; gap: 2px; width: 265px; }
+  .reject-box-wrap.open { display: flex; }
+  .reject-box-label { font-size: 10px; font-weight: bold; color: #8B1A1A; display: flex; justify-content: space-between; }
+  #rejectReason {
+    width: 100%;
+    height: 42px;
+    resize: none;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 11px;
+    padding: 4px 6px;
+    border: 1px solid #8B1A1A;
+    background: #FFFFFF;
+    color: #000000;
+    outline: none;
+  }
+  #rejectReason:focus { box-shadow: 0 0 0 1px #E57373; }
+  .action-buttons { display: flex; gap: 6px; align-items: center; }
+
+  /* Classic XP Status Bar */
+  .xp-statusbar {
+    flex: 0 0 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    background: var(--xp-bg);
+    border-top: 1px solid var(--xp-border-mid);
+    padding: 1px 4px;
+    gap: 4px;
+    font-size: 10px;
+    color: #333333;
+    user-select: none;
+  }
+  .status-panel {
+    height: 18px;
+    line-height: 16px;
+    padding: 0 7px;
+    border: 1px inset #CFCBB8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .status-panel.grow { flex: 1 1 auto; }
+  .status-panel.save-ok { color: var(--xp-green); font-weight: bold; min-width: 110px; text-align: center; }
+  .status-panel.saving { color: #9A5B00; font-weight: bold; min-width: 110px; text-align: center; }
+</style>
+</head>
+<body>
+<!-- Windows XP Welcome / Log On Screen -->
+<div class="xp-login-screen" id="loginScreen">
+  <div class="xp-login-top">
+    <span>Research Checker — Error Review Workbench</span>
+  </div>
+  <div class="xp-login-mid">
+    <div class="xp-login-left">
+      <div class="xp-login-brand">Error Review Workbench</div>
+      <div class="xp-login-sub">
+        To begin, click your user account and enter your passcode.<br/><br/>
+        Blind reviewers review independently; disagreements are routed automatically to the Supervisor.
+      </div>
+    </div>
+    <div class="xp-login-right" id="loginUserList"></div>
+  </div>
+  <div class="xp-login-bot">
+    <span>Windows XP Review Edition · Auto-Save &amp; Strict Blinding Active</span>
+    <span id="loginFooterRight">Private Review Portal · Authorized Collaborators Only</span>
+  </div>
+</div>
+
+<div class="xp-window" id="appWindow" style="display:none;">
+  <!-- Title Bar -->
+  <div class="xp-titlebar">
+    <div class="xp-title-left">
+      <span class="xp-app-icon">✓</span>
+      <span>Error Review Workbench</span>
+      <span class="blind-badge blind" id="blindBadge">Not signed in</span>
+    </div>
+    <div class="xp-title-right">
+      <button class="xp-logoff-btn" id="logOffBtn" title="Sign out and switch account">Log Off</button>
+      <div class="xp-win-controls" aria-hidden="true">
+        <div class="xp-win-btn">_</div>
+        <div class="xp-win-btn">□</div>
+        <div class="xp-win-btn close">×</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Administrator Control Panel (shown only when signed in as admin) -->
+  <div class="xp-admin-shell" id="adminShell">
+    <div class="xp-admin-bar">
+      <div style="display:flex; gap:5px; align-items:center;">
+        <button class="xp-btn active" data-admin-tab="overview">📊 Progress Overview</button>
+        <button class="xp-btn" data-admin-tab="audit">📋 All Reviews Audit</button>
+        <button class="xp-btn" data-admin-tab="accounts">👥 Accounts &amp; Passcodes</button>
+      </div>
+      <div style="display:flex; gap:5px; align-items:center;">
+        <input type="file" id="adminImportFile" accept=".json,application/json" style="display:none;" />
+        <button class="xp-btn" id="adminImportBtn" title="Import a JSON error sample bundle into the review queue">📤 Import Sample JSON</button>
+        <button class="xp-btn" id="adminRefreshBtn">↻ Refresh</button>
+        <button class="xp-btn active" id="adminExportBtn">📥 Export Full CSV</button>
+      </div>
+    </div>
+    <div class="xp-admin-body">
+      <!-- Tab 1: Progress Overview -->
+      <div class="xp-admin-tab-panel active" id="admin-tab-overview">
+        <div class="xp-admin-empty-banner" id="adminEmptyBanner">
+          <span><strong>Queue is empty (0 errors loaded).</strong> Ready whenever you want to load your review batch.</span>
+          <button class="xp-btn" id="adminEmptyImportBtn">📤 Import Sample JSON</button>
+        </div>
+        <div class="admin-cards-grid" id="adminReviewerCards"></div>
+        <div class="admin-kpi-strip" id="adminKpiStrip"></div>
+        <div class="admin-section">
+          <div class="admin-section-hdr">
+            <span>Progress &amp; Consensus by Error Type</span>
+            <span style="font-weight:normal; font-size:10px;">Live counts across Reviewer 1, Reviewer 2, and Supervisor</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="admin-table" id="adminModulesTable">
+              <thead>
+                <tr>
+                  <th>Error Type</th>
+                  <th class="num">Sample</th>
+                  <th class="num">R1 Done</th>
+                  <th class="num">R2 Done</th>
+                  <th class="num">Both</th>
+                  <th class="num">Agree %</th>
+                  <th class="num">κ</th>
+                  <th class="num">Disag.</th>
+                  <th class="num">Pend ⚡</th>
+                  <th class="num">Final ✓</th>
+                  <th class="num">Final ✕</th>
+                  <th class="num">Final PPV (95% CI)</th>
+                  <th class="num">Sample</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="admin-section">
+          <div class="admin-section-hdr">
+            <span>Recent Review Activity</span>
+            <span style="font-weight:normal; font-size:10px;">Latest 40 verdicts across all reviewers</span>
+          </div>
+          <div style="max-height:240px; overflow-y:auto;">
+            <table class="admin-table" id="adminRecentTable">
+              <thead>
+                <tr><th>Time</th><th>User</th><th>Type</th><th>#</th><th>PMID</th><th>Verdict</th><th>Snippet / Note</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: All Reviews Audit -->
+      <div class="xp-admin-tab-panel" id="admin-tab-audit">
+        <div style="display:flex; gap:6px; align-items:center; margin-bottom:8px; flex-wrap:wrap;">
+          <label style="font-weight:bold; color:#003C74;">Type:</label>
+          <select id="adminAuditMod" class="xp-select">
+            <option value="ALL">All Error Types</option>
+            <option value="count_pct">Count / %</option>
+            <option value="statcheck">Statcheck</option>
+            <option value="ratio_ci">Ratio / CI</option>
+            <option value="granularity">GRIM / GRIMMER</option>
+            <option value="variance_homogeneity">SD Homogeneity</option>
+            <option value="fingerprint">Cloned Table</option>
+            <option value="carlisle_barnett">Table 1 Disp.</option>
+          </select>
+          <label style="font-weight:bold; color:#003C74;">Filter:</label>
+          <select id="adminAuditFilter" class="xp-select">
+            <option value="all">All Sampled Items</option>
+            <option value="reviewed">Any Review Logged</option>
+            <option value="disagreements">Disagreements Only</option>
+            <option value="pending_tiebreak">Pending Supervisor Tie-Break</option>
+            <option value="rejected">Rejected / False Flag</option>
+          </select>
+          <span id="adminAuditCount" style="color:#4A4A4A; margin-left:6px;"></span>
+        </div>
+        <div class="admin-section">
+          <div style="max-height:calc(100vh - 190px); overflow:auto;">
+            <table class="admin-table" id="adminAuditTable">
+              <thead>
+                <tr><th>Type</th><th>#</th><th>PMID</th><th>Flagged Error</th><th>Reviewer 1</th><th>Reviewer 2</th><th>Supervisor</th><th>Final</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Accounts & Passcodes -->
+      <div class="xp-admin-tab-panel" id="admin-tab-accounts">
+        <div class="admin-section" style="max-width:860px;">
+          <div class="admin-section-hdr">
+            <span>User Accounts, Google Allowlist &amp; Passcodes</span>
+            <span style="font-weight:normal; font-size:10px;">Set Google email per role for Sign in with Google</span>
+          </div>
+          <div style="padding:10px;" id="adminAccountsBox"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reviewer / Supervisor Workbench Wrapper -->
+  <div id="reviewShell" style="display:none; flex-direction:column; flex:1 1 auto; min-height:0; overflow:hidden;">
+
+  <!-- Top Bar: Directory Toggle + Error Type Buttons + Calculator Toggle -->
+  <div class="xp-type-bar">
+    <div class="type-bar-left">
+      <button class="xp-btn active" id="toggleDirBtn" title="Show/hide directory (Alt+D)">
+        <span>📁</span><span>Directory</span>
+      </button>
+      <div class="xp-sep"></div>
+      <div id="moduleButtons" style="display:flex; gap:4px; align-items:center;"></div>
+    </div>
+    <div class="type-bar-right">
+      <button class="xp-btn active" id="toggleCalcBtn" title="Show/hide statistical calculators (Alt+C)">
+        <span>🧮</span><span>Calculators</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Sub-toolbar: Navigation + Matched Paper Split + Search -->
+  <div class="xp-nav-bar">
+    <div class="nav-group">
+      <button class="xp-btn" id="prevBtn" title="Previous (←)">◀</button>
+      <span class="nav-pos" id="navPos">0 / 0</span>
+      <button class="xp-btn" id="nextBtn" title="Next (→)">▶</button>
+      <button class="xp-btn" id="nextUnrevBtn" title="Jump to next unreviewed error">Next Unreviewed</button>
+      <div class="view-mode-group" title="Switch between Official PMC PDF and PMC Article HTML (Alt+P)">
+        <button class="xp-btn active" id="viewPdfBtn">📄 PMC PDF</button>
+        <button class="xp-btn" id="viewArticleBtn">🏛 PMC Article</button>
+      </div>
+      <button class="xp-btn" id="jumpFlagBtn" title="Highlight &amp; scroll to exact flagged location">Jump to Flag</button>
+      <button class="xp-btn" id="adjFilterBtn" style="display:none;" title="Toggle between Disagreements Only and All Items">Disagreements Only</button>
+      <button class="xp-btn" id="compareSplitBtn" style="display:none;" title="View cloned paper side by side">⇄ Compare Matched Paper</button>
+      <div class="paper-meta-links" id="paperLinks"></div>
+    </div>
+
+    <div class="search-group">
+      <input type="text" id="paperSearch" class="xp-input" placeholder="Find in paper (Ctrl+F)" autocomplete="off" />
+      <span class="search-count" id="searchCount"></span>
+      <button class="xp-btn" id="searchPrevBtn" title="Previous match (Shift+Enter)">▲</button>
+      <button class="xp-btn" id="searchNextBtn" title="Next match (Enter)">▼</button>
+      <button class="xp-btn" id="searchClearBtn" title="Clear search (Esc)">×</button>
+    </div>
+  </div>
+
+  <!-- Main 3-Pane Workspace -->
+  <div class="xp-main">
+    <!-- Left Collapsible XP Directory -->
+    <aside class="xp-directory" id="directoryPane">
+      <div class="xp-card">
+        <div class="xp-card-hdr dark" id="summaryCardHdr">
+          <span id="summaryHdrTitle">Review Summary</span>
+          <span id="summaryChev">▾</span>
+        </div>
+        <div class="xp-card-body" id="summaryCardBody">
+          <div class="summary-grid" id="currentStatsGrid"></div>
+          <table class="summary-table" id="allTypesTable">
+            <thead id="allTypesThead"></thead>
+            <tbody></tbody>
+          </table>
+          <div class="dir-actions">
+            <button class="xp-btn" id="addMoreBtn" title="Add 25 more random errors of this type">+25 Random</button>
+            <button class="xp-btn" id="exportCsvBtn" title="Download review results as CSV">Export CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="xp-card grow">
+        <div class="xp-card-hdr" id="queueCardHdr">
+          <span id="queueTitle">Sample Queue</span>
+          <span id="queueSub" style="font-weight:normal; font-size:10px;"></span>
+        </div>
+        <div class="xp-card-body" id="queueList"></div>
+      </div>
+    </aside>
+
+    <!-- Center Paper Full-Text (+ Optional Side-by-Side Cloned Paper) -->
+    <main class="xp-paper-pane" id="paperPane">
+      <div class="paper-col" id="primaryPaperCol">
+        <div class="paper-col-bar" id="primaryColBar"><span>Primary Paper</span></div>
+        <div class="xp-pdf-viewer" id="primaryPdfViewer">
+          <div class="xp-pdf-toolbar">
+            <div class="xp-pdf-tb-group">
+              <button class="xp-btn" data-pdf-act="pages" title="Show/hide page thumbnails">📑 Pages</button>
+              <div class="xp-sep"></div>
+              <button class="xp-btn" data-pdf-act="prev" title="Previous page">▲</button>
+              <span class="xp-pdf-page-ind" data-pdf-el="pageInd">0 / 0</span>
+              <button class="xp-btn" data-pdf-act="next" title="Next page">▼</button>
+              <div class="xp-sep"></div>
+              <button class="xp-btn" data-pdf-act="zoomOut" title="Zoom out">−</button>
+              <span class="xp-pdf-zoom-lbl" data-pdf-el="zoomLbl">100%</span>
+              <button class="xp-btn" data-pdf-act="zoomIn" title="Zoom in">+</button>
+              <button class="xp-btn" data-pdf-act="fit" title="Fit page width">Fit</button>
+            </div>
+            <button class="xp-pdf-flag-pill" data-pdf-act="jumpFlag" data-pdf-el="flagPill"></button>
+          </div>
+          <div class="xp-pdf-body">
+            <div class="xp-pdf-sidebar collapsed" data-pdf-el="sidebar"></div>
+            <div class="xp-pdf-scroll" data-pdf-el="scroll"></div>
+          </div>
+        </div>
+        <div class="paper-scroll" id="paperScroll" tabindex="0">
+          <div class="paper-loading">Loading...</div>
+        </div>
+      </div>
+      <div class="paper-col" id="matchedPaperCol" style="display:none;">
+        <div class="paper-col-bar">
+          <span id="matchedColTitle">Matched Paper</span>
+          <button class="xp-btn" id="closeSplitBtn" style="padding:1px 6px; font-size:10px;">✕ Close</button>
+        </div>
+        <div class="xp-pdf-viewer" id="matchedPdfViewer">
+          <div class="xp-pdf-toolbar">
+            <div class="xp-pdf-tb-group">
+              <button class="xp-btn" data-pdf-act="pages" title="Show/hide page thumbnails">📑 Pages</button>
+              <button class="xp-btn" data-pdf-act="prev">▲</button>
+              <span class="xp-pdf-page-ind" data-pdf-el="pageInd">0 / 0</span>
+              <button class="xp-btn" data-pdf-act="next">▼</button>
+              <button class="xp-btn" data-pdf-act="zoomOut">−</button>
+              <span class="xp-pdf-zoom-lbl" data-pdf-el="zoomLbl">100%</span>
+              <button class="xp-btn" data-pdf-act="zoomIn">+</button>
+              <button class="xp-btn" data-pdf-act="fit">Fit</button>
+            </div>
+            <button class="xp-pdf-flag-pill" data-pdf-act="jumpFlag" data-pdf-el="flagPill"></button>
+          </div>
+          <div class="xp-pdf-body">
+            <div class="xp-pdf-sidebar collapsed" data-pdf-el="sidebar"></div>
+            <div class="xp-pdf-scroll" data-pdf-el="scroll"></div>
+          </div>
+        </div>
+        <div class="paper-scroll" id="matchedPaperScroll">
+          <div class="paper-loading">Select a Cloned Table item to compare.</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Collapsible XP Stat Calculator Dock -->
+    <aside class="xp-calc-dock" id="calcDock">
+      <div class="calc-dock-hdr">
+        <span>🧮 Stat Calculators</span>
+        <button class="xp-btn" id="resetCalcBtn" style="padding:1px 6px; font-size:10px;" title="Reload inputs from current flagged error">↻ From Flag</button>
+      </div>
+      <div class="calc-tabs" id="calcTabs">
+        <button class="calc-tab active" data-calc="count_pct">%</button>
+        <button class="calc-tab" data-calc="statcheck">p-val</button>
+        <button class="calc-tab" data-calc="ratio_ci">Ratio/CI</button>
+        <button class="calc-tab" data-calc="granularity">GRIM</button>
+        <button class="calc-tab" data-calc="variance_homogeneity">SD / F</button>
+        <button class="calc-tab" data-calc="carlisle_barnett">T1 / t</button>
+        <button class="calc-tab" data-calc="basic">Calc</button>
+      </div>
+      <div class="calc-body">
+        <!-- Cloned Table Context Card (shown automatically for fingerprint flags) -->
+        <div class="fp-match-banner" id="fpMatchBanner">
+          <div style="font-weight:bold; color:#92400E; margin-bottom:4px;">Cloned Table Comparison</div>
+          <div id="fpMatchDetails" style="margin-bottom:6px; font-size:10.5px;"></div>
+          <button class="xp-btn active" id="fpOpenSplitBtn" style="width:100%; justify-content:center;">⇄ Open Side-by-Side Comparison</button>
+        </div>
+
+        <!-- 1. Count / % Calculator -->
+        <div class="calc-panel active" id="calc-count_pct">
+          <div class="calc-grid three">
+            <div class="calc-field"><label>n (count)</label><input id="cp-n" class="xp-input" type="text" /></div>
+            <div class="calc-field"><label>N (total)</label><input id="cp-N" class="xp-input" type="text" /></div>
+            <div class="calc-field"><label>Reported %</label><input id="cp-pct" class="xp-input" type="text" /></div>
+          </div>
+          <div class="calc-res-box" id="res-count_pct">Enter n and N to compute.</div>
+        </div>
+
+        <!-- 2. Statcheck P-Value Calculator -->
+        <div class="calc-panel" id="calc-statcheck">
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label>Test Type</label>
+              <select id="sc-type" class="xp-select">
+                <option value="t">t (two-sided)</option>
+                <option value="F">F (df1, df2)</option>
+                <option value="chi2">χ² (df)</option>
+                <option value="r">r (df = n-2)</option>
+                <option value="Z">Z (two-sided)</option>
+              </select>
+            </div>
+            <div class="calc-field"><label>Statistic Value</label><input id="sc-val" class="xp-input" type="text" /></div>
+          </div>
+          <div class="calc-grid three">
+            <div class="calc-field"><label>df1 / df</label><input id="sc-df1" class="xp-input" type="text" /></div>
+            <div class="calc-field"><label>df2 (for F)</label><input id="sc-df2" class="xp-input" type="text" /></div>
+            <div class="calc-field"><label>Bonf. k</label><input id="sc-bonf" class="xp-input" type="number" min="1" value="1" /></div>
+          </div>
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label>Op</label>
+              <select id="sc-op" class="xp-select">
+                <option value="=">=</option>
+                <option value="<">&lt;</option>
+                <option value=">">&gt;</option>
+                <option value="≤">≤</option>
+                <option value="≥">≥</option>
+              </select>
+            </div>
+            <div class="calc-field"><label>Reported p</label><input id="sc-prep" class="xp-input" type="text" /></div>
+          </div>
+          <div class="calc-res-box" id="res-statcheck">Enter statistic &amp; df to compute p.</div>
+        </div>
+
+        <!-- 3. Ratio / CI Calculator -->
+        <div class="calc-panel" id="calc-ratio_ci">
+          <div class="calc-grid three">
+            <div class="calc-field"><label>Estimate</label><input id="rc-est" class="xp-input" type="text" /></div>
+            <div class="calc-field"><label>CI Lower</label><input id="rc-lo" class="xp-input" type="text" /></div>
+            <div class="calc-field"><label>CI Upper</label><input id="rc-hi" class="xp-input" type="text" /></div>
+          </div>
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label>CI Level</label>
+              <select id="rc-lvl" class="xp-select">
+                <option value="95">95% CI</option>
+                <option value="90">90% CI</option>
+                <option value="99">99% CI</option>
+              </select>
+            </div>
+            <div class="calc-field"><label>Reported p (opt.)</label><input id="rc-prep" class="xp-input" type="text" /></div>
+          </div>
+          <div class="calc-res-box" id="res-ratio_ci">Enter ratio and CI bounds.</div>
+        </div>
+
+        <!-- 4. GRIM / GRIMMER / DEBIT Calculator -->
+        <div class="calc-panel" id="calc-granularity">
+          <div class="calc-grid">
+            <div class="calc-field"><label>Mean (keep decimals)</label><input id="gr-mean" class="xp-input" type="text" /></div>
+            <div class="calc-field"><label>SD (optional)</label><input id="gr-sd" class="xp-input" type="text" /></div>
+          </div>
+          <div class="calc-grid">
+            <div class="calc-field"><label>Sample Size (N)</label><input id="gr-n" class="xp-input" type="number" min="2" /></div>
+            <div class="calc-field"><label>Scale Items (k)</label><input id="gr-items" class="xp-input" type="number" min="1" value="1" /></div>
+          </div>
+          <div class="calc-res-box" id="res-granularity">Enter Mean and N to test GRIM/GRIMMER.</div>
+        </div>
+
+        <!-- 5. SD Homogeneity / Variance F-Test Calculator -->
+        <div class="calc-panel" id="calc-variance_homogeneity">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span style="font-weight:bold; color:#003C74;">SD Pairs (uncheck misparsed rows)</span>
+            <button class="xp-btn" id="vhAddRowBtn" style="padding:1px 6px; font-size:10px;">+ Row</button>
+          </div>
+          <div style="max-height:190px; overflow-y:auto;">
+            <table class="calc-mini-table" id="vhTable">
+              <thead><tr><th>✓</th><th>Var</th><th>SD1</th><th>N1</th><th>SD2</th><th>N2</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="calc-res-box" id="res-variance_homogeneity">Load a flagged table or add an SD pair.</div>
+        </div>
+
+        <!-- 6. Table 1 Dispersion / 2-Sample t Calculator -->
+        <div class="calc-panel" id="calc-carlisle_barnett">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:5px; flex-wrap:wrap;">
+            <label style="font-size:10px;"><input type="checkbox" id="cb-eqvar" /> Equal var</label>
+            <label style="font-size:10px;"><input type="checkbox" id="cb-se" /> Treat as SE</label>
+            <button class="xp-btn" id="cbAddRowBtn" style="padding:1px 6px; font-size:10px;">+ 2-Arm Row</button>
+          </div>
+          <div style="max-height:195px; overflow-y:auto;">
+            <table class="calc-mini-table" id="cbTable">
+              <thead><tr><th>✓</th><th>Variable</th><th>Arms</th><th>p</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div style="margin-top:6px; padding-top:5px; border-top:1px solid #D6DEEB;">
+            <div style="font-size:10px; font-weight:bold; color:#3D5280; margin-bottom:3px;">Quick Single-Row 2-Sample t:</div>
+            <div class="calc-grid three">
+              <div class="calc-field"><label>M1</label><input id="cb-m1" class="xp-input" type="text" /></div>
+              <div class="calc-field"><label>SD1</label><input id="cb-s1" class="xp-input" type="text" /></div>
+              <div class="calc-field"><label>N1</label><input id="cb-n1" class="xp-input" type="text" /></div>
+              <div class="calc-field"><label>M2</label><input id="cb-m2" class="xp-input" type="text" /></div>
+              <div class="calc-field"><label>SD2</label><input id="cb-s2" class="xp-input" type="text" /></div>
+              <div class="calc-field"><label>N2</label><input id="cb-n2" class="xp-input" type="text" /></div>
+            </div>
+            <button class="xp-btn" id="cbQuickBtn" style="width:100%; justify-content:center; margin-top:2px;">Compute 2-Sample t</button>
+          </div>
+          <div class="calc-res-box" id="res-carlisle_barnett">Table rows auto-load here.</div>
+        </div>
+
+        <!-- 7. Basic XP Scratchpad Calculator -->
+        <div class="calc-panel" id="calc-basic">
+          <div class="calc-field">
+            <label>Expression (sqrt, ln, log10, exp, ^)</label>
+            <div style="display:flex; gap:4px;">
+              <input id="basic-expr" class="xp-input" type="text" placeholder="e.g. 14/52*100" style="flex:1; font-family:'Courier New',monospace; font-weight:bold;" />
+              <button class="xp-btn active" id="basicEvalBtn">=</button>
+            </div>
+          </div>
+          <div class="calc-res-box" id="res-basic" style="font-family:'Courier New',monospace; font-size:13px; font-weight:bold; text-align:right;">0</div>
+          <div class="xp-keypad" id="basicKeypad">
+            <button class="xp-btn" data-ins="7">7</button><button class="xp-btn" data-ins="8">8</button><button class="xp-btn" data-ins="9">9</button><button class="xp-btn" data-ins="/">÷</button>
+            <button class="xp-btn" data-ins="4">4</button><button class="xp-btn" data-ins="5">5</button><button class="xp-btn" data-ins="6">6</button><button class="xp-btn" data-ins="*">×</button>
+            <button class="xp-btn" data-ins="1">1</button><button class="xp-btn" data-ins="2">2</button><button class="xp-btn" data-ins="3">3</button><button class="xp-btn" data-ins="-">−</button>
+            <button class="xp-btn" data-ins="0">0</button><button class="xp-btn" data-ins=".">.</button><button class="xp-btn" data-ins="(">(</button><button class="xp-btn" data-ins=")">)</button>
+            <button class="xp-btn" data-ins="sqrt(">√</button><button class="xp-btn" data-ins="ln(">ln</button><button class="xp-btn" data-ins="+">+</button><button class="xp-btn" data-act="clear">C</button>
+          </div>
+          <div class="calc-tape" id="basicTape"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Bottom Error Description & Confirm / Reject Controls -->
+  <section class="xp-bottom">
+    <!-- Adjudicator Blind-Verdicts Comparison Strip -->
+    <div class="adj-strip" id="adjStrip">
+      <div class="adj-rev-card" id="adjR1Card"></div>
+      <div class="adj-rev-card" id="adjR2Card"></div>
+      <div class="adj-rev-card" id="adjConsCard" style="font-weight:bold;"></div>
+    </div>
+
+    <div class="xp-error-box">
+      <div class="err-info" id="errInfo">
+        <div class="err-row">
+          <span class="err-tag">Error:</span>
+          <span class="err-val" id="errText">—</span>
+          <span class="loc-pill" id="errLoc"></span>
+          <span id="errExtra"></span>
+          <span class="verdict-pill" id="verdictPill" style="display:none;"></span>
+        </div>
+        <div class="err-row">
+          <span class="err-tag">Expected:</span>
+          <span class="exp-val" id="expText">—</span>
+        </div>
+      </div>
+
+      <div class="err-actions-wrap">
+        <div class="reject-box-wrap" id="rejectBoxWrap">
+          <div class="reject-box-label">
+            <span>Why was the flag incorrect?</span>
+            <span style="font-weight:normal; color:#666;">Enter to finish</span>
+          </div>
+          <textarea id="rejectReason" placeholder="Briefly note why this is not an error..."></textarea>
+        </div>
+
+        <div class="action-buttons">
+          <button class="xp-btn xp-btn-confirm" id="confirmBtn">✓ Confirm</button>
+          <button class="xp-btn xp-btn-reject" id="rejectBtn">✕ Reject</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- XP Status Bar -->
+  <footer class="xp-statusbar">
+    <div class="status-panel grow" id="statusHint">← / → Navigate &nbsp;|&nbsp; Alt+P Toggle PDF / PMC Article &nbsp;|&nbsp; Ctrl+F Search &nbsp;|&nbsp; Alt+C Calculators &nbsp;|&nbsp; Auto-save ON</div>
+    <div class="status-panel" id="statusSource" style="min-width:140px;">—</div>
+    <div class="status-panel save-ok" id="statusSave">Ready</div>
+  </footer>
+  </div> <!-- /#reviewShell -->
+</div>
+
+<script>
+(() => {
+  // Resolve API base (same-origin "" locally, or configured backend URL when hosted on jacobbudnitz.com/statcheck)
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.has("api")) {
+    const reqApi = (urlParams.get("api") || "").trim();
+    if (!reqApi || reqApi === "reset") sessionStorage.removeItem("rc_xp_api_base");
+    else sessionStorage.setItem("rc_xp_api_base", reqApi.replace(/\/+$/, ""));
+  }
+  let API_BASE = (sessionStorage.getItem("rc_xp_api_base") || window.STATCHECK_API_BASE || "").replace(/\/+$/, "");
+  const PDFJS_BASE = (window.STATCHECK_PDFJS_BASE || "/static/pdfjs").replace(/\/+$/, "");
+
+  // Capture #auth_token=... from Google OAuth callback redirect and remove from URL
+  if (window.location.hash && window.location.hash.includes("auth_token=")) {
+    const hashParams = new URLSearchParams(window.location.hash.slice(1));
+    const hTok = hashParams.get("auth_token");
+    if (hTok) {
+      sessionStorage.setItem("rc_xp_token", hTok);
+      try {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      } catch (_) {}
+    }
+  }
+
+  function apiUrl(path) {
+    if (!path) return API_BASE;
+    if (/^https?:\/\//i.test(path)) return path;
+    return API_BASE + (path.startsWith("/") ? path : "/" + path);
+  }
+
+  function getAuthToken() {
+    return sessionStorage.getItem("rc_xp_token") || "";
+  }
+
+  function setAuthToken(tok) {
+    if (tok) sessionStorage.setItem("rc_xp_token", tok);
+    else sessionStorage.removeItem("rc_xp_token");
+  }
+
+  function authHeaders(extra = {}) {
+    const h = Object.assign({}, extra);
+    const tok = getAuthToken();
+    if (tok) h["Authorization"] = `Bearer ${tok}`;
+    return h;
+  }
+
+  const state = {
+    user: null,             // {username, role, display_name}
+    reviewer: "reviewer1",  // 'reviewer1' | 'reviewer2' | 'supervisor' | 'admin'
+    adjFilter: "disagreements", // 'disagreements' | 'all'
+    summary: null,
+    activeModule: "count_pct",
+    itemsByKey: {},
+    indexByKey: {},
+    paperCache: {},
+    pdfInfoCache: {},
+    tableRowsCache: {},
+    viewMode: localStorage.getItem("rc_xp_view_mode") || "pdf",
+    currentPaperPmid: null,
+    splitOpen: false,
+    matchedLoadedPmid: null,
+    activeCalcTab: "count_pct",
+    vhRows: [],
+    cbRows: [],
+    searchMatches: [],
+    searchIdx: -1,
+    saveTimer: null,
+    calcTimer: null,
+    pendingReasonItemId: null,
+  };
+
+  // DOM refs
+  const loginScreen = document.getElementById("loginScreen");
+  const loginUserList = document.getElementById("loginUserList");
+  const appWindow = document.getElementById("appWindow");
+  const adminShell = document.getElementById("adminShell");
+  const reviewShell = document.getElementById("reviewShell");
+  const logOffBtn = document.getElementById("logOffBtn");
+  const blindBadge = document.getElementById("blindBadge");
+  const moduleButtonsEl = document.getElementById("moduleButtons");
+  const toggleDirBtn = document.getElementById("toggleDirBtn");
+  const toggleCalcBtn = document.getElementById("toggleCalcBtn");
+  const directoryPane = document.getElementById("directoryPane");
+  const calcDock = document.getElementById("calcDock");
+  const summaryCardHdr = document.getElementById("summaryCardHdr");
+  const summaryHdrTitle = document.getElementById("summaryHdrTitle");
+  const summaryCardBody = document.getElementById("summaryCardBody");
+  const summaryChev = document.getElementById("summaryChev");
+  const currentStatsGrid = document.getElementById("currentStatsGrid");
+  const allTypesThead = document.getElementById("allTypesThead");
+  const allTypesTbody = document.querySelector("#allTypesTable tbody");
+  const queueTitle = document.getElementById("queueTitle");
+  const queueSub = document.getElementById("queueSub");
+  const queueList = document.getElementById("queueList");
+  const navPos = document.getElementById("navPos");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const nextUnrevBtn = document.getElementById("nextUnrevBtn");
+  const viewPdfBtn = document.getElementById("viewPdfBtn");
+  const viewArticleBtn = document.getElementById("viewArticleBtn");
+  const jumpFlagBtn = document.getElementById("jumpFlagBtn");
+  const adjFilterBtn = document.getElementById("adjFilterBtn");
+  const compareSplitBtn = document.getElementById("compareSplitBtn");
+  const paperLinks = document.getElementById("paperLinks");
+  const paperPane = document.getElementById("paperPane");
+  const primaryColBar = document.getElementById("primaryColBar");
+  const primaryPdfViewerEl = document.getElementById("primaryPdfViewer");
+  const paperScroll = document.getElementById("paperScroll");
+  const matchedPaperCol = document.getElementById("matchedPaperCol");
+  const matchedColTitle = document.getElementById("matchedColTitle");
+  const matchedPdfViewerEl = document.getElementById("matchedPdfViewer");
+  const matchedPaperScroll = document.getElementById("matchedPaperScroll");
+  const closeSplitBtn = document.getElementById("closeSplitBtn");
+  const paperSearch = document.getElementById("paperSearch");
+  const searchCount = document.getElementById("searchCount");
+  const searchPrevBtn = document.getElementById("searchPrevBtn");
+  const searchNextBtn = document.getElementById("searchNextBtn");
+  const searchClearBtn = document.getElementById("searchClearBtn");
+  const adjStrip = document.getElementById("adjStrip");
+  const adjR1Card = document.getElementById("adjR1Card");
+  const adjR2Card = document.getElementById("adjR2Card");
+  const adjConsCard = document.getElementById("adjConsCard");
+  const errText = document.getElementById("errText");
+  const expText = document.getElementById("expText");
+  const errLoc = document.getElementById("errLoc");
+  const errExtra = document.getElementById("errExtra");
+  const verdictPill = document.getElementById("verdictPill");
+  const confirmBtn = document.getElementById("confirmBtn");
+  const rejectBtn = document.getElementById("rejectBtn");
+  const rejectBoxWrap = document.getElementById("rejectBoxWrap");
+  const rejectReason = document.getElementById("rejectReason");
+  const addMoreBtn = document.getElementById("addMoreBtn");
+  const exportCsvBtn = document.getElementById("exportCsvBtn");
+  const statusSource = document.getElementById("statusSource");
+  const statusSave = document.getElementById("statusSave");
+  const resetCalcBtn = document.getElementById("resetCalcBtn");
+  const fpMatchBanner = document.getElementById("fpMatchBanner");
+  const fpMatchDetails = document.getElementById("fpMatchDetails");
+  const fpOpenSplitBtn = document.getElementById("fpOpenSplitBtn");
+
+  function escHtml(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function modKeyCache(mod = state.activeModule) {
+    const f = state.reviewer === "supervisor" ? state.adjFilter : "all";
+    return `${state.reviewer}:${f}:${mod}`;
+  }
+
+  function currentItems() {
+    return state.itemsByKey[modKeyCache()] || [];
+  }
+
+  function currentIndex() {
+    return state.indexByKey[modKeyCache()] ?? 0;
+  }
+
+  function currentItem() {
+    const items = currentItems();
+    return items[currentIndex()] || null;
+  }
+
+  function roleName(r) {
+    return (state.summary?.reviewer_names && state.summary.reviewer_names[r]) ||
+      (r === "reviewer1" ? "Reviewer 1" : r === "reviewer2" ? "Reviewer 2" : r === "supervisor" ? "Supervisor" : "Administrator");
+  }
+
+  function setSaveStatus(text, isSaving = false) {
+    statusSave.textContent = text;
+    statusSave.className = "status-panel " + (isSaving ? "saving" : "save-ok");
+  }
+
+  async function apiGet(url) {
+    const resp = await fetch(apiUrl(url), { cache: "no-store", headers: authHeaders() });
+    if (resp.status === 401) {
+      setAuthToken("");
+      showLoginScreen();
+      throw new Error("Please sign in.");
+    }
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    return resp.json();
+  }
+
+  async function apiPost(url, body) {
+    const resp = await fetch(apiUrl(url), {
+      method: "POST",
+      headers: authHeaders({ "Content-Type": "application/json" }),
+      body: JSON.stringify(body),
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (resp.status === 401 && url !== "/api/auth/login") {
+      setAuthToken("");
+      showLoginScreen();
+      throw new Error("Please sign in.");
+    }
+    if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+    return data;
+  }
+
+  /* ---------- Role Header & Top Bar + Directory Summary ---------- */
+  function renderRoleChrome() {
+    const isSup = state.reviewer === "supervisor";
+    const isAdm = state.reviewer === "admin";
+    const dispName = state.user?.display_name || roleName(state.reviewer);
+
+    if (isAdm) {
+      blindBadge.textContent = `ADMINISTRATOR: ${dispName}`;
+      blindBadge.className = "blind-badge admin";
+      return;
+    }
+
+    addMoreBtn.style.display = (isSup && state.summary?.has_main_db !== false) ? "inline-flex" : "none";
+
+    if (isSup) {
+      blindBadge.textContent = `SUPERVISOR (Tie-Breaker): ${dispName}`;
+      blindBadge.className = "blind-badge adj";
+      adjFilterBtn.style.display = "inline-flex";
+      adjFilterBtn.textContent = state.adjFilter === "disagreements" ? "Showing: Disagreements" : "Showing: All Items";
+      adjFilterBtn.classList.toggle("active", state.adjFilter === "disagreements");
+      nextUnrevBtn.textContent = "Next Unresolved";
+      summaryHdrTitle.textContent = "Consensus & Agreement";
+      confirmBtn.textContent = "✓ Final: Confirm";
+      rejectBtn.textContent = "✕ Final: Reject";
+    } else {
+      blindBadge.textContent = `BLIND MODE: ${dispName}`;
+      blindBadge.className = "blind-badge blind";
+      adjFilterBtn.style.display = "none";
+      nextUnrevBtn.textContent = "Next Unreviewed";
+      summaryHdrTitle.textContent = `${dispName} Summary`;
+      confirmBtn.textContent = "✓ Confirm";
+      rejectBtn.textContent = "✕ Reject";
+    }
+  }
+
+  function renderTopBarAndSummary() {
+    if (!state.summary) return;
+    renderRoleChrome();
+    const isSup = state.reviewer === "supervisor";
+    const mods = state.summary.modules || [];
+    const ov = state.summary.overall || {};
+
+    // Top bar buttons
+    moduleButtonsEl.innerHTML = "";
+    for (const m of mods) {
+      const btn = document.createElement("button");
+      btn.className = "xp-btn" + (m.key === state.activeModule ? " active" : "");
+      if (isSup) {
+        const badgeCls = m.pending_adjudication > 0 ? "type-badge alert" : "type-badge";
+        const badgeTxt = m.disagreements > 0 ? `${m.resolved}/${m.disagreements} ⚡` : `0 ⚡`;
+        btn.innerHTML = `<span>${escHtml(m.label)}</span><span class="${badgeCls}">${badgeTxt}</span>`;
+        btn.title = `${m.label}: ${m.pending_adjudication} pending disagreements (${m.resolved}/${m.disagreements} resolved)`;
+      } else {
+        btn.innerHTML = `<span>${escHtml(m.label)}</span><span class="type-badge">${m.checked}/${m.sample_total}</span>`;
+        btn.title = `${m.label}: ${m.checked} checked, ${m.outstanding} left`;
+      }
+      btn.addEventListener("click", () => switchModule(m.key));
+      moduleButtonsEl.appendChild(btn);
+    }
+
+    const cur = mods.find(m => m.key === state.activeModule) || mods[0] || {};
+    const fmtRateCi = (r, ci) => {
+      if (r === null || r === undefined) return "—";
+      return ci ? `${r}% (${ci[0]}–${ci[1]}%)` : `${r}%`;
+    };
+
+    if (!isSup) {
+      currentStatsGrid.innerHTML = `
+        <div class="stat-cell"><span class="stat-lbl">Checked</span><span class="stat-val">${cur.checked ?? 0}/${cur.sample_total ?? 0}</span></div>
+        <div class="stat-cell"><span class="stat-lbl">Left</span><span class="stat-val">${cur.outstanding ?? 0}</span></div>
+        <div class="stat-cell"><span class="stat-lbl">Confirmed</span><span class="stat-val green">${cur.confirmed ?? 0}</span></div>
+        <div class="stat-cell"><span class="stat-lbl">Rejected</span><span class="stat-val red">${cur.rejected ?? 0}</span></div>
+        <div class="stat-cell" style="grid-column:span 2;"><span class="stat-lbl">PPV (${escHtml(cur.label || "")})</span><span class="stat-val">${fmtRateCi(cur.confirm_rate, cur.wilson_ci)}</span></div>
+      `;
+      allTypesThead.innerHTML = "<tr><th>Type</th><th>Done</th><th>Left</th><th>✓</th><th>✕</th></tr>";
+      allTypesTbody.innerHTML = mods.map(m => `
+        <tr class="clickable ${m.key === state.activeModule ? "current-mod" : ""}" data-mod="${escHtml(m.key)}">
+          <td>${escHtml(m.label)}</td>
+          <td>${m.checked}</td>
+          <td>${m.outstanding}</td>
+          <td style="color:var(--xp-green);">${m.confirmed}</td>
+          <td style="color:var(--xp-red);">${m.rejected}</td>
+        </tr>
+      `).join("") + `
+        <tr style="background:#EEF3FC; font-weight:bold; border-top:1px solid #9CB0CE;">
+          <td>All (${ov.confirm_rate != null ? ov.confirm_rate + "%" : "—"})</td>
+          <td>${ov.checked ?? 0}</td>
+          <td>${ov.outstanding ?? 0}</td>
+          <td style="color:var(--xp-green);">${ov.confirmed ?? 0}</td>
+          <td style="color:var(--xp-red);">${ov.rejected ?? 0}</td>
+        </tr>
+      `;
+    } else {
+      const kStr = cur.kappa !== null && cur.kappa !== undefined ? `κ=${cur.kappa}` : "κ=—";
+      const agreeStr = cur.pct_agreement != null ? `${cur.pct_agreement}% (${kStr})` : "—";
+      currentStatsGrid.innerHTML = `
+        <div class="stat-cell"><span class="stat-lbl">R1 / R2</span><span class="stat-val">${cur.r1_checked ?? 0} / ${cur.r2_checked ?? 0}</span></div>
+        <div class="stat-cell"><span class="stat-lbl">Pending ⚡</span><span class="stat-val amber">${cur.pending_adjudication ?? 0}</span></div>
+        <div class="stat-cell"><span class="stat-lbl">Final ✓</span><span class="stat-val green">${cur.confirmed ?? 0}</span></div>
+        <div class="stat-cell"><span class="stat-lbl">Final ✕</span><span class="stat-val red">${cur.rejected ?? 0}</span></div>
+        <div class="stat-cell" style="grid-column:span 2;"><span class="stat-lbl">Agreement</span><span class="stat-val">${agreeStr}</span></div>
+        <div class="stat-cell" style="grid-column:span 2;"><span class="stat-lbl">Final PPV</span><span class="stat-val">${fmtRateCi(cur.confirm_rate, cur.wilson_ci)}</span></div>
+      `;
+      allTypesThead.innerHTML = "<tr><th>Type</th><th>Both</th><th>⚡Pend</th><th>✓</th><th>✕</th></tr>";
+      allTypesTbody.innerHTML = mods.map(m => `
+        <tr class="clickable ${m.key === state.activeModule ? "current-mod" : ""}" data-mod="${escHtml(m.key)}">
+          <td>${escHtml(m.label)}</td>
+          <td>${m.both_reviewed}</td>
+          <td style="color:${m.pending_adjudication > 0 ? "var(--xp-amber); font-weight:bold;" : "#666"};">${m.pending_adjudication}</td>
+          <td style="color:var(--xp-green);">${m.confirmed}</td>
+          <td style="color:var(--xp-red);">${m.rejected}</td>
+        </tr>
+      `).join("") + `
+        <tr style="background:#EEF3FC; font-weight:bold; border-top:1px solid #9CB0CE;">
+          <td>All (${ov.kappa != null ? "κ=" + ov.kappa : "—"})</td>
+          <td>${ov.both_reviewed ?? 0}</td>
+          <td style="color:var(--xp-amber);">${ov.pending_adjudication ?? 0}</td>
+          <td style="color:var(--xp-green);">${ov.confirmed ?? 0}</td>
+          <td style="color:var(--xp-red);">${ov.rejected ?? 0}</td>
+        </tr>
+      `;
+    }
+
+    allTypesTbody.querySelectorAll("tr.clickable").forEach(tr => {
+      tr.addEventListener("click", () => switchModule(tr.dataset.mod));
+    });
+  }
+
+  /* ---------- Directory Queue ---------- */
+  function renderQueueList() {
+    const items = currentItems();
+    const activeIdx = currentIndex();
+    const isSup = state.reviewer === "supervisor";
+    const curMod = (state.summary?.modules || []).find(m => m.key === state.activeModule);
+    queueTitle.textContent = curMod ? `${curMod.label} Queue` : "Sample Queue";
+    queueSub.textContent = `${items.length} item${items.length === 1 ? "" : "s"}`;
+
+    if (!items.length) {
+      const emptyQueue = (state.summary?.overall?.sample_total || 0) === 0;
+      queueList.innerHTML = emptyQueue
+        ? '<div style="padding:12px; color:#4A4A4A; text-align:center;">No errors loaded yet.</div>'
+        : (isSup && state.adjFilter === "disagreements"
+          ? '<div style="padding:12px; color:#4A4A4A; text-align:center;">No disagreements between Reviewer 1 &amp; Reviewer 2 in this category yet.</div>'
+          : '<div style="padding:12px; color:#4A4A4A; text-align:center;">No items.</div>');
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    items.forEach((it, idx) => {
+      const div = document.createElement("div");
+      div.className = "queue-item" + (idx === activeIdx ? " active" : "");
+      let iconChar = "○";
+      let iconCls = "unreviewed";
+      if (isSup) {
+        if (it.status === "confirmed" || it.final_status === "confirmed") { iconChar = "✓"; iconCls = "confirmed"; }
+        else if (it.status === "rejected" || it.final_status === "rejected") { iconChar = "✕"; iconCls = "rejected"; }
+        else if (it.is_disagreement) { iconChar = "⚡"; iconCls = "disagreement"; }
+      } else {
+        if (it.status === "confirmed") { iconChar = "✓"; iconCls = "confirmed"; }
+        else if (it.status === "rejected") { iconChar = "✕"; iconCls = "rejected"; }
+      }
+      div.innerHTML = `
+        <span class="q-icon ${iconCls}">${iconChar}</span>
+        <span class="q-num">#${it.position}</span>
+        <span class="q-text" title="${escHtml(it.error_short)}">
+          PMID ${escHtml(it.pmid)} <span class="q-sub">— ${escHtml(it.error_short)}</span>
+        </span>
+      `;
+      div.addEventListener("click", () => selectIndex(idx));
+      frag.appendChild(div);
+    });
+    queueList.innerHTML = "";
+    queueList.appendChild(frag);
+    const activeRow = queueList.children[activeIdx];
+    if (activeRow) activeRow.scrollIntoView({ block: "nearest" });
+  }
+
+  /* ---------- Bottom Error Panel & Adjudicator Comparison ---------- */
+  function renderErrorPanel() {
+    const item = currentItem();
+    const items = currentItems();
+    const idx = currentIndex();
+    const isSup = state.reviewer === "supervisor";
+
+    navPos.textContent = items.length ? `${idx + 1} / ${items.length}` : "0 / 0";
+    prevBtn.disabled = idx <= 0;
+    nextBtn.disabled = idx >= items.length - 1;
+
+    if (!item) {
+      const emptyQueue = (state.summary?.overall?.sample_total || 0) === 0;
+      errText.textContent = emptyQueue
+        ? "No errors loaded yet — waiting for Administrator to import sample"
+        : (isSup && state.adjFilter === "disagreements" ? "No disagreements for Supervisor in this type" : "No items");
+      expText.textContent = "—";
+      errLoc.textContent = "";
+      errExtra.innerHTML = "";
+      verdictPill.style.display = "none";
+      adjStrip.classList.remove("show");
+      compareSplitBtn.style.display = "none";
+      confirmBtn.classList.remove("selected");
+      rejectBtn.classList.remove("selected");
+      rejectBoxWrap.classList.remove("open");
+      return;
+    }
+
+    errText.textContent = item.error_short || item.reported_value || item.raw_text || "—";
+    expText.textContent = item.expected_short || item.expected_value || "—";
+    errLoc.textContent = item.location_label || "";
+
+    // Matched paper split button for Cloned Table
+    if (item.matched_pmid) {
+      compareSplitBtn.style.display = "inline-flex";
+      compareSplitBtn.classList.toggle("active", state.splitOpen);
+      errExtra.innerHTML = `<a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(item.matched_pmid)}/" target="_blank" rel="noopener" style="font-size:10px; color:#0046D5;">[Matched PMID ${escHtml(item.matched_pmid)} ↗]</a>`;
+    } else {
+      compareSplitBtn.style.display = "none";
+      if (state.splitOpen) closeSplitView();
+      errExtra.innerHTML = "";
+    }
+
+    // Supervisor strip showing R1 & R2 blind verdicts + notes
+    if (isSup) {
+      const fmtRev = (name, st, reas) => {
+        const lbl = st === "confirmed" ? "✓ Confirmed" : st === "rejected" ? "✕ Rejected" : "Unreviewed";
+        const note = reas ? ` — <em>"${escHtml(reas)}"</em>` : "";
+        return `<strong>${escHtml(name)}:</strong> <span class="adj-tag ${escHtml(st)}">${lbl}</span>${note}`;
+      };
+      adjR1Card.innerHTML = fmtRev(roleName("reviewer1"), item.r1_status, item.r1_reason);
+      adjR2Card.innerHTML = fmtRev(roleName("reviewer2"), item.r2_status, item.r2_reason);
+      if (item.status === "confirmed") adjConsCard.innerHTML = '<span style="color:var(--xp-green);">Supervisor: Confirmed</span>';
+      else if (item.status === "rejected") adjConsCard.innerHTML = '<span style="color:var(--xp-red);">Supervisor: Rejected</span>';
+      else if (item.is_disagreement) adjConsCard.innerHTML = '<span style="color:var(--xp-amber);">⚡ Tie-Break Needed</span>';
+      else if (item.final_status === "confirmed") adjConsCard.innerHTML = '<span style="color:var(--xp-green);">Agreed: Confirmed</span>';
+      else if (item.final_status === "rejected") adjConsCard.innerHTML = '<span style="color:var(--xp-red);">Agreed: Rejected</span>';
+      else adjConsCard.innerHTML = '<span style="color:#666;">Waiting on Blind Reviewers</span>';
+      adjStrip.classList.add("show");
+    } else {
+      adjStrip.classList.remove("show");
+    }
+
+    const links = [];
+    if (item.pmid) links.push(`<a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(item.pmid)}/" target="_blank" rel="noopener">PMID ${escHtml(item.pmid)}</a>`);
+    if (item.pmcid) links.push(`<a href="https://pmc.ncbi.nlm.nih.gov/articles/${encodeURIComponent(item.pmcid)}/" target="_blank" rel="noopener">${escHtml(item.pmcid)} ↗</a>`);
+    paperLinks.innerHTML = links.join(" · ");
+
+    confirmBtn.classList.toggle("selected", item.status === "confirmed");
+    rejectBtn.classList.toggle("selected", item.status === "rejected");
+
+    if (item.status === "confirmed") {
+      verdictPill.textContent = isSup ? "Final: Confirmed" : "Confirmed";
+      verdictPill.className = "verdict-pill confirmed";
+      verdictPill.style.display = "inline-block";
+      rejectBoxWrap.classList.remove("open");
+    } else if (item.status === "rejected") {
+      verdictPill.textContent = isSup ? "Final: Rejected" : "Rejected";
+      verdictPill.className = "verdict-pill rejected";
+      verdictPill.style.display = "inline-block";
+      rejectBoxWrap.classList.add("open");
+    } else {
+      verdictPill.style.display = "none";
+      rejectBoxWrap.classList.remove("open");
+    }
+    rejectReason.value = item.reject_reason || "";
+  }
+
+  /* ---------- Windows XP Custom PDF.js Viewer (Collapsible Pages + Error Jump + PDF Search) ---------- */
+  if (window.pdfjsLib) {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = `${PDFJS_BASE}/pdf.worker.min.js`;
+  }
+
+  function normPdfText(s) {
+    return String(s || "")
+      .toLowerCase()
+      .replace(/[–—−]/g, "-")
+      .replace(/[×✕]/g, "x")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function compactPdfText(s) {
+    return normPdfText(s).replace(/\s+/g, "");
+  }
+
+  class XPPdfViewer {
+    constructor(rootEl) {
+      this.root = rootEl;
+      this.pagesBtn = rootEl.querySelector('[data-pdf-act="pages"]');
+      this.prevBtn = rootEl.querySelector('[data-pdf-act="prev"]');
+      this.nextBtn = rootEl.querySelector('[data-pdf-act="next"]');
+      this.zoomOutBtn = rootEl.querySelector('[data-pdf-act="zoomOut"]');
+      this.zoomInBtn = rootEl.querySelector('[data-pdf-act="zoomIn"]');
+      this.fitBtn = rootEl.querySelector('[data-pdf-act="fit"]');
+      this.pageInd = rootEl.querySelector('[data-pdf-el="pageInd"]');
+      this.zoomLbl = rootEl.querySelector('[data-pdf-el="zoomLbl"]');
+      this.flagPill = rootEl.querySelector('[data-pdf-el="flagPill"]');
+      this.sidebar = rootEl.querySelector('[data-pdf-el="sidebar"]');
+      this.scrollEl = rootEl.querySelector('[data-pdf-el="scroll"]');
+
+      this.pdfDoc = null;
+      this.loadedUrl = null;
+      this.loadToken = 0;
+      this.scale = 1.2;
+      this.currentPage = 1;
+      this.pageEntries = [];     // {pageNum, div, canvas, textLayer, hlLayer, viewport, textItems, rendered, thumbRendered}
+      this.flagHit = null;       // {pageNum, itemIndices, needle}
+      this.searchHits = [];      // [{pageNum, itemIndices}]
+      this.searchIdx = -1;
+      this.sidebarOpen = false;
+      this.thumbsBuilt = false;
+
+      this.pagesBtn.addEventListener("click", () => this.toggleSidebar());
+      this.prevBtn.addEventListener("click", () => this.goToPage(this.currentPage - 1));
+      this.nextBtn.addEventListener("click", () => this.goToPage(this.currentPage + 1));
+      this.zoomInBtn.addEventListener("click", () => this.setZoom(this.scale + 0.18));
+      this.zoomOutBtn.addEventListener("click", () => this.setZoom(this.scale - 0.18));
+      this.fitBtn.addEventListener("click", () => this.fitWidth());
+      this.flagPill.addEventListener("click", () => this.jumpToFlag(true));
+
+      this.scrollEl.addEventListener("scroll", () => this._onScroll());
+    }
+
+    show() { this.root.style.display = "flex"; }
+    hide() { this.root.style.display = "none"; }
+    isVisible() { return this.root.style.display !== "none"; }
+
+    toggleSidebar(forceState) {
+      this.sidebarOpen = forceState !== undefined ? forceState : !this.sidebarOpen;
+      this.sidebar.classList.toggle("collapsed", !this.sidebarOpen);
+      this.pagesBtn.classList.toggle("active", this.sidebarOpen);
+      if (this.sidebarOpen && this.pdfDoc && !this.thumbsBuilt) {
+        this._renderThumbnails(this.loadToken);
+      }
+    }
+
+    async load(pdfUrl, flagSpec) {
+      const token = ++this.loadToken;
+      this.show();
+
+      // If same PDF is already loaded, just recompute flag target & jump!
+      if (this.pdfDoc && this.loadedUrl === pdfUrl && this.pageEntries.length) {
+        this._locateAndHighlightFlag(flagSpec);
+        this.jumpToFlag(true);
+        return;
+      }
+
+      this.pdfDoc = null;
+      this.loadedUrl = null;
+      this.pageEntries = [];
+      this.flagHit = null;
+      this.searchHits = [];
+      this.searchIdx = -1;
+      this.thumbsBuilt = false;
+      this.sidebar.innerHTML = "";
+      this.scrollEl.innerHTML = '<div class="paper-loading" style="color:#FFFFFF; text-shadow:1px 1px 1px #002375;">Rendering PMC PDF...</div>';
+      this.pageInd.textContent = "…";
+      this.flagPill.style.display = "none";
+
+      if (!window.pdfjsLib) throw new Error("PDF.js not loaded");
+      const fullPdfUrl = apiUrl(pdfUrl);
+      const docOpts = { url: fullPdfUrl };
+      const tok = getAuthToken();
+      if (tok) docOpts.httpHeaders = { Authorization: `Bearer ${tok}` };
+      const doc = await window.pdfjsLib.getDocument(docOpts).promise;
+      if (token !== this.loadToken) return;
+
+      this.pdfDoc = doc;
+      this.loadedUrl = pdfUrl;
+      const nPages = doc.numPages;
+
+      // Compute clean fit-width scale from page 1
+      const p1 = await doc.getPage(1);
+      if (token !== this.loadToken) return;
+      const vp1 = p1.getViewport({ scale: 1.0 });
+      const availW = Math.max(380, (this.scrollEl.clientWidth || 720) - 34);
+      this.scale = Math.max(0.7, Math.min(2.2, availW / vp1.width));
+      this.zoomLbl.textContent = `${Math.round(this.scale * 100)}%`;
+
+      // Build page containers & extract text content across all pages for instant jumping & Ctrl+F
+      this.scrollEl.innerHTML = "";
+      this.sidebar.innerHTML = "";
+
+      for (let num = 1; num <= nPages; num++) {
+        const page = num === 1 ? p1 : await doc.getPage(num);
+        if (token !== this.loadToken) return;
+        const vp = page.getViewport({ scale: this.scale });
+        const tc = await page.getTextContent();
+        if (token !== this.loadToken) return;
+
+        const div = document.createElement("div");
+        div.className = "xp-pdf-page";
+        div.style.width = `${vp.width}px`;
+        div.style.height = `${vp.height}px`;
+        div.dataset.page = String(num);
+
+        const canvas = document.createElement("canvas");
+        const textLayer = document.createElement("div");
+        textLayer.className = "xp-pdf-textlayer";
+        const hlLayer = document.createElement("div");
+        hlLayer.className = "xp-pdf-highlights";
+        div.appendChild(canvas);
+        div.appendChild(textLayer);
+        div.appendChild(hlLayer);
+        this.scrollEl.appendChild(div);
+
+        // Sidebar thumbnail placeholder
+        const thumb = document.createElement("div");
+        thumb.className = "xp-pdf-thumb" + (num === 1 ? " active" : "");
+        thumb.dataset.page = String(num);
+        thumb.innerHTML = `<canvas width="90" height="${Math.round(90 * vp.height / vp.width)}"></canvas><span class="xp-pdf-thumb-lbl">Page ${num}</span>`;
+        thumb.addEventListener("click", () => this.goToPage(num));
+        this.sidebar.appendChild(thumb);
+
+        this.pageEntries.push({
+          pageNum: num,
+          page,
+          div,
+          canvas,
+          textLayer,
+          hlLayer,
+          thumb,
+          viewport: vp,
+          textItems: tc.items || [],
+          rendered: false,
+          rendering: false,
+        });
+      }
+
+      this.currentPage = 1;
+      this.pageInd.textContent = `1 / ${nPages}`;
+
+      // Locate error across all PDF pages BEFORE rendering so we render & jump to the error page FIRST!
+      this._locateAndHighlightFlag(flagSpec);
+
+      const startPage = this.flagHit ? this.flagHit.pageNum : 1;
+      await this._renderPage(startPage, token);
+      if (token !== this.loadToken) return;
+
+      if (this.flagHit) {
+        this._drawPageHighlights(this.pageEntries[this.flagHit.pageNum - 1]);
+        this.jumpToFlag(true);
+      } else {
+        this.goToPage(1);
+      }
+
+      // Render neighboring pages & rest smoothly in background
+      this._renderRemainingPages(startPage, token);
+      if (this.sidebarOpen) {
+        this._renderThumbnails(token);
+      }
+    }
+
+    async _renderPage(pageNum, token) {
+      const ent = this.pageEntries[pageNum - 1];
+      if (!ent || ent.rendered || ent.rendering) return;
+      ent.rendering = true;
+      try {
+        const vp = ent.page.getViewport({ scale: this.scale });
+        ent.viewport = vp;
+        ent.div.style.width = `${vp.width}px`;
+        ent.div.style.height = `${vp.height}px`;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        ent.canvas.width = Math.floor(vp.width * dpr);
+        ent.canvas.height = Math.floor(vp.height * dpr);
+        ent.canvas.style.width = `${vp.width}px`;
+        ent.canvas.style.height = `${vp.height}px`;
+        const ctx = ent.canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        await ent.page.render({ canvasContext: ctx, viewport: vp }).promise;
+        if (token !== this.loadToken) return;
+
+        // Lightweight selectable text spans aligned to PDF items
+        const frag = document.createDocumentFragment();
+        for (const item of ent.textItems) {
+          if (!item.str) continue;
+          const tx = window.pdfjsLib.Util.transform(vp.transform, item.transform);
+          const fontH = Math.hypot(tx[2], tx[3]) || (item.height * this.scale) || 10;
+          const sp = document.createElement("span");
+          sp.textContent = item.str;
+          sp.style.left = `${tx[4]}px`;
+          sp.style.top = `${tx[5] - fontH}px`;
+          sp.style.fontSize = `${fontH}px`;
+          if (item.width && item.width > 0) {
+            sp.style.width = `${item.width * this.scale}px`;
+          }
+          frag.appendChild(sp);
+        }
+        ent.textLayer.innerHTML = "";
+        ent.textLayer.appendChild(frag);
+        ent.rendered = true;
+        this._drawPageHighlights(ent);
+      } finally {
+        ent.rendering = false;
+      }
+    }
+
+    async _renderRemainingPages(priorityPage, token) {
+      const order = [];
+      for (let d = 1; d < this.pageEntries.length; d++) {
+        if (priorityPage + d <= this.pageEntries.length) order.push(priorityPage + d);
+        if (priorityPage - d >= 1) order.push(priorityPage - d);
+      }
+      for (const p of order) {
+        if (token !== this.loadToken) return;
+        await this._renderPage(p, token);
+      }
+    }
+
+    async _renderThumbnails(token) {
+      this.thumbsBuilt = true;
+      for (const ent of this.pageEntries) {
+        if (token !== this.loadToken) return;
+        const c = ent.thumb.querySelector("canvas");
+        const vp0 = ent.page.getViewport({ scale: 1.0 });
+        const tScale = 92 / vp0.width;
+        const tvp = ent.page.getViewport({ scale: tScale });
+        c.width = Math.floor(tvp.width);
+        c.height = Math.floor(tvp.height);
+        const ctx = c.getContext("2d");
+        await ent.page.render({ canvasContext: ctx, viewport: tvp }).promise;
+      }
+    }
+
+    _findMatchesOnPage(ent, needle) {
+      const targetCompact = compactPdfText(needle);
+      if (!targetCompact || targetCompact.length < 2) return [];
+      // Concatenate all items on page in compact form, tracking item index for every character
+      let joined = "";
+      const charToItem = [];
+      ent.textItems.forEach((it, idx) => {
+        const seg = compactPdfText(it.str || "");
+        for (let k = 0; k < seg.length; k++) {
+          joined += seg[k];
+          charToItem.push(idx);
+        }
+      });
+      const matches = [];
+      let pos = 0;
+      while ((pos = joined.indexOf(targetCompact, pos)) !== -1) {
+        const end = pos + targetCompact.length;
+        const idxs = new Set();
+        for (let i = pos; i < end; i++) idxs.add(charToItem[i]);
+        matches.push(Array.from(idxs));
+        pos = end;
+      }
+      return matches;
+    }
+
+    _locateAndHighlightFlag(flagSpec) {
+      this.flagHit = null;
+      this.sidebar.querySelectorAll(".xp-pdf-thumb-flag").forEach(el => el.remove());
+
+      const needles = (flagSpec?.needles || []).filter(s => s && s.trim().length >= 3);
+      const tableCue = (flagSpec?.tableCue || "").trim();
+
+      // Determine which pages contain the table cue (e.g. "Table 1") so we prefer matches on that page
+      const tableCuePages = new Set();
+      if (tableCue) {
+        for (const ent of this.pageEntries) {
+          if (this._findMatchesOnPage(ent, tableCue).length > 0) {
+            tableCuePages.add(ent.pageNum);
+          }
+        }
+      }
+
+      let best = null; // {score, pageNum, itemIndices, needle}
+      for (let ni = 0; ni < needles.length; ni++) {
+        const needle = needles[ni];
+        const specificityScore = (needles.length - ni) * 10 + Math.min(needle.length, 25);
+        for (const ent of this.pageEntries) {
+          const hits = this._findMatchesOnPage(ent, needle);
+          if (!hits.length) continue;
+          const onTablePage = tableCuePages.has(ent.pageNum) ? 100 : 0;
+          const score = onTablePage + specificityScore;
+          if (!best || score > best.score) {
+            best = { score, pageNum: ent.pageNum, itemIndices: hits[0], needle };
+          }
+        }
+        // Stop early if we found a high-confidence needle on the matching table page (or first strong match when no table cue)
+        if (best && (best.score >= 100 || !tableCue) && ni === 0) break;
+      }
+
+      if (best) {
+        this.flagHit = best;
+        this.flagPill.style.display = "inline-flex";
+        this.flagPill.classList.remove("miss");
+        this.flagPill.textContent = `🎯 Error on p. ${best.pageNum}`;
+        const thumb = this.pageEntries[best.pageNum - 1]?.thumb;
+        if (thumb) {
+          const badge = document.createElement("span");
+          badge.className = "xp-pdf-thumb-flag";
+          badge.textContent = "🎯";
+          thumb.appendChild(badge);
+        }
+      } else {
+        this.flagPill.style.display = "inline-flex";
+        this.flagPill.classList.add("miss");
+        this.flagPill.textContent = "Flag not matched in PDF text";
+      }
+
+      for (const ent of this.pageEntries) {
+        this._drawPageHighlights(ent);
+      }
+    }
+
+    _itemRect(ent, idx) {
+      const item = ent.textItems[idx];
+      if (!item || !item.str) return null;
+      const vp = ent.viewport;
+      const tx = window.pdfjsLib.Util.transform(vp.transform, item.transform);
+      const h = Math.max(10, Math.hypot(tx[2], tx[3]) || (item.height * this.scale) || 12);
+      const w = Math.max(14, (item.width || (item.str.length * 5)) * this.scale);
+      return { left: tx[4] - 2, top: tx[5] - h - 1, width: w + 4, height: h + 4 };
+    }
+
+    _mergeLineRects(rects) {
+      if (!rects.length) return [];
+      const sorted = rects.slice().sort((a, b) => a.top - b.top || a.left - b.left);
+      const merged = [Object.assign({}, sorted[0])];
+      for (let i = 1; i < sorted.length; i++) {
+        const cur = sorted[i];
+        const prev = merged[merged.length - 1];
+        if (Math.abs(cur.top - prev.top) < 10 && cur.left <= prev.left + prev.width + 24) {
+          const right = Math.max(prev.left + prev.width, cur.left + cur.width);
+          const bottom = Math.max(prev.top + prev.height, cur.top + cur.height);
+          prev.left = Math.min(prev.left, cur.left);
+          prev.top = Math.min(prev.top, cur.top);
+          prev.width = right - prev.left;
+          prev.height = bottom - prev.top;
+        } else {
+          merged.push(Object.assign({}, cur));
+        }
+      }
+      return merged;
+    }
+
+    _drawPageHighlights(ent) {
+      if (!ent || !ent.hlLayer) return;
+      ent.hlLayer.innerHTML = "";
+
+      if (this.flagHit && this.flagHit.pageNum === ent.pageNum) {
+        const rects = this._mergeLineRects(this.flagHit.itemIndices.map(i => this._itemRect(ent, i)).filter(Boolean));
+        for (const r of rects) {
+          const box = document.createElement("div");
+          box.className = "pdf-flag-box";
+          box.style.left = `${r.left}px`;
+          box.style.top = `${r.top}px`;
+          box.style.width = `${r.width}px`;
+          box.style.height = `${r.height}px`;
+          ent.hlLayer.appendChild(box);
+        }
+      }
+
+      this.searchHits.forEach((h, globalIdx) => {
+        if (h.pageNum !== ent.pageNum) return;
+        const rects = this._mergeLineRects(h.itemIndices.map(i => this._itemRect(ent, i)).filter(Boolean));
+        for (const r of rects) {
+          const box = document.createElement("div");
+          box.className = "pdf-search-box" + (globalIdx === this.searchIdx ? " current" : "");
+          box.dataset.sidx = String(globalIdx);
+          box.style.left = `${r.left}px`;
+          box.style.top = `${r.top}px`;
+          box.style.width = `${r.width}px`;
+          box.style.height = `${r.height}px`;
+          ent.hlLayer.appendChild(box);
+        }
+      });
+    }
+
+    jumpToFlag(pulse = false) {
+      if (!this.flagHit) return false;
+      const ent = this.pageEntries[this.flagHit.pageNum - 1];
+      if (!ent) return false;
+      this.goToPage(this.flagHit.pageNum);
+      const box = ent.hlLayer.querySelector(".pdf-flag-box");
+      if (box) {
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (pulse) {
+          box.classList.remove("pulse");
+          void box.offsetWidth;
+          box.classList.add("pulse");
+        }
+      }
+      return true;
+    }
+
+    runSearch(query) {
+      this.searchHits = [];
+      this.searchIdx = -1;
+      const q = (query || "").trim();
+      if (!q || !this.pageEntries.length) {
+        this.pageEntries.forEach(ent => this._drawPageHighlights(ent));
+        return 0;
+      }
+      for (const ent of this.pageEntries) {
+        const hits = this._findMatchesOnPage(ent, q);
+        for (const itemIndices of hits) {
+          this.searchHits.push({ pageNum: ent.pageNum, itemIndices });
+        }
+      }
+      if (this.searchHits.length > 0) {
+        this.activateSearch(0);
+      } else {
+        this.pageEntries.forEach(ent => this._drawPageHighlights(ent));
+      }
+      return this.searchHits.length;
+    }
+
+    activateSearch(idx) {
+      if (!this.searchHits.length) return -1;
+      this.searchIdx = ((idx % this.searchHits.length) + this.searchHits.length) % this.searchHits.length;
+      const hit = this.searchHits[this.searchIdx];
+      this.pageEntries.forEach(ent => this._drawPageHighlights(ent));
+      const ent = this.pageEntries[hit.pageNum - 1];
+      if (ent) {
+        this._renderPage(hit.pageNum, this.loadToken);
+        const box = ent.hlLayer.querySelector(`.pdf-search-box[data-sidx="${this.searchIdx}"]`);
+        if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+        else ent.div.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      return this.searchIdx;
+    }
+
+    goToPage(num) {
+      if (!this.pageEntries.length) return;
+      const clamped = Math.max(1, Math.min(this.pageEntries.length, num));
+      this.currentPage = clamped;
+      this.pageInd.textContent = `${clamped} / ${this.pageEntries.length}`;
+      const ent = this.pageEntries[clamped - 1];
+      if (ent) {
+        this._renderPage(clamped, this.loadToken);
+        ent.div.scrollIntoView({ behavior: "smooth", block: "start" });
+        this._highlightActiveThumb(clamped);
+      }
+    }
+
+    async setZoom(newScale) {
+      if (!this.pdfDoc) return;
+      this.scale = Math.max(0.6, Math.min(2.6, newScale));
+      this.zoomLbl.textContent = `${Math.round(this.scale * 100)}%`;
+      const keepPage = this.currentPage;
+      const token = this.loadToken;
+      for (const ent of this.pageEntries) {
+        ent.rendered = false;
+        const vp = ent.page.getViewport({ scale: this.scale });
+        ent.viewport = vp;
+        ent.div.style.width = `${vp.width}px`;
+        ent.div.style.height = `${vp.height}px`;
+      }
+      await this._renderPage(keepPage, token);
+      this._renderRemainingPages(keepPage, token);
+    }
+
+    fitWidth() {
+      if (!this.pageEntries.length) return;
+      const vp1 = this.pageEntries[0].page.getViewport({ scale: 1.0 });
+      const availW = Math.max(380, (this.scrollEl.clientWidth || 720) - 34);
+      this.setZoom(availW / vp1.width);
+    }
+
+    _highlightActiveThumb(pageNum) {
+      this.pageEntries.forEach(e => e.thumb.classList.toggle("active", e.pageNum === pageNum));
+      const activeThumb = this.pageEntries[pageNum - 1]?.thumb;
+      if (activeThumb && this.sidebarOpen) activeThumb.scrollIntoView({ block: "nearest" });
+    }
+
+    _onScroll() {
+      if (!this.pageEntries.length) return;
+      const midY = this.scrollEl.scrollTop + this.scrollEl.clientHeight * 0.35;
+      let cur = 1;
+      for (const ent of this.pageEntries) {
+        if (ent.div.offsetTop <= midY) cur = ent.pageNum;
+        else break;
+      }
+      if (cur !== this.currentPage) {
+        this.currentPage = cur;
+        this.pageInd.textContent = `${cur} / ${this.pageEntries.length}`;
+        this._highlightActiveThumb(cur);
+      }
+    }
+  }
+
+  const primaryPdf = new XPPdfViewer(primaryPdfViewerEl);
+  const matchedPdf = new XPPdfViewer(matchedPdfViewerEl);
+
+  /* ---------- Paper Loading (PMC PDF & PMC Article), Highlighting, Split View & Search ---------- */
+  function updateViewModeButtons() {
+    viewPdfBtn.classList.toggle("active", state.viewMode === "pdf");
+    viewArticleBtn.classList.toggle("active", state.viewMode === "article");
+  }
+
+  async function fetchPaperCached(pmid, pmcid = "") {
+    if (state.paperCache[pmid]) return state.paperCache[pmid];
+    const url = `/api/review/paper/${encodeURIComponent(pmid)}` + (pmcid ? `?pmcid=${encodeURIComponent(pmcid)}` : "");
+    const data = await apiGet(url);
+    state.paperCache[pmid] = data;
+    return data;
+  }
+
+  async function fetchPdfInfoCached(pmid, pmcid = "") {
+    if (state.pdfInfoCache[pmid]) return state.pdfInfoCache[pmid];
+    const url = `/api/review/pdf-info/${encodeURIComponent(pmid)}` + (pmcid ? `?pmcid=${encodeURIComponent(pmcid)}` : "");
+    const data = await apiGet(url);
+    state.pdfInfoCache[pmid] = data;
+    return data;
+  }
+
+  function prefetchNeighbor() {
+    const items = currentItems();
+    const nextItem = items[currentIndex() + 1];
+    if (!nextItem) return;
+    if (state.viewMode === "pdf") {
+      if (!state.pdfInfoCache[nextItem.pmid]) fetchPdfInfoCached(nextItem.pmid, nextItem.pmcid).catch(() => {});
+    }
+    if (!state.paperCache[nextItem.pmid]) {
+      fetchPaperCached(nextItem.pmid, nextItem.pmcid).catch(() => {});
+    }
+  }
+
+  function normForSearch(s) {
+    return String(s || "").toLowerCase().replace(/[–—−]/g, "-").replace(/\s+/g, " ");
+  }
+
+  function unwrapMarks(root, cls) {
+    root.querySelectorAll(`mark.${cls}`).forEach(m => {
+      const parent = m.parentNode;
+      if (!parent) return;
+      parent.replaceChild(document.createTextNode(m.textContent), m);
+      parent.normalize();
+    });
+  }
+
+  function highlightFirstSubstring(root, needle, cls) {
+    const cleanNeedle = needle.trim().replace(/\s+/g, " ");
+    if (!cleanNeedle || cleanNeedle.length < 3) return null;
+    const normNeedle = normForSearch(cleanNeedle);
+
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const txt = node.nodeValue || "";
+      const normTxt = normForSearch(txt);
+      const pos = normTxt.indexOf(normNeedle);
+      if (pos !== -1) {
+        // Approximate range in original text (same length unless whitespace collapsed)
+        const start = Math.min(pos, Math.max(0, txt.length - 1));
+        const end = Math.min(txt.length, start + cleanNeedle.length);
+        try {
+          const range = document.createRange();
+          range.setStart(node, start);
+          range.setEnd(node, end);
+          const mark = document.createElement("mark");
+          mark.className = cls;
+          range.surroundContents(mark);
+          return mark;
+        } catch (_) {}
+      }
+    }
+    return null;
+  }
+
+  function highlightFlagInContainer(container, tableId, locationStr, candidates) {
+    container.querySelectorAll(".flag-target").forEach(el => el.classList.remove("flag-target"));
+    container.querySelectorAll(".flag-cell").forEach(el => el.classList.remove("flag-cell"));
+    unwrapMarks(container, "flag-hit");
+
+    let targetEl = null;
+    if (tableId) {
+      const tw = container.querySelector(`[data-table-id="${CSS.escape(tableId)}"]`);
+      if (tw) {
+        tw.classList.add("flag-target");
+        targetEl = tw;
+        const mRow = (locationStr || "").match(/row=(\d+)/);
+        const mCol = (locationStr || "").match(/col=(\d+)/);
+        if (mRow && mCol) {
+          const cell = tw.querySelector(`tbody tr[data-row="${mRow[1]}"] [data-col="${mCol[1]}"]`);
+          if (cell) {
+            cell.classList.add("flag-cell");
+            targetEl = cell;
+          }
+        }
+      }
+    }
+
+    const searchRoot = targetEl || container;
+    for (const needle of candidates) {
+      const hit = highlightFirstSubstring(searchRoot, needle, "flag-hit");
+      if (hit) { targetEl = hit; break; }
+    }
+    if (!targetEl && candidates.length) {
+      for (const needle of candidates) {
+        const hit = highlightFirstSubstring(container, needle, "flag-hit");
+        if (hit) { targetEl = hit; break; }
+      }
+    }
+
+    if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    else container.scrollTop = 0;
+  }
+
+  function highlightFlagInPaper(item) {
+    const candidates = [];
+    if (item.search_hint && item.search_hint.length >= 4) candidates.push(item.search_hint);
+    if (item.raw_text && item.raw_text.length >= 4 && item.raw_text !== item.search_hint) candidates.push(item.raw_text);
+    if (item.reported_value && item.reported_value.length >= 4) candidates.push(item.reported_value);
+    highlightFlagInContainer(paperScroll, item.table_id, item.location, candidates);
+  }
+
+  function renderPaperHtmlInto(container, paper, fallbackTitle = "", fallbackJournal = "", fallbackYear = "", fallbackNotice = "") {
+    const authorsStr = (paper.authors || []).slice(0, 8).join(", ") + ((paper.authors || []).length > 8 ? " et al." : "");
+    const journalStr = paper.journal || fallbackJournal || "PubMed Central";
+    const dateStr = paper.pub_date || paper.year || fallbackYear || "";
+    const idBits = [];
+    if (paper.pmcid) idBits.push(`PMCID: ${paper.pmcid}`);
+    if (paper.pmid) idBits.push(`PMID: ${paper.pmid}`);
+    if (paper.doi) idBits.push(`DOI: ${paper.doi}`);
+    const noticeHtml = fallbackNotice
+      ? `<div class="pmc-fallback-bar"><span>${escHtml(fallbackNotice)}</span></div>`
+      : "";
+    container.innerHTML = `
+      ${noticeHtml}
+      <div class="pmc-top-strip">
+        <span class="pmc-brand">PubMed Central · ${escHtml(journalStr)}${dateStr ? " · " + escHtml(dateStr) : ""}</span>
+        <span class="pmc-ids">${escHtml(idBits.join(" · "))}</span>
+      </div>
+      <header class="paper-header">
+        <h1 class="paper-title">${paper.title_html || escHtml(fallbackTitle)}</h1>
+        <div class="paper-byline">${escHtml(authorsStr)}</div>
+      </header>
+      <article class="paper-body">${paper.html}</article>
+    `;
+  }
+
+  async function openSplitViewForItem(item) {
+    if (!item || !item.matched_pmid) return;
+    state.splitOpen = true;
+    paperPane.classList.add("split");
+    matchedPaperCol.style.display = "flex";
+    compareSplitBtn.classList.add("active");
+    primaryColBar.innerHTML = `<span>Flagged Paper: PMID ${escHtml(item.pmid)} (${escHtml(item.location_label || "")})</span>`;
+    matchedColTitle.textContent = `Matched Paper: PMID ${item.matched_pmid} (${item.matched_table || ""})`;
+
+    if (state.viewMode === "pdf") {
+      matchedPdf.hide();
+      matchedPaperScroll.style.display = "block";
+      matchedPaperScroll.innerHTML = `<div class="paper-loading">Loading matched PMC PDF for PMID ${escHtml(item.matched_pmid)}...</div>`;
+      try {
+        const pdfInfo = await fetchPdfInfoCached(item.matched_pmid);
+        const cur = currentItem();
+        if (!cur || cur.matched_pmid !== item.matched_pmid) return;
+        if (pdfInfo && pdfInfo.available) {
+          matchedPaperScroll.style.display = "none";
+          const sigBits = (item.calc_prefill?.signature_preview || "").split(",").map(s => s.trim()).filter(s => s.length >= 4);
+          const mTblCue = (item.matched_table || "").match(/(\d+)/) ? `Table ${(item.matched_table || "").match(/(\d+)/)[1]}` : "";
+          await matchedPdf.load(pdfInfo.pdf_url, { needles: sigBits.slice(0, 3), tableCue: mTblCue });
+          state.matchedLoadedPmid = item.matched_pmid;
+          return;
+        }
+      } catch (_) {}
+    }
+
+    matchedPdf.hide();
+    matchedPaperScroll.style.display = "block";
+    if (state.matchedLoadedPmid !== item.matched_pmid) {
+      matchedPaperScroll.innerHTML = `<div class="paper-loading">Loading matched paper PMID ${escHtml(item.matched_pmid)} from PMC...</div>`;
+    }
+    try {
+      const mPaper = await fetchPaperCached(item.matched_pmid);
+      const cur = currentItem();
+      if (!cur || cur.matched_pmid !== item.matched_pmid) return;
+      renderPaperHtmlInto(matchedPaperScroll, mPaper, `PMID ${item.matched_pmid}`);
+      state.matchedLoadedPmid = item.matched_pmid;
+      const sigBits = (item.calc_prefill?.signature_preview || "").split(",").map(s => s.trim()).filter(s => s.length >= 4);
+      highlightFlagInContainer(matchedPaperScroll, item.matched_table, "", sigBits.slice(0, 2));
+    } catch (err) {
+      matchedPaperScroll.innerHTML = `<div class="paper-loading" style="color:var(--xp-red);">Could not load matched paper: ${escHtml(err.message)}</div>`;
+    }
+  }
+
+  function closeSplitView() {
+    state.splitOpen = false;
+    paperPane.classList.remove("split");
+    matchedPaperCol.style.display = "none";
+    compareSplitBtn.classList.remove("active");
+  }
+
+  function runPaperSearch(query) {
+    // If XP PDF viewer is visible, search directly across all PDF pages!
+    if (primaryPdf.isVisible()) {
+      const cnt = primaryPdf.runSearch(query);
+      if (!(query || "").trim()) searchCount.textContent = "";
+      else searchCount.textContent = cnt > 0 ? `${primaryPdf.searchIdx + 1} / ${cnt}` : "0 / 0";
+      return;
+    }
+
+    unwrapMarks(paperScroll, "search-hit");
+    state.searchMatches = [];
+    state.searchIdx = -1;
+    const q = (query || "").trim();
+    if (!q) { searchCount.textContent = ""; return; }
+
+    const lowQ = q.toLowerCase();
+    const walker = document.createTreeWalker(paperScroll, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    let n;
+    while ((n = walker.nextNode())) {
+      if (n.nodeValue && n.nodeValue.toLowerCase().includes(lowQ)) textNodes.push(n);
+    }
+
+    for (const tn of textNodes) {
+      const val = tn.nodeValue;
+      const low = val.toLowerCase();
+      let start = 0, idx;
+      const frag = document.createDocumentFragment();
+      while ((idx = low.indexOf(lowQ, start)) !== -1) {
+        if (idx > start) frag.appendChild(document.createTextNode(val.slice(start, idx)));
+        const mark = document.createElement("mark");
+        mark.className = "search-hit";
+        mark.textContent = val.slice(idx, idx + q.length);
+        frag.appendChild(mark);
+        state.searchMatches.push(mark);
+        start = idx + q.length;
+      }
+      if (start < val.length) frag.appendChild(document.createTextNode(val.slice(start)));
+      tn.parentNode.replaceChild(frag, tn);
+    }
+
+    if (state.searchMatches.length > 0) activateSearchMatch(0);
+    else searchCount.textContent = "0 / 0";
+  }
+
+  function activateSearchMatch(idx) {
+    if (primaryPdf.isVisible()) {
+      if (!primaryPdf.searchHits.length) { searchCount.textContent = "0 / 0"; return; }
+      const newIdx = primaryPdf.activateSearch(idx);
+      searchCount.textContent = `${newIdx + 1} / ${primaryPdf.searchHits.length}`;
+      return;
+    }
+    if (!state.searchMatches.length) { searchCount.textContent = "0 / 0"; return; }
+    state.searchMatches.forEach(m => m.classList.remove("current"));
+    state.searchIdx = ((idx % state.searchMatches.length) + state.searchMatches.length) % state.searchMatches.length;
+    const el = state.searchMatches[state.searchIdx];
+    el.classList.add("current");
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    searchCount.textContent = `${state.searchIdx + 1} / ${state.searchMatches.length}`;
+  }
+
+  async function renderPaperForCurrentItem() {
+    updateViewModeButtons();
+    const item = currentItem();
+    if (!item) {
+      primaryPdf.hide();
+      paperScroll.style.display = "block";
+      const emptyQueue = (state.summary?.overall?.sample_total || 0) === 0;
+      paperScroll.innerHTML = emptyQueue
+        ? '<div class="paper-loading"><strong>No errors loaded yet.</strong><br/><br/>Once the Administrator imports a review sample bundle, flagged papers will appear here automatically.</div>'
+        : (state.reviewer === "supervisor" && state.adjFilter === "disagreements"
+          ? '<div class="paper-loading">No unresolved or historical disagreements in this category yet.<br/><br/>Switch to <strong>Showing: All Items</strong> to inspect all reviews.</div>'
+          : '<div class="paper-loading">No errors in this category.</div>');
+      statusSource.textContent = "—";
+      return;
+    }
+
+    const reqPmid = item.pmid;
+    let pdfFallbackNotice = "";
+
+    // 1. Official PMC PDF mode (XP-themed PDF.js viewer with collapsible pages & auto error jump!)
+    if (state.viewMode === "pdf") {
+      primaryPdf.hide();
+      paperScroll.style.display = "block";
+      paperScroll.innerHTML = `<div class="paper-loading">Loading official PMC PDF for PMID ${escHtml(reqPmid)} (${escHtml(item.pmcid)})...</div>`;
+      statusSource.textContent = "Loading PMC PDF...";
+      try {
+        const pdfInfo = await fetchPdfInfoCached(item.pmid, item.pmcid);
+        const latest = currentItem();
+        if (!latest || latest.pmid !== reqPmid || state.viewMode !== "pdf") return;
+
+        if (pdfInfo && pdfInfo.available) {
+          paperScroll.style.display = "none";
+          await primaryPdf.load(pdfInfo.pdf_url, {
+            needles: latest.pdf_needles || [latest.search_hint, latest.raw_text, latest.reported_value],
+            tableCue: latest.pdf_table_cue || "",
+          });
+          if (currentItem()?.pmid !== reqPmid || state.viewMode !== "pdf") return;
+          state.currentPaperPmid = reqPmid;
+          const pdfSrcMap = { pdf_cache: "PMC PDF (cached)", pmc_s3: "PMC PDF (NIH S3)", openalex_oa: "OA PDF (cached)" };
+          statusSource.textContent = pdfSrcMap[pdfInfo.source] || "PMC PDF";
+          if (paperSearch.value.trim()) runPaperSearch(paperSearch.value);
+          if (state.splitOpen && latest.matched_pmid) openSplitViewForItem(latest);
+          prefetchNeighbor();
+          return;
+        }
+        pdfFallbackNotice = `No open-access PDF archived for ${item.pmcid || "PMID " + reqPmid} — displaying exact PMC Article view (auto-highlighted).`;
+      } catch (err) {
+        pdfFallbackNotice = `PDF render fallback (${err.message || "unavailable"}) — displaying exact PMC Article view.`;
+      }
+    }
+
+    // 2. PMC Article HTML view (either selected or seamless fallback when no OA PDF exists)
+    primaryPdf.hide();
+    paperScroll.style.display = "block";
+    if (state.currentPaperPmid !== reqPmid || !paperScroll.querySelector(".paper-body")) {
+      paperScroll.innerHTML = `<div class="paper-loading">Loading PMC article for PMID ${escHtml(reqPmid)} (${escHtml(item.pmcid)})...</div>`;
+      statusSource.textContent = "Loading PMC...";
+    }
+
+    try {
+      const paper = await fetchPaperCached(item.pmid, item.pmcid);
+      const latest = currentItem();
+      if (!latest || latest.pmid !== reqPmid) return;
+
+      renderPaperHtmlInto(paperScroll, paper, item.title, item.journal, item.pub_year, pdfFallbackNotice);
+      state.currentPaperPmid = reqPmid;
+
+      const srcMap = { cache: "PMC Article (cached)", pmc_live: "PMC Article (live)", pubmed_abstract: "PubMed Abstract", unavailable: "Unavailable" };
+      statusSource.textContent = pdfFallbackNotice ? "PMC Article (no PDF)" : (srcMap[paper.source] || paper.source);
+
+      highlightFlagInPaper(latest);
+      if (paperSearch.value.trim()) runPaperSearch(paperSearch.value);
+      if (state.splitOpen && latest.matched_pmid) openSplitViewForItem(latest);
+      prefetchNeighbor();
+    } catch (err) {
+      paperScroll.innerHTML = `<div class="paper-loading" style="color:var(--xp-red);">Error loading paper: ${escHtml(err.message)}</div>`;
+      statusSource.textContent = "Load error";
+    }
+  }
+
+  function setViewMode(mode) {
+    state.viewMode = mode === "article" ? "article" : "pdf";
+    localStorage.setItem("rc_xp_view_mode", state.viewMode);
+    updateViewModeButtons();
+    renderPaperForCurrentItem();
+  }
+
+  /* ---------- Built-In Statistical Calculators ---------- */
+  function selectCalcTab(calcKey) {
+    state.activeCalcTab = calcKey;
+    document.querySelectorAll(".calc-tab").forEach(b => b.classList.toggle("active", b.dataset.calc === calcKey));
+    document.querySelectorAll(".calc-panel").forEach(p => p.classList.toggle("active", p.id === `calc-${calcKey}`));
+  }
+
+  function scheduleCalc(calcKey) {
+    if (state.calcTimer) clearTimeout(state.calcTimer);
+    state.calcTimer = setTimeout(() => evaluateCalc(calcKey), 140);
+  }
+
+  async function evaluateCalc(calcKey) {
+    const resEl = document.getElementById(`res-${calcKey}`);
+    if (!resEl) return;
+    let payload = { calc_type: calcKey };
+
+    if (calcKey === "count_pct") {
+      payload.n = document.getElementById("cp-n").value;
+      payload.N = document.getElementById("cp-N").value;
+      payload.pct = document.getElementById("cp-pct").value;
+    } else if (calcKey === "statcheck") {
+      payload.stat_type = document.getElementById("sc-type").value;
+      payload.val = document.getElementById("sc-val").value;
+      payload.df1 = document.getElementById("sc-df1").value;
+      payload.df2 = document.getElementById("sc-df2").value;
+      payload.p_op = document.getElementById("sc-op").value;
+      payload.p_reported = document.getElementById("sc-prep").value;
+      payload.bonf_k = document.getElementById("sc-bonf").value;
+    } else if (calcKey === "ratio_ci") {
+      payload.est = document.getElementById("rc-est").value;
+      payload.lo = document.getElementById("rc-lo").value;
+      payload.hi = document.getElementById("rc-hi").value;
+      payload.ci_level = document.getElementById("rc-lvl").value;
+      payload.p_reported = document.getElementById("rc-prep").value;
+    } else if (calcKey === "granularity") {
+      payload.mean = document.getElementById("gr-mean").value;
+      payload.sd = document.getElementById("gr-sd").value;
+      payload.n = document.getElementById("gr-n").value;
+      payload.items = document.getElementById("gr-items").value;
+    } else if (calcKey === "variance_homogeneity") {
+      payload.rows = state.vhRows;
+    } else if (calcKey === "carlisle_barnett") {
+      payload.equal_var = document.getElementById("cb-eqvar").checked;
+      payload.treat_as_se = document.getElementById("cb-se").checked;
+      payload.rows = state.cbRows;
+    } else if (calcKey === "basic") {
+      payload.expr = document.getElementById("basic-expr").value;
+    }
+
+    try {
+      const r = await apiPost("/api/review/calc", payload);
+      renderCalcResult(calcKey, r, resEl);
+    } catch (err) {
+      resEl.innerHTML = `<span style="color:var(--xp-red);">${escHtml(err.message)}</span>`;
+    }
+  }
+
+  function rowHtml(k, v, cls = "") {
+    return `<div class="calc-res-row"><span class="calc-k">${k}</span><span class="calc-v ${cls}">${v}</span></div>`;
+  }
+
+  function renderCalcResult(calcKey, r, el) {
+    if (r.error) { el.innerHTML = `<span style="color:#666;">${escHtml(r.error)}</span>`; return; }
+
+    if (calcKey === "count_pct") {
+      let html = rowHtml("Exact %", `${r.exact_pct}% (${r.exact_1} / ${r.exact_0})`);
+      if (r.reported_pct !== undefined) {
+        const matchCls = r.rounding_match ? "ok" : "bad";
+        const matchTxt = r.rounding_match ? "✓ Matches rounding" : `✕ Off by ${r.abs_diff_pp} pp`;
+        html += rowHtml("Check", matchTxt, matchCls);
+        if (r.n_gt_N) html += rowHtml("Impossible", "n > N", "bad");
+        if (r.pct_gt_100) html += rowHtml("Impossible", "% > 100%", "bad");
+        html += rowHtml("Complement (100−%)", `${r.complement_pct}%` + (r.matches_complement ? " (SWAPPED!)" : ""), r.matches_complement ? "warn" : "");
+        if (r.implied_n) html += rowHtml("Implied n (for N)", `${r.implied_n.n} (${r.implied_n.pct}%)`);
+        if (r.implied_N_candidates && r.implied_N_candidates.length) {
+          const chips = r.implied_N_candidates.map(c =>
+            `<span class="calc-chip" data-set-n="${c.N_eff}">N=${c.N_eff} (${c.delta_N >= 0 ? "+" : ""}${c.delta_N}) → ${c.pct}%</span>`
+          ).join("");
+          html += `<div style="margin-top:4px;"><div class="calc-k">Implied Denominators (click to test):</div><div>${chips}</div></div>`;
+        }
+      }
+      el.innerHTML = html;
+      el.querySelectorAll("[data-set-n]").forEach(ch => {
+        ch.addEventListener("click", () => {
+          document.getElementById("cp-N").value = ch.dataset.setN;
+          evaluateCalc("count_pct");
+        });
+      });
+      return;
+    }
+
+    if (calcKey === "statcheck") {
+      let html = rowHtml("Exact 2-sided p", r.p_exact_str)
+        + rowHtml("Rounding interval", r.p_interval_str)
+        + rowHtml("One-sided p", r.p_one_sided_str);
+      if (r.bonf_k > 1) html += rowHtml(`Bonferroni (×${r.bonf_k})`, r.p_bonf_str);
+      if (r.consistent !== undefined) {
+        html += rowHtml("Matches reported", r.consistent ? "✓ Consistent" : `✕ Mismatch (Δ=${r.abs_diff})`, r.consistent ? "ok" : "bad");
+        if (r.decision_flip) html += rowHtml("α = 0.05 Decision", "⚡ GROSS DECISION FLIP", "bad");
+        if (r.one_tail_match) html += rowHtml("1-Tailed Check", "Matches p/2 (possible 1-tailed)", "warn");
+      }
+      el.innerHTML = html;
+      return;
+    }
+
+    if (calcKey === "ratio_ci") {
+      let html = rowHtml("Bounds check", r.inverted ? "✕ Inverted (lo > hi)" : r.outside_ci ? "✕ Estimate outside CI" : "✓ Inside CI", (r.inverted || r.outside_ci) ? "bad" : "ok");
+      if (r.geom_mid != null) {
+        html += rowHtml("Geometric mid", `${r.geom_mid}`);
+        html += rowHtml("Arithmetic mid", `${r.arith_mid}` + (r.matches_arith_mid ? " (Linear diff?)" : ""), r.matches_arith_mid ? "warn" : "");
+        if (r.rel_log_asym_pct !== undefined) {
+          html += rowHtml("Log asymmetry", `${r.rel_log_asym_pct}%`, r.rel_log_asym_pct >= 40 ? "bad" : r.rel_log_asym_pct >= 25 ? "warn" : "ok");
+        }
+        html += rowHtml(`Implied SE(ln) [${r.ci_level}%]`, `${r.se_ln}`);
+        html += rowHtml("Wald p (from CI mid)", `${r.p_from_mid_str} (Z=${r.z_from_mid})`);
+        if (r.p_from_est_str) html += rowHtml("Wald p (from est)", `${r.p_from_est_str} (Z=${r.z_from_est})`);
+        if (r.p_contradicts_ci !== undefined) {
+          html += rowHtml("p vs CI crosses 1", r.p_contradicts_ci ? "✕ Contradicts CI" : "✓ Aligns with CI", r.p_contradicts_ci ? "bad" : "ok");
+        }
+      } else if (r.note) {
+        html += `<div style="margin-top:4px; color:#666;">${escHtml(r.note)}</div>`;
+      }
+      el.innerHTML = html;
+      return;
+    }
+
+    if (calcKey === "granularity") {
+      let html = rowHtml("GRIM (Mean)", !r.grim_has_power ? "No power (N×k ≥ 10^d)" : (r.grim_possible ? "✓ Possible" : "✕ IMPOSSIBLE"), !r.grim_has_power ? "warn" : (r.grim_possible ? "ok" : "bad"));
+      if (r.nearest_valid_means && r.nearest_valid_means.length) {
+        const nStr = r.nearest_valid_means.map(x => `${x.mean} (sum=${x.sum})`).join(" or ");
+        html += rowHtml("Nearest valid", nStr);
+      }
+      if (r.grimmer_sample_possible !== undefined) {
+        html += rowHtml("GRIMMER (Sample SD)", r.grimmer_sample_possible ? "✓ Possible" : "✕ IMPOSSIBLE", r.grimmer_sample_possible ? "ok" : "bad");
+        html += rowHtml("GRIMMER (Pop ddof=0)", r.grimmer_pop_possible ? "✓ Possible" : "✕ Impossible", r.grimmer_pop_possible ? "warn" : "bad");
+        html += rowHtml(`If SE (SD=${r.sd_if_se})`, r.grimmer_if_se_possible ? "✓ Possible as SE" : "✕ Still impossible", r.grimmer_if_se_possible ? "warn" : "bad");
+      }
+      if (r.debit_applicable) {
+        html += rowHtml("DEBIT (Binary 0/1)", r.debit_possible ? "✓ Possible" : "✕ IMPOSSIBLE", r.debit_possible ? "ok" : "bad");
+      }
+      if (r.grim_alt_n_possible && r.grim_alt_n_possible.length) {
+        const chips = r.grim_alt_n_possible.map(a => `<span class="calc-chip" data-set-grn="${a.n}">N=${a.n} ✓</span>`).join("");
+        html += `<div style="margin-top:4px;"><div class="calc-k">Possible at nearby N (dropout check):</div><div>${chips}</div></div>`;
+      } else if (!r.grim_possible && r.grim_has_power) {
+        html += rowHtml("Dropout N−3..N+1", "Still impossible", "bad");
+      }
+      el.innerHTML = html;
+      el.querySelectorAll("[data-set-grn]").forEach(ch => {
+        ch.addEventListener("click", () => {
+          document.getElementById("gr-n").value = ch.dataset.setGrn;
+          evaluateCalc("granularity");
+        });
+      });
+      return;
+    }
+
+    if (calcKey === "variance_homogeneity") {
+      el.innerHTML = rowHtml("Rows evaluated", `${r.k}`)
+        + rowHtml("Median SD ratio", `${r.median_sd_ratio}`, r.median_sd_ratio < 1.05 ? "bad" : "")
+        + rowHtml("Exact SD clones", `${r.exact_clones} / ${r.k}`, r.exact_clones >= 3 ? "bad" : "")
+        + rowHtml("Fisher combined p", `${r.p_combined_str} (χ²=${r.fisher_chi2})`, r.p_combined <= 0.001 ? "bad" : r.p_combined <= 0.01 ? "warn" : "ok")
+        + rowHtml("LOO (drop worst)", r.loo_p_str);
+      return;
+    }
+
+    if (calcKey === "carlisle_barnett") {
+      // Update per-row p display inside cbTable
+      const pMap = {};
+      (r.rows || []).forEach(rr => { pMap[rr.label] = rr.p_str; });
+      document.querySelectorAll("#cbTable tbody tr").forEach(tr => {
+        const lbl = tr.dataset.lbl;
+        const pCell = tr.querySelector(".cb-p-cell");
+        if (pCell && pMap[lbl]) pCell.textContent = pMap[lbl];
+      });
+      let html = rowHtml("Rows evaluated", `${r.k}`)
+        + rowHtml("Stouffer Z", `${r.stouffer_z}`)
+        + rowHtml("p (under-dispersed)", r.p_under_str)
+        + rowHtml("p (over-dispersed)", r.p_over_str);
+      if (r.loo) {
+        html += rowHtml(`LOO (drop ${escHtml(r.loo.dropped.slice(0, 14))})`, `Z=${r.loo.z} (u:${r.loo.p_under_str}, o:${r.loo.p_over_str})`);
+      }
+      el.innerHTML = html;
+      return;
+    }
+
+    if (calcKey === "basic") {
+      el.textContent = r.formatted;
+      const tape = document.getElementById("basicTape");
+      const line = document.createElement("div");
+      line.textContent = `${r.expr} = ${r.formatted}`;
+      tape.insertBefore(line, tape.firstChild);
+    }
+  }
+
+  function renderVhTable() {
+    const tb = document.querySelector("#vhTable tbody");
+    tb.innerHTML = "";
+    state.vhRows.forEach((row, idx) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><input type="checkbox" ${row.enabled !== false ? "checked" : ""} /></td>
+        <td title="${escHtml(row.label)}" style="max-width:74px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escHtml(row.label)}</td>
+        <td><input type="text" value="${escHtml(row.sd1)}" data-f="sd1" /></td>
+        <td><input type="text" value="${escHtml(row.n1)}" data-f="n1" /></td>
+        <td><input type="text" value="${escHtml(row.sd2)}" data-f="sd2" /></td>
+        <td><input type="text" value="${escHtml(row.n2)}" data-f="n2" /></td>
+      `;
+      tr.querySelector('input[type="checkbox"]').addEventListener("change", e => {
+        state.vhRows[idx].enabled = e.target.checked;
+        evaluateCalc("variance_homogeneity");
+      });
+      tr.querySelectorAll('input[type="text"]').forEach(inp => {
+        inp.addEventListener("input", () => {
+          state.vhRows[idx][inp.dataset.f] = inp.value;
+          scheduleCalc("variance_homogeneity");
+        });
+      });
+      tb.appendChild(tr);
+    });
+  }
+
+  function renderCbTable() {
+    const tb = document.querySelector("#cbTable tbody");
+    tb.innerHTML = "";
+    state.cbRows.forEach((row, idx) => {
+      const tr = document.createElement("tr");
+      tr.dataset.lbl = row.label;
+      const armsSummary = (row.arms || []).map(a => `${a.mean}±${a.sd} (${a.n})`).join(" vs ");
+      tr.innerHTML = `
+        <td><input type="checkbox" ${row.enabled !== false ? "checked" : ""} /></td>
+        <td title="${escHtml(row.label)}" style="max-width:80px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escHtml(row.label)}</td>
+        <td title="${escHtml(armsSummary)}" style="max-width:110px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escHtml(armsSummary)}</td>
+        <td class="cb-p-cell" style="font-weight:bold;">—</td>
+      `;
+      tr.querySelector('input[type="checkbox"]').addEventListener("change", e => {
+        state.cbRows[idx].enabled = e.target.checked;
+        evaluateCalc("carlisle_barnett");
+      });
+      tb.appendChild(tr);
+    });
+  }
+
+  async function prefillCalculatorForItem(item) {
+    if (!item) return;
+    const pre = item.calc_prefill || {};
+    const mod = item.module;
+
+    // Cloned table banner
+    if (mod === "fingerprint" && item.matched_pmid) {
+      fpMatchBanner.classList.add("show");
+      fpMatchDetails.innerHTML = `Matched <strong>PMID ${escHtml(item.matched_pmid)}</strong> (${escHtml(item.matched_table || "")}) · ${pre.n_pairs ?? "?"} shared pairs · Author overlap: ${pre.author_jaccard ?? 0}`;
+    } else {
+      fpMatchBanner.classList.remove("show");
+    }
+
+    const tabForMod = mod === "fingerprint" ? "basic" : mod;
+    selectCalcTab(tabForMod);
+
+    if (mod === "count_pct") {
+      document.getElementById("cp-n").value = pre.n ?? "";
+      document.getElementById("cp-N").value = pre.N ?? "";
+      document.getElementById("cp-pct").value = pre.pct ?? "";
+      evaluateCalc("count_pct");
+    } else if (mod === "statcheck") {
+      document.getElementById("sc-type").value = pre.stat_type || "t";
+      document.getElementById("sc-val").value = pre.val ?? "";
+      document.getElementById("sc-df1").value = pre.df1 ?? "";
+      document.getElementById("sc-df2").value = pre.df2 ?? "";
+      document.getElementById("sc-op").value = pre.p_op || "=";
+      document.getElementById("sc-prep").value = pre.p_reported ?? "";
+      document.getElementById("sc-bonf").value = "1";
+      evaluateCalc("statcheck");
+    } else if (mod === "ratio_ci") {
+      document.getElementById("rc-est").value = pre.est ?? "";
+      document.getElementById("rc-lo").value = pre.lo ?? "";
+      document.getElementById("rc-hi").value = pre.hi ?? "";
+      document.getElementById("rc-lvl").value = String(pre.ci_level || 95);
+      document.getElementById("rc-prep").value = pre.p_reported ?? "";
+      evaluateCalc("ratio_ci");
+    } else if (mod === "granularity") {
+      document.getElementById("gr-mean").value = pre.mean ?? "";
+      document.getElementById("gr-sd").value = pre.sd ?? "";
+      document.getElementById("gr-n").value = pre.n ?? "";
+      document.getElementById("gr-items").value = pre.items ?? 1;
+      evaluateCalc("granularity");
+    } else if (mod === "variance_homogeneity" || mod === "carlisle_barnett") {
+      const tkey = `${item.pmid}:${item.table_id || ""}`;
+      let tdata = state.tableRowsCache[tkey];
+      if (!tdata) {
+        try {
+          tdata = await apiGet(`/api/review/table-rows?pmid=${encodeURIComponent(item.pmid)}&table_id=${encodeURIComponent(item.table_id || "")}`);
+          state.tableRowsCache[tkey] = tdata;
+        } catch (_) {
+          tdata = { sd_pairs: [], table1_rows: [] };
+        }
+      }
+      if (mod === "variance_homogeneity") {
+        state.vhRows = (tdata.sd_pairs || []).map(x => ({ ...x, enabled: true }));
+        renderVhTable();
+        evaluateCalc("variance_homogeneity");
+      } else {
+        state.cbRows = (tdata.table1_rows || []).map(x => ({ ...x, enabled: true }));
+        renderCbTable();
+        evaluateCalc("carlisle_barnett");
+      }
+    }
+  }
+
+  /* ---------- Auto-Save Verdict & Reason ---------- */
+  async function flushPendingSave() {
+    if (state.saveTimer) {
+      clearTimeout(state.saveTimer);
+      state.saveTimer = null;
+      const item = currentItem();
+      if (item && item.id === state.pendingReasonItemId && item.status === "rejected") {
+        await commitSave(item, "rejected", rejectReason.value);
+      }
+    }
+  }
+
+  async function commitSave(item, newStatus, reasonText) {
+    item.status = newStatus;
+    item.reject_reason = newStatus === "rejected" ? reasonText : "";
+    if (state.reviewer === "supervisor") {
+      item.final_status = newStatus;
+    }
+    renderErrorPanel();
+    renderQueueList();
+    setSaveStatus("Saving...", true);
+
+    try {
+      const res = await apiPost("/api/review/save", {
+        sample_id: item.id,
+        status: newStatus,
+        reject_reason: item.reject_reason,
+      });
+      state.summary = res.summary;
+      renderTopBarAndSummary();
+      const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      setSaveStatus(`Saved ✓ ${t}`, false);
+    } catch (err) {
+      setSaveStatus("Save failed", true);
+    }
+  }
+
+  /* ---------- Navigation & Module Switching ---------- */
+  async function selectIndex(idx) {
+    await flushPendingSave();
+    const items = currentItems();
+    if (!items.length) return;
+    const clamped = Math.max(0, Math.min(items.length - 1, idx));
+    state.indexByKey[modKeyCache()] = clamped;
+    renderErrorPanel();
+    renderQueueList();
+    renderPaperForCurrentItem();
+    prefillCalculatorForItem(currentItem());
+  }
+
+  async function switchModule(modKey, forceReload = false) {
+    await flushPendingSave();
+    state.activeModule = modKey;
+    renderTopBarAndSummary();
+
+    const ck = modKeyCache(modKey);
+    if (forceReload || !state.itemsByKey[ck]) {
+      paperScroll.innerHTML = `<div class="paper-loading">Loading ${escHtml(modKey)}...</div>`;
+      const fParam = state.reviewer === "supervisor" ? `&filter=${encodeURIComponent(state.adjFilter)}` : "";
+      const data = await apiGet(`/api/review/items?module=${encodeURIComponent(modKey)}${fParam}`);
+      state.itemsByKey[ck] = data.items || [];
+    }
+
+    const items = state.itemsByKey[ck];
+    if (state.indexByKey[ck] === undefined || state.indexByKey[ck] >= items.length) {
+      const firstUnrev = items.findIndex(x => x.status === "unreviewed");
+      state.indexByKey[ck] = firstUnrev >= 0 ? firstUnrev : 0;
+    }
+
+    state.currentPaperPmid = null;
+    renderTopBarAndSummary();
+    renderQueueList();
+    renderErrorPanel();
+    renderPaperForCurrentItem();
+    prefillCalculatorForItem(currentItem());
+  }
+
+  /* ---------- Windows XP Log On & Admin Control Panel ---------- */
+  const ROLE_META = {
+    reviewer1: { sub: "Blind Reviewer", icon: "👤", cls: "r1" },
+    reviewer2: { sub: "Blind Reviewer", icon: "👤", cls: "r2" },
+    supervisor: { sub: "Supervisor (Tie-Breaker)", icon: "⚖️", cls: "sup" },
+    admin: { sub: "Administrator (Progress & Oversight)", icon: "🛡️", cls: "adm" },
+  };
+
+  async function showLoginScreen() {
+    state.user = null;
+    state.summary = null;
+    state.itemsByKey = {};
+    state.indexByKey = {};
+    state.currentPaperPmid = null;
+    appWindow.style.display = "none";
+    adminShell.classList.remove("active");
+    reviewShell.style.display = "none";
+    loginScreen.classList.remove("hidden");
+
+    const footerRight = document.getElementById("loginFooterRight");
+    if (footerRight) {
+      footerRight.textContent = API_BASE
+        ? `Private Review Portal · Backend: ${API_BASE}`
+        : "Default passcodes: rev1 / rev2 / super / admin (change in Administrator)";
+    }
+
+    try {
+      const resp = await fetch(apiUrl("/api/auth/users"), { cache: "no-store" });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      const users = data.users || [];
+      loginUserList.innerHTML = "";
+
+      if (data.google_enabled) {
+        const gWrap = document.createElement("div");
+        gWrap.className = "xp-google-wrap";
+        gWrap.innerHTML = `
+          <button type="button" class="xp-google-btn" id="googleSignInBtn">
+            <span class="xp-google-g">G</span>
+            <span>Sign in with Google</span>
+          </button>
+          <div style="text-align:center; font-size:10px; color:#D4E4FF; margin-top:7px;">— or select your account &amp; passcode —</div>
+        `;
+        gWrap.querySelector("#googleSignInBtn").addEventListener("click", () => {
+          window.location.href = apiUrl("/api/auth/google/start");
+        });
+        loginUserList.appendChild(gWrap);
+      }
+
+      users.forEach((u) => {
+        const meta = ROLE_META[u.role] || { sub: u.role, icon: "👤", cls: "r1" };
+        const tile = document.createElement("div");
+        tile.className = "xp-user-tile";
+        tile.dataset.username = u.username;
+        tile.innerHTML = `
+          <div class="xp-user-avatar ${meta.cls}">${meta.icon}</div>
+          <div class="xp-user-info">
+            <div class="xp-user-name">${escHtml(u.display_name)}</div>
+            <div class="xp-user-role">${escHtml(meta.sub)}</div>
+            <div class="xp-tile-pw-row">
+              <input type="password" class="xp-tile-pw-input" placeholder="Enter passcode" autocomplete="current-password" />
+              <button type="button" class="xp-tile-go-btn" title="Log On">→</button>
+            </div>
+            <div class="xp-login-err"></div>
+          </div>
+        `;
+        const pwInput = tile.querySelector(".xp-tile-pw-input");
+        const goBtn = tile.querySelector(".xp-tile-go-btn");
+        const errBox = tile.querySelector(".xp-login-err");
+
+        tile.addEventListener("click", (ev) => {
+          if (ev.target === pwInput || ev.target === goBtn) return;
+          loginUserList.querySelectorAll(".xp-user-tile").forEach(t => t.classList.remove("selected"));
+          tile.classList.add("selected");
+          errBox.style.display = "none";
+          pwInput.focus();
+          pwInput.select();
+        });
+
+        const doSubmit = async () => {
+          errBox.style.display = "none";
+          goBtn.disabled = true;
+          try {
+            const res = await apiPost("/api/auth/login", { username: u.username, passcode: pwInput.value });
+            if (res.token) setAuthToken(res.token);
+            pwInput.value = "";
+            await enterAuthenticatedApp(res.user);
+          } catch (err) {
+            errBox.textContent = err.message || "Incorrect passcode.";
+            errBox.style.display = "block";
+            pwInput.select();
+          } finally {
+            goBtn.disabled = false;
+          }
+        };
+
+        goBtn.addEventListener("click", doSubmit);
+        pwInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); doSubmit(); } });
+        loginUserList.appendChild(tile);
+      });
+    } catch (err) {
+      loginUserList.innerHTML = `
+        <div class="xp-login-offline">
+          <h3>Review Server Not Connected</h3>
+          <div>Could not reach <strong>${escHtml(API_BASE || window.location.origin)}</strong>.</div>
+          <div style="margin-top:6px; font-size:11px; color:#D4E4FF;">
+            Deploy the empty backend from <code>deploy/statcheck/</code> to Fly.io, or connect to a running server URL below:
+          </div>
+          <div style="display:flex; gap:6px; margin-top:10px;">
+            <input type="text" id="customApiInput" class="xp-tile-pw-input" value="${escHtml(API_BASE || "http://127.0.0.1:8766")}" placeholder="https://jb-statcheck.fly.dev" />
+            <button type="button" id="customApiBtn" class="xp-tile-go-btn" title="Connect">→</button>
+          </div>
+        </div>
+      `;
+      const inp = loginUserList.querySelector("#customApiInput");
+      const btn = loginUserList.querySelector("#customApiBtn");
+      const tryConnect = () => {
+        const val = (inp.value || "").trim().replace(/\/+$/, "");
+        if (!val) return;
+        API_BASE = val;
+        sessionStorage.setItem("rc_xp_api_base", API_BASE);
+        showLoginScreen();
+      };
+      btn.addEventListener("click", tryConnect);
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") tryConnect(); });
+    }
+  }
+
+  async function enterAuthenticatedApp(user) {
+    state.user = user;
+    state.reviewer = user.role;
+    loginScreen.classList.add("hidden");
+    appWindow.style.display = "flex";
+    renderRoleChrome();
+
+    if (user.role === "admin") {
+      reviewShell.style.display = "none";
+      adminShell.classList.add("active");
+      await loadAdminOverview();
+    } else {
+      adminShell.classList.remove("active");
+      reviewShell.style.display = "flex";
+      state.summary = await apiGet("/api/review/state");
+      renderTopBarAndSummary();
+      const firstMod = state.summary.modules?.[0]?.key || "count_pct";
+      await switchModule(firstMod, true);
+      setSaveStatus("Auto-save ON", false);
+    }
+  }
+
+  logOffBtn.addEventListener("click", async () => {
+    await flushPendingSave();
+    await fetch(apiUrl("/api/auth/logout"), { method: "POST", headers: authHeaders() }).catch(() => {});
+    setAuthToken("");
+    showLoginScreen();
+  });
+
+  /* ---------- Admin Control Panel Logic ---------- */
+  function fmtBadge(st, reason = "") {
+    const lbl = st === "confirmed" ? "✓ Confirmed" : st === "rejected" ? "✕ Rejected" : st === "disagreement" ? "⚡ Disagreement" : "—";
+    const cls = st === "confirmed" ? "confirmed" : st === "rejected" ? "rejected" : "unreviewed";
+    const titleAttr = reason ? ` title="${escHtml(reason)}"` : "";
+    const noteBit = reason ? ` <span style="color:#666; font-size:10px;">(${escHtml(reason.slice(0, 32))})</span>` : "";
+    return `<span class="adj-tag ${cls}"${titleAttr}>${lbl}</span>${noteBit}`;
+  }
+
+  async function loadAdminOverview() {
+    const data = await apiGet("/api/admin/overview");
+    const ov = data.overall || {};
+    const hasMainDb = data.has_main_db !== false;
+    const fmtCi = (r, ci) => r == null ? "—" : (ci ? `${r}% (${ci[0]}–${ci[1]}%)` : `${r}%`);
+
+    const emptyBanner = document.getElementById("adminEmptyBanner");
+    if (emptyBanner) emptyBanner.classList.toggle("show", (ov.sample_total || 0) === 0);
+
+    // 1. 3 Reviewer Progress Cards
+    document.getElementById("adminReviewerCards").innerHTML = (data.reviewers || []).map(r => {
+      const subLbl = r.role === "supervisor" ? `${r.checked} / ${r.total} disagreements resolved` : `${r.checked} / ${r.total} errors reviewed`;
+      const lastStr = r.last_active ? new Date(r.last_active).toLocaleString() : "No activity yet";
+      return `
+        <div class="admin-rev-card">
+          <div class="admin-rev-hdr">
+            <span>${escHtml(r.display_name)}</span>
+            <span>${r.pct_done}%</span>
+          </div>
+          <div class="admin-rev-body">
+            <div style="font-weight:bold; color:#003C74;">${subLbl} (${r.outstanding} left)</div>
+            <div class="xp-prog-track"><div class="xp-prog-fill" style="width:${Math.min(100, r.pct_done)}%;"></div></div>
+            <div style="display:flex; justify-content:space-between; font-size:10.5px; margin-top:4px;">
+              <span>✓ <strong style="color:var(--xp-green);">${r.confirmed}</strong> &nbsp; ✕ <strong style="color:var(--xp-red);">${r.rejected}</strong></span>
+              <span>PPV: <strong>${r.ppv != null ? r.ppv + "%" : "—"}</strong></span>
+            </div>
+            <div style="font-size:10px; color:#666; margin-top:4px;">Last active: ${escHtml(lastStr)}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    // 2. Consensus KPI Strip
+    document.getElementById("adminKpiStrip").innerHTML = `
+      <div class="admin-kpi"><div class="admin-kpi-lbl">Sample Size</div><div class="admin-kpi-val">${ov.sample_total ?? 0}</div></div>
+      <div class="admin-kpi"><div class="admin-kpi-lbl">Double Reviewed</div><div class="admin-kpi-val">${ov.both_reviewed ?? 0}</div></div>
+      <div class="admin-kpi"><div class="admin-kpi-lbl">Agreement / κ</div><div class="admin-kpi-val">${ov.pct_agreement != null ? ov.pct_agreement + "%" : "—"} <span style="font-size:11px; color:#4A4A4A;">${ov.kappa != null ? "κ=" + ov.kappa : ""}</span></div></div>
+      <div class="admin-kpi"><div class="admin-kpi-lbl">Pending Tie-Break</div><div class="admin-kpi-val" style="color:${(ov.pending_adjudication || 0) > 0 ? "var(--xp-amber)" : "var(--xp-green)"};">${ov.pending_adjudication ?? 0}</div></div>
+      <div class="admin-kpi"><div class="admin-kpi-lbl">Final ✓ / ✕</div><div class="admin-kpi-val"><span style="color:var(--xp-green);">${ov.confirmed ?? 0}</span> / <span style="color:var(--xp-red);">${ov.rejected ?? 0}</span></div></div>
+      <div class="admin-kpi"><div class="admin-kpi-lbl">Final PPV (95% CI)</div><div class="admin-kpi-val" style="font-size:13px;">${fmtCi(ov.confirm_rate, ov.wilson_ci)}</div></div>
+    `;
+
+    // 3. Per-Module Progress Table
+    const modTb = document.querySelector("#adminModulesTable tbody");
+    modTb.innerHTML = (data.modules || []).map(m => `
+      <tr>
+        <td><strong>${escHtml(m.label)}</strong></td>
+        <td class="num">${m.sample_total}</td>
+        <td class="num">${m.r1_checked}/${m.sample_total}</td>
+        <td class="num">${m.r2_checked}/${m.sample_total}</td>
+        <td class="num">${m.both_reviewed}</td>
+        <td class="num">${m.pct_agreement != null ? m.pct_agreement + "%" : "—"}</td>
+        <td class="num">${m.kappa != null ? m.kappa : "—"}</td>
+        <td class="num">${m.disagreements}</td>
+        <td class="num" style="color:${m.pending_adjudication > 0 ? "var(--xp-amber); font-weight:bold;" : "#666"};">${m.pending_adjudication}</td>
+        <td class="num" style="color:var(--xp-green); font-weight:bold;">${m.confirmed}</td>
+        <td class="num" style="color:var(--xp-red); font-weight:bold;">${m.rejected}</td>
+        <td class="num">${fmtCi(m.confirm_rate, m.wilson_ci)}</td>
+        <td class="num">${hasMainDb ? `<button class="xp-btn" data-add-mod="${escHtml(m.key)}" style="padding:1px 6px; font-size:10px;">+25</button>` : "—"}</td>
+      </tr>
+    `).join("");
+    modTb.querySelectorAll("[data-add-mod]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        btn.disabled = true;
+        await apiPost("/api/review/add-more", { module: btn.dataset.addMod, count: 25 });
+        await loadAdminOverview();
+      });
+    });
+
+    // 4. Recent Activity Table
+    const recTb = document.querySelector("#adminRecentTable tbody");
+    const rec = data.recent_activity || [];
+    recTb.innerHTML = rec.length ? rec.map(a => `
+      <tr>
+        <td>${escHtml(new Date(a.updated_at).toLocaleString())}</td>
+        <td><strong>${escHtml(a.reviewer_name)}</strong></td>
+        <td>${escHtml(a.module_label)}</td>
+        <td>#${a.position}</td>
+        <td>${escHtml(a.pmid)}</td>
+        <td>${fmtBadge(a.status)}</td>
+        <td>${escHtml(a.reject_reason || a.snippet)}</td>
+      </tr>
+    `).join("") : '<tr><td colspan="7" style="text-align:center; color:#666; padding:12px;">No reviews logged yet.</td></tr>';
+
+    // 5. Accounts & Passcodes Management
+    const accBox = document.getElementById("adminAccountsBox");
+    accBox.innerHTML = (data.users || []).map(u => `
+      <div style="display:flex; gap:8px; align-items:center; padding:6px 0; border-bottom:1px solid #E5EBF5; flex-wrap:wrap;" data-acc-row="${escHtml(u.username)}">
+        <span style="min-width:90px; font-weight:bold; color:#003C74;">${escHtml(u.username)}</span>
+        <input type="text" class="xp-input acc-name" value="${escHtml(u.display_name)}" placeholder="Display name" style="width:140px;" />
+        <input type="email" class="xp-input acc-email" value="${escHtml(u.email || "")}" placeholder="Google email (allowlist)" style="width:210px;" />
+        <input type="password" class="xp-input acc-pin" placeholder="New passcode (optional)" style="width:160px;" />
+        <button class="xp-btn acc-save">Save</button>
+        <span class="acc-msg" style="font-size:10.5px; color:var(--xp-green);"></span>
+      </div>
+    `).join("");
+    accBox.querySelectorAll("[data-acc-row]").forEach(row => {
+      const uname = row.dataset.accRow;
+      row.querySelector(".acc-save").addEventListener("click", async () => {
+        const dname = row.querySelector(".acc-name").value;
+        const email = row.querySelector(".acc-email").value;
+        const pin = row.querySelector(".acc-pin").value;
+        const msg = row.querySelector(".acc-msg");
+        try {
+          await apiPost("/api/admin/update-user", { username: uname, display_name: dname, email, new_passcode: pin || null });
+          row.querySelector(".acc-pin").value = "";
+          msg.style.color = "var(--xp-green)";
+          msg.textContent = "Saved ✓";
+          setTimeout(() => { msg.textContent = ""; }, 2000);
+          await loadAdminOverview();
+        } catch (err) {
+          msg.style.color = "var(--xp-red)";
+          msg.textContent = err.message;
+        }
+      });
+    });
+  }
+
+  async function loadAdminAudit() {
+    const mod = document.getElementById("adminAuditMod").value;
+    const filt = document.getElementById("adminAuditFilter").value;
+    const data = await apiGet(`/api/admin/audit?module=${encodeURIComponent(mod)}&filter=${encodeURIComponent(filt)}`);
+    const items = data.items || [];
+    document.getElementById("adminAuditCount").textContent = `${items.length} item${items.length === 1 ? "" : "s"}`;
+    const tb = document.querySelector("#adminAuditTable tbody");
+    tb.innerHTML = items.length ? items.map(it => `
+      <tr>
+        <td>${escHtml(it.module_label)}</td>
+        <td>#${it.position}</td>
+        <td>${escHtml(it.pmid)}</td>
+        <td title="${escHtml(it.expected_short)}">${escHtml(it.error_short)}</td>
+        <td>${fmtBadge(it.r1_status, it.r1_reason)}</td>
+        <td>${fmtBadge(it.r2_status, it.r2_reason)}</td>
+        <td>${fmtBadge(it.sup_status, it.sup_reason)}</td>
+        <td>${fmtBadge(it.final_status)}</td>
+      </tr>
+    `).join("") : '<tr><td colspan="8" style="text-align:center; color:#666; padding:14px;">No matching items.</td></tr>';
+  }
+
+  document.querySelectorAll("[data-admin-tab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const tab = btn.dataset.adminTab;
+      document.querySelectorAll("[data-admin-tab]").forEach(b => b.classList.toggle("active", b.dataset.adminTab === tab));
+      document.querySelectorAll(".xp-admin-tab-panel").forEach(p => p.classList.toggle("active", p.id === `admin-tab-${tab}`));
+      if (tab === "audit") loadAdminAudit();
+      else loadAdminOverview();
+    });
+  });
+  document.getElementById("adminRefreshBtn").addEventListener("click", () => {
+    loadAdminOverview();
+    if (document.getElementById("admin-tab-audit").classList.contains("active")) loadAdminAudit();
+  });
+  function openCsvDownload() {
+    const tok = getAuthToken();
+    window.location.href = apiUrl("/api/review/export.csv") + (tok ? `?token=${encodeURIComponent(tok)}` : "");
+  }
+
+  document.getElementById("adminExportBtn").addEventListener("click", openCsvDownload);
+  const adminImportFile = document.getElementById("adminImportFile");
+  const triggerImport = () => { adminImportFile.value = ""; adminImportFile.click(); };
+  document.getElementById("adminImportBtn").addEventListener("click", triggerImport);
+  const adminEmptyImportBtn = document.getElementById("adminEmptyImportBtn");
+  if (adminEmptyImportBtn) adminEmptyImportBtn.addEventListener("click", triggerImport);
+  adminImportFile.addEventListener("change", async () => {
+    const f = adminImportFile.files?.[0];
+    if (!f) return;
+    try {
+      const parsed = JSON.parse(await f.text());
+      const nItems = Array.isArray(parsed.items) ? parsed.items.length : 0;
+      if (!nItems) { alert("Bundle JSON has no items."); return; }
+      if (!confirm(`Import ${nItems} flagged errors into the review queue?`)) return;
+      const res = await apiPost("/api/admin/import-bundle", parsed);
+      alert(`Imported ${res.inserted} new error${res.inserted === 1 ? "" : "s"} (${res.table_rows_loaded} table row sets).`);
+      await loadAdminOverview();
+    } catch (err) {
+      alert(`Import failed: ${err.message}`);
+    }
+  });
+  document.getElementById("adminAuditMod").addEventListener("change", loadAdminAudit);
+  document.getElementById("adminAuditFilter").addEventListener("change", loadAdminAudit);
+
+  /* ---------- Event Listeners ---------- */
+
+  toggleDirBtn.addEventListener("click", () => {
+    const collapsed = directoryPane.classList.toggle("collapsed");
+    toggleDirBtn.classList.toggle("active", !collapsed);
+  });
+
+  toggleCalcBtn.addEventListener("click", () => {
+    const collapsed = calcDock.classList.toggle("collapsed");
+    toggleCalcBtn.classList.toggle("active", !collapsed);
+  });
+
+  summaryCardHdr.addEventListener("click", () => {
+    const hidden = summaryCardBody.style.display === "none";
+    summaryCardBody.style.display = hidden ? "" : "none";
+    summaryChev.textContent = hidden ? "▾" : "▸";
+  });
+
+  prevBtn.addEventListener("click", () => selectIndex(currentIndex() - 1));
+  nextBtn.addEventListener("click", () => selectIndex(currentIndex() + 1));
+
+  nextUnrevBtn.addEventListener("click", () => {
+    const items = currentItems();
+    const start = currentIndex();
+    for (let offset = 1; offset <= items.length; offset++) {
+      const i = (start + offset) % items.length;
+      if (items[i].status === "unreviewed") { selectIndex(i); return; }
+    }
+  });
+
+  viewPdfBtn.addEventListener("click", () => setViewMode("pdf"));
+  viewArticleBtn.addEventListener("click", () => setViewMode("article"));
+
+  jumpFlagBtn.addEventListener("click", () => {
+    const item = currentItem();
+    if (!item) return;
+    if (primaryPdf.isVisible()) {
+      const ok = primaryPdf.jumpToFlag(true);
+      if (!ok) setViewMode("article");
+    } else {
+      highlightFlagInPaper(item);
+    }
+  });
+
+  adjFilterBtn.addEventListener("click", () => {
+    state.adjFilter = state.adjFilter === "disagreements" ? "all" : "disagreements";
+    switchModule(state.activeModule, true);
+  });
+
+  compareSplitBtn.addEventListener("click", () => {
+    if (state.splitOpen) closeSplitView();
+    else openSplitViewForItem(currentItem());
+  });
+  fpOpenSplitBtn.addEventListener("click", () => openSplitViewForItem(currentItem()));
+  closeSplitBtn.addEventListener("click", closeSplitView);
+
+  confirmBtn.addEventListener("click", () => {
+    const item = currentItem();
+    if (!item) return;
+    if (state.saveTimer) { clearTimeout(state.saveTimer); state.saveTimer = null; }
+    commitSave(item, "confirmed", "");
+  });
+
+  rejectBtn.addEventListener("click", () => {
+    const item = currentItem();
+    if (!item) return;
+    rejectBoxWrap.classList.add("open");
+    commitSave(item, "rejected", rejectReason.value || item.reject_reason || "");
+    rejectReason.focus();
+  });
+
+  rejectReason.addEventListener("input", () => {
+    const item = currentItem();
+    if (!item) return;
+    item.reject_reason = rejectReason.value;
+    state.pendingReasonItemId = item.id;
+    setSaveStatus("Typing...", true);
+    if (state.saveTimer) clearTimeout(state.saveTimer);
+    state.saveTimer = setTimeout(() => {
+      state.saveTimer = null;
+      commitSave(item, "rejected", rejectReason.value);
+    }, 350);
+  });
+  rejectReason.addEventListener("blur", () => flushPendingSave());
+  rejectReason.addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" && !e.shiftKey) || e.key === "Escape") {
+      e.preventDefault();
+      rejectReason.blur();
+    }
+  });
+
+  // Unified Search events: works live across BOTH XP PDF pages AND PMC Article HTML!
+  paperSearch.addEventListener("input", () => runPaperSearch(paperSearch.value));
+  paperSearch.addEventListener("keydown", (e) => {
+    const curIdx = primaryPdf.isVisible() ? primaryPdf.searchIdx : state.searchIdx;
+    if (e.key === "Enter") { e.preventDefault(); activateSearchMatch(curIdx + (e.shiftKey ? -1 : 1)); }
+    else if (e.key === "Escape") { e.preventDefault(); paperSearch.value = ""; runPaperSearch(""); paperSearch.blur(); }
+  });
+  searchPrevBtn.addEventListener("click", () => activateSearchMatch((primaryPdf.isVisible() ? primaryPdf.searchIdx : state.searchIdx) - 1));
+  searchNextBtn.addEventListener("click", () => activateSearchMatch((primaryPdf.isVisible() ? primaryPdf.searchIdx : state.searchIdx) + 1));
+  searchClearBtn.addEventListener("click", () => { paperSearch.value = ""; runPaperSearch(""); });
+
+  // Calculator tab & live input bindings
+  document.querySelectorAll(".calc-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      selectCalcTab(btn.dataset.calc);
+      if (btn.dataset.calc !== "basic") evaluateCalc(btn.dataset.calc);
+    });
+  });
+  resetCalcBtn.addEventListener("click", () => prefillCalculatorForItem(currentItem()));
+
+  ["cp-n", "cp-N", "cp-pct"].forEach(id => document.getElementById(id).addEventListener("input", () => scheduleCalc("count_pct")));
+  ["sc-type", "sc-val", "sc-df1", "sc-df2", "sc-op", "sc-prep", "sc-bonf"].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener("input", () => scheduleCalc("statcheck"));
+    el.addEventListener("change", () => evaluateCalc("statcheck"));
+  });
+  ["rc-est", "rc-lo", "rc-hi", "rc-lvl", "rc-prep"].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener("input", () => scheduleCalc("ratio_ci"));
+    el.addEventListener("change", () => evaluateCalc("ratio_ci"));
+  });
+  ["gr-mean", "gr-sd", "gr-n", "gr-items"].forEach(id => document.getElementById(id).addEventListener("input", () => scheduleCalc("granularity")));
+  ["cb-eqvar", "cb-se"].forEach(id => document.getElementById(id).addEventListener("change", () => evaluateCalc("carlisle_barnett")));
+
+  document.getElementById("vhAddRowBtn").addEventListener("click", () => {
+    state.vhRows.push({ label: `Row ${state.vhRows.length + 1}`, sd1: "", n1: "", sd2: "", n2: "", enabled: true });
+    renderVhTable();
+  });
+
+  document.getElementById("cbAddRowBtn").addEventListener("click", () => {
+    const m1 = document.getElementById("cb-m1").value, s1 = document.getElementById("cb-s1").value, n1 = document.getElementById("cb-n1").value;
+    const m2 = document.getElementById("cb-m2").value, s2 = document.getElementById("cb-s2").value, n2 = document.getElementById("cb-n2").value;
+    if (m1 && s1 && n1 && m2 && s2 && n2) {
+      state.cbRows.push({ label: `Custom ${state.cbRows.length + 1}`, arms: [{ mean: m1, sd: s1, n: n1 }, { mean: m2, sd: s2, n: n2 }], enabled: true });
+      renderCbTable();
+      evaluateCalc("carlisle_barnett");
+    }
+  });
+
+  document.getElementById("cbQuickBtn").addEventListener("click", async () => {
+    const r = await apiPost("/api/review/calc", {
+      calc_type: "carlisle_barnett",
+      equal_var: document.getElementById("cb-eqvar").checked,
+      treat_as_se: document.getElementById("cb-se").checked,
+      m1: document.getElementById("cb-m1").value, sd1: document.getElementById("cb-s1").value, n1: document.getElementById("cb-n1").value,
+      m2: document.getElementById("cb-m2").value, sd2: document.getElementById("cb-s2").value, n2: document.getElementById("cb-n2").value,
+    });
+    const el = document.getElementById("res-carlisle_barnett");
+    if (r.error) el.innerHTML = `<span style="color:var(--xp-red);">${escHtml(r.error)}</span>`;
+    else if (r.rows && r.rows[0]) el.innerHTML = rowHtml("Single Row", r.rows[0].stat_str) + rowHtml("Two-sided p", r.rows[0].p_str);
+  });
+
+  // Basic XP Calculator
+  const basicExpr = document.getElementById("basic-expr");
+  document.getElementById("basicEvalBtn").addEventListener("click", () => evaluateCalc("basic"));
+  basicExpr.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); evaluateCalc("basic"); } });
+  document.querySelectorAll("#basicKeypad button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.act === "clear") {
+        basicExpr.value = "";
+        document.getElementById("res-basic").textContent = "0";
+      } else {
+        basicExpr.value += btn.dataset.ins;
+        basicExpr.focus();
+      }
+    });
+  });
+
+  // Add more random items & Export CSV
+  addMoreBtn.addEventListener("click", async () => {
+    addMoreBtn.disabled = true;
+    try {
+      const res = await apiPost("/api/review/add-more", { module: state.activeModule, count: 25 });
+      state.summary = res.summary;
+      await switchModule(state.activeModule, true);
+      setSaveStatus(res.added > 0 ? `+${res.added} added` : "All flags loaded", false);
+    } finally {
+      addMoreBtn.disabled = false;
+    }
+  });
+
+  exportCsvBtn.addEventListener("click", openCsvDownload);
+
+  // Global keyboard shortcuts (active only inside reviewer/supervisor shell)
+  window.addEventListener("keydown", (e) => {
+    if (!state.user || state.reviewer === "admin") return;
+    const tag = (document.activeElement?.tagName || "").toLowerCase();
+    const isTyping = tag === "input" || tag === "textarea" || tag === "select";
+
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") {
+      e.preventDefault();
+      paperSearch.focus();
+      paperSearch.select();
+      return;
+    }
+    if (e.altKey && e.key.toLowerCase() === "c") {
+      e.preventDefault();
+      toggleCalcBtn.click();
+      return;
+    }
+    if (e.altKey && e.key.toLowerCase() === "d") {
+      e.preventDefault();
+      toggleDirBtn.click();
+      return;
+    }
+    if (e.altKey && e.key.toLowerCase() === "p") {
+      e.preventDefault();
+      setViewMode(state.viewMode === "pdf" ? "article" : "pdf");
+      return;
+    }
+    if (isTyping) return;
+
+    if (e.key === "ArrowRight") { e.preventDefault(); selectIndex(currentIndex() + 1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); selectIndex(currentIndex() - 1); }
+  });
+
+  /* ---------- Bootstrap: Check Session or Show Windows XP Log On Screen ---------- */
+  async function init() {
+    try {
+      const me = await fetch(apiUrl("/api/auth/me"), { cache: "no-store", headers: authHeaders() }).then(r => r.json());
+      if (me && me.authenticated && me.user) {
+        await enterAuthenticatedApp(me.user);
+      } else {
+        await showLoginScreen();
+      }
+    } catch (err) {
+      await showLoginScreen();
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

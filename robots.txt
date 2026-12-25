@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /statcheck
 
 Sitemap: https://jacobbudnitz.com/sitemap.xml

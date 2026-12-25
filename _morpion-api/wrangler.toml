@@ -1,0 +1,16 @@
+# Shared leaderboard for jacobbudnitz.com/morpion
+# Deploy:  npx wrangler deploy        (from this folder)
+# Schema:  npx wrangler d1 execute morpion-leaderboard --remote --file=schema.sql
+name = "morpion-leaderboard"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+routes = [
+  { pattern = "jacobbudnitz.com/morpion/api/*", zone_name = "jacobbudnitz.com" },
+  { pattern = "jacobbudnitz.com/morpion/s/*", zone_name = "jacobbudnitz.com" }
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "morpion-leaderboard"
+database_id = "0c7a6e04-003e-4441-887e-960aa228ec4b"

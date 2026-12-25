@@ -2160,6 +2160,14 @@
     return im.complete && im.naturalWidth ? im : null;
   }
 
+  function flagReady(code) {
+    const norm = normalizeCountryCode(code);
+    if (norm === "other") return Promise.resolve();
+    flagBitmap(norm);
+    const im = flagBitmaps[norm];
+    return im.decode ? im.decode().catch(() => {}) : Promise.resolve();
+  }
+
   function clipText(c, text, maxW) {
     if (c.measureText(text).width <= maxW) return text;
     let t = text;
@@ -2546,6 +2554,12 @@
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
 
+  // Posts made from this link show the scorecard picture as their preview
+  function shareUrl() {
+    const d = lastScoreCardData;
+    return d && d.rid ? `https://jacobbudnitz.com/morpion/s/${d.rid}` : SITE_URL;
+  }
+
   function shareText() {
     const d = lastScoreCardData;
     if (!d) return "Morpion Solitaire 5T#";
@@ -2555,7 +2569,7 @@
   // Hands the file to the device's share sheet (Instagram, X, Reddit, Messages, ...).
   // Where the browser cannot share files, the file is saved instead.
   async function shareFile(file, savedNote) {
-    const payload = { files: [file], title: "Morpion Solitaire 5T#", text: `${shareText()} ${SITE_URL}` };
+    const payload = { files: [file], title: "Morpion Solitaire 5T#", text: `${shareText()} ${shareUrl()}` };
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try {
         await navigator.share(payload);
@@ -2596,11 +2610,11 @@
   });
 
   document.getElementById("btnScX").addEventListener("click", () => {
-    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText())}&url=${encodeURIComponent(SITE_URL)}`, "_blank", "noopener");
+    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText())}&url=${encodeURIComponent(shareUrl())}`, "_blank", "noopener");
   });
 
   document.getElementById("btnScReddit").addEventListener("click", () => {
-    window.open(`https://www.reddit.com/submit?url=${encodeURIComponent(SITE_URL)}&title=${encodeURIComponent(shareText())}`, "_blank", "noopener");
+    window.open(`https://www.reddit.com/submit?url=${encodeURIComponent(shareUrl())}&title=${encodeURIComponent(shareText())}`, "_blank", "noopener");
   });
 
   function openScoreCardModal(cardData) {
@@ -2871,17 +2885,143 @@
     return `${months[d.getMonth()]}, ${d.getFullYear()}`;
   }
 
+  // ---- Shared leaderboard -------------------------------------------------------
+  // Scores live on the server so every visitor sees them. Each device also keeps
+  // its own entries, so a submission still shows if the server cannot be reached
+  // and is sent again on a later visit.
+  const LB_API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+    ? "http://localhost:8787/morpion/api"
+    : "/morpion/api";
+  let remoteScores = null; // null until the shared list has loaded
+  let lastSubmittedRid = null;
+
+  async function refreshRemoteScores() {
+    try {
+      const res = await fetch(`${LB_API}/scores`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      remoteScores = (data.scores || []).map(s => ({
+        id: s.id, name: s.name, flag: s.flag, score: s.score, timeStr: s.timeStr,
+        ts: s.ts, date: formatMonthYear(new Date(s.ts)), shared: true
+      }));
+      renderLeaderboard();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   function getSortedLeaderboard() {
-    const userEntries = getUserLeaderboard();
+    const shared = remoteScores || [];
+    const sharedIds = new Set(shared.map(s => s.id));
+    // A device's own entry is dropped once the shared copy of it is in the list
+    const mine = getUserLeaderboard().filter(e => !(e.rid && sharedIds.has(e.rid)));
     return [
       ...OFFICIAL_RECORDS,
-      ...userEntries.map(e => ({ ...e, official: false }))
+      ...shared.map(e => ({ ...e, official: false })),
+      ...mine.map(e => ({ ...e, official: false }))
     ].sort((a, b) => {
       if (b.score !== a.score) return b.score - a.score;
       if (a.official !== b.official) return a.official ? -1 : 1;
       if (a.official && b.official) return a.order - b.order;
-      return (b.ts || 0) - (a.ts || 0);
+      return (a.ts || 0) - (b.ts || 0); // equal scores: whoever got there first
     });
+  }
+
+  function isLatestSubmission(entry) {
+    return (lastSubmittedId && entry.id === lastSubmittedId) || (lastSubmittedRid && entry.id === lastSubmittedRid);
+  }
+
+  function rankInLeaderboard(card) {
+    const sorted = getSortedLeaderboard();
+    let idx = card.rid ? sorted.findIndex(x => x.id === card.rid) : -1;
+    if (idx < 0) idx = sorted.findIndex(x => x.id === card.id);
+    return idx < 0 ? card.rank : idx + 1;
+  }
+
+  function cardPngBase64(card) {
+    const cv = document.createElement("canvas");
+    cv.width = 1200; cv.height = 630;
+    drawCard(cv.getContext("2d"), 1200, 630, card, card.moves.length, null, false);
+    return cv.toDataURL("image/png").split(",")[1];
+  }
+
+  // Sends one game to the shared leaderboard. `card` has name, flag, timeStr,
+  // inits and moves; `localId` is this device's entry for it.
+  async function syncEntry(localId, card) {
+    try {
+      await flagReady(card.flag);
+      let png = null;
+      try { png = cardPngBase64(card); } catch {}
+      const res = await fetch(`${LB_API}/scores`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: card.name, flag: card.flag, timeStr: card.timeStr,
+          inits: card.inits,
+          moves: card.moves.map(m => [m.px, m.py, m.sx, m.sy, m.dir]),
+          card: png
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.id) {
+        // The server looked at the game and refused it: do not keep retrying
+        if (res.status === 400 || res.status === 422) markEntry(localId, e => { delete e.pend; });
+        return false;
+      }
+      markEntry(localId, e => { e.rid = data.id; delete e.pend; });
+      card.rid = data.id;
+      if (lastSubmittedId === localId) lastSubmittedRid = data.id;
+      await refreshRemoteScores();
+      if (lastScoreCardData === card) {
+        const rank = rankInLeaderboard(card);
+        if (rank !== card.rank) {
+          card.rank = rank;
+          for (const key of [...exportCache.keys()]) if (key.startsWith(card.id + ":")) exportCache.delete(key);
+        }
+        scRank.textContent = `#${card.rank}`;
+        scRank.classList.toggle("record", card.rank === 1);
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function markEntry(localId, change) {
+    const arr = getUserLeaderboard();
+    const e = arr.find(x => x.id === localId);
+    if (!e) return;
+    change(e);
+    try { setUserLeaderboard(arr); } catch {}
+  }
+
+  // Entries made while the server was unreachable are sent on a later visit
+  async function syncPendingEntries() {
+    for (const e of getUserLeaderboard()) {
+      if (e.rid || !e.pend) continue;
+      await syncEntry(e.id, {
+        id: e.id, name: e.name, flag: e.flag, timeStr: e.timeStr, score: e.score, rank: 0,
+        inits: e.pend.inits,
+        moves: e.pend.moves.map(m => ({ px: m[0], py: m[1], sx: m[2], sy: m[3], dir: m[4], animT: 1 }))
+      });
+    }
+  }
+
+  // jacobbudnitz.com/morpion/?s=<id> opens that player's scorecard and replay
+  async function openSharedScore(id) {
+    try {
+      const res = await fetch(`${LB_API}/scores/${id}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const s = await res.json();
+      openScoreCardModal({
+        id: `shared-${s.id}`, rid: s.id, name: s.name, flag: s.flag, score: s.score,
+        timeStr: s.timeStr, rank: s.rank, inits: s.inits,
+        moves: s.moves.map(m => ({ px: m[0], py: m[1], sx: m[2], sy: m[3], dir: m[4], animT: 1 }))
+      });
+    } catch {
+      flashStatus("That shared score could not be loaded");
+    }
   }
 
   function renderLeaderboard() {
@@ -2891,7 +3031,7 @@
     combined.forEach((entry, idx) => {
       const tr = document.createElement("tr");
       if (idx === 0) tr.classList.add("rank-1");
-      if (lastSubmittedId && entry.id === lastSubmittedId) tr.classList.add("user-just-added");
+      if (isLatestSubmission(entry)) tr.classList.add("user-just-added");
 
       const tdRank = document.createElement("td");
       tdRank.className = "col-rank";
@@ -2980,6 +3120,7 @@
       renderLeaderboard();
       popLeaderboard.classList.add("open");
       if (!lbName.value) lbName.focus();
+      refreshRemoteScores();
     }
   });
 
@@ -3010,25 +3151,31 @@
       date: dateStr,
       ts: Date.now()
     };
+    const gameInits = initDots.map(p => [p[0], p[1]]);
     const arr = getUserLeaderboard();
-    arr.push(entry);
-    setUserLeaderboard(arr);
+    arr.push({ ...entry, pend: { inits: gameInits, moves: moves.map(m => [m.px, m.py, m.sx, m.sy, m.dir]) } });
+    try { setUserLeaderboard(arr); } catch {}
     lbName.value = name;
     goName.value = name;
     try {
       localStorage.setItem(LB_PROFILE_KEY, JSON.stringify({ name, flag }));
     } catch {}
     lastSubmittedId = entry.id;
+    lastSubmittedRid = null;
     const sorted = getSortedLeaderboard();
     const rank = Math.max(1, sorted.findIndex(x => x.id === entry.id) + 1);
     renderLeaderboard();
     flashStatus(`Submitted ${entry.score} (#${rank}) for ${entry.name}`);
-    return {
+    const card = {
       ...entry,
       rank,
-      inits: initDots.map(p => [p[0], p[1]]),
+      inits: gameInits,
       moves: moves.map(m => ({ px: m.px, py: m.py, sx: m.sx, sy: m.sy, dir: m.dir, animT: 1 }))
     };
+    syncEntry(entry.id, card).then(ok => {
+      if (!ok) flashStatus("Saved on this device. It will be shared when the leaderboard is reachable.");
+    });
+    return card;
   }
 
   btnSubmitScore.addEventListener("click", () => {
@@ -3719,6 +3866,10 @@
   rebuildDerived();
   fitView();
   requestAnimationFrame(draw);
+
+  refreshRemoteScores().then(ok => { if (ok) syncPendingEntries(); });
+  const sharedId = new URLSearchParams(location.search).get("s");
+  if (sharedId && /^[a-z0-9]{12}$/.test(sharedId)) openSharedScore(sharedId);
 })();
 </script>
 </body>

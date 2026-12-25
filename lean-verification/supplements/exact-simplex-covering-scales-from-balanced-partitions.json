@@ -1,0 +1,21 @@
+{
+  "entry": {
+    "id": "exact-simplex-covering-scales-from-balanced-partitions",
+    "title": "Exact Simplex Covering Scales from Balanced Partitions",
+    "scope": "Lean 4.36.0 checks the exact covering-scale formula for n+k translates of any n-vertex simplex with n at least 3 and n at least k squared.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-simplex-covering-scales-from-balanced-partitions.pdf",
+      "manuscripts/sources/exact-simplex-covering-scales-from-balanced-partitions.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.exact_balanced_simplex",
+      "SimplexWitness.balanced_partition_exact",
+      "SimplexWitness.balanced_lower_normalized"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/exact-simplex-covering-scales-from-balanced-partitions.pdf": "d5875860ffffde572274055514d2e17b961d960a9120ca9a63335fa52779fc62",
+    "manuscripts/sources/exact-simplex-covering-scales-from-balanced-partitions.zip": "4b7e34ee57a4fe0be55b02f2d273352b66916a999ae33e32c9e3e45e25cb9952"
+  }
+}

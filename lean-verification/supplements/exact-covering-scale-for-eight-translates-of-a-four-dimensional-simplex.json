@@ -1,0 +1,22 @@
+{
+  "entry": {
+    "id": "exact-covering-scale-for-eight-translates-of-a-four-dimensional-simplex",
+    "title": "The Exact Covering Scale for Eight Translates of a Four-Dimensional Simplex",
+    "scope": "Lean 4.36.0 checks the exact scale 67/93 for arbitrary real translations of any nondegenerate four-dimensional simplex. Native decisions verify the finite upper test and the lower-bound integer and LRAT certificate.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-covering-scale-for-eight-translates-of-a-four-dimensional-simplex.pdf",
+      "manuscripts/sources/exact-covering-scale-for-eight-translates-of-a-four-dimensional-simplex.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Five.exact_affine_simplex",
+      "SimplexWitness.Five.exact",
+      "SimplexWitness.Five.upper",
+      "SimplexWitness.Five.certificate_verified"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/exact-covering-scale-for-eight-translates-of-a-four-dimensional-simplex.pdf": "3567ea96c4651d3f272c8d944d0e9d917aebc237361940c38494df7bf76695b7",
+    "manuscripts/sources/exact-covering-scale-for-eight-translates-of-a-four-dimensional-simplex.zip": "2bdd4438d68d0ac1b94ee0190cbb10c9af53b0975e32c7b43da7cd431cbccd60"
+  }
+}

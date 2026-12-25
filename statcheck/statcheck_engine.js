@@ -1449,6 +1449,7 @@
       this.bundleSha = null;
       this.verdicts = { reviewer1: {}, reviewer2: {}, supervisor: {} };
       this.verdictShas = { reviewer1: null, reviewer2: null, supervisor: null };
+      this.pdfIndex = null;       // Map<filename, sha> cached from /contents/pdfs
       this.currentUser = null;
       this._writeQueue = Promise.resolve();
     }
@@ -2046,12 +2047,36 @@
       return { ok: true, inserted, table_rows_loaded: (bundleIn.table_rows || []).length, overview: await this.getAdminOverview() };
     }
 
+    async _loadPdfIndex() {
+      if (this.pdfIndex !== null) return this.pdfIndex;
+      const map = new Map();
+      try {
+        const r = await this._ghFetch("/contents/pdfs");
+        if (r.ok) {
+          const list = await r.json();
+          if (Array.isArray(list)) {
+            for (const entry of list) {
+              if (entry && entry.type === "file" && entry.name && entry.sha) {
+                map.set(entry.name, entry.sha);
+              }
+            }
+          }
+        }
+      } catch (_) {}
+      this.pdfIndex = map;
+      return map;
+    }
+
     async fetchRepoPdfBytes(pmid, pmcid) {
       const normCid = String(pmcid || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
       const cid = normCid ? (normCid.startsWith("PMC") ? normCid : `PMC${normCid}`) : "";
       const keys = cid ? [`${cid}.pdf`, `PMID_${pmid}.pdf`] : [`PMID_${pmid}.pdf`];
+      const idx = await this._loadPdfIndex();
       for (const fname of keys) {
-        const r = await this._ghFetch(`/contents/pdfs/${fname}`, {
+        const sha = idx.get(fname);
+        if (!sha) continue;
+        // Git Blobs API supports raw PDFs up to 100 MB (Contents API caps at 1 MB)
+        const r = await this._ghFetch(`/git/blobs/${sha}`, {
           headers: { Accept: "application/vnd.github.raw" },
         });
         if (r.ok) {

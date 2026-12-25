@@ -1,0 +1,22 @@
+{
+  "entry": {
+    "id": "triangular-fifteen",
+    "title": "Fifteen colors for the triangular lattice",
+    "scope": "Lean 4.36.0 proves the finite and infinite lattice theorems for all simple paths. Both depend on two native_decide checks. A separate Python audit verified all 18 rectangles and 851,154 directed transitions.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/triangular-fifteen.pdf",
+      "manuscripts/sources/triangular-fifteen.zip"
+    ],
+    "declarations": [
+      "Shift.triangular_fifteen",
+      "Shift.Plane.lattice_fifteen",
+      "Shift.Source.glue",
+      "Shift.Source.arbitrarily"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/triangular-fifteen.pdf": "ad72f8e564a0aa23f7f40d9c4c5ae33758585650c948b48c5289ddec294e73b9",
+    "manuscripts/sources/triangular-fifteen.zip": "73d8b1141074230222631b5546d5f05e92691b37f0697ce5e666c017a6f3cf61"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "entry": {
+    "id": "fourteen-translates-of-an-eight-dimensional-simplex",
+    "title": "Fourteen Translates of an Eight-Dimensional Simplex",
+    "scope": "Lean 4.36.0 verifies the exact 11/13 scale for fifteen translates of every eight-dimensional simplex.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/fourteen-translates-of-an-eight-dimensional-simplex.pdf",
+      "manuscripts/sources/fourteen-translates-of-an-eight-dimensional-simplex.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.EightDimensionalSimplex.FourteenTranslates.affine_exact"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "SimplexWitness.FiveResidual.Nine.checkedCoverage._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Nine.checkedDual00._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Nine.checkedDual01._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Nine.checkedDual02._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Nine.checkedDual03._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Nine.checkedDual04._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Nine.checkedProfile00._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Nine.checkedProfile01._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Nine.checkedProfile02._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Nine.checkedProfile03._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Nine.checkedProfile04._native.native_decide.ax_1_1",
+      "_private.FiveResidualCodes.0.SimplexWitness.FiveResidual.collapse_data._native.native_decide.ax_1_1",
+      "_private.FiveResidualGeometry.0.SimplexWitness.FiveResidual.checkedRowMaps._native.native_decide.ax_1_1",
+      "_private.FiveResidualLayoutBudget.0.SimplexWitness.FiveResidual.shape_has_pair._native.native_decide.ax_1_1",
+      "_private.NineVertexFiveResidualLayout.0.SimplexWitness.FiveResidual.Nine.outsideSizes._native.native_decide.ax_1_1",
+      "_private.NineVertexFiveResidualUpper.0.SimplexWitness.NineVerticesFiveResidual.cap_bound._native.native_decide.ax_1_1",
+      "propext"
+    ],
+    "method": "Clean project build and standalone leanchecker replay. Exact dual certificates and an exhaustive relabeling check. The listed axioms record the finite decisions."
+  },
+  "file_sha256": {
+    "manuscripts/fourteen-translates-of-an-eight-dimensional-simplex.pdf": "afb7ba44266de32585886903306037c061c6fab2263c94da6141ca47e687ac41",
+    "manuscripts/sources/fourteen-translates-of-an-eight-dimensional-simplex.zip": "a4b950a355bfd74f3706ab9d9f47235e95844878f6efde59dd89f349d931b37e"
+  }
+}

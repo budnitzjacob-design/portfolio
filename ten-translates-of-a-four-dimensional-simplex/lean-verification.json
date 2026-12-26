@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "id": "ten-translates-of-a-four-dimensional-simplex",
+    "title": "Ten Translates of a Four-Dimensional Simplex",
+    "scope": "Exact scale 11/16 and finite nonattainment for ten translates of every four-dimensional simplex. The optimal translation vectors are unique up to relabeling.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/ten-translates-of-a-four-dimensional-simplex.pdf",
+      "manuscripts/sources/ten-translates-of-a-four-dimensional-simplex.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.FiveVerticesFiveResidual.affine_exact",
+      "SimplexWitness.FiveVerticesFiveResidual.affine_every_finite_smaller",
+      "SimplexWitness.FiveVerticesFiveResidual.affine_optimal_classification"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "SimplexWitness.FiveResidual.FiveColumns.checkedDuals._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.FiveColumns.pairScan._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.FiveColumns.root_map_verified._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.FiveColumns.scan0._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.FiveColumns.scan1._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.FiveColumns.scan2._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.FiveColumns.scan3._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.FiveColumns.scan4._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.FiveColumns.scan5._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.FiveColumns.scan6._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.FiveColumns.scan7._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveVerticesFourResidual.five_duals_checked._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveVerticesFourResidual.five_relabel_checked._native.native_decide.ax_1_1",
+      "_private.FiveColumnsAffineClassification.0.SimplexWitness.FiveVerticesFiveResidual.canonicalMass._native.native_decide.ax_1_1",
+      "_private.FiveColumnsAffineClassification.0.SimplexWitness.FiveVerticesFiveResidual.checkedMarks._native.native_decide.ax_1_1",
+      "_private.FiveColumnsContacts.0.SimplexWitness.FiveVerticesFiveResidual.contactCheck._native.native_decide.ax_1_1",
+      "_private.FiveColumnsLower.0.SimplexWitness.FiveResidual.FiveColumns.pair_not_root._native.native_decide.ax_1_2",
+      "_private.FiveColumnsLower.0.SimplexWitness.FiveResidual.FiveColumns.wider_than_pair._native.native_decide.ax_1_1",
+      "_private.FiveColumnsNonattainment.0.SimplexWitness.FiveVerticesFiveResidual.checked._native.native_decide.ax_1_1",
+      "_private.FiveColumnsOptimalNormalForm.0.SimplexWitness.FiveResidual.FiveColumns.pair_not_root._native.native_decide.ax_1_2",
+      "_private.FiveColumnsOptimalNormalForm.0.SimplexWitness.FiveResidual.FiveColumns.wider_than_pair._native.native_decide.ax_1_1",
+      "_private.FiveColumnsOrderedLayout.0.SimplexWitness.FiveResidual.FiveColumns.shape_pair._native.native_decide.ax_1_1",
+      "_private.FiveColumnsOrderedLayout.0.SimplexWitness.FiveResidual.FiveColumns.shape_single._native.native_decide.ax_1_1",
+      "_private.FiveColumnsOrderedLayout.0.SimplexWitness.FiveResidual.FiveColumns.shape_triple._native.native_decide.ax_1_1",
+      "_private.FiveColumnsRelabel.0.SimplexWitness.FiveResidual.FiveColumns.verified_maps._native.native_decide.ax_1_1",
+      "_private.FiveColumnsStrictKeys.0.SimplexWitness.FiveResidual.FiveColumns.completeKeys._native.native_decide.ax_1_1",
+      "_private.FiveColumnsStrictKeys.0.SimplexWitness.FiveResidual.FiveColumns.strictCaps._native.native_decide.ax_1_1",
+      "_private.FiveColumnsTripleRoot.0.SimplexWitness.FiveResidual.FiveColumns.root_rows_injective._native.native_decide.ax_1_1",
+      "_private.FiveColumnsTripleRoot.0.SimplexWitness.FiveResidual.FiveColumns.root_rows_mem._native.native_decide.ax_1_1",
+      "_private.FiveColumnsTripleRoot.0.SimplexWitness.FiveResidual.FiveColumns.root_rows_order._native.native_decide.ax_1_1",
+      "_private.FiveColumnsTripleRoot.0.SimplexWitness.FiveResidual.FiveColumns.split_triple_pattern._native.native_decide.ax_1_1",
+      "_private.FiveColumnsUpper.0.SimplexWitness.FiveVerticesFiveResidual.cap_bound._native.native_decide.ax_1_1",
+      "_private.FiveVerticesFourResidualUpper.0.SimplexWitness.FiveVerticesFourResidual.cap_bound._native.native_decide.ax_1_1",
+      "_private.TripleResidualGeometry.0.SimplexWitness.TripleResidual.checkedRowMaps._native.native_decide.ax_1_1",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 compilation, standalone leanchecker replay, and independent exact rational and enumeration checks.",
+    "pair_only_profiles": 624,
+    "triple_overlap_profiles": 1337
+  },
+  "file_sha256": {
+    "manuscripts/ten-translates-of-a-four-dimensional-simplex.pdf": "b319ef6c5053be587dd335aca72d6c9913585530c9d8c6bf2671cd2fd7aa8a44",
+    "manuscripts/sources/ten-translates-of-a-four-dimensional-simplex.zip": "ef4bb6d588a2b71b99a644081b3aad985892418750377236a9003764c95f9fa8"
+  }
+}

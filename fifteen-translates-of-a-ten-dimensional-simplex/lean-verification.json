@@ -1,0 +1,27 @@
+{
+  "entry": {
+    "id": "fifteen-translates-of-a-ten-dimensional-simplex",
+    "title": "Fifteen Translates of a Ten-Dimensional Simplex",
+    "scope": "Lean 4.36.0 verifies the exact 15/17 covering scale, an attaining finite subset, and the full classification of original translation vectors for fifteen translates of every ten-dimensional affine simplex.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/fifteen-translates-of-a-ten-dimensional-simplex.pdf",
+      "manuscripts/sources/fifteen-translates-of-a-ten-dimensional-simplex.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.ElevenVertices.affine_exact",
+      "SimplexWitness.ElevenVertices.affine_finite_attainment",
+      "SimplexWitness.ElevenVertices.affine_optimal_classification",
+      "SimplexWitness.ElevenVertices.unique_size_two"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/fifteen-translates-of-a-ten-dimensional-simplex.pdf": "3be9180747219fbe3412ddbcc13f6be4a1434a4b29bc4bb1bdbd6cf8c550ad21",
+    "manuscripts/sources/fifteen-translates-of-a-ten-dimensional-simplex.zip": "02b664f287276ed712a701f2454af9a317fecf4e4636a506bd79d8429376fdb7"
+  }
+}

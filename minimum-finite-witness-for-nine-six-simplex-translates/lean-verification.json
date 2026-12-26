@@ -1,0 +1,35 @@
+{
+  "entry": {
+    "id": "minimum-finite-witness-for-nine-six-simplex-translates",
+    "title": "The Smallest Finite Witness for Nine Translates of a Six-Simplex",
+    "scope": "Exactly 71 points are needed to force the nine-translate covering scale 55/67 of any six-dimensional simplex.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/minimum-finite-witness-for-nine-six-simplex-translates.pdf",
+      "manuscripts/sources/minimum-finite-witness-for-nine-six-simplex-translates.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.SevenVertexMinimum.affine_minimum_attaining_sample",
+      "SimplexWitness.SevenVertexGrid.grid4",
+      "SimplexWitness.SevenVertexGrid.grid2",
+      "SimplexWitness.SevenVertexGrid.grid3",
+      "SimplexWitness.SevenVertexGrid.grid1",
+      "SimplexWitness.SevenVertexGrid.grid5",
+      "SimplexWitness.SevenVertexGrid.grid6",
+      "SimplexWitness.SevenVertexWitness.affine_71_point_witness",
+      "SimplexWitness.SevenVertexLower.strict_improvement",
+      "SimplexWitness.SevenVertexCount.count",
+      "SimplexWitness.SevenVertexGrid.grid0"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay of both bounds, the full affine theorem, the counting theorem and the seven kernel-reduced grid cases."
+  },
+  "file_sha256": {
+    "manuscripts/minimum-finite-witness-for-nine-six-simplex-translates.pdf": "4b88a6ea4a56835b2f278bb7f0326804e39607f0c6b86ca632a4b635111d6477",
+    "manuscripts/sources/minimum-finite-witness-for-nine-six-simplex-translates.zip": "0aa070b08fbe47f669ceb81aa72af866167217d3b4a848dce4dba1c1fc55eb7e"
+  }
+}

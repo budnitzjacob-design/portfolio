@@ -1,0 +1,25 @@
+{
+  "entry": {
+    "id": "minimum-finite-witness-for-simplex-coverings",
+    "title": "The Smallest Finite Witness for d+2 Translates of a d-Simplex",
+    "scope": "The smallest finite subset preserving a d-simplex\u2019s covering scale with d+2 translates has 2d+2 points.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/minimum-finite-witness-for-simplex-coverings.pdf",
+      "manuscripts/sources/minimum-finite-witness-for-simplex-coverings.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.OneExtra.affine_minimum_attaining_sample"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay of the affine theorem in every positive dimension."
+  },
+  "file_sha256": {
+    "manuscripts/minimum-finite-witness-for-simplex-coverings.pdf": "370d7d755db8241ca0bca3a9bbb38cc4dcce00afee0d0e9317d15565d55f970e",
+    "manuscripts/sources/minimum-finite-witness-for-simplex-coverings.zip": "24f5746fc4f55607f67ee2ed506575360dd8e351d0f4df1624bb0f400304f443"
+  }
+}

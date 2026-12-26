@@ -1,0 +1,33 @@
+{
+  "entry": {
+    "id": "seventeen-translates-of-an-eleven-dimensional-simplex",
+    "title": "Seventeen Translates of an Eleven-Dimensional Simplex",
+    "scope": "Lean 4.36.0 verifies the exact 97/109 scale for seventeen translates of every eleven-dimensional simplex.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/seventeen-translates-of-an-eleven-dimensional-simplex.pdf",
+      "manuscripts/sources/seventeen-translates-of-an-eleven-dimensional-simplex.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.ElevenDimensionalSimplex.SeventeenTranslates.affine_exact"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "SimplexWitness.FiveResidual.checked_overlap12_coverage._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.checked_overlap12_dual._native.native_decide.ax_1_1",
+      "_private.FiveResidualCodes.0.SimplexWitness.FiveResidual.bounded_shapes._native.native_decide.ax_1_1",
+      "_private.FiveResidualCodes.0.SimplexWitness.FiveResidual.collapse_data._native.native_decide.ax_1_1",
+      "_private.FiveResidualGeometry.0.SimplexWitness.FiveResidual.checkedRowMaps._native.native_decide.ax_1_1",
+      "_private.FiveResidualLayoutBudget.0.SimplexWitness.FiveResidual.shape_has_pair._native.native_decide.ax_1_1",
+      "_private.TwelveVertexFiveResidualMatching.0.SimplexWitness.FiveResidual.support_sizes12._native.native_decide.ax_1_1",
+      "_private.TwelveVertexFiveResidualUpper.0.SimplexWitness.TwelveVerticesFiveResidual.cap_bound._native.native_decide.ax_1_1",
+      "propext"
+    ],
+    "method": "Clean project build and standalone leanchecker replay. Exact dual certificates and an exhaustive relabeling check. The listed axioms record the finite decisions."
+  },
+  "file_sha256": {
+    "manuscripts/seventeen-translates-of-an-eleven-dimensional-simplex.pdf": "57b32e534fcb77bc780cc44abc0eeff1afa057f3d4924860f94379596b18ccbe",
+    "manuscripts/sources/seventeen-translates-of-an-eleven-dimensional-simplex.zip": "f6573a1a64c074ca791bbb0594a9dec422fd82ab41a0505f9af9fa9cf0f66c49"
+  }
+}

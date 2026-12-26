@@ -758,6 +758,208 @@
     return out;
   }
 
+  function calcHazardRatio(payload) {
+    const mode = String(payload.mode || "events").trim().toLowerCase();
+    const ciLevel = toInt(payload.ci_level, 95) || 95;
+    const zCrit = CI_Z[ciLevel] || CI_Z[95];
+    const repHr = toFloat(payload.rep_hr);
+    const repLo = toFloat(payload.rep_lo);
+    const repHi = toFloat(payload.rep_hi);
+
+    function allocRatio(n1v, n2v) {
+      if (n1v !== null && n2v !== null && n1v > 0 && n2v > 0) {
+        const tot = n1v + n2v;
+        return [n1v / tot, n2v / tot];
+      }
+      return [0.5, 0.5];
+    }
+
+    function attachRep(out, hrVal) {
+      if (repHr === null || repHr <= 0 || hrVal <= 0) return;
+      const invHr = 1 / hrVal;
+      const relDiffPct = 100 * (hrVal - repHr) / repHr;
+      const invRelDiffPct = 100 * Math.abs(invHr - repHr) / repHr;
+      out.rep_hr = repHr;
+      out.rep_rel_diff_pct = roundTo(relDiffPct, 1);
+      out.matches_reciprocal = (invRelDiffPct <= 5.0) && (Math.abs(relDiffPct) > 10.0);
+      if (repLo !== null && repHi !== null && repLo > 0 && repHi > repLo) {
+        out.calc_in_rep_ci = (repLo <= hrVal && hrVal <= repHi);
+      }
+    }
+
+    if (mode === "events") {
+      const unit = String(payload.input_unit || "counts").trim().toLowerCase();
+      const e1 = toFloat(payload.e1), n1 = toFloat(payload.n1);
+      const e2 = toFloat(payload.e2), n2 = toFloat(payload.n2);
+      if (e1 === null || n1 === null || e2 === null || n2 === null) {
+        return { error: "Enter Events and N (or Person-Time) for both Arm 1 and Arm 2." };
+      }
+      if (e1 <= 0 || e2 <= 0 || n1 <= 0 || n2 <= 0) {
+        return { error: "All event counts and denominators must be > 0." };
+      }
+      if (unit === "person_time") {
+        const rate1 = e1 / n1, rate2 = e2 / n2;
+        const hr = rate1 / rate2;
+        const lnHr = Math.log(hr);
+        const seLn = Math.sqrt(1 / e1 + 1 / e2);
+        const ciLo = Math.exp(lnHr - zCrit * seLn);
+        const ciHi = Math.exp(lnHr + zCrit * seLn);
+        const zVal = Math.abs(lnHr) / seLn;
+        const pVal = normTwoSidedP(zVal);
+        const out = {
+          mode, method_label: "Person-Time Rate Ratio (Constant Hazard)", ci_level: ciLevel,
+          hr: roundTo(hr, 4), ci_lo: roundTo(ciLo, 4), ci_hi: roundTo(ciHi, 4),
+          inv_hr: roundTo(1 / hr, 4), inv_ci_lo: roundTo(1 / ciHi, 4), inv_ci_hi: roundTo(1 / ciLo, 4),
+          se_ln: roundTo(seLn, 4), z_val: roundTo(zVal, 3), p_val: pVal, p_str: fmtP(pVal),
+          rate1: roundTo(rate1, 5), rate2: roundTo(rate2, 5),
+        };
+        attachRep(out, hr);
+        return out;
+      }
+      if (e1 >= n1 || e2 >= n2) {
+        return { error: "For counts mode, Events must be strictly less than N in both arms (or switch to Person-Time)." };
+      }
+      const p1 = e1 / n1, p2 = e2 / n2;
+      const lh1 = -Math.log(1 - p1), lh2 = -Math.log(1 - p2);
+      const hr = lh1 / lh2;
+      const lnHr = Math.log(hr);
+      const v1 = p1 / (n1 * (1 - p1) * lh1 * lh1);
+      const v2 = p2 / (n2 * (1 - p2) * lh2 * lh2);
+      const seLn = Math.sqrt(v1 + v2);
+      const ciLo = Math.exp(lnHr - zCrit * seLn);
+      const ciHi = Math.exp(lnHr + zCrit * seLn);
+      const zVal = seLn > 0 ? Math.abs(lnHr) / seLn : 0;
+      const pVal = normTwoSidedP(zVal);
+      const rr = p1 / p2;
+      const orVal = (e1 * (n2 - e2)) / (e2 * (n1 - e1));
+      const out = {
+        mode, method_label: "Constant-Hazard (cloglog) from Events & N", ci_level: ciLevel,
+        hr: roundTo(hr, 4), ci_lo: roundTo(ciLo, 4), ci_hi: roundTo(ciHi, 4),
+        inv_hr: roundTo(1 / hr, 4), inv_ci_lo: roundTo(1 / ciHi, 4), inv_ci_hi: roundTo(1 / ciLo, 4),
+        se_ln: roundTo(seLn, 4), z_val: roundTo(zVal, 3), p_val: pVal, p_str: fmtP(pVal),
+        risk1_pct: roundTo(100 * p1, 2), risk2_pct: roundTo(100 * p2, 2),
+        rr: roundTo(rr, 4), or_val: roundTo(orVal, 4),
+      };
+      attachRep(out, hr);
+      return out;
+    }
+
+    if (mode === "logrank") {
+      const totalE = toFloat(payload.total_events);
+      const pLr = toFloat(payload.p_logrank);
+      const direction = String(payload.direction || "lt1").trim().toLowerCase();
+      const n1 = toFloat(payload.n1), n2 = toFloat(payload.n2);
+      if (totalE === null || pLr === null) return { error: "Enter Total Events (E) and two-sided Log-Rank p-value." };
+      if (totalE <= 0) return { error: "Total Events (E) must be > 0." };
+      if (!(pLr > 0 && pLr < 1)) return { error: "Log-Rank p-value must be between 0 and 1 (exclusive)." };
+      const [r1, r2] = allocRatio(n1, n2);
+      const vLr = totalE * r1 * r2;
+      const seLn = 1 / Math.sqrt(vLr);
+      const zVal = Math.abs(normPpf(1 - pLr / 2));
+      const lnHr = (direction === "lt1" ? -zVal : zVal) * seLn;
+      const hr = Math.exp(lnHr);
+      const ciLo = Math.exp(lnHr - zCrit * seLn);
+      const ciHi = Math.exp(lnHr + zCrit * seLn);
+      const out = {
+        mode, method_label: "Parmar / Tierney (Events + Log-Rank p)", ci_level: ciLevel,
+        hr: roundTo(hr, 4), ci_lo: roundTo(ciLo, 4), ci_hi: roundTo(ciHi, 4),
+        inv_hr: roundTo(1 / hr, 4), inv_ci_lo: roundTo(1 / ciHi, 4), inv_ci_hi: roundTo(1 / ciLo, 4),
+        se_ln: roundTo(seLn, 4), z_val: roundTo(zVal, 3), p_val: pLr, p_str: fmtP(pLr),
+        variance_v: roundTo(vLr, 2),
+      };
+      attachRep(out, hr);
+      return out;
+    }
+
+    if (mode === "medians") {
+      const m1 = toFloat(payload.m1), m2 = toFloat(payload.m2);
+      const totalE = toFloat(payload.total_events);
+      const n1 = toFloat(payload.n1), n2 = toFloat(payload.n2);
+      if (m1 === null || m2 === null) return { error: "Enter Median Survival for Arm 1 (M1) and Arm 2 (M2)." };
+      if (m1 <= 0 || m2 <= 0) return { error: "Median survival times must be > 0." };
+      const hr = m2 / m1;
+      const out = {
+        mode, method_label: "Exponential Survival (M2 / M1)", ci_level: ciLevel,
+        hr: roundTo(hr, 4), inv_hr: roundTo(m1 / m2, 4), median_diff: roundTo(m1 - m2, 3),
+      };
+      if (totalE !== null && totalE > 0) {
+        const [r1, r2] = allocRatio(n1, n2);
+        const seLn = 1 / Math.sqrt(totalE * r1 * r2);
+        const lnHr = Math.log(hr);
+        const ciLo = Math.exp(lnHr - zCrit * seLn);
+        const ciHi = Math.exp(lnHr + zCrit * seLn);
+        const zVal = Math.abs(lnHr) / seLn;
+        const pVal = normTwoSidedP(zVal);
+        Object.assign(out, {
+          ci_lo: roundTo(ciLo, 4), ci_hi: roundTo(ciHi, 4),
+          inv_ci_lo: roundTo(1 / ciHi, 4), inv_ci_hi: roundTo(1 / ciLo, 4),
+          se_ln: roundTo(seLn, 4), z_val: roundTo(zVal, 3), p_val: pVal, p_str: fmtP(pVal),
+        });
+      }
+      attachRep(out, hr);
+      return out;
+    }
+
+    if (mode === "survival") {
+      const s1Raw = toFloat(payload.s1), s2Raw = toFloat(payload.s2);
+      const totalE = toFloat(payload.total_events);
+      const n1 = toFloat(payload.n1), n2 = toFloat(payload.n2);
+      if (s1Raw === null || s2Raw === null) return { error: "Enter Survival rates S1(t) and S2(t) (as % or 0–1 proportions)." };
+      const s1 = s1Raw > 1 ? s1Raw / 100 : s1Raw;
+      const s2 = s2Raw > 1 ? s2Raw / 100 : s2Raw;
+      if (!(s1 > 0 && s1 < 1) || !(s2 > 0 && s2 < 1)) return { error: "Survival rates must be strictly between 0% and 100% (or 0 and 1)." };
+      const hr = Math.log(s1) / Math.log(s2);
+      const out = {
+        mode, method_label: "Survival Ratio ln(S1) / ln(S2)", ci_level: ciLevel,
+        hr: roundTo(hr, 4), inv_hr: roundTo(1 / hr, 4),
+        s1_pct: roundTo(100 * s1, 2), s2_pct: roundTo(100 * s2, 2),
+      };
+      if (totalE !== null && totalE > 0) {
+        const [r1, r2] = allocRatio(n1, n2);
+        const seLn = 1 / Math.sqrt(totalE * r1 * r2);
+        const lnHr = Math.log(hr);
+        const ciLo = Math.exp(lnHr - zCrit * seLn);
+        const ciHi = Math.exp(lnHr + zCrit * seLn);
+        const zVal = Math.abs(lnHr) / seLn;
+        const pVal = normTwoSidedP(zVal);
+        Object.assign(out, {
+          ci_lo: roundTo(ciLo, 4), ci_hi: roundTo(ciHi, 4),
+          inv_ci_lo: roundTo(1 / ciHi, 4), inv_ci_hi: roundTo(1 / ciLo, 4),
+          se_ln: roundTo(seLn, 4), z_val: roundTo(zVal, 3), p_val: pVal, p_str: fmtP(pVal),
+        });
+      }
+      attachRep(out, hr);
+      return out;
+    }
+
+    if (mode === "ci_audit") {
+      const n1 = toFloat(payload.n1), n2 = toFloat(payload.n2);
+      if (repHr === null || repLo === null || repHi === null) return { error: "Enter Reported HR, CI Lower, and CI Upper." };
+      if (repHr <= 0 || repLo <= 0 || repHi <= 0) return { error: "HR and CI bounds must all be > 0." };
+      if (repLo >= repHi) return { error: "CI Lower must be strictly less than CI Upper." };
+      const outside = repHr < repLo || repHr > repHi;
+      const lnLo = Math.log(repLo), lnHi = Math.log(repHi), lnHr = Math.log(repHr);
+      const geomMid = Math.sqrt(repLo * repHi);
+      const seLn = (lnHi - lnLo) / (2 * zCrit);
+      const halfW = 0.5 * (lnHi - lnLo);
+      const relAsym = halfW > 0 ? 100 * Math.abs(lnHr - 0.5 * (lnLo + lnHi)) / halfW : 0;
+      const zEst = seLn > 0 ? Math.abs(lnHr) / seLn : 0;
+      const pEst = normTwoSidedP(zEst);
+      const [r1, r2] = allocRatio(n1, n2);
+      const impliedEvents = seLn > 0 ? Math.round(1 / (r1 * r2 * seLn * seLn)) : null;
+      return {
+        mode, method_label: "Reported HR & CI Audit / Flip", ci_level: ciLevel,
+        hr: roundTo(repHr, 4), ci_lo: roundTo(repLo, 4), ci_hi: roundTo(repHi, 4),
+        outside_ci: outside, geom_mid: roundTo(geomMid, 4), rel_log_asym_pct: roundTo(relAsym, 1),
+        inv_hr: roundTo(1 / repHr, 4), inv_ci_lo: roundTo(1 / repHi, 4), inv_ci_hi: roundTo(1 / repLo, 4),
+        se_ln: roundTo(seLn, 4), z_val: roundTo(zEst, 3), p_val: pEst, p_str: fmtP(pEst),
+        implied_events: impliedEvents,
+      };
+    }
+
+    return { error: `Unsupported HR calculator mode: ${mode}` };
+  }
+
   function calcGranularity(payload) {
     const meanStr = String(payload.mean ?? "").trim().replace(/−/g, "-");
     const sdStr = String(payload.sd ?? "").trim().replace(/−/g, "-");
@@ -952,6 +1154,7 @@
       case "count_pct": return calcCountPct(payload || {});
       case "statcheck": return calcStatcheck(payload || {});
       case "ratio_ci": return calcRatioCI(payload || {});
+      case "hazard_ratio": return calcHazardRatio(payload || {});
       case "granularity": return calcGranularity(payload || {});
       case "variance_homogeneity": return calcVarianceHomogeneity(payload || {});
       case "carlisle_barnett": return calcCarlisleBarnett(payload || {});

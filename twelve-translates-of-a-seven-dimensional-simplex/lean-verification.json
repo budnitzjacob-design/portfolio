@@ -1,0 +1,33 @@
+{
+  "entry": {
+    "id": "twelve-translates-of-a-seven-dimensional-simplex",
+    "title": "Twelve Translates of a Seven-Dimensional Simplex",
+    "scope": "Lean 4.36.0 verifies the exact 383/461 affine covering scale for twelve translates of every seven-dimensional simplex, including the explicit overlapping construction.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/twelve-translates-of-a-seven-dimensional-simplex.pdf",
+      "manuscripts/sources/twelve-translates-of-a-seven-dimensional-simplex.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.EightVerticesFourResidual.affine_exact"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "SimplexWitness.EightVerticesFourResidual.Triangle.small_compositions_checked._native.native_decide.ax_1_1",
+      "SimplexWitness.EightVerticesFourResidual.Triangle.small_compositions_checked._native.native_decide.ax_1_2",
+      "SimplexWitness.EightVerticesFourResidual.Triangle.small_compositions_checked._native.native_decide.ax_1_3",
+      "SimplexWitness.EightVerticesFourResidual.Triangle.small_compositions_checked._native.native_decide.ax_1_4",
+      "SimplexWitness.EightVerticesFourResidual.Triangle.small_compositions_checked._native.native_decide.ax_1_5",
+      "SimplexWitness.EightVerticesFourResidual.Triangle.small_compositions_checked._native.native_decide.ax_1_6",
+      "SimplexWitness.EightVerticesFourResidual.Triangle.small_compositions_checked._native.native_decide.ax_1_7",
+      "_private.EightVertexUpper.0.SimplexWitness.EightVerticesFourResidual.cap_bound._native.native_decide.ax_1_1",
+      "propext"
+    ],
+    "method": "Clean project build and standalone leanchecker replay. The finite enumeration uses the eight listed native_decide axioms."
+  },
+  "file_sha256": {
+    "manuscripts/twelve-translates-of-a-seven-dimensional-simplex.pdf": "ec19513f951c90fa960bea0ce0f084ca0cde2d95a437ee8a872f93150af6c6e2",
+    "manuscripts/sources/twelve-translates-of-a-seven-dimensional-simplex.zip": "fb5bc7ac8cb680648ddcb4dd3cb0a57ae849a6c122872ff6247839f0ebad9211"
+  }
+}

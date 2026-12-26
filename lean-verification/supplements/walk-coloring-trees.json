@@ -1,0 +1,22 @@
+{
+  "entry": {
+    "id": "walk-coloring-trees",
+    "title": "No constant additive bound for walk-nonrepetitive coloring of trees",
+    "scope": "Lean 4.36.0 checks the finite tree, degree bound and existence of a repetitively colored walk with different final vertices in its two halves. All five modules passed kernel replay using only standard axioms.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/walk-coloring-trees.pdf",
+      "manuscripts/sources/walk-coloring-trees.zip"
+    ],
+    "declarations": [
+      "Walks.explicit",
+      "Walks.no_constant",
+      "Walks.traceOK",
+      "Walks.rooted"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/walk-coloring-trees.pdf": "f68bc185c4e3d39e265059c78d6a3d04fa2163a9372eb5bcd8f939020a2bdbb2",
+    "manuscripts/sources/walk-coloring-trees.zip": "d8c9d9ce640e8ee50ca9a028aead1eb5d1dc62c44b28cff9994150bcdb7e43d2"
+  }
+}

@@ -1315,10 +1315,28 @@
       }
     } else if (module === "statcheck") {
       addNeedle(rawText);
+      const preP = rawText.split(/[,;]\s*[pP]\s*[=<>≤≥]/)[0].trim();
+      if (preP.length >= 5 && preP !== rawText.trim()) addNeedle(preP);
       if (details.val != null) addNeedle(details.val);
     } else if (module === "ratio_ci") {
       addNeedle(rawText);
+      const preP = rawText.split(/[,;]\s*[pP]\s*[=<>≤≥]/)[0].trim();
+      if (preP.length >= 8 && preP !== rawText.trim()) addNeedle(preP);
+      for (const srcStr of [rawText, reportedRaw]) {
+        const s = String(srcStr || "");
+        const mRng = s.match(/(?:CI[:\s,]*|[(\[]\s*)(\d+(?:\.\d+)?\s*(?:[-–—−]|to|,)\s*\d+(?:\.\d+)?)(?!\s*%)/i)
+          || s.match(/(\d+(?:\.\d+)?\s*(?:[-–—−]|to)\s*\d+(?:\.\d+)?)/i);
+        if (mRng) addNeedle(mRng[1]);
+      }
       if (details.est != null && details.lo != null && details.hi != null) {
+        let decPlaces = 0;
+        for (const v of [details.est, details.lo, details.hi]) {
+          const sv = String(v);
+          if (sv.includes(".")) decPlaces = Math.max(decPlaces, sv.split(".")[1].length);
+        }
+        if (decPlaces >= 2) {
+          addNeedle(`${Number(details.lo).toFixed(decPlaces)}–${Number(details.hi).toFixed(decPlaces)}`);
+        }
         addNeedle(`${details.lo}–${details.hi}`);
         addNeedle(`${details.est}`);
       }
@@ -1330,9 +1348,17 @@
       addNeedle(details.mean);
       addNeedle(details.row_label);
     } else if (module === "fingerprint") {
-      String(details.signature_preview || rawText).split(",").slice(0, 3).forEach(p => addNeedle(p));
+      String(details.signature_preview || rawText).split(",").slice(0, 3).forEach(p => {
+        const pClean = p.trim();
+        addNeedle(pClean);
+        if (pClean.includes("±")) {
+          const [a, b] = pClean.split("±").map(x => x.trim());
+          if (a && b) addNeedle(`${a} (${b})`);
+        }
+      });
     } else if (module === "carlisle_barnett" || module === "variance_homogeneity") {
       const cap = rawText.replace(/^table\s*\d+\s*[:.\-–—]*\s*/i, "").trim();
+      if (pdfTableCue && cap.length >= 8) addNeedle(`${pdfTableCue} ${cap.slice(0, 50)}`);
       if (cap.length >= 12) addNeedle(cap.slice(0, 60));
       if (pdfTableCue) addNeedle(pdfTableCue);
     } else {

@@ -1,0 +1,25 @@
+{
+  "entry": {
+    "id": "fractional-thue-gap",
+    "title": "An unbounded ratio of ordinary to fractional Thue numbers",
+    "scope": "Lean 4.36.0 checks the graph construction, both color bounds, the ratio and difference with the infimum definition, and the growth of the fractional optimum in the family. All six modules passed kernel replay using only standard axioms.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/fractional-thue-gap.pdf",
+      "manuscripts/sources/fractional-thue-gap.zip"
+    ],
+    "declarations": [
+      "Gap.problem32",
+      "Gap.separation",
+      "Gap.lower",
+      "Gap.upper",
+      "Gap.fractionalFloor",
+      "Gap.count",
+      "Gap.minimum"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/fractional-thue-gap.pdf": "30bef6d38e8282fa8c96bee683b43f6d6380eed12e9e864a82e770e02369b839",
+    "manuscripts/sources/fractional-thue-gap.zip": "24bfe611dda8612fe7cb8243c3c18a930737df86f9d54cf1a6fc01f8e4ee5aa9"
+  }
+}

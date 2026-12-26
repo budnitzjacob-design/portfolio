@@ -1,0 +1,35 @@
+{
+  "entry": {
+    "id": "fourteen-translates-of-a-nine-dimensional-simplex",
+    "title": "Fourteen Translates of a Nine-Dimensional Simplex",
+    "scope": "Lean 4.36.0 verifies the exact 20/23 covering scale and the full classification of original translation vectors for fourteen translates of every nine-dimensional affine simplex.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/fourteen-translates-of-a-nine-dimensional-simplex.pdf",
+      "manuscripts/sources/fourteen-translates-of-a-nine-dimensional-simplex.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.TenVertices.affine_exact",
+      "SimplexWitness.TenVertices.affine_optimal_classification"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "SimplexWitness.TenVertices.Triangle.small_compositions_checked._native.native_decide.ax_1_1",
+      "SimplexWitness.TenVertices.Triangle.small_compositions_checked._native.native_decide.ax_1_2",
+      "SimplexWitness.TenVertices.Triangle.small_compositions_checked._native.native_decide.ax_1_3",
+      "SimplexWitness.TenVertices.Triangle.small_compositions_checked._native.native_decide.ax_1_4",
+      "SimplexWitness.TenVertices.Triangle.small_compositions_checked._native.native_decide.ax_1_5",
+      "SimplexWitness.TenVertices.Triangle.small_compositions_checked._native.native_decide.ax_1_6",
+      "SimplexWitness.TenVertices.Triangle.small_compositions_checked._native.native_decide.ax_1_7",
+      "SimplexWitness.TenVertices.Triangle.small_compositions_checked._native.native_decide.ax_1_8",
+      "SimplexWitness.TenVertices.Triangle.small_compositions_checked._native.native_decide.ax_1_9",
+      "propext"
+    ],
+    "method": "Clean project build and standalone leanchecker replay. The finite enumeration uses the nine listed native_decide axioms."
+  },
+  "file_sha256": {
+    "manuscripts/fourteen-translates-of-a-nine-dimensional-simplex.pdf": "a332dc1aeadcc79f79ed84fb6cd02c68f37400c335eb508a1af8ebb735598ea8",
+    "manuscripts/sources/fourteen-translates-of-a-nine-dimensional-simplex.zip": "589ea17845f94e155155ce389521ad04e681926e26706877b8be787bf1e60a4e"
+  }
+}

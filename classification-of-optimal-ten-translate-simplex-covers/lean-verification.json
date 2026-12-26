@@ -1,0 +1,25 @@
+{
+  "entry": {
+    "id": "classification-of-optimal-ten-translate-simplex-covers",
+    "title": "Classification of Optimal Ten-Translate Covers of a Six-Dimensional Simplex",
+    "scope": "Lean 4.36.0 proves that a tuple of ten translates of a scaled affine six-dimensional simplex covers the original at scale 13/16 exactly when the actual translation vectors form the vertex rows and the disjoint partition rows of sizes two, two, and three.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/classification-of-optimal-ten-translate-simplex-covers.pdf",
+      "manuscripts/sources/classification-of-optimal-ten-translate-simplex-covers.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.SixEquality.affine_optimal_translation_classification",
+      "SimplexWitness.SixEquality.unique_three_element_block"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/classification-of-optimal-ten-translate-simplex-covers.pdf": "67e5381b22a884d31190d099b6f08736908fe9bffa737a42cc60887ebd82ba5a",
+    "manuscripts/sources/classification-of-optimal-ten-translate-simplex-covers.zip": "7b69f07cb8717e360c5bca03c3f65d466e0b29e98e0567ef5043e9e045b8cbbe"
+  }
+}

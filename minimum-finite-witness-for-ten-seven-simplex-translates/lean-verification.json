@@ -2,7 +2,7 @@
   "entry": {
     "id": "minimum-finite-witness-for-ten-seven-simplex-translates",
     "title": "The Smallest Finite Witness for Ten Translates of a Seven-Simplex",
-    "scope": "Exactly 88 points are needed to force the ten-translate scale 11/13 of any real affine seven-simplex.",
+    "scope": "A finite coordinate test classifies every 88-point witness for the ten-translate covering scale 11/13 of a real affine seven-simplex.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/minimum-finite-witness-for-ten-seven-simplex-translates.pdf",
@@ -10,38 +10,47 @@
     ],
     "declarations": [
       "SimplexWitness.EightVertexSharpMinimum.affine_minimum_attaining_sample",
-      "SimplexWitness.EightVertexMinimum.affine_strict_improvement",
-      "SimplexWitness.EightVertexSharpUpper.affine_88_point_witness"
+      "SimplexWitness.EightVertexClassification.minimum_witness_iff",
+      "SimplexWitness.EightVertexClassification.affine_minimizers",
+      "SimplexWitness.EightVertexNonuniqueness.distinct_minimum_witnesses",
+      "SimplexWitness.EightVertexNonuniqueness.not_affinely_equivalent"
     ],
     "axioms": [
-      "propext",
       "Classical.choice",
       "Quot.sound",
-      "EightVertexBitExpansion.no_pattern._native.bv_decide.ax_1_5"
+      "propext"
     ],
-    "method": "Lean 4.36.0 and standalone leanchecker. The lower proof relies on a native LRAT checker for one finite directed pattern. Equivalent upper bound also checked on 6,272 exact integer cuts."
+    "method": "Lean 4.36.0 and standalone leanchecker replay. The finite directed-pattern check is verified by kernel reduction. Independent exact arithmetic checks 12,152 cuts for each witness."
   },
   "axioms_by_declaration": {
     "SimplexWitness.EightVertexSharpMinimum.affine_minimum_attaining_sample": [
       "propext",
       "Classical.choice",
-      "Quot.sound",
-      "EightVertexBitExpansion.no_pattern._native.bv_decide.ax_1_5"
+      "Quot.sound"
     ],
-    "SimplexWitness.EightVertexMinimum.affine_strict_improvement": [
+    "SimplexWitness.EightVertexClassification.minimum_witness_iff": [
       "propext",
       "Classical.choice",
-      "Quot.sound",
-      "EightVertexBitExpansion.no_pattern._native.bv_decide.ax_1_5"
+      "Quot.sound"
     ],
-    "SimplexWitness.EightVertexSharpUpper.affine_88_point_witness": [
+    "SimplexWitness.EightVertexClassification.affine_minimizers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.EightVertexNonuniqueness.distinct_minimum_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.EightVertexNonuniqueness.not_affinely_equivalent": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ]
   },
   "file_sha256": {
-    "manuscripts/minimum-finite-witness-for-ten-seven-simplex-translates.pdf": "c94e1d605a40cf41678feec8cb52b19f40951560e5f3047044cab05b32b6b7cd",
-    "manuscripts/sources/minimum-finite-witness-for-ten-seven-simplex-translates.zip": "a53fb76e683212bcaac1712f59292b76916c9dbc677a320f67ecf46216dce4d4"
+    "manuscripts/minimum-finite-witness-for-ten-seven-simplex-translates.pdf": "bf06712ad8a5b29d7cb4b2abc420e2ee271504d87ceaaa7b6734bf46617ba1ae",
+    "manuscripts/sources/minimum-finite-witness-for-ten-seven-simplex-translates.zip": "1b7256159f7f1616541f25eed13256fcc212a5d1cfdd8947d68972e63b3c637f"
   }
 }

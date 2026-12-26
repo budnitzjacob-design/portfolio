@@ -1,0 +1,20 @@
+{
+  "entry": {
+    "id": "median-networks",
+    "title": "Twenty-three improvements to median selection networks",
+    "status": "Partial Lean proof",
+    "scope": "Lean 4.37.1 checks the layers and binary median property of the 14 shallower networks using native_decide. Exact Python checks cover all 23 networks and 1,314 witnesses for the row bound.",
+    "artifacts": [
+      "manuscripts/median-networks.pdf",
+      "manuscripts/median-networks/comparators.txt",
+      "manuscripts/median-networks/witnesses.csv",
+      "manuscripts/sources/median-networks.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/median-networks.pdf": "e15bdb0a834ae8108025e657582b0e8fb45c40ae5c34b2340d9a5389580de229",
+    "manuscripts/median-networks/comparators.txt": "b3961a9071c359f077412f5d4889fac02c8f7650b35c7016a029373bbf76e84f",
+    "manuscripts/median-networks/witnesses.csv": "bce3ff3a530384c7d6b2b620f594c92e6baeb62beecda9987fe82ed608626810",
+    "manuscripts/sources/median-networks.zip": "2a300a91b1e5cb48f83fa5b11266a382e94527c50ebb2b3bb5d46e2c2bc3bf0d"
+  }
+}

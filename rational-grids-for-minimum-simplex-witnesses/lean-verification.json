@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "id": "rational-grids-for-minimum-simplex-witnesses",
+    "title": "Rational Grids for Minimum Simplex Witnesses",
+    "scope": "Same-size barycentric grid witnesses at rational scales in every affine simplex. A single rational approximation preserves covering at and below a finite list of rational scales.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/rational-grids-for-minimum-simplex-witnesses.pdf",
+      "manuscripts/sources/rational-grids-for-minimum-simplex-witnesses.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.finite_rational_approximation",
+      "SimplexWitness.RationalWitness.rowCover_iff_test",
+      "SimplexWitness.RationalWitness.rational_sample_same_covers",
+      "SimplexWitness.RationalWitness.affine_rational_sample_same_covers",
+      "SimplexWitness.RationalWitness.rational_witness_same_cardinality",
+      "SimplexWitness.RationalWitness.common_barycentric_grid",
+      "SimplexWitness.RationalWitness.grid_witness_same_cardinality"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Clean Lean 4.36.0 compilation and standalone leanchecker replay of every project module."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.finite_rational_approximation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.RationalWitness.rowCover_iff_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.RationalWitness.rational_sample_same_covers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.RationalWitness.affine_rational_sample_same_covers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.RationalWitness.rational_witness_same_cardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.RationalWitness.common_barycentric_grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.RationalWitness.grid_witness_same_cardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/rational-grids-for-minimum-simplex-witnesses.pdf": "23634d19dc5e8c2821848809384a1f0de3cf496f95e931d3a9f465f541eff241",
+    "manuscripts/sources/rational-grids-for-minimum-simplex-witnesses.zip": "19a8d225d3df01261a80b884553286fe08bc7c7e20b64f642411a96f8272fe55"
+  }
+}

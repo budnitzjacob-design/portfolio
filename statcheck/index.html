@@ -10,7 +10,7 @@
   window.STATCHECK_PDFJS_BASE = "./pdfjs";
 </script>
 <script src="./pdfjs/pdf.min.js"></script>
-<script src="./statcheck_engine.js?v=20261225note1"></script>
+<script src="./statcheck_engine.js?v=20261225pdfhl1"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
   :root {
@@ -2917,29 +2917,215 @@
       }
     }
 
-    _findMatchesOnPage(ent, needle) {
-      const targetCompact = compactPdfText(needle);
-      if (!targetCompact || targetCompact.length < 2) return [];
-      // Concatenate all items on page in compact form, tracking item index for every character
+    _buildPageSearchIndex(ent) {
+      if (ent._searchIndex) return ent._searchIndex;
       let joined = "";
       const charToItem = [];
+      const charHasBoundaryBefore = [];
+      let prevItem = null;
+      let prevEndedSpace = true;
+
       ent.textItems.forEach((it, idx) => {
-        const seg = compactPdfText(it.str || "");
-        for (let k = 0; k < seg.length; k++) {
-          joined += seg[k];
-          charToItem.push(idx);
+        const raw = String(it.str || "");
+        if (!raw) return;
+        let itemGap = idx === 0 || prevEndedSpace || /^\s/.test(raw);
+        if (!itemGap && prevItem && Array.isArray(prevItem.transform) && Array.isArray(it.transform)) {
+          const dy = Math.abs((prevItem.transform[5] || 0) - (it.transform[5] || 0));
+          const prevRight = (prevItem.transform[4] || 0) + (prevItem.width || 0);
+          const dx = (it.transform[4] || 0) - prevRight;
+          if (dy > 3 || dx > 1.5 || dx < -4) itemGap = true;
         }
+        let pendingGap = itemGap;
+        const normed = raw
+          .toLowerCase()
+          .replace(/[–—−]/g, "-")
+          .replace(/[×✕]/g, "x");
+        for (let k = 0; k < normed.length; k++) {
+          const ch = normed[k];
+          if (/\s/.test(ch)) {
+            pendingGap = true;
+            continue;
+          }
+          joined += ch;
+          charToItem.push(idx);
+          charHasBoundaryBefore.push(pendingGap);
+          pendingGap = false;
+        }
+        prevEndedSpace = /\s$/.test(raw) || Boolean(it.hasEOL);
+        prevItem = it;
       });
+
+      ent._searchIndex = { joined, charToItem, charHasBoundaryBefore };
+      return ent._searchIndex;
+    }
+
+    _hasValidNumericBounds(idxObj, start, end) {
+      const { joined, charHasBoundaryBefore } = idxObj;
+      if (start >= end) return false;
+      const firstCh = joined[start];
+      const lastCh = joined[end - 1];
+      // Prevent "4.6" from matching inside "24.6", or ".05" inside "1.05"
+      if (start > 0 && !charHasBoundaryBefore[start]) {
+        const prevCh = joined[start - 1];
+        if (/[0-9]/.test(firstCh) && /[0-9.]/.test(prevCh)) return false;
+        if (firstCh === "." && /[0-9]/.test(prevCh)) return false;
+      }
+      // Prevent "4.6" from matching inside "4.65", or "4" inside "4.6"
+      if (end < joined.length && !charHasBoundaryBefore[end]) {
+        const nextCh = joined[end];
+        if (/[0-9]/.test(lastCh)) {
+          if (/[0-9]/.test(nextCh)) return false;
+          if (nextCh === "." && end + 1 < joined.length && !charHasBoundaryBefore[end + 1] && /[0-9]/.test(joined[end + 1])) {
+            return false;
+          }
+        }
+      }
+      return true;
+    }
+
+    _buildFuzzyPdfRegex(needle) {
+      const s = compactPdfText(needle);
+      if (!s || s.length < 6 || !/[=<>≤≥±\-(),;:.χ]/.test(s)) return null;
+      const esc = (c) => c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      let pat = "";
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        const prev = i > 0 ? s[i - 1] : "";
+        const next = i + 1 < s.length ? s[i + 1] : "";
+        // Chi-square prefix before "(df)" (handles OCR like "f:(1)=2.89")
+        if ((ch === "χ" || ch === "x") && (next === "2" || next === "²") && i + 2 < s.length && s[i + 2] === "(") {
+          pat += "[^0-9\\s]{1,3}";
+          i += 1;
+          continue;
+        }
+        // Leading zero optionality + decimal/colon glyph (handles ".04" vs "0.04" and Hindawi ":074")
+        if (ch === "0" && !/[0-9.]/.test(prev) && next === "." && i + 2 < s.length && /[0-9]/.test(s[i + 2])) {
+          pat += "0?[.:]";
+          i += 1;
+          continue;
+        }
+        if (ch === "." && !/[0-9]/.test(prev) && /[0-9]/.test(next)) {
+          pat += "0?[.:]";
+          continue;
+        }
+        if (ch === "." && /[0-9]/.test(next)) {
+          pat += "[.:]";
+          continue;
+        }
+        // Publisher math-font glyph substitutions: Elsevier "=" -> "¼", Blood Advances "=" -> "5", "≤" -> "#"
+        if (/[=<>≤≥±]/.test(ch)) {
+          pat += ".{1,2}";
+          continue;
+        }
+        if (ch === "-") {
+          pat += "[^0-9a-z]{1,2}";
+          continue;
+        }
+        // Hindawi/Wiley font parentheses: "(" -> "ð", ")" -> "Þ"/"þ"
+        if (ch === "(") {
+          pat += "[(\\[ð]";
+          continue;
+        }
+        if (ch === ")") {
+          pat += "[)\\]þ]";
+          continue;
+        }
+        if (ch === "," || ch === ";") {
+          pat += "[,;:]";
+          continue;
+        }
+        pat += esc(ch);
+      }
+      try {
+        return new RegExp(pat, "g");
+      } catch (_) {
+        return null;
+      }
+    }
+
+    _findMatchesOnPage(ent, needle, opts = {}) {
+      const targetCompact = compactPdfText(needle);
+      if (!targetCompact || targetCompact.length < 2) return [];
+      const idxObj = this._buildPageSearchIndex(ent);
+      const { joined, charToItem } = idxObj;
+      const checkNumBounds = Boolean(opts.checkNumericBounds);
+      const allowFuzzy = Boolean(opts.fuzzy);
+
       const matches = [];
       let pos = 0;
       while ((pos = joined.indexOf(targetCompact, pos)) !== -1) {
         const end = pos + targetCompact.length;
-        const idxs = new Set();
-        for (let i = pos; i < end; i++) idxs.add(charToItem[i]);
-        matches.push(Array.from(idxs));
-        pos = end;
+        if (!checkNumBounds || this._hasValidNumericBounds(idxObj, pos, end)) {
+          const idxs = new Set();
+          for (let i = pos; i < end; i++) idxs.add(charToItem[i]);
+          matches.push({ itemIndices: Array.from(idxs), start: pos, end, exact: true });
+        }
+        pos = pos + 1;
       }
-      return matches;
+      if (matches.length || !allowFuzzy) {
+        return opts.withMeta ? matches : matches.map(m => m.itemIndices);
+      }
+
+      const rx = this._buildFuzzyPdfRegex(needle);
+      if (rx) {
+        let m;
+        while ((m = rx.exec(joined)) !== null) {
+          if (!m[0].length) { rx.lastIndex++; continue; }
+          const start = m.index;
+          const end = start + m[0].length;
+          if (!checkNumBounds || this._hasValidNumericBounds(idxObj, start, end)) {
+            const idxs = new Set();
+            for (let i = start; i < end; i++) idxs.add(charToItem[i]);
+            matches.push({ itemIndices: Array.from(idxs), start, end, exact: false });
+          }
+          if (matches.length >= 12) break;
+        }
+      }
+      return opts.withMeta ? matches : matches.map(m => m.itemIndices);
+    }
+
+    _findProximityMatchesOnPage(ent, tokens, maxWindow = 90) {
+      if (!tokens || tokens.length < 2) return [];
+      const idxObj = this._buildPageSearchIndex(ent);
+      const { charToItem } = idxObj;
+      const hitsByTok = tokens.map(tok =>
+        this._findMatchesOnPage(ent, tok, { checkNumericBounds: true, withMeta: true })
+      );
+      const primary = hitsByTok[0];
+      if (!primary.length) return [];
+      const results = [];
+      for (const anchor of primary) {
+        let spanStart = anchor.start;
+        let spanEnd = anchor.end;
+        let matchedCount = 1;
+        for (let ti = 1; ti < hitsByTok.length; ti++) {
+          let bestHit = null;
+          let bestDist = Infinity;
+          for (const h of hitsByTok[ti]) {
+            const lo = Math.min(spanStart, h.start);
+            const hi = Math.max(spanEnd, h.end);
+            if (hi - lo <= maxWindow) {
+              const dist = Math.abs(h.start - anchor.start);
+              if (dist < bestDist) {
+                bestDist = dist;
+                bestHit = h;
+              }
+            }
+          }
+          if (bestHit) {
+            matchedCount++;
+            spanStart = Math.min(spanStart, bestHit.start);
+            spanEnd = Math.max(spanEnd, bestHit.end);
+          }
+        }
+        if (matchedCount >= 2) {
+          const idxs = new Set();
+          for (let i = spanStart; i < spanEnd; i++) idxs.add(charToItem[i]);
+          results.push({ itemIndices: Array.from(idxs), matchedCount, span: spanEnd - spanStart });
+        }
+      }
+      results.sort((a, b) => b.matchedCount - a.matchedCount || a.span - b.span);
+      return results;
     }
 
     _locateAndHighlightFlag(flagSpec) {
@@ -2949,31 +3135,72 @@
       const needles = (flagSpec?.needles || []).filter(s => s && s.trim().length >= 3);
       const tableCue = (flagSpec?.tableCue || "").trim();
 
-      // Determine which pages contain the table cue (e.g. "Table 1") so we prefer matches on that page
-      const tableCuePages = new Set();
+      // Determine which pages contain the table cue (preferring actual table headers over "(Table N)" prose citations)
+      const tableHeaderPages = new Set();
+      const tableMentionPages = new Set();
       if (tableCue) {
         for (const ent of this.pageEntries) {
-          if (this._findMatchesOnPage(ent, tableCue).length > 0) {
-            tableCuePages.add(ent.pageNum);
+          const hits = this._findMatchesOnPage(ent, tableCue, { withMeta: true });
+          if (!hits.length) continue;
+          tableMentionPages.add(ent.pageNum);
+          const { joined } = this._buildPageSearchIndex(ent);
+          for (const h of hits) {
+            const before = joined.slice(Math.max(0, h.start - 6), h.start);
+            const isCitation = /\($|see$|in$|from$|and$|of$|to$/.test(before);
+            if (!isCitation) {
+              tableHeaderPages.add(ent.pageNum);
+              break;
+            }
           }
         }
       }
 
+      const isBareNumber = (s) => /^[-–—−]?\d*\.?\d+%?$/.test(String(s || "").trim());
+
       let best = null; // {score, pageNum, itemIndices, needle}
       for (let ni = 0; ni < needles.length; ni++) {
         const needle = needles[ni];
-        const specificityScore = (needles.length - ni) * 10 + Math.min(needle.length, 25);
+        const bareNumPenalty = isBareNumber(needle) ? -60 : 0;
+        const specificityScore = (needles.length - ni) * 15 + Math.min(needle.length, 30) + bareNumPenalty;
         for (const ent of this.pageEntries) {
-          const hits = this._findMatchesOnPage(ent, needle);
+          const hits = this._findMatchesOnPage(ent, needle, {
+            checkNumericBounds: true,
+            fuzzy: true,
+            withMeta: true,
+          });
           if (!hits.length) continue;
-          const onTablePage = tableCuePages.has(ent.pageNum) ? 100 : 0;
-          const score = onTablePage + specificityScore;
+          const onTablePage = tableHeaderPages.has(ent.pageNum)
+            ? 120
+            : (tableMentionPages.has(ent.pageNum) ? 25 : 0);
+          const exactBonus = hits[0].exact ? 12 : 0;
+          const score = onTablePage + specificityScore + exactBonus;
           if (!best || score > best.score) {
-            best = { score, pageNum: ent.pageNum, itemIndices: hits[0], needle };
+            best = { score, pageNum: ent.pageNum, itemIndices: hits[0].itemIndices, needle };
           }
         }
-        // Stop early if we found a high-confidence needle on the matching table page (or first strong match when no table cue)
-        if (best && (best.score >= 100 || !tableCue) && ni === 0) break;
+        // Stop early if we found a high-confidence non-bare match on the matching table page (or first strong match when no table cue)
+        if (best && !isBareNumber(needle) && (best.score >= 120 || !tableCue) && ni === 0) break;
+      }
+
+      // If we only matched a bare single number (or nothing), try multi-token numeric proximity from the primary needle
+      if ((!best || isBareNumber(best.needle)) && needles.length) {
+        const rawNums = (needles[0].match(/\d+\.\d+|\.\d+|\d{2,}/g) || [])
+          .filter((v, i, arr) => v !== "95" && v !== "99" && v !== "90" && arr.indexOf(v) === i);
+        if (rawNums.length >= 2) {
+          let bestProx = null;
+          for (const ent of this.pageEntries) {
+            const prox = this._findProximityMatchesOnPage(ent, rawNums.slice(0, 4), 90);
+            if (!prox.length) continue;
+            const onTablePage = tableHeaderPages.has(ent.pageNum) ? 120 : (tableMentionPages.has(ent.pageNum) ? 25 : 0);
+            const score = onTablePage + 40 + prox[0].matchedCount * 20 - Math.min(prox[0].span, 40) * 0.2;
+            if (!bestProx || score > bestProx.score) {
+              bestProx = { score, pageNum: ent.pageNum, itemIndices: prox[0].itemIndices, needle: rawNums.join(" … ") };
+            }
+          }
+          if (bestProx && (!best || bestProx.score > best.score)) {
+            best = bestProx;
+          }
+        }
       }
 
       if (best) {

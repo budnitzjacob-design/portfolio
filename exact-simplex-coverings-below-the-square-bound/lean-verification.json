@@ -1,0 +1,30 @@
+{
+  "entry": {
+    "id": "exact-simplex-coverings-below-the-square-bound",
+    "title": "Exact Simplex Coverings Below the Square Bound",
+    "scope": "Lean 4.36.0 proves the exact covering scale, finite attainment, and the classification of optimal real affine translation vectors under the reciprocal-sum hypotheses. The four concrete cases have 12 through 15 vertices and four residual rows.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-simplex-coverings-below-the-square-bound.pdf",
+      "manuscripts/sources/exact-simplex-coverings-below-the-square-bound.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.exact_affine_cover_in_collision_range",
+      "SimplexWitness.optimal_affine_cover_in_collision_range",
+      "SimplexWitness.affine_finite_witness_in_collision_range",
+      "SimplexWitness.four_residual_exact_scale",
+      "SimplexWitness.four_residual_optimal_placement",
+      "SimplexWitness.four_residual_finite_attainment",
+      "SimplexWitness.four_residual_values"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/exact-simplex-coverings-below-the-square-bound.pdf": "92da51b0b84e3a24b7c8af0b2414bdf9e31154f5cebdf50c5f9c7bd2622a6117",
+    "manuscripts/sources/exact-simplex-coverings-below-the-square-bound.zip": "d6d4991004ba885a5e484ac31874c989d9dc901ad88eff3372717bfcc51e6dad"
+  }
+}

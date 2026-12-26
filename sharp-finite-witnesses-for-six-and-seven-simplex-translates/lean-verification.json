@@ -1,0 +1,27 @@
+{
+  "entry": {
+    "id": "sharp-finite-witnesses-for-six-and-seven-simplex-translates",
+    "title": "Sharp Finite Witnesses for Six and Seven Simplex Translates",
+    "scope": "The smallest attaining sets have 14 points for six tetrahedron translates and 30 for seven translates of a four-simplex.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/sharp-finite-witnesses-for-six-and-seven-simplex-translates.pdf",
+      "manuscripts/sources/sharp-finite-witnesses-for-six-and-seven-simplex-translates.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.SmallTwoExtra.affine_minimum_attaining_sample",
+      "SimplexWitness.SmallTwoExtra.tetrahedron_parameters",
+      "SimplexWitness.SmallTwoExtra.four_simplex_parameters"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay of the unrestricted affine theorem in dimensions three and four."
+  },
+  "file_sha256": {
+    "manuscripts/sharp-finite-witnesses-for-six-and-seven-simplex-translates.pdf": "25feb924e392aa3506dbec11785c4f401aa73d5d2e9646605ae897506ef196c5",
+    "manuscripts/sources/sharp-finite-witnesses-for-six-and-seven-simplex-translates.zip": "238a2f60ae3710d9de590f10aea7ec03dad68d73857bb259ae668d0070b52610"
+  }
+}

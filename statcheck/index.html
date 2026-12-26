@@ -1022,6 +1022,13 @@
   .pdf-flag-box.pulse {
     animation: pdfFlagPulse 0.7s ease-in-out 2;
   }
+  #reviewShell.hide-flag-highlights .pdf-flag-box,
+  #reviewShell.hide-flag-highlights .pdf-flag-box.pulse {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    animation: none !important;
+  }
   @keyframes pdfFlagPulse {
     0%, 100% { box-shadow: 0 0 0 2px rgba(254, 243, 199, 0.85); }
     50% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0.65); }
@@ -1086,7 +1093,7 @@
   .jats-abstract .jats-h2 { margin-top: 2px; border-bottom: none; font-size: 15px; }
   .jats-notice { font-family: Tahoma, Arial, sans-serif; font-size: 11px; background: #FFFBE6; border: 1px solid #E5C365; padding: 6px 9px; margin-bottom: 10px; }
   .jats-table-wrap { margin: 16px 0; border: 1px solid #C6D5E6; background: #FFFFFF; font-size: 12px; }
-  .jats-table-wrap.flag-target { border: 2px solid #D97706; box-shadow: 0 0 0 3px #FEF3C7; }
+  #reviewShell:not(.hide-flag-highlights) .jats-table-wrap.flag-target { border: 2px solid #D97706; box-shadow: 0 0 0 3px #FEF3C7; }
   .jats-table-header { background: #EEF3F8; padding: 7px 10px; border-bottom: 1px solid #C6D5E6; line-height: 1.4; }
   .jats-table-label { font-weight: 700; color: #20558A; }
   .jats-table-scroll { overflow-x: auto; }
@@ -1104,8 +1111,10 @@
 
   .view-mode-group { display: inline-flex; align-items: center; gap: 2px; margin: 0 2px; }
 
-  .jats-table td.flag-cell, .jats-table th.flag-cell { background: #FFE58F !important; outline: 2px solid #D97706; }
-  mark.flag-hit { background: #FFE58F; color: #000000; outline: 2px solid #D97706; border-radius: 2px; padding: 0 1px; }
+  #reviewShell:not(.hide-flag-highlights) .jats-table td.flag-cell,
+  #reviewShell:not(.hide-flag-highlights) .jats-table th.flag-cell { background: #FFE58F !important; outline: 2px solid #D97706; }
+  mark.flag-hit { background: transparent; color: inherit; padding: 0; }
+  #reviewShell:not(.hide-flag-highlights) mark.flag-hit { background: #FFE58F; color: #000000; outline: 2px solid #D97706; border-radius: 2px; padding: 0 1px; }
   mark.search-hit { background: #FFFF00; color: #000000; padding: 0; }
   mark.search-hit.current { background: #FF9632; color: #000000; outline: 1px solid #A84300; }
 
@@ -1639,7 +1648,8 @@
         <button class="xp-btn active" id="viewPdfBtn">📄 PMC PDF</button>
         <button class="xp-btn" id="viewArticleBtn">🏛 PMC Article</button>
       </div>
-      <button class="xp-btn" id="jumpFlagBtn" title="Highlight &amp; scroll to exact flagged location">Jump to Flag</button>
+      <button class="xp-btn" id="jumpFlagBtn" title="Scroll to exact flagged location">Jump to Flag</button>
+      <button class="xp-btn active" id="toggleHighlightsBtn" style="display:none;" aria-pressed="true" title="Turn flagged highlight boxes on or off (still scrolls to flagged location)">Highlights: ON</button>
       <button class="xp-btn" id="adjFilterBtn" style="display:none;" title="Toggle between Disagreements Only and All Items">Disagreements Only</button>
       <button class="xp-btn" id="compareSplitBtn" style="display:none;" title="View cloned paper side by side">⇄ Compare Matched Paper</button>
       <div class="paper-meta-links" id="paperLinks"></div>
@@ -2138,6 +2148,7 @@
     pdfInfoCache: {},
     tableRowsCache: {},
     viewMode: localStorage.getItem("rc_xp_view_mode") || "pdf",
+    r2ShowHighlights: localStorage.getItem("rc_xp_r2_highlights") !== "off",
     currentPaperPmid: null,
     splitOpen: false,
     matchedLoadedPmid: null,
@@ -2184,6 +2195,7 @@
   const viewPdfBtn = document.getElementById("viewPdfBtn");
   const viewArticleBtn = document.getElementById("viewArticleBtn");
   const jumpFlagBtn = document.getElementById("jumpFlagBtn");
+  const toggleHighlightsBtn = document.getElementById("toggleHighlightsBtn");
   const adjFilterBtn = document.getElementById("adjFilterBtn");
   const compareSplitBtn = document.getElementById("compareSplitBtn");
   const paperLinks = document.getElementById("paperLinks");
@@ -2357,11 +2369,28 @@
     return data;
   }
 
+  function areFlagHighlightsHidden() {
+    return state.reviewer === "reviewer2" && !state.r2ShowHighlights;
+  }
+
+  function applyFlagHighlightsPref() {
+    const isR2 = state.reviewer === "reviewer2";
+    const hidden = areFlagHighlightsHidden();
+    reviewShell.classList.toggle("hide-flag-highlights", hidden);
+    if (toggleHighlightsBtn) {
+      toggleHighlightsBtn.style.display = isR2 ? "inline-flex" : "none";
+      toggleHighlightsBtn.classList.toggle("active", !hidden);
+      toggleHighlightsBtn.setAttribute("aria-pressed", hidden ? "false" : "true");
+      toggleHighlightsBtn.textContent = hidden ? "Highlights: OFF" : "Highlights: ON";
+    }
+  }
+
   /* ---------- Role Header & Top Bar + Directory Summary ---------- */
   function renderRoleChrome() {
     const isSup = state.reviewer === "supervisor";
     const isAdm = state.reviewer === "admin";
     const dispName = state.user?.display_name || roleName(state.reviewer);
+    applyFlagHighlightsPref();
 
     if (isAdm) {
       blindBadge.textContent = `ADMINISTRATOR: ${dispName}`;
@@ -3298,7 +3327,7 @@
       const box = ent.hlLayer.querySelector(".pdf-flag-box");
       if (box) {
         box.scrollIntoView({ behavior: "smooth", block: "center" });
-        if (pulse) {
+        if (pulse && !areFlagHighlightsHidden()) {
           box.classList.remove("pulse");
           void box.offsetWidth;
           box.classList.add("pulse");
@@ -3715,9 +3744,10 @@
           prefetchNeighbor();
           return;
         }
+        const hlSuffix = areFlagHighlightsHidden() ? "" : " (auto-highlighted)";
         pdfFallbackNotice = IS_GITHUB_MODE
-          ? `Showing live PubMed Central Article view for ${item.pmcid || "PMID " + reqPmid} (auto-highlighted). Use "NIH PDF ↗" above or sync PDFs into your private GitHub repo's pdfs/ folder for inline PDF mode.`
-          : `No open-access PDF archived for ${item.pmcid || "PMID " + reqPmid} — displaying exact PMC Article view (auto-highlighted).`;
+          ? `Showing live PubMed Central Article view for ${item.pmcid || "PMID " + reqPmid}${hlSuffix}. Use "NIH PDF ↗" above or sync PDFs into your private GitHub repo's pdfs/ folder for inline PDF mode.`
+          : `No open-access PDF archived for ${item.pmcid || "PMID " + reqPmid} — displaying exact PMC Article view${hlSuffix}.`;
       } catch (err) {
         pdfFallbackNotice = `PDF render fallback (${err.message || "unavailable"}) — displaying exact PMC Article view.`;
       }
@@ -5161,6 +5191,15 @@
       highlightFlagInPaper(item);
     }
   });
+
+  if (toggleHighlightsBtn) {
+    toggleHighlightsBtn.addEventListener("click", () => {
+      if (state.reviewer !== "reviewer2") return;
+      state.r2ShowHighlights = !state.r2ShowHighlights;
+      localStorage.setItem("rc_xp_r2_highlights", state.r2ShowHighlights ? "on" : "off");
+      applyFlagHighlightsPref();
+    });
+  }
 
   adjFilterBtn.addEventListener("click", () => {
     state.adjFilter = state.adjFilter === "disagreements" ? "all" : "disagreements";

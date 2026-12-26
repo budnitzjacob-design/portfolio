@@ -1,0 +1,26 @@
+{
+  "entry": {
+    "id": "finite-attainment-of-polytope-covering-scales",
+    "title": "A Finite Test for Attainment of Polytope Covering Scales",
+    "scope": "A necessary and sufficient direction criterion for finite attainment of bounded polytope covering scales.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/finite-attainment-of-polytope-covering-scales.pdf",
+      "manuscripts/sources/finite-attainment-of-polytope-covering-scales.zip"
+    ],
+    "declarations": [
+      "FacetCovering.polytope_finite_improvements_iff",
+      "FacetCovering.polytope_exact_finite_attainment_iff"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay. Both directions of the geometric criterion are formalized. The separate decision corollary applies standard linear quantifier elimination."
+  },
+  "file_sha256": {
+    "manuscripts/finite-attainment-of-polytope-covering-scales.pdf": "c841f5d25d4e92685c12490cdd7f130e5a34323db23b902389f7b5cf12818800",
+    "manuscripts/sources/finite-attainment-of-polytope-covering-scales.zip": "8cbfefc7566140c03a58d952fa2b506949179ab926d50ebaa3d9b81fa53113cb"
+  }
+}

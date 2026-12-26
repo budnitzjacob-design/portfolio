@@ -1,0 +1,29 @@
+{
+  "entry": {
+    "id": "ten-translates-of-a-five-dimensional-simplex",
+    "title": "Ten Translates of a Five-Dimensional Simplex",
+    "scope": "Lean 4.36.0 verifies the exact 19/25 affine covering scale for ten translates of every five-dimensional simplex, including the explicit overlapping construction.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/ten-translates-of-a-five-dimensional-simplex.pdf",
+      "manuscripts/sources/ten-translates-of-a-five-dimensional-simplex.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.SixVerticesFourResidual.affine_exact"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "SimplexWitness.SixVerticesFourResidual.six_duals_checked._native.native_decide.ax_1_1",
+      "SimplexWitness.SixVerticesFourResidual.six_relabel_checked._native.native_decide.ax_1_1",
+      "_private.FourResidualGeometry.0.SimplexWitness.FourResidual.checkedRowMaps._native.native_decide.ax_1_1",
+      "_private.SixVerticesFourResidualUpper.0.SimplexWitness.SixVerticesFourResidual.cap_bound._native.native_decide.ax_1_1",
+      "propext"
+    ],
+    "method": "Clean project build and standalone leanchecker replay. The theorem uses the four listed native_decide axioms."
+  },
+  "file_sha256": {
+    "manuscripts/ten-translates-of-a-five-dimensional-simplex.pdf": "d2ded628898b5e210e44baa18a78b519bb0b9d499e3276ea8f683518ee54c584",
+    "manuscripts/sources/ten-translates-of-a-five-dimensional-simplex.zip": "62b4b2cb361272ba355a3dc5bbdb178395c90a20a10725a6dc65a353603bd374"
+  }
+}

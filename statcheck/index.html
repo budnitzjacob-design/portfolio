@@ -10,7 +10,7 @@
   window.STATCHECK_PDFJS_BASE = "./pdfjs";
 </script>
 <script src="./pdfjs/pdf.min.js"></script>
-<script src="./statcheck_engine.js?v=20261225fly1"></script>
+<script src="./statcheck_engine.js?v=20261225hr1"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
   :root {
@@ -1705,6 +1705,7 @@
         <button class="calc-tab active" data-calc="count_pct">%</button>
         <button class="calc-tab" data-calc="statcheck">p-val</button>
         <button class="calc-tab" data-calc="ratio_ci">Ratio/CI</button>
+        <button class="calc-tab" data-calc="hazard_ratio">HR</button>
         <button class="calc-tab" data-calc="granularity">GRIM</button>
         <button class="calc-tab" data-calc="variance_homogeneity">SD / F</button>
         <button class="calc-tab" data-calc="carlisle_barnett">T1 / t</button>
@@ -1783,6 +1784,93 @@
             <div class="calc-field"><label>Reported p (opt.)</label><input id="rc-prep" class="xp-input" type="text" /></div>
           </div>
           <div class="calc-res-box" id="res-ratio_ci">Enter ratio and CI bounds.</div>
+        </div>
+
+        <!-- 3b. Hazard Ratio (HR) Calculator -->
+        <div class="calc-panel" id="calc-hazard_ratio">
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label>Method</label>
+              <select id="hr-mode" class="xp-select">
+                <option value="events">Events &amp; N / Time</option>
+                <option value="logrank">Events + Log-Rank p</option>
+                <option value="medians">Median Survival</option>
+                <option value="survival">Survival % at Time t</option>
+                <option value="ci_audit">HR &amp; CI Audit / Flip</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label>CI Level</label>
+              <select id="hr-lvl" class="xp-select">
+                <option value="95">95% CI</option>
+                <option value="90">90% CI</option>
+                <option value="99">99% CI</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="hr-sec-events">
+            <div class="calc-field" style="margin-bottom:4px;">
+              <label>Denominator Type</label>
+              <select id="hr-unit" class="xp-select">
+                <option value="counts">Group Sizes (Events / N)</option>
+                <option value="person_time">Person-Time (Events / T)</option>
+              </select>
+            </div>
+            <div class="calc-grid">
+              <div class="calc-field"><label>Arm 1 Events (e₁)</label><input id="hr-e1" class="xp-input" type="text" placeholder="e.g. 24" /></div>
+              <div class="calc-field"><label id="hr-n1-lbl">Arm 1 N (N₁)</label><input id="hr-n1" class="xp-input" type="text" placeholder="e.g. 120" /></div>
+              <div class="calc-field"><label>Arm 2 Events (e₂)</label><input id="hr-e2" class="xp-input" type="text" placeholder="e.g. 42" /></div>
+              <div class="calc-field"><label id="hr-n2-lbl">Arm 2 N (N₂)</label><input id="hr-n2" class="xp-input" type="text" placeholder="e.g. 120" /></div>
+            </div>
+          </div>
+
+          <div id="hr-sec-logrank" style="display:none;">
+            <div class="calc-grid">
+              <div class="calc-field"><label>Total Events (E)</label><input id="hr-lr-e" class="xp-input" type="text" placeholder="e.g. 150" /></div>
+              <div class="calc-field"><label>Log-Rank p (2-sided)</label><input id="hr-lr-p" class="xp-input" type="text" placeholder="e.g. 0.012" /></div>
+            </div>
+            <div class="calc-field" style="margin-bottom:4px;">
+              <label>Direction</label>
+              <select id="hr-lr-dir" class="xp-select">
+                <option value="lt1">HR &lt; 1 (Favors Arm 1)</option>
+                <option value="gt1">HR &gt; 1 (Favors Arm 2)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="hr-sec-medians" style="display:none;">
+            <div class="calc-grid three">
+              <div class="calc-field"><label>Median 1 (M₁)</label><input id="hr-m1" class="xp-input" type="text" placeholder="e.g. 18.4" /></div>
+              <div class="calc-field"><label>Median 2 (M₂)</label><input id="hr-m2" class="xp-input" type="text" placeholder="e.g. 12.1" /></div>
+              <div class="calc-field"><label>Events E (opt.)</label><input id="hr-med-e" class="xp-input" type="text" placeholder="opt." /></div>
+            </div>
+          </div>
+
+          <div id="hr-sec-survival" style="display:none;">
+            <div class="calc-grid three">
+              <div class="calc-field"><label>S₁(t) (% or 0–1)</label><input id="hr-s1" class="xp-input" type="text" placeholder="e.g. 75" /></div>
+              <div class="calc-field"><label>S₂(t) (% or 0–1)</label><input id="hr-s2" class="xp-input" type="text" placeholder="e.g. 60" /></div>
+              <div class="calc-field"><label>Events E (opt.)</label><input id="hr-surv-e" class="xp-input" type="text" placeholder="opt." /></div>
+            </div>
+          </div>
+
+          <div id="hr-sec-alloc" style="display:none;">
+            <div class="calc-grid">
+              <div class="calc-field"><label>Arm 1 N (opt. 1:1)</label><input id="hr-an1" class="xp-input" type="text" placeholder="equal" /></div>
+              <div class="calc-field"><label>Arm 2 N (opt. 1:1)</label><input id="hr-an2" class="xp-input" type="text" placeholder="equal" /></div>
+            </div>
+          </div>
+
+          <div style="margin-top:4px; padding-top:4px; border-top:1px solid #D6DEEB;">
+            <div id="hr-rep-hdr" style="font-size:10px; font-weight:bold; color:#3D5280; margin-bottom:3px;">Compare vs Reported HR (optional):</div>
+            <div class="calc-grid three">
+              <div class="calc-field"><label>Reported HR</label><input id="hr-rep" class="xp-input" type="text" placeholder="e.g. 0.65" /></div>
+              <div class="calc-field"><label>CI Lower</label><input id="hr-replo" class="xp-input" type="text" placeholder="e.g. 0.48" /></div>
+              <div class="calc-field"><label>CI Upper</label><input id="hr-rephi" class="xp-input" type="text" placeholder="e.g. 0.88" /></div>
+            </div>
+          </div>
+          <div class="calc-res-box" id="res-hazard_ratio">Enter survival or event inputs to compute Hazard Ratio.</div>
         </div>
 
         <!-- 4. GRIM / GRIMMER / DEBIT Calculator -->
@@ -3390,6 +3478,41 @@
       payload.hi = document.getElementById("rc-hi").value;
       payload.ci_level = document.getElementById("rc-lvl").value;
       payload.p_reported = document.getElementById("rc-prep").value;
+    } else if (calcKey === "hazard_ratio") {
+      const mode = document.getElementById("hr-mode").value;
+      payload.mode = mode;
+      payload.ci_level = document.getElementById("hr-lvl").value;
+      payload.rep_hr = document.getElementById("hr-rep").value;
+      payload.rep_lo = document.getElementById("hr-replo").value;
+      payload.rep_hi = document.getElementById("hr-rephi").value;
+      if (mode === "events") {
+        payload.input_unit = document.getElementById("hr-unit").value;
+        payload.e1 = document.getElementById("hr-e1").value;
+        payload.n1 = document.getElementById("hr-n1").value;
+        payload.e2 = document.getElementById("hr-e2").value;
+        payload.n2 = document.getElementById("hr-n2").value;
+      } else if (mode === "logrank") {
+        payload.total_events = document.getElementById("hr-lr-e").value;
+        payload.p_logrank = document.getElementById("hr-lr-p").value;
+        payload.direction = document.getElementById("hr-lr-dir").value;
+        payload.n1 = document.getElementById("hr-an1").value;
+        payload.n2 = document.getElementById("hr-an2").value;
+      } else if (mode === "medians") {
+        payload.m1 = document.getElementById("hr-m1").value;
+        payload.m2 = document.getElementById("hr-m2").value;
+        payload.total_events = document.getElementById("hr-med-e").value;
+        payload.n1 = document.getElementById("hr-an1").value;
+        payload.n2 = document.getElementById("hr-an2").value;
+      } else if (mode === "survival") {
+        payload.s1 = document.getElementById("hr-s1").value;
+        payload.s2 = document.getElementById("hr-s2").value;
+        payload.total_events = document.getElementById("hr-surv-e").value;
+        payload.n1 = document.getElementById("hr-an1").value;
+        payload.n2 = document.getElementById("hr-an2").value;
+      } else if (mode === "ci_audit") {
+        payload.n1 = document.getElementById("hr-an1").value;
+        payload.n2 = document.getElementById("hr-an2").value;
+      }
     } else if (calcKey === "granularity") {
       payload.mean = document.getElementById("gr-mean").value;
       payload.sd = document.getElementById("gr-sd").value;
@@ -3477,6 +3600,58 @@
         }
       } else if (r.note) {
         html += `<div style="margin-top:4px; color:#666;">${escHtml(r.note)}</div>`;
+      }
+      el.innerHTML = html;
+      return;
+    }
+
+    if (calcKey === "hazard_ratio") {
+      let html = `<div style="font-size:9.5px; color:#5A6D91; margin-bottom:4px;">${escHtml(r.method_label || "")}</div>`;
+      html += rowHtml("Hazard Ratio (HR)", `<strong>${r.hr}</strong>`);
+      if (r.ci_lo != null && r.ci_hi != null) {
+        html += rowHtml(`${r.ci_level || 95}% CI`, `${r.ci_lo} – ${r.ci_hi}`);
+      }
+      if (r.inv_hr != null) {
+        const invCi = (r.inv_ci_lo != null && r.inv_ci_hi != null) ? ` (${r.inv_ci_lo}–${r.inv_ci_hi})` : "";
+        html += rowHtml("Flipped (1 / HR)", `${r.inv_hr}${invCi}`);
+      }
+      if (r.se_ln != null) {
+        html += rowHtml("SE(ln HR)", `${r.se_ln}`);
+      }
+      if (r.p_str) {
+        html += rowHtml("Wald p (2-sided)", `${r.p_str}${r.z_val != null ? ` (Z=${r.z_val})` : ""}`);
+      }
+      if (r.risk1_pct != null && r.risk2_pct != null) {
+        html += rowHtml("Arm 1 vs 2 Risk", `${r.risk1_pct}% vs ${r.risk2_pct}%`);
+        html += rowHtml("Risk Ratio / OR", `RR=${r.rr} &nbsp;|&nbsp; OR=${r.or_val}`);
+      }
+      if (r.rate1 != null && r.rate2 != null) {
+        html += rowHtml("Rates (Arm 1 / 2)", `${r.rate1} vs ${r.rate2}`);
+      }
+      if (r.s1_pct != null && r.s2_pct != null) {
+        html += rowHtml("Survival S₁ vs S₂", `${r.s1_pct}% vs ${r.s2_pct}%`);
+      }
+      if (r.median_diff != null) {
+        html += rowHtml("Median Δ (M₁−M₂)", `${r.median_diff >= 0 ? "+" : ""}${r.median_diff}`);
+      }
+      if (r.outside_ci !== undefined) {
+        html += rowHtml("Bounds check", r.outside_ci ? "✕ HR outside CI" : "✓ HR inside CI", r.outside_ci ? "bad" : "ok");
+      }
+      if (r.geom_mid != null) {
+        html += rowHtml("Geometric mid", `${r.geom_mid} (asym ${r.rel_log_asym_pct}%)`, r.rel_log_asym_pct >= 40 ? "bad" : r.rel_log_asym_pct >= 25 ? "warn" : "ok");
+      }
+      if (r.implied_events != null) {
+        html += rowHtml("Implied Events (E)", `≈ ${r.implied_events}`);
+      }
+      if (r.rep_hr != null && r.mode !== "ci_audit") {
+        const diffCls = r.matches_reciprocal ? "warn" : (Math.abs(r.rep_rel_diff_pct) <= 5 ? "ok" : "bad");
+        const diffTxt = r.matches_reciprocal
+          ? `⚠ Matches 1/HR (${r.inv_hr}) — flipped arm?`
+          : `${r.rep_rel_diff_pct >= 0 ? "+" : ""}${r.rep_rel_diff_pct}% vs ${r.rep_hr}`;
+        html += rowHtml("vs Reported HR", diffTxt, diffCls);
+        if (r.calc_in_rep_ci !== undefined) {
+          html += rowHtml("Calc HR in Rep CI", r.calc_in_rep_ci ? "✓ Inside reported CI" : "✕ Outside reported CI", r.calc_in_rep_ci ? "ok" : "bad");
+        }
       }
       el.innerHTML = html;
       return;
@@ -3634,6 +3809,11 @@
       document.getElementById("rc-hi").value = pre.hi ?? "";
       document.getElementById("rc-lvl").value = String(pre.ci_level || 95);
       document.getElementById("rc-prep").value = pre.p_reported ?? "";
+      // Also mirror reported ratio/CI into the HR calculator so switching to the HR tab is instant
+      document.getElementById("hr-rep").value = pre.est ?? "";
+      document.getElementById("hr-replo").value = pre.lo ?? "";
+      document.getElementById("hr-rephi").value = pre.hi ?? "";
+      document.getElementById("hr-lvl").value = String(pre.ci_level || 95);
       evaluateCalc("ratio_ci");
     } else if (mod === "granularity") {
       document.getElementById("gr-mean").value = pre.mean ?? "";
@@ -4731,6 +4911,31 @@
     el.addEventListener("input", () => scheduleCalc("ratio_ci"));
     el.addEventListener("change", () => evaluateCalc("ratio_ci"));
   });
+
+  function updateHrModeUI() {
+    const mode = document.getElementById("hr-mode").value;
+    document.getElementById("hr-sec-events").style.display = mode === "events" ? "" : "none";
+    document.getElementById("hr-sec-logrank").style.display = mode === "logrank" ? "" : "none";
+    document.getElementById("hr-sec-medians").style.display = mode === "medians" ? "" : "none";
+    document.getElementById("hr-sec-survival").style.display = mode === "survival" ? "" : "none";
+    document.getElementById("hr-sec-alloc").style.display = mode === "events" ? "none" : "";
+    const repHdr = document.getElementById("hr-rep-hdr");
+    if (repHdr) {
+      repHdr.textContent = mode === "ci_audit" ? "Reported HR & Confidence Interval:" : "Compare vs Reported HR (optional):";
+    }
+    const unit = document.getElementById("hr-unit").value;
+    document.getElementById("hr-n1-lbl").textContent = unit === "person_time" ? "Arm 1 Time (T₁)" : "Arm 1 N (N₁)";
+    document.getElementById("hr-n2-lbl").textContent = unit === "person_time" ? "Arm 2 Time (T₂)" : "Arm 2 N (N₂)";
+  }
+  document.getElementById("hr-mode").addEventListener("change", () => { updateHrModeUI(); evaluateCalc("hazard_ratio"); });
+  document.getElementById("hr-unit").addEventListener("change", () => { updateHrModeUI(); evaluateCalc("hazard_ratio"); });
+  ["hr-lvl", "hr-e1", "hr-n1", "hr-e2", "hr-n2", "hr-lr-e", "hr-lr-p", "hr-lr-dir", "hr-m1", "hr-m2", "hr-med-e", "hr-s1", "hr-s2", "hr-surv-e", "hr-an1", "hr-an2", "hr-rep", "hr-replo", "hr-rephi"].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("input", () => scheduleCalc("hazard_ratio"));
+    el.addEventListener("change", () => evaluateCalc("hazard_ratio"));
+  });
+  updateHrModeUI();
   ["gr-mean", "gr-sd", "gr-n", "gr-items"].forEach(id => document.getElementById(id).addEventListener("input", () => scheduleCalc("granularity")));
   ["cb-eqvar", "cb-se"].forEach(id => document.getElementById(id).addEventListener("change", () => evaluateCalc("carlisle_barnett")));
 

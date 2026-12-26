@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "id": "twelve-translates-of-a-six-dimensional-simplex",
+    "title": "Twelve Translates of a Six-Dimensional Simplex",
+    "scope": "Exact scale 23/29 for twelve translates of every six-dimensional simplex.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/twelve-translates-of-a-six-dimensional-simplex.pdf",
+      "manuscripts/sources/twelve-translates-of-a-six-dimensional-simplex.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.SevenVerticesFiveResidual.affine_exact"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "SimplexWitness.FiveResidual.Seven.checkedPairCoverage._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Seven.checkedPairs00._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Seven.checkedProfilesPairs00._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Seven.checkedProfilesTriples00._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Seven.checkedProfilesTriples01._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Seven.checkedProfilesTriples02._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Seven.checkedProfilesTriples03._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Seven.checkedProfilesTriples04._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Seven.checkedTripleCoverage._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Seven.checkedTriples00._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Seven.checkedTriples01._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Seven.checkedTriples02._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Seven.checkedTriples03._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Seven.checkedTriples04._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Seven.left_alphabet_mem._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Seven.pattern_unoriented._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Seven.right_alphabet_mem._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Seven.split_triple_pattern._native.native_decide.ax_1_1",
+      "SimplexWitness.SevenVertexDualData.canonical_relabel_certificate._native.native_decide.ax_1_1",
+      "SimplexWitness.SevenVertexDualData.semantic_all_checked._native.native_decide.ax_1_1",
+      "_private.FiveResidualCodes.0.SimplexWitness.FiveResidual.collapse_data._native.native_decide.ax_1_1",
+      "_private.FiveResidualGeometry.0.SimplexWitness.FiveResidual.checkedRowMaps._native.native_decide.ax_1_1",
+      "_private.FiveResidualLayoutBudget.0.SimplexWitness.FiveResidual.shape_has_pair._native.native_decide.ax_1_1",
+      "_private.SevenVertexFiveResidualUpper.0.SimplexWitness.SevenVerticesFiveResidual.cap_bound._native.native_decide.ax_1_1",
+      "_private.SevenVertexGeometryBridge.0.SimplexWitness.SevenVertexDualData.checkedRowMaps._native.native_decide.ax_1_1",
+      "_private.SevenVertexOrderedLayout.0.SimplexWitness.FiveResidual.Seven.shape_pair._native.native_decide.ax_1_1",
+      "_private.SevenVertexOrderedLayout.0.SimplexWitness.FiveResidual.Seven.shape_single._native.native_decide.ax_1_1",
+      "_private.SevenVertexOrderedLayout.0.SimplexWitness.FiveResidual.Seven.shape_triple._native.native_decide.ax_1_1",
+      "_private.SevenVertexPairExact.0.SimplexWitness.FiveResidual.pair_precedes._native.native_decide.ax_1_1",
+      "_private.SevenVertexPairExact.0.SimplexWitness.FiveResidual.pair_shape_compat._native.native_decide.ax_1_1",
+      "_private.SevenVertexPairLayout.0.SimplexWitness.FiveResidual.Seven.outsideSizes._native.native_decide.ax_1_1",
+      "_private.SevenVertexTripleEnumeration.0.SimplexWitness.FiveResidual.Seven.unoriented_small._native.native_decide.ax_1_1",
+      "_private.SevenVertexTripleGeometry.0.SimplexWitness.FiveResidual.Seven.reciprocalSizes._native.native_decide.ax_1_1",
+      "_private.SevenVertexTripleLayout.0.SimplexWitness.FiveResidual.Seven.root_rows_injective._native.native_decide.ax_1_1",
+      "_private.SevenVertexTripleLayout.0.SimplexWitness.FiveResidual.Seven.root_rows_mem._native.native_decide.ax_1_1",
+      "_private.SevenVertexTripleLayout.0.SimplexWitness.FiveResidual.Seven.root_rows_order._native.native_decide.ax_1_1",
+      "_private.SevenVertexTripleLayout.0.SimplexWitness.FiveResidual.Seven.three_in_pattern._native.native_decide.ax_1_1",
+      "_private.SevenVerticesFourResidualUpper.0.SimplexWitness.SevenVerticesFourResidual.cap_bound._native.native_decide.ax_1_1",
+      "propext"
+    ],
+    "method": "Clean Lean 4.36.0 project build, standalone leanchecker replay, and independent exact arithmetic checks. The listed axioms include the compiled finite decisions.",
+    "pair_only_profiles": 3842,
+    "triple_overlap_profiles": 16111
+  },
+  "file_sha256": {
+    "manuscripts/twelve-translates-of-a-six-dimensional-simplex.pdf": "8aa6a6758166e09a7d1a34292dcff425c2b27e30c80702ed798c487f24522908",
+    "manuscripts/sources/twelve-translates-of-a-six-dimensional-simplex.zip": "33c9649bdf18112df8542f87321738d09556576a07d64cc46f7c7d540597ac26"
+  }
+}

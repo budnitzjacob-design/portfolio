@@ -2,7 +2,7 @@
   "entry": {
     "id": "rational-grids-for-minimum-simplex-witnesses",
     "title": "Rational Grids for Minimum Simplex Witnesses",
-    "scope": "Same-size barycentric grid witnesses at rational scales in every affine simplex. A single rational approximation preserves covering at and below a finite list of rational scales.",
+    "scope": "Same-size barycentric grid witnesses at rational scales in every affine simplex. For fixed sample size and rational scales one grid preserves both covering decisions for all samples.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/rational-grids-for-minimum-simplex-witnesses.pdf",
@@ -15,7 +15,10 @@
       "SimplexWitness.RationalWitness.affine_rational_sample_same_covers",
       "SimplexWitness.RationalWitness.rational_witness_same_cardinality",
       "SimplexWitness.RationalWitness.common_barycentric_grid",
-      "SimplexWitness.RationalWitness.grid_witness_same_cardinality"
+      "SimplexWitness.RationalWitness.grid_witness_same_cardinality",
+      "SimplexWitness.RationalWitness.universal_simplex_grid",
+      "SimplexWitness.RationalWitness.coverage_of_same_cutProfile",
+      "SimplexWitness.RationalWitness.affine_universal_grid"
     ],
     "axioms": [
       "Classical.choice",
@@ -59,10 +62,25 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "SimplexWitness.RationalWitness.universal_simplex_grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.RationalWitness.coverage_of_same_cutProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.RationalWitness.affine_universal_grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "file_sha256": {
-    "manuscripts/rational-grids-for-minimum-simplex-witnesses.pdf": "23634d19dc5e8c2821848809384a1f0de3cf496f95e931d3a9f465f541eff241",
-    "manuscripts/sources/rational-grids-for-minimum-simplex-witnesses.zip": "19a8d225d3df01261a80b884553286fe08bc7c7e20b64f642411a96f8272fe55"
+    "manuscripts/rational-grids-for-minimum-simplex-witnesses.pdf": "152490867e96859424b1f7abac390622a2cea63dc1377702d4726fc17b2a8809",
+    "manuscripts/sources/rational-grids-for-minimum-simplex-witnesses.zip": "d0d80383bcb55d8406f2896aac22ec663fcc7e82c624361f8e789d8c2911fec7"
   }
 }

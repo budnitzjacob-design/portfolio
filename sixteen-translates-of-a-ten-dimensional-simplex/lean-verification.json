@@ -1,0 +1,40 @@
+{
+  "entry": {
+    "id": "sixteen-translates-of-a-ten-dimensional-simplex",
+    "title": "Sixteen Translates of a Ten-Dimensional Simplex",
+    "scope": "Lean 4.36.0 verifies the exact 159/181 scale and all optimal placements for sixteen translates of every ten-dimensional simplex.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/sixteen-translates-of-a-ten-dimensional-simplex.pdf",
+      "manuscripts/sources/sixteen-translates-of-a-ten-dimensional-simplex.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.TenDimensionalSimplex.SixteenTranslates.affine_exact",
+      "SimplexWitness.TenDimensionalSimplex.SixteenTranslates.affine_optimal_placements"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "SimplexWitness.FiveResidual.checkedRigidity11._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.checked_overlap11_coverage._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.checked_overlap11_dual._native.native_decide.ax_1_1",
+      "_private.ElevenVertexFiveResidualCriticalModel.0.SimplexWitness.FiveResidual.Eleven.integers_distinct._native.native_decide.ax_1_1",
+      "_private.ElevenVertexFiveResidualCriticalModel.0.SimplexWitness.FiveResidual.Eleven.integers_upper._native.native_decide.ax_1_1",
+      "_private.ElevenVertexFiveResidualCriticalModel.0.SimplexWitness.FiveResidual.Eleven.massIntegers._native.native_decide.ax_1_1",
+      "_private.ElevenVertexFiveResidualCriticalModel.0.SimplexWitness.FiveResidual.Eleven.witnessesOkay._native.native_decide.ax_1_1",
+      "_private.ElevenVertexFiveResidualGeometry.0.SimplexWitness.FiveResidual.Eleven.reciprocal_pair._native.native_decide.ax_1_1",
+      "_private.ElevenVertexFiveResidualGeometry.0.SimplexWitness.FiveResidual.Eleven.support_sizes11._native.native_decide.ax_1_1",
+      "_private.ElevenVertexFiveResidualStar.0.SimplexWitness.FiveResidual.Eleven.starShape._native.native_decide.ax_1_1",
+      "_private.ElevenVertexFiveResidualUpper.0.SimplexWitness.ElevenVerticesFiveResidual.cap_bound._native.native_decide.ax_1_1",
+      "_private.FiveResidualCodes.0.SimplexWitness.FiveResidual.collapse_data._native.native_decide.ax_1_1",
+      "_private.FiveResidualGeometry.0.SimplexWitness.FiveResidual.checkedRowMaps._native.native_decide.ax_1_1",
+      "_private.FiveResidualLayoutBudget.0.SimplexWitness.FiveResidual.shape_has_pair._native.native_decide.ax_1_1",
+      "propext"
+    ],
+    "method": "Clean project build and standalone leanchecker replay. Exact dual certificates and an exhaustive relabeling check. The listed axioms record the finite decisions."
+  },
+  "file_sha256": {
+    "manuscripts/sixteen-translates-of-a-ten-dimensional-simplex.pdf": "e8948e8d1602af43886e21f6720820294b86906f6e2ed6aacdce20cbfbac6d74",
+    "manuscripts/sources/sixteen-translates-of-a-ten-dimensional-simplex.zip": "87cf435ffc8d14b241dc5d9807111c779376a550654b424170543bcbb0dc8dae"
+  }
+}

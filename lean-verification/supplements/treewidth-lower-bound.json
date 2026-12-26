@@ -1,0 +1,23 @@
+{
+  "entry": {
+    "id": "treewidth-lower-bound",
+    "title": "A superpolynomial lower bound for nonrepetitive coloring in terms of treewidth",
+    "scope": "Lean 4.36.0 proves the finite graph construction, tree decomposition, quantitative lower bound and failure of every polynomial upper bound for paths and strolls. All eight modules passed kernel replay using only standard axioms.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/treewidth-lower-bound.pdf",
+      "manuscripts/sources/treewidth-lower-bound.zip"
+    ],
+    "declarations": [
+      "Width.family",
+      "Width.obstruction",
+      "Width.both",
+      "Width.abundant",
+      "Width.decomposition"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/treewidth-lower-bound.pdf": "dc197231534d6edc128c34531cf1abda584d79995c542deb3f33bcf3add70e28",
+    "manuscripts/sources/treewidth-lower-bound.zip": "71ea9f00d5ddbbf96c29484987f285a512666aa55494f3d0e5b32dca9e64b3df"
+  }
+}

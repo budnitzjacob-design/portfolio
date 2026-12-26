@@ -1,0 +1,25 @@
+{
+  "entry": {
+    "id": "minimum-finite-witness-for-five-triangle-translates",
+    "title": "The Smallest Finite Witness for Five Translates of a Triangle",
+    "scope": "Exactly twelve points are needed to attain the five-translate covering scale of a triangle.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/minimum-finite-witness-for-five-triangle-translates.pdf",
+      "manuscripts/sources/minimum-finite-witness-for-five-triangle-translates.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.FiveTriangle.affine_minimum_attaining_sample"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay of the unrestricted affine triangle theorem."
+  },
+  "file_sha256": {
+    "manuscripts/minimum-finite-witness-for-five-triangle-translates.pdf": "b502d1c5b673c542092aa85c73d39af2b239d849768741baf8d3f12ac808d87f",
+    "manuscripts/sources/minimum-finite-witness-for-five-triangle-translates.zip": "bd227a845d3857f8c6ccfcf17ff1e4e8be06560f02b7f47a4bc9e0d75e1679fe"
+  }
+}

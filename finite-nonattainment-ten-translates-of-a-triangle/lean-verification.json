@@ -1,0 +1,25 @@
+{
+  "entry": {
+    "id": "finite-nonattainment-ten-translates-of-a-triangle",
+    "title": "Ten Translates of a Triangle Have No Finite Witness",
+    "scope": "Every finite subset of a triangle admits an ten-translate cover at a positive scale strictly below 11/29.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/finite-nonattainment-ten-translates-of-a-triangle.pdf",
+      "manuscripts/sources/finite-nonattainment-ten-translates-of-a-triangle.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.TenTriangle.affine_upper_and_every_finite_smaller"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay of the full affine finite-subset theorem and whole-triangle upper bound."
+  },
+  "file_sha256": {
+    "manuscripts/finite-nonattainment-ten-translates-of-a-triangle.pdf": "55f5edfee4c828bd63eef2d81eac99bbdd42376eb8b81516aa2c2ada79e5644d",
+    "manuscripts/sources/finite-nonattainment-ten-translates-of-a-triangle.zip": "ae59351a3d417e8aefc770c2dc7d2b522f5240865bebf575f10438c72f23696b"
+  }
+}

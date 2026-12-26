@@ -1,0 +1,34 @@
+{
+  "entry": {
+    "id": "thirteen-translates-of-an-eight-dimensional-simplex",
+    "title": "Thirteen Translates of an Eight-Dimensional Simplex",
+    "scope": "Lean 4.36.0 verifies the exact 52/61 affine covering scale for thirteen translates of every eight-dimensional simplex, including the explicit overlapping construction.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/thirteen-translates-of-an-eight-dimensional-simplex.pdf",
+      "manuscripts/sources/thirteen-translates-of-an-eight-dimensional-simplex.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.NineVertices.affine_upper",
+      "SimplexWitness.NineVertices.affine_exact"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "SimplexWitness.NineVertices.Triangle.small_compositions_checked._native.native_decide.ax_1_1",
+      "SimplexWitness.NineVertices.Triangle.small_compositions_checked._native.native_decide.ax_1_2",
+      "SimplexWitness.NineVertices.Triangle.small_compositions_checked._native.native_decide.ax_1_3",
+      "SimplexWitness.NineVertices.Triangle.small_compositions_checked._native.native_decide.ax_1_4",
+      "SimplexWitness.NineVertices.Triangle.small_compositions_checked._native.native_decide.ax_1_5",
+      "SimplexWitness.NineVertices.Triangle.small_compositions_checked._native.native_decide.ax_1_6",
+      "SimplexWitness.NineVertices.Triangle.small_compositions_checked._native.native_decide.ax_1_7",
+      "SimplexWitness.NineVertices.Triangle.small_compositions_checked._native.native_decide.ax_1_8",
+      "propext"
+    ],
+    "method": "Clean project build and standalone leanchecker replay. The finite enumeration uses the eight listed native_decide axioms."
+  },
+  "file_sha256": {
+    "manuscripts/thirteen-translates-of-an-eight-dimensional-simplex.pdf": "ee03d883b3a4d599946edc898ca885daed0b58a68bfcdc3f5d8bc823ff19300d",
+    "manuscripts/sources/thirteen-translates-of-an-eight-dimensional-simplex.zip": "c6844cf2dceef436f531429ff5e1be171e1ca1c70a1c2b45cc99d8bd95d44f99"
+  }
+}

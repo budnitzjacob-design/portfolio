@@ -2041,19 +2041,24 @@
           const v = (this.verdicts[role] || {})[key] || {};
           d.status = v.status || "unreviewed";
           d.reject_reason = v.reject_reason || "";
+          d.note = v.note || "";
           d.updated_at = v.updated_at || null;
           out.push(d);
         } else {
           const r1 = v1[key] || {}, r2 = v2[key] || {}, r3 = v3[key] || {}, sp = vs[key] || {};
           d.status = sp.status || "unreviewed";
           d.reject_reason = sp.reject_reason || "";
+          d.note = sp.note || "";
           d.updated_at = sp.updated_at || null;
           d.r1_status = r1.status || "unreviewed";
           d.r1_reason = r1.reject_reason || "";
+          d.r1_note = r1.note || "";
           d.r2_status = r2.status || "unreviewed";
           d.r2_reason = r2.reject_reason || "";
+          d.r2_note = r2.note || "";
           d.r3_status = r3.status || "unreviewed";
           d.r3_reason = r3.reject_reason || "";
+          d.r3_note = r3.note || "";
           const [code, finalV, , isDis] = computeConsensus(d.r1_status, d.r1_reason, d.r2_status, d.r2_reason, d.status, d.reject_reason, d.r3_status, d.r3_reason);
           d.consensus_code = code;
           d.final_status = finalV;
@@ -2077,13 +2082,15 @@
       };
     }
 
-    async saveVerdict(sampleId, status, rejectReason, role) {
-      const now = status !== "unreviewed" ? new Date().toISOString() : null;
+    async saveVerdict(sampleId, status, rejectReason, role, note = undefined) {
       const cleanReason = status === "rejected" ? String(rejectReason || "").trim() : "";
       const key = String(sampleId);
       if (!this.verdicts[role]) this.verdicts[role] = {};
-      if (status === "unreviewed") delete this.verdicts[role][key];
-      else this.verdicts[role][key] = { status, reject_reason: cleanReason, updated_at: now };
+      const prevNote = (this.verdicts[role][key]?.note || "").trim();
+      const cleanNote = note === undefined || note === null ? prevNote : String(note).trim();
+      const now = (status !== "unreviewed" || cleanNote) ? new Date().toISOString() : null;
+      if (status === "unreviewed" && !cleanNote) delete this.verdicts[role][key];
+      else this.verdicts[role][key] = { status, reject_reason: cleanReason, note: cleanNote, updated_at: now };
 
       // Serialize commits to this role's file with automatic 409 SHA conflict retry
       const persist = async () => {
@@ -2114,7 +2121,7 @@
       await this._writeQueue;
 
       return {
-        ok: true, sample_id: sampleId, reviewer: role, status, reject_reason: cleanReason, updated_at: now,
+        ok: true, sample_id: sampleId, reviewer: role, status, reject_reason: cleanReason, note: cleanNote, updated_at: now,
         summary: this.getSummary(role),
       };
     }
@@ -2131,13 +2138,13 @@
       for (const role of ["reviewer1", "reviewer2", "reviewer3", "supervisor"]) {
         const vm = this.verdicts[role] || {};
         for (const [sid, v] of Object.entries(vm)) {
-          if (!v || !v.updated_at || (v.status !== "confirmed" && v.status !== "rejected")) continue;
+          if (!v || !v.updated_at || (v.status !== "confirmed" && v.status !== "rejected" && !(v.note || "").trim())) continue;
           if (!lastMap[role] || v.updated_at > lastMap[role]) lastMap[role] = v.updated_at;
           const it = byId[sid];
           if (it) {
             recent.push({
               sample_id: it.id, reviewer: role, reviewer_name: names[role] || role,
-              status: v.status, reject_reason: v.reject_reason || "", updated_at: v.updated_at,
+              status: v.status, reject_reason: v.reject_reason || "", note: v.note || "", updated_at: v.updated_at,
               module: it.module, module_label: MODULE_LABELS[it.module] || it.module,
               position: it.position, pmid: it.pmid, snippet: String(it.reported_value || it.raw_text || "").slice(0, 70),
             });
@@ -2207,10 +2214,10 @@
           id: it.id, module: it.module, module_label: MODULE_LABELS[it.module] || it.module,
           position: it.position, pmid: it.pmid, pmcid: it.pmcid,
           error_short: c.error_short, expected_short: c.expected_short,
-          r1_status: r1s, r1_reason: r1.reject_reason || "",
-          r2_status: r2s, r2_reason: r2.reject_reason || "",
-          r3_status: r3s, r3_reason: r3.reject_reason || "",
-          sup_status: sps, sup_reason: sp.reject_reason || "",
+          r1_status: r1s, r1_reason: r1.reject_reason || "", r1_note: r1.note || "",
+          r2_status: r2s, r2_reason: r2.reject_reason || "", r2_note: r2.note || "",
+          r3_status: r3s, r3_reason: r3.reject_reason || "", r3_note: r3.note || "",
+          sup_status: sps, sup_reason: sp.reject_reason || "", sup_note: sp.note || "",
           consensus_code: code, final_status: finalV, is_disagreement: isDis,
         });
       }
@@ -2339,17 +2346,17 @@
       const lines = [];
       if (BLIND_ROLES.has(role)) {
         const vm = this.verdicts[role] || {};
-        lines.push(["module", "position", "check_id", "pmid", "pmcid", "pub_year", "journal", "location", "reported_value", "expected_value", "reviewer", "status", "reject_reason", "updated_at"].join(","));
+        lines.push(["module", "position", "check_id", "pmid", "pmcid", "pub_year", "journal", "location", "reported_value", "expected_value", "reviewer", "status", "reject_reason", "note", "updated_at"].join(","));
         for (const it of items) {
           const v = vm[String(it.id)] || {};
-          lines.push([it.module, it.position, it.check_id, it.pmid, it.pmcid, it.pub_year, it.journal, it.location, it.reported_value, it.expected_value, role, v.status || "unreviewed", v.reject_reason || "", v.updated_at || ""].map(escCsv).join(","));
+          lines.push([it.module, it.position, it.check_id, it.pmid, it.pmcid, it.pub_year, it.journal, it.location, it.reported_value, it.expected_value, role, v.status || "unreviewed", v.reject_reason || "", v.note || "", v.updated_at || ""].map(escCsv).join(","));
         }
       } else {
-        lines.push(["module", "position", "check_id", "pmid", "pmcid", "pub_year", "journal", "location", "reported_value", "expected_value", "r1_status", "r1_reason", "r2_status", "r2_reason", "r3_status", "r3_reason", "supervisor_status", "supervisor_reason", "consensus_code", "final_status"].join(","));
+        lines.push(["module", "position", "check_id", "pmid", "pmcid", "pub_year", "journal", "location", "reported_value", "expected_value", "r1_status", "r1_reason", "r1_note", "r2_status", "r2_reason", "r2_note", "r3_status", "r3_reason", "r3_note", "supervisor_status", "supervisor_reason", "supervisor_note", "consensus_code", "final_status"].join(","));
         for (const it of items) {
           const r1 = v1[String(it.id)] || {}, r2 = v2[String(it.id)] || {}, r3 = v3[String(it.id)] || {}, sp = vs[String(it.id)] || {};
           const [code, finalV] = computeConsensus(r1.status || "unreviewed", r1.reject_reason || "", r2.status || "unreviewed", r2.reject_reason || "", sp.status || "unreviewed", sp.reject_reason || "", r3.status || "unreviewed", r3.reject_reason || "");
-          lines.push([it.module, it.position, it.check_id, it.pmid, it.pmcid, it.pub_year, it.journal, it.location, it.reported_value, it.expected_value, r1.status || "unreviewed", r1.reject_reason || "", r2.status || "unreviewed", r2.reject_reason || "", r3.status || "unreviewed", r3.reject_reason || "", sp.status || "unreviewed", sp.reject_reason || "", code, finalV].map(escCsv).join(","));
+          lines.push([it.module, it.position, it.check_id, it.pmid, it.pmcid, it.pub_year, it.journal, it.location, it.reported_value, it.expected_value, r1.status || "unreviewed", r1.reject_reason || "", r1.note || "", r2.status || "unreviewed", r2.reject_reason || "", r2.note || "", r3.status || "unreviewed", r3.reject_reason || "", r3.note || "", sp.status || "unreviewed", sp.reject_reason || "", sp.note || "", code, finalV].map(escCsv).join(","));
         }
       }
       return lines.join("\r\n");

@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "id": "thirteen-translates-of-a-seven-dimensional-simplex",
+    "title": "Thirteen Translates of a Seven-Dimensional Simplex",
+    "scope": "Exact scale 37/45 for thirteen translates of every seven-dimensional simplex.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/thirteen-translates-of-a-seven-dimensional-simplex.pdf",
+      "manuscripts/sources/thirteen-translates-of-a-seven-dimensional-simplex.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.EightVerticesFiveResidual.affine_exact"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "SimplexWitness.FiveResidual.Eight.checkedPairCoverage._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedPairs00._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedPairs01._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedPairs02._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedPairs03._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedPairs04._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedPairs05._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedPairs06._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedProfilesPairs00._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedProfilesPairs01._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedProfilesPairs02._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedProfilesPairs03._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedProfilesPairs04._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedProfilesPairs05._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedProfilesPairs06._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedProfilesTriples00._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedProfilesTriples01._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedProfilesTriples02._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedProfilesTriples03._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedTripleCoverage._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedTriples00._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedTriples01._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedTriples02._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.checkedTriples03._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.left_alphabet_mem._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.normalized_matching_large._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.pattern_unoriented._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.right_alphabet_mem._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.Eight.split_triple_pattern._native.native_decide.ax_1_1",
+      "_private.EightVertexFiveResidualOrderedLayout.0.SimplexWitness.FiveResidual.Eight.shape_pair._native.native_decide.ax_1_1",
+      "_private.EightVertexFiveResidualOrderedLayout.0.SimplexWitness.FiveResidual.Eight.shape_single._native.native_decide.ax_1_1",
+      "_private.EightVertexFiveResidualOrderedLayout.0.SimplexWitness.FiveResidual.Eight.shape_triple._native.native_decide.ax_1_1",
+      "_private.EightVertexFiveResidualTripleGeometry.0.SimplexWitness.FiveResidual.Eight.reciprocalSizes._native.native_decide.ax_1_1",
+      "_private.EightVertexFiveResidualUpper.0.SimplexWitness.EightVerticesFiveResidual.cap_bound._native.native_decide.ax_1_1",
+      "_private.EightVertexPairExact.0.SimplexWitness.FiveResidual.pair_precedes._native.native_decide.ax_1_1",
+      "_private.EightVertexPairExact.0.SimplexWitness.FiveResidual.pair_shape_compat._native.native_decide.ax_1_1",
+      "_private.EightVertexPairLayout.0.SimplexWitness.FiveResidual.Eight.outsideSizes._native.native_decide.ax_1_1",
+      "_private.EightVertexTripleEnumeration.0.SimplexWitness.FiveResidual.Eight.unoriented_small._native.native_decide.ax_1_1",
+      "_private.EightVertexTripleLayout.0.SimplexWitness.FiveResidual.Eight.root_rows_injective._native.native_decide.ax_1_1",
+      "_private.EightVertexTripleLayout.0.SimplexWitness.FiveResidual.Eight.root_rows_mem._native.native_decide.ax_1_1",
+      "_private.EightVertexTripleLayout.0.SimplexWitness.FiveResidual.Eight.root_rows_order._native.native_decide.ax_1_1",
+      "_private.EightVertexTripleLayout.0.SimplexWitness.FiveResidual.Eight.three_in_pattern._native.native_decide.ax_1_1",
+      "_private.FiveResidualCodes.0.SimplexWitness.FiveResidual.collapse_data._native.native_decide.ax_1_1",
+      "_private.FiveResidualGeometry.0.SimplexWitness.FiveResidual.checkedRowMaps._native.native_decide.ax_1_1",
+      "_private.FiveResidualLayoutBudget.0.SimplexWitness.FiveResidual.shape_has_pair._native.native_decide.ax_1_1",
+      "propext"
+    ],
+    "method": "Clean Lean 4.36.0 project build, standalone leanchecker replay, and independent exact arithmetic checks. The listed axioms include the compiled finite decisions.",
+    "pair_only_profiles": 31451,
+    "triple_overlap_profiles": 17874
+  },
+  "file_sha256": {
+    "manuscripts/thirteen-translates-of-a-seven-dimensional-simplex.pdf": "628d97583126bdec6629dc01227995c5a19612ace5b89df7d79cc8404b93b7ac",
+    "manuscripts/sources/thirteen-translates-of-a-seven-dimensional-simplex.zip": "f56a9cafac098519ff311dce2f6bcdf8caf0943d47e69bd2e637f7843cd51862"
+  }
+}

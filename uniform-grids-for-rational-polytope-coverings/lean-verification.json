@@ -1,0 +1,92 @@
+{
+  "entry": {
+    "id": "uniform-grids-for-rational-polytope-coverings",
+    "title": "Uniform Grids for Rational Polytope Coverings",
+    "scope": "One lattice grid preserves all labeled subset fits and covering decisions for a fixed rational polyhedron, sample length and finite list of rational scales.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/uniform-grids-for-rational-polytope-coverings.pdf",
+      "manuscripts/sources/uniform-grids-for-rational-polytope-coverings.zip"
+    ],
+    "declarations": [
+      "PolytopeGrid.eliminate_spec",
+      "PolytopeGrid.rational_approximation_same_signs",
+      "PolytopeGrid.universal_grid_same_signs",
+      "PolytopeGrid.fitSystem_spec",
+      "PolytopeGrid.rational_sample_same_polyhedral_profile",
+      "PolytopeGrid.universal_polyhedral_profile_grid",
+      "PolytopeGrid.cover_decisions_of_same_profile",
+      "PolytopeGrid.universal_polyhedral_cover_grid",
+      "PolytopeGrid.rational_same_polyhedral_covering",
+      "PolytopeGrid.universal_same_size_witness_grid",
+      "PolytopeGrid.universal_finite_cover_domain"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 clean compilation and standalone leanchecker replay of all eight project modules."
+  },
+  "axioms_by_declaration": {
+    "PolytopeGrid.eliminate_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.rational_approximation_same_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.universal_grid_same_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.fitSystem_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.rational_sample_same_polyhedral_profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.universal_polyhedral_profile_grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.cover_decisions_of_same_profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.universal_polyhedral_cover_grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.rational_same_polyhedral_covering": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.universal_same_size_witness_grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.universal_finite_cover_domain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/uniform-grids-for-rational-polytope-coverings.pdf": "06af731b173777648b34ff1a689330f09fd8950a24cfeaf932f6894c474f8b4b",
+    "manuscripts/sources/uniform-grids-for-rational-polytope-coverings.zip": "8244a4adab167db622a2b340c7874cfd1f960c816fa840427f2a8fd4bcf0a010"
+  }
+}

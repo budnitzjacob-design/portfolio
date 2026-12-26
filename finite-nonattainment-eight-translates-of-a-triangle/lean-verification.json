@@ -1,0 +1,25 @@
+{
+  "entry": {
+    "id": "finite-nonattainment-eight-translates-of-a-triangle",
+    "title": "Eight Translates of a Triangle Have No Finite Witness",
+    "scope": "Every finite subset of a triangle admits an eight-translate cover at a positive scale strictly below 3/7.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/finite-nonattainment-eight-translates-of-a-triangle.pdf",
+      "manuscripts/sources/finite-nonattainment-eight-translates-of-a-triangle.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.EightTriangle.affine_upper_and_every_finite_smaller"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay of the full affine finite-subset theorem and whole-triangle upper bound."
+  },
+  "file_sha256": {
+    "manuscripts/finite-nonattainment-eight-translates-of-a-triangle.pdf": "b54f6108ca9f4c4f59840a75fcba47b272e024ebc64653c93bb5d54774469e8c",
+    "manuscripts/sources/finite-nonattainment-eight-translates-of-a-triangle.zip": "050c658e38110e2549b27ec6f6b382b3a69674b414430390b666c67e4d36d770"
+  }
+}

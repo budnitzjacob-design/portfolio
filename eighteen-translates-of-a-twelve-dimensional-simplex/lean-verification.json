@@ -1,0 +1,33 @@
+{
+  "entry": {
+    "id": "eighteen-translates-of-a-twelve-dimensional-simplex",
+    "title": "Eighteen Translates of a Twelve-Dimensional Simplex",
+    "scope": "Lean 4.36.0 verifies the exact 9/10 scale for eighteen translates of every twelve-dimensional simplex and classifies all original placements at equality.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/eighteen-translates-of-a-twelve-dimensional-simplex.pdf",
+      "manuscripts/sources/eighteen-translates-of-a-twelve-dimensional-simplex.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.TwelveDimensionalSimplex.EighteenTranslates.affine_exact",
+      "SimplexWitness.TwelveDimensionalSimplex.EighteenTranslates.affine_optimal_placements"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "SimplexWitness.FiveResidual.checked_overlap_duals._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveResidual.checked_overlap_profiles._native.native_decide.ax_1_1",
+      "_private.FiveResidualCodes.0.SimplexWitness.FiveResidual.bounded_shapes._native.native_decide.ax_1_1",
+      "_private.FiveResidualCodes.0.SimplexWitness.FiveResidual.collapse_data._native.native_decide.ax_1_1",
+      "_private.FiveResidualGeometry.0.SimplexWitness.FiveResidual.checkedRowMaps._native.native_decide.ax_1_1",
+      "_private.ThirteenVertexFiveResidualCollision.0.SimplexWitness.ThirteenVerticesFiveResidual.supportSizes._native.native_decide.ax_1_1",
+      "_private.ThirteenVertexFiveResidualLayouts.0.SimplexWitness.FiveResidual.shape_has_pair._native.native_decide.ax_1_1",
+      "propext"
+    ],
+    "method": "Clean project build and standalone leanchecker replay. Exact dual certificates and an exhaustive relabeling check. The listed axioms record the finite decisions."
+  },
+  "file_sha256": {
+    "manuscripts/eighteen-translates-of-a-twelve-dimensional-simplex.pdf": "ac002693619d0ba64a33c229338d65a5c233164b936145605cb1e5146d197827",
+    "manuscripts/sources/eighteen-translates-of-a-twelve-dimensional-simplex.zip": "ed3c21fd99950ff80670c72094b87f6d7207d3113c5890cd4f23d539bfdfdc6d"
+  }
+}

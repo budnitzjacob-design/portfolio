@@ -1,0 +1,28 @@
+{
+  "entry": {
+    "id": "nineteen-translates-of-a-thirteen-dimensional-simplex",
+    "title": "Nineteen Translates of a Thirteen-Dimensional Simplex",
+    "scope": "Lean 4.36.0 verifies the exact 59/65 scale for nineteen translates of every thirteen-dimensional simplex and classifies all original placements at equality.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/nineteen-translates-of-a-thirteen-dimensional-simplex.pdf",
+      "manuscripts/sources/nineteen-translates-of-a-thirteen-dimensional-simplex.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.FourteenVerticesFiveResidual.affine_exact",
+      "SimplexWitness.FourteenVerticesFiveResidual.affine_optimal_placements"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "SimplexWitness.FourteenVerticesFiveResidual.triangle_profile._native.native_decide.ax_1_1",
+      "_private.FourteenVertexFiveResidualCollision.0.SimplexWitness.FourteenVerticesFiveResidual.supportSizes._native.native_decide.ax_1_1",
+      "propext"
+    ],
+    "method": "Clean project build and standalone leanchecker replay. The theorem uses two listed native_decide axioms."
+  },
+  "file_sha256": {
+    "manuscripts/nineteen-translates-of-a-thirteen-dimensional-simplex.pdf": "5ed40a0ddb729ad4dab1710a2ed42871ad4c0b99e42bd543d9d7509d48eac05d",
+    "manuscripts/sources/nineteen-translates-of-a-thirteen-dimensional-simplex.zip": "103983c6b1de4cf4390d811faa6f133be05b2f4d21c74c4505c7e356441127f6"
+  }
+}

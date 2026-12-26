@@ -1,0 +1,29 @@
+{
+  "entry": {
+    "id": "eleven-translates-of-a-six-dimensional-simplex",
+    "title": "Eleven Translates of a Six-Dimensional Simplex",
+    "scope": "Lean 4.36.0 verifies the exact 85/106 affine covering scale for eleven translates of every six-dimensional simplex, including the explicit overlapping construction.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/eleven-translates-of-a-six-dimensional-simplex.pdf",
+      "manuscripts/sources/eleven-translates-of-a-six-dimensional-simplex.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.SevenVerticesFourResidual.affine_exact"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "SimplexWitness.SevenVertexDualData.canonical_relabel_certificate._native.native_decide.ax_1_1",
+      "SimplexWitness.SevenVertexDualData.semantic_all_checked._native.native_decide.ax_1_1",
+      "_private.SevenVertexGeometryBridge.0.SimplexWitness.SevenVertexDualData.checkedRowMaps._native.native_decide.ax_1_1",
+      "_private.SevenVerticesFourResidualUpper.0.SimplexWitness.SevenVerticesFourResidual.cap_bound._native.native_decide.ax_1_1",
+      "propext"
+    ],
+    "method": "Clean project build and standalone leanchecker replay. The theorem uses the four listed native_decide axioms."
+  },
+  "file_sha256": {
+    "manuscripts/eleven-translates-of-a-six-dimensional-simplex.pdf": "9e32657a56c322049d55847c46056f4e5d6838ac4c0f1c467e8085c69c6efef3",
+    "manuscripts/sources/eleven-translates-of-a-six-dimensional-simplex.zip": "056052cbc3772d6b5ede20d1df863e98492935607e9588ad9c034f94ba11f83e"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "entry": {
+    "id": "finite-nonattainment-seven-translates-of-a-triangle",
+    "title": "Finite Nonattainment for Seven Translates of a Triangle",
+    "scope": "Lean 4.36.0 verifies smaller seven-translate covers for every finite subset of any affine triangle and independently verifies the known whole-triangle optimum 5/11.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/finite-nonattainment-seven-translates-of-a-triangle.pdf",
+      "manuscripts/sources/finite-nonattainment-seven-translates-of-a-triangle.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.ThreeVerticesFourResidual.affine_every_finite_smaller",
+      "SimplexWitness.ThreeVerticesFourResidual.affine_exact"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "SimplexWitness.ThreeVerticesFourResidual.three_duals_checked._native.native_decide.ax_1_1",
+      "SimplexWitness.ThreeVerticesFourResidual.three_relabel_checked._native.native_decide.ax_1_1",
+      "_private.ThreeVertexNonattainment.0.SimplexWitness.ThreeVerticesFourResidual.checked._native.native_decide.ax_1_1",
+      "_private.ThreeVerticesFourResidualUpper.0.SimplexWitness.ThreeVerticesFourResidual.cap_bound._native.native_decide.ax_1_1",
+      "_private.TripleResidualGeometry.0.SimplexWitness.TripleResidual.checkedRowMaps._native.native_decide.ax_1_1",
+      "propext"
+    ],
+    "method": "Clean project build and standalone leanchecker replay. The theorem uses the five listed native_decide axioms."
+  },
+  "file_sha256": {
+    "manuscripts/finite-nonattainment-seven-translates-of-a-triangle.pdf": "dab7559aad92b00aeee5eeab082547df13fdb17c72a67342111e9c467e4a8bb8",
+    "manuscripts/sources/finite-nonattainment-seven-translates-of-a-triangle.zip": "f04cdb40a155c91ecbedae8c5bdf527dd5e238926ebe7d780c08ba92074c0089"
+  }
+}

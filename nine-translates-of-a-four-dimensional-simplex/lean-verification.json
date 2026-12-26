@@ -1,0 +1,31 @@
+{
+  "entry": {
+    "id": "nine-translates-of-a-four-dimensional-simplex",
+    "title": "Nine Translates of a Four-Dimensional Simplex",
+    "scope": "Lean 4.36.0 verifies the exact 46/65 scale for nine translates of every four-dimensional simplex and smaller covers for all finite subsets.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/nine-translates-of-a-four-dimensional-simplex.pdf",
+      "manuscripts/sources/nine-translates-of-a-four-dimensional-simplex.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.FiveVerticesFourResidual.affine_every_finite_smaller",
+      "SimplexWitness.FiveVerticesFourResidual.affine_exact"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "SimplexWitness.FiveVerticesFourResidual.five_duals_checked._native.native_decide.ax_1_1",
+      "SimplexWitness.FiveVerticesFourResidual.five_relabel_checked._native.native_decide.ax_1_1",
+      "_private.FiveVertexNonattainment.0.SimplexWitness.FiveVerticesFourResidual.checked._native.native_decide.ax_1_1",
+      "_private.FiveVerticesFourResidualUpper.0.SimplexWitness.FiveVerticesFourResidual.cap_bound._native.native_decide.ax_1_1",
+      "_private.TripleResidualGeometry.0.SimplexWitness.TripleResidual.checkedRowMaps._native.native_decide.ax_1_1",
+      "propext"
+    ],
+    "method": "Clean project build and standalone leanchecker replay. The theorem uses the five listed native_decide axioms."
+  },
+  "file_sha256": {
+    "manuscripts/nine-translates-of-a-four-dimensional-simplex.pdf": "a8425a3dd875dd0d2c9b66d63cbb5a78bb835f64f33c55560fb18f985c73f96f",
+    "manuscripts/sources/nine-translates-of-a-four-dimensional-simplex.zip": "9579a20b7cbe30e3bc9e0e17d948ef760bc6924ee5e6d65fc5ef7aceb2d3c8bc"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "entry": {
+    "id": "finite-witness-for-simplex-coverings-with-two-extra-translates",
+    "title": "An Explicit Finite Witness for d+3 Translates of a d-Simplex",
+    "scope": "An explicit finite set preserves a d-simplex\u2019s covering scale with d+3 translates for every d at least three.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/finite-witness-for-simplex-coverings-with-two-extra-translates.pdf",
+      "manuscripts/sources/finite-witness-for-simplex-coverings-with-two-extra-translates.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.TwoExtra.affine_finite_attainment"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay of the affine theorem in every dimension at least three."
+  },
+  "file_sha256": {
+    "manuscripts/finite-witness-for-simplex-coverings-with-two-extra-translates.pdf": "ed3613341dfb91a43e3ea6a9a9fcf40414e4175a8e62e9cb3e728c331be33a13",
+    "manuscripts/sources/finite-witness-for-simplex-coverings-with-two-extra-translates.zip": "30d105f7dccc47c89f79f04e5f9b4f3c9ddc2fb55d335a4d5d906d09e0902cb6"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "entry": {
+    "id": "finite-nonattainment-nine-translates-of-a-triangle",
+    "title": "Nine Translates of a Triangle Have No Finite Witness",
+    "scope": "Every finite subset of a triangle admits an nine-translate cover at a positive scale strictly below 2/5.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/finite-nonattainment-nine-translates-of-a-triangle.pdf",
+      "manuscripts/sources/finite-nonattainment-nine-translates-of-a-triangle.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.NineTriangle.affine_upper_and_every_finite_smaller"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay of the full affine finite-subset theorem and whole-triangle upper bound."
+  },
+  "file_sha256": {
+    "manuscripts/finite-nonattainment-nine-translates-of-a-triangle.pdf": "a5572de0bbe169e34ac3218896f68904b2e9ea75960cd490736ae1017ac4a9da",
+    "manuscripts/sources/finite-nonattainment-nine-translates-of-a-triangle.zip": "cafaef899c5e6546a0830f423b5ffc993b64927b16bfad7ed1e3be01397c31e0"
+  }
+}

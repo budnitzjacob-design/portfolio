@@ -1,0 +1,25 @@
+{
+  "entry": {
+    "id": "classification-of-optimal-eleven-translate-simplex-covers",
+    "title": "Classification of Optimal Eleven-Translate Covers of a Seven-Dimensional Simplex",
+    "scope": "Lean 4.36.0 proves that a tuple of eleven translates of a scaled affine seven-dimensional simplex covers the original at scale 31/37 exactly when the actual translation vectors form the vertex rows and the disjoint partition rows of sizes two, three, and three.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/classification-of-optimal-eleven-translate-simplex-covers.pdf",
+      "manuscripts/sources/classification-of-optimal-eleven-translate-simplex-covers.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.SevenEquality.affine_optimal_translation_classification",
+      "SimplexWitness.SevenEquality.unique_two_element_block"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/classification-of-optimal-eleven-translate-simplex-covers.pdf": "48a3e0656a1027cc0e7169665c5acff7be8effa20b238c4db250ef18c4022f9b",
+    "manuscripts/sources/classification-of-optimal-eleven-translate-simplex-covers.zip": "f4d9d0045e8beff03d2b1d996d7b421a82f952d6e494da93168015b060909165"
+  }
+}

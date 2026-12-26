@@ -10,7 +10,7 @@
   window.STATCHECK_PDFJS_BASE = "./pdfjs";
 </script>
 <script src="./pdfjs/pdf.min.js"></script>
-<script src="./statcheck_engine.js?v=20261225hr1"></script>
+<script src="./statcheck_engine.js?v=20261225note1"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
   :root {
@@ -1350,6 +1350,55 @@
     outline: none;
   }
   #rejectReason:focus { box-shadow: 0 0 0 1px #E57373; }
+  .note-box-wrap { display: none; flex-direction: column; gap: 2px; width: 255px; }
+  .note-box-wrap.open { display: flex; }
+  .note-box-label { font-size: 10px; font-weight: bold; color: #92400E; display: flex; justify-content: space-between; }
+  #reviewerNote {
+    width: 100%;
+    height: 42px;
+    resize: none;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 11px;
+    padding: 4px 6px;
+    border: 1px solid #B45309;
+    background: #FFFDF0;
+    color: #000000;
+    outline: none;
+  }
+  #reviewerNote:focus { box-shadow: 0 0 0 1px #F59E0B; }
+  .xp-btn-note {
+    min-width: 74px;
+    padding: 6px 10px;
+    font-weight: bold;
+    border-color: #9A6B16;
+    color: #78350F;
+    background: linear-gradient(180deg, #FFFDF0 0%, #FDE8B0 100%);
+  }
+  .xp-btn-note:hover:not(:disabled) {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FBD67A 100%);
+    box-shadow: inset 0 0 0 1px #D97706;
+  }
+  .xp-btn-note.has-note {
+    border-color: #B45309;
+    background: linear-gradient(180deg, #FEF3C7 0%, #FCD34D 100%);
+    color: #78350F;
+  }
+  .note-preview-pill {
+    display: none;
+    font-size: 10px;
+    padding: 1px 6px;
+    background: #FEF3C7;
+    border: 1px solid #D97706;
+    color: #78350F;
+    border-radius: 2px;
+    cursor: pointer;
+    max-width: 240px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .note-preview-pill:hover { background: #FDE68A; }
+  .q-note-dot { font-size: 10px; flex: 0 0 auto; margin-left: auto; color: #B45309; }
   .action-buttons { display: flex; gap: 6px; align-items: center; }
 
   /* Classic XP Status Bar */
@@ -1970,6 +2019,7 @@
           <span class="loc-pill" id="errLoc"></span>
           <span id="errExtra"></span>
           <span class="verdict-pill" id="verdictPill" style="display:none;"></span>
+          <span class="note-preview-pill" id="notePreviewPill" title="Click to edit note"></span>
         </div>
         <div class="err-row">
           <span class="err-tag">Expected:</span>
@@ -1978,6 +2028,14 @@
       </div>
 
       <div class="err-actions-wrap">
+        <div class="note-box-wrap" id="noteBoxWrap">
+          <div class="note-box-label">
+            <span>Reviewer Note</span>
+            <span style="font-weight:normal; color:#666;">Enter to finish</span>
+          </div>
+          <textarea id="reviewerNote" placeholder="Add a note for this question..."></textarea>
+        </div>
+
         <div class="reject-box-wrap" id="rejectBoxWrap">
           <div class="reject-box-label">
             <span>Why was the flag incorrect?</span>
@@ -1987,6 +2045,7 @@
         </div>
 
         <div class="action-buttons">
+          <button class="xp-btn xp-btn-note" id="noteBtn" title="Add or edit a note for this question (Alt+N)">📝 Note</button>
           <button class="xp-btn xp-btn-confirm" id="confirmBtn">✓ Confirm</button>
           <button class="xp-btn xp-btn-reject" id="rejectBtn">✕ Reject</button>
         </div>
@@ -1996,7 +2055,7 @@
 
   <!-- XP Status Bar -->
   <footer class="xp-statusbar">
-    <div class="status-panel grow" id="statusHint">← / → Navigate &nbsp;|&nbsp; Alt+P Toggle PDF / PMC Article &nbsp;|&nbsp; Ctrl+F Search &nbsp;|&nbsp; Alt+C Calculators &nbsp;|&nbsp; Auto-save ON</div>
+    <div class="status-panel grow" id="statusHint">← / → Navigate &nbsp;|&nbsp; Alt+P Toggle PDF / PMC Article &nbsp;|&nbsp; Alt+N Add Note &nbsp;|&nbsp; Ctrl+F Search &nbsp;|&nbsp; Alt+C Calculators &nbsp;|&nbsp; Auto-save ON</div>
     <div class="status-panel" id="statusSource" style="min-width:140px;">—</div>
     <div class="status-panel save-ok" id="statusSave">Ready</div>
   </footer>
@@ -2088,8 +2147,11 @@
     searchMatches: [],
     searchIdx: -1,
     saveTimer: null,
+    noteTimer: null,
     calcTimer: null,
     pendingReasonItemId: null,
+    pendingNoteItemId: null,
+    noteBoxOpenForId: null,
   };
 
   // DOM refs
@@ -2149,6 +2211,10 @@
   const errLoc = document.getElementById("errLoc");
   const errExtra = document.getElementById("errExtra");
   const verdictPill = document.getElementById("verdictPill");
+  const notePreviewPill = document.getElementById("notePreviewPill");
+  const noteBtn = document.getElementById("noteBtn");
+  const noteBoxWrap = document.getElementById("noteBoxWrap");
+  const reviewerNote = document.getElementById("reviewerNote");
   const confirmBtn = document.getElementById("confirmBtn");
   const rejectBtn = document.getElementById("rejectBtn");
   const rejectBoxWrap = document.getElementById("rejectBoxWrap");
@@ -2259,7 +2325,7 @@
         return window.StatcheckEngine.runCalculatorJS(body.calc_type, body);
       }
       if (url === "/api/review/save") {
-        return gh.saveVerdict(body.sample_id, body.status, body.reject_reason || "", gh.currentUser.role);
+        return gh.saveVerdict(body.sample_id, body.status, body.reject_reason || "", gh.currentUser.role, body.note);
       }
       if (url === "/api/admin/update-user") {
         if (gh.currentUser.role !== "admin") throw new Error("Forbidden");
@@ -2452,12 +2518,14 @@
         if (it.status === "confirmed") { iconChar = "✓"; iconCls = "confirmed"; }
         else if (it.status === "rejected") { iconChar = "✕"; iconCls = "rejected"; }
       }
+      const noteBadge = (it.note && it.note.trim()) ? `<span class="q-note-dot" title="Note: ${escHtml(it.note)}">📝</span>` : "";
       div.innerHTML = `
         <span class="q-icon ${iconCls}">${iconChar}</span>
         <span class="q-num">#${it.position}</span>
         <span class="q-text" title="${escHtml(it.error_short)}">
           PMID ${escHtml(it.pmid)} <span class="q-sub">— ${escHtml(it.error_short)}</span>
         </span>
+        ${noteBadge}
       `;
       div.addEventListener("click", () => selectIndex(idx));
       frag.appendChild(div);
@@ -2488,10 +2556,14 @@
       errLoc.textContent = "";
       errExtra.innerHTML = "";
       verdictPill.style.display = "none";
+      notePreviewPill.style.display = "none";
       adjStrip.classList.remove("show");
       compareSplitBtn.style.display = "none";
       confirmBtn.classList.remove("selected");
       rejectBtn.classList.remove("selected");
+      noteBtn.classList.remove("has-note", "active");
+      noteBtn.textContent = "📝 Note";
+      noteBoxWrap.classList.remove("open");
       rejectBoxWrap.classList.remove("open");
       return;
     }
@@ -2511,16 +2583,19 @@
       errExtra.innerHTML = "";
     }
 
-    // Supervisor strip showing R1 & R2 blind verdicts + notes
+    // Supervisor strip showing R1, R2, R3 blind verdicts + reasons + notes
     if (isSup) {
-      const fmtRev = (name, st, reas) => {
+      const fmtRev = (name, st, reas, noteTxt) => {
         const lbl = st === "confirmed" ? "✓ Confirmed" : st === "rejected" ? "✕ Rejected" : "Unreviewed";
-        const note = reas ? ` — <em>"${escHtml(reas)}"</em>` : "";
-        return `<strong>${escHtml(name)}:</strong> <span class="adj-tag ${escHtml(st)}">${lbl}</span>${note}`;
+        const parts = [];
+        if (reas) parts.push(`<em>"${escHtml(reas)}"</em>`);
+        if (noteTxt) parts.push(`<span style="color:#92400E;">📝 ${escHtml(noteTxt)}</span>`);
+        const extra = parts.length ? ` — ${parts.join(" · ")}` : "";
+        return `<strong>${escHtml(name)}:</strong> <span class="adj-tag ${escHtml(st)}">${lbl}</span>${extra}`;
       };
-      adjR1Card.innerHTML = fmtRev(roleName("reviewer1"), item.r1_status, item.r1_reason);
-      adjR2Card.innerHTML = fmtRev(roleName("reviewer2"), item.r2_status, item.r2_reason);
-      if (adjR3Card) adjR3Card.innerHTML = fmtRev(roleName("reviewer3"), item.r3_status || "unreviewed", item.r3_reason || "");
+      adjR1Card.innerHTML = fmtRev(roleName("reviewer1"), item.r1_status, item.r1_reason, item.r1_note || "");
+      adjR2Card.innerHTML = fmtRev(roleName("reviewer2"), item.r2_status, item.r2_reason, item.r2_note || "");
+      if (adjR3Card) adjR3Card.innerHTML = fmtRev(roleName("reviewer3"), item.r3_status || "unreviewed", item.r3_reason || "", item.r3_note || "");
       if (item.status === "confirmed") adjConsCard.innerHTML = '<span style="color:var(--xp-green);">Supervisor: Confirmed</span>';
       else if (item.status === "rejected") adjConsCard.innerHTML = '<span style="color:var(--xp-red);">Supervisor: Rejected</span>';
       else if (item.is_disagreement) adjConsCard.innerHTML = '<span style="color:var(--xp-amber);">⚡ Tie-Break Needed</span>';
@@ -2561,6 +2636,20 @@
       rejectBoxWrap.classList.remove("open");
     }
     rejectReason.value = item.reject_reason || "";
+    const savedNote = (item.note || "").trim();
+    const isNoteOpen = state.noteBoxOpenForId === item.id;
+    noteBoxWrap.classList.toggle("open", isNoteOpen);
+    reviewerNote.value = item.note || "";
+    noteBtn.classList.toggle("has-note", Boolean(savedNote));
+    noteBtn.classList.toggle("active", isNoteOpen);
+    noteBtn.textContent = savedNote ? "📝 Note •" : "📝 Note";
+    if (savedNote && !isNoteOpen) {
+      notePreviewPill.textContent = `📝 ${savedNote}`;
+      notePreviewPill.title = `Note: ${savedNote} (click to edit)`;
+      notePreviewPill.style.display = "inline-block";
+    } else {
+      notePreviewPill.style.display = "none";
+    }
   }
 
   /* ---------- Windows XP Custom PDF.js Viewer (Collapsible Pages + Error Jump + PDF Search) ---------- */
@@ -3844,22 +3933,30 @@
     }
   }
 
-  /* ---------- Auto-Save Verdict & Reason ---------- */
+  /* ---------- Auto-Save Verdict, Reason, & Note ---------- */
   async function flushPendingSave() {
+    const item = currentItem();
     if (state.saveTimer) {
       clearTimeout(state.saveTimer);
       state.saveTimer = null;
-      const item = currentItem();
       if (item && item.id === state.pendingReasonItemId && item.status === "rejected") {
-        await commitSave(item, "rejected", rejectReason.value);
+        await commitSave(item, "rejected", rejectReason.value, item.note ?? "");
+      }
+    }
+    if (state.noteTimer) {
+      clearTimeout(state.noteTimer);
+      state.noteTimer = null;
+      if (item && item.id === state.pendingNoteItemId) {
+        await commitSave(item, item.status || "unreviewed", item.reject_reason || "", reviewerNote.value);
       }
     }
   }
 
-  async function commitSave(item, newStatus, reasonText) {
+  async function commitSave(item, newStatus, reasonText, noteText = undefined) {
     item.status = newStatus;
     item.reject_reason = newStatus === "rejected" ? reasonText : "";
-    if (state.reviewer === "supervisor") {
+    if (noteText !== undefined) item.note = noteText;
+    if (state.reviewer === "supervisor" && newStatus !== "unreviewed") {
       item.final_status = newStatus;
     }
     renderErrorPanel();
@@ -3871,6 +3968,7 @@
         sample_id: item.id,
         status: newStatus,
         reject_reason: item.reject_reason,
+        note: item.note ?? "",
       });
       state.summary = res.summary;
       renderTopBarAndSummary();
@@ -4533,12 +4631,16 @@
   }
 
   /* ---------- Admin Control Panel Logic ---------- */
-  function fmtBadge(st, reason = "") {
+  function fmtBadge(st, reason = "", note = "") {
     const lbl = st === "confirmed" ? "✓ Confirmed" : st === "rejected" ? "✕ Rejected" : st === "disagreement" ? "⚡ Disagreement" : "—";
     const cls = st === "confirmed" ? "confirmed" : st === "rejected" ? "rejected" : "unreviewed";
-    const titleAttr = reason ? ` title="${escHtml(reason)}"` : "";
-    const noteBit = reason ? ` <span style="color:#666; font-size:10px;">(${escHtml(reason.slice(0, 32))})</span>` : "";
-    return `<span class="adj-tag ${cls}"${titleAttr}>${lbl}</span>${noteBit}`;
+    const tipParts = [];
+    if (reason) tipParts.push(reason);
+    if (note) tipParts.push(`Note: ${note}`);
+    const titleAttr = tipParts.length ? ` title="${escHtml(tipParts.join(" | "))}"` : "";
+    const reasonBit = reason ? ` <span style="color:#666; font-size:10px;">(${escHtml(reason.slice(0, 32))})</span>` : "";
+    const noteBit = note ? ` <span style="color:#92400E; font-size:10px;">📝 ${escHtml(note.slice(0, 32))}</span>` : "";
+    return `<span class="adj-tag ${cls}"${titleAttr}>${lbl}</span>${reasonBit}${noteBit}`;
   }
 
   async function loadAdminOverview() {
@@ -4622,7 +4724,7 @@
         <td>#${a.position}</td>
         <td>${escHtml(a.pmid)}</td>
         <td>${fmtBadge(a.status)}</td>
-        <td>${escHtml(a.reject_reason || a.snippet)}</td>
+        <td>${escHtml([a.reject_reason, a.note ? `📝 ${a.note}` : ""].filter(Boolean).join(" · ") || a.snippet)}</td>
       </tr>
     `).join("") : '<tr><td colspan="7" style="text-align:center; color:#666; padding:12px;">No reviews logged yet.</td></tr>';
 
@@ -4684,10 +4786,10 @@
         <td>#${it.position}</td>
         <td>${escHtml(it.pmid)}</td>
         <td title="${escHtml(it.expected_short)}">${escHtml(it.error_short)}</td>
-        <td>${fmtBadge(it.r1_status, it.r1_reason)}</td>
-        <td>${fmtBadge(it.r2_status, it.r2_reason)}</td>
-        <td>${fmtBadge(it.r3_status || "unreviewed", it.r3_reason || "")}</td>
-        <td>${fmtBadge(it.sup_status, it.sup_reason)}</td>
+        <td>${fmtBadge(it.r1_status, it.r1_reason, it.r1_note || "")}</td>
+        <td>${fmtBadge(it.r2_status, it.r2_reason, it.r2_note || "")}</td>
+        <td>${fmtBadge(it.r3_status || "unreviewed", it.r3_reason || "", it.r3_note || "")}</td>
+        <td>${fmtBadge(it.sup_status, it.sup_reason, it.sup_note || "")}</td>
         <td>${fmtBadge(it.final_status)}</td>
       </tr>
     `).join("") : '<tr><td colspan="9" style="text-align:center; color:#666; padding:14px;">No matching items.</td></tr>';
@@ -4845,18 +4947,55 @@
   fpOpenSplitBtn.addEventListener("click", () => openSplitViewForItem(currentItem()));
   closeSplitBtn.addEventListener("click", closeSplitView);
 
+  function toggleNoteBox(forceOpen = null) {
+    const item = currentItem();
+    if (!item) return;
+    const nextOpen = forceOpen === null ? (state.noteBoxOpenForId !== item.id) : Boolean(forceOpen);
+    state.noteBoxOpenForId = nextOpen ? item.id : null;
+    renderErrorPanel();
+    if (nextOpen) {
+      reviewerNote.focus();
+      reviewerNote.setSelectionRange(reviewerNote.value.length, reviewerNote.value.length);
+    }
+  }
+
+  noteBtn.addEventListener("click", () => toggleNoteBox());
+  notePreviewPill.addEventListener("click", () => toggleNoteBox(true));
+
+  reviewerNote.addEventListener("input", () => {
+    const item = currentItem();
+    if (!item) return;
+    item.note = reviewerNote.value;
+    state.pendingNoteItemId = item.id;
+    setSaveStatus("Typing note...", true);
+    if (state.noteTimer) clearTimeout(state.noteTimer);
+    state.noteTimer = setTimeout(() => {
+      state.noteTimer = null;
+      commitSave(item, item.status || "unreviewed", item.reject_reason || "", reviewerNote.value);
+    }, 350);
+  });
+  reviewerNote.addEventListener("blur", () => flushPendingSave());
+  reviewerNote.addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" && !e.shiftKey) || e.key === "Escape") {
+      e.preventDefault();
+      state.noteBoxOpenForId = null;
+      reviewerNote.blur();
+      renderErrorPanel();
+    }
+  });
+
   confirmBtn.addEventListener("click", () => {
     const item = currentItem();
     if (!item) return;
     if (state.saveTimer) { clearTimeout(state.saveTimer); state.saveTimer = null; }
-    commitSave(item, "confirmed", "");
+    commitSave(item, "confirmed", "", item.note ?? "");
   });
 
   rejectBtn.addEventListener("click", () => {
     const item = currentItem();
     if (!item) return;
     rejectBoxWrap.classList.add("open");
-    commitSave(item, "rejected", rejectReason.value || item.reject_reason || "");
+    commitSave(item, "rejected", rejectReason.value || item.reject_reason || "", item.note ?? "");
     rejectReason.focus();
   });
 
@@ -4869,7 +5008,7 @@
     if (state.saveTimer) clearTimeout(state.saveTimer);
     state.saveTimer = setTimeout(() => {
       state.saveTimer = null;
-      commitSave(item, "rejected", rejectReason.value);
+      commitSave(item, "rejected", rejectReason.value, item.note ?? "");
     }, 350);
   });
   rejectReason.addEventListener("blur", () => flushPendingSave());
@@ -5023,6 +5162,11 @@
     if (e.altKey && e.key.toLowerCase() === "p") {
       e.preventDefault();
       setViewMode(state.viewMode === "pdf" ? "article" : "pdf");
+      return;
+    }
+    if (e.altKey && e.key.toLowerCase() === "n") {
+      e.preventDefault();
+      toggleNoteBox();
       return;
     }
     if (isTyping) return;

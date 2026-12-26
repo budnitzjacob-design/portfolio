@@ -1,0 +1,25 @@
+{
+  "entry": {
+    "id": "minimum-finite-witness-for-eight-five-simplex-translates",
+    "title": "The Smallest Finite Witness for Eight Translates of a Five-Simplex",
+    "scope": "Exactly 45 points are needed to force the eight-translate covering scale 11/14 of a five-simplex.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/minimum-finite-witness-for-eight-five-simplex-translates.pdf",
+      "manuscripts/sources/minimum-finite-witness-for-eight-five-simplex-translates.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.SixVertexMinimum.affine_minimum_attaining_sample"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay of the full affine threshold and minimum-cardinality theorem."
+  },
+  "file_sha256": {
+    "manuscripts/minimum-finite-witness-for-eight-five-simplex-translates.pdf": "149cd9ef5530d7ef2d2532bef8e4538942e7e1a03bd1083d5d9722e3e090ff18",
+    "manuscripts/sources/minimum-finite-witness-for-eight-five-simplex-translates.zip": "d648db18841739c4ce8b49a656f14a2dcb7cd54cbce8ce046f2abc049c63a3e3"
+  }
+}

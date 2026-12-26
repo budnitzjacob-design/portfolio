@@ -1,0 +1,24 @@
+{
+  "entry": {
+    "id": "classification-of-optimal-nine-translate-simplex-covers",
+    "title": "Classification of Optimal Nine-Translate Covers of a Five-Dimensional Simplex",
+    "scope": "Lean 4.36.0 proves that a tuple of nine translates of a scaled affine five-dimensional simplex covers the original at scale 83/107 exactly when the translation vectors have the displayed form after relabeling.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/classification-of-optimal-nine-translate-simplex-covers.pdf",
+      "manuscripts/sources/classification-of-optimal-nine-translate-simplex-covers.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.FiveDimension.affine_optimal_translation_classification"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/classification-of-optimal-nine-translate-simplex-covers.pdf": "c5b4dcc81eb2c4a943b7c576e7152dd86c845610f2875d8f157a45c9b079d17f",
+    "manuscripts/sources/classification-of-optimal-nine-translate-simplex-covers.zip": "e70628d14294181fb4cca6f7eeec90c1cae8505e0fc1f2aa3591ed95eac3cbcb"
+  }
+}

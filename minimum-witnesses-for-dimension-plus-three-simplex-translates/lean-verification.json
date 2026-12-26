@@ -1,0 +1,56 @@
+{
+  "entry": {
+    "id": "minimum-witnesses-for-dimension-plus-three-simplex-translates",
+    "title": "Minimum Witnesses for Dimension-Plus-Three Simplex Translates",
+    "scope": "Every minimum witness contains all simplex vertices in dimension at least three. An exact finite cut test decides attainment for every vertex-containing sample.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/minimum-witnesses-for-dimension-plus-three-simplex-translates.pdf",
+      "manuscripts/sources/minimum-witnesses-for-dimension-plus-three-simplex-translates.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.BalancedMinimumTheorem.minimum_witness_contains_vertices",
+      "SimplexWitness.BalancedMinimumCuts.affine_witness_iff",
+      "SimplexWitness.BalancedMinimumCuts.witness_iff",
+      "SimplexWitness.BalancedMinimumVertices.minimum_witness_vertices",
+      "SimplexWitness.BalancedMinimumVertices.affine_minimum_witness_vertices"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and standalone leanchecker replay of the affine and normalized statements and every project module."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.BalancedMinimumTheorem.minimum_witness_contains_vertices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.BalancedMinimumCuts.affine_witness_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.BalancedMinimumCuts.witness_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.BalancedMinimumVertices.minimum_witness_vertices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.BalancedMinimumVertices.affine_minimum_witness_vertices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/minimum-witnesses-for-dimension-plus-three-simplex-translates.pdf": "ad69ff52138819db000746ae65727ebe3dfb759415354e709f63e76c8cb77574",
+    "manuscripts/sources/minimum-witnesses-for-dimension-plus-three-simplex-translates.zip": "3b7f1a533e2c6a465b7b75226b6c842d6d0a99fb2fea240b909d8fb57c08c294"
+  }
+}

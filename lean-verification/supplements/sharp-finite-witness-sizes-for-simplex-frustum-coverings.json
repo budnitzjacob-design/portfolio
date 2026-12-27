@@ -1,0 +1,45 @@
+{
+  "entry": {
+    "id": "sharp-finite-witness-sizes-for-simplex-frustum-coverings",
+    "title": "Sharp Finite Witness Sizes for Simplex Frustum Coverings",
+    "scope": "Lean 4.36.0 and standalone replay verify the sharp witness cardinality for d+1 translates of each real affine d-dimensional simplex frustum, d\u22652 and 0\u2264p<1, together with the exact scale and a smaller scale for every set of smaller cardinality.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/sharp-finite-witness-sizes-for-simplex-frustum-coverings.pdf",
+      "manuscripts/sources/sharp-finite-witness-sizes-for-simplex-frustum-coverings.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.FrustumWitness.affine_exact_and_minimum_witness_size",
+      "SimplexWitness.FrustumWitness.affine_smaller_card_smaller_scale"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay of the full affine statements. Both declarations depend only on propext, Classical.choice, and Quot.sound."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.FrustumWitness.affine_exact_and_minimum_witness_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.FrustumWitness.affine_smaller_card_smaller_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "sharp_finite_witness_cardinality": "Likely and provisional",
+    "exact_frustum_scale": "Previously proved by Fudali in 1983",
+    "historical_formula": "Theorem 1 and equation (2.6) establish the exact scale. This paper proves the minimum finite witness cardinality.",
+    "historical_primary_source": "https://doi.org/10.1515/dema-1983-0112",
+    "finite_attainment_primary_source": "https://doi.org/10.3390/math14234364"
+  },
+  "file_sha256": {
+    "manuscripts/sharp-finite-witness-sizes-for-simplex-frustum-coverings.pdf": "77d8911583b8e3b93a607593eb2f20ba6c17ee7ae19edf88ff8f1190c43f4404",
+    "manuscripts/sources/sharp-finite-witness-sizes-for-simplex-frustum-coverings.zip": "0cdc2a66d78767ebf011e71bbc48bc7b27ffe13bb056ead7375b593f2d3c557f"
+  }
+}

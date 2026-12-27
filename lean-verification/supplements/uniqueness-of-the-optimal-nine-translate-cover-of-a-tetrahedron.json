@@ -1,0 +1,77 @@
+{
+  "entry": {
+    "id": "uniqueness-of-the-optimal-nine-translate-cover-of-a-tetrahedron",
+    "title": "Uniqueness of the Optimal Nine-Translate Cover of a Tetrahedron",
+    "scope": "Lean 4.36.0 and standalone replay verify the complete classification for arbitrary affine translations at scale 35/59.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/uniqueness-of-the-optimal-nine-translate-cover-of-a-tetrahedron.pdf",
+      "manuscripts/sources/uniqueness-of-the-optimal-nine-translate-cover-of-a-tetrahedron.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.NineTetraAffine.affine_rigidity",
+      "SimplexWitness.NineTetraAffine.affine_characterization"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "NineTetraArchive.book_checked._native.native_decide.ax_1_1",
+      "NineTetraModels.models_match._native.native_decide.ax_1_1",
+      "NineTetraNormalized.orbit_coverage._native.native_decide.ax_1_1",
+      "NineTetraNormalized.row_word._native.native_decide.ax_1_1",
+      "Quot.sound",
+      "bounds._native.native_decide.ax_1_1",
+      "mass._native.native_decide.ax_1_1",
+      "models_match._native.native_decide.ax_1_1",
+      "positive._native.native_decide.ax_1_1",
+      "propext",
+      "standardMass._native.native_decide.ax_1_1",
+      "standard_covers._native.native_decide.ax_1_2",
+      "tight._native.native_decide.ax_1_1",
+      "unique._native.native_decide.ax_1_1"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay of the full affine statements and normalization and exact certificate modules."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.NineTetraAffine.affine_rigidity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "NineTetraArchive.book_checked._native.native_decide.ax_1_1",
+      "bounds._native.native_decide.ax_1_1",
+      "mass._native.native_decide.ax_1_1",
+      "positive._native.native_decide.ax_1_1",
+      "standardMass._native.native_decide.ax_1_1",
+      "tight._native.native_decide.ax_1_1",
+      "unique._native.native_decide.ax_1_1",
+      "NineTetraModels.models_match._native.native_decide.ax_1_1",
+      "NineTetraNormalized.orbit_coverage._native.native_decide.ax_1_1",
+      "NineTetraNormalized.row_word._native.native_decide.ax_1_1"
+    ],
+    "SimplexWitness.NineTetraAffine.affine_characterization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "standard_covers._native.native_decide.ax_1_2",
+      "NineTetraArchive.book_checked._native.native_decide.ax_1_1",
+      "bounds._native.native_decide.ax_1_1",
+      "mass._native.native_decide.ax_1_1",
+      "positive._native.native_decide.ax_1_1",
+      "standardMass._native.native_decide.ax_1_1",
+      "tight._native.native_decide.ax_1_1",
+      "unique._native.native_decide.ax_1_1",
+      "models_match._native.native_decide.ax_1_1",
+      "NineTetraNormalized.orbit_coverage._native.native_decide.ax_1_1",
+      "NineTetraNormalized.row_word._native.native_decide.ax_1_1"
+    ]
+  },
+  "equality_coverage": {
+    "representatives": 546,
+    "equivalence_classes": 1,
+    "critical_assignments": 9
+  },
+  "dependency_sha256": {},
+  "file_sha256": {
+    "manuscripts/uniqueness-of-the-optimal-nine-translate-cover-of-a-tetrahedron.pdf": "9203f244f0119ceb1252d114423be49561e6931d040dcb2e0492aaf6b9aea224",
+    "manuscripts/sources/uniqueness-of-the-optimal-nine-translate-cover-of-a-tetrahedron.zip": "8addce9b7d5f053efa0cf57b05247d8afd984065b15d84d944839980a3ccbbdf"
+  }
+}

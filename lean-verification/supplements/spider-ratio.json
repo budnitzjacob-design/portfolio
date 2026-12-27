@@ -1,0 +1,17 @@
+{
+  "entry": {
+    "id": "spider-ratio",
+    "title": "A tree that beats every spider of its order",
+    "scope": "Lean 4.33.1 checks the 701-vertex construction and strict comparison with every spider via the Rayleigh quotient. The matrix identification and choice of root are explained in the paper.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/spider-ratio.pdf",
+      "manuscripts/sources/spider-ratio.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/spider-ratio.pdf": "161c9d310034693bbe3a006da28fb63b2ca729cbd4e3297f7a9d04bd689b3552",
+    "manuscripts/sources/spider-ratio.zip": "75a29f0c99852082f616e61c72b96cf66fc3bf6bfee4f2c2a621e66580475387"
+  },
+  "notice": "Publication inventory. Status and scope transcribed from the existing archive entry. No new Lean replay."
+}

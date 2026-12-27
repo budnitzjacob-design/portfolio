@@ -3,7 +3,7 @@
     "id": "fluoride-hartree-fock-bound",
     "title": "A Certified Hartree–Fock Energy Bound for the Fluoride Anion",
     "status": "All stated results checked",
-    "scope": "Lean 4.33.1 verifies the H^1 Sobolev membership and weak gradients of all ten closed-shell 5s5p Slater spin-orbitals, exact orthonormality, closed-form one- and six-dimensional two-electron Coulomb and exchange integrals via Householder rotation, pure-integer interval bounds, and the total Hartree-Fock energy inequality E_9(phi, g) <= -994593/10000 via OMA.solution for target OMA.R_hartree_fock_binds_a_negative_atomic_ion_R1.H2. Zero sorry, zero native_decide, standard axioms only [propext, Classical.choice, Quot.sound]. Accepted by Left to Solve CI check-proof run 52138212428 on PR #386866.",
+    "scope": "Lean 4.33.1 verifies H¹ Sobolev membership and weak gradients of all ten closed-shell 5s5p Slater spin-orbitals, exact orthonormality, closed-form one- and six-dimensional two-electron Coulomb and exchange integrals via Householder rotation, pure-integer interval arithmetic, and the Hartree–Fock energy inequality E₉(φ, g) ≤ −994593/10000 via OMA.solution for target OMA.R_hartree_fock_binds_a_negative_atomic_ion_R1.H2 with zero sorry, zero native_decide, and strictly standard axioms [propext, Classical.choice, Quot.sound]. Accepted by Left to Solve CI check-proof run 52138212428 on PR #386866.",
     "toolchain": "leanprover/lean4:v4.33.1",
     "declarations": [
       "OMA.solution"
@@ -23,7 +23,12 @@
   },
   "file_sha256": {
     "manuscripts/fluoride-hartree-fock-bound.pdf": "d5324c4474449883dbe34789afe80e06bb2110eb1cc6176e6075d15152d6c2e3",
-    "manuscripts/sources/fluoride-hartree-fock-bound.zip": "2cd03ca2dfbf44f1b951e58e146ad2b71089de45ef24c0b1d7b4bc6ed7bba1bf",
-    "hartree-fock-binds-a-negative-atomic-ion.R1.H2.lean": "21ff07c8b99a64b6dd646c0feceda1ea6bc8291a202263a756c906a3ff3ca6d7"
-  }
+    "manuscripts/sources/fluoride-hartree-fock-bound.zip": "2cd03ca2dfbf44f1b951e58e146ad2b71089de45ef24c0b1d7b4bc6ed7bba1bf"
+  },
+  "archive_member_sha256": {
+    "manuscripts/sources/fluoride-hartree-fock-bound.zip": {
+      "hartree-fock-binds-a-negative-atomic-ion.R1.H2.lean": "21ff07c8b99a64b6dd646c0feceda1ea6bc8291a202263a756c906a3ff3ca6d7"
+    }
+  },
+  "original_scope": "Lean 4.33.1 verifies the H^1 Sobolev membership and weak gradients of all ten closed-shell 5s5p Slater spin-orbitals, exact orthonormality, closed-form one- and six-dimensional two-electron Coulomb and exchange integrals via Householder rotation, pure-integer interval bounds, and the total Hartree-Fock energy inequality E_9(phi, g) <= -994593/10000 via OMA.solution for target OMA.R_hartree_fock_binds_a_negative_atomic_ion_R1.H2. Zero sorry, zero native_decide, standard axioms only [propext, Classical.choice, Quot.sound]. Accepted by Left to Solve CI check-proof run 52138212428 on PR #386866."
 }

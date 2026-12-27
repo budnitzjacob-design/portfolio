@@ -1,29 +1,24 @@
-name: Build the six December 27 reading editions
+name: Rebuild and check the mathematics directories
 on:
   push:
     branches: [codex/dec27-manuscript-build]
-    paths: ['_reading/**', '.github/workflows/reading-editions.yml']
+    paths: ['.github/workflows/reading-editions.yml']
 permissions:
   contents: write
 jobs:
-  typeset:
+  directory:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          sparse-checkout: |
-            _reading
-            manuscripts
-      - run: |
-          sudo apt-get -qq update
-          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended poppler-utils
-      - run: python3 _reading/build.py
-      - name: Save compiled copies on the build branch
+      - name: Check the publication inventory and refresh the reader routes
         run: |
+          python3 _checks/lean_coverage.py
+          python3 tools/build_math_directory.py math-proof.html
+          python3 tools/build_math_directory.py math-proof.html --check
+          git diff --stat -- mathematics
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -u -- manuscripts
-          test "$(git diff --cached --name-only | wc -l)" -eq 12
-          git commit -m 'Compile the six archive editions and verify the Lean payloads'
+          git add -u -- mathematics
+          git commit -m 'Regenerate the mathematics index and current proof routes'
           git push origin HEAD:refs/heads/codex/dec27-manuscript-build

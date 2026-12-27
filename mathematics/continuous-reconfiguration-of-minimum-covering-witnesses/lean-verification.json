@@ -1,0 +1,54 @@
+{
+  "entry": {
+    "id": "continuous-reconfiguration-of-minimum-covering-witnesses",
+    "title": "Continuous Reconfiguration of Minimum Covering Witnesses for Parallelotopes",
+    "scope": "For d, k \u2265 1 and k^d \u2264 n < (k+1)^d, the optimal n-copy scale of an affine d-parallelotope is 1/k. Minimum finite witnesses have n+1 points. Any two can be joined by a continuous motion of their points that preserves the minimum-witness property at every time.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/continuous-reconfiguration-of-minimum-covering-witnesses.pdf",
+      "manuscripts/sources/continuous-reconfiguration-of-minimum-covering-witnesses.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.separated_configurations_joined",
+      "SimplexWitness.Parallelotope.affine_minimum_witnesses_joined",
+      "SimplexWitness.Parallelotope.affine_optimal_witness_reconfiguration",
+      "SimplexWitness.Parallelotope.affine_minimum_witness_iff"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay. The Lean statement gives continuous indexed paths, with final labels chosen by the motion. The manuscript gives the piecewise-affine construction."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.separated_configurations_joined": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.affine_minimum_witnesses_joined": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.affine_optimal_witness_reconfiguration": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.affine_minimum_witness_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "priority": {
+    "assessment": "The planar packing case was known. Abrahamsen et al. (2025) state connectivity in grid polygons, and Alpert et al. (2023) give the planar cubical model. Priority is provisional for the all-dimensional covering-witness theorem. No matching statement was located in the primary sources reviewed.",
+    "finite_attainment": "https://doi.org/10.3390/math14234364",
+    "planar_packing_topology": "https://doi.org/10.2140/agt.2023.23.2593",
+    "unlabeled_planar_connectivity": "https://doi.org/10.4230/LIPIcs.SoCG.2025.1",
+    "token_graph_connectedness": "https://arxiv.org/abs/0910.4774",
+    "parallelotope_witnesses": "https://jacobbudnitz.com/mathematics/optimal-essential-covers-and-minimum-witnesses-for-parallelotopes/"
+  }
+}

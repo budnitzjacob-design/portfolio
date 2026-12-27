@@ -1,0 +1,147 @@
+Exact gonality of a family of Ferrers rook graphs
+Jacob Budnitz · 26 December 2026 · First posted 16 December 2026
+Compute sponsored by Luminal.
+
+Lean 4.36.0 proves exact divisorial gonality a for row lengths (a, 2, 1,…, 1) with b rows, a ≥ 4 and 3 ≤ b ≤ a. It verifies the lower bound, the winning divisor, the equivalence of Laplacian and legal subset firings, the conjectured minimum a + b − 3, the unbounded gap and the eight-cell case.
+
+Unzip either archive, enter Ferrers-Complete and run
+    sh replay.sh
+The script builds all twelve modules in a fresh temporary directory.
+See Result.lean for FerrersRookGonality.Arms.end_to_end, Play.lean for
+legal firings and Exact.lean for the independent eight-cell certificate.
+The replay log lists the checked statements and their axiom dependencies.
+
+Jacob Budnitz directed the work and set review standards. Gemini assisted
+with the earlier equal-arm upper bound, formalization and drafting.
+OpenAI Codex developed the unequal-arm extension, the lower bound,
+the new Lean proofs and the revised manuscript.
+
+SHA-256
+8da92d2135e201b0bbfbb55e2a763b3f0175bb293e8ae243df9c24ff579dcc5d  manuscripts/ferrers-rook-divisors.pdf
+eae0dec040b429612153ddba144fcaa4e0c24e08cd13a2f84e1cfb0e3fe0ce40  manuscripts/sources/ferrers-rook-divisors-verification.zip
+eae0dec040b429612153ddba144fcaa4e0c24e08cd13a2f84e1cfb0e3fe0ce40  lean-verification/ferrers-rook-divisors-lean-supplement-2026-12-26.zip
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking FerrersRookGonality
+'FerrersRookGonality.refute_jensen_morvai_welch_conj33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.witnessD_positive_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.degDxy_ge_2m_sub_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.degDxy_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FerrersRookGonalityComplete
+'FerrersRookGonality.cellsFm_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.mem_cellsFm_iff_inFm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.fireSubset_eq_laplacian' depends on axioms: [propext, Quot.sound]
+'FerrersRookGonality.subsetFireEquiv_implies_laplacianEquiv' depends on axioms: [propext, Quot.sound]
+'FerrersRookGonality.subsetFireEquiv_preserves_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.laplacianEquiv_preserves_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.ferrers_rook_complete_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.ferrers_rook_F5_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.ferrers_rook_unbounded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.ferrers_rook_ratio_to_half' depends on axioms: [propext, Quot.sound]
+Checking Board
+Checking Burn
+Checking Lower
+Checking Upper
+Checking Formula
+Checking Play
+Checking Result
+Checking Check
+FerrersRookGonality.Arms.shape {a b : Nat} (ha : 4 ≤ a) (hb : 3 ≤ b) (i j : Nat) :
+  (i, j) ∈ B a b ↔ j = 1 ∧ 1 ≤ i ∧ i ≤ a ∨ j = 2 ∧ 1 ≤ i ∧ i ≤ 2 ∨ 3 ≤ j ∧ j ≤ b ∧ i = 1
+FerrersRookGonality.Arms.edges (p q : V) :
+  FerrersRookGonality.rookAdj p q = true ↔ p ≠ q ∧ (p.fst = q.fst ∨ p.snd = q.snd)
+FerrersRookGonality.Arms.connected {a b : Nat} (ha : 4 ≤ a) (_hb : 3 ≤ b) :
+  o ∈ B a b ∧
+    ∀ (p : V),
+      p ∈ B a b →
+        p = o ∨
+          FerrersRookGonality.rookAdj p o = true ∨
+            ∃ q, q ∈ B a b ∧ FerrersRookGonality.rookAdj p q = true ∧ FerrersRookGonality.rookAdj q o = true
+FerrersRookGonality.Arms.profile {a b : Nat} (ha : 4 ≤ a) (hb : 3 ≤ b) :
+  width a b 1 = a ∧ width a b 2 = 2 ∧ height a b 1 = b ∧ height a b 2 = 2
+FerrersRookGonality.Arms.cases33 {a b : Nat} (ha : 4 ≤ a) (hb : 3 ≤ b) :
+  ¬testRow a b ∈ B a b ∧ (testCol a b ∈ B a b ↔ b = 3)
+FerrersRookGonality.Arms.chargeEq (l : List V) (D : FerrersRookGonality.Divisor) (s : V → Bool) (p : V) :
+  fire l D s p = D p - L l (ind s) p
+FerrersRookGonality.Arms.rel_iff_play {l : List V} {D E : FerrersRookGonality.Divisor} (hd : Eff l D) (he : Eff l E) :
+  Rel l D E ↔ Play l D E
+FerrersRookGonality.Arms.unrestricted {a b : Nat} (ha : 4 ≤ a) (hb : 3 ≤ b) (hab : b ≤ a) (k : Int) :
+  (∃ D, Rank (B a b) D ∧ T (B a b) D ≤ k) ↔ ↑a ≤ k
+FerrersRookGonality.Arms.end_to_end (a b : Nat) (ha : 4 ≤ a) (hb : 3 ≤ b) (hab : b ≤ a) :
+  (B a b).Nodup ∧
+    (B a b).length = a + b ∧
+      (∀ (k : Int), LeGon (B a b) k ↔ ↑a ≤ k) ∧
+        (∀ (k : Int), ByPlay (B a b) k ↔ ↑a ≤ k) ∧
+          (∀ (n : Int), FormulaMin a b n ↔ n = ↑a + ↑b - 3) ∧
+            (FormulaMin a b ↑a ↔ b = 3) ∧ ∀ (n : Int), FormulaMin a b n → n - ↑a = ↑b - 3
+FerrersRookGonality.Arms.archived_exact (m : Nat) (hm : 4 ≤ m) (k : Int) :
+  FerrersRookGonality.DivisorialGonalityLeLaplacian m k ↔ ↑m ≤ k
+FerrersRookGonality.Arms.archived_subset_exact (m : Nat) (hm : 4 ≤ m) (k : Int) :
+  FerrersRookGonality.DivisorialGonalityLe m k ↔ ↑m ≤ k
+FerrersRookGonality.Arms.eight_cells :
+  (∀ (k : Int), ByPlay (B 4 4) k ↔ 4 ≤ k) ∧
+    (∀ (k : Int), FerrersRookGonality.DivisorialGonalityLeLaplacian 4 k ↔ 4 ≤ k) ∧ FormulaMin 4 4 5
+FerrersRookGonality.Arms.unbounded_gap (K : Nat) :
+  ∃ a b, 4 ≤ a ∧ 4 ≤ b ∧ b < a ∧ (∀ (k : Int), ByPlay (B a b) k ↔ ↑a ≤ k) ∧ ∃ n, FormulaMin a b n ∧ ↑K < n - ↑a
+'FerrersRookGonality.Arms.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.Arms.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.Arms.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.Arms.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.Arms.cases33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.Arms.chargeEq' depends on axioms: [propext, Quot.sound]
+'FerrersRookGonality.Arms.rel_iff_play' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.Arms.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.Arms.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.Arms.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.Arms.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.Arms.end_to_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.Arms.archived_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.Arms.archived_subset_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.Arms.eight_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.Arms.unbounded_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+FerrersRookGonality.Arms.small_counterexample :
+  (B 4 4).length ≤ 8 ∧ FormulaMin 4 4 5 ∧ (∀ (k : Int), ByPlay (B 4 4) k ↔ 4 ≤ k) ∧ ¬FormulaMin 4 4 4
+'FerrersRookGonality.Arms.figure_one' does not depend on any axioms
+'FerrersRookGonality.Arms.small_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Exact
+'FerrersRookGonality.ferrers_F5_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.case4_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Audit
+FerrersRookGonality.ferrers_rook_complete_theorem (m : Nat) (hm : 4 ≤ m) :
+  (FerrersRookGonality.cellsFm m).Nodup ∧
+    (FerrersRookGonality.cellsFm m).length = 2 * m ∧
+      (∀ (u : Nat × Nat), u ∈ FerrersRookGonality.cellsFm m ↔ FerrersRookGonality.inFm m u.fst u.snd = true) ∧
+        FerrersRookGonality.inFm m 2 (m - 1) = false ∧
+          FerrersRookGonality.inFm m (m - 1) 2 = false ∧
+            (∀ (x y : Nat), 2 ≤ x → 2 ≤ y → 2 * m - 3 ≤ FerrersRookGonality.degDxy m x y) ∧
+              FerrersRookGonality.degDxy m 2 3 = 2 * m - 3 ∧
+                FerrersRookGonality.DivisorialGonalityLe m ↑m ∧
+                  FerrersRookGonality.DivisorialGonalityLeLaplacian m ↑m ∧ ↑m + ↑(m - 3) = ↑(2 * m - 3)
+'FerrersRookGonality.ferrers_rook_complete_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+FerrersRookGonality.DivisorialGonalityLeLaplacian (m : Nat) (k : Int) : Prop
+'FerrersRookGonality.DivisorialGonalityLeLaplacian' does not depend on any axioms
+FerrersRookGonality.ferrers_rook_F5_counterexample :
+  FerrersRookGonality.DivisorialGonalityLe 4 4 ∧
+    FerrersRookGonality.DivisorialGonalityLeLaplacian 4 4 ∧
+      FerrersRookGonality.degDxy 4 2 3 = 5 ∧ ∀ (x y : Nat), 2 ≤ x → 2 ≤ y → 5 ≤ FerrersRookGonality.degDxy 4 x y
+'FerrersRookGonality.ferrers_rook_F5_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+FerrersRookGonality.ferrers_rook_unbounded_error (K : Nat) :
+  ∃ m, 4 ≤ m ∧ FerrersRookGonality.DivisorialGonalityLe m ↑m ∧ K ≤ FerrersRookGonality.degDxy m 2 3 - m
+'FerrersRookGonality.ferrers_rook_unbounded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+FerrersRookGonality.ferrers_rook_ratio_to_half :
+  (∀ (m : Nat), 4 ≤ m → 2 * m - 3 < 2 * m) ∧
+    ∀ (k : Nat), 0 < k → ∃ M, 4 ≤ M ∧ ∀ (m : Nat), M ≤ m → 2 * k * m < (k + 2) * (2 * m - 3)
+'FerrersRookGonality.ferrers_rook_ratio_to_half' depends on axioms: [propext, Quot.sound]
+FerrersRookGonality.F5_threshold (k : Int) : DivisorialGonalityLeLaplacian 4 k ↔ 4 ≤ k
+FerrersRookGonality.F5_subset_threshold (k : Int) : DivisorialGonalityLe 4 k ↔ 4 ≤ k
+FerrersRookGonality.strict_refutation (m : Nat) (hm : 4 ≤ m) :
+  DivisorialGonalityLeLaplacian m ↑m ∧
+    (∃ x y, 2 ≤ x ∧ 2 ≤ y ∧ x ≤ m ∧ y ≤ m ∧ inFm m x y = false ∧ degDxy m x y = 2 * m - 3) ∧
+      ∀ (x y : Nat), 2 ≤ x → 2 ≤ y → inFm m x y = false → m + (m - 3) ≤ degDxy m x y ∧ m < degDxy m x y
+'FerrersRookGonality.ExactEight.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.ExactEight.exhaustive' does not depend on any axioms
+'FerrersRookGonality.ExactEight.no_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.F5_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.F5_subset_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FerrersRookGonality.strict_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+All twelve modules passed

@@ -1,0 +1,131 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{LUMINALGREEN}{HTML}{2FAA6E}
+\definecolor{ResultBlue}{HTML}{205DA1}
+\usepackage[colorlinks=true,linkcolor=ResultBlue,citecolor=black,urlcolor=black]{hyperref}
+% Use \resultref{Lemma}{lem:example} after \label{lem:example}.
+\DeclareRobustCommand{\resultref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\pdfstringdefDisableCommands{\def\resultref#1#2{#1 \ref{#2}}}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\makeatletter\def\@setdate{\@date}\makeatother
+\hypersetup{pdfauthor={Luminal},pdftitle={Counterexamples to the Brzozowska--Fudali Scale Formula}}
+\title{\LARGE\bfseries Counterexamples to the Brzozowska--Fudali Scale Formula}
+\author{\href{https://www.luminal.com/}{\textcolor{LUMINALGREEN}{Luminal}}}
+\date{December 27, 2026}
+\patchcmd{\abstract}{\abstractname.}{\abstractname:}{}{}
+\emergencystretch=2em
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set display skips here because amsart resets the preamble values.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+Brzozowska and Fudali proposed scale $1/m$ for $m(2m-1)$ homothetic copies near the triangle endpoint of the trapezoid family. For every integer $m\ge 7$, an essential cover of a triangle by exactly $m(2m-1)$ positive homothets has all ratios strictly below $1/m$. For base ratios $0\le p<1/(6m)$, an equal-scale cover of the trapezoid also beats $1/m$. Both results are verified in Lean.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+Let $T_p$ denote a trapezoid with shorter-to-longer base ratio $p$, with the triangle at $p=0$. Brzozowska and Fudali~\cite{BF} conclude their 1983 paper with six questions. In Question 2 they propose, in particular, that $k_0^{m(2m-1)}(T_p)=1/m$ on an interval beginning at $p=0$. Their definition requires essential covers. A cover is essential if every member contains a point of the target covered by no other member.
+
+\begin{theorem}
+For every integer $m\ge7$, a triangle admits an essential cover by exactly $m(2m-1)$ homothetic copies, each of positive scale strictly below $1/m$. For $0\le p<1/(6m)$, every affine $T_p$ has a cover by at most $m(2m-1)$ translates of a common homothet of scale
+\[
+\lambda=\frac{6(1+p)}{6m+1}<\frac1m.
+\]
+\end{theorem}
+
+\paragraph{A finite lattice cover.}
+Write $L=3m+\frac12$ and $D_L=\{(x,y):x,y\ge0,\ x+y\le L\}$. Use right triangles of leg $3$, with their right-angle vertices at nonnegative integer pairs $(a,b)$ with $a+b<3m$ and $a\equiv b\pmod3$. Add the two axis families $(0,3j+2)$ and $(3j+2,0)$ for $0\le j<m$.
+
+For $(x,y)\in D_L$, the floors $a_0=\lfloor x\rfloor$ and $b_0=\lfloor y\rfloor$ satisfy $a_0+b_0\le3m$. If their residues differ, decrement the one floor that makes the residues equal. If that floor is zero, use the corresponding added axis anchor at $(a_0,b_0)$. If the residues agree and $a_0+b_0=3m$, both floors are multiples of three. Decrement both positive floors by one, or use the axis anchor one unit below the sole positive floor. In this boundary case $x+y\le3m+1/2$ ensures the remaining leg-length budget. In every case the chosen anchor satisfies $a\le x$, $b\le y$, and $(x-a)+(y-b)\le3$. The cover contains at most
+\[
+2\binom{m+1}{2}+\binom{m}{2}+2m
+=\frac{3m^2+5m}{2}
+\le m(2m-1)
+\]
+members. The binomial terms count the three common residues by writing $(a,b)=(3u+r,3v+r)$.
+
+\paragraph{Exactly the prescribed number of essential members.}
+Take an inclusion-minimal subcover of $D_L$ from this finite family. Its triangles at $(0,0)$ and $(0,2)$ are forced by $(0,0)$ and $(1/2,11/4)$, respectively. Let $k$ be the difference between $m(2m-1)$ and the size of the subcover. If $k=0$ the subcover already has the required size. If $k>0$, set $d=2/k$ and $\varepsilon=d/4$. Replace the origin triangle by a triangle of leg $3-\varepsilon$ at $(\varepsilon,0)$ and $k$ triangles of leg $d+\varepsilon$ at $(0,jd)$ for $0\le j<k$.
+
+The replacements are subsets of the origin triangle. The shifted triangle covers its portion with $x\ge\varepsilon$. The $k$ smaller triangles cover the remaining strip up to $y=2$, and the triangle at $(0,2)$ covers the rest. Each old member other than the origin triangle retains a private point. For the shifted member use $(7/4,7/8)$. This point is in no other surviving grid member, as the only original anchor with $a<2$ and $b<1$ is $(0,0)$. When $k=1$ the sole strip triangle has leg $5/2$ and misses that point. When $k\ge2$ each strip triangle has leg at most $5/4$ and misses it. For strip member $j$ use the point $(0,jd+(d+\varepsilon)/2)$. It lies strictly below height $2$ and between the reach of the preceding strip triangle and the start of the next one. This proves essentiality. Dividing the leg lengths by $L$ gives ratios at most $3/L<1/m$. An affine transformation carries the cover to any nondegenerate triangle.
+
+\paragraph{The trapezoid band.}
+Normalize $T_p$ to $P_p=\{(x,y):x,y\ge0,\ y\le1,\ x+(1-p)y\le1\}$. Then $D_1\subseteq P_p\subseteq D_{1+p}$. Scale the finite lattice cover of $D_L$ by $(1+p)/L$, and replace every small triangle by the copy of $P_p$ at the same translation and scale. The resulting cover has the asserted scale and count. At $m=7$, the essential construction gives exactly $91$ members at scales at most $6/43<1/7$.
+
+\paragraph{Scope and prior work.}
+The theorem disproves the stated numerical formula, including with the essential-cover convention at the triangle endpoint. The broader question about constant liminal functions on their full essential-cover domains remains separate. F\'ary~\cite{Fary} proved the planar lattice-covering density $3/2$ for triangles, and Januszewski~\cite{Januszewski} proved the same lower bound for unrestricted translative coverings. A fixed optimal covering lattice already implies eventual failure of $1/m$ for the ordinary covering functional at $p=0$: at leg $1$ the lattice requires $\tfrac32 R^2+O(R)$ translates to cover $D_R$, so one can take $R=m+1$ for sufficiently large $m$. The present proof gives a specific cutoff, an explicit band of genuine trapezoids, and exact essential cardinality for the triangles. Priority for that quantitative and essential-cover statement is provisional. Fudali's 1988 paper was located bibliographically, but its full text could not be compared.
+
+\paragraph{Lean verification.}
+The accompanying Lean~4.36.0 sources prove the affine equal-scale statement and the essential triangle statement. The proofs use floor and cardinality identities, exact real inequalities, and private points. The accompanying verification record identifies the declarations and their dependencies.
+
+\begin{thebibliography}{9}
+\bibitem{BF} H. Brzozowska and S. Fudali. Homothetic coverings of trapezoids. \emph{Demonstratio Mathematica} 16(2), 329--354, 1983. \href{https://doi.org/10.1515/dema-1983-0207}{doi:10.1515/dema-1983-0207}.
+\bibitem{Fary} I. F\'ary. Sur la densit\'e des r\'eseaux de domaines convexes. \emph{Bulletin de la Soci\'et\'e Math\'ematique de France} 78, 152--161, 1950. \href{https://doi.org/10.24033/bsmf.1413}{doi:10.24033/bsmf.1413}.
+\bibitem{Januszewski} J. Januszewski. Covering the plane with translates of a triangle. \emph{Discrete \& Computational Geometry} 43, 167--178, 2010. \href{https://doi.org/10.1007/s00454-009-9203-1}{doi:10.1007/s00454-009-9203-1}.
+\end{thebibliography}
+\end{document}

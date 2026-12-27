@@ -1,0 +1,148 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{LUMINALGREEN}{HTML}{2FAA6E}
+\definecolor{ResultBlue}{HTML}{205DA1}
+\usepackage[colorlinks=true,linkcolor=ResultBlue,citecolor=black,urlcolor=black]{hyperref}
+% Use \resultref{Lemma}{lem:example} after \label{lem:example}.
+\DeclareRobustCommand{\resultref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\pdfstringdefDisableCommands{\def\resultref#1#2{#1 \ref{#2}}}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\makeatletter\def\@setdate{\@date}\makeatother
+\hypersetup{pdfauthor={Luminal},pdftitle={Finite Attainment on the Five-Translate Trapezoid Plateau}}
+\title{\LARGE\bfseries Finite Attainment on the Five-Translate Trapezoid Plateau}
+\author{\href{https://www.luminal.com/}{\textcolor{LUMINALGREEN}{Luminal}}}
+\date{December 27, 2026}
+\patchcmd{\abstract}{\abstractname.}{\abstractname:}{}{}
+\emergencystretch=2em
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set display skips here because amsart resets the preamble values.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+For every trapezoid with shorter-to-longer base ratio $0<p\le1/8$,
+at most thirteen points attain the five-translate optimum $8/15$.
+The witness replaces one corner of an attaining triangle sample
+by the two endpoints of the truncated top base. Lean checks the
+entire closed interval, including the limiting triangle.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\begin{theorem}
+Let $T_p$ be an affine trapezoid with base ratio $0\le p\le1/8$,
+with $T_0$ a triangle. There is a set $W_p\subset T_p$ of at most
+thirteen points such that covering $W_p$ and covering $T_p$
+by five translates of a common scaled copy of $T_p$ both have
+minimum scale $8/15$.
+\end{theorem}
+
+\section{The witness and the covering}
+Use barycentric coordinates $\sum_j x_j=1$, $x_j\ge0$,
+with $x_0\le1-p$. Take the bottom corners $(0,1,0),(0,0,1)$,
+the top endpoints $(1-p,p,0),(1-p,0,p)$, the three permutations
+of $(1,7,7)/15$, and the six permutations of $(3,5,7)/15$.
+At $p=0$ the two top endpoints coincide. Each point belongs to
+$T_p$, since the interior points have height at most $7/15$.
+
+A row $z$ of total $7/15$ covers just those points of the plane
+with $x_j\ge z_j$ and $x_0\le z_0+(8/15)(1-p)$. Use the
+three permutations of $(7,0,0)/15$ and the rows $(1,3,3)/15$
+and $(5,1,1)/15$. The height cap of the top corner row is at
+least $1-p$, and both bottom corner rows reach height $7/15$.
+If each coordinate is below $7/15$, each exceeds $1/15$.
+When $x_0\ge5/15$ the row $(5,1,1)/15$ covers the point.
+Otherwise $x_1,x_2>3/15$, so $(1,3,3)/15$ covers it.
+Both interior rows reach above height $7/15$.
+
+\section{The obstruction below the plateau}
+The included certificate lists sixty-two forbidden groups of
+two or three witness indices. Each group either supplies one
+coordinate of each type with sum at most $7/15$, or has a
+height separation at least $(8/15)(1-p)$. A translate at a
+strictly smaller scale can contain none of these groups.
+The relevant inequalities are affine in $p$ and hold at
+$0$ and $1/8$, hence on the entire interval. The finite search
+excludes all assignments of the thirteen indices to five translates
+that avoid the forbidden groups. The proof treats the coincident
+top endpoints at $p=0$ by indexing the witness before forming its
+set. Lean verifies the exact covering, the forbidden groups,
+the finite search, and the transfer to arbitrary real affine
+realizations.
+
+\section{Prior work}
+Brzozowska and Fudali give the $8/15$ whole-trapezoid scale on
+this plateau in equation (2.1) of their
+\href{https://doi.org/10.1515/dema-1983-0207}{1983 paper}.
+The \href{https://jacobbudnitz.com/minimum-finite-witness-for-five-triangle-translates/}{earlier triangle result}
+gives the twelve-point minimum at $p=0$. The
+\href{https://doi.org/10.3390/math14234364}{finite-attainment framework of Liu, He, and Wu}
+motivates the corresponding question for truncated triangles.
+Priority for finite attainment by the stated witness on the
+genuine-trapezoid plateau $0<p\le1/8$ is likely and provisional.
+Thirteen is an upper bound for the minimum witness size.
+\end{document}

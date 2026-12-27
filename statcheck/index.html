@@ -10,7 +10,7 @@
   window.STATCHECK_PDFJS_BASE = "./pdfjs";
 </script>
 <script src="./pdfjs/pdf.min.js"></script>
-<script src="./statcheck_engine.js?v=20261225pdfhl1"></script>
+<script src="./statcheck_engine.js?v=20261226fix1"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
   :root {
@@ -2894,17 +2894,25 @@
         await ent.page.render({ canvasContext: ctx, viewport: vp }).promise;
         if (token !== this.loadToken) return;
 
-        // Lightweight selectable text spans aligned to PDF items
+        // Lightweight selectable text spans aligned to PDF items (including rotated landscape tables)
         const frag = document.createDocumentFragment();
         for (const item of ent.textItems) {
           if (!item.str) continue;
           const tx = window.pdfjsLib.Util.transform(vp.transform, item.transform);
           const fontH = Math.hypot(tx[2], tx[3]) || (item.height * this.scale) || 10;
+          const angle = Math.atan2(tx[1], tx[0]);
           const sp = document.createElement("span");
           sp.textContent = item.str;
-          sp.style.left = `${tx[4]}px`;
-          sp.style.top = `${tx[5] - fontH}px`;
           sp.style.fontSize = `${fontH}px`;
+          if (Math.abs(angle) > 0.01) {
+            sp.style.left = `${tx[4]}px`;
+            sp.style.top = `${tx[5]}px`;
+            sp.style.transformOrigin = "0 0";
+            sp.style.transform = `rotate(${angle}rad) translateY(-100%)`;
+          } else {
+            sp.style.left = `${tx[4]}px`;
+            sp.style.top = `${tx[5] - fontH}px`;
+          }
           if (item.width && item.width > 0) {
             sp.style.width = `${item.width * this.scale}px`;
           }
@@ -2959,10 +2967,18 @@
         if (!raw) return;
         let itemGap = idx === 0 || prevEndedSpace || /^\s/.test(raw);
         if (!itemGap && prevItem && Array.isArray(prevItem.transform) && Array.isArray(it.transform)) {
-          const dy = Math.abs((prevItem.transform[5] || 0) - (it.transform[5] || 0));
-          const prevRight = (prevItem.transform[4] || 0) + (prevItem.width || 0);
-          const dx = (it.transform[4] || 0) - prevRight;
-          if (dy > 3 || dx > 1.5 || dx < -4) itemGap = true;
+          // Rotation-aware gap detection: project displacement onto previous item's baseline vector
+          const a0 = prevItem.transform[0] || 0;
+          const b0 = prevItem.transform[1] || 0;
+          const len0 = Math.hypot(a0, b0);
+          const pux = len0 > 1e-6 ? a0 / len0 : 1;
+          const puy = len0 > 1e-6 ? b0 / len0 : 0;
+          const dxRaw = (it.transform[4] || 0) - (prevItem.transform[4] || 0);
+          const dyRaw = (it.transform[5] || 0) - (prevItem.transform[5] || 0);
+          const dParallel = dxRaw * pux + dyRaw * puy;
+          const dPerp = Math.abs(-dxRaw * puy + dyRaw * pux);
+          const gap = dParallel - (prevItem.width || 0);
+          if (dPerp > 3 || gap > 1.5 || gap < -4) itemGap = true;
         }
         let pendingGap = itemGap;
         const normed = raw
@@ -3260,29 +3276,78 @@
       if (!item || !item.str) return null;
       const vp = ent.viewport;
       const tx = window.pdfjsLib.Util.transform(vp.transform, item.transform);
-      const h = Math.max(10, Math.hypot(tx[2], tx[3]) || (item.height * this.scale) || 12);
-      const w = Math.max(14, (item.width || (item.str.length * 5)) * this.scale);
-      return { left: tx[4] - 2, top: tx[5] - h - 1, width: w + 4, height: h + 4 };
+      const [a, b, c, d, e, f] = tx;
+
+      // Baseline unit vector in viewport CSS pixel coordinates (handles 0°, 90°, 180°, 270°, & arbitrary angles)
+      const lenX = Math.hypot(a, b);
+      const ux = lenX > 1e-6 ? a / lenX : 1;
+      const uy = lenX > 1e-6 ? b / lenX : 0;
+
+      // Advance length along baseline in viewport CSS pixels
+      const adv = Math.max(8, (item.width || (item.str.length * 5)) * this.scale);
+      const vx = ux * adv;
+      const vy = uy * adv;
+
+      // Ascender vector (baseline -> glyph top) in CSS pixels; perpendicular fallback = (uy, -ux)
+      let ax = c;
+      let ay = d;
+      const lenY = Math.hypot(ax, ay);
+      const minH = Math.max(10, lenY || (item.height * this.scale) || 12);
+      if (lenY > 1e-6) {
+        const sc = minH / lenY;
+        ax *= sc;
+        ay *= sc;
+      } else {
+        ax = uy * minH;
+        ay = -ux * minH;
+      }
+
+      // Include small descent margin (~15% of glyph height) opposite ascender direction
+      const desc = 0.15;
+      const p0x = e - ax * desc, p0y = f - ay * desc;
+      const p1x = p0x + vx,      p1y = p0y + vy;
+      const p2x = e + ax,        p2y = f + ay;
+      const p3x = e + vx + ax,   p3y = f + vy + ay;
+
+      const minX = Math.min(p0x, p1x, p2x, p3x) - 2;
+      const maxX = Math.max(p0x, p1x, p2x, p3x) + 2;
+      const minY = Math.min(p0y, p1y, p2y, p3y) - 2;
+      const maxY = Math.max(p0y, p1y, p2y, p3y) + 2;
+      const vertical = Math.abs(uy) > Math.abs(ux);
+      return { left: minX, top: minY, width: maxX - minX, height: maxY - minY, vertical };
     }
 
     _mergeLineRects(rects) {
       if (!rects.length) return [];
-      const sorted = rects.slice().sort((a, b) => a.top - b.top || a.left - b.left);
-      const merged = [Object.assign({}, sorted[0])];
-      for (let i = 1; i < sorted.length; i++) {
-        const cur = sorted[i];
-        const prev = merged[merged.length - 1];
-        if (Math.abs(cur.top - prev.top) < 10 && cur.left <= prev.left + prev.width + 24) {
-          const right = Math.max(prev.left + prev.width, cur.left + cur.width);
-          const bottom = Math.max(prev.top + prev.height, cur.top + cur.height);
-          prev.left = Math.min(prev.left, cur.left);
-          prev.top = Math.min(prev.top, cur.top);
-          prev.width = right - prev.left;
-          prev.height = bottom - prev.top;
-        } else {
-          merged.push(Object.assign({}, cur));
+      const horiz = rects.filter(r => !r.vertical).sort((a, b) => a.top - b.top || a.left - b.left);
+      const vert = rects.filter(r => r.vertical).sort((a, b) => a.left - b.left || a.top - b.top);
+      const merged = [];
+
+      const mergeGroup = (list, isVert) => {
+        if (!list.length) return;
+        const out = [Object.assign({}, list[0])];
+        for (let i = 1; i < list.length; i++) {
+          const cur = list[i];
+          const prev = out[out.length - 1];
+          const sameLine = isVert
+            ? (Math.abs(cur.left - prev.left) < 10 && cur.top <= prev.top + prev.height + 24)
+            : (Math.abs(cur.top - prev.top) < 10 && cur.left <= prev.left + prev.width + 24);
+          if (sameLine) {
+            const right = Math.max(prev.left + prev.width, cur.left + cur.width);
+            const bottom = Math.max(prev.top + prev.height, cur.top + cur.height);
+            prev.left = Math.min(prev.left, cur.left);
+            prev.top = Math.min(prev.top, cur.top);
+            prev.width = right - prev.left;
+            prev.height = bottom - prev.top;
+          } else {
+            out.push(Object.assign({}, cur));
+          }
         }
-      }
+        merged.push(...out);
+      };
+
+      mergeGroup(horiz, false);
+      mergeGroup(vert, true);
       return merged;
     }
 
@@ -3511,35 +3576,114 @@
     return null;
   }
 
-  function highlightFlagInContainer(container, tableId, locationStr, candidates) {
+  function normCellMatchText(s) {
+    return String(s || "")
+      .toLowerCase()
+      .replace(/[–—−]/g, "-")
+      .replace(/\s+/g, "")
+      .trim();
+  }
+
+  function cellMatchesAnyNeedle(cellEl, needles) {
+    if (!cellEl || !needles || !needles.length) return false;
+    const cellNorm = normCellMatchText(cellEl.textContent);
+    if (!cellNorm) return false;
+    for (const nd of needles) {
+      const nNorm = normCellMatchText(nd);
+      if (nNorm.length >= 2 && cellNorm.includes(nNorm)) return true;
+    }
+    return false;
+  }
+
+  function highlightFlagInContainer(container, tableId, locationStr, candidates, rowLabelHint = "") {
     container.querySelectorAll(".flag-target").forEach(el => el.classList.remove("flag-target"));
     container.querySelectorAll(".flag-cell").forEach(el => el.classList.remove("flag-cell"));
     unwrapMarks(container, "flag-hit");
 
     let targetEl = null;
+    let tableWrap = null;
+    let matchedCell = null;
+
     if (tableId) {
       const tw = container.querySelector(`[data-table-id="${CSS.escape(tableId)}"]`);
       if (tw) {
+        tableWrap = tw;
         tw.classList.add("flag-target");
         targetEl = tw;
         const mRow = (locationStr || "").match(/row=(\d+)/);
         const mCol = (locationStr || "").match(/col=(\d+)/);
+        const targetCol = mCol ? parseInt(mCol[1], 10) : null;
+        const cellNeedles = (candidates || []).filter(c => c && String(c).trim().length >= 2);
+
         if (mRow && mCol) {
-          const cell = tw.querySelector(`tbody tr[data-row="${mRow[1]}"] [data-col="${mCol[1]}"]`);
-          if (cell) {
-            cell.classList.add("flag-cell");
-            targetEl = cell;
+          const coordCell = tw.querySelector(`tr[data-row="${mRow[1]}"] [data-col="${mCol[1]}"]`);
+          // Only trust coordinate lookup when cell text matches the flagged value (or no cell-level needle exists)
+          if (coordCell && (!cellNeedles.length || cellMatchesAnyNeedle(coordCell, cellNeedles))) {
+            matchedCell = coordCell;
           }
+        }
+
+        // Fallback 1: Row-label-anchored cell search inside the target table (immune to spacer-row / rowspan / dedup drift!)
+        if (!matchedCell && cellNeedles.length) {
+          const rowHintNorm = normCellMatchText(rowLabelHint);
+          const allBodyRows = Array.from(tw.querySelectorAll("tbody tr, table > tr"));
+          const pickBestInRow = (tr) => {
+            const cells = Array.from(tr.querySelectorAll("td, th")).filter(c => cellMatchesAnyNeedle(c, cellNeedles));
+            if (!cells.length) return null;
+            if (targetCol !== null) {
+              cells.sort((a, b) => {
+                const ca = parseInt(a.getAttribute("data-col") || "999", 10);
+                const cb = parseInt(b.getAttribute("data-col") || "999", 10);
+                return Math.abs(ca - targetCol) - Math.abs(cb - targetCol);
+              });
+            }
+            return cells[0];
+          };
+
+          if (rowHintNorm.length >= 3) {
+            for (const tr of allBodyRows) {
+              const firstCell = tr.querySelector("td, th");
+              if (!firstCell) continue;
+              const lblNorm = normCellMatchText(firstCell.textContent);
+              if (lblNorm && (lblNorm.includes(rowHintNorm) || rowHintNorm.includes(lblNorm))) {
+                const hitCell = pickBestInRow(tr);
+                if (hitCell) { matchedCell = hitCell; break; }
+              }
+            }
+          }
+
+          // Fallback 2: Any cell in the target table matching the needle (preferring expected column)
+          if (!matchedCell) {
+            const allMatching = Array.from(tw.querySelectorAll("tbody td, tbody th, table > tr > td, table > tr > th"))
+              .filter(c => cellMatchesAnyNeedle(c, cellNeedles));
+            if (allMatching.length) {
+              if (targetCol !== null) {
+                allMatching.sort((a, b) => {
+                  const ca = parseInt(a.getAttribute("data-col") || "999", 10);
+                  const cb = parseInt(b.getAttribute("data-col") || "999", 10);
+                  return Math.abs(ca - targetCol) - Math.abs(cb - targetCol);
+                });
+              }
+              matchedCell = allMatching[0];
+            }
+          }
+        }
+
+        if (matchedCell) {
+          matchedCell.classList.add("flag-cell");
+          targetEl = matchedCell;
         }
       }
     }
 
-    const searchRoot = targetEl || container;
+    // Highlight exact substring inside matched cell (or table/container if no specific cell was verified)
+    const searchRoot = matchedCell || tableWrap || container;
+    let subHit = null;
     for (const needle of candidates) {
       const hit = highlightFirstSubstring(searchRoot, needle, "flag-hit");
-      if (hit) { targetEl = hit; break; }
+      if (hit) { subHit = hit; targetEl = hit; break; }
     }
-    if (!targetEl && candidates.length) {
+    if (!subHit && !matchedCell && candidates.length) {
       for (const needle of candidates) {
         const hit = highlightFirstSubstring(container, needle, "flag-hit");
         if (hit) { targetEl = hit; break; }
@@ -3552,10 +3696,17 @@
 
   function highlightFlagInPaper(item) {
     const candidates = [];
-    if (item.search_hint && item.search_hint.length >= 4) candidates.push(item.search_hint);
+    if (item.search_hint && item.search_hint.length >= 3) candidates.push(item.search_hint);
     if (item.raw_text && item.raw_text.length >= 4 && item.raw_text !== item.search_hint) candidates.push(item.raw_text);
     if (item.reported_value && item.reported_value.length >= 4) candidates.push(item.reported_value);
-    highlightFlagInContainer(paperScroll, item.table_id, item.location, candidates);
+    let rowLabelHint = "";
+    const raw = String(item.raw_text || "");
+    if (raw.includes(":") && (raw.includes("(arm N=") || (item.location || "").startsWith("table:"))) {
+      const beforeArm = raw.split("(arm N=")[0].trim();
+      const colonIdx = beforeArm.lastIndexOf(":");
+      if (colonIdx > 0) rowLabelHint = beforeArm.slice(0, colonIdx).trim();
+    }
+    highlightFlagInContainer(paperScroll, item.table_id, item.location, candidates, rowLabelHint);
   }
 
   function renderPaperHtmlInto(container, paper, fallbackTitle = "", fallbackJournal = "", fallbackYear = "", fallbackNotice = "") {
@@ -3715,6 +3866,15 @@
     }
 
     const reqPmid = item.pmid;
+    // Clear stale "Find in paper" query when switching to a different article (keep when toggling PDF <-> Article on same paper)
+    if (state.currentPaperPmid && state.currentPaperPmid !== reqPmid && paperSearch.value) {
+      paperSearch.value = "";
+      searchCount.textContent = "";
+      primaryPdf.searchHits = [];
+      primaryPdf.searchIdx = -1;
+      state.searchMatches = [];
+      state.searchIdx = -1;
+    }
     let pdfFallbackNotice = "";
 
     // 1. Official PMC PDF mode (XP-themed PDF.js viewer with collapsible pages & auto error jump!)

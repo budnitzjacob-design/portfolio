@@ -1,0 +1,60 @@
+{
+  "entry": {
+    "id": "labeled-reconfiguration-of-minimum-covering-witnesses",
+    "title": "Labeled Reconfiguration of Minimum Covering Witnesses",
+    "scope": "For an affine d-parallelotope with k^d \u2264 n < (k+1)^d, any two minimum witnesses with a prescribed endpoint matching admit a continuous motion through minimum witnesses exactly when their coordinatewise floors are connected by labeled slides into vacant grid vertices.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/labeled-reconfiguration-of-minimum-covering-witnesses.pdf",
+      "manuscripts/sources/labeled-reconfiguration-of-minimum-covering-witnesses.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.labeled_joined_iff_slides",
+      "SimplexWitness.Parallelotope.labeled_connectedComponent_iff_slides",
+      "SimplexWitness.Parallelotope.floor_latticeConfig",
+      "SimplexWitness.Parallelotope.affine_witness_tuples_image",
+      "SimplexWitness.Parallelotope.affine_labeled_witness_joined_iff"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay. The Lean statement verifies both directions for continuous paths with fixed labels, including the affine witness application."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.labeled_joined_iff_slides": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.labeled_connectedComponent_iff_slides": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.floor_latticeConfig": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.affine_witness_tuples_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.affine_labeled_witness_joined_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "priority": {
+    "assessment": "Planar hard-square reachability follows from earlier work. Priority is provisional for the all-dimensional minimum-witness formulation and its application with a prescribed endpoint matching.",
+    "planar_packing_topology": "https://doi.org/10.2140/agt.2023.23.2593",
+    "planar_reconfiguration": "https://doi.org/10.4230/LIPIcs.SoCG.2025.1",
+    "labeled_pebble_motion": "https://doi.org/10.1109/SFCS.1984.715921",
+    "parallelotope_witnesses": "https://jacobbudnitz.com/mathematics/optimal-essential-covers-and-minimum-witnesses-for-parallelotopes/",
+    "unlabeled_witness_paths": "https://jacobbudnitz.com/mathematics/continuous-reconfiguration-of-minimum-covering-witnesses/"
+  }
+}

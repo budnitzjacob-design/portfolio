@@ -368,8 +368,19 @@
     return Math.round(scaled) / f;
   }
 
-  function matchesRounded(val, target, d) {
+  function matchesRounded(val, target, d, rule = "any") {
     const eps = 1e-11;
+    const f = Math.pow(10, d);
+    if (rule === "truncate") {
+      const tr = val >= 0 ? Math.floor(val * f + 1e-12) / f : Math.ceil(val * f - 1e-12) / f;
+      return Math.abs(tr - target) < eps;
+    }
+    if (rule === "half_up") {
+      return Math.abs(roundHalfUp(val, d) - target) < eps;
+    }
+    if (rule === "half_even") {
+      return Math.abs(roundHalfEven(val, d) - target) < eps;
+    }
     return (
       Math.abs(roundHalfUp(val, d) - target) < eps ||
       Math.abs(roundHalfEven(val, d) - target) < eps ||
@@ -377,42 +388,43 @@
     );
   }
 
-  function grimPossible(meanStr, n, items = 1) {
+  function grimPossible(meanStr, n, items = 1, rule = "any") {
     const m = toFloat(meanStr, null);
     if (m === null || n < 1 || items < 1) return [false, true];
     const d = decimalPlaces(meanStr);
     const denom = n * items;
     const hasPower = denom < Math.pow(10, d);
     if (!hasPower) return [false, true];
-    const hw = 0.5 * Math.pow(10, -d) + 1e-9;
-    const lo = Math.ceil((m - hw) * denom - 1e-9);
-    const hi = Math.floor((m + hw) * denom + 1e-9);
+    const pad = rule === "any" ? (0.5 * Math.pow(10, -d) + 1e-9) : Math.pow(10, -d);
+    const lo = Math.floor((m - pad) * denom);
+    const hi = Math.ceil((m + pad) * denom);
     for (let s = lo; s <= hi; s++) {
-      if (matchesRounded(s / denom, m, d)) return [true, true];
+      if (matchesRounded(s / denom, m, d, rule)) return [true, true];
     }
     return [true, false];
   }
 
-  function grimmerPossible(meanStr, sdStr, n, ddof = 1) {
+  function grimmerPossible(meanStr, sdStr, n, ddof = 1, rule = "any") {
     const m = toFloat(meanStr, null);
     const sd = toFloat(sdStr, null);
     if (m === null || sd === null || n < 2 || sd < 0) return [false, true];
     const dM = decimalPlaces(meanStr);
     const dS = decimalPlaces(sdStr);
+    if (dS === 0) return [false, true];
     if (n >= Math.pow(10, Math.max(dM, dS) + 1)) return [false, true];
 
-    const hwM = 0.5 * Math.pow(10, -dM) + 1e-9;
-    const hwS = 0.5 * Math.pow(10, -dS) + 1e-9;
-    const sLo = Math.ceil((m - hwM) * n - 1e-9);
-    const sHi = Math.floor((m + hwM) * n + 1e-9);
-    const sdLo = Math.max(0, sd - hwS);
-    const sdHi = sd + hwS;
+    const padM = rule === "any" ? (0.5 * Math.pow(10, -dM) + 1e-9) : Math.pow(10, -dM);
+    const padS = rule === "any" ? (0.5 * Math.pow(10, -dS) + 1e-9) : Math.pow(10, -dS);
+    const sLo = Math.floor((m - padM) * n);
+    const sHi = Math.ceil((m + padM) * n);
+    const sdLo = Math.max(0, sd - padS);
+    const sdHi = sd + padS;
     const df = n - ddof;
     if (df <= 0) return [false, true];
 
     for (let S = sLo; S <= sHi; S++) {
       const realMean = S / n;
-      if (!matchesRounded(realMean, m, dM)) continue;
+      if (!matchesRounded(realMean, m, dM, rule)) continue;
       // Sum of squares SS = sum(x_i^2) must be an integer with same parity as S
       const base = (S * S) / n;
       const ssMin = Math.ceil(df * sdLo * sdLo + base - 1e-9);
@@ -423,29 +435,29 @@
         const varNum = SS - base;
         if (varNum < -1e-12) continue;
         const candSd = Math.sqrt(Math.max(0, varNum) / df);
-        if (matchesRounded(candSd, sd, dS)) return [true, true];
+        if (matchesRounded(candSd, sd, dS, rule)) return [true, true];
       }
     }
     return [true, false];
   }
 
-  function debitPossible(meanStr, sdStr, n, ddof = 1, asSe = false) {
+  function debitPossible(meanStr, sdStr, n, ddof = 1, asSe = false, rule = "any") {
     const m = toFloat(meanStr, null);
     const sd = toFloat(sdStr, null);
     if (m === null || sd === null || n < 2 || m < 0 || m > 1 || sd < 0) return [false, true];
     const dM = decimalPlaces(meanStr);
     const dS = decimalPlaces(sdStr);
-    const hwM = 0.5 * Math.pow(10, -dM) + 1e-9;
-    const kLo = Math.max(0, Math.ceil((m - hwM) * n - 1e-9));
-    const kHi = Math.min(n, Math.floor((m + hwM) * n + 1e-9));
+    const padM = rule === "any" ? (0.5 * Math.pow(10, -dM) + 1e-9) : Math.pow(10, -dM);
+    const kLo = Math.max(0, Math.floor((m - padM) * n));
+    const kHi = Math.min(n, Math.ceil((m + padM) * n));
     const df = n - ddof;
     if (df <= 0) return [false, true];
     for (let k = kLo; k <= kHi; k++) {
-      if (!matchesRounded(k / n, m, dM)) continue;
+      if (!matchesRounded(k / n, m, dM, rule)) continue;
       const v = (k * (n - k)) / (n * df);
       const sVal = Math.sqrt(Math.max(0, v));
       const cmp = asSe ? sVal / Math.sqrt(n) : sVal;
-      if (matchesRounded(cmp, sd, dS)) return [true, true];
+      if (matchesRounded(cmp, sd, dS, rule)) return [true, true];
     }
     return [true, false];
   }
@@ -965,19 +977,34 @@
     const sdStr = String(payload.sd ?? "").trim().replace(/−/g, "-");
     const n = toInt(payload.n);
     const items = Math.max(1, toInt(payload.items, 1) || 1);
+    let testMode = String(payload.test_mode ?? "all").trim().toLowerCase();
+    if (!["all", "grim", "grimmer", "debit"].includes(testMode)) testMode = "all";
+    let spreadType = String(payload.spread_type ?? "sd_sample").trim().toLowerCase();
+    if (!["sd_sample", "sd_pop", "se"].includes(spreadType)) spreadType = "sd_sample";
+    let rounding = String(payload.rounding ?? "any").trim().toLowerCase();
+    if (!["any", "half_up", "half_even", "truncate"].includes(rounding)) rounding = "any";
+
     const mVal = toFloat(meanStr);
     if (mVal === null || n === null || n < 2) return { error: "Enter a Mean (with decimals) and integer N >= 2." };
 
     const dM = decimalPlaces(meanStr);
     const denom = n * items;
-    const [hasPower, isPoss] = grimPossible(meanStr, n, items);
+    const [hasPower, isPoss] = grimPossible(meanStr, n, items, rounding);
     const sLo = Math.floor(mVal * denom), sHi = Math.ceil(mVal * denom);
     const fmtD = Math.max(dM, 2);
     const nearestSet = sLo === sHi ? [sLo] : [sLo, sHi];
+    const activeTests = [];
+    if (testMode === "all" || testMode === "grim") activeTests.push("GRIM");
+
     const out = {
+      test_mode: testMode,
+      spread_type: spreadType,
+      rounding,
+      active_tests: activeTests,
       grim_has_power: hasPower,
       grim_possible: isPoss,
       denom,
+      items,
       decimals: dM,
       nearest_valid_means: nearestSet.map(s => ({ sum: s, mean: (s / denom).toFixed(fmtD) })),
       grim_alt_n_possible: [],
@@ -985,31 +1012,65 @@
 
     for (const nTry of [n - 1, n - 2, n - 3, n + 1]) {
       if (nTry < 2) continue;
-      const [hp, ok] = grimPossible(meanStr, nTry, items);
+      const [hp, ok] = grimPossible(meanStr, nTry, items, rounding);
       if (ok) out.grim_alt_n_possible.push({ n: nTry, has_power: hp });
     }
 
     const sdVal = toFloat(sdStr);
-    if (sdStr && sdVal !== null && items === 1) {
-      const [gHp, gOk] = grimmerPossible(meanStr, sdStr, n, 1);
-      const [, g0Ok] = grimmerPossible(meanStr, sdStr, n, 0);
+    const hasSd = Boolean(sdStr && sdVal !== null);
+    out.has_sd = hasSd;
+    out.sd_decimals = hasSd ? decimalPlaces(sdStr) : 0;
+
+    if (hasSd && items === 1) {
       const dS = decimalPlaces(sdStr);
+      const [gHp, gOk] = grimmerPossible(meanStr, sdStr, n, 1, rounding);
+      const [g0Hp, g0Ok] = grimmerPossible(meanStr, sdStr, n, 0, rounding);
       const seAsSd = (sdVal * Math.sqrt(n)).toFixed(Math.max(dS, 2));
-      const [, seOk] = grimmerPossible(meanStr, seAsSd, n, 1);
-      out.grimmer_has_power = gHp;
+      const [seHp, seOk] = grimmerPossible(meanStr, seAsSd, n, 1, rounding);
+
+      if (testMode === "all" || testMode === "grimmer") activeTests.push("GRIMMER");
+      out.grimmer_has_power = spreadType === "sd_sample" ? gHp : (spreadType === "sd_pop" ? g0Hp : seHp);
+      out.grimmer_primary_possible = spreadType === "sd_sample" ? gOk : (spreadType === "sd_pop" ? g0Ok : seOk);
       out.grimmer_sample_possible = gOk;
       out.grimmer_pop_possible = g0Ok;
       out.grimmer_if_se_possible = seOk;
       out.sd_if_se = roundTo(sdVal * Math.sqrt(n), Math.max(dS, 2));
 
       if (mVal >= 0 && mVal <= 1) {
-        const [, dbOk] = debitPossible(meanStr, sdStr, n, 1, false);
-        const [, dbSeOk] = debitPossible(meanStr, sdStr, n, 1, true);
+        if (testMode === "all" || testMode === "debit") activeTests.push("DEBIT");
+        const [dbHp, dbOk] = debitPossible(meanStr, sdStr, n, 1, false, rounding);
+        const [, dbPopOk] = debitPossible(meanStr, sdStr, n, 0, false, rounding);
+        const [, dbSeOk] = debitPossible(meanStr, sdStr, n, 1, true, rounding);
+        const k1 = Math.max(0, Math.min(n, Math.round(mVal * n)));
+        const expSdSamp = Math.sqrt(Math.max(0, (k1 * (n - k1)) / (n * (n - 1))));
+        const expSdPop = Math.sqrt(Math.max(0, (k1 * (n - k1)) / (n * n)));
+        const expSe = expSdSamp / Math.sqrt(n);
+        const expPrimary = spreadType === "sd_sample" ? expSdSamp : (spreadType === "sd_pop" ? expSdPop : expSe);
+        const primaryDebitOk = spreadType === "sd_sample" ? dbOk : (spreadType === "sd_pop" ? dbPopOk : dbSeOk);
+        const prec = Math.max(dS, 4);
         out.debit_applicable = true;
+        out.debit_has_power = dbHp;
         out.debit_possible = dbOk;
+        out.debit_pop_possible = dbPopOk;
         out.debit_if_se_possible = dbSeOk;
+        out.debit_primary_possible = primaryDebitOk;
+        out.debit_implied_ones = k1;
+        out.debit_expected_sd = roundTo(expSdSamp, prec);
+        out.debit_expected_pop_sd = roundTo(expSdPop, prec);
+        out.debit_expected_se = roundTo(expSe, prec);
+        out.debit_expected_primary = roundTo(expPrimary, prec);
       } else {
         out.debit_applicable = false;
+        out.debit_reason = "Mean must be between 0 and 1 for binary (0/1) data.";
+      }
+    } else {
+      out.debit_applicable = false;
+      if (!hasSd) {
+        out.grimmer_reason = "Enter SD or SE to run GRIMMER.";
+        out.debit_reason = "Enter SD or SE (with Mean in 0–1) to run DEBIT.";
+      } else if (items > 1) {
+        out.grimmer_reason = "GRIMMER requires Scale Items k = 1.";
+        out.debit_reason = "DEBIT requires Scale Items k = 1 (binary 0/1).";
       }
     }
     return out;

@@ -1,0 +1,76 @@
+{
+  "entry": {
+    "id": "cubical-homotopy-model-for-minimum-covering-witnesses",
+    "title": "A Cubical Homotopy Model for Minimum Covering Witnesses",
+    "scope": "In every dimension and for every copy count, the space of labeled minimum witnesses for an affine parallelotope is homotopy equivalent to the union of grid cells consisting entirely of minimum witnesses in normalized coordinates. For unordered witnesses the equivalence uses the quotient of the same finite complex by relabeling.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/cubical-homotopy-model-for-minimum-covering-witnesses.pdf",
+      "manuscripts/sources/cubical-homotopy-model-for-minimum-covering-witnesses.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.rampConfig_cubical",
+      "SimplexWitness.Parallelotope.rampBlend_mem_cell",
+      "SimplexWitness.Parallelotope.rampConfig_perm",
+      "SimplexWitness.Parallelotope.rampBlend_perm",
+      "SimplexWitness.Parallelotope.cubical_homotopyEquiv",
+      "SimplexWitness.Parallelotope.unlabeled_cubical_homotopyEquiv",
+      "SimplexWitness.Parallelotope.affine_witness_cubical_homotopyEquiv",
+      "SimplexWitness.Parallelotope.affine_unlabeled_witness_cubical_homotopyEquiv"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay. The Lean statements verify both homotopy-inverse identities, including the unordered quotient and both affine witness applications."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.rampConfig_cubical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.rampBlend_mem_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.rampConfig_perm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.rampBlend_perm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.cubical_homotopyEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.unlabeled_cubical_homotopyEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.affine_witness_cubical_homotopyEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.affine_unlabeled_witness_cubical_homotopyEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "priority": {
+    "assessment": "Alpert et al. previously established a planar cubical deformation retraction for ordered hard squares. Priority for this explicit all-dimensional compression and its covering-witness application is provisional.",
+    "planar_cubical_deformation_retraction": "https://doi.org/10.2140/agt.2023.23.2593",
+    "parallelotope_witnesses": "https://jacobbudnitz.com/mathematics/optimal-essential-covers-and-minimum-witnesses-for-parallelotopes/",
+    "labeled_witness_paths": "https://jacobbudnitz.com/mathematics/labeled-reconfiguration-of-minimum-covering-witnesses/"
+  }
+}

@@ -2,6 +2,34 @@
   "entry": {
     "id": "blocked-gaps",
     "title": "Blocked Insertion Positions at Both Ends of Square-Free Words",
+    "status": "Main theorem checked",
+    "scope": "The December 27 supplement proves an explicit sufficient length of 8(t+90)(4·2ᵗ)^(k−3)+16 for k ≥ 4. Lean checks both ends, every length above or at the threshold, all k insertion choices, and square-freeness of the whole word. All 13 modules passed kernel replay.",
+    "artifacts": [
+      "manuscripts/blocked-gaps-layers.pdf",
+      "lean-verification/blocked-gaps-lean-supplement.zip",
+      "manuscripts/blocked-gaps.pdf",
+      "manuscripts/sources/blocked-gaps.zip"
+    ],
+    "declarations": [
+      "Rim.windows",
+      "Rim.question7"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842, separate leanchecker replay of each module. The supplemental proof is independent of the December 19 proof."
+  },
+  "file_sha256": {
+    "manuscripts/blocked-gaps-layers.pdf": "887254579384d0239f5b96d6ae114cc95c962342f6cb6c0971f724b0d847749d",
+    "lean-verification/blocked-gaps-lean-supplement.zip": "b4c92c53407cb9d9407a7ed1b7d980673be151a49d0e192d57f21797fbea5401",
+    "manuscripts/blocked-gaps.pdf": "23363f58fe31bb67a0fd09e2e44415c9570fd2698edefc0cd00ae627e7c08ae4",
+    "manuscripts/sources/blocked-gaps.zip": "1ec119cf51c6afdf47f00d2ec4ae771c6f18795268ded4b877b2c43868b9997e"
+  },
+  "previous_review": {
+    "id": "blocked-gaps",
+    "title": "Blocked Insertion Positions at Both Ends of Square-Free Words",
     "status": "Written proof",
     "scope": "The marker construction and the joining argument are proved in the manuscript. Python checks finite examples over four to six letters. No Lean proof is claimed.",
     "artifacts": [
@@ -9,8 +37,32 @@
       "manuscripts/sources/blocked-gaps.zip"
     ]
   },
-  "file_sha256": {
-    "manuscripts/blocked-gaps.pdf": "23363f58fe31bb67a0fd09e2e44415c9570fd2698edefc0cd00ae627e7c08ae4",
-    "manuscripts/sources/blocked-gaps.zip": "1ec119cf51c6afdf47f00d2ec4ae771c6f18795268ded4b877b2c43868b9997e"
+  "archive_member_sha256": {
+    "lean-verification/blocked-gaps-lean-supplement.zip": {
+      "Bounded.lean": "858cf4d5b5ca728e239b4552c2284493bd386bbc020a712daa2d53c590a38541",
+      "Code.lean": "84e35f5baf1df7de05972e0b753e5763bb22da5e395f1f21b847bbc58c7f2119",
+      "Data.lean": "20fb8e534d085962d0d2482e06529397132878c716805ca7f4729190400c658a",
+      "Ends.lean": "3af39489ada81b4978458f71497667fb5e36c2dc765a740119b48900c293ff1d",
+      "Growth.lean": "fe4791e0b5e0d2aa071598754c247b2272a1c30f15b6911ad65b1ea1950b68fd",
+      "Layer.lean": "17759662a79794c36e528d62d1889ca2b369ed073257757418988b2a1100f61a",
+      "Locks.lean": "2537348a26b9d6286a39cba1e780e9ba4824934b5bee7052636f1723942620c4",
+      "Origin.lean": "a63bf4130ea98a537f119a87d49f3db868c220a0c3d182655ffe0497e48df3e9",
+      "README.md": "349323e18b0076360f0cb7919d30cb6935432b2a916df8c3323bd49b02c78b1e",
+      "Short.lean": "76270440ed5f12593b8327f6443c4af07d4a358b2f496fb52ee71dbec792a67e",
+      "Tape.lean": "7e808e889a68a096d0e248a166e5b1417817a9294d91dd14848aa8b6c14b9d9d",
+      "Ternary.lean": "affd6c8795bd22cfa0f4bb45f8af13c617b865560445b539ce8833d30a827c95",
+      "Windows.lean": "c6f29a5bb3cfb2792267a2c72361d6f3760676b832c4506daec5216af4d1f3a0",
+      "Words.lean": "3bc3a4fea131e92d9fa26b5ed7cda136ec24fe079ccf75950315fec5d8f0bec4",
+      "audit.log": "ea69c6c144066282ba59f6e21537f4a730f3c7fb7b90cf70d767b7517f9a06d0",
+      "audit.py": "79302483163171866364c7788d40638447828c088b11e2cb659858901ea7c978",
+      "blocked-gaps-layers.tex": "240981b06cd3ebce835c94cc459495f19cb3446c801dda4533eb297be6b58c02",
+      "check.sh": "8ef9d90c23de51fde05602f1bd36023f2c8f68c07d3cc7cda83f88e8e2a2466d",
+      "generator/look.py": "16a14a2fb869b63e89e7b904085cba2c72ad91345d131f4b3f25766dee99ca42",
+      "generator/make.py": "b63d76b7d6427b7c840d85b973da64b445f650f0e464143e65cdc62205a7c2b1",
+      "generator/test.py": "94c51078f2f672f1f4ae83c17976ed9bddab67f0c843aa13c18eb71384b41d6f",
+      "tables.log": "5bd2ef25e47c2b57b56012641d18c552830e6f3bd142da52436361a15e773a6e",
+      "verified.log": "4effc9fbed3b30a7ffcd6009411a05f8fe104e9a4b20f4c423310452de21ae88",
+      "SHA256SUMS": "4a20ac2b4e5e66901a78d48d48afbb2d947706e38cfb81d453e9b825bd5e98ba"
+    }
   }
 }

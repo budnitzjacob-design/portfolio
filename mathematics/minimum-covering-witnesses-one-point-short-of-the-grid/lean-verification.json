@@ -1,0 +1,56 @@
+{
+  "entry": {
+    "id": "minimum-covering-witnesses-one-point-short-of-the-grid",
+    "title": "Minimum Covering Witnesses One Point Short of the Grid",
+    "scope": "For d \u2265 2, k \u2265 1 and n = (k+1)\u1d48\u22122, the optimal n-copy scale of any affine parallelotope is 1/k. Every minimum witness agrees with the integer grid off one coordinate line, where k+1 grid points are replaced by k points at pairwise distance at least one. Every such replacement is a witness.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/minimum-covering-witnesses-one-point-short-of-the-grid.pdf",
+      "manuscripts/sources/minimum-covering-witnesses-one-point-short-of-the-grid.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.next_to_top_minimum_witness_iff",
+      "SimplexWitness.Parallelotope.one_line_has_k_points",
+      "SimplexWitness.Parallelotope.affine_next_to_top_optimal",
+      "SimplexWitness.Parallelotope.affine_next_to_top_minimum_witness_iff"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay. The proofs use exact inequalities and finite cardinality. No native decision."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.next_to_top_minimum_witness_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.one_line_has_k_points": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.affine_next_to_top_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.affine_next_to_top_minimum_witness_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Provisional priority for the complete one-line classification and its application to minimum covering witnesses. Earlier work establishes finite attainment and the general unit-separation criterion.",
+    "cube_packing": "https://arxiv.org/abs/math/0610693",
+    "parallelotope_witnesses": "https://jacobbudnitz.com/mathematics/optimal-essential-covers-and-minimum-witnesses-for-parallelotopes/",
+    "finite_attainment": "https://doi.org/10.3390/math14234364"
+  },
+  "file_sha256": {
+    "manuscripts/minimum-covering-witnesses-one-point-short-of-the-grid.pdf": "4ae39e6a5a96f0b929ee0f38fe8ae130b629192f0cbb12dd2e78073ec2739141",
+    "manuscripts/sources/minimum-covering-witnesses-one-point-short-of-the-grid.zip": "ac890caad6d8ec67d31c4afcc4ebdb022d73580b9f2f8fbf261f4cb110f53232"
+  }
+}

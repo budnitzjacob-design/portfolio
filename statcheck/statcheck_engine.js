@@ -354,18 +354,20 @@
    * ====================================================================== */
   function roundHalfUp(val, d) {
     const f = Math.pow(10, d);
-    return Math.floor(val * f + 0.5 + 1e-12) / f;
+    const sgn = val < 0 ? -1 : 1;
+    return sgn * Math.floor(Math.abs(val) * f + 0.5 + 1e-12) / f;
   }
 
   function roundHalfEven(val, d) {
     const f = Math.pow(10, d);
-    const scaled = val * f;
+    const sgn = val < 0 ? -1 : 1;
+    const scaled = Math.abs(val) * f;
     const fl = Math.floor(scaled);
     const diff = scaled - fl;
     if (Math.abs(diff - 0.5) < 1e-11) {
-      return (fl % 2 === 0 ? fl : fl + 1) / f;
+      return sgn * (fl % 2 === 0 ? fl : fl + 1) / f;
     }
-    return Math.round(scaled) / f;
+    return sgn * Math.round(scaled) / f;
   }
 
   function matchesRounded(val, target, d, rule = "any") {
@@ -407,7 +409,8 @@
   function grimmerPossible(meanStr, sdStr, n, ddof = 1, rule = "any") {
     const m = toFloat(meanStr, null);
     const sd = toFloat(sdStr, null);
-    if (m === null || sd === null || n < 2 || sd < 0) return [false, true];
+    if (m === null || sd === null || n < 2) return [false, true];
+    if (sd < 0) return [true, false];
     const dM = decimalPlaces(meanStr);
     const dS = decimalPlaces(sdStr);
     if (dS === 0) return [false, true];
@@ -444,7 +447,8 @@
   function debitPossible(meanStr, sdStr, n, ddof = 1, asSe = false, rule = "any") {
     const m = toFloat(meanStr, null);
     const sd = toFloat(sdStr, null);
-    if (m === null || sd === null || n < 2 || m < 0 || m > 1 || sd < 0) return [false, true];
+    if (m === null || sd === null || n < 2) return [false, true];
+    if (m < 0 || m > 1 || sd < 0) return [true, false];
     const dM = decimalPlaces(meanStr);
     const dS = decimalPlaces(sdStr);
     const padM = rule === "any" ? (0.5 * Math.pow(10, -dM) + 1e-9) : Math.pow(10, -dM);

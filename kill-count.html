@@ -408,7 +408,7 @@
 
   <div class="title">
     <!-- The archive builder synchronizes the displayed totals with the ranked rows below. -->
-    <h1 id="kill-title" aria-label="Kill count: 50">KILL COUNT: <span class="num" id="count" aria-hidden="true">50</span></h1>
+    <h1 id="kill-title" aria-label="Kill count: 51">KILL COUNT: <span class="num" id="count" aria-hidden="true">51</span></h1>
     <p class="tagline">
       <svg class="sprite" viewBox="0 0 11 8" aria-hidden="true"></svg>
       <span>CONJECTURES, THEOREMS AND OPEN QUESTIONS SHOT DOWN</span>
@@ -427,7 +427,7 @@
     </div>
     <ol class="list" id="list" tabindex="0" aria-label="Disproved claims. Scrollable list."></ol>
     <div class="board-foot">
-      <span id="tally" aria-live="polite">50 LIKELY PRIORITY</span>
+      <span id="tally" aria-live="polite">51 LIKELY PRIORITY</span>
       <span class="hint" id="hint">SCROLL FOR MORE</span>
     </div>
     <noscript><p>This list needs JavaScript. Public proofs are linked from the <a href="/mathematics" style="color:#35e6ff">proof archive</a>.</p></noscript>
@@ -550,6 +550,9 @@ const KILLS = [
   { group: "priority", who: "AFTD", claim: "OP-2654 on testing compatibility",
     kill: "A twelve-good instance is incompatible although every proper restriction is compatible, so even testing every eleven-good subset can miss the obstruction.",
     links: [{ slug: "partition-rank-compatibility" }], lean: true },
+  { group: "priority", who: "Cruickshank–Dewar–Kitson", claim: "Conjecture 4.20 on algebraic connectivity in the maximum norm",
+    kill: "Ten points in five dimensions give five isomorphic coordinate trees. Each has algebraic connectivity above 3/10, while the balanced double star lies below 3/10.",
+    links: [{ slug: "ten-points" }], lean: true },
   { group: "priority", who: "Wang–Jahanbani", claim: "Conjecture 1 on balanced spiders",
     kill: "A 701-vertex tree has signless Laplacian spectral radius divided by degree-ratio Sombor index above 107/4000. Every spider of the same order scores below 1/40.",
     links: [{ slug: "spider-ratio" }], lean: true },

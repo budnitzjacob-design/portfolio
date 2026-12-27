@@ -1,0 +1,27 @@
+{
+  "entry": {
+    "id": "single-filler-intervals",
+    "title": "Single-Filler Intervals on an Output Tier",
+    "scope": "Lean 4.36.0 verifies the finite-pattern compiler and binary strict separation. The linguistic translation and boundary convention for the inclusion are explained in the paper.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/single-filler-intervals.pdf",
+      "manuscripts/sources/single-filler-intervals.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/single-filler-intervals.pdf": "5cfcd8bf60e3d0fc9e5e76fb1ce1eb3aed6bdc0f3aff4c240192d50824f0dda3",
+    "manuscripts/sources/single-filler-intervals.zip": "c59d56b55f2d16bb5e166faa44ce6e4366104d833f8a6fdb87efe8c78c0a177d"
+  },
+  "archive_member_sha256": {
+    "manuscripts/sources/single-filler-intervals.zip": {
+      "Interval.lean": "4d80492f53124a074fb7508d9c4a3606a75f41c5fe6411b87687cfd50df763e3",
+      "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "lean-report.txt": "64640ef17c5a7128110f7f761e94fc6ed1e7d23d3ffdc83cb73dafb63af7164b",
+      "README.md": "fa97c899ccbf2ff28768e35826c6466d3fa6bfc98aa4116912b14d5f016ce1dd",
+      "paper.tex": "2b9ecae906043d545e933b13c58772b467cd45fe0c96594ff9a88e01ad2c21fa",
+      "automata.js": "f60b29699834e47a9b7e1d591a43b3388173eab8e9e61bf7f89d123733818913",
+      "verify.py": "a7d270a3d0770226105b79079ddedbadbb56ab2b0d5618799ceeb886886ae348"
+    }
+  }
+}

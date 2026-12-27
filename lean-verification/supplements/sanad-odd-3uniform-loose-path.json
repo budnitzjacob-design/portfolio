@@ -2,7 +2,7 @@
   "entry": {
     "id": "sanad-odd-3uniform-loose-path",
     "title": "The Staller-Start Total Domination Game on Loose Paths",
-    "scope": "Lean 4.36.0 checks the main theorem. On a 3-uniform loose path with an odd number m of edges, optimal play lasts exactly m + 1 moves when Staller starts. This settles Conjecture 4.9 of Sanad and coauthors.",
+    "scope": "Lean 4.36.0 checks the main theorem. On a 3-uniform loose path with an odd number m of edges, optimal play lasts exactly m + 1 moves when Staller starts. This settles the odd 3-uniform path case of Conjecture 4.9.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/sanad-odd-3uniform-loose-path.pdf",

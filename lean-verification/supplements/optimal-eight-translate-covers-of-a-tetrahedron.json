@@ -1,0 +1,99 @@
+{
+  "entry": {
+    "id": "optimal-eight-translate-covers-of-a-tetrahedron",
+    "title": "The Optimal Eight-Translate Covers of a Tetrahedron",
+    "scope": "Lean 4.36.0 and standalone replay verify the complete classification for arbitrary affine translations at scale 19/31.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/optimal-eight-translate-covers-of-a-tetrahedron.pdf",
+      "manuscripts/sources/optimal-eight-translate-covers-of-a-tetrahedron.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.EightTetraAffine.affine_rigidity",
+      "SimplexWitness.EightTetraAffine.affine_characterization",
+      "SimplexWitness.EightTetraDistinct.affine_models_iff"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "EightTetraArchive.book_checked._native.native_decide.ax_1_1",
+      "EightTetraConverse.common_minimum._native.native_decide.ax_1_1",
+      "EightTetraConverse.endpoint_check._native.native_decide.ax_1_1",
+      "EightTetraConverse.support_agrees._native.native_decide.ax_1_1",
+      "EightTetraNormalized.orbit_coverage._native.native_decide.ax_1_1",
+      "EightTetraNormalized.row_word._native.native_decide.ax_1_1",
+      "Quot.sound",
+      "big_unique._native.native_decide.ax_1_1",
+      "boundsQ._native.native_decide.ax_1_1",
+      "massQ._native.native_decide.ax_1_1",
+      "model_perms._native.native_decide.ax_1_1",
+      "model_tags_separate._native.native_decide.ax_1_1",
+      "positiveQ._native.native_decide.ax_1_1",
+      "propext",
+      "residual_lt_one._native.native_decide.ax_1_1",
+      "stable_big._native.native_decide.ax_1_1",
+      "stable_last._native.native_decide.ax_1_1",
+      "stable_zero._native.native_decide.ax_1_1",
+      "standardMassQ._native.native_decide.ax_1_1",
+      "tightQ._native.native_decide.ax_1_1",
+      "uniqueQ._native.native_decide.ax_1_1"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay of the full affine statements and normalization and exact certificate modules."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.EightTetraAffine.affine_rigidity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "EightTetraArchive.book_checked._native.native_decide.ax_1_1",
+      "boundsQ._native.native_decide.ax_1_1",
+      "massQ._native.native_decide.ax_1_1",
+      "positiveQ._native.native_decide.ax_1_1",
+      "standardMassQ._native.native_decide.ax_1_1",
+      "tightQ._native.native_decide.ax_1_1",
+      "uniqueQ._native.native_decide.ax_1_1",
+      "model_perms._native.native_decide.ax_1_1",
+      "EightTetraNormalized.orbit_coverage._native.native_decide.ax_1_1",
+      "EightTetraNormalized.row_word._native.native_decide.ax_1_1"
+    ],
+    "SimplexWitness.EightTetraAffine.affine_characterization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "EightTetraArchive.book_checked._native.native_decide.ax_1_1",
+      "EightTetraConverse.common_minimum._native.native_decide.ax_1_1",
+      "EightTetraConverse.endpoint_check._native.native_decide.ax_1_1",
+      "EightTetraConverse.support_agrees._native.native_decide.ax_1_1",
+      "boundsQ._native.native_decide.ax_1_1",
+      "massQ._native.native_decide.ax_1_1",
+      "positiveQ._native.native_decide.ax_1_1",
+      "standardMassQ._native.native_decide.ax_1_1",
+      "tightQ._native.native_decide.ax_1_1",
+      "uniqueQ._native.native_decide.ax_1_1",
+      "model_perms._native.native_decide.ax_1_1",
+      "EightTetraNormalized.orbit_coverage._native.native_decide.ax_1_1",
+      "EightTetraNormalized.row_word._native.native_decide.ax_1_1"
+    ],
+    "SimplexWitness.EightTetraDistinct.affine_models_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "standardMassQ._native.native_decide.ax_1_1",
+      "big_unique._native.native_decide.ax_1_1",
+      "model_tags_separate._native.native_decide.ax_1_1",
+      "residual_lt_one._native.native_decide.ax_1_1",
+      "stable_big._native.native_decide.ax_1_1",
+      "stable_last._native.native_decide.ax_1_1",
+      "stable_zero._native.native_decide.ax_1_1"
+    ]
+  },
+  "equality_coverage": {
+    "representatives": 143,
+    "class_parameter": "closed triangle",
+    "critical_assignments_per_model": 8
+  },
+  "dependency_sha256": {},
+  "file_sha256": {
+    "manuscripts/optimal-eight-translate-covers-of-a-tetrahedron.pdf": "4f4226f9e33e91dff4393064a5f599b61415771df2ae1b2965dd85850e35e53e",
+    "manuscripts/sources/optimal-eight-translate-covers-of-a-tetrahedron.zip": "326ec5e4037d270a6a62f6fe1530caa6f3563e2578e09b05185b4d901f726788"
+  }
+}

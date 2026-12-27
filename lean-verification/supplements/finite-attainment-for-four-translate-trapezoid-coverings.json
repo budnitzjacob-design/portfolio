@@ -2,7 +2,7 @@
   "entry": {
     "id": "finite-attainment-for-four-translate-trapezoid-coverings",
     "title": "Finite Attainment for Four-Translate Trapezoid Coverings",
-    "scope": "Lean 4.36.0 and standalone replay verify the exact four-translate scale and existence of a finite attaining subset with at most seven points for every affine trapezoid with base ratio in [0, 1). The minimum witness has exactly five points from base ratio 2\u2212\u221a2 through all ratios below 1.",
+    "scope": "Lean 4.36.0 and standalone replay verify the exact four-translate scale and existence of a finite attaining subset with at most seven points for every affine trapezoid with base ratio in [0, 1). The minimum witness has exactly five points from base ratio 2\u2212\u221a2 through all ratios below 1. At every positive base ratio below 1/4, the minimum witness has exactly seven points.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/finite-attainment-for-four-translate-trapezoid-coverings.pdf",
@@ -10,14 +10,15 @@
     ],
     "declarations": [
       "SimplexWitness.TrapezoidFour.affine_exact_and_finite_attainment",
-      "SimplexWitness.TrapezoidFour.affine_minimum_five_above_sqrt_boundary"
+      "SimplexWitness.TrapezoidFour.affine_minimum_five_above_sqrt_boundary",
+      "SimplexWitness.TrapezoidFour.affine_plateau_minimum_seven"
     ],
     "axioms": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
-    "method": "Lean 4.36.0 compilation and standalone leanchecker replay of the full affine statements. Both declarations depend only on propext, Classical.choice, and Quot.sound."
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay of the full affine statements. All three declarations depend only on propext, Classical.choice, and Quot.sound."
   },
   "axioms_by_declaration": {
     "SimplexWitness.TrapezoidFour.affine_exact_and_finite_attainment": [
@@ -29,6 +30,11 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "SimplexWitness.TrapezoidFour.affine_plateau_minimum_seven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "priority": {
@@ -36,10 +42,11 @@
     "exact_genuine_trapezoid_scale": "Previously proved by Fudali in 1983",
     "historical_formula": "Theorem 2 and equation (3.11) establish the exact scale. This paper proves existence of an attaining finite subset with at most seven points.",
     "historical_primary_source": "https://doi.org/10.1515/dema-1983-0112",
-    "finite_attainment_primary_source": "https://doi.org/10.3390/math14234364"
+    "finite_attainment_primary_source": "https://doi.org/10.3390/math14234364",
+    "sharp_seven_point_witness_on_open_plateau": "Likely and provisional"
   },
   "file_sha256": {
-    "manuscripts/finite-attainment-for-four-translate-trapezoid-coverings.pdf": "1416f64772a217ec78e3dfef855ff7a096d778a9fdeedceb8925c20b6e604b8b",
-    "manuscripts/sources/finite-attainment-for-four-translate-trapezoid-coverings.zip": "b403b33d1609ea452a7764205d9c214555cfe5fa2e82e3ac1be0ae3322f3b279"
+    "manuscripts/finite-attainment-for-four-translate-trapezoid-coverings.pdf": "ce29ed39c77fa88bbc62fce7ee10b61becc96f07fe529772d90f67fd9ce96c71",
+    "manuscripts/sources/finite-attainment-for-four-translate-trapezoid-coverings.zip": "122dc6da94bae5eb3038cc7cf8159001c505faf81cd762554d1886ee3436e839"
   }
 }

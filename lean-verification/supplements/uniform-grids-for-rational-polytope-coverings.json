@@ -1,0 +1,118 @@
+{
+  "entry": {
+    "id": "uniform-grids-for-rational-polytope-coverings",
+    "title": "Uniform Grids for Rational Polytope Coverings",
+    "scope": "Lean 4.36.0 and standalone replay verify the explicit denominator, the simultaneous preservation of subset fitting and strict fitting, and the finite search domain for bounded polytopes.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/sources/uniform-grids-for-rational-polytope-coverings.zip",
+      "manuscripts/uniform-grids-for-rational-polytope-coverings.pdf"
+    ],
+    "declarations": [
+      "PolytopeGrid.eliminate_spec",
+      "PolytopeGrid.rational_approximation_same_signs",
+      "PolytopeGrid.universal_grid_same_signs",
+      "PolytopeGrid.fitSystem_spec",
+      "PolytopeGrid.rational_sample_same_polyhedral_profile",
+      "PolytopeGrid.universal_polyhedral_profile_grid",
+      "PolytopeGrid.cover_decisions_of_same_profile",
+      "PolytopeGrid.universal_polyhedral_cover_grid",
+      "PolytopeGrid.rational_same_polyhedral_covering",
+      "PolytopeGrid.universal_same_size_witness_grid",
+      "PolytopeGrid.universal_finite_cover_domain",
+      "PolytopeGrid.feasible_on_projection_grid",
+      "PolytopeGrid.sign_grid_explicit",
+      "PolytopeGrid.explicit_polyhedral_cover_grid",
+      "PolytopeGrid.explicit_finite_cover_domain"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 clean compilation and standalone leanchecker replay of all eleven project modules."
+  },
+  "axioms_by_declaration": {
+    "PolytopeGrid.eliminate_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.rational_approximation_same_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.universal_grid_same_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.fitSystem_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.rational_sample_same_polyhedral_profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.universal_polyhedral_profile_grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.cover_decisions_of_same_profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.universal_polyhedral_cover_grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.rational_same_polyhedral_covering": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.universal_same_size_witness_grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.universal_finite_cover_domain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.feasible_on_projection_grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.sign_grid_explicit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.explicit_polyhedral_cover_grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PolytopeGrid.explicit_finite_cover_domain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/sources/uniform-grids-for-rational-polytope-coverings.zip": "1301f277d803d5465cb5557e7a95f5fbb4c4575fbb4534b0b6a4dd2c74d629f7",
+    "manuscripts/uniform-grids-for-rational-polytope-coverings.pdf": "5cf19dee69a31b8eb03a793ecec6cc8ec659d489d0d6575acde9210c074f828c"
+  },
+  "dependency_sha256": {},
+  "recorded_evidence": "uniform-grids-for-rational-polytope-coverings/lean-verification.json"
+}

@@ -1,0 +1,26 @@
+{
+  "entry": {
+    "title": "Two Lean certificates for packing 281 and 316 unit squares",
+    "status": "Main theorem checked",
+    "scope": "Lean 4.36.0 proves both equalities using 513 native evaluations per board. The two companion placements use kernel reduction. The combined theorems were checked against the existing builds.",
+    "id": "square-281-316",
+    "artifacts": [
+      "manuscripts/sources/square-281-316.zip",
+      "manuscripts/square-281-316.pdf"
+    ],
+    "declarations": [
+      "H281.isOptimal_281",
+      "H316.isOptimal_316"
+    ],
+    "method": "Existing published Lean 4.36.0 build and axiom receipts in the proof archive. The registration does not add a new replay."
+  },
+  "recorded_evidence": [
+    "s281/receipts/SUMMARY.txt",
+    "s316/receipts/SUMMARY.txt",
+    "audit.txt"
+  ],
+  "file_sha256": {
+    "manuscripts/sources/square-281-316.zip": "4499ea4065b1b6c92ef997d8a8fd2784a5da179fcc6085a5ba48a99dba64f15a",
+    "manuscripts/square-281-316.pdf": "610ef3f494133b3949f342438252e31645dd92349493ee9832f63d1dc8b8ebcc"
+  }
+}

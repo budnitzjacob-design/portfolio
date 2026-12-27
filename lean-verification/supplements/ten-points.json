@@ -1,0 +1,32 @@
+{
+  "entry": {
+    "id": "ten-points",
+    "title": "Ten Points in the Maximum Norm",
+    "scope": "Lean 4.36.0 proves the strict comparison in dimension five using the variational characterization in Theorem 4.6. The paper separately proves the stronger strict lower bound by principal minors.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/ten-points.pdf",
+      "manuscripts/sources/ten-points.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/ten-points.pdf": "b0d665b9fac6ad3779f9305f6980866c0ad1d8bd0b29b6c9cc31a09938461ca9",
+    "manuscripts/sources/ten-points.zip": "141312dd209c6e8fc638452f04d0387c9fbb8573fb6e1ec56aeaa65f60cd9131"
+  },
+  "archive_member_sha256": {
+    "manuscripts/sources/ten-points.zip": {
+      "paper.tex": "554d21f5714041b927b7e1a06b5de3d36106980a1b173fa88b12d474f48f6394",
+      "paper.pdf": "b0d665b9fac6ad3779f9305f6980866c0ad1d8bd0b29b6c9cc31a09938461ca9",
+      "README.md": "ecd71f051b176396680b8077982a3710ad87324685097e3ea3efaf49eb9cae07",
+      "PRIORITY_DETERMINATION.md": "e9f3b9f46e6251516f0b3a37d83d80cbb451f3af4635fe829622bf17b80dc967",
+      "SHA256SUMS": "26328c7e79a7d1f97068fc354dac50e55fb00e697ab05d31761ec4b64970a6a3",
+      "Solved/CruickshankDewarKitsonAlgebraicConnLinfty.lean": "fe81245c50e3772dbe9880c97456ece8c6ee97cbcb0beec3f321079839217123",
+      "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "lakefile.toml": "b34dc5e648a087d0b19ae1d242f06ad8776cf149af301dd36794a218fcba3569",
+      "CheckCDK.lean": "c7a75e50087a85ade5864f27075ca2763c4a3d1b04b2a325b7de06057d94c615",
+      "receipt.txt": "d9b1a0687ccf4d27eae1f65e208f192fd5913baec64b394e0170d8519d4bfc84",
+      "check_minors.py": "62094ff2b1d951ba0d10e6be7d695b6d46ab422d178c8088cfa4c0b695f487c3"
+    }
+  },
+  "notice": "Lean 4.36.0. See CheckCDK.lean and receipt.txt in the source archive for the axiom report."
+}

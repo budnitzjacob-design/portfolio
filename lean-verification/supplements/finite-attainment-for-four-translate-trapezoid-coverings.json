@@ -2,7 +2,7 @@
   "entry": {
     "id": "finite-attainment-for-four-translate-trapezoid-coverings",
     "title": "Finite Attainment for Four-Translate Trapezoid Coverings",
-    "scope": "Lean 4.36.0 and standalone replay verify the exact four-translate scale and existence of a finite attaining subset with at most seven points for every affine trapezoid with base ratio in [0, 1). The minimum witness has exactly five points from base ratio 2\u2212\u221a2 through all ratios below 1. At every positive base ratio below 1/4, the minimum witness has exactly seven points. The minimum is also exactly seven points from base ratio (3\u2212\u221a5)/2 up to, but excluding, 2\u2212\u221a2.",
+    "scope": "Lean 4.36.0 and standalone replay verify the exact four-translate scale and existence of a finite attaining subset with at most seven points for every affine trapezoid with base ratio in [0, 1). The minimum witness has exactly five points from base ratio 2\u2212\u221a2 through all ratios below 1. At every positive base ratio below 1/4, the minimum witness has exactly seven points. The minimum is also exactly seven points from base ratio (3\u2212\u221a5)/2 up to, but excluding, 2\u2212\u221a2. The four-translate minimum is exactly six points from 1/4 through 2\u2212\u221a3. For base ratios from 1/2 through all ratios below 1, the five- and six-translate scales equal 1/2 and their minimum finite witnesses have six and seven points.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/finite-attainment-for-four-translate-trapezoid-coverings.pdf",
@@ -12,14 +12,17 @@
       "SimplexWitness.TrapezoidFour.affine_exact_and_finite_attainment",
       "SimplexWitness.TrapezoidFour.affine_minimum_five_above_sqrt_boundary",
       "SimplexWitness.TrapezoidFour.affine_plateau_minimum_seven",
-      "SimplexWitness.TrapezoidFour.affine_split_interval_minimum_seven"
+      "SimplexWitness.TrapezoidFour.affine_split_interval_minimum_seven",
+      "SimplexWitness.TrapezoidFour.affine_six_point_interval",
+      "SimplexWitness.TrapezoidHighPlateau.affine_exact_five_or_six"
     ],
     "axioms": [
       "Classical.choice",
       "Quot.sound",
+      "SimplexWitness.TrapezoidFour.JoinedCertificate5.checked._native.native_decide.ax_1_1\u271d",
       "propext"
     ],
-    "method": "Lean 4.36.0 compilation and standalone leanchecker replay of the full affine statements. All four declarations depend only on propext, Classical.choice, and Quot.sound."
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay. The joined range uses native-decide evaluation of one exact integer certificate with real soundness proved in Lean."
   },
   "axioms_by_declaration": {
     "SimplexWitness.TrapezoidFour.affine_exact_and_finite_attainment": [
@@ -41,6 +44,17 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "SimplexWitness.TrapezoidFour.affine_six_point_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "SimplexWitness.TrapezoidFour.JoinedCertificate5.checked._native.native_decide.ax_1_1\u271d"
+    ],
+    "SimplexWitness.TrapezoidHighPlateau.affine_exact_five_or_six": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "priority": {
@@ -50,10 +64,13 @@
     "historical_primary_source": "https://doi.org/10.1515/dema-1983-0112",
     "finite_attainment_primary_source": "https://doi.org/10.3390/math14234364",
     "sharp_seven_point_witness_on_open_plateau": "Likely and provisional",
-    "sharp_seven_point_witness_on_split_interval": "Likely and provisional"
+    "sharp_seven_point_witness_on_split_interval": "Likely and provisional",
+    "sharp_five_and_six_translate_witnesses_on_half_scale_plateau": "Likely and provisional",
+    "sharp_six_point_witness_on_joined_subinterval": "Likely and provisional",
+    "historical_primary_followup": "https://doi.org/10.1515/dema-1983-0207"
   },
   "file_sha256": {
-    "manuscripts/finite-attainment-for-four-translate-trapezoid-coverings.pdf": "d7289e761dca86212deffc9182fcba30887a5c65dae60f9766fa87b547770733",
-    "manuscripts/sources/finite-attainment-for-four-translate-trapezoid-coverings.zip": "572e215d23c010ca8ecec5e2d063cd9f04708d82bddb19eba01d46ffb5f31819"
+    "manuscripts/finite-attainment-for-four-translate-trapezoid-coverings.pdf": "109d635ec0df993086b00594bffb5c01faa2083d733308d6ef4929740cd7cb3c",
+    "manuscripts/sources/finite-attainment-for-four-translate-trapezoid-coverings.zip": "24f886266ebebf320088acc3fc38e8e95b4bf39ddbaf982f07e1944764fb8503"
   }
 }

@@ -13,7 +13,7 @@
   "scope": "Lean 4.37.1 proves the uniform period bound for every column of an initial row with a leftmost black cell. It checks the finite mask criterion, a twenty-bit exclusion and separate reconstruction and separation lemmas. Exact integer programs verify the larger counts. The asymptotic and entropy arguments are written proofs.",
   "verification": "Unzip the source and run sh verify.sh with Lean 4.37.1, Python 3.10+ and a C++17 compiler.",
   "file_sha256": {
-    "manuscripts/rule-30.pdf": "35288566d789abfd86e39d14a562cb1117177040ad12d46450d892be53eb42e6",
-    "manuscripts/sources/rule-30.zip": "0720f83b8505a5468c26d3eed0ad036abc3f2f6fa7a9f767a3716cc8b3a4229b"
+    "manuscripts/rule-30.pdf": "29dc7e420d8037e9c12e61220733ac898ae0527102d8f6fa4710aa1010eee5cf",
+    "manuscripts/sources/rule-30.zip": "ea66bbddc97e069eb14bbbd85cf24db6f7e0d969343978a7afae606fa3ee6f41"
   }
 }

@@ -448,7 +448,7 @@ function selectProof(proofId = proofIdFromLocation(), revealInIndex = false) {
   if (!paper) reader.before(readerFiles);
   if (paper) {
     const versionedPaper = new URL(paper, baseOrigin);
-    versionedPaper.searchParams.set('v', 'linked-20261218');
+    versionedPaper.searchParams.set('v', 'reading-20261227');
     $('#original').href = versionedPaper.href;
     openFile(versionedPaper.href);
   } else {

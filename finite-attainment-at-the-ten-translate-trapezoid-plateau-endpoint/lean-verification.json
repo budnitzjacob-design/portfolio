@@ -17,10 +17,10 @@
     "axioms": [
       "Classical.choice",
       "Quot.sound",
-      "SimplexWitness.TrapezoidTen.permissions._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidTen.threshold_matching._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidTen.verified._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidTen.weight_pos._native.native_decide.ax_1_1\u271d",
+      "SimplexWitness.TrapezoidTen.permissions._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidTen.threshold_matching._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidTen.verified._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidTen.weight_pos._native.native_decide.ax_1_1✝",
       "TriangleEightCase0.sorted_moves._native.native_decide.ax_1_1",
       "TriangleEightCase0.valid_moves._native.native_decide.ax_1_1",
       "TriangleEightCase0.verified._native.native_decide.ax_1_1",
@@ -344,8 +344,8 @@
       "WeightedSixCase9.passed._native.native_decide.ax_1_1",
       "local_certificate._native.native_decide.ax_1_1",
       "point_mem._native.native_decide.ax_1_1",
-      "SimplexWitness.TrapezoidTen.permissions._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidTen.threshold_matching._native.native_decide.ax_1_1\u271d"
+      "SimplexWitness.TrapezoidTen.permissions._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidTen.threshold_matching._native.native_decide.ax_1_1✝"
     ],
     "SimplexWitness.TrapezoidTen.affine_exact_through_endpoint": [
       "propext",
@@ -500,8 +500,8 @@
       "WeightedSixCase7.passed._native.native_decide.ax_1_1",
       "WeightedSixCase8.passed._native.native_decide.ax_1_1",
       "WeightedSixCase9.passed._native.native_decide.ax_1_1",
-      "SimplexWitness.TrapezoidTen.verified._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidTen.weight_pos._native.native_decide.ax_1_1\u271d"
+      "SimplexWitness.TrapezoidTen.verified._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidTen.weight_pos._native.native_decide.ax_1_1✝"
     ],
     "SimplexWitness.TrapezoidTen.affine_no_cover_after_endpoint": [
       "propext",
@@ -668,8 +668,8 @@
       "Classical.choice",
       "Quot.sound",
       "mass._native.native_decide.ax_1_1",
-      "SimplexWitness.TrapezoidTen.verified._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidTen.weight_pos._native.native_decide.ax_1_1\u271d"
+      "SimplexWitness.TrapezoidTen.verified._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidTen.weight_pos._native.native_decide.ax_1_1✝"
     ]
   },
   "weighted_coverage": {
@@ -682,10 +682,10 @@
     "historical_formula": "11/29 for the triangle, equation (1.1), p. 330. Trapezoid study treats five through nine copies.",
     "historical_primary_source": "https://doi.org/10.1515/dema-1983-0207",
     "finite_attainment_primary_source": "https://doi.org/10.3390/math14234364",
-    "access_limitation": "Fudali (1982), Matematyka 35, 94\u2013109, full text unavailable"
+    "access_limitation": "Fudali (1982), Matematyka 35, 94–109, full text unavailable"
   },
   "file_sha256": {
-    "manuscripts/finite-attainment-at-the-ten-translate-trapezoid-plateau-endpoint.pdf": "62b9abfe6f8e42618b157bdfc41d0789acf36e4f3104560e33e60901a54d9010",
-    "manuscripts/sources/finite-attainment-at-the-ten-translate-trapezoid-plateau-endpoint.zip": "955753de6d57e5c3052bdfcee8de21e5ed5ade4540fc45e507a224ca4bc0cedc"
+    "manuscripts/finite-attainment-at-the-ten-translate-trapezoid-plateau-endpoint.pdf": "3d3abf0344f9f14e90b97bcde8b65f600a9f764b11a2379c21e1a18d3278ebee",
+    "manuscripts/sources/finite-attainment-at-the-ten-translate-trapezoid-plateau-endpoint.zip": "06348558afa03adea5aa6626275f2e6b99817728f5e69e2bb9c4bb43eef917fa"
   }
 }

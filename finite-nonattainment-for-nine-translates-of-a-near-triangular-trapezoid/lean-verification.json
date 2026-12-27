@@ -15,10 +15,10 @@
     "axioms": [
       "Classical.choice",
       "Quot.sound",
-      "SimplexWitness.TrapezoidNine.verified._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidNine.weight_pos._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TriangleNineCover.cap_data._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TriangleNineCover.zero_data._native.native_decide.ax_1_1\u271d",
+      "SimplexWitness.TrapezoidNine.verified._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidNine.weight_pos._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TriangleNineCover.cap_data._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TriangleNineCover.zero_data._native.native_decide.ax_1_1✝",
       "TrapezoidNine.mass._native.native_decide.ax_1_1",
       "TriangleEightCase0.sorted_moves._native.native_decide.ax_1_1",
       "TriangleEightCase0.valid_moves._native.native_decide.ax_1_1",
@@ -123,8 +123,8 @@
       "Quot.sound",
       "TrapezoidNine.mass._native.native_decide.ax_1_1",
       "mass._native.native_decide.ax_1_1",
-      "SimplexWitness.TrapezoidNine.verified._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidNine.weight_pos._native.native_decide.ax_1_1\u271d",
+      "SimplexWitness.TrapezoidNine.verified._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidNine.weight_pos._native.native_decide.ax_1_1✝",
       "verified._native.native_decide.ax_1_1",
       "weight_pos._native.native_decide.ax_1_1"
     ],
@@ -222,10 +222,10 @@
       "WeightedFiveCase7.checked._native.native_decide.ax_1_1",
       "WeightedFiveCase8.checked._native.native_decide.ax_1_1",
       "WeightedFiveCase9.checked._native.native_decide.ax_1_1",
-      "SimplexWitness.TrapezoidNine.verified._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidNine.weight_pos._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TriangleNineCover.cap_data._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TriangleNineCover.zero_data._native.native_decide.ax_1_1\u271d"
+      "SimplexWitness.TrapezoidNine.verified._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidNine.weight_pos._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TriangleNineCover.cap_data._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TriangleNineCover.zero_data._native.native_decide.ax_1_1✝"
     ]
   },
   "weighted_coverage": {
@@ -237,10 +237,10 @@
     "historical_formula": "2/5 on [0,1/4], equation (2.5), p. 333",
     "historical_primary_source": "https://doi.org/10.1515/dema-1983-0207",
     "finite_attainment_primary_source": "https://doi.org/10.3390/math14234364",
-    "access_limitation": "Fudali (1982), Matematyka 35, 94\u2013109, full text unavailable"
+    "access_limitation": "Fudali (1982), Matematyka 35, 94–109, full text unavailable"
   },
   "file_sha256": {
-    "manuscripts/finite-nonattainment-for-nine-translates-of-a-near-triangular-trapezoid.pdf": "35992332b73f78fdf2cff7f1ce5e13cead75bf8660810d3289f281376e62b80e",
-    "manuscripts/sources/finite-nonattainment-for-nine-translates-of-a-near-triangular-trapezoid.zip": "2f88027e38834b625e312065224382802550c6caabc41decce216cff904d764c"
+    "manuscripts/finite-nonattainment-for-nine-translates-of-a-near-triangular-trapezoid.pdf": "19e8ee51f0885e3cfd6f15fecfa4def5d50d7ce48054eaeaf3bb7f0aee1630bb",
+    "manuscripts/sources/finite-nonattainment-for-nine-translates-of-a-near-triangular-trapezoid.zip": "61f93c17b6daa16248ae458052c58281cfc6d68d268614dc79597b9e6c499534"
   }
 }

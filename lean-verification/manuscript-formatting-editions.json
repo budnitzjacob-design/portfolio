@@ -750,7 +750,7 @@
       "new_pdf_sha256": "b05024a01c02da59e7585547ed1667c97eba4b39c50ed2e88b7849361d4e8a24",
       "new_source_sha256": "ee9e9e68693ca094e62a20c67677f00cc97b92fecb3854a693b964be68630285",
       "pages": 3,
-      "max_changed_pixel_fraction": 0.000060160427807486634
+      "max_changed_pixel_fraction": 6.0160427807486634e-05
     },
     {
       "pdf": "manuscripts/cube-rounds.pdf",
@@ -830,7 +830,7 @@
       "new_pdf_sha256": "e8828eba8c8f8dea6f751452effa4ed67411bd002f2e9845e74e38bb4e833a3d",
       "new_source_sha256": "ebc874faf3e7093f5a20093e15ea044dbe96b801a3115ad528777b0cb11407a0",
       "pages": 3,
-      "max_changed_pixel_fraction": 0.000025066844919786097
+      "max_changed_pixel_fraction": 2.5066844919786097e-05
     },
     {
       "pdf": "manuscripts/mav-candidacy.pdf",
@@ -980,7 +980,7 @@
       "new_pdf_sha256": "9cf5e3e10ed5f181fc15522700f1d5d1f3a6859de785482fdf6d8e4e887a146a",
       "new_source_sha256": "d834a4fd0d2cb878177abe78bbf8cb79fee19923f52f731d58d4a8b670e01bdb",
       "pages": 4,
-      "max_changed_pixel_fraction": 0.000025066844919786097
+      "max_changed_pixel_fraction": 2.5066844919786097e-05
     },
     {
       "pdf": "manuscripts/ot-hg.pdf",
@@ -1030,7 +1030,7 @@
       "new_pdf_sha256": "7573b23c80c2a82d10213a7b43192c2d6b0d9046b92384199ed3fcbeae53cb59",
       "new_source_sha256": "7b3c4b1b63dc5db50e75bbd84599ddc10d6095f85565ee58779dbfe268c15e21",
       "pages": 4,
-      "max_changed_pixel_fraction": 0.0000752005347593583
+      "max_changed_pixel_fraction": 7.52005347593583e-05
     },
     {
       "pdf": "manuscripts/bayonet-codes-stc.pdf",
@@ -1950,7 +1950,7 @@
       "new_pdf_sha256": "50069632a49a1b7f5528888abc2b8246082e22f846357803f54e14e9b2df002a",
       "new_source_sha256": "20adcbc5ef8fa6130c63bd7012710f075ef11da5b964d84deb9d562a2a05817d",
       "pages": 4,
-      "max_changed_pixel_fraction": 0.0000267379679144385
+      "max_changed_pixel_fraction": 2.67379679144385e-05
     },
     {
       "pdf": "manuscripts/prince-tour.pdf",
@@ -2182,6 +2182,796 @@
       "pages": 4,
       "manual_page_review": "Reviewed every rendered page; check_manuscript_layout.py PASS; normalized text comparison reviewed terminology, caption position, contribution heading, and removal of duplicate compute credit. All non-TeX members, including Lean, exact arithmetic, replay, proof notes and audit files, byte-identical to the pinned reviewed ZIP.",
       "provenance": "Original PDF and ZIP matched the receipt at b32c6818c4b8a9843aa38e1ebfe15a40e9a5ea1e. Pre-existing revision 648d541876c42487f9a230d9aef6c3239c4e9c66 retitled the paper, used equivalent tesseract terminology and synchronized the manuscript source with a figure and equivalent attainability explanation. The proof statements and verification files remain unchanged."
+    },
+    {
+      "pdf": "manuscripts/bidigit-primes.pdf",
+      "source": "manuscripts/sources/bidigit-primes.zip",
+      "old_pdf_sha256": "b9090627592bbde61f9ca6ab35094f24307cbb2c149561bb2f668f619182d589",
+      "old_source_sha256": "314b542e75910f0b78e8bf863023014626823faeed4eb30605e58d3e6f7c7d44",
+      "new_pdf_sha256": "d1ddabd7f5c6000fb7bc9580c5277150ba2841b1a2a89ed6a9244bed8ba61ad3",
+      "new_source_sha256": "1e584097b45335466a1b26ac0171856e853c4d4fc1b76cefb395d2cab4b506ec",
+      "pages": 6,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/binary-dilation-spectra.pdf",
+      "source": "manuscripts/sources/binary-dilation-spectra.zip",
+      "old_pdf_sha256": "fd4bf464535488235f5ebf72d3e9c580c305fa3304726090aa4c7d75bc4b0333",
+      "old_source_sha256": "49b96dc9f9c6613a767df96534560a67c5674045bd57321eb43c88dac38d41ca",
+      "new_pdf_sha256": "225927f2f537a2184c21a65a358ac4dd108325be483ac07597892f1defff6cc5",
+      "new_source_sha256": "79a44091f03c301b0ea6daad0fdd3929dc0fff28b3e15bf40983494b376180fa",
+      "pages": 4,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/binary-graph-path-decomposition-bounds.pdf",
+      "source": "manuscripts/sources/binary-graph-path-decomposition-bounds.zip",
+      "old_pdf_sha256": "282fcfbe1d78daec47ee60278851db24d80f0cccf6a90e761f603f8c9f22a66d",
+      "old_source_sha256": "32c18f65042aafebaf058c3cf3bd51aef3edcc201c6fcbe448c089723965377c",
+      "new_pdf_sha256": "61c94f1fc8a014a9b9ae59ff5391afab8a095b403286d84043a7694966743e90",
+      "new_source_sha256": "308dd4c7e9f81f302358f1639c0bb88ac2a804f836e828c955589d529c3af478",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/binary-grid-dilation-upper-bound.pdf",
+      "source": "manuscripts/sources/binary-grid-dilation-upper-bound.zip",
+      "old_pdf_sha256": "3d2fd16e1ba43247b86a8a02b2db6a2334c882a5f23a3aa27de1242b2f70bd8b",
+      "old_source_sha256": "7f32507c124b017a17e5a2e87b89482ddec3e7289cdb43c2ac17cf0089059652",
+      "new_pdf_sha256": "4181b3f8426607537c713f08424bb72835d8b8a79a01ddfc54b529ed9fd00ffb",
+      "new_source_sha256": "278be4995b2197881a2cf8b5331ad1fcc49fa7cfd02fed3d7774d53600e9b5e5",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/binary-grid-incidence-bounds.pdf",
+      "source": "manuscripts/sources/binary-grid-incidence-bounds.zip",
+      "old_pdf_sha256": "0893cf7108fffc2e04154ddcaf44b55cb573b2ee8c8998299eceeeda3462da58",
+      "old_source_sha256": "dcb2c9bdec2ab7b0364b39f681ab904e0b6828140d8ba1abe1d545df7019fa6a",
+      "new_pdf_sha256": "1a76e27e9b6fa23df4bc5b83514fe2dfe8f40900e6a8720c2f1649121dc42781",
+      "new_source_sha256": "9204caf8ba73a6c4aea4beb54f43c55a926a91ed3bea7aac4c2562dd1e0fc502",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/binary-grid-markov-upper-bound.pdf",
+      "source": "manuscripts/sources/binary-grid-markov-upper-bound.zip",
+      "old_pdf_sha256": "396b523c522db7668730f3483d1f126110cab5929f5ffcbac2af6670c06e2439",
+      "old_source_sha256": "47cf357e7ab0a56aa7cf97537d31036a8c4ffabac39c025f3f3671854d7b7372",
+      "new_pdf_sha256": "96c2bf0e7c1653a0f80e6dd8152e65b3d68caa59f22c34d484830591c5f3329c",
+      "new_source_sha256": "0e59a0030f9f23bd99df923b4b16f6bc661ffac2b07b2e9c24ad93144ec5915b",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/binary-marginal-dilations.pdf",
+      "source": "manuscripts/sources/binary-marginal-dilations.zip",
+      "old_pdf_sha256": "52d65c26824a72c7e93d74d483ff200280a6d2be71d9776bd5343cc8f186862e",
+      "old_source_sha256": "8a608185473f464096eeb9c8f55eef4961430c26f7a973a9968a2f2f4c520a56",
+      "new_pdf_sha256": "9baa17bce89787ebb45035b8ea0b949830e08ef693488a1ade4e3fa29560f674",
+      "new_source_sha256": "740a7ee77a27a7a0a1e2b8889be56b281c1ef98a5d1ce5837cb6ba796c0b0591",
+      "pages": 4,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/classification-of-optimal-balanced-simplex-coverings.pdf",
+      "source": "manuscripts/sources/classification-of-optimal-balanced-simplex-coverings.zip",
+      "old_pdf_sha256": "bf23ce95b012877bfd38d8cd357be98f91a78935a385363f9b704cb3c9f8560b",
+      "old_source_sha256": "c1307230cd5d8c13544a64248c60bfe1f8cb62b604dd2094933ce36a5f17dcc1",
+      "new_pdf_sha256": "26513678af39f1ca1966c258f3ee3fea5ffa3afec9891d154dab2e87d570fcf6",
+      "new_source_sha256": "79816e2cfb003048f64055d93fb85b13d9c4da7ade05233727633ccfdf77ff2f",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/cubic-independence-quotient.pdf",
+      "source": "manuscripts/sources/cubic-independence-quotient.zip",
+      "old_pdf_sha256": "a129daa8e188e3d771f832b54dc17e932336cdd3992296c59c0c1374771815bb",
+      "old_source_sha256": "1d7de63650edc9070ec7e9220846354533f57fe604bc6c97143025b1202c9cf1",
+      "new_pdf_sha256": "7fe8a36fa14d01321ee22435c99c21038e996cf322b8a0613cbb16d472e3b954",
+      "new_source_sha256": "96c37f96d2a0391962e4c5f974ed8b51a7d07bedbeb29eb9e2d44939356a9d2b",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/deleted-edge-fibers.pdf",
+      "source": "manuscripts/sources/deleted-edge-fibers.zip",
+      "old_pdf_sha256": "3e5e8d896ff549ebf511e81c646658fa2d73816bcfa2d0a3ecaae0529b607e15",
+      "old_source_sha256": "8a8252c4bd9d97a4f1b3212502f971b512087712a7d0b808c3c5a14061c12c13",
+      "new_pdf_sha256": "fed4f7465fe34b8f8e5317774166ab82512980face0b45f3d575e000f87c04fd",
+      "new_source_sha256": "935dbd7a8d8237220ac04cb80b51f7842491965f306f44383928b82075e6956d",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/dilation-spectra-110-row-grids.pdf",
+      "source": "manuscripts/sources/dilation-spectra-110-row-grids.zip",
+      "old_pdf_sha256": "0e7de934a85cf52741c3946b16aa06a178537fc8c29f25e4bede8a4cead758bc",
+      "old_source_sha256": "6347f4b4fc8492da8ae6f17756f333336b21cad351f48a2a6880e303e4aced32",
+      "new_pdf_sha256": "ab3c2daca7d9a3046b0c1675659e21e3da95af44223421eaca36f3da2fdee138",
+      "new_source_sha256": "8180a3394660b4440ca612ca3aa72f18d5a729ca1337a66dcda974beb0ad1950",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/dilation-spectra-581-row-grids.pdf",
+      "source": "manuscripts/sources/dilation-spectra-581-row-grids.zip",
+      "old_pdf_sha256": "e8ba9dd9259d0a70aa77a9493a69a147acd53e24c4a604d421fe44a7684f5dad",
+      "old_source_sha256": "7fa1fe2171dd2612055e3a2ae23c9719b303964bf9dc821fc9dccd9c9db51d3f",
+      "new_pdf_sha256": "ac624bf34f1a5151743071d4e5081742a74150ae6bde14e7215f96ce51c160ad",
+      "new_source_sha256": "4e082b937b0e78b3697bc27739fb1ddab6a9490911cc4a828db78fa04ff5a33e",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/dilation-spectra-80-row-grids.pdf",
+      "source": "manuscripts/sources/dilation-spectra-80-row-grids.zip",
+      "old_pdf_sha256": "654c1cf8c673bf7d849ead4d9c29c034f2306df353ca427dd116d2edfb7b8a3d",
+      "old_source_sha256": "2d3960b07ab2455e3fd3c6c1d5b477948ac9b42c7939e59917c3276cd6ed9723",
+      "new_pdf_sha256": "93cc53e3f86a820e6a21d39801a605249236a0a11edc70c9ffd6b5147fab2d91",
+      "new_source_sha256": "e82fe8e23610a754ef413fd87ac409fa1e575e225e922f7135df4a7c957fd754",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/dilation-spectra-bounded-pathwidth.pdf",
+      "source": "manuscripts/sources/dilation-spectra-bounded-pathwidth.zip",
+      "old_pdf_sha256": "cd7f69cf63b6f80e3f480f54504b3e61bc29afa5d1d313e4c01068558c93ad7c",
+      "old_source_sha256": "4971752d397163409c5b3550caee83b08d2d66a2bbf420bfe417cd4d5926ed04",
+      "new_pdf_sha256": "626a023f0bd5f2f163ea22cdbd9273572b916226697decebda712d5b34ea3cd9",
+      "new_source_sha256": "7b88e23aaf75f07ab1cf85741fae7abea2a98a1f8dd42ada53a182eaba67f683",
+      "pages": 4,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/dilation-spectra-grid-strips.pdf",
+      "source": "manuscripts/sources/dilation-spectra-grid-strips.zip",
+      "old_pdf_sha256": "52b6b65ee6b68cf3a874ce9963dd351205f398156d7b49b28fad13fa64a2f33a",
+      "old_source_sha256": "fd2face2188fcba47d466bd92c9546f5a4f53f0d8c617558fc4aa5f62e5ea246",
+      "new_pdf_sha256": "c6aa21b0be414719649fce24da2d0d7aa5c68e7c71f3f8c783a725b60081ad1a",
+      "new_source_sha256": "fd886500a2a9b36c4654a18201b1236ef860df8ef69647ef2befc3d5d1c2e648",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/dilation-spectra-pruned-grid-strips.pdf",
+      "source": "manuscripts/sources/dilation-spectra-pruned-grid-strips.zip",
+      "old_pdf_sha256": "779a5573f94c58aba4ec826468a8effa89c214dfd11bcbfc90a03f54d1440109",
+      "old_source_sha256": "b4c140596c688ae071e19cf074d4645954c74d2e262a765b6dd7b00e3ddd284f",
+      "new_pdf_sha256": "2a67960ca535656de1945ab19c1dc630b78fec85ed6f6c32d7a1b8895d151113",
+      "new_source_sha256": "054eec51bb9ccc06bdb5bd0d5613e21d92ada16e79568a2264c2d756cc7e6cfe",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/dilation-spectra-subcubic.pdf",
+      "source": "manuscripts/sources/dilation-spectra-subcubic.zip",
+      "old_pdf_sha256": "7dc34bc06549c73b99f71c011801b5cf51bd351a6a64b6cb7691c8ebb83227da",
+      "old_source_sha256": "a029f97e9a25c7feb0c62c09653252e9b13157c49708bb537e6d1fde1b8fe421",
+      "new_pdf_sha256": "6d6ed264a4ff81c5fa40102e7923b2f3d8df3a725a48d4da0e9bc3c37872ca7d",
+      "new_source_sha256": "f28abbf7e721e38de650e3ab95537dc21f8c1c4629606a01a4a7c8f08da31803",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/eleven-translates-of-a-five-dimensional-simplex.pdf",
+      "source": "manuscripts/sources/eleven-translates-of-a-five-dimensional-simplex.zip",
+      "old_pdf_sha256": "618b5c9702fe75c6a60b1f0d074d3c9460fbef22af617b01f00d5efccd1a3543",
+      "old_source_sha256": "00878f3312050705c692e1416081b51fa19e0e23f03afb5a34e0c8eb97109753",
+      "new_pdf_sha256": "f3cf8184afb6bc07305a1b81cadd43204575dd83ce8a3c63baf5ffbf8542a8fb",
+      "new_source_sha256": "a0e7c2bd01a503bc443e037da7dcd91386e42de7aabb298ab8ae0da074a7a371",
+      "pages": 4,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/eleven-translates-of-a-four-dimensional-simplex.pdf",
+      "source": "manuscripts/sources/eleven-translates-of-a-four-dimensional-simplex.zip",
+      "old_pdf_sha256": "82b28d367e8c8135897550050efb034304cae183d0ef0b25b5874caf8222db4b",
+      "old_source_sha256": "6d95feb06c432488cbe600cffb4c18efe72f5021778227335c6155fb56976005",
+      "new_pdf_sha256": "f41bf901cc269071cd4acda9f216a48a1f63aac5cc14775a0e8e15a01966a51f",
+      "new_source_sha256": "748d453020976849855e1d6da0eb32fb689c03593454f1ed66d6de261f96b850",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/eleven-translates-of-a-seven-dimensional-simplex.pdf",
+      "source": "manuscripts/sources/eleven-translates-of-a-seven-dimensional-simplex.zip",
+      "old_pdf_sha256": "db32c73d5970e1e9ff851de03ba79ad6660c5876e87fc688c065382336a63f17",
+      "old_source_sha256": "32bbbe7ddb3fef5e35c4dcc7e95f3aa44d4724a7b020d4bc03950872d9fb13f1",
+      "new_pdf_sha256": "712c8d325b3667969c23c9df9c4d70dfe091e2238cffcde94ca3cc6f04306e59",
+      "new_source_sha256": "fe8f610313634596804536681a486cca8de370d2a50bc82e117fa666394f28e5",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/exact-covering-scale-for-eight-translates-of-a-four-dimensional-simplex.pdf",
+      "source": "manuscripts/sources/exact-covering-scale-for-eight-translates-of-a-four-dimensional-simplex.zip",
+      "old_pdf_sha256": "3567ea96c4651d3f272c8d944d0e9d917aebc237361940c38494df7bf76695b7",
+      "old_source_sha256": "2bdd4438d68d0ac1b94ee0190cbb10c9af53b0975e32c7b43da7cd431cbccd60",
+      "new_pdf_sha256": "a525bfb03aeda1bcecae978e6ccb5cc25f448f36de1e335770de223024b28228",
+      "new_source_sha256": "58f0a29f0f3d78444f41b7c5bfd826612cce3024cfb2ecf9f2e59effb26e9d12",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/exact-covering-scale-for-eight-translates-of-a-triangle.pdf",
+      "source": "manuscripts/sources/exact-covering-scale-for-eight-translates-of-a-triangle.zip",
+      "old_pdf_sha256": "c9df2094e40053f48a423d143762c102cd73ca0a3430039dac038c2af53ac319",
+      "old_source_sha256": "5e965ad9fbe5b86e86199da2d73296bd097fc644c158bb67a0135e4bd29cd368",
+      "new_pdf_sha256": "d082601c398bec34bdcdd20f31a44f431652ee082331c09556025147d693a9db",
+      "new_source_sha256": "cd221d179781ae2bb49d6137664059a802595c2a5d6967fb20a822c4f6c1392a",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/exact-covering-scale-for-eleven-translates-of-a-tetrahedron.pdf",
+      "source": "manuscripts/sources/exact-covering-scale-for-eleven-translates-of-a-tetrahedron.zip",
+      "old_pdf_sha256": "a3d0740e0949d0e1cea5be20a8a56c8e17f3620414c84b9671c7f171639af1fa",
+      "old_source_sha256": "6f34783af2a34d23996c6d0ee627c1751eaf434fefe0286c5d8d382e0b91cceb",
+      "new_pdf_sha256": "024130e06a0e59c2661adaf79087e1e6bfe19a81fbd3c6ead4b276052381358c",
+      "new_source_sha256": "71b906d824aec3e37b83419d94cdee16fb09dc2d14a1d659036d17e24f759905",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/exact-covering-scale-for-nine-translates-of-a-tetrahedron.pdf",
+      "source": "manuscripts/sources/exact-covering-scale-for-nine-translates-of-a-tetrahedron.zip",
+      "old_pdf_sha256": "365f90daddbaee80ccf7ac007a0a005ff5c03b611bc6cec50a1295dad562c4cf",
+      "old_source_sha256": "c5a64e99b6d0b35e8d4c48a5359fb0b2a232d7756c6a5c6b68cd237c794b9e65",
+      "new_pdf_sha256": "1db3ba2fd3bb862ee01f8ab6b99697e9e2bf97ec927db58d415346b23f2ab19b",
+      "new_source_sha256": "4c9866583ee08d681bdaaf575a41f5ea5f0299a1a7ea0571ba6f9b10c14bf534",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/exact-covering-scale-for-ten-translates-of-a-tetrahedron.pdf",
+      "source": "manuscripts/sources/exact-covering-scale-for-ten-translates-of-a-tetrahedron.zip",
+      "old_pdf_sha256": "7a2b69c22f39497352c8065110b52a25cd60a44098e7a740dba5cd9caedbf81a",
+      "old_source_sha256": "f5ae08c79c0bf1596b32bdebc3e39ba2af40bf33e6df5b0b561230f2bfb08e5d",
+      "new_pdf_sha256": "abba9f96a92e35abb4f532f75e03566b86aebcae3524e6b89c9bd88194e9d1ba",
+      "new_source_sha256": "20c9a44f9088695305f594126c1c87877eb299a1e94e97e5b2a267ef166915ee",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/exact-covering-scale-for-twelve-translates-of-a-tetrahedron.pdf",
+      "source": "manuscripts/sources/exact-covering-scale-for-twelve-translates-of-a-tetrahedron.zip",
+      "old_pdf_sha256": "c51d8ed99bee2bf6722a16a5aa5e8a2fba6db721c65e9d31fb27a70f295d742f",
+      "old_source_sha256": "f487ea90754b68c0a0495f6467001d4fea550a8a982d35ef9a0c415dd132985f",
+      "new_pdf_sha256": "754be118869386b3e945c2fe69a772ffa411d922d34327f69b0a1aff2efafd64",
+      "new_source_sha256": "af0d14983f3e54399db8cf5ddb019331f40607b3a8267c5bdf9fe02435906811",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/exact-simplex-covering-scales-from-balanced-partitions.pdf",
+      "source": "manuscripts/sources/exact-simplex-covering-scales-from-balanced-partitions.zip",
+      "old_pdf_sha256": "d5875860ffffde572274055514d2e17b961d960a9120ca9a63335fa52779fc62",
+      "old_source_sha256": "4b7e34ee57a4fe0be55b02f2d273352b66916a999ae33e32c9e3e45e25cb9952",
+      "new_pdf_sha256": "fe9561635ddc0dbb7a5f8f9076dc84aa06788034774d1cad330166d35b8b4cd8",
+      "new_source_sha256": "57d7a9e4880516bd4d5d7683b9e826154fa419c3c2dfad065684a8f4cfbea304",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/exponential-markov-width.pdf",
+      "source": "manuscripts/sources/exponential-markov-width.zip",
+      "old_pdf_sha256": "e7e7c25b195fa3e94d05f6b772b11f9fd7a1861404194c0d081254f065da1857",
+      "old_source_sha256": "e2041d3344abef1e947282e397413fb1448af92a11c96fe7b367a31fe76ba982",
+      "new_pdf_sha256": "1fc34dc229eda2c4f820820c25ffe785ac610954c301f034ce385e3a7c0dd761",
+      "new_source_sha256": "6d33ae069b7969b6368dd466dccd29102570355044a56bb7cf05b798d88cbf63",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/finite-attainment-at-the-ten-translate-trapezoid-plateau-endpoint.pdf",
+      "source": "manuscripts/sources/finite-attainment-at-the-ten-translate-trapezoid-plateau-endpoint.zip",
+      "old_pdf_sha256": "62b9abfe6f8e42618b157bdfc41d0789acf36e4f3104560e33e60901a54d9010",
+      "old_source_sha256": "955753de6d57e5c3052bdfcee8de21e5ed5ade4540fc45e507a224ca4bc0cedc",
+      "new_pdf_sha256": "3d3abf0344f9f14e90b97bcde8b65f600a9f764b11a2379c21e1a18d3278ebee",
+      "new_source_sha256": "06348558afa03adea5aa6626275f2e6b99817728f5e69e2bb9c4bb43eef917fa",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/finite-attainment-for-four-translate-trapezoid-coverings.pdf",
+      "source": "manuscripts/sources/finite-attainment-for-four-translate-trapezoid-coverings.zip",
+      "old_pdf_sha256": "2085f90afad1d7b5ad82878c07dfccffbaaaed56f3a0949d8a0e8cc75d74aca8",
+      "old_source_sha256": "1e7ea349521f1f965578dd92f6bf86eb190250b93bc611152387e7ae5a6551e1",
+      "new_pdf_sha256": "e92e22c0f265ebed80bf159e20f8af480158b495ba7890361b902c5b5ec6088d",
+      "new_source_sha256": "4bad552874720702e07b2f30e5c8050a6b63f0130bb2297f52c70cafd442d2f8",
+      "pages": 5,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/finite-attainment-for-six-translates-of-a-trapezoid.pdf",
+      "source": "manuscripts/sources/finite-attainment-for-six-translates-of-a-trapezoid.zip",
+      "old_pdf_sha256": "0a9d2b8ff289deeaf90388b30dfdf4bb77c9148e7d273973ae05f1f341543030",
+      "old_source_sha256": "74b902ca426debfe2c5710e2ba465e72cb681c71cc21e034f9f79e29f0fada67",
+      "new_pdf_sha256": "6c11fe7c6522f9e44d966dbc6190d5feb6a0862c0fca5310ff58edeb3ab31eae",
+      "new_source_sha256": "ed9fe158c101a674bb474afaaf48facba7a86c99c519b8e9fe18d2033f4b28d8",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/finite-nonattainment-for-nine-translates-of-a-near-triangular-trapezoid.pdf",
+      "source": "manuscripts/sources/finite-nonattainment-for-nine-translates-of-a-near-triangular-trapezoid.zip",
+      "old_pdf_sha256": "35992332b73f78fdf2cff7f1ce5e13cead75bf8660810d3289f281376e62b80e",
+      "old_source_sha256": "2f88027e38834b625e312065224382802550c6caabc41decce216cff904d764c",
+      "new_pdf_sha256": "19e8ee51f0885e3cfd6f15fecfa4def5d50d7ce48054eaeaf3bb7f0aee1630bb",
+      "new_source_sha256": "61f93c17b6daa16248ae458052c58281cfc6d68d268614dc79597b9e6c499534",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/finite-witnesses-for-balanced-simplex-coverings.pdf",
+      "source": "manuscripts/sources/finite-witnesses-for-balanced-simplex-coverings.zip",
+      "old_pdf_sha256": "df5e7effae177001e163b9a3ef907cbb960432910d23b56c6bdf7f58d98753ce",
+      "old_source_sha256": "0642a43dd0ba13427644786d50b5a7223a639100c2e3ea4f7ea30b752c0d8135",
+      "new_pdf_sha256": "1791b3e49767b651d52a5aba1eb387216a10ad35cae2183d6cf6093ffc643129",
+      "new_source_sha256": "83ad9b5c79c9a73ad89ce68f522d1986445db2e3a4cb21abb6a7b1b1af50218b",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/four-antipodal-pairs.pdf",
+      "source": "manuscripts/sources/four-antipodal-pairs.zip",
+      "old_pdf_sha256": "453eb6d1913ad791237751b797620208ee29f2ce9da27ef1e510033b609d78cf",
+      "old_source_sha256": "370417a5ed50cd72f8fdd379a2c29ed26961d0d50d4a68c2414b6cf993471bd8",
+      "new_pdf_sha256": "cdcae9341ef8af22f4e3ebd24f13127514c2e76e4128c5d018f7236df376c2be",
+      "new_source_sha256": "3fd3c8454249d79c1fab198f337972d3f80101c4aed354b1a0f985e55b8d1013",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/fractional-thue-gap.pdf",
+      "source": "manuscripts/sources/fractional-thue-gap.zip",
+      "old_pdf_sha256": "30bef6d38e8282fa8c96bee683b43f6d6380eed12e9e864a82e770e02369b839",
+      "old_source_sha256": "24bfe611dda8612fe7cb8243c3c18a930737df86f9d54cf1a6fc01f8e4ee5aa9",
+      "new_pdf_sha256": "79f9e9ac9df11f9da7464e82812e3c20fb5481bf842e0ff5de5219941ae57c04",
+      "new_source_sha256": "ab4fedbbbe169acada6fa3f783839e70ea274e37efbc0f3583194d0005afbd33",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/grid-markov-width.pdf",
+      "source": "manuscripts/sources/grid-markov-width.zip",
+      "old_pdf_sha256": "f095484ad0d4756bfa9aec2d2fe9ff1fee4ae062f80d8c4056705840e0260b9a",
+      "old_source_sha256": "8ac6fd0ac417b2b63122f8cd24623f9437dc3f165218d7ec7c0475a5a4faed36",
+      "new_pdf_sha256": "b49e1612b9c5a3ecbcfb4182104a85996b582c558b674754efd2fe4ec219c22c",
+      "new_source_sha256": "2a4840cfdeab51a3d422ff7e5ac2179db76b1deedba1331ad01056aa0031c0ea",
+      "pages": 4,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/interior-fibers.pdf",
+      "source": "manuscripts/sources/interior-fibers.zip",
+      "old_pdf_sha256": "de8934bf6e513a8b85cae311829062cdaad0c6d5adbc72dbe0993fbe6be2b60d",
+      "old_source_sha256": "7754736eb5e1005399346dc50f621bd7849e0c45d1bfc309b27177a1baab9585",
+      "new_pdf_sha256": "66b124117933f33747a5a3b5c434d0c6e93ba727a153e1a0055c5a96f494e559",
+      "new_source_sha256": "b07ccb8b2d767c48ec467292b3966bb917d5598953a03d37557e98b1cdee8594",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/markov-treewidth.pdf",
+      "source": "manuscripts/sources/markov-treewidth.zip",
+      "old_pdf_sha256": "3882a733a518476e66914a36860cf1d3f3f6bebb3a02f823c3ad9c435af6b237",
+      "old_source_sha256": "a32eff9772216eef9ea06508b8ce2e7d055e8f2ed77d8f0e0ac565f99b306725",
+      "new_pdf_sha256": "dc08a4f6c8aa70a0e889d862197fdece6a34ae79a15645d0df69640b7cdc349e",
+      "new_source_sha256": "78e728771c193e80234843b9445419596fca82fa69b1939b485c626e2a4d6cc3",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/minimum-finite-witness-size-for-one-extra-simplex-translate.pdf",
+      "source": "manuscripts/sources/minimum-finite-witness-size-for-one-extra-simplex-translate.zip",
+      "old_pdf_sha256": "eb2e15862ab135f9110710116b486194548c16a6c601636fc5ab0c064ae12329",
+      "old_source_sha256": "2c7bd7907af5fd03b2f24bb6be9d2c45924f5c89a565b59e23b45c94ed32e846",
+      "new_pdf_sha256": "d3cad5e9c7614c0596b1fd7b531d86c778d067293697ef2c854a384471695dfe",
+      "new_source_sha256": "b5ad0675d318dcf63ead2b2e09a3b5ce951f032c94ccd2b27330f982c3b96ed4",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/minimum-finite-witnesses-for-three-translate-trapezoid-coverings.pdf",
+      "source": "manuscripts/sources/minimum-finite-witnesses-for-three-translate-trapezoid-coverings.zip",
+      "old_pdf_sha256": "e42097fe177d37622fb0df54d9058b7efb309f232819e1c79b98b22f7759ec47",
+      "old_source_sha256": "a4c01a99ee3fd786f51d1a9f2025264f1512526b5b374bbcba542f8e414a657f",
+      "new_pdf_sha256": "61c5156111f1de389c80f6f929cb11d29c365dce3d86090878ec273ab03bc8c0",
+      "new_source_sha256": "eb8864606961706fca3bccd885ee2d4dbf7627dd6af5fb3a3aa39fb91c94a6c2",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/nonrepetitive-chromatic-index.pdf",
+      "source": "manuscripts/sources/nonrepetitive-chromatic-index.zip",
+      "old_pdf_sha256": "91671fec9feed796d8877590ce00deabb2511ab570410a5f1a78996df2ad475c",
+      "old_source_sha256": "4a95400e58cc6bc19f1e5ee54751ce2347e97bdfb7d4c26f10a7af9118f78485",
+      "new_pdf_sha256": "0a1764984e10f015e72e8cc023d896ede881ba019a9594a88c541cd75bea1602",
+      "new_source_sha256": "67bd8bf636ccc178153e7282ff305b60eb7477b6a263f931b0f78801a95a692d",
+      "pages": 9,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/nonrepetitive-coloring-cutoffs-squared-paths.pdf",
+      "source": "manuscripts/sources/nonrepetitive-coloring-cutoffs-squared-paths.zip",
+      "old_pdf_sha256": "9f4d181f33affaf44f5eac269df04aa0bab0f3b0fc8c7ab7d215abbd512de893",
+      "old_source_sha256": "f5e6b30d80050464e9041db42815d124881a7c0aa82c98bb93cd1a418b6b254d",
+      "new_pdf_sha256": "32036b08321d5c17b073fd1f230ea5ecee74254ddf07dd9e2f314ac28afdcd0c",
+      "new_source_sha256": "a687f84a520a024558d930057568cb743fe5a641c5bcc25ef73f55c5fd3f2a33",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/online-thue-six-letter-lower-bound.pdf",
+      "source": "manuscripts/sources/online-thue-six-letter-lower-bound.zip",
+      "old_pdf_sha256": "6ffaf66c5c6f38faa963f0968747b1b84b28fa25bbd0fe15bffe491151b1a77a",
+      "old_source_sha256": "93167f49f9387770e838b789f29108fc038eb89da9ce7a8ba0c861cd9e701c01",
+      "new_pdf_sha256": "ef7553d25476e0d0f8181689f6e8c43454735c185b592b700fd2909d5471a0bb",
+      "new_source_sha256": "d26fdfef4e70ade0edb3379bc34d115e36d8e21b8afaf145c6626c7e245b355c",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/optimal-eight-translate-covers-of-a-tetrahedron.pdf",
+      "source": "manuscripts/sources/optimal-eight-translate-covers-of-a-tetrahedron.zip",
+      "old_pdf_sha256": "4f4226f9e33e91dff4393064a5f599b61415771df2ae1b2965dd85850e35e53e",
+      "old_source_sha256": "326ec5e4037d270a6a62f6fe1530caa6f3563e2578e09b05185b4d901f726788",
+      "new_pdf_sha256": "84419f01e6287a4b927bc0df6357e3deb4096ef4fb12369644308679104004cf",
+      "new_source_sha256": "6bc5eb17367342ce8fc3eede9d144bd01fe6da2b83bce20c9141f5c56fa0d1a2",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/optimal-twelve-translate-covers-of-a-five-simplex.pdf",
+      "source": "manuscripts/sources/optimal-twelve-translate-covers-of-a-five-simplex.zip",
+      "old_pdf_sha256": "8aad97646f400a8069879876499d2157c349c91fc546ebfe1afbf022deb6f89e",
+      "old_source_sha256": "c921a15553e322f55b1acbb014c43819c4b13beb73155d90b20af985a75ca7ea",
+      "new_pdf_sha256": "02acdd9624a9b0e2e455591e096a682dea5c15b3447fd0f740a0a2ef3fb28f37",
+      "new_source_sha256": "1e68eaf45451fce1be83ee6ef9f93135021d02f8729495fd655691763ffc8520",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/path-and-stroll-coloring-cutoffs.pdf",
+      "source": "manuscripts/sources/path-and-stroll-coloring-cutoffs.zip",
+      "old_pdf_sha256": "3b06bb8d5aebbcc4ca6c05ce9672cbf01f6be4e44eea6aeaf5a98a66bd4b4218",
+      "old_source_sha256": "c02cab0e77f4d0acd754af4ce60f5c997a61fc53928be570adad857e31dab432",
+      "new_pdf_sha256": "3d977f5d3c2b7f236eb69c1842e6f8682b2b2dd2437f4a621f1cedd34997e006",
+      "new_source_sha256": "854956d39aff171df4d1652cd7f32727f741fade499f423a011592cd78e03cfa",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/prescribed-binary-dilations.pdf",
+      "source": "manuscripts/sources/prescribed-binary-dilations.zip",
+      "old_pdf_sha256": "27b48bcf9c8061486400613c8c6d3c43c79c048ba8b150326bc8fe2a5df3dfff",
+      "old_source_sha256": "e515cba010dc0800e8dda625ef5ce98385d93b32b8a13cf69889690e0740cc9a",
+      "new_pdf_sha256": "636d3ebdacce3faed6a960ca47a388cfa70c0f7a7912bc82006b10891ce9a8d7",
+      "new_source_sha256": "002eab7590e95ead4be669361362d8beb234d1a8c72833b814ee102ca2950687",
+      "pages": 4,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/prime-squares.pdf",
+      "source": "manuscripts/sources/prime-squares.zip",
+      "old_pdf_sha256": "49c081e66450f46c70f15e35234f1399a9ed0b8a1f6ba1c25e7b2d414d464bd3",
+      "old_source_sha256": "e5c0afd8ccab98b8d52e6d21c8de76eeed29e9135843b3e3566f8be4dd9553d7",
+      "new_pdf_sha256": "0c36719f76ecf45a40f2947080bbd4345c81786bf234437421dce121d2c72ddb",
+      "new_source_sha256": "d2ad58278194c2f71f708f13ececa0994496db555b1f0c065c1691eabd82f785",
+      "pages": 4,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/quaternary-bifurcate-chain.pdf",
+      "source": "manuscripts/sources/quaternary-bifurcate-chain.zip",
+      "old_pdf_sha256": "3fecd0c52a9ec7cbe7dd5f7bdfabbeadab093fa64711bc44f353dca89f00fc61",
+      "old_source_sha256": "e4b9ddf64c1d551690bf35d2521935537f20eb31282a07ba06915278f91e28ee",
+      "new_pdf_sha256": "67cabaa623e2246a02beaaf7e710b09a6e3bc4c09cd621afbd0fd1d0c3660f80",
+      "new_source_sha256": "d78e4893f721c09413990d724400e3a2f051856bf48193b0435f585fbfa89d38",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/sharp-finite-witness-sizes-for-simplex-frustum-coverings.pdf",
+      "source": "manuscripts/sources/sharp-finite-witness-sizes-for-simplex-frustum-coverings.zip",
+      "old_pdf_sha256": "77d8911583b8e3b93a607593eb2f20ba6c17ee7ae19edf88ff8f1190c43f4404",
+      "old_source_sha256": "0cdc2a66d78767ebf011e71bbc48bc7b27ffe13bb056ead7375b593f2d3c557f",
+      "new_pdf_sha256": "0e41dad2f5bb537103b06c7b6c9955fd5c20bf99e0bce841c0fcf127c293642a",
+      "new_source_sha256": "99f9fab8e38eea7c75daeba5fb57b1f85ad13ed0a3df5e59fa577d7dc8ba0ba1",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/sphere-caps.pdf",
+      "source": "manuscripts/sources/sphere-caps.zip",
+      "old_pdf_sha256": "eed043dffb5e9430a6fb93b1732ff9f90c4757505457b6af3a6d32ec4ec38d03",
+      "old_source_sha256": "759ac6c26b3b056c59ec91960369f5bac13d297bbd339212f65ef26df03dd8b3",
+      "new_pdf_sha256": "ab1c1d613f1c85dc68c3ae8fb65a36ccd6ff655e53ddb1cf347dcc0aedd16fcf",
+      "new_source_sha256": "ba53116356929ebca7f558fee997c74039b14e995773c53f8762eeb387780b63",
+      "pages": 9,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/subquadratic-rook-colorings.pdf",
+      "source": "manuscripts/sources/subquadratic-rook-colorings.zip",
+      "old_pdf_sha256": "b821061b98b2dcd9d2c315b86ef0e68662b9e213045f279214c949361269045c",
+      "old_source_sha256": "c252ace33c5cdb8a1ebb79058ab5370657aaec3e77bd3427455dd8518530c766",
+      "new_pdf_sha256": "f93b803851b6ca724b3098d28a64d0f9a9ab2a4429505de0eab5f5e0c41832ae",
+      "new_source_sha256": "2b2cbb1a985013976be6096589c1d0b0fbcc49c453fdbc124bc2a857ecab82b3",
+      "pages": 4,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/superexponential-markov-width.pdf",
+      "source": "manuscripts/sources/superexponential-markov-width.zip",
+      "old_pdf_sha256": "113785495c210e9e44c7821fdca9104508492c55abc1763d79dd1436c15d8f71",
+      "old_source_sha256": "5c4f8e5a45ee2d107c09edd84099bb3ed8d30ad82fcd67653c197408ab994363",
+      "new_pdf_sha256": "f32640080ada1306e0778994de36a3af75ef05d4fb56e893891c049054158a2d",
+      "new_source_sha256": "89afc1bf829865e0184d1083d14f7af9a77139301e3aeb63e4f0c63e6d7bfd89",
+      "pages": 5,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/the-exact-eight-translate-scale-of-near-triangular-trapezoids.pdf",
+      "source": "manuscripts/sources/the-exact-eight-translate-scale-of-near-triangular-trapezoids.zip",
+      "old_pdf_sha256": "4b0dbda3fba2335c7b5cca44473f545ebfc98cac6b007cd758ab4242e350d74c",
+      "old_source_sha256": "f2742f3c28cdc7992a4a3d84b8debb210ffd16177151bf57aebbaeba7942eb1b",
+      "new_pdf_sha256": "981de0261b08c4ca1854fcf472b2d7bf4f8e9e136ef9cea66555bf2393f68432",
+      "new_source_sha256": "99a38957cb8f99809697cf01cbf9c133f8ed81734aed01b91f8f51cd7dc8b6c8",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/the-exact-eleven-translate-scale-of-near-triangular-trapezoids.pdf",
+      "source": "manuscripts/sources/the-exact-eleven-translate-scale-of-near-triangular-trapezoids.zip",
+      "old_pdf_sha256": "ca2e566c54b497bbeaaac0e3c9d532e45ed5ebbf6b0b47aa73578798781a237a",
+      "old_source_sha256": "8c5a52029f1fdf57e21d711c91e83cc2583bdf7e50e3e0a403e8da272d71a547",
+      "new_pdf_sha256": "d0e9ae80de4b6b87cea89a6da11aafea77e10d2969538bc19dc7e698c79fecba",
+      "new_source_sha256": "51123699f0601c4e91ccd113f9103b3414202e43ca76e2b39f60543c0f048939",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/the-exact-scale-and-finite-nonattainment-for-eleven-translates-of-a-triangle.pdf",
+      "source": "manuscripts/sources/the-exact-scale-and-finite-nonattainment-for-eleven-translates-of-a-triangle.zip",
+      "old_pdf_sha256": "0e8aa006065a54e9153ca1d813df55e0e3d766951253a5df64b5bd4adb21ed37",
+      "old_source_sha256": "4c3fcb02d669cc734fefbe25237de3c7cc3de311c665ea4cda6c41e2abb0eafb",
+      "new_pdf_sha256": "20a49fe27d6afb15e9746a4df7ae5ab852a5b37d2dc0c2c62cfe663a9bcd6db0",
+      "new_source_sha256": "3dae5680ef68816221db43497b517f60089d46761c5c7d3cdebf0bdf5cd44d3e",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/the-exact-scale-and-finite-nonattainment-for-twelve-translates-of-a-triangle.pdf",
+      "source": "manuscripts/sources/the-exact-scale-and-finite-nonattainment-for-twelve-translates-of-a-triangle.zip",
+      "old_pdf_sha256": "c58abd1024dd886357b6e4be266496159f2c53cbd19e9886ba2b9fc7355f9315",
+      "old_source_sha256": "d94bdbeeb7547c2a228acffc535ef91830eb937013943e27530c6ffd096697a4",
+      "new_pdf_sha256": "35a8331571600a37d450f4d724c1f6d7d74f4a7845c6f237f46b3419e53f2b06",
+      "new_source_sha256": "38db6c0771a957de49993d2d1d6c57e1d562e978ac3bd4a045762113bdf86570",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/the-exact-seven-translate-scale-of-near-triangular-trapezoids.pdf",
+      "source": "manuscripts/sources/the-exact-seven-translate-scale-of-near-triangular-trapezoids.zip",
+      "old_pdf_sha256": "8a051444a1a46e0d9582501358c2f2e755f563913b903e180d251d7ba7435abe",
+      "old_source_sha256": "f6775ce8128c95e3543ec2fb0cef300e7c4079362e37a7b4ab28049a0cbc9dda",
+      "new_pdf_sha256": "3c3dbb59824779273fff68e928b352a15af40adfb721c05666f90c62297a6bd0",
+      "new_source_sha256": "c111095ce03806c2386bd92c8b5994a08614dd9525ee3079c70c56985d103027",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/the-optimal-nine-translate-covers-of-a-triangle.pdf",
+      "source": "manuscripts/sources/the-optimal-nine-translate-covers-of-a-triangle.zip",
+      "old_pdf_sha256": "ce2426b0fa660b419d6173c4ed348f809ab593fd8837336680950d22b198dd32",
+      "old_source_sha256": "cd42f7117490ef45c54b55a00e6e2c6c10252a7ee9cdda17e12373a79ee2f02b",
+      "new_pdf_sha256": "af5febccf1b01a62b67a727ebb8ec5600f1caf6f791362c858e4feab1393943f",
+      "new_source_sha256": "90d2a38a622861d672e9b911909e43d369fc2d5c9234097bbbe28d45570a5ecb",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/the-two-optimal-seven-translate-covers-of-a-triangle.pdf",
+      "source": "manuscripts/sources/the-two-optimal-seven-translate-covers-of-a-triangle.zip",
+      "old_pdf_sha256": "deeca445e8a057cd4dc18929c46c92e814905c506594504b66e1b17c94e63eca",
+      "old_source_sha256": "46a31ba2505519e4ac11d00daf90f5072dd9607e6e017540c9002deccd30594b",
+      "new_pdf_sha256": "c8755f5d80d79960aed1b56fc915eaa357cc39579c90f71c2a6ad430f2d68792",
+      "new_source_sha256": "3187f5def7d3e894212cf6ca781cccc3e57c5794ec84cb88a93f9e00a8740733",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/thirteen-translates-of-a-five-dimensional-simplex.pdf",
+      "source": "manuscripts/sources/thirteen-translates-of-a-five-dimensional-simplex.zip",
+      "old_pdf_sha256": "4f20f52a33e0bb14db0f6f666db5c2950eccd3b6a5aae8f88f7ea23c33b27d07",
+      "old_source_sha256": "2c156529c7c70d1e253e698d1f145b75663d89c91da645822f7297bde6c2f55c",
+      "new_pdf_sha256": "58332835c723ae88ed0378f5c7ccc166dd0fd2a8176da4cf5310195d95879912",
+      "new_source_sha256": "08e44b71e413cd0f1fd7e47574e90ec83660caf7e81deb85233e643e8a2de8ce",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/total-domination-order.pdf",
+      "source": "manuscripts/sources/total-domination-order.zip",
+      "old_pdf_sha256": "9206b550c3fc1e59447fc4f04bd60dce389573e58f83ad2587ec2d1a81ca82bc",
+      "old_source_sha256": "1d7e9be146ca18980d75492eb79111ee519d307d25a135664f0661d52d2d97e6",
+      "new_pdf_sha256": "d61c17d0604425281797418277e1d1e194eba2196ae0e8ab7950d7fbf6a019bb",
+      "new_source_sha256": "b007894f3e5467ba571f9b65375334231d56894cd438ce4d2174eccf0a1bd894",
+      "pages": 4,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/treewidth-lower-bound.pdf",
+      "source": "manuscripts/sources/treewidth-lower-bound.zip",
+      "old_pdf_sha256": "dc197231534d6edc128c34531cf1abda584d79995c542deb3f33bcf3add70e28",
+      "old_source_sha256": "71ea9f00d5ddbbf96c29484987f285a512666aa55494f3d0e5b32dca9e64b3df",
+      "new_pdf_sha256": "3c171f6dad56d3fefadc06ddf53b2a9b98368ec767d4f672fc7be24073a25840",
+      "new_source_sha256": "83e79ad9faeb4be916e014dfd4ddad39758a9d35346e4f050c69b3aad26077ff",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/triangular-fifteen.pdf",
+      "source": "manuscripts/sources/triangular-fifteen.zip",
+      "old_pdf_sha256": "ad72f8e564a0aa23f7f40d9c4c5ae33758585650c948b48c5289ddec294e73b9",
+      "old_source_sha256": "73d8b1141074230222631b5546d5f05e92691b37f0697ce5e666c017a6f3cf61",
+      "new_pdf_sha256": "a3c1d0fa4ad4e71a45f556689bc483e68989f03d8ea90e37169ccbc5757ba285",
+      "new_source_sha256": "379a9f018e7563e80a99cc475d4ea00157f60efe67699d46c27bc8c18df6e878",
+      "pages": 5,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/twelve-translates-of-a-five-dimensional-simplex.pdf",
+      "source": "manuscripts/sources/twelve-translates-of-a-five-dimensional-simplex.zip",
+      "old_pdf_sha256": "a62d1e842dbce47dba7ce94fa52ec896d0b622db3b8460db9aa555e6df9a8f81",
+      "old_source_sha256": "9b31961471f468125f645c3039f868f1fc4590e435372ca28dfafdeb08f0f0d1",
+      "new_pdf_sha256": "29e2537b2ee58ead09ef80036b7e4b9731d158988abb28d7d7777ade765b58fe",
+      "new_source_sha256": "5cafca9ff4aa9a1386b3abb3376aa89c323492922c6637abd45abdb8f0232103",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/twelve-translates-of-a-four-dimensional-simplex.pdf",
+      "source": "manuscripts/sources/twelve-translates-of-a-four-dimensional-simplex.zip",
+      "old_pdf_sha256": "993990ab593809ce1278eed303d0758249e80c040627bcc520742462418fcf1e",
+      "old_source_sha256": "c272f0a8ff2fb11fe3723df065b5335ee99de131957fdfe1416506b6e639b89d",
+      "new_pdf_sha256": "8a00c6b2aa640613ceb3e4f999c38643275fc6c3ef59a4dd4276e8acff5c6e1f",
+      "new_source_sha256": "730f36f1e332adcc19c9778ad085decdc9a51ae73b7f7eebb44837f681123ccd",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/uniform-grids-for-rational-polytope-coverings.pdf",
+      "source": "manuscripts/sources/uniform-grids-for-rational-polytope-coverings.zip",
+      "old_pdf_sha256": "5cf19dee69a31b8eb03a793ecec6cc8ec659d489d0d6575acde9210c074f828c",
+      "old_source_sha256": "1301f277d803d5465cb5557e7a95f5fbb4c4575fbb4534b0b6a4dd2c74d629f7",
+      "new_pdf_sha256": "b9477d6a6f978b2038600b5c18c1ffd29e01de372dfc0ca8a50fc23a9f83f89c",
+      "new_source_sha256": "b4fe9c1908d7076ffb799724e99c2cadcf450045f318ab74297ce82207feaffe",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/uniform-stroll-coloring-path-powers.pdf",
+      "source": "manuscripts/sources/uniform-stroll-coloring-path-powers.zip",
+      "old_pdf_sha256": "c04d38d0c1b01d98142f72b24a90abdab1d150858e353c33d633ddab028c8537",
+      "old_source_sha256": "ac895c3e379db5b8d18af75c53d9e56bfaf2af3ba4c394c76e6b6a10b42dda5c",
+      "new_pdf_sha256": "b8a0d38148e85269ad903f3017392f1fcb660d5c43363608f6162b501e2ffab0",
+      "new_source_sha256": "0b61ba9eb3f1ef19d30bc6a3985f2e94cd0733d28d9f559d3381cfbe3243c863",
+      "pages": 4,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/uniqueness-and-finite-nonattainment-for-ten-translates-of-a-triangle.pdf",
+      "source": "manuscripts/sources/uniqueness-and-finite-nonattainment-for-ten-translates-of-a-triangle.zip",
+      "old_pdf_sha256": "4b135d47eaeb76b74caf488ad613e4319d5fe7d1a044cd9751886628c995f391",
+      "old_source_sha256": "584ee5f60a08384abb707eda790a4c73acea2888cb18e3e69d5291c91e1391d6",
+      "new_pdf_sha256": "55799db514e07e85c81520c850a155b3fa984100faaee44f3be37804a7f3f5ee",
+      "new_source_sha256": "aec2c85d9f22d4dcb21ad55711fe83d10ef5d4518f3c593d07e07d79d2eabad8",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/uniqueness-of-the-optimal-eleven-translate-cover-of-a-four-simplex.pdf",
+      "source": "manuscripts/sources/uniqueness-of-the-optimal-eleven-translate-cover-of-a-four-simplex.zip",
+      "old_pdf_sha256": "655a4df8aca2a8fcf9f3989ba66d4ba70791f684a358116e651b3980872e3319",
+      "old_source_sha256": "a27fa66da1e6df70c68f4cb39de1e5c66926ca8751a86d6c92e878cb884826bf",
+      "new_pdf_sha256": "8453d952155089235c0cdbe2f84c782e8944106690bd6b0736d316272d235cbd",
+      "new_source_sha256": "02dcbaee0b89e08edddcbe19a5944ca60b7be40b1ccc8171174c8db12d27f8b6",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/uniqueness-of-the-optimal-eleven-translate-cover-of-a-tetrahedron.pdf",
+      "source": "manuscripts/sources/uniqueness-of-the-optimal-eleven-translate-cover-of-a-tetrahedron.zip",
+      "old_pdf_sha256": "463740518b5f0b83e50898e9880922d7118f841dbf3bfc3e4f24fa746732f2be",
+      "old_source_sha256": "c52e0eed78ae59acf9ea46acac6c20fe6489ecfce4dee30c06e558029d7af60f",
+      "new_pdf_sha256": "518ede54685e2b246078bc96835769945e0b04193135e56d30f5e2a093427d45",
+      "new_source_sha256": "11e7675769feef789f933b65582ccbf4f46e362c596b63c86b4d14267faec003",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/uniqueness-of-the-optimal-nine-translate-cover-of-a-tetrahedron.pdf",
+      "source": "manuscripts/sources/uniqueness-of-the-optimal-nine-translate-cover-of-a-tetrahedron.zip",
+      "old_pdf_sha256": "9203f244f0119ceb1252d114423be49561e6931d040dcb2e0492aaf6b9aea224",
+      "old_source_sha256": "8addce9b7d5f053efa0cf57b05247d8afd984065b15d84d944839980a3ccbbdf",
+      "new_pdf_sha256": "bccda8a69b23c180c658214fa5d4726a4cdc7b25b9b4076b1158bc77ddafa19c",
+      "new_source_sha256": "714d929706a87ee452a54ab921c33e4dfbaf5797c38faee3f83d4a3c441a37b4",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/uniqueness-of-the-optimal-ten-translate-cover-of-a-tetrahedron.pdf",
+      "source": "manuscripts/sources/uniqueness-of-the-optimal-ten-translate-cover-of-a-tetrahedron.zip",
+      "old_pdf_sha256": "ce0cb47e7e9b560fbea49decf4747de3e0bf580401bdb689fc6977af680aaf6a",
+      "old_source_sha256": "aaf1d8ad75aee4e68d62f1366b13e5487b7b6d55b6828a294a74afaf75963880",
+      "new_pdf_sha256": "312cf8bc6943c693b3db00ae2299164f05960493aea2afb7447b4868dadd091e",
+      "new_source_sha256": "596d3a4fd96722689f9686570d472d0456a41603e7e5a3001e47c37f1b0928e8",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/uniqueness-of-the-optimal-thirteen-translate-cover-of-a-five-simplex.pdf",
+      "source": "manuscripts/sources/uniqueness-of-the-optimal-thirteen-translate-cover-of-a-five-simplex.zip",
+      "old_pdf_sha256": "6e10a2b72adee032c37b09e34701991f6e49e8c57a8135728febf18e5153ffc6",
+      "old_source_sha256": "75bf0be3a0ed33485d70a90140d5498427872cfeeb3290c555dacd4ae0370c68",
+      "new_pdf_sha256": "20ff7575bacaa3cadea8f0bb762732e0b9c7b0191975564bd07ec09d639289fa",
+      "new_source_sha256": "9c7a08b9da48416b9bab4c132b274927703100eecdad4407bd87e10f00e5511e",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/uniqueness-of-the-optimal-twelve-translate-cover-of-a-four-simplex.pdf",
+      "source": "manuscripts/sources/uniqueness-of-the-optimal-twelve-translate-cover-of-a-four-simplex.zip",
+      "old_pdf_sha256": "ca54332d09693adf036fa16a76700ca632ec532782b187ce0bba0d6114bef14a",
+      "old_source_sha256": "a470459f858011af2fd954d4f1695b61b078b6b2ec8b1e52408f66f9f2ef7be4",
+      "new_pdf_sha256": "0733dbc38b3522f6f5505e9ee88a5c3d692369388a31febc065220f8a48a042b",
+      "new_source_sha256": "c861fe365d5137fc20f3fff602aa2c7a3f5a7664a59418ba14fdd0b15569b1b3",
+      "pages": 3,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/uniqueness-of-the-optimal-twelve-translate-cover-of-a-tetrahedron.pdf",
+      "source": "manuscripts/sources/uniqueness-of-the-optimal-twelve-translate-cover-of-a-tetrahedron.zip",
+      "old_pdf_sha256": "cab7198c241d2b6cd6b51baad073eb12abe1c90afcff42fde99105d8c6d3d7d8",
+      "old_source_sha256": "1b3dcf727aa6ca858a60e60d587a35a27acd9a416303007440b8ea6e59f100f7",
+      "new_pdf_sha256": "b51c6b1330704f7cbb07b55a1c534c98e3214c569650cbd4fa072c66c505a4ac",
+      "new_source_sha256": "897d40aa153d4d7614a0f2d0b7b2a470f6a2836453b9a41119aa5dcaa952fc7c",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/walk-coloring-trees.pdf",
+      "source": "manuscripts/sources/walk-coloring-trees.zip",
+      "old_pdf_sha256": "f68bc185c4e3d39e265059c78d6a3d04fa2163a9372eb5bcd8f939020a2bdbb2",
+      "old_source_sha256": "d8c9d9ce640e8ee50ca9a028aead1eb5d1dc62c44b28cff9994150bcdb7e43d2",
+      "new_pdf_sha256": "369879f474441e6d5ab350c53760be55f947623322cbcd51d6a68688899aba2b",
+      "new_source_sha256": "04ae3b8480d6387e3065da6d496f1bfc71c9eb76c4545d98ff0f73b8ccc3e507",
+      "pages": 2,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/walk-nonrepetitive-path-powers.pdf",
+      "source": "manuscripts/sources/walk-nonrepetitive-path-powers.zip",
+      "old_pdf_sha256": "56180483e7f24156864845a473aff477792963ce672895dd22c093842f3d0733",
+      "old_source_sha256": "0ecb0605a7648067575989f62af0fa30cde1da186901f783c8d57ac1e7dd1572",
+      "new_pdf_sha256": "2f4b115480de23168dd664d630c55c67c2f93d449e17f9ffaff07f39fa893231",
+      "new_source_sha256": "e57fb2210dc7b56253c66b4b0b0fda54777e555e133a320bcaccd5fc200864a4",
+      "pages": 5,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/walk-nonrepetitive-squared-cycles.pdf",
+      "source": "manuscripts/sources/walk-nonrepetitive-squared-cycles.zip",
+      "old_pdf_sha256": "aafd9dc6180cf6a83fc6684cc057fcd4b5b8fe2301467266f661801352c074f0",
+      "old_source_sha256": "7a1af8b0cee8ba09ecdf5df5d72f60a4fa08eb45c98bf5931c193e1c413f7531",
+      "new_pdf_sha256": "c27876964c2384f813cc1c783a654f034a4a7084bcda03396c16d255159def8c",
+      "new_source_sha256": "4034031fb7210ba31653688e08cead77ed14f52de32c4b45cede2ad15cee13f2",
+      "pages": 9,
+      "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
     }
   ]
 }

@@ -103,14 +103,23 @@ def standalone_publications(root, reviewed_hashes):
         links = StandaloneLinks()
         links.feed((root / page).read_text(encoding="utf-8"))
         artifacts = publication["file_sha256"]
-        if set(artifacts) != links.links or sum(p.endswith(".pdf") for p in artifacts) != 1:
+        # Some dedicated pages also pin their HTML and verification record.
+        # Only that exact pair is allowed alongside the linked manuscripts.
+        record = str(Path(page).with_name("lean-verification.json"))
+        metadata = set(artifacts) - links.links
+        if metadata and metadata != {page, record}:
+            raise ValueError(f"Unexpected verification files for {page}")
+        if not links.links <= artifacts.keys() or sum(p.endswith(".pdf") for p in artifacts) != 1:
             raise ValueError(f"Standalone publication artifacts differ from page: {page}")
         for path, digest in artifacts.items():
-            if (not path.startswith("manuscripts/") or ".." in Path(path).parts
-                    or Path(path).suffix not in {".pdf", ".zip", ".lean"}
-                    or path in reviewed_hashes or path in standalone
+            if ((path not in metadata and (not path.startswith("manuscripts/")
+                                            or Path(path).suffix not in {".pdf", ".zip", ".lean"}))
+                    or ".." in Path(path).parts or path in standalone
                     or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest)):
                 raise ValueError(f"Invalid standalone artifact: {path}")
+            # A page retained after archive inclusion must pin the same edition.
+            if path in reviewed_hashes and (not metadata or reviewed_hashes[path] != digest):
+                raise ValueError(f"Conflicting published editions: {path}")
             standalone[path] = digest
     return standalone
 

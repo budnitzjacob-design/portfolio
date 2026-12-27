@@ -175,9 +175,9 @@
       "ElevenFourDirect070.checked._native.native_decide.ax_1_1",
       "ElevenFourDirectAggregate.covers._native.native_decide.ax_1_1",
       "Quot.sound",
-      "SimplexWitness.ElevenFourConstruction.critical._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.ElevenFourConstruction.upperCheck._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.ElevenFourSupportCoverage.overlap_at_row._native.native_decide.ax_1_1\u271d",
+      "SimplexWitness.ElevenFourConstruction.critical._native.native_decide.ax_1_1✝",
+      "SimplexWitness.ElevenFourConstruction.upperCheck._native.native_decide.ax_1_1✝",
+      "SimplexWitness.ElevenFourSupportCoverage.overlap_at_row._native.native_decide.ax_1_1✝",
       "anchor_maximum._native.native_decide.ax_1_1",
       "anchor_permutation._native.native_decide.ax_1_1",
       "encode_column._native.native_decide.ax_1_1",
@@ -350,15 +350,15 @@
       "anchor_maximum._native.native_decide.ax_1_1",
       "anchor_permutation._native.native_decide.ax_1_1",
       "encode_column._native.native_decide.ax_1_1",
-      "SimplexWitness.ElevenFourSupportCoverage.overlap_at_row._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.ElevenFourConstruction.upperCheck._native.native_decide.ax_1_1\u271d"
+      "SimplexWitness.ElevenFourSupportCoverage.overlap_at_row._native.native_decide.ax_1_1✝",
+      "SimplexWitness.ElevenFourConstruction.upperCheck._native.native_decide.ax_1_1✝"
     ],
     "SimplexWitness.ElevenFourComplete.affine_finite_smaller": [
       "propext",
       "Classical.choice",
       "Quot.sound",
-      "SimplexWitness.ElevenFourConstruction.critical._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.ElevenFourConstruction.upperCheck._native.native_decide.ax_1_1\u271d"
+      "SimplexWitness.ElevenFourConstruction.critical._native.native_decide.ax_1_1✝",
+      "SimplexWitness.ElevenFourConstruction.upperCheck._native.native_decide.ax_1_1✝"
     ]
   },
   "lower_bound_coverage": {
@@ -366,8 +366,8 @@
     "direct_exclusions": 2089
   },
   "file_sha256": {
-    "manuscripts/eleven-translates-of-a-four-dimensional-simplex.pdf": "82b28d367e8c8135897550050efb034304cae183d0ef0b25b5874caf8222db4b",
-    "manuscripts/sources/eleven-translates-of-a-four-dimensional-simplex.zip": "6d95feb06c432488cbe600cffb4c18efe72f5021778227335c6155fb56976005",
+    "manuscripts/eleven-translates-of-a-four-dimensional-simplex.pdf": "f41bf901cc269071cd4acda9f216a48a1f63aac5cc14775a0e8e15a01966a51f",
+    "manuscripts/sources/eleven-translates-of-a-four-dimensional-simplex.zip": "748d453020976849855e1d6da0eb32fb689c03593454f1ed66d6de261f96b850",
     "manuscripts/sources/eleven-translates-of-a-four-dimensional-simplex-data-01.zip": "31084c9769d4cb0239bb3da75b8540eb54cf884a36c3324ab923d3b32d304f9a",
     "manuscripts/sources/eleven-translates-of-a-four-dimensional-simplex-data-02.zip": "f62abd6e090fb2cb6491141fbe58eafd12f5de3635250cc512bf1c3e4d64d05a",
     "manuscripts/sources/eleven-translates-of-a-four-dimensional-simplex-data-03.zip": "c0d6e5ed8babb4d7481341978040a02b3d663d921918f99ec0c96aec161ef771"

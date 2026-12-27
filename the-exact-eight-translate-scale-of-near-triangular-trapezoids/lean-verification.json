@@ -17,8 +17,8 @@
     "axioms": [
       "Classical.choice",
       "Quot.sound",
-      "SimplexWitness.TrapezoidEight.gap_data._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidEight.threshold_matching._native.native_decide.ax_1_1\u271d",
+      "SimplexWitness.TrapezoidEight.gap_data._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidEight.threshold_matching._native.native_decide.ax_1_1✝",
       "TriangleEightAffine.standard_covers._native.native_decide.ax_1_2",
       "TriangleEightCase0.sorted_moves._native.native_decide.ax_1_1",
       "TriangleEightCase0.valid_moves._native.native_decide.ax_1_1",
@@ -186,8 +186,8 @@
       "WeightedCase4.checked._native.native_decide.ax_1_1",
       "WeightedCase5.checked._native.native_decide.ax_1_1",
       "WeightedCase6.checked._native.native_decide.ax_1_1",
-      "SimplexWitness.TrapezoidEight.gap_data._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidEight.threshold_matching._native.native_decide.ax_1_1\u271d"
+      "SimplexWitness.TrapezoidEight.gap_data._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidEight.threshold_matching._native.native_decide.ax_1_1✝"
     ],
     "SimplexWitness.TrapezoidEight.affine_essential_family": [
       "propext",
@@ -213,12 +213,12 @@
   "priority": {
     "finite_nonattainment": "Likely and provisional",
     "exact_genuine_trapezoid_scale": "Likely and provisional",
-    "historical_formula": "3/7 for 0\u2264p\u22641/6 and 2/(5\u22122p) on the next branch, equation (2.4), p. 332",
+    "historical_formula": "3/7 for 0≤p≤1/6 and 2/(5−2p) on the next branch, equation (2.4), p. 332",
     "historical_primary_source": "https://doi.org/10.1515/dema-1983-0207",
-    "access_limitation": "Fudali (1982), Matematyka 35, 94\u2013109, full text unavailable"
+    "access_limitation": "Fudali (1982), Matematyka 35, 94–109, full text unavailable"
   },
   "file_sha256": {
-    "manuscripts/the-exact-eight-translate-scale-of-near-triangular-trapezoids.pdf": "4b0dbda3fba2335c7b5cca44473f545ebfc98cac6b007cd758ab4242e350d74c",
-    "manuscripts/sources/the-exact-eight-translate-scale-of-near-triangular-trapezoids.zip": "f2742f3c28cdc7992a4a3d84b8debb210ffd16177151bf57aebbaeba7942eb1b"
+    "manuscripts/the-exact-eight-translate-scale-of-near-triangular-trapezoids.pdf": "981de0261b08c4ca1854fcf472b2d7bf4f8e9e136ef9cea66555bf2393f68432",
+    "manuscripts/sources/the-exact-eight-translate-scale-of-near-triangular-trapezoids.zip": "99a38957cb8f99809697cf01cbf9c133f8ed81734aed01b91f8f51cd7dc8b6c8"
   }
 }

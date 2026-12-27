@@ -17,8 +17,8 @@
     "axioms": [
       "Classical.choice",
       "Quot.sound",
-      "SimplexWitness.TriangleNineCover.cap_data._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TriangleNineCover.zero_data._native.native_decide.ax_1_1\u271d",
+      "SimplexWitness.TriangleNineCover.cap_data._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TriangleNineCover.zero_data._native.native_decide.ax_1_1✝",
       "TriangleEightCase0.sorted_moves._native.native_decide.ax_1_1",
       "TriangleEightCase0.valid_moves._native.native_decide.ax_1_1",
       "TriangleEightCase0.verified._native.native_decide.ax_1_1",
@@ -151,8 +151,8 @@
       "TriangleSixAtTenSupports.orbit_coverage._native.native_decide.ax_1_1",
       "TriangleSixAtTenSupports.representative_count._native.native_decide.ax_1_1",
       "TriangleSixAtTenSupports.row_word._native.native_decide.ax_1_1",
-      "SimplexWitness.TriangleNineCover.cap_data._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TriangleNineCover.zero_data._native.native_decide.ax_1_1\u271d"
+      "SimplexWitness.TriangleNineCover.cap_data._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TriangleNineCover.zero_data._native.native_decide.ax_1_1✝"
     ],
     "SimplexWitness.TriangleNineExact.affine_finite_strict_upper": [
       "propext",
@@ -291,8 +291,8 @@
       "TriangleSixAtTenSupports.orbit_coverage._native.native_decide.ax_1_1",
       "TriangleSixAtTenSupports.representative_count._native.native_decide.ax_1_1",
       "TriangleSixAtTenSupports.row_word._native.native_decide.ax_1_1",
-      "SimplexWitness.TriangleNineCover.cap_data._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TriangleNineCover.zero_data._native.native_decide.ax_1_1\u271d"
+      "SimplexWitness.TriangleNineCover.cap_data._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TriangleNineCover.zero_data._native.native_decide.ax_1_1✝"
     ]
   },
   "equality_coverage": {
@@ -310,10 +310,10 @@
     "equality_classification": "Priority open",
     "historical_value": "2/5, Brzozowska and Fudali (1983), p. 330, equation (1.1)",
     "historical_primary_source": "https://doi.org/10.1515/dema-1983-0207",
-    "access_limitation": "Fudali (1982), Matematyka 35, 94\u2013109, full text unavailable"
+    "access_limitation": "Fudali (1982), Matematyka 35, 94–109, full text unavailable"
   },
   "file_sha256": {
-    "manuscripts/the-optimal-nine-translate-covers-of-a-triangle.pdf": "ce2426b0fa660b419d6173c4ed348f809ab593fd8837336680950d22b198dd32",
-    "manuscripts/sources/the-optimal-nine-translate-covers-of-a-triangle.zip": "cd42f7117490ef45c54b55a00e6e2c6c10252a7ee9cdda17e12373a79ee2f02b"
+    "manuscripts/the-optimal-nine-translate-covers-of-a-triangle.pdf": "af5febccf1b01a62b67a727ebb8ec5600f1caf6f791362c858e4feab1393943f",
+    "manuscripts/sources/the-optimal-nine-translate-covers-of-a-triangle.zip": "90d2a38a622861d672e9b911909e43d369fc2d5c9234097bbbe28d45570a5ecb"
   }
 }

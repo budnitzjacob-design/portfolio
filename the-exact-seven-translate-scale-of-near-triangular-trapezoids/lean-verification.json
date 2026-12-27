@@ -17,8 +17,8 @@
     "axioms": [
       "Classical.choice",
       "Quot.sound",
-      "SimplexWitness.TrapezoidSeven.verified._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidSeven.weight_pos._native.native_decide.ax_1_1\u271d",
+      "SimplexWitness.TrapezoidSeven.verified._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidSeven.weight_pos._native.native_decide.ax_1_1✝",
       "TriangleSevenAffine.standard_covers._native.native_decide.ax_1_2",
       "TriangleSevenBounds.checked._native.native_decide.ax_1_1",
       "TriangleSevenCase0.passed._native.native_decide.ax_1_1",
@@ -139,8 +139,8 @@
       "WeightedThreeCase7.checked._native.native_decide.ax_1_1",
       "WeightedThreeCase8.checked._native.native_decide.ax_1_1",
       "WeightedThreeCase9.checked._native.native_decide.ax_1_1",
-      "SimplexWitness.TrapezoidSeven.verified._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidSeven.weight_pos._native.native_decide.ax_1_1\u271d"
+      "SimplexWitness.TrapezoidSeven.verified._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidSeven.weight_pos._native.native_decide.ax_1_1✝"
     ],
     "SimplexWitness.TrapezoidSeven.affine_no_cover_after_fifth": [
       "propext",
@@ -216,8 +216,8 @@
       "Classical.choice",
       "Quot.sound",
       "mass._native.native_decide.ax_1_1",
-      "SimplexWitness.TrapezoidSeven.verified._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidSeven.weight_pos._native.native_decide.ax_1_1\u271d"
+      "SimplexWitness.TrapezoidSeven.verified._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidSeven.weight_pos._native.native_decide.ax_1_1✝"
     ],
     "SimplexWitness.TrapezoidSeven.affine_essential_family": [
       "propext",
@@ -234,13 +234,13 @@
   "priority": {
     "exact_genuine_trapezoid_scale": "Likely and provisional",
     "finite_nonattainment": "Likely and provisional",
-    "historical_formula": "5/11 through p=1/9, then 3/(7\u22122p) through p=1/4, equation (2.3), p. 332",
+    "historical_formula": "5/11 through p=1/9, then 3/(7−2p) through p=1/4, equation (2.3), p. 332",
     "historical_primary_source": "https://doi.org/10.1515/dema-1983-0207",
     "finite_attainment_primary_source": "https://doi.org/10.3390/math14234364",
-    "access_limitation": "Fudali (1982), Matematyka 35, 94\u2013109, full text unavailable"
+    "access_limitation": "Fudali (1982), Matematyka 35, 94–109, full text unavailable"
   },
   "file_sha256": {
-    "manuscripts/the-exact-seven-translate-scale-of-near-triangular-trapezoids.pdf": "8a051444a1a46e0d9582501358c2f2e755f563913b903e180d251d7ba7435abe",
-    "manuscripts/sources/the-exact-seven-translate-scale-of-near-triangular-trapezoids.zip": "f6775ce8128c95e3543ec2fb0cef300e7c4079362e37a7b4ab28049a0cbc9dda"
+    "manuscripts/the-exact-seven-translate-scale-of-near-triangular-trapezoids.pdf": "3c3dbb59824779273fff68e928b352a15af40adfb721c05666f90c62297a6bd0",
+    "manuscripts/sources/the-exact-seven-translate-scale-of-near-triangular-trapezoids.zip": "c111095ce03806c2386bd92c8b5994a08614dd9525ee3079c70c56985d103027"
   }
 }

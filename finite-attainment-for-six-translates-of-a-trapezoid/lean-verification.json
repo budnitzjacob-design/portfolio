@@ -2,7 +2,7 @@
   "entry": {
     "id": "finite-attainment-for-six-translates-of-a-trapezoid",
     "title": "Finite Attainment for Six Translates of a Trapezoid",
-    "scope": "Lean 4.36.0 and standalone replay verify the optimal six-translate scale 1/2, nonattainment by every finite sample for 0 \u2264 p < 1/2, and the minimum finite witness size seven for 1/2 \u2264 p < 1, in arbitrary real affine realizations.",
+    "scope": "Lean 4.36.0 and standalone replay verify the optimal six-translate scale 1/2, nonattainment by every finite sample for 0 ≤ p < 1/2, and the minimum finite witness size seven for 1/2 ≤ p < 1, in arbitrary real affine realizations.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/finite-attainment-for-six-translates-of-a-trapezoid.pdf",
@@ -32,7 +32,7 @@
     "scope": "New claim covers finite nonattainment for 0 < p < 1/2 and the classification for genuine trapezoids. The seven-point large-ratio result also appeared with the four-translate article."
   },
   "file_sha256": {
-    "manuscripts/finite-attainment-for-six-translates-of-a-trapezoid.pdf": "0a9d2b8ff289deeaf90388b30dfdf4bb77c9148e7d273973ae05f1f341543030",
-    "manuscripts/sources/finite-attainment-for-six-translates-of-a-trapezoid.zip": "74b902ca426debfe2c5710e2ba465e72cb681c71cc21e034f9f79e29f0fada67"
+    "manuscripts/finite-attainment-for-six-translates-of-a-trapezoid.pdf": "6c11fe7c6522f9e44d966dbc6190d5feb6a0862c0fca5310ff58edeb3ab31eae",
+    "manuscripts/sources/finite-attainment-for-six-translates-of-a-trapezoid.zip": "ed9fe158c101a674bb474afaaf48facba7a86c99c519b8e9fe18d2033f4b28d8"
   }
 }

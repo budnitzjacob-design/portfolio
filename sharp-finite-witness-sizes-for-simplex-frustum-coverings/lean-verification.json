@@ -2,7 +2,7 @@
   "entry": {
     "id": "sharp-finite-witness-sizes-for-simplex-frustum-coverings",
     "title": "Sharp Finite Witness Sizes for Simplex Frustum Coverings",
-    "scope": "Lean 4.36.0 and standalone replay verify the sharp witness cardinality for d+1 translates of each real affine d-dimensional simplex frustum, d\u22652 and 0\u2264p<1, together with the exact scale and a smaller scale for every set of smaller cardinality.",
+    "scope": "Lean 4.36.0 and standalone replay verify the sharp witness cardinality for d+1 translates of each real affine d-dimensional simplex frustum, d≥2 and 0≤p<1, together with the exact scale and a smaller scale for every set of smaller cardinality.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/sharp-finite-witness-sizes-for-simplex-frustum-coverings.pdf",
@@ -39,7 +39,7 @@
     "finite_attainment_primary_source": "https://doi.org/10.3390/math14234364"
   },
   "file_sha256": {
-    "manuscripts/sharp-finite-witness-sizes-for-simplex-frustum-coverings.pdf": "77d8911583b8e3b93a607593eb2f20ba6c17ee7ae19edf88ff8f1190c43f4404",
-    "manuscripts/sources/sharp-finite-witness-sizes-for-simplex-frustum-coverings.zip": "0cdc2a66d78767ebf011e71bbc48bc7b27ffe13bb056ead7375b593f2d3c557f"
+    "manuscripts/sharp-finite-witness-sizes-for-simplex-frustum-coverings.pdf": "0e41dad2f5bb537103b06c7b6c9955fd5c20bf99e0bce841c0fcf127c293642a",
+    "manuscripts/sources/sharp-finite-witness-sizes-for-simplex-frustum-coverings.zip": "99f9fab8e38eea7c75daeba5fb57b1f85ad13ed0a3df5e59fa577d7dc8ba0ba1"
   }
 }

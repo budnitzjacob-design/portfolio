@@ -15,8 +15,8 @@
     "axioms": [
       "Classical.choice",
       "Quot.sound",
-      "SimplexWitness.TrapezoidEleven.verified._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidEleven.weight_pos._native.native_decide.ax_1_1\u271d",
+      "SimplexWitness.TrapezoidEleven.verified._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidEleven.weight_pos._native.native_decide.ax_1_1✝",
       "TriangleEightCase0.sorted_moves._native.native_decide.ax_1_1",
       "TriangleEightCase0.valid_moves._native.native_decide.ax_1_1",
       "TriangleEightCase0.verified._native.native_decide.ax_1_1",
@@ -438,8 +438,8 @@
       "WeightedSixCase7.passed._native.native_decide.ax_1_1",
       "WeightedSixCase8.passed._native.native_decide.ax_1_1",
       "WeightedSixCase9.passed._native.native_decide.ax_1_1",
-      "SimplexWitness.TrapezoidEleven.verified._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidEleven.weight_pos._native.native_decide.ax_1_1\u271d"
+      "SimplexWitness.TrapezoidEleven.verified._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidEleven.weight_pos._native.native_decide.ax_1_1✝"
     ],
     "SimplexWitness.TrapezoidEleven.affine_finite_strict_upper": [
       "propext",
@@ -460,10 +460,10 @@
     "historical_formula": "Trapezoid study treats five through nine copies. The earlier eleven-translate triangle proof provides the untruncated lower bound.",
     "historical_primary_source": "https://doi.org/10.1515/dema-1983-0207",
     "finite_attainment_primary_source": "https://doi.org/10.3390/math14234364",
-    "access_limitation": "Fudali (1982), Matematyka 35, 94\u2013109, full text unavailable"
+    "access_limitation": "Fudali (1982), Matematyka 35, 94–109, full text unavailable"
   },
   "file_sha256": {
-    "manuscripts/the-exact-eleven-translate-scale-of-near-triangular-trapezoids.pdf": "ca2e566c54b497bbeaaac0e3c9d532e45ed5ebbf6b0b47aa73578798781a237a",
-    "manuscripts/sources/the-exact-eleven-translate-scale-of-near-triangular-trapezoids.zip": "8c5a52029f1fdf57e21d711c91e83cc2583bdf7e50e3e0a403e8da272d71a547"
+    "manuscripts/the-exact-eleven-translate-scale-of-near-triangular-trapezoids.pdf": "d0e9ae80de4b6b87cea89a6da11aafea77e10d2969538bc19dc7e698c79fecba",
+    "manuscripts/sources/the-exact-eleven-translate-scale-of-near-triangular-trapezoids.zip": "51123699f0601c4e91ccd113f9103b3414202e43ca76e2b39f60543c0f048939"
   }
 }

@@ -2,7 +2,7 @@
   "entry": {
     "id": "finite-attainment-for-four-translate-trapezoid-coverings",
     "title": "Finite Attainment for Four-Translate Trapezoid Coverings",
-    "scope": "Lean 4.36.0 and standalone replay verify the exact four-translate scale and the complete minimum finite-witness cardinality for genuine affine trapezoids. For 0 < p < 1/4 the minimum is seven. For 1/4 \u2264 p \u2264 2\u2212\u221a3 it is six. For 2\u2212\u221a3 < p < 2\u2212\u221a2 it is seven. For 2\u2212\u221a2 \u2264 p < 1 it is five. The exact covering scale and uniform finite attainment include the limiting triangle. For base ratios at least 1/2 and below 1, the five- and six-translate scales equal 1/2 and their minimum finite witnesses have six and seven points.",
+    "scope": "Lean 4.36.0 and standalone replay verify the exact four-translate scale and the complete minimum finite-witness cardinality for genuine affine trapezoids. For 0 < p < 1/4 the minimum is seven. For 1/4 ≤ p ≤ 2−√3 it is six. For 2−√3 < p < 2−√2 it is seven. For 2−√2 ≤ p < 1 it is five. The exact covering scale and uniform finite attainment include the limiting triangle. For base ratios at least 1/2 and below 1, the five- and six-translate scales equal 1/2 and their minimum finite witnesses have six and seven points.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/finite-attainment-for-four-translate-trapezoid-coverings.pdf",
@@ -21,8 +21,8 @@
       "JoinedCertificate6.subtree5_checked._native.native_decide.ax_1_1",
       "JoinedCertificate6.subtree7_checked._native.native_decide.ax_1_1",
       "Quot.sound",
-      "SimplexWitness.TrapezoidFour.JoinedCertificate5.checked._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidFour.JoinedCertificate6.other_checked._native.native_decide.ax_1_1\u271d",
+      "SimplexWitness.TrapezoidFour.JoinedCertificate5.checked._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidFour.JoinedCertificate6.other_checked._native.native_decide.ax_1_1✝",
       "propext"
     ],
     "method": "Lean 4.36.0 compilation and standalone leanchecker replay. The joined range uses native-decide evaluation of two exact integer certificates with real soundness proved in Lean."
@@ -54,8 +54,8 @@
       "Quot.sound",
       "JoinedCertificate6.subtree5_checked._native.native_decide.ax_1_1",
       "JoinedCertificate6.subtree7_checked._native.native_decide.ax_1_1",
-      "SimplexWitness.TrapezoidFour.JoinedCertificate5.checked._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidFour.JoinedCertificate6.other_checked._native.native_decide.ax_1_1\u271d"
+      "SimplexWitness.TrapezoidFour.JoinedCertificate5.checked._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidFour.JoinedCertificate6.other_checked._native.native_decide.ax_1_1✝"
     ],
     "SimplexWitness.TrapezoidHighPlateau.affine_exact_five_or_six": [
       "propext",
@@ -76,7 +76,7 @@
     "historical_primary_followup": "https://doi.org/10.1515/dema-1983-0207"
   },
   "file_sha256": {
-    "manuscripts/finite-attainment-for-four-translate-trapezoid-coverings.pdf": "2085f90afad1d7b5ad82878c07dfccffbaaaed56f3a0949d8a0e8cc75d74aca8",
-    "manuscripts/sources/finite-attainment-for-four-translate-trapezoid-coverings.zip": "1e7ea349521f1f965578dd92f6bf86eb190250b93bc611152387e7ae5a6551e1"
+    "manuscripts/finite-attainment-for-four-translate-trapezoid-coverings.pdf": "e92e22c0f265ebed80bf159e20f8af480158b495ba7890361b902c5b5ec6088d",
+    "manuscripts/sources/finite-attainment-for-four-translate-trapezoid-coverings.zip": "4bad552874720702e07b2f30e5c8050a6b63f0130bb2297f52c70cafd442d2f8"
   }
 }

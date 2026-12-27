@@ -18,7 +18,7 @@
     "axioms": [
       "Classical.choice",
       "Quot.sound",
-      "SimplexWitness.TwelveFourSupportCoverage.overlap_at_row._native.native_decide.ax_1_1\u271d",
+      "SimplexWitness.TwelveFourSupportCoverage.overlap_at_row._native.native_decide.ax_1_1✝",
       "TwelveFourBand3_003.checked._native.native_decide.ax_1_1",
       "TwelveFourBand3_005.checked._native.native_decide.ax_1_1",
       "TwelveFourBand3_006.checked._native.native_decide.ax_1_1",
@@ -299,7 +299,7 @@
       "TwelveFourRigidity028.checked._native.native_decide.ax_1_1",
       "TwelveFourRigidityAggregate.covers._native.native_decide.ax_1_1",
       "TwelveFourRigidityNormalized.separated._native.native_decide.ax_1_1",
-      "SimplexWitness.TwelveFourSupportCoverage.overlap_at_row._native.native_decide.ax_1_1\u271d"
+      "SimplexWitness.TwelveFourSupportCoverage.overlap_at_row._native.native_decide.ax_1_1✝"
     ],
     "SimplexWitness.TwelveFourRigidityAffine.affine_characterization": [
       "propext",
@@ -441,7 +441,7 @@
       "standard_covers._native.native_decide.ax_1_2",
       "TwelveFourRigidityAggregate.covers._native.native_decide.ax_1_1",
       "TwelveFourRigidityNormalized.separated._native.native_decide.ax_1_1",
-      "SimplexWitness.TwelveFourSupportCoverage.overlap_at_row._native.native_decide.ax_1_1\u271d"
+      "SimplexWitness.TwelveFourSupportCoverage.overlap_at_row._native.native_decide.ax_1_1✝"
     ]
   },
   "equality_coverage": {
@@ -460,8 +460,8 @@
     "manuscripts/sources/twelve-translates-of-a-four-dimensional-simplex-data-08.zip": "86f1cc15b25a15f4405db4894d2b6742bf358d0fc3d1e3ea452e9853e05390ef"
   },
   "file_sha256": {
-    "manuscripts/uniqueness-of-the-optimal-twelve-translate-cover-of-a-four-simplex.pdf": "ca54332d09693adf036fa16a76700ca632ec532782b187ce0bba0d6114bef14a",
-    "manuscripts/sources/uniqueness-of-the-optimal-twelve-translate-cover-of-a-four-simplex.zip": "a470459f858011af2fd954d4f1695b61b078b6b2ec8b1e52408f66f9f2ef7be4",
+    "manuscripts/uniqueness-of-the-optimal-twelve-translate-cover-of-a-four-simplex.pdf": "0733dbc38b3522f6f5505e9ee88a5c3d692369388a31febc065220f8a48a042b",
+    "manuscripts/sources/uniqueness-of-the-optimal-twelve-translate-cover-of-a-four-simplex.zip": "c861fe365d5137fc20f3fff602aa2c7a3f5a7664a59418ba14fdd0b15569b1b3",
     "manuscripts/sources/uniqueness-of-the-optimal-twelve-translate-cover-of-a-four-simplex-data-01.zip": "dbe263b3b8a21752327ee7cbfa43b858b6ee9107f24dd42781c5e5978353feb1",
     "manuscripts/sources/uniqueness-of-the-optimal-twelve-translate-cover-of-a-four-simplex-data-02.zip": "4f6dff1b647af3d65cef73b10af206fade7855672f817fd05c39e06a46cb21c4",
     "manuscripts/sources/uniqueness-of-the-optimal-twelve-translate-cover-of-a-four-simplex-data-03.zip": "f85159827aca0b55f2f22764419fbdc16981be33eada89c0f84fe4308aec224a"

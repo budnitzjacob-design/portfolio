@@ -1,0 +1,39 @@
+{
+  "entry": {
+    "id": "finite-attainment-for-four-translate-trapezoid-coverings",
+    "title": "Finite Attainment for Four-Translate Trapezoid Coverings",
+    "scope": "Lean 4.36.0 and standalone replay verify the exact four-translate scale and existence of a finite attaining subset with at most seven points for every affine trapezoid with base ratio in [0, 1).",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/finite-attainment-for-four-translate-trapezoid-coverings.pdf",
+      "manuscripts/sources/finite-attainment-for-four-translate-trapezoid-coverings.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.TrapezoidFour.affine_exact_and_finite_attainment"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay of the full affine statements. The declaration depends only on propext, Classical.choice, and Quot.sound."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.TrapezoidFour.affine_exact_and_finite_attainment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "finite_attainment_for_genuine_trapezoids": "Likely and provisional",
+    "exact_genuine_trapezoid_scale": "Previously proved by Fudali in 1983",
+    "historical_formula": "Theorem 2 and equation (3.11) establish the exact scale. This paper proves existence of an attaining finite subset with at most seven points.",
+    "historical_primary_source": "https://doi.org/10.1515/dema-1983-0112",
+    "finite_attainment_primary_source": "https://doi.org/10.3390/math14234364"
+  },
+  "file_sha256": {
+    "manuscripts/finite-attainment-for-four-translate-trapezoid-coverings.pdf": "77f039a3a68e9b21078d294d58913f97f5c5b9a09682f4bafdbcf196c861cf24",
+    "manuscripts/sources/finite-attainment-for-four-translate-trapezoid-coverings.zip": "c2857d77143f9304b38a3291a0aa86ffcdea95ff32c806caad9b6cf931c8b73c"
+  }
+}

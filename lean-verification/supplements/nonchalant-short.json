@@ -1,0 +1,30 @@
+{
+  "entry": {
+    "id": "nonchalant",
+    "title": "A terminating seed for squarefree greedy insertion",
+    "scope": "Lean checks the original seed and its table of legal pairs. For the addendum it checks both minimum lengths, all greedy moves, the stopping point and the complete classification through seed length five and terminal length 25. All five modules passed separate kernel replay.",
+    "status": "All stated results checked",
+    "artifacts": [
+      "manuscripts/nonchalant.pdf",
+      "manuscripts/sources/nonchalant-short.zip",
+      "manuscripts/nonchalant-20261205.pdf"
+    ],
+    "declarations": [
+      "Nonchalant.counterexample",
+      "Nonchalant.printed_legal_pairs",
+      "Nonchalant.printed_lengths",
+      "Nonchalant.stopped",
+      "Short.minimum4",
+      "Short.minimum5",
+      "Short.classification",
+      "Short.tables",
+      "Short.appends",
+      "Short.endpoint"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/sources/nonchalant-short.zip": "990655537474ee21c3b3989d0e9b5b96e18fea70025b64efa29140364d5ea86c",
+    "manuscripts/nonchalant.pdf": "e88dc467f54a92373571365461496de8bf7ba67fdf561cc2465620aa0b32753f",
+    "manuscripts/nonchalant-20261205.pdf": "76d543f8d8606548cb408027d65d0796f6458d8375f72b207beefd37ffd85b55"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "entry": {
+    "id": "cube-20-27",
+    "title": "Optimal Packings of 20 to 27 Equal Spheres in a Cube",
+    "status": "Partial Lean proof",
+    "scope": "Lean proves each value conditional on finite checks. Compiled Lean programs accepted all recorded checks for 20\u201324, 26 and 27. For 25, four of eight types still rely on C++ alone. The equality classification is a written argument.",
+    "artifacts": [
+      "manuscripts/cube-20-27.pdf"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/cube-20-27.pdf": "7802013caeadb074a35bd4133e338a3b7c592932ace069b5442969d3e165ee9b"
+  }
+}

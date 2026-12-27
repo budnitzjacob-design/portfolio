@@ -2,7 +2,7 @@
   "entry": {
     "id": "a-finite-witness-for-five-translate-trapezoid-coverings",
     "title": "A Finite Witness for Five-Translate Trapezoid Coverings",
-    "scope": "Lean 4.36.0 and standalone replay verify the exact five-translate scale (4\u22122p)/(7\u22122p) and an attaining subset of at most fourteen points for every affine trapezoid with 1/5 \u2264 p \u2264 1/2. At most thirteen points suffice when 7/20 \u2264 p \u2264 1/2.",
+    "scope": "Lean 4.36.0 and standalone replay verify the exact five-translate scale (4−2p)/(7−2p) and an attaining subset of at most fourteen points for every affine trapezoid with 1/5 ≤ p ≤ 1/2. At most thirteen points suffice when 7/20 ≤ p ≤ 1/2.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/a-finite-witness-for-five-translate-trapezoid-coverings.pdf",
@@ -15,8 +15,8 @@
     "axioms": [
       "Classical.choice",
       "Quot.sound",
-      "SimplexWitness.TrapezoidFive.Avoidance.checked._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidFiveUpper.Avoidance.checked._native.native_decide.ax_1_1\u271d",
+      "SimplexWitness.TrapezoidFive.Avoidance.checked._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidFiveUpper.Avoidance.checked._native.native_decide.ax_1_1✝",
       "propext"
     ],
     "method": "Lean 4.36.0 compilation and standalone leanchecker replay of the full affine theorem. The proof uses symbolic exact inequalities and native decision for the finite certificate and cover search. The receipt lists all axioms."
@@ -26,14 +26,14 @@
       "propext",
       "Classical.choice",
       "Quot.sound",
-      "SimplexWitness.TrapezoidFive.Avoidance.checked._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidFiveUpper.Avoidance.checked._native.native_decide.ax_1_1\u271d"
+      "SimplexWitness.TrapezoidFive.Avoidance.checked._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidFiveUpper.Avoidance.checked._native.native_decide.ax_1_1✝"
     ],
     "SimplexWitness.TrapezoidFive.affine_witness_upper_to_half": [
       "propext",
       "Classical.choice",
       "Quot.sound",
-      "SimplexWitness.TrapezoidFiveUpper.Avoidance.checked._native.native_decide.ax_1_1\u271d"
+      "SimplexWitness.TrapezoidFiveUpper.Avoidance.checked._native.native_decide.ax_1_1✝"
     ]
   },
   "priority": {
@@ -43,7 +43,7 @@
     "scope": "The finite witness claim covers both endpoints of [1/5, 1/2]. Fourteen is a cardinality upper bound, and thirteen points suffice on [7/20, 1/2]."
   },
   "file_sha256": {
-    "manuscripts/a-finite-witness-for-five-translate-trapezoid-coverings.pdf": "8be4ae6ffcbd1fa1d0e77f28a6b7eee64b54fa6c1cf82fc15d6c120baaa82b07",
-    "manuscripts/sources/a-finite-witness-for-five-translate-trapezoid-coverings.zip": "1f6c29cdb03cddb76ebba3afc3b1939e76a85eb8f49a23764900bb999bef8c8a"
+    "manuscripts/a-finite-witness-for-five-translate-trapezoid-coverings.pdf": "36172e5b186ecbecfa8587ea76c7a7947b5e73d49c01c77bb692f6af532fb5f3",
+    "manuscripts/sources/a-finite-witness-for-five-translate-trapezoid-coverings.zip": "3293adf71e740b524e7386d62f3d0d2cdd3c7da57f8db200be8e2ff9ce74c719"
   }
 }

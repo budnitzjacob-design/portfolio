@@ -1,0 +1,17 @@
+{
+  "entry": {
+    "id": "boolean-quotients",
+    "title": "Boolean Quotients by Involutions",
+    "scope": "Lean 4.36.0 checks Corollary 3 for every n ≥ 2. The geometric comparison is separate. Lean verifies the integral homology formula for the Boolean lattice modulo reversal. AE Studio gave an earlier proof on December 18, 2026.",
+    "status": "Homology formula checked",
+    "artifacts": [
+      "manuscripts/boolean-quotients.pdf",
+      "manuscripts/sources/boolean-quotients.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/boolean-quotients.pdf": "910ec8af0b9342b7bbbc86461ee48a9d60143684dc562209e8b06a1a61d41d19",
+    "manuscripts/sources/boolean-quotients.zip": "89876e786e6e7c9d1e93e81641fad7b2a59e8a8c462e9024953c690383fecbe5"
+  },
+  "notice": "Publication inventory. Status and scope transcribed from the existing archive entry. No new Lean replay."
+}

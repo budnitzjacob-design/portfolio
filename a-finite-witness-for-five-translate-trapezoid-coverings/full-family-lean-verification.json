@@ -2,7 +2,7 @@
   "entry": {
     "id": "a-finite-witness-for-five-translate-trapezoid-coverings",
     "title": "Finite Attainment for Five Translates of Every Genuine Trapezoid",
-    "scope": "Lean 4.36.0 and standalone replay verify the known exact five-translate scale and a finite attaining subset of at most fourteen points for every affine trapezoid with 0 \u2264 p < 1, including the limiting triangle and the algebraic breakpoint (3\u2212\u221a7)/2.",
+    "scope": "Lean 4.36.0 and standalone replay verify the known exact five-translate scale and a finite attaining subset of at most fourteen points for every affine trapezoid with 0 ≤ p < 1, including the limiting triangle and the algebraic breakpoint (3−√7)/2.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/finite-attainment-for-five-translates-of-every-genuine-trapezoid.pdf",
@@ -15,12 +15,12 @@
     "axioms": [
       "Classical.choice",
       "Quot.sound",
-      "SimplexWitness.TrapezoidFive.Avoidance.checked._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidFiveMiddle.Avoidance.checked._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidFivePlateau.Avoidance.checked._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidFiveTransitionLeft.Avoidance.checked._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidFiveTransitionRight.Avoidance.checked._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidFiveUpper.Avoidance.checked._native.native_decide.ax_1_1\u271d",
+      "SimplexWitness.TrapezoidFive.Avoidance.checked._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidFiveMiddle.Avoidance.checked._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidFivePlateau.Avoidance.checked._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidFiveTransitionLeft.Avoidance.checked._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidFiveTransitionRight.Avoidance.checked._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidFiveUpper.Avoidance.checked._native.native_decide.ax_1_1✝",
       "propext"
     ],
     "method": "Lean 4.36.0 compilation and standalone leanchecker replay of the full affine theorem. The proof uses symbolic exact inequalities and native decision for the finite certificate and cover search. The receipt lists all axioms."
@@ -30,18 +30,18 @@
       "propext",
       "Classical.choice",
       "Quot.sound",
-      "SimplexWitness.TrapezoidFive.Avoidance.checked._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidFiveMiddle.Avoidance.checked._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidFivePlateau.Avoidance.checked._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidFiveTransitionLeft.Avoidance.checked._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidFiveTransitionRight.Avoidance.checked._native.native_decide.ax_1_1\u271d",
-      "SimplexWitness.TrapezoidFiveUpper.Avoidance.checked._native.native_decide.ax_1_1\u271d"
+      "SimplexWitness.TrapezoidFive.Avoidance.checked._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidFiveMiddle.Avoidance.checked._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidFivePlateau.Avoidance.checked._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidFiveTransitionLeft.Avoidance.checked._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidFiveTransitionRight.Avoidance.checked._native.native_decide.ax_1_1✝",
+      "SimplexWitness.TrapezoidFiveUpper.Avoidance.checked._native.native_decide.ax_1_1✝"
     ],
     "SimplexWitness.TrapezoidFive.affine_witness_upper_to_half": [
       "propext",
       "Classical.choice",
       "Quot.sound",
-      "SimplexWitness.TrapezoidFiveUpper.Avoidance.checked._native.native_decide.ax_1_1\u271d"
+      "SimplexWitness.TrapezoidFiveUpper.Avoidance.checked._native.native_decide.ax_1_1✝"
     ]
   },
   "priority": {
@@ -51,7 +51,7 @@
     "scope": "The priority claim concerns finite attainment on the full family 0 < p < 1. The limiting triangle and previously published intervals are credited. Fourteen is a uniform upper bound for minimum witness cardinality."
   },
   "file_sha256": {
-    "manuscripts/finite-attainment-for-five-translates-of-every-genuine-trapezoid.pdf": "952a003224d1e08c05ff45953ce18ee323c715d0f6de690921cb62f8b4b8978e",
-    "manuscripts/sources/finite-attainment-for-five-translates-of-every-genuine-trapezoid.zip": "4000061be0848d3396848a05da5308a0f0bc62dd817419ba11130a56321bf944"
+    "manuscripts/finite-attainment-for-five-translates-of-every-genuine-trapezoid.pdf": "36ded02f2aeb7f95039755cc383125aaf793dc5e99a716fd3829875e89503f5a",
+    "manuscripts/sources/finite-attainment-for-five-translates-of-every-genuine-trapezoid.zip": "2e09d24b183d46e5c2e4e0458707292d7539500dc01b73331117ec44b4e01503"
   }
 }

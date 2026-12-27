@@ -1,0 +1,17 @@
+{
+  "entry": {
+    "id": "spider-jumps-two-vacancies",
+    "title": "Diversity-Seeking Jumps on Spiders with Two Vacancies",
+    "scope": "Lean 4.36.0 checks the main theorem. With two vacancies, improving jumps always terminate for two types. Three types suffice for a 30-move cycle on 11 vertices.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/spider-jumps-two-vacancies.pdf",
+      "manuscripts/sources/spider-jumps-two-vacancies.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/spider-jumps-two-vacancies.pdf": "ab74def86ee4aebde9490a9142f941ad70bf2a32968aca5c6f296e2b09474c6a",
+    "manuscripts/sources/spider-jumps-two-vacancies.zip": "eaf3d3154fa9356253f96e1598d2c40ace9cfb0367bcfe2954d5b63d5172cff8"
+  },
+  "notice": "Publication inventory. Status and scope transcribed from the existing archive entry. No new Lean replay."
+}

@@ -1,0 +1,26 @@
+{
+  "entry": {
+    "id": "total-domination",
+    "title": "Two gaps in total domination",
+    "scope": "Lean 4.33.1 checks the 21-vertex and 18-vertex counterexamples without axioms. The paper proves the general results.",
+    "status": "Named results checked",
+    "artifacts": [
+      "manuscripts/total-domination.pdf",
+      "manuscripts/sources/total-domination.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/total-domination.pdf": "f54ffa6c7233e3fc90b8931f2fad4b16e4d2b655028fa52da4fde9ba31954625",
+    "manuscripts/sources/total-domination.zip": "2d568de03db5ef0068fb2293b96f0fad2919e837c6f6a69242dc7e33657a0eed"
+  },
+  "archive_member_sha256": {
+    "manuscripts/sources/total-domination.zip": {
+      "README.md": "cc6aed0ea25021f24bf2b8e5ef45975903749824a549209cf7f5d895059c80a2",
+      "Total-Domination.tex": "35a73a1327857e20fad04b104ab77451fc1bc58cf93b11ddafa4079b565ab2b0",
+      "Verification.txt": "7f7a3a194ac25b7befe4b23233b1276617e63b23e7203e0c06644143e8f9274d",
+      "Wall.lean": "f9469e9bc8a04f4c1e5da3538d2f50804d02475aed0b59d83a3cd4fedd5c90a9",
+      "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+    }
+  },
+  "notice": "Lean 4.33.1, Std only. Wall.lean replayed on 27 December 2026 with warnings as errors; none of its four theorems depends on any axiom. Lean covers the finite examples of orders 21 and 18. The general theorems are proved in the paper."
+}

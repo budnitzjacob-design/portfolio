@@ -1,0 +1,50 @@
+{
+  "entry": {
+    "id": "singleton-rainbow-petersen",
+    "title": "Singleton Rainbow 2-Domination of the Petersen Graphs P(6t,t)",
+    "scope": "Lean 4.33.1 proves the exact formula for every t ≥ 2 (srd_generalizedPetersen). The upper bound uses standard axioms only. The lower bound uses native_decide for two certificate checks and bv_decide for t = 3, adding trust in the Lean compiler.",
+    "status": "Exact theorem checked by Lean native replay",
+    "artifacts": [
+      "manuscripts/singleton-rainbow-petersen.pdf",
+      "manuscripts/sources/singleton-rainbow-petersen.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/singleton-rainbow-petersen.pdf": "93ac9dfd9b0bb0949f46d12307d52c04f1d4fe000716baf0a7138b7aab9c3a93",
+    "manuscripts/sources/singleton-rainbow-petersen.zip": "8c8100434d85c59eb4cd1ed3702a993b5c3e58ae18a4078a2f06551a6644a7f0"
+  },
+  "archive_member_sha256": {
+    "manuscripts/sources/singleton-rainbow-petersen.zip": {
+      "README.md": "be850fd612af1e3de8c7761653f0a00d7b9c8e96fa12d886ad64a78562d02fd7",
+      "SHA256SUMS": "142edbfdc3a9f3e0779ddcf310fdeaeefe1a733bf85bf0408144dde7c6aebe2f",
+      "lean/README.md": "8b9157da0b9419c9761e15073224a7f9115f4713a02b7375245286c828b06f58",
+      "lean/RPCheck.lean": "e2e73d877f7dab634d83c8013188629fc89c131bf811671a74ff9f0049462fc5",
+      "lean/RPCheck/Checker.lean": "1821ade8e47c705be586319f84cd85d1e542a7f021b9aab06567a56fda6e62fd",
+      "lean/RPCheck/Data.lean": "b6d88dca08f6e6b624791fe3ca6782d8befe33d37a2c4c7e6ae7e62177237763",
+      "lean/RainbowPetersen.lean": "45df4b26fbc6ed4b7074a7754bc42b5a75af3c9596e2f5f05ada366728080cc1",
+      "lean/RainbowPetersen/Bridge.lean": "9ec912c8119c6474a8ce293612e6d9d3c720c4bf817c68e7214073cc5cb010ba",
+      "lean/RainbowPetersen/Cert.lean": "a99f7e7b2cfbb97434c221af2d6a8d3c99c157c4952e4f80b5850cb28772d84f",
+      "lean/RainbowPetersen/Defs.lean": "09115772e3da09348daad478646b50ca3d1bc1eb55c5a30bc2860111354274f5",
+      "lean/RainbowPetersen/Lower.lean": "540b34074c8f5fc852d6b6d3c84c43b13cf2e86510c2ac16a97664757acd60e0",
+      "lean/RainbowPetersen/Main.lean": "e04b1b232d6be988a5a827fb3212e842e792331b5b45324e0fdf9cf9a5a06778",
+      "lean/RainbowPetersen/Small.lean": "5f3712d9611784c160c1a7d4ed6c3bf7f68f46ba4f301047d8052381568e59ea",
+      "lean/RainbowPetersen/Tables.lean": "d8f3d2da4227d31b803a937f6ff21011af64d11b68c32621215a7e901b06507c",
+      "lean/RainbowPetersen/Three.lean": "13c276601927bc258c81d1efaa1ac5f81c8b7771e14c8d33eb61db067a52fe27",
+      "lean/RainbowPetersen/Upper.lean": "98c53bb96ddc1158538e439875b718473fac594908d0e241ca49e8fe37d1ebb9",
+      "lean/gen/cert.cpp": "13899fbbff4483aaf69f0fd1fc34cf2c4738b613ee51b7b5b2d21bd4fa4ddcba",
+      "lean/gen/small.py": "fc57183724cb66ecc342f34c6a2c255343eda37669cd49f7949880c27150ae76",
+      "lean/gen/tables.py": "9e0a955421ec87c13250b64b57ebfdebd42fc96ff33b7b98ce740aaab34d73c7",
+      "lean/gen/three.py": "bab407f694c7ba258d3c7da63881bd8a802b7466fc0f7154b349e36796401fe8",
+      "lean/lake-manifest.json": "e5d9c13cb6380b47155d7392ff3999467184062324c7968b0824d709e8531b44",
+      "lean/lakefile.toml": "b58c09b6531798b909556912bb8d7ff7ca9cf7bad81b6843938796f1353e677c",
+      "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "lean/verification.txt": "08a0735fe70d7039296bd42558c5d54bbde79b4c7e04a71a53e6840370a0055f",
+      "singleton-rainbow-petersen.tex": "d5ccbef7639a479fee642ef0e2cbe9fc1f402d70a112b040e17bdf436b0e8473",
+      "verify/check_lower.py": "7d44ff7bf3dfc1744f193c7f40ec68fae1bf952d1f22b8ae9e5f0e5da9b95333",
+      "verify/check_upper.py": "6496bf99d589610a36dd863cf2656801bf7936b92b8c351625627273b8636803",
+      "verify/first_implementation.cpp": "f16dbcf7a334f9483f36dd1e7975df801b1dc97bffe980cfa098c9c5f81328bb",
+      "verify/tables.json": "4b47ac38f39a492ffbe67739e5e682729cd95b78b22fe2618b26cb5a6bbaaaa5"
+    }
+  },
+  "notice": "Lean 4.33.1. Clean Lake build and leanchecker replay; axiom report in lean/verification.txt. The lower bound uses native_decide twice and bv_decide once."
+}

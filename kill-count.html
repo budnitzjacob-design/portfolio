@@ -403,12 +403,12 @@
 <div class="wrap">
   <header class="hud">
     <div><span class="label">PLAYER 1</span><span class="value">J. BUDNITZ</span></div>
-    <div><span class="label">LAST UPDATE</span><span class="value" id="updated">17 DEC 2026</span></div>
+    <div><span class="label">LAST UPDATE</span><span class="value" id="updated">27 DEC 2026</span></div>
   </header>
 
   <div class="title">
     <!-- The archive builder synchronizes the displayed totals with the ranked rows below. -->
-    <h1 id="kill-title" aria-label="Kill count: 38">KILL COUNT: <span class="num" id="count" aria-hidden="true">38</span></h1>
+    <h1 id="kill-title" aria-label="Kill count: 49">KILL COUNT: <span class="num" id="count" aria-hidden="true">49</span></h1>
     <p class="tagline">
       <svg class="sprite" viewBox="0 0 11 8" aria-hidden="true"></svg>
       <span>CONJECTURES, THEOREMS AND OPEN QUESTIONS SHOT DOWN</span>
@@ -427,7 +427,7 @@
     </div>
     <ol class="list" id="list" tabindex="0" aria-label="Disproved claims. Scrollable list."></ol>
     <div class="board-foot">
-      <span id="tally" aria-live="polite">38 LIKELY PRIORITY</span>
+      <span id="tally" aria-live="polite">49 LIKELY PRIORITY</span>
       <span class="hint" id="hint">SCROLL FOR MORE</span>
     </div>
     <noscript><p>This list needs JavaScript. Public proofs are linked from the <a href="/mathematics" style="color:#35e6ff">proof archive</a>.</p></noscript>
@@ -466,6 +466,39 @@ const SECTIONS = [
 ];
 
 const KILLS = [
+  { group: "priority", who: "Brzozowska–Fudali", claim: "Equations (1.1) and (2.4) on eight-translate coverings",
+    kill: "The printed scale 3/7 for eight translates of a triangle and near-triangular trapezoids through ratio 1/6 is strictly too large. The exact scale is 20/47 through base ratio 1/5, with a unique optimal placement on the triangle.",
+    links: [{ slug: "exact-covering-scale-for-eight-translates-of-a-triangle", label: "Triangle" }, { slug: "the-exact-eight-translate-scale-of-near-triangular-trapezoids", label: "Trapezoid" }], lean: true },
+  { group: "priority", who: "Brzozowska–Fudali", claim: "Equation (2.3) on seven-translate trapezoid coverings",
+    kill: "Their formula leaves the constant 5/11 plateau at base ratio 1/9. In fact the exact seven-translate scale stays 5/11 all the way through base ratio 1/5.",
+    links: [{ slug: "the-exact-seven-translate-scale-of-near-triangular-trapezoids" }], lean: true },
+  { group: "priority", who: "Alon–Grytczuk–Hałuszczak–Riordan / Wood", claim: "Conjecture 1 and Open Problem 3.24 on nonrepetitive edge coloring",
+    kill: "No universal linear degree bound holds for the nonrepetitive chromatic index. For every constant C, some finite graph of girth at least 20,008 forces a repetitive simple path in every CΔ-edge-coloring.",
+    links: [{ slug: "nonrepetitive-chromatic-index" }], lean: true },
+  { group: "priority", who: "Wood", claim: "Open Problem 4.4 on walk-nonrepetitive coloring of trees",
+    kill: "No absolute additive constant above the maximum degree suffices on trees. Complete rooted trees force a gap growing at least as Δ^(1/3).",
+    links: [{ slug: "walk-coloring-trees" }], lean: true },
+  { group: "priority", who: "Wood / Kündgen–Pelsmajer", claim: "Open Problem 4.11 on treewidth and nonrepetitive coloring",
+    kill: "Neither path- nor stroll-nonrepetitive chromatic number is polynomially bounded in treewidth. For every n, a finite graph of treewidth at most (4n + 3)² requires at least 2ⁿ colors.",
+    links: [{ slug: "treewidth-lower-bound" }], lean: true },
+  { group: "priority", who: "Dębski–Grytczuk–Pawlik", claim: "Conjecture 3 on five-letter complete bifurcate trees",
+    kill: "An explicit 8,673-rule strategy for Bob forces a square on five letters in at most 97 insertions from any one-letter word, ruling out a complete bifurcate tree.",
+    links: [{ slug: "online-thue-six-letter-lower-bound" }], lean: true },
+  { group: "priority", who: "Tianyi Tao", claim: "Question 5.3 on quadratic nonrepetitive coloring of rook graphs",
+    kill: "The nonrepetitive chromatic number of the n-by-n rook graph is o(n²), even for strolls, answering the quadratic lower-bound question negatively.",
+    links: [{ slug: "subquadratic-rook-colorings" }], lean: true },
+  { group: "priority", who: "Kahle–Rauh–Sullivant", claim: "Interior point property for binary K₃,₃ and G₁₅₄",
+    kill: "Two six-row tables on K₃,₃ and two ten-row tables on G₁₅₄ lie in interior fibers yet cannot be connected by any quadratic exchange. Both obstructions extend to all finite state counts of at least two.",
+    links: [{ slug: "interior-fibers", label: "K₃,₃" }, { slug: "deleted-edge-fibers", label: "G₁₅₄" }], lean: true },
+  { group: "priority", who: "Bhardwaj et al.", claim: "Remark 4.4 on positivity of the cubic independence quotient",
+    kill: "A connected 110-vertex graph has independence polynomial (1 + x)(1 + 109x − 3x² + 292x³), giving a negative quadratic coefficient and failing unimodality. A 97-vertex graph achieves zero.",
+    links: [{ slug: "cubic-independence-quotient" }], lean: true },
+  { group: "priority", who: "Oki–Sato", claim: "Problem 6.2 on convex auction potentials",
+    kill: "A two-good, three-buyer unit-demand market with buyer-specific linear payment multipliers admits no convex potential matching scaled excess supply below the minimum equilibrium price, even after taking the convex hull of demand.",
+    links: [{ slug: "an-auction-without-a-convex-potential" }] },
+  { group: "priority", who: "Igarashi–Lackner–Nardi–Novaro", claim: "Section 4 question on repeated fair division",
+    kill: "Three agents and four goods with strictly positive additive valuations admit no three-round schedule that is simultaneously overall envy-free and envy-free up to one good in every round.",
+    links: [{ slug: "three-rounds-of-fair-division" }] },
   { group: "priority", who: "Develin–Sullivant", claim: "Conjecture 2.5 on treewidth and Markov width",
     kill: "Markov width is unbounded even among graphs of treewidth exactly nine.",
     links: [{ slug: "markov-treewidth" }], lean: true },
@@ -474,7 +507,7 @@ const KILLS = [
     links: [{ slug: "grid-markov-width" }], lean: true },
   { group: "priority", who: "Hopper A. Clark", claim: "Conjecture 1.3 on Ulam words",
     kill: "Already for four runs, no single affine binomial congruence decides membership under the ordinary convention with out-of-range coefficients zero.",
-    links: [{ slug: "ulam-and-repetition-games" }] },
+    links: [{ slug: "ulam-and-repetition-games" }], lean: true },
   { group: "priority", who: "Grytczuk–Kordulewski–Pawlik", claim: "Question 7 on the rightmost square-free extensions",
     kill: "For every t, a four-letter square-free word blocks all insertions in its final t gaps, including append. The same obstruction can hold at both ends at once.",
     links: [{ slug: "blocked-gaps" }] },
@@ -489,7 +522,7 @@ const KILLS = [
     links: [{ slug: "alternating-tier" }], lean: true },
   { group: "priority", who: "Hampe", claim: "Figure 2 - simultaneous insertion rules",
     kill: "Two simultaneous insertion rules classified as non-star-free have star-free ranges outside strict locality.",
-    links: [{ slug: "epenthesis-star-free" }] },
+    links: [{ slug: "epenthesis-star-free" }], lean: true },
 
   { group: "priority", who: "Magri", claim: "Curio 9 – no makeable contract",
     kill: "A 32–8 bridge deal defeats every contract. Its 24-point gap exceeds the proposed maximum of 20.",
@@ -553,7 +586,7 @@ const KILLS = [
 
   { group: "priority", who: "Jakovac et al.", claim: "Problem 3 on sharpness in graph sabotage",
     kill: "A degree-two trap caps visits at eight on the complete bipartite graph with parts of size ten and three, below the proposed nine. The strict improvement extends to infinitely many graphs.",
-    links: [{ slug: "bipartite-sabotage" }] },
+    links: [{ slug: "bipartite-sabotage" }], lean: true },
 
   { group: "priority", who: "Dargad–Larsson", claim: "Conjecture 7.1 on atomic weight",
     kill: "At parameters (1, 3, 1, 6), the atomic weight is −1 instead of zero. A corrected dichotomy identifies the whole exceptional family.",
@@ -605,7 +638,7 @@ const KILLS = [
 
   { group: "priority", who: "Herrman–Wisdom", claim: "Question 3.1 on one-leak resilience",
     kill: "The Cartesian product Kₙ □ P₃ needs n + 2 initial vertices with one leak, up from n for ordinary forcing. The companion direct-product calculation also finds failures of resilience.",
-    links: [{ slug: "one-leak-forcing-across-three-complete-layers", label: "Cartesian product" }, { slug: "leaky-forcing-in-direct-products-with-the-paw", label: "Direct product" }] },
+    links: [{ slug: "one-leak-forcing-across-three-complete-layers", label: "Cartesian product" }, { slug: "leaky-forcing-in-direct-products-with-the-paw", label: "Direct product" }], lean: true },
 
   { group: "priority", who: "Barr–Biedl", claim: "Conjecture 2 on five-coupled-choosability of IO-graphs",
     kill: "A 181-vertex IO-graph has a five-list assignment that blocks all twenty possible ordered color pairs at a boundary vertex and its exterior face.",
@@ -622,13 +655,13 @@ const KILLS = [
     links: [{ slug: "cooling-spiders" }], lean: true },
   { group: "novel", who: "Hughes", claim: "Theorem 4.2.1 - odd-cycle sunlet formula",
     kill: "An exact cooling criterion for graphs with private leaves gives three rounds for the triangular sunlet, where the printed formula gives four.",
-    links: [{ slug: "private-leaf-cooling" }] },
+    links: [{ slug: "private-leaf-cooling" }], lean: true },
   { group: "novel", who: "Narayanan-Sabbagh-Voudouris", claim: "Convergence on spiders",
     kill: "Every agent returns after twenty improving jumps on a nine-vertex spider with three vacancies. The family extends to every vacancy count of at least three.",
     links: [{ slug: "spider-jumps" }], lean: true },
   { group: "novel", who: "Gawron-Miska-Ulas", claim: "Conjecture 5.10 - three-color clause",
     kill: "Earlier public data show equality at index 1, contradicting the strict sign. The classification puts the last reversal at index 23.",
-    links: [{ slug: "radix-partitions" }] },
+    links: [{ slug: "radix-partitions" }], lean: true },
   { group: "novel", who: "Dai-Futrell", claim: "Monotone predictive memory and efficiency",
     kill: "In the uniform reset model, both can fall as language support expands, even with alphabet, state count and mean word length matched.",
     links: [{ slug: "reset-memory-efficiency" }] },
@@ -637,7 +670,7 @@ const KILLS = [
     links: [{ slug: "proof-4" }], lean: true, top: true },
   { group: "novel", who: "Brešar-Hedžet-Herrman", claim: "Direct-product percolation - Problems 3 and 4",
     kill: "Factors needing two and four seeds give a product needing ten. A connected factor can need arbitrarily many while its direct square needs two.",
-    links: [{ slug: "product-bounds" }] },
+    links: [{ slug: "product-bounds" }], lean: true },
   { group: "novel", who: "Narayanan-Sabbagh-Voudouris", claim: "Convergence on cubic graphs",
     kill: "The cube cycles with three vacancies. Connected cubic examples exist for every larger vacancy count.",
     links: [{ slug: "cubic-cycles" }], lean: true },
@@ -658,10 +691,10 @@ const KILLS = [
     links: [{ slug: "tier-complement-normal-form" }], lean: true },
   { group: "novel", who: "Swanson", claim: "Tier independence on trees",
     kill: "A five-letter tree language needs three tiers for one sibling factor despite a tier-independent grammar.",
-    links: [{ slug: "tree-tier-independence" }] },
+    links: [{ slug: "tree-tier-independence" }], lean: true },
   { group: "novel", who: "Hung and colleagues", claim: "Information-profile identifiability",
     kill: "Two binary regular languages share mutual-information profiles at every length and after projection onto any tier. One is strictly 3-local. The other lies outside single-tier strict locality.",
-    links: [{ slug: "information-profile-collision" }] },
+    links: [{ slug: "information-profile-collision" }], lean: true },
   { group: "novel", who: "Quantitative boundaries", claim: "Two benchmarks beaten",
     kill: "A 16-uniform hypergraph beats 2/k. A width-four election improves the earlier width-five detour.",
     links: [{ slug: "uniform-threshold" }, { slug: "ejr-short-intervals" }] },
@@ -670,13 +703,13 @@ const KILLS = [
     links: [{ slug: "hook-threshold" }] },
   { group: "novel", who: "Du–You–Liu–Huang", claim: "Conjecture 3.1 on the Sombor coindex",
     kill: "Two-trees exceed the proposed path-square coindex bound at every order from 19 onward.",
-    links: [{ slug: "two-tree-coindex" }] },
+    links: [{ slug: "two-tree-coindex" }], lean: true },
   { group: "novel", who: "van Benthem–Westerståhl", claim: "Fact 12 on the logic of enough",
     kill: "Regrouping can count a world twice before the rule is applied and only once afterward. Comparing counts world by world gives a complete calculus.",
     links: [{ slug: "modal-logic-enough" }] },
   { group: "novel", who: "Carey et al.", claim: "Equal slices of binary partial cycles",
     kill: "Zixuan He already refuted the general conjectures. For the fixed base here, doubling always leaves an equal cut and tripling is the least multiplier above one that prevents it.",
-    links: [{ slug: "least-slicing-multiplier" }] },
+    links: [{ slug: "least-slicing-multiplier" }], lean: true },
   { group: "novel", who: "Benedetti–Menara", claim: "Question 9.1 on normality of pure flag completions",
     kill: "Trureturing gave a ten-vertex counterexample to normality preservation. The new construction exhibits an isolated facet in the full dual graph in every rank from four on.",
     links: [{ slug: "isolated-facets-in-pure-flag-completions" }], lean: true },
@@ -686,6 +719,9 @@ const KILLS = [
   { group: "novel", who: "Gonçalves–Meneghel Silva", claim: "Product-uniform shadowing and Lipschitz shadowing",
     kill: "Trureturing gave an earlier counterexample. The leading-zero metric here keeps the shift Lipschitz and gives exact worst tracing error 2⁻ⁿ⁻¹ at jump tolerance 4⁻ⁿ.",
     links: [{ slug: "shadowing-without-lipschitz-shadowing-on-a-shift-space" }] },
+  { group: "novel", who: "Inoue–Inazu", claim: "Problem 2.1 on deterministic automata for word subtraction",
+    kill: "Trureturing and He already ruled out polynomial state bounds. Omitting the leading-marker move yields a sparse binary equal-length family requiring exactly 2^ℓ + (ℓ − 2)2^(ℓ−2) deterministic states for ℓ ≥ 2.",
+    links: [{ slug: "small-move-lists-and-large-automata-for-word-subtraction" }] },
 ];
 
 /* ---------- Render ---------- */

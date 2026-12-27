@@ -10,7 +10,7 @@
   window.STATCHECK_PDFJS_BASE = "./pdfjs";
 </script>
 <script src="./pdfjs/pdf.min.js"></script>
-<script src="./statcheck_engine.js?v=20261226fix1"></script>
+<script src="./statcheck_engine.js?v=20261226grimrd"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
   :root {
@@ -1765,7 +1765,7 @@
         <button class="calc-tab" data-calc="statcheck">p-val</button>
         <button class="calc-tab" data-calc="ratio_ci">Ratio/CI</button>
         <button class="calc-tab" data-calc="hazard_ratio">HR</button>
-        <button class="calc-tab" data-calc="granularity">GRIM</button>
+        <button class="calc-tab" data-calc="granularity" title="GRIM / GRIMMER / DEBIT Granularity Tests">GRIM/R/D</button>
         <button class="calc-tab" data-calc="variance_homogeneity">SD / F</button>
         <button class="calc-tab" data-calc="carlisle_barnett">T1 / t</button>
         <button class="calc-tab" data-calc="basic">Calc</button>
@@ -1935,14 +1935,48 @@
         <!-- 4. GRIM / GRIMMER / DEBIT Calculator -->
         <div class="calc-panel" id="calc-granularity">
           <div class="calc-grid">
-            <div class="calc-field"><label>Mean (keep decimals)</label><input id="gr-mean" class="xp-input" type="text" /></div>
-            <div class="calc-field"><label>SD (optional)</label><input id="gr-sd" class="xp-input" type="text" /></div>
+            <div class="calc-field">
+              <label>Test to Run</label>
+              <select id="gr-mode" class="xp-select">
+                <option value="all">All (GRIM + GRIMMER + DEBIT)</option>
+                <option value="grim">GRIM Only (Mean)</option>
+                <option value="grimmer">GRIMMER (Mean + SD)</option>
+                <option value="debit">DEBIT (Binary 0/1)</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label>Spread Type</label>
+              <select id="gr-spread-type" class="xp-select">
+                <option value="sd_sample">Sample SD (n−1)</option>
+                <option value="sd_pop">Pop. SD (n)</option>
+                <option value="se">Std. Error (SE)</option>
+              </select>
+            </div>
           </div>
           <div class="calc-grid">
-            <div class="calc-field"><label>Sample Size (N)</label><input id="gr-n" class="xp-input" type="number" min="2" /></div>
-            <div class="calc-field"><label>Scale Items (k)</label><input id="gr-items" class="xp-input" type="number" min="1" value="1" /></div>
+            <div class="calc-field"><label>Mean (keep decimals)</label><input id="gr-mean" class="xp-input" type="text" placeholder="e.g. 5.82 or 0.45" /></div>
+            <div class="calc-field"><label>SD / SE (GRIMMER &amp; DEBIT)</label><input id="gr-sd" class="xp-input" type="text" placeholder="e.g. 2.32 (opt. for GRIM)" /></div>
           </div>
-          <div class="calc-res-box" id="res-granularity">Enter Mean and N to test GRIM/GRIMMER.</div>
+          <div class="calc-grid three">
+            <div class="calc-field"><label>Sample Size (N)</label><input id="gr-n" class="xp-input" type="number" min="2" placeholder="e.g. 25" /></div>
+            <div class="calc-field"><label title="Items averaged per participant (1 for integer sum scores like PHQ-9, MMSE, Apgar)">Items (k)</label><input id="gr-items" class="xp-input" type="number" min="1" value="1" /></div>
+            <div class="calc-field">
+              <label>Rounding</label>
+              <select id="gr-rounding" class="xp-select">
+                <option value="any">Any (Up/Even)</option>
+                <option value="half_up">Half Up</option>
+                <option value="half_even">Half Even</option>
+                <option value="truncate">Truncate</option>
+              </select>
+            </div>
+          </div>
+          <div class="calc-res-box" id="res-granularity">Enter Mean and N to run GRIM (add SD/SE for GRIMMER &amp; DEBIT).</div>
+          <div style="margin-top:7px; padding:6px 8px; background:#FBF9EE; border:1px solid #C8C1A8; border-radius:3px; font-size:10px; line-height:1.42; color:#333333;">
+            <div style="font-weight:bold; color:#003C74; margin-bottom:3px;">Reviewer Guide — Granularity Tests</div>
+            <div><b>GRIM</b> (<i>Granularity-Related Inconsistency of Means</i>): Checks if the reported <b>Mean</b> is mathematically possible for an integer-valued scale (e.g., PHQ-9, MMSE, Apgar, Likert) given sample size <b>N</b> and <b>k</b> averaged items. <i>Only valid for raw unadjusted integer scores—not 0–100 normalized scores (KOOS/DASH), transformed values, or model-adjusted/imputed means.</i></div>
+            <div style="margin-top:3px;"><b>GRIMMER</b> (<i>GRIM Mapped to Error Repeats</i>): Extends GRIM to the <b>SD</b>—checks if any integer dataset matching <b>N</b> and <b>Mean</b> can produce the reported <b>SD</b> (also checks population SD <code>ddof=0</code> and mislabeled <b>SE</b>).</div>
+            <div style="margin-top:3px;"><b>DEBIT</b> (<i>Descriptive Binary Inconsistency Test</i>): Checks <b>binary (0/1)</b> variables (<b>Mean between 0 and 1</b>), where the Mean fixes the exact count of <code>1</code>s and strictly determines the exact possible <b>SD</b> (or <b>SE</b>).</div>
+          </div>
         </div>
 
         <!-- 5. SD Homogeneity / Variance F-Test Calculator -->
@@ -4024,6 +4058,9 @@
       payload.sd = document.getElementById("gr-sd").value;
       payload.n = document.getElementById("gr-n").value;
       payload.items = document.getElementById("gr-items").value;
+      payload.test_mode = document.getElementById("gr-mode").value;
+      payload.spread_type = document.getElementById("gr-spread-type").value;
+      payload.rounding = document.getElementById("gr-rounding").value;
     } else if (calcKey === "variance_homogeneity") {
       payload.rows = state.vhRows;
     } else if (calcKey === "carlisle_barnett") {
@@ -4164,22 +4201,68 @@
     }
 
     if (calcKey === "granularity") {
-      let html = rowHtml("GRIM (Mean)", !r.grim_has_power ? "No power (N×k ≥ 10^d)" : (r.grim_possible ? "✓ Possible" : "✕ IMPOSSIBLE"), !r.grim_has_power ? "warn" : (r.grim_possible ? "ok" : "bad"));
-      if (r.nearest_valid_means && r.nearest_valid_means.length) {
-        const nStr = r.nearest_valid_means.map(x => `${x.mean} (sum=${x.sum})`).join(" or ");
-        html += rowHtml("Nearest valid", nStr);
+      const mode = r.test_mode || "all";
+      const spreadLbl = r.spread_type === "sd_pop" ? "Pop SD (n)" : (r.spread_type === "se" ? "Std. Error (SE)" : "Sample SD (n−1)");
+      const roundLbl = r.rounding === "half_up" ? "Half-Up" : (r.rounding === "half_even" ? "Half-Even" : (r.rounding === "truncate" ? "Truncate" : "Any"));
+      const activeList = (r.active_tests && r.active_tests.length) ? r.active_tests.join(" + ") : (mode === "all" ? "GRIM" : mode.toUpperCase());
+      const curItem = state.currentItem;
+      const flagBadge = (curItem && curItem.module === "granularity" && curItem.check_name)
+        ? ` <span style="font-weight:normal; color:#7A4900;">(Flagged: ${curItem.check_name.includes("grimmer") ? "GRIMMER" : "GRIM"})</span>`
+        : "";
+      let html = `<div style="font-weight:bold; color:#003C74; border-bottom:1px solid #C5D4E8; padding-bottom:3px; margin-bottom:4px; font-size:10.5px;">Running: ${escHtml(activeList)}${flagBadge}<div style="font-weight:normal; color:#555; font-size:9.5px;">Spread: ${spreadLbl} &nbsp;|&nbsp; Rounding: ${roundLbl} &nbsp;|&nbsp; Mean d=${r.decimals}${r.has_sd ? `, SD d=${r.sd_decimals}` : ""}</div></div>`;
+
+      const showGrim = (mode === "all" || mode === "grim");
+      const showGrimmer = (mode === "all" || mode === "grimmer");
+      const showDebit = (mode === "all" || mode === "debit");
+
+      if (showGrim || !r.grim_possible) {
+        html += rowHtml(
+          "GRIM (Mean)",
+          !r.grim_has_power ? "No power (N×k ≥ 10^d)" : (r.grim_possible ? "✓ Possible" : "✕ IMPOSSIBLE"),
+          !r.grim_has_power ? "warn" : (r.grim_possible ? "ok" : "bad")
+        );
+        if (r.nearest_valid_means && r.nearest_valid_means.length) {
+          const nStr = r.nearest_valid_means.map(x => `${x.mean} (sum=${x.sum})`).join(" or ");
+          html += rowHtml("Nearest valid", nStr);
+        }
       }
-      if (r.grimmer_sample_possible !== undefined) {
-        html += rowHtml("GRIMMER (Sample SD)", r.grimmer_sample_possible ? "✓ Possible" : "✕ IMPOSSIBLE", r.grimmer_sample_possible ? "ok" : "bad");
-        html += rowHtml("GRIMMER (Pop ddof=0)", r.grimmer_pop_possible ? "✓ Possible" : "✕ Impossible", r.grimmer_pop_possible ? "warn" : "bad");
-        html += rowHtml(`If SE (SD=${r.sd_if_se})`, r.grimmer_if_se_possible ? "✓ Possible as SE" : "✕ Still impossible", r.grimmer_if_se_possible ? "warn" : "bad");
+
+      if (showGrimmer) {
+        if (r.grimmer_sample_possible !== undefined) {
+          const gPrim = r.grimmer_primary_possible !== undefined ? r.grimmer_primary_possible : r.grimmer_sample_possible;
+          html += rowHtml(`GRIMMER (${spreadLbl})`, r.grimmer_has_power === false ? "No power" : (gPrim ? "✓ Possible" : "✕ IMPOSSIBLE"), r.grimmer_has_power === false ? "warn" : (gPrim ? "ok" : "bad"));
+          if (r.spread_type !== "sd_sample") {
+            html += rowHtml("Alt: Sample SD (n−1)", r.grimmer_sample_possible ? "✓ Possible" : "✕ Impossible", r.grimmer_sample_possible ? "warn" : "bad");
+          }
+          if (r.spread_type !== "sd_pop") {
+            html += rowHtml("Alt: Pop. SD (ddof=0)", r.grimmer_pop_possible ? "✓ Possible" : "✕ Impossible", r.grimmer_pop_possible ? "warn" : "bad");
+          }
+          if (r.spread_type !== "se") {
+            html += rowHtml(`Alt: If SE (SD=${r.sd_if_se})`, r.grimmer_if_se_possible ? "✓ Possible as SE" : "✕ Still impossible", r.grimmer_if_se_possible ? "warn" : "bad");
+          }
+        } else {
+          html += rowHtml("GRIMMER (SD)", escHtml(r.grimmer_reason || "Enter SD/SE to run GRIMMER."), "warn");
+        }
       }
-      if (r.debit_applicable) {
-        html += rowHtml("DEBIT (Binary 0/1)", r.debit_possible ? "✓ Possible" : "✕ IMPOSSIBLE", r.debit_possible ? "ok" : "bad");
+
+      if (showDebit) {
+        if (r.debit_applicable) {
+          const dPrim = r.debit_primary_possible !== undefined ? r.debit_primary_possible : r.debit_possible;
+          html += rowHtml(`DEBIT (${spreadLbl})`, dPrim ? "✓ Possible" : "✕ IMPOSSIBLE", dPrim ? "ok" : "bad");
+          if (r.debit_implied_ones != null) {
+            html += rowHtml("DEBIT Binary Detail", `k₁=${r.debit_implied_ones}/${r.denom} → exp ${r.spread_type === "se" ? "SE" : "SD"}=${r.debit_expected_primary}`);
+          }
+          if (r.spread_type !== "se" && r.debit_if_se_possible !== undefined) {
+            html += rowHtml(`DEBIT if SE (exp=${r.debit_expected_se})`, r.debit_if_se_possible ? "✓ Possible as SE" : "✕ Impossible", r.debit_if_se_possible ? "warn" : "bad");
+          }
+        } else {
+          html += rowHtml("DEBIT (Binary 0/1)", escHtml(r.debit_reason || "N/A (requires Mean in 0–1 and SD/SE)"), "warn");
+        }
       }
+
       if (r.grim_alt_n_possible && r.grim_alt_n_possible.length) {
         const chips = r.grim_alt_n_possible.map(a => `<span class="calc-chip" data-set-grn="${a.n}">N=${a.n} ✓</span>`).join("");
-        html += `<div style="margin-top:4px;"><div class="calc-k">Possible at nearby N (dropout check):</div><div>${chips}</div></div>`;
+        html += `<div style="margin-top:4px;"><div class="calc-k">GRIM possible at nearby N (dropout check):</div><div>${chips}</div></div>`;
       } else if (!r.grim_possible && r.grim_has_power) {
         html += rowHtml("Dropout N−3..N+1", "Still impossible", "bad");
       }
@@ -4326,6 +4409,9 @@
       document.getElementById("gr-sd").value = pre.sd ?? "";
       document.getElementById("gr-n").value = pre.n ?? "";
       document.getElementById("gr-items").value = pre.items ?? 1;
+      document.getElementById("gr-mode").value = "all";
+      document.getElementById("gr-spread-type").value = "sd_sample";
+      document.getElementById("gr-rounding").value = "any";
       evaluateCalc("granularity");
     } else if (mod === "variance_homogeneity" || mod === "carlisle_barnett") {
       const tkey = `${item.pmid}:${item.table_id || ""}`;
@@ -5502,6 +5588,7 @@
   });
   updateHrModeUI();
   ["gr-mean", "gr-sd", "gr-n", "gr-items"].forEach(id => document.getElementById(id).addEventListener("input", () => scheduleCalc("granularity")));
+  ["gr-mode", "gr-spread-type", "gr-rounding"].forEach(id => document.getElementById(id).addEventListener("change", () => evaluateCalc("granularity")));
   ["cb-eqvar", "cb-se"].forEach(id => document.getElementById(id).addEventListener("change", () => evaluateCalc("carlisle_barnett")));
 
   document.getElementById("vhAddRowBtn").addEventListener("click", () => {

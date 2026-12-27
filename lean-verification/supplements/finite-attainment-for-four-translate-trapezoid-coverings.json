@@ -2,24 +2,30 @@
   "entry": {
     "id": "finite-attainment-for-four-translate-trapezoid-coverings",
     "title": "Finite Attainment for Four-Translate Trapezoid Coverings",
-    "scope": "Lean 4.36.0 and standalone replay verify the exact four-translate scale and existence of a finite attaining subset with at most seven points for every affine trapezoid with base ratio in [0, 1).",
+    "scope": "Lean 4.36.0 and standalone replay verify the exact four-translate scale and existence of a finite attaining subset with at most seven points for every affine trapezoid with base ratio in [0, 1). The minimum witness has exactly five points from base ratio 2\u2212\u221a2 through all ratios below 1.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/finite-attainment-for-four-translate-trapezoid-coverings.pdf",
       "manuscripts/sources/finite-attainment-for-four-translate-trapezoid-coverings.zip"
     ],
     "declarations": [
-      "SimplexWitness.TrapezoidFour.affine_exact_and_finite_attainment"
+      "SimplexWitness.TrapezoidFour.affine_exact_and_finite_attainment",
+      "SimplexWitness.TrapezoidFour.affine_minimum_five_above_sqrt_boundary"
     ],
     "axioms": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
-    "method": "Lean 4.36.0 compilation and standalone leanchecker replay of the full affine statements. The declaration depends only on propext, Classical.choice, and Quot.sound."
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay of the full affine statements. Both declarations depend only on propext, Classical.choice, and Quot.sound."
   },
   "axioms_by_declaration": {
     "SimplexWitness.TrapezoidFour.affine_exact_and_finite_attainment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.TrapezoidFour.affine_minimum_five_above_sqrt_boundary": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -33,7 +39,7 @@
     "finite_attainment_primary_source": "https://doi.org/10.3390/math14234364"
   },
   "file_sha256": {
-    "manuscripts/finite-attainment-for-four-translate-trapezoid-coverings.pdf": "77f039a3a68e9b21078d294d58913f97f5c5b9a09682f4bafdbcf196c861cf24",
-    "manuscripts/sources/finite-attainment-for-four-translate-trapezoid-coverings.zip": "c2857d77143f9304b38a3291a0aa86ffcdea95ff32c806caad9b6cf931c8b73c"
+    "manuscripts/finite-attainment-for-four-translate-trapezoid-coverings.pdf": "1416f64772a217ec78e3dfef855ff7a096d778a9fdeedceb8925c20b6e604b8b",
+    "manuscripts/sources/finite-attainment-for-four-translate-trapezoid-coverings.zip": "b403b33d1609ea452a7764205d9c214555cfe5fa2e82e3ac1be0ae3322f3b279"
   }
 }

@@ -2,7 +2,7 @@
   "entry": {
     "id": "finite-attainment-on-the-five-translate-trapezoid-plateau",
     "title": "Finite Attainment on the Five-Translate Trapezoid Plateau",
-    "scope": "Lean 4.36.0 and standalone replay verify the exact five-translate scale 8/15 and an attaining subset of at most thirteen points for every affine trapezoid with 0 \u2264 p \u2264 1/8, including the limiting triangle.",
+    "scope": "Lean 4.36.0 and standalone replay verify the exact five-translate scale 8/15 and an attaining subset of at most thirteen points for every affine trapezoid with 0 ≤ p ≤ 1/8, including the limiting triangle.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/finite-attainment-on-the-five-translate-trapezoid-plateau.pdf",
@@ -14,7 +14,7 @@
     "axioms": [
       "Classical.choice",
       "Quot.sound",
-      "SimplexWitness.TrapezoidFivePlateau.Avoidance.checked._native.native_decide.ax_1_1\u271d",
+      "SimplexWitness.TrapezoidFivePlateau.Avoidance.checked._native.native_decide.ax_1_1✝",
       "propext"
     ],
     "method": "Lean 4.36.0 compilation and standalone leanchecker replay of the full affine theorem. The proof uses symbolic exact inequalities and native decision for the finite certificate and cover search. The receipt lists all axioms."
@@ -24,7 +24,7 @@
       "propext",
       "Classical.choice",
       "Quot.sound",
-      "SimplexWitness.TrapezoidFivePlateau.Avoidance.checked._native.native_decide.ax_1_1\u271d"
+      "SimplexWitness.TrapezoidFivePlateau.Avoidance.checked._native.native_decide.ax_1_1✝"
     ]
   },
   "priority": {
@@ -32,10 +32,10 @@
     "historical_five_copy_scale": "https://doi.org/10.1515/dema-1983-0207",
     "finite_attainment_framework": "https://doi.org/10.3390/math14234364",
     "earlier_triangle_witness": "https://jacobbudnitz.com/minimum-finite-witness-for-five-triangle-translates/",
-    "scope": "The priority claim covers finite attainment by the given witness on 0 < p \u2264 1/8. The limiting triangle case appears in the earlier triangle article. Thirteen is a cardinality upper bound."
+    "scope": "The priority claim covers finite attainment by the given witness on 0 < p ≤ 1/8. The limiting triangle case appears in the earlier triangle article. Thirteen is a cardinality upper bound."
   },
   "file_sha256": {
-    "manuscripts/finite-attainment-on-the-five-translate-trapezoid-plateau.pdf": "0be3155235d0668ad262fea50b6f7049716ba7be34ec335618eb805a89f5768b",
-    "manuscripts/sources/finite-attainment-on-the-five-translate-trapezoid-plateau.zip": "28b37cdc876d8ad2e9b8accba90d02554c0ff4e192d3c89bd3df224568037d51"
+    "manuscripts/finite-attainment-on-the-five-translate-trapezoid-plateau.pdf": "be3d6309a4df5baad505e84ba77982f3c529db62fa96ec512d06ab28a5ecc390",
+    "manuscripts/sources/finite-attainment-on-the-five-translate-trapezoid-plateau.zip": "50ad0687fed2b0571badb5e2678375f15e2209ca9e6cf75f481c7820ceabdfee"
   }
 }

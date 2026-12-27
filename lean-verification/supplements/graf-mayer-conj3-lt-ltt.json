@@ -1,0 +1,17 @@
+{
+  "entry": {
+    "id": "graf-mayer-conj3-lt-ltt",
+    "title": "Local Threshold Tests on Input-Output Tiers",
+    "scope": "Lean 4.36.0 checks the main theorem. Every locally threshold testable language admits an input-output tier grammar. This refutes the LT and LTT clauses of Graf and Mayer’s Conjecture 3.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/graf-mayer-conj3-lt-ltt.pdf",
+      "manuscripts/sources/graf-mayer-conj3-lt-ltt.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/graf-mayer-conj3-lt-ltt.pdf": "c2a0eff0ef39bd5f067a9f1795f7ca6016d42c86548e6fe8b303afc5bb5f365c",
+    "manuscripts/sources/graf-mayer-conj3-lt-ltt.zip": "b472a9f4917da73d9dd73782af897120fdf74ef6b153331e8166e34e621cf6c6"
+  },
+  "notice": "Publication inventory. Status and scope transcribed from the existing archive entry. No new Lean replay."
+}

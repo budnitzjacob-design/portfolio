@@ -1,8 +1,8 @@
 {
   "entry": {
     "id": "counterexamples-to-the-brzozowska-fudali-scale-formula",
-    "title": "Counterexamples to the Brzozowska\u2013Fudali Scale Formula",
-    "scope": "For every integer m \u2265 7, the triangle has an essential cover by exactly m(2m\u22121) positive homothets with scales strictly below 1/m. For every affine trapezoid with 0 \u2264 p < 1/(6m), the same number of equal-scale translates suffices at scale 6(1+p)/(6m+1), also strictly below 1/m.",
+    "title": "Counterexamples to the Brzozowska–Fudali Scale Formula",
+    "scope": "For every integer m ≥ 7, the triangle has an essential cover by exactly m(2m−1) positive homothets with scales strictly below 1/m. For every affine trapezoid with 0 ≤ p < 1/(6m), the same number of equal-scale translates suffices at scale 6(1+p)/(6m+1), also strictly below 1/m.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/counterexamples-to-the-brzozowska-fudali-scale-formula.pdf",
@@ -32,14 +32,14 @@
     ]
   },
   "priority": {
-    "assessment": "Provisional priority for the explicit cutoff, the trapezoid band, and the exact essential-cardinality construction. F\u00e1ry\u2019s lattice density already implies eventual failure for ordinary covers at the triangle endpoint. The full text of Fudali\u2019s 1988 follow-up could not be compared.",
+    "assessment": "Provisional priority for the explicit cutoff, the trapezoid band, and the exact essential-cardinality construction. Fáry’s lattice density already implies eventual failure for ordinary covers at the triangle endpoint. The full text of Fudali’s 1988 follow-up could not be compared.",
     "historical_question": "https://doi.org/10.1515/dema-1983-0207",
     "fary": "https://doi.org/10.24033/bsmf.1413",
     "januszewski": "https://doi.org/10.1007/s00454-009-9203-1",
     "fudali_1988": "https://doi.org/10.1515/dema-1988-0209"
   },
   "file_sha256": {
-    "manuscripts/counterexamples-to-the-brzozowska-fudali-scale-formula.pdf": "812484ace14baa268d77a405e318ef69639294d97d5bc19db559220f510c4b34",
-    "manuscripts/sources/counterexamples-to-the-brzozowska-fudali-scale-formula.zip": "e1c1901108a512df679a4fccea4a50abbd54cb4547e117e721c27d77070d9e01"
+    "manuscripts/counterexamples-to-the-brzozowska-fudali-scale-formula.pdf": "db2a9723d973a9e2f36a6c85d664594f8e65ef5c0a15462286be88d56e2d29e7",
+    "manuscripts/sources/counterexamples-to-the-brzozowska-fudali-scale-formula.zip": "17827f58ec309c6f7430b434d4f0e584cccec004ecc0de90384d424d64afbff5"
   }
 }

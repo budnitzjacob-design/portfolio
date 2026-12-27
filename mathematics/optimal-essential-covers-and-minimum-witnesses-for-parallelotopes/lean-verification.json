@@ -1,0 +1,62 @@
+{
+  "entry": {
+    "id": "optimal-essential-covers-and-minimum-witnesses-for-parallelotopes",
+    "title": "Optimal Essential Covers and Minimum Witnesses for Parallelotopes",
+    "scope": "Every affine parallelotope in dimension d \u2265 1 has an essential cover by exactly n copies at the optimal scale 1/k, where k\u1d48 \u2264 n < (k+1)\u1d48. Minimum finite witnesses consist of n+1 pairwise unit-separated points in cube coordinates of side k. The integer grid is the unique minimum witness when n = (k+1)\u1d48\u22121.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/optimal-essential-covers-and-minimum-witnesses-for-parallelotopes.pdf",
+      "manuscripts/sources/optimal-essential-covers-and-minimum-witnesses-for-parallelotopes.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.affine_optimal_essential",
+      "SimplexWitness.Parallelotope.affine_no_smaller_when_few",
+      "SimplexWitness.Parallelotope.affine_minimum_witness_exists",
+      "SimplexWitness.Parallelotope.affine_minimum_witness_iff",
+      "SimplexWitness.Parallelotope.affine_top_witness_unique"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay. The proofs use exact inequalities and finite cardinality. No native decision."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.affine_optimal_essential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.affine_no_smaller_when_few": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.affine_minimum_witness_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.affine_minimum_witness_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.affine_top_witness_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Provisional priority for the all-dimensional essential construction, the minimum-witness classification, and uniqueness at the top counts. The ordinary grid bound is classical. Fudali\u2019s 1988 follow-up remains unavailable in full.",
+    "historical": "https://doi.org/10.1515/dema-1983-0207",
+    "covering_functionals": "https://doi.org/10.1016/j.laa.2019.04.022",
+    "finite_attainment": "https://doi.org/10.3390/math14234364"
+  },
+  "file_sha256": {
+    "manuscripts/optimal-essential-covers-and-minimum-witnesses-for-parallelotopes.pdf": "2f79cdefd8392c345c3c7cae9d83b0837ab37c2b400083616b81db4d0ef14111",
+    "manuscripts/sources/optimal-essential-covers-and-minimum-witnesses-for-parallelotopes.zip": "791daf5029fb3246a8c168338f6d875ef2c386c019054c5ff9aebedd9ad46b08"
+  }
+}

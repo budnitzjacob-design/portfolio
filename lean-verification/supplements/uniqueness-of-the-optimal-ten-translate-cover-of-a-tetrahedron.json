@@ -1,0 +1,77 @@
+{
+  "entry": {
+    "id": "uniqueness-of-the-optimal-ten-translate-cover-of-a-tetrahedron",
+    "title": "Uniqueness of the Optimal Ten-Translate Cover of a Tetrahedron",
+    "scope": "Lean 4.36.0 and standalone replay verify the complete classification for arbitrary affine translations at scale 4/7.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/uniqueness-of-the-optimal-ten-translate-cover-of-a-tetrahedron.pdf",
+      "manuscripts/sources/uniqueness-of-the-optimal-ten-translate-cover-of-a-tetrahedron.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.TenTetraAffine.affine_rigidity",
+      "SimplexWitness.TenTetraAffine.affine_characterization"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "TenTetraArchive.book_checked._native.native_decide.ax_1_1",
+      "TenTetraModels.models_match._native.native_decide.ax_1_1",
+      "TenTetraNormalized.orbit_coverage._native.native_decide.ax_1_1",
+      "TenTetraNormalized.row_word._native.native_decide.ax_1_1",
+      "bounds._native.native_decide.ax_1_1",
+      "mass._native.native_decide.ax_1_1",
+      "models_match._native.native_decide.ax_1_1",
+      "positive._native.native_decide.ax_1_1",
+      "propext",
+      "standardMass._native.native_decide.ax_1_1",
+      "standard_covers._native.native_decide.ax_1_2",
+      "tight._native.native_decide.ax_1_1",
+      "unique._native.native_decide.ax_1_1"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay of the full affine statements and normalization and exact certificate modules."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.TenTetraAffine.affine_rigidity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "TenTetraArchive.book_checked._native.native_decide.ax_1_1",
+      "bounds._native.native_decide.ax_1_1",
+      "mass._native.native_decide.ax_1_1",
+      "positive._native.native_decide.ax_1_1",
+      "standardMass._native.native_decide.ax_1_1",
+      "tight._native.native_decide.ax_1_1",
+      "unique._native.native_decide.ax_1_1",
+      "TenTetraModels.models_match._native.native_decide.ax_1_1",
+      "TenTetraNormalized.orbit_coverage._native.native_decide.ax_1_1",
+      "TenTetraNormalized.row_word._native.native_decide.ax_1_1"
+    ],
+    "SimplexWitness.TenTetraAffine.affine_characterization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "standard_covers._native.native_decide.ax_1_2",
+      "TenTetraArchive.book_checked._native.native_decide.ax_1_1",
+      "bounds._native.native_decide.ax_1_1",
+      "mass._native.native_decide.ax_1_1",
+      "positive._native.native_decide.ax_1_1",
+      "standardMass._native.native_decide.ax_1_1",
+      "tight._native.native_decide.ax_1_1",
+      "unique._native.native_decide.ax_1_1",
+      "models_match._native.native_decide.ax_1_1",
+      "TenTetraNormalized.orbit_coverage._native.native_decide.ax_1_1",
+      "TenTetraNormalized.row_word._native.native_decide.ax_1_1"
+    ]
+  },
+  "equality_coverage": {
+    "representatives": 1811,
+    "equivalence_classes": 1,
+    "critical_assignments": 10
+  },
+  "dependency_sha256": {},
+  "file_sha256": {
+    "manuscripts/uniqueness-of-the-optimal-ten-translate-cover-of-a-tetrahedron.pdf": "ce0cb47e7e9b560fbea49decf4747de3e0bf580401bdb689fc6977af680aaf6a",
+    "manuscripts/sources/uniqueness-of-the-optimal-ten-translate-cover-of-a-tetrahedron.zip": "aaf1d8ad75aee4e68d62f1366b13e5487b7b6d55b6828a294a74afaf75963880"
+  }
+}

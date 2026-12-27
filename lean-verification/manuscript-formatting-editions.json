@@ -750,7 +750,7 @@
       "new_pdf_sha256": "b05024a01c02da59e7585547ed1667c97eba4b39c50ed2e88b7849361d4e8a24",
       "new_source_sha256": "ee9e9e68693ca094e62a20c67677f00cc97b92fecb3854a693b964be68630285",
       "pages": 3,
-      "max_changed_pixel_fraction": 6.0160427807486634e-05
+      "max_changed_pixel_fraction": 0.000060160427807486634
     },
     {
       "pdf": "manuscripts/cube-rounds.pdf",
@@ -830,7 +830,7 @@
       "new_pdf_sha256": "e8828eba8c8f8dea6f751452effa4ed67411bd002f2e9845e74e38bb4e833a3d",
       "new_source_sha256": "ebc874faf3e7093f5a20093e15ea044dbe96b801a3115ad528777b0cb11407a0",
       "pages": 3,
-      "max_changed_pixel_fraction": 2.5066844919786097e-05
+      "max_changed_pixel_fraction": 0.000025066844919786097
     },
     {
       "pdf": "manuscripts/mav-candidacy.pdf",
@@ -980,7 +980,7 @@
       "new_pdf_sha256": "9cf5e3e10ed5f181fc15522700f1d5d1f3a6859de785482fdf6d8e4e887a146a",
       "new_source_sha256": "d834a4fd0d2cb878177abe78bbf8cb79fee19923f52f731d58d4a8b670e01bdb",
       "pages": 4,
-      "max_changed_pixel_fraction": 2.5066844919786097e-05
+      "max_changed_pixel_fraction": 0.000025066844919786097
     },
     {
       "pdf": "manuscripts/ot-hg.pdf",
@@ -1030,7 +1030,7 @@
       "new_pdf_sha256": "7573b23c80c2a82d10213a7b43192c2d6b0d9046b92384199ed3fcbeae53cb59",
       "new_source_sha256": "7b3c4b1b63dc5db50e75bbd84599ddc10d6095f85565ee58779dbfe268c15e21",
       "pages": 4,
-      "max_changed_pixel_fraction": 7.52005347593583e-05
+      "max_changed_pixel_fraction": 0.0000752005347593583
     },
     {
       "pdf": "manuscripts/bayonet-codes-stc.pdf",
@@ -1950,7 +1950,7 @@
       "new_pdf_sha256": "50069632a49a1b7f5528888abc2b8246082e22f846357803f54e14e9b2df002a",
       "new_source_sha256": "20adcbc5ef8fa6130c63bd7012710f075ef11da5b964d84deb9d562a2a05817d",
       "pages": 4,
-      "max_changed_pixel_fraction": 2.67379679144385e-05
+      "max_changed_pixel_fraction": 0.0000267379679144385
     },
     {
       "pdf": "manuscripts/prince-tour.pdf",
@@ -2972,6 +2972,36 @@
       "new_source_sha256": "4034031fb7210ba31653688e08cead77ed14f52de32c4b45cede2ad15cee13f2",
       "pages": 9,
       "review": "Layout and source archive comparison. Lean files unchanged. No replay performed for this edition."
+    },
+    {
+      "pdf": "manuscripts/a-finite-witness-for-five-translate-trapezoid-coverings.pdf",
+      "source": "manuscripts/sources/a-finite-witness-for-five-translate-trapezoid-coverings.zip",
+      "old_pdf_sha256": "8be4ae6ffcbd1fa1d0e77f28a6b7eee64b54fa6c1cf82fc15d6c120baaa82b07",
+      "old_source_sha256": "1f6c29cdb03cddb76ebba3afc3b1939e76a85eb8f49a23764900bb999bef8c8a",
+      "new_pdf_sha256": "36172e5b186ecbecfa8587ea76c7a7947b5e73d49c01c77bb692f6af532fb5f3",
+      "new_source_sha256": "3293adf71e740b524e7386d62f3d0d2cdd3c7da57f8db200be8e2ff9ce74c719",
+      "pages": 2,
+      "review": "Recompiled in the archive style. Layout log checked and all Lean files compared byte for byte."
+    },
+    {
+      "pdf": "manuscripts/finite-attainment-on-the-five-translate-trapezoid-plateau.pdf",
+      "source": "manuscripts/sources/finite-attainment-on-the-five-translate-trapezoid-plateau.zip",
+      "old_pdf_sha256": "0be3155235d0668ad262fea50b6f7049716ba7be34ec335618eb805a89f5768b",
+      "old_source_sha256": "28b37cdc876d8ad2e9b8accba90d02554c0ff4e192d3c89bd3df224568037d51",
+      "new_pdf_sha256": "be3d6309a4df5baad505e84ba77982f3c529db62fa96ec512d06ab28a5ecc390",
+      "new_source_sha256": "50ad0687fed2b0571badb5e2678375f15e2209ca9e6cf75f481c7820ceabdfee",
+      "pages": 2,
+      "review": "Recompiled in the archive style. Layout log checked and all Lean files compared byte for byte."
+    },
+    {
+      "pdf": "manuscripts/spider-ratio.pdf",
+      "source": "manuscripts/sources/spider-ratio.zip",
+      "old_pdf_sha256": "161c9d310034693bbe3a006da28fb63b2ca729cbd4e3297f7a9d04bd689b3552",
+      "old_source_sha256": "75a29f0c99852082f616e61c72b96cf66fc3bf6bfee4f2c2a621e66580475387",
+      "new_pdf_sha256": "6f13c3395c66bf0693267ff73f36bd120861c5c8bfa71705b22e5d5ff49b07a5",
+      "new_source_sha256": "bfdbcff3832f98603c032a527673a62f8d23a7de9b21ce63e5e6843210903384",
+      "pages": 3,
+      "review": "Recompiled in the archive style. Layout log checked and all Lean files compared byte for byte."
     }
   ]
 }

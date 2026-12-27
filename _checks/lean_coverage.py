@@ -83,7 +83,7 @@ class StandaloneLinks(HTMLParser):
                 self.links.add(url.path.lstrip("/"))
 
 
-def standalone_publications(root, reviewed_hashes):
+def standalone_publications(root, reviewed_hashes, archive_ids):
     """Pin hosted non-archive files without assigning a proof-review status."""
     manifest = root / "lean-verification/standalone-publications.json"
     if not manifest.exists():
@@ -96,7 +96,14 @@ def standalone_publications(root, reviewed_hashes):
     for publication in receipt["publications"]:
         page = publication["page"]
         if (page in pages or Path(page).is_absolute() or ".." in Path(page).parts
-                or not page.endswith("/index.html") or page.startswith("mathematics/")
+                or not page.endswith("/index.html")
+                or (page.startswith("mathematics/") and (
+                    len(Path(page).parts) != 3 or Path(page).parent.name in archive_ids
+                    or not (root / page).with_name("lean-verification.json").is_file()
+                    or set(publication["file_sha256"]) != {
+                        f"manuscripts/{Path(page).parent.name}.pdf",
+                        f"manuscripts/sources/{Path(page).parent.name}.zip",
+                    }))
                 or publication["status"] != "Standalone publication; not reviewed in this proof-archive register"):
             raise ValueError(f"Invalid standalone publication page: {page}")
         pages.add(page)
@@ -136,6 +143,13 @@ def main(root):
         hashes = supplement["file_sha256"]
         if entry["id"] != path.stem or set(hashes) != set(entry["artifacts"]):
             raise ValueError(f"Invalid supplement: {path}")
+        for archive, members in supplement.get("archive_member_sha256", {}).items():
+            if archive not in hashes or not archive.endswith(".zip"):
+                raise ValueError(f"Unknown source archive: {archive}")
+            with ZipFile(root / archive) as package:
+                for name, digest in members.items():
+                    if sha256(package.read(name)).hexdigest() != digest:
+                        raise ValueError(f"Changed archive member: {name}")
         if hashes.keys() & evidence["file_sha256"].keys():
             raise ValueError(f"Duplicate reviewed artifact in {path}")
         evidence["entries"].append(entry)
@@ -186,7 +200,7 @@ def main(root):
                     raise ValueError(f"Invalid reviewed edition digest: {path}")
                 hashes[path] = revised
             seen.update(pair)
-    standalone = standalone_publications(root, hashes)
+    standalone = standalone_publications(root, hashes, index.entries)
     publication_hashes = {**hashes, **standalone}
     suffixes = {'.pdf', '.zip', '.lean'}
     for path in (root / 'manuscripts').rglob('*'):

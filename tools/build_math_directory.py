@@ -546,6 +546,19 @@ def main():
     entries = archive[2]
     expected_subdirs = {'daily-progress', 'selected'} | {entry['id'] for entry in entries}
     math_dir = HERE / 'mathematics'
+    # Dedicated publications can live alongside generated reader routes.
+    # Only accept a registered article paired with its verification record.
+    manifest = HERE / 'lean-verification/standalone-publications.json'
+    if manifest.exists():
+        for item in json.loads(manifest.read_text(encoding='utf-8'))['publications']:
+            page = Path(item['page'])
+            if len(page.parts) != 3 or page.parts[0] != 'mathematics':
+                continue
+            article = HERE / page
+            if (page.name != 'index.html' or page.parent.name in expected_subdirs
+                    or not article.is_file() or not article.with_name('lean-verification.json').is_file()):
+                raise SystemExit(f'Invalid dedicated publication route: {page}')
+            expected_subdirs.add(page.parent.name)
     if math_dir.exists():
         stale_subdirs = {child.name for child in math_dir.iterdir() if child.is_dir()} - expected_subdirs
         if stale_subdirs:

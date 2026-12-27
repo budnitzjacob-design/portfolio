@@ -1,0 +1,19 @@
+{
+  "title": "Period bounds and reconstruction in Rule 30",
+  "date": "2026-12-27",
+  "lean": "4.37.1",
+  "theorems": [
+    "Columns.uniform",
+    "Columns.singleton",
+    "Dense.horizon",
+    "Dense.Example.excluded",
+    "Recovery.certificate",
+    "Mask.separation"
+  ],
+  "scope": "Lean 4.37.1 proves the uniform period bound for every column of an initial row with a leftmost black cell. It checks the finite mask criterion, a twenty-bit exclusion and separate reconstruction and separation lemmas. Exact integer programs verify the larger counts. The asymptotic and entropy arguments are written proofs.",
+  "verification": "Unzip the source and run sh verify.sh with Lean 4.37.1, Python 3.10+ and a C++17 compiler.",
+  "file_sha256": {
+    "manuscripts/rule-30.pdf": "35288566d789abfd86e39d14a562cb1117177040ad12d46450d892be53eb42e6",
+    "manuscripts/sources/rule-30.zip": "0720f83b8505a5468c26d3eed0ad036abc3f2f6fa7a9f767a3716cc8b3a4229b"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "entry": {
+    "id": "exact-mixed-directional-packings-in-three-by-five-tubes",
+    "title": "Exact Mixed Directional Packings in Three-by-Five Tubes",
+    "scope": "An exact simultaneous packing criterion for prescribed cubes, points, squares by normal, and edges by axis on every rectangular site grid of widths 3, 5, and an even length. The loads on the eight parity classes give a system of 27 nonnegative face multiplicities. The construction replaces 182 local profiles and realizes every feasible profile by disjoint two-site layers.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-mixed-directional-packings-in-three-by-five-tubes.pdf",
+      "manuscripts/sources/exact-mixed-directional-packings-in-three-by-five-tubes.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.TwoOdd.mixed_five_wide_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.TwoOdd.mixed_five_wide"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 build and standalone leanchecker replay of both implications for every even length and prescribed count in scope."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.TwoOdd.mixed_five_wide_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.TwoOdd.mixed_five_wide": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the full mixed criterion on every even tube length with three-by-five cross section. Earlier work includes domino flip invariants in two-story regions and prescribed-direction problems on hypercubes.",
+    "previous": "https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-in-three-wide-two-layer-grids/",
+    "tubes": "https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-in-three-by-three-tubes/",
+    "duplex": "https://arxiv.org/abs/1411.1793",
+    "hypercube_question": "https://ktiml.mff.cuni.cz/~gregor/hypercube/hypercubes_lec8.pdf"
+  }
+}

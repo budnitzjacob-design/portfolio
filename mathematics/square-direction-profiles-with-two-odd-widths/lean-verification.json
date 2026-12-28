@@ -1,0 +1,54 @@
+{
+  "entry": {
+    "id": "square-direction-profiles-with-two-odd-widths",
+    "title": "Exact Square-Direction Profiles in Grids with Two Odd Widths",
+    "scope": "A necessary and sufficient criterion for the cube count, square counts by orientation, and total edge and point counts on rectangular grids with two odd widths. Subtract each odd-axis boundary capacity, then round up the two remaining demands together. The even-axis normal is charged separately.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/square-direction-profiles-with-two-odd-widths.pdf",
+      "manuscripts/sources/square-direction-profiles-with-two-odd-widths.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.two_odd_slab_bound",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.two_odd_corner_check",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.two_odd_profiles_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.two_odd_profiles_arbitrary_axes"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 clean compilation and standalone leanchecker replay. Both implications are verified for every width and count in scope."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.two_odd_slab_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.two_odd_corner_check": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.two_odd_profiles_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.two_odd_profiles_arbitrary_axes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for this exact finite-box criterion and the joint rounding rule. The primary sources establish earlier parity and mixed-tiling methods.",
+    "rectangular_grid": "https://jacobbudnitz.com/mathematics/exact-face-packing-profiles-in-rectangular-three-dimensional-grids/",
+    "earlier_directional_result": "https://jacobbudnitz.com/mathematics/square-direction-profiles-with-at-most-one-odd-width/",
+    "thin_box_enumeration": "https://oeis.org/A359884/a359884_1.pdf",
+    "slab_and_mixed_tilings": "https://arxiv.org/abs/2407.08684",
+    "generalized_tiling_complexity": "https://mathcs.bethel.edu/yang/papers/domino.pdf"
+  }
+}

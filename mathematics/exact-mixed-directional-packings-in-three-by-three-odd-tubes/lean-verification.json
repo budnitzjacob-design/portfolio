@@ -1,0 +1,39 @@
+{
+  "entry": {
+    "id": "exact-mixed-directional-packings-in-three-by-three-odd-tubes",
+    "title": "Exact Mixed Directional Packings in Three-by-Three Odd Tubes",
+    "scope": "An exact simultaneous packing criterion for unit cubes, squares by normal, edges by axis, and singleton sites in every rectangular site grid of widths 3, 3, and 2c+1.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-mixed-directional-packings-in-three-by-three-odd-tubes.pdf",
+      "manuscripts/sources/exact-mixed-directional-packings-in-three-by-three-odd-tubes.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.mixed_odd_tubes_exact"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "OddBaseSAT.base_bv._native.bv_decide.ax_1_7",
+      "OddTubeSAT.finite_cover_bv._native.bv_decide.ax_1_7"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 checked both implications. The standalone Lean checker replayed the final proof with the two listed compiler-backed LRAT checks as dependencies. The included exact-integer Python replay independently checks the bounded stock and base data."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.mixed_odd_tubes_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "OddBaseSAT.base_bv._native.bv_decide.ax_1_7",
+      "OddTubeSAT.finite_cover_bv._native.bv_decide.ax_1_7"
+    ]
+  },
+  "priority": {
+    "assessment": "The assessment is provisional for the unrestricted odd length and all prescribed counts. The reviewed primary sources address domino flips and directional profiles of hypercube matchings.",
+    "even_side": "https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-in-grids-with-an-even-side/",
+    "cylinder_domino_tilings": "https://doi.org/10.37236/9779",
+    "duplex_domino_tilings": "https://arxiv.org/abs/1411.1793",
+    "hypercube_matching_profiles": "https://arxiv.org/abs/2404.03950"
+  }
+}

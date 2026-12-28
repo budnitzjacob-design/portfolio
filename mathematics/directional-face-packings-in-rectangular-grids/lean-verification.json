@@ -1,0 +1,46 @@
+{
+  "entry": {
+    "id": "directional-face-packings-in-rectangular-grids",
+    "title": "Directional Face Packings in Rectangular Grids",
+    "scope": "The exact directional counts of edges and squares at maximal cube and square counts on rectangular three-dimensional grids, and the exact cube and directional square counts on all-even grids with zero edges. The first theorem gives independent edge-direction caps. The second theorem rounds the demand for cube blocks up in each prescribed square direction.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/directional-face-packings-in-rectangular-grids.pdf",
+      "manuscripts/sources/directional-face-packings-in-rectangular-grids.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.saturated_directions_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.all_axes_edge_bound",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.even_slabs_exact"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 clean compilation and standalone leanchecker replay. Both directions of both exact criteria, and the general directional edge inequality, are verified. The proof includes directional parity incidences, bounds, and constructions."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.saturated_directions_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.all_axes_edge_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.even_slabs_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "priority": {
+    "assessment": "Alencar, Saldanha and Vieira use related parity colorings and study fixed-orientation mixed tilings. Priority is provisional for the two exact criteria and for the general directional edge inequality in this form.",
+    "rectangular_grid": "https://jacobbudnitz.com/mathematics/exact-face-packing-profiles-in-rectangular-three-dimensional-grids/",
+    "slab_and_mixed_tilings": "https://arxiv.org/abs/2407.08684",
+    "generalized_tiling_complexity": "https://mathcs.bethel.edu/yang/papers/domino.pdf"
+  }
+}

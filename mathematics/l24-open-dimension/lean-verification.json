@@ -1,0 +1,15 @@
+{
+  "theorem": "Petals.exactDimension",
+  "lean": "4.36.0",
+  "status": "Compiled using local Mathlib cache",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Range cardinality 16384, open convex realization in three real coordinates and impossibility for each n < 3. Literature identification and priority are outside the proof.",
+  "file_sha256": {
+    "manuscripts/l24-open-dimension.pdf": "016175b47364f38069bbb5979753cabb415020b7878bfbf930239e7d90206608",
+    "manuscripts/sources/l24-open-dimension.zip": "bd00e95b28c76799c19d4092b7fa28bc884d5df807531e5a8dc30504a5f68fd5"
+  }
+}

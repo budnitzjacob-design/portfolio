@@ -8,6 +8,27 @@
 
 namespace WhiteHouse
 
+-- Historical input, separate from the fictional campaign below.
+-- Reuters, 28 December 2026, “US hit military targets in Cuba, says Trump”
+-- https://uk.marketscreener.com/news/us-hit-military-targets-in-cuba-says-trump-ce7959dbdf8aff26
+inductive Country where | USA | Cuba
+open Country
+
+structure Airstrike where
+  attacker : Country
+  target : Country
+
+def recordDec28 : List Airstrike := [⟨USA, Cuba⟩]
+
+def attacked (a b : Country) : Prop := ⟨a, b⟩ ∈ recordDec28
+
+-- REPORTER: Has the US attacked Cuba?
+-- PRESS SECRETARY: We prefer the term “precision strike.”
+theorem the_US_has_attacked_Cuba : attacked USA Cuba := by
+  exact List.Mem.head _
+
+-- The kernel has declined the proposed wording change.
+
 structure Briefing where
   strikesOnCuba : Nat
   strikesInThisBriefing : Nat

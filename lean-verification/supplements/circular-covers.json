@@ -1,0 +1,47 @@
+{
+  "entry": {
+    "id": "circular-covers",
+    "title": "An Obstruction to Divisor Formulas for Circular Reverse-Complement Covers",
+    "status": "Partial Lean proof",
+    "scope": "Lean 4.33.1 checks two finite computations by native evaluation and verifies supporting identities. The graph reduction, infinite estimates and nonexistence theorem are written arguments. The archive includes separate Python checks.",
+    "artifacts": [
+      "manuscripts/circular-covers.pdf",
+      "manuscripts/sources/circular-covers.zip"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/circular-covers.pdf": "b2542876a16a067015c776fef2a4451502ff603431e69666a634c7325d2ef455",
+    "manuscripts/sources/circular-covers.zip": "513bf0a4ed9155a02aca49a0e31c229aa704a4d7321e258eadcb05570f14fab0"
+  },
+  "archive_member_sha256": {
+    "manuscripts/sources/circular-covers.zip": {
+      "Budget.lean": "9b1d102519581edfc927da43375e6821fcbd2327d54b4279715124c0d1900b57",
+      "Choice.lean": "fd93a579696ca7c77ad4f4a4dfe5911f2dcf5fbc4d8f32764fcb352506698541",
+      "Endgame.lean": "6312d20ed68ff23f45af3a34196375b12917f023d6f4e515c73def6b305ebf11",
+      "Endgame.py": "fe3e6eacb3eb693bf8de5d7663ad9ff0264fdc47dbd9b17c55f1cdb233805dd2",
+      "FirstSplit.lean": "ea04a18e0eca26c5d8e97f054162009bf6d02daa7afef24a38e3763f0996bd1f",
+      "MaskCheck.lean": "92a834c05d61862772af4a1b0547de110445603d64c946c76a2b47269acd65bd",
+      "Mirror.lean": "3b58894c307cead4e96d6ccb23a8cb2facf43ef298f377693b7e73a290c4e5e2",
+      "Pool.lean": "f769c1e21790a158e18f94b839fbfd2b746a9fded623fc44df97bcde107aacce",
+      "README.md": "a92ad554b2e223a88c8f8e24bc509bf86ba2d61940f034e74e766620d19f977d",
+      "Region.lean": "6abdc137312e574ed248807d80ef427998fab50a0f3285b8017789bfc201086b",
+      "Reverse.lean": "368e3433ce639e0f38d8f1d6470e66f387c3f94f9268652a6918939966e79b22",
+      "checks/Distinct.py": "93c9b13e79017159bbf5ed4cc1a3276ea1519ef07b661c5547d98521b0e43728",
+      "checks/SecondBase.py": "20e1db5e49272dd048f1a1b19f84ec6f997d05eba07e4d39f2200b5809a177cb",
+      "checks/Small.py": "458214e17077dbcf45e449a809cc347d9c0136a516267aa9c69298d27ad04142",
+      "checks/bellman.py": "7510bee3e02a08c105553da3765fea6a289ba9af7be955c23a609181b179bf09",
+      "checks/cross.py": "6bb6f471727f30079a3e7345201db89964ede434140b9a4829b8120005288126",
+      "checks/crosscheck.py": "4be8a12fbf300fb9f01eb8c846466a12059f7d127aeae53a6ea523a4e0f52f89",
+      "checks/localgrowth.py": "f7992876d080ffe86e4b9658fe5d964ed2dff14a335be8f960f08bf1fdb5774f",
+      "checks/radii.py": "259214f222331202b3b6a7502ae951b726af401510e6046d36a202bd5ef65b24",
+      "checks/raytypes.py": "de79a251a8add77b1ee5b30fd819c138fdf26f074cd217c2e5e707d96108a158",
+      "checks/splitgraph.py": "b136e948bccb9a37ca78a1b496ee4d58c12dcc8ed2dab667147101630232b15c",
+      "checks/verifylocal.py": "01be8a82d2feb43c643b87678192284b058a0ce9a7c97e8425a5c30c1da2c98d",
+      "circular-covers.tex": "90c07e6ecb5407926ccbedd29acb45c06c6bc53a23919d31feb9bf6dd57efb25",
+      "masks.py": "46b8c5eba92fb0965f8597f2e60b979528038871398da902369452d66efe88fd",
+      "run.sh": "d7bdc4ff390deca715e2c9ce2557237d4f63e9c7dfcd8e6afb64fc81941c4e39",
+      "verification.log": "0780b9296d58ce4143485aad1d85d261f0ec194300a7c47181c7de8acaf5cea5"
+    }
+  },
+  "notice": "Partial Lean proof. The bundled replay used Lean 4.33.1 and Python. Endgame and MaskCheck rely on native evaluation. The source archive includes the theorem axiom reports in verification.log."
+}

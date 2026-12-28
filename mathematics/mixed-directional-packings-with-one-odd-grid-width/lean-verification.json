@@ -1,0 +1,81 @@
+{
+  "entry": {
+    "id": "mixed-directional-packings-with-one-odd-grid-width",
+    "title": "Mixed Directional Packings with One Odd Grid Width",
+    "scope": "An exact simultaneous criterion for prescribed cubes, points, squares by normal, and edges by axis on every three-dimensional rectangular grid with exactly one odd site width. A system of 27 nonnegative face multiplicities decides feasibility. With the odd axis fixed, the attainable profiles depend only on its width and the even cross-sectional area.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/mixed-directional-packings-with-one-odd-grid-width.pdf",
+      "manuscripts/sources/mixed-directional-packings-with-one-odd-grid-width.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.OneOdd.one_odd_generates",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.OneOdd.one_odd_boundary_template",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.OneOdd.snakeSite_step",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.OneOdd.place_pair_piece",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.OneOdd.realize_one_odd_generators",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.OneOdd.mixed_one_odd_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.OneOdd.mixed_one_odd_widths",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.OneOdd.mixed_one_odd_same_cross_section"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 clean compilation and standalone leanchecker replay. Both implications are verified for every width and count in scope."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.OneOdd.one_odd_generates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.OneOdd.one_odd_boundary_template": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.OneOdd.snakeSite_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.OneOdd.place_pair_piece": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.OneOdd.realize_one_odd_generators": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.OneOdd.mixed_one_odd_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.OneOdd.mixed_one_odd_widths": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.OneOdd.mixed_one_odd_same_cross_section": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the simultaneous criterion with one odd width. Earlier work gives directional results for hypercube matchings and a mixed-direction classification on all-even grids.",
+    "rectangular_grid": "https://jacobbudnitz.com/mathematics/exact-face-packing-profiles-in-rectangular-three-dimensional-grids/",
+    "earlier_directional_result": "https://jacobbudnitz.com/mathematics/mixed-directional-packings-in-even-rectangular-grids/",
+    "hypercube_perfect_profiles": "https://arxiv.org/abs/2404.03950",
+    "hypercube_matching_notes": "https://ktiml.mff.cuni.cz/~gregor/hypercube/hypercubes_lec8.pdf",
+    "maximum_square_case": "https://jacobbudnitz.com/mathematics/square-directions-at-maximum-square-count-in-all-odd-grids/",
+    "thin_box_enumeration": "https://oeis.org/A359884/a359884_1.pdf",
+    "slab_and_mixed_tilings": "https://arxiv.org/abs/2407.08684",
+    "generalized_tiling_complexity": "https://mathcs.bethel.edu/yang/papers/domino.pdf"
+  }
+}

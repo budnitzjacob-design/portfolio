@@ -1,0 +1,69 @@
+{
+  "entry": {
+    "id": "exact-directional-edge-and-cube-packings-in-rectangular-grids",
+    "title": "Directional Edge and Cube Packings in Rectangular Grids",
+    "scope": "An exact criterion for prescribed numbers of cubes, points, and edges in each direction on three-dimensional rectangular grids of arbitrary site widths. The criterion uses volume, bounds for one and two directions at a time, and coordinate parity when cubes and edges fill the grid.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-directional-edge-and-cube-packings-in-rectangular-grids.pdf",
+      "manuscripts/sources/exact-directional-edge-and-cube-packings-in-rectangular-grids.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.edge_profiles_all_width_necessary",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.edge_block_flow",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.corner_supply",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.construct_from_edge_corner",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.edge_profiles_all_width",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.edge_profiles_arbitrary_widths"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 clean compilation and standalone leanchecker replay. Both implications are verified for every width and count in scope."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.edge_profiles_all_width_necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.edge_block_flow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.corner_supply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.construct_from_edge_corner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.edge_profiles_all_width": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.edge_profiles_arbitrary_widths": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the exact all-width rectangular criterion with prescribed cubes. Earlier hypercube work establishes the corresponding directional matching cases on unit hypercubes.",
+    "rectangular_grid": "https://jacobbudnitz.com/mathematics/exact-face-packing-profiles-in-rectangular-three-dimensional-grids/",
+    "earlier_directional_result": "https://jacobbudnitz.com/mathematics/directional-edge-and-cube-packings-in-grids-with-two-even-widths/",
+    "hypercube_perfect_profiles": "https://arxiv.org/abs/2404.03950",
+    "hypercube_matching_notes": "https://ktiml.mff.cuni.cz/~gregor/hypercube/hypercubes_lec8.pdf",
+    "maximum_square_case": "https://jacobbudnitz.com/mathematics/square-directions-at-maximum-square-count-in-all-odd-grids/",
+    "thin_box_enumeration": "https://oeis.org/A359884/a359884_1.pdf",
+    "slab_and_mixed_tilings": "https://arxiv.org/abs/2407.08684",
+    "generalized_tiling_complexity": "https://mathcs.bethel.edu/yang/papers/domino.pdf"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "entry": {
+    "id": "grid-graph-of-one-vacancy-covering-witnesses",
+    "title": "The Grid Graph of One-Vacancy Covering Witnesses",
+    "scope": "For d \u2265 2 and k \u2265 1, at (k+1)^d\u22122 copies the unordered minimum witness space of an affine d-parallelotope has the homotopy type of the unit-edge graph on the integer grid {0,\u2026,k}^d. The unordered cubical model is homeomorphic to that graph by the vacancy-vector map.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/grid-graph-of-one-vacancy-covering-witnesses.pdf",
+      "manuscripts/sources/grid-graph-of-one-vacancy-covering-witnesses.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.one_vacancy_cells_are_edges",
+      "SimplexWitness.Parallelotope.vacancy_mem_graph",
+      "SimplexWitness.Parallelotope.vacancy_surjective",
+      "SimplexWitness.Parallelotope.vacancy_graph_homeomorph",
+      "SimplexWitness.Parallelotope.affine_vacancy_graph_homotopyEquiv",
+      "SimplexWitness.Parallelotope.affine_one_vacancy_witness_homotopyEquiv",
+      "SimplexWitness.Parallelotope.vacancy_vertex_count",
+      "SimplexWitness.Parallelotope.vacancy_edge_count",
+      "SimplexWitness.Parallelotope.vacancy_graph_connected"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay. Lean verifies the homeomorphism of the unordered cubical model, the affine homotopy equivalence, and the graph counts and path connectedness."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.one_vacancy_cells_are_edges": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.vacancy_mem_graph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.vacancy_surjective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.vacancy_graph_homeomorph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.affine_vacancy_graph_homotopyEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.affine_one_vacancy_witness_homotopyEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.vacancy_vertex_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.vacancy_edge_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.vacancy_graph_connected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "priority": {
+    "assessment": "The ordered planar puzzle graph is prior art. Priority is provisional for the explicit continuous vacancy map in every dimension and its application to minimum covering witnesses.",
+    "planar_puzzle_graph": "https://doi.org/10.2140/agt.2023.23.2593",
+    "discrete_cubical_puzzles": "https://arxiv.org/abs/2307.14143",
+    "parallelotope_witnesses": "https://jacobbudnitz.com/mathematics/optimal-essential-covers-and-minimum-witnesses-for-parallelotopes/",
+    "cubical_witness_model": "https://jacobbudnitz.com/mathematics/cubical-homotopy-model-for-minimum-covering-witnesses/"
+  }
+}

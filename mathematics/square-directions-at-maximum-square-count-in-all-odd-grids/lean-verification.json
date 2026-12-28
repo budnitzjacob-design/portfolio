@@ -1,0 +1,48 @@
+{
+  "entry": {
+    "id": "square-directions-at-maximum-square-count-in-all-odd-grids",
+    "title": "Square Directions at Maximum Square Count in All-Odd Rectangular Grids",
+    "scope": "Exact square counts by orientation and total edge and point counts at the maximum square count for every cube count on rectangular grids of three odd widths. A small cube deficit forces a unique square-direction profile. At larger deficits, parity controls which orientation gains can be odd. Disjoint rectangular strips realize every profile that satisfies the criterion.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/square-directions-at-maximum-square-count-in-all-odd-grids.pdf",
+      "manuscripts/sources/square-directions-at-maximum-square-count-in-all-odd-grids.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.saturated_odd_gains_necessary",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.saturated_odd_profiles_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.saturated_odd_profiles_any_order"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 clean compilation and standalone leanchecker replay. Both implications are verified for every width and count in scope."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.saturated_odd_gains_necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.saturated_odd_profiles_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.saturated_odd_profiles_any_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the exact orientation criterion on the maximum-square slice. Related mixed-tiling and parity methods and the six-slab example precede this work.",
+    "rectangular_grid": "https://jacobbudnitz.com/mathematics/exact-face-packing-profiles-in-rectangular-three-dimensional-grids/",
+    "earlier_directional_result": "https://jacobbudnitz.com/mathematics/square-direction-profiles-with-two-odd-widths/",
+    "thin_box_enumeration": "https://oeis.org/A359884/a359884_1.pdf",
+    "slab_and_mixed_tilings": "https://arxiv.org/abs/2407.08684",
+    "generalized_tiling_complexity": "https://mathcs.bethel.edu/yang/papers/domino.pdf"
+  }
+}

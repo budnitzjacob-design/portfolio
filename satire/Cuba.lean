@@ -1,5 +1,5 @@
 /-
-  Cuba | A Limited Strike
+  Cuba Invasion Lean Formalization
   Political satire · 28 December 2026
 
   A fictional White House briefing, formalized in Lean 4.

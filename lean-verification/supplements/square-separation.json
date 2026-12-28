@@ -1,0 +1,29 @@
+{
+  "entry": {
+    "id": "square-separation",
+    "title": "Exact separation of minimal square completions",
+    "scope": "Lean 4.36.0 verifies the exact minimum over finite alphabets for every ordered pair of periods at least two, including the lower bounds, all constructions and the two exceptions. All ten modules passed kernel replay using only standard axioms.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/square-separation.pdf",
+      "manuscripts/sources/square-separation.zip"
+    ],
+    "declarations": [
+      "Spacing.exactSeparation",
+      "Spacing.finiteIff",
+      "Spacing.separation",
+      "Spacing.attain",
+      "Spacing.bound",
+      "Spacing.assembly",
+      "Spacing.decode",
+      "Spacing.threeFive",
+      "Spacing.fiveThree",
+      "Spacing.ascend",
+      "Spacing.descend"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/square-separation.pdf": "d2405db0ea6499fede99e9b7b72ef08296ce5aaf4f6a0f07d708bcd61ee6c655",
+    "manuscripts/sources/square-separation.zip": "ceb4553f2ced171cd4785af19b30ad5f5f50cb1b7628a6df18409bf2fd45371d"
+  }
+}

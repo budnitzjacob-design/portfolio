@@ -1,0 +1,19 @@
+Symmetric liftings with unbounded nullity (Reissue)
+Jacob Budnitz · December 17, 2026 · Reissued December 27, 2026
+
+Lean 4.36.0 checks the component count under the parallel-pair dimension conditions, the cyclic gain table, the volume identities and the block witness. The subgroup dimensions, covering geometry and generic nullity argument are proved in the manuscript.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+'Lifting.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lifting.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lifting.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lifting.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Charge kernel replay accepted
+'Lifting.familyCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Family kernel replay accepted
+All 2 modules passed.
+
+SHA-256
+7e30a3056f81a98d7153146aabbdeb3fe801d42a2d7b3f833a6d383b70a18875  manuscripts/gain-counts-and-fourfold-symmetry.pdf
+064e084733f4b9959b2983f35f00f911d46d7e1ccfec0a6a94f2495c7ae346c3  manuscripts/sources/gain-counts-and-fourfold-symmetry.zip

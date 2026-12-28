@@ -1,0 +1,54 @@
+Optimal unequal word races in Penney’s ante (Reissue)
+Jacob Budnitz · December 6, 2026 · Reissued December 27, 2026
+
+Lean 4.36.0 proves the first-hit odds law from finite races and checks the maximum and all equality cases for n ≥ 6. For n = 2 through 5, a separate exact integer check covers all 517 admissible pairs.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+WordWeights kernel replay accepted
+WordDomain kernel replay accepted
+WordPeriods kernel replay accepted
+HighBias kernel replay accepted
+WordScores kernel replay accepted
+'PenneyWords.zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bits kernel replay accepted
+SuffixBounds kernel replay accepted
+AllOnes kernel replay accepted
+'PenneyWords.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+WordComparison kernel replay accepted
+OddsBridge kernel replay accepted
+OverlapPeel kernel replay accepted
+'PenneyWords.net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PenneyWords.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Optimizer kernel replay accepted
+Cancel kernel replay accepted
+Borders kernel replay accepted
+'PenneyWords.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ordinary kernel replay accepted
+NearFair kernel replay accepted
+'PenneyWords.lowScores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PenneyWords.closeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Margins kernel replay accepted
+LowPair kernel replay accepted
+'PenneyWords.clearGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ClearCase kernel replay accepted
+'PenneyWords.mixedGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedGap kernel replay accepted
+'PenneyWords.strictGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CompareBias kernel replay accepted
+'PenneyWords.allBias' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllBias kernel replay accepted
+'PenneyWords.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PenneyWords.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Potential kernel replay accepted
+'PenneyWords.properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PenneyWords.uniqueZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Race kernel replay accepted
+Forced kernel replay accepted
+'PenneyWords.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Optimal kernel replay accepted
+All 26 modules passed.
+
+SHA-256
+3dcc93e68bbf5238563b2f4a06b67362bc82b60b40ac4ab71bf9d59e58213419  manuscripts/penney-high-bias.pdf
+828f8934264df1b568b6b29d7fc377b6f71523fc20632b701e8fe9ef85289ef8  manuscripts/sources/penney-high-bias.zip

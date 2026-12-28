@@ -413,16 +413,6 @@
       "max_changed_pixel_fraction": 0.00023228609625668449
     },
     {
-      "pdf": "manuscripts/gain-counts-and-fourfold-symmetry.pdf",
-      "source": "manuscripts/sources/gain-counts-and-fourfold-symmetry.zip",
-      "old_pdf_sha256": "50b30e23f8ef77dd40e1262ff3babc1ccb442a4bb8875d962be675b672747565",
-      "old_source_sha256": "4ef7b44b147434b31754ff5a3f3f451bae7be1f47736e3009e1e311b5f29f4eb",
-      "new_pdf_sha256": "8ccc72d1484fdb9cddd1fdeba26bf2e42265f1ca153dc71fade74e5fe0576970",
-      "new_source_sha256": "36afe686f721298492ebcbdc281e54d0771497114ba45bce6a763accd19ec60d",
-      "pages": 4,
-      "max_changed_pixel_fraction": 0.00023228609625668449
-    },
-    {
       "pdf": "manuscripts/planar-minimax.pdf",
       "source": "manuscripts/sources/planar-minimax-verification.zip",
       "old_pdf_sha256": "1eb0a7b556f93e46b9591892b820a827fbceeefa286539e4b1b1eeb3af9299dd",
@@ -750,7 +740,7 @@
       "new_pdf_sha256": "b05024a01c02da59e7585547ed1667c97eba4b39c50ed2e88b7849361d4e8a24",
       "new_source_sha256": "ee9e9e68693ca094e62a20c67677f00cc97b92fecb3854a693b964be68630285",
       "pages": 3,
-      "max_changed_pixel_fraction": 0.000060160427807486634
+      "max_changed_pixel_fraction": 6.0160427807486634e-05
     },
     {
       "pdf": "manuscripts/cube-rounds.pdf",
@@ -830,7 +820,7 @@
       "new_pdf_sha256": "e8828eba8c8f8dea6f751452effa4ed67411bd002f2e9845e74e38bb4e833a3d",
       "new_source_sha256": "ebc874faf3e7093f5a20093e15ea044dbe96b801a3115ad528777b0cb11407a0",
       "pages": 3,
-      "max_changed_pixel_fraction": 0.000025066844919786097
+      "max_changed_pixel_fraction": 2.5066844919786097e-05
     },
     {
       "pdf": "manuscripts/mav-candidacy.pdf",
@@ -980,7 +970,7 @@
       "new_pdf_sha256": "9cf5e3e10ed5f181fc15522700f1d5d1f3a6859de785482fdf6d8e4e887a146a",
       "new_source_sha256": "d834a4fd0d2cb878177abe78bbf8cb79fee19923f52f731d58d4a8b670e01bdb",
       "pages": 4,
-      "max_changed_pixel_fraction": 0.000025066844919786097
+      "max_changed_pixel_fraction": 2.5066844919786097e-05
     },
     {
       "pdf": "manuscripts/ot-hg.pdf",
@@ -1030,7 +1020,7 @@
       "new_pdf_sha256": "7573b23c80c2a82d10213a7b43192c2d6b0d9046b92384199ed3fcbeae53cb59",
       "new_source_sha256": "7b3c4b1b63dc5db50e75bbd84599ddc10d6095f85565ee58779dbfe268c15e21",
       "pages": 4,
-      "max_changed_pixel_fraction": 0.0000752005347593583
+      "max_changed_pixel_fraction": 7.52005347593583e-05
     },
     {
       "pdf": "manuscripts/bayonet-codes-stc.pdf",
@@ -1950,7 +1940,7 @@
       "new_pdf_sha256": "50069632a49a1b7f5528888abc2b8246082e22f846357803f54e14e9b2df002a",
       "new_source_sha256": "20adcbc5ef8fa6130c63bd7012710f075ef11da5b964d84deb9d562a2a05817d",
       "pages": 4,
-      "max_changed_pixel_fraction": 0.0000267379679144385
+      "max_changed_pixel_fraction": 2.67379679144385e-05
     },
     {
       "pdf": "manuscripts/prince-tour.pdf",

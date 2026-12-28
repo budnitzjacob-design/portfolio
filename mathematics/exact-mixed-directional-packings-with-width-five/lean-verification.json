@@ -1,0 +1,50 @@
+{
+  "entry": {
+    "id": "exact-mixed-directional-packings-with-width-five",
+    "title": "Exact Mixed Directional Packings with Width Five",
+    "scope": "An exact simultaneous packing criterion for prescribed cubes, points, squares by normal, and edges by axis on every rectangular site grid with first width five, arbitrary odd second width, and arbitrary even third width. The loads on the eight parity classes give a system of 27 nonnegative face multiplicities. A four-column removal reduces the arbitrary odd width to six cross sections. Local certificates split each nontrivial stock packet into one or two realizable layers.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-mixed-directional-packings-with-width-five.pdf",
+      "manuscripts/sources/exact-mixed-directional-packings-with-width-five.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.TwoOdd.mixed_five_odd_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.TwoOdd.mixed_five_odd",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.TwoOdd.five_odd_capacity_formula"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 build and standalone leanchecker replay of both implications for all odd second widths, even third widths, and prescribed counts in scope."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.TwoOdd.mixed_five_odd_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.TwoOdd.mixed_five_odd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.TwoOdd.five_odd_capacity_formula": [
+      "propext"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the full mixed criterion on all odd second widths and even third widths with first width five. Earlier work includes domino flip invariants in two-story regions and prescribed-direction problems on hypercubes.",
+    "previous": "https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-in-three-wide-two-layer-grids/",
+    "five_by_five": "https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-in-five-by-five-tubes/",
+    "three_by_five": "https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-in-three-by-five-tubes/",
+    "width_three": "https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-with-width-three/",
+    "cylinders": "https://doi.org/10.37236/9779",
+    "hypercube_matchings": "https://arxiv.org/abs/2404.03950",
+    "tubes": "https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-in-three-by-three-tubes/",
+    "duplex": "https://arxiv.org/abs/1411.1793",
+    "hypercube_question": "https://ktiml.mff.cuni.cz/~gregor/hypercube/hypercubes_lec8.pdf"
+  }
+}

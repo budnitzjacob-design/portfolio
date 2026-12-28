@@ -1,0 +1,54 @@
+{
+  "entry": {
+    "id": "exact-face-packing-profiles-in-rectangular-three-dimensional-grids",
+    "title": "Exact Face-Packing Profiles in Rectangular Three-Dimensional Grids",
+    "scope": "The exact simultaneous counts of singleton, edge, square and cube faces with disjoint lattice vertices on all rectangular three-dimensional grids. Three inequalities characterize profiles when a width is even. Five characterize profiles when all three widths are odd. The all-odd criterion uses complementary parity classes and a cubic core.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-face-packing-profiles-in-rectangular-three-dimensional-grids.pdf",
+      "manuscripts/sources/exact-face-packing-profiles-in-rectangular-three-dimensional-grids.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.rectangular_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.odd_rect_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.evenFirst_exact"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 clean compilation and standalone leanchecker replay. The source checks both directions for both parity cases, including the geometry of the cubic core and outer blocks, incidence bounds and reordering axes."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.rectangular_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.odd_rect_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.evenFirst_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "priority": {
+    "assessment": "Clarke (2015) gives the six-square seed. Alencar, Saldanha and Vieira give the related four-color method and study mixed tilings with fixed orientations. Priority is provisional for the full all-width rectangular classification.",
+    "odd_cubic_grid": "https://jacobbudnitz.com/mathematics/exact-cell-profiles-on-odd-width-cubic-grids/",
+    "three_site_grid": "https://jacobbudnitz.com/mathematics/exact-cell-profiles-on-the-three-site-cubic-grid/",
+    "generalized_tiling_complexity": "https://mathcs.bethel.edu/yang/papers/domino.pdf",
+    "six_squares_construction": "https://www.gathering4gardner.org/g4g12gift/Clarke_Paul-Breaking_Squares.pdf",
+    "slab_and_mixed_tilings": "https://doi.org/10.1007/S00454-025-00728-3",
+    "planar_cell_model": "https://doi.org/10.2140/agt.2023.23.2593",
+    "cube_tiling_partitions": "https://arxiv.org/abs/2611.12239",
+    "three_site_tiling_windows": "https://arxiv.org/abs/2611.09844",
+    "even_grid_profiles": "https://jacobbudnitz.com/mathematics/exact-cell-profiles-for-minimum-covering-witnesses-on-even-grids/",
+    "parallelotope_witnesses": "https://jacobbudnitz.com/mathematics/optimal-essential-covers-and-minimum-witnesses-for-parallelotopes/",
+    "corner_bound": "https://jacobbudnitz.com/mathematics/sharp-cubical-dimension-bounds-for-minimum-covering-witnesses/"
+  }
+}

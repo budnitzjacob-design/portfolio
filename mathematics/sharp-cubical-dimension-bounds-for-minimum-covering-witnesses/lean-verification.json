@@ -1,0 +1,88 @@
+{
+  "entry": {
+    "id": "sharp-cubical-dimension-bounds-for-minimum-covering-witnesses",
+    "title": "Sharp Cubical Dimension Bounds for Minimum Covering Witnesses",
+    "scope": "For r separated points on a grid of N = (k+1)^d vertices, every cubical cell has dimension at most N\u2212r. When r \u2265 N/2 this is attained, and equality cells consist of disjoint vertex and edge blocks that use the whole grid. The result applies to affine parallelotope minimum witnesses in their high-occupancy range.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/sharp-cubical-dimension-bounds-for-minimum-covering-witnesses.pdf",
+      "manuscripts/sources/sharp-cubical-dimension-bounds-for-minimum-covering-witnesses.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.grid_box_safe_iff",
+      "SimplexWitness.Parallelotope.grid_box_corner_budget",
+      "SimplexWitness.Parallelotope.cubical_corner_budget",
+      "SimplexWitness.Parallelotope.cubical_dimension_le_vacancies",
+      "SimplexWitness.Parallelotope.two_vacancy_blocks_are_edges",
+      "SimplexWitness.Parallelotope.cubical_dimension_attains_vacancies",
+      "SimplexWitness.Parallelotope.sharp_cells_use_only_edges",
+      "SimplexWitness.Parallelotope.sharp_cells_use_all_corners",
+      "SimplexWitness.Parallelotope.sharp_cells_iff",
+      "SimplexWitness.Parallelotope.affine_cubical_model_max_dimension"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay. Lean verifies both the upper bound and an attaining cell, the equality criterion and the affine covering-witness application."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.grid_box_safe_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.grid_box_corner_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.cubical_corner_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.cubical_dimension_le_vacancies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.two_vacancy_blocks_are_edges": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.cubical_dimension_attains_vacancies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.sharp_cells_use_only_edges": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.sharp_cells_use_all_corners": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.sharp_cells_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.affine_cubical_model_max_dimension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "priority": {
+    "assessment": "Alpert et al. established the planar vacancy upper bound. Priority is provisional for the all-dimensional sharp bound and equality criterion and the covering-witness application.",
+    "planar_dimension_upper_bound": "https://doi.org/10.2140/agt.2023.23.2593",
+    "parallelotope_witnesses": "https://jacobbudnitz.com/mathematics/optimal-essential-covers-and-minimum-witnesses-for-parallelotopes/",
+    "cubical_witness_model": "https://jacobbudnitz.com/mathematics/cubical-homotopy-model-for-minimum-covering-witnesses/"
+  }
+}

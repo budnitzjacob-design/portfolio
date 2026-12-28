@@ -1,0 +1,60 @@
+{
+  "entry": {
+    "id": "exact-mixed-directional-packings-in-grids-with-an-even-side",
+    "title": "Exact Mixed Directional Packings in Grids with an Even Side",
+    "scope": "An exact simultaneous criterion for packing prescribed cubes, points, squares by normal, and edges by axis in every three-dimensional rectangular site grid with an even side. The criterion uses 27 nonnegative integer face multiplicities and eight parity loads. Two local stock replacements and a two-column strip induction handle arbitrary pairs of odd widths.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-mixed-directional-packings-in-grids-with-an-even-side.pdf",
+      "manuscripts/sources/exact-mixed-directional-packings-in-grids-with-an-even-side.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.mixed_even_side_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.mixed_even_side",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.TwoOdd.mixed_two_odd_panel_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.TwoOdd.mixed_two_odd_panel"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 build and standalone leanchecker replay of both implications for all widths with at least one even component and all prescribed directional counts."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.mixed_even_side_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.mixed_even_side": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.TwoOdd.mixed_two_odd_panel_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.TwoOdd.mixed_two_odd_panel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the simultaneous criterion with two unrestricted odd widths and an even width. The primary sources checked treat domino tilings under local moves or prescribed directions on hypercubes.",
+    "width_five": "https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-with-width-five/",
+    "all_even": "https://jacobbudnitz.com/mathematics/mixed-directional-packings-in-even-rectangular-grids/",
+    "one_odd": "https://jacobbudnitz.com/mathematics/mixed-directional-packings-with-one-odd-grid-width/",
+    "five_by_five": "https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-in-five-by-five-tubes/",
+    "three_by_five": "https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-in-three-by-five-tubes/",
+    "width_three": "https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-with-width-three/",
+    "cylinders": "https://doi.org/10.37236/9779",
+    "hypercube_matchings": "https://arxiv.org/abs/2404.03950",
+    "tubes": "https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-in-three-by-three-tubes/",
+    "duplex": "https://arxiv.org/abs/1411.1793",
+    "hypercube_question": "https://ktiml.mff.cuni.cz/~gregor/hypercube/hypercubes_lec8.pdf"
+  }
+}

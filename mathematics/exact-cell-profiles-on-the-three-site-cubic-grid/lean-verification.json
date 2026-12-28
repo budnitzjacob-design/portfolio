@@ -38,7 +38,9 @@
     ]
   },
   "priority": {
-    "assessment": "Alpert et al. give the earlier planar model. Grytczuk et al. and Kisielewicz study partitions induced by infinite discrete cube tilings. Priority is provisional for the exact finite profile characterization and its affine witness application.",
+    "assessment": "Alpert et al. give the earlier planar model. Clarke (2015) gives the six-square packing. Grytczuk et al. and Kisielewicz study partitions induced by infinite discrete cube tilings. Priority is provisional for the exact finite profile characterization and its affine witness application.",
+    "six_squares_construction": "https://www.gathering4gardner.org/g4g12gift/Clarke_Paul-Breaking_Squares.pdf",
+    "slab_and_mixed_tilings": "https://doi.org/10.1007/S00454-025-00728-3",
     "planar_cell_model": "https://doi.org/10.2140/agt.2023.23.2593",
     "cube_tiling_partitions": "https://arxiv.org/abs/2611.12239",
     "three_site_tiling_windows": "https://arxiv.org/abs/2611.09844",

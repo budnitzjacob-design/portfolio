@@ -1,0 +1,49 @@
+{
+  "entry": {
+    "id": "exact-cell-profiles-on-the-three-site-cubic-grid",
+    "title": "Exact Cell Profiles on the 3 × 3 × 3 Grid",
+    "scope": "An exact characterization of every mixture of singleton, edge, square and cube faces with disjoint vertices on the three-site cubic grid, with a labeled cell criterion and an affine minimum covering-witness application at scale one half. For z singletons, e edges, s squares and c cubes, the profile occurs exactly when z + 2e + 4s + 8c ≤ 27, c ≤ 1, a cube implies s ≤ 3, and six squares imply e = 0.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-cell-profiles-on-the-three-site-cubic-grid.pdf",
+      "manuscripts/sources/exact-cell-profiles-on-the-three-site-cubic-grid.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.Odd.odd_profile_iff",
+      "SimplexWitness.Parallelotope.Odd.odd_grid_profile_iff",
+      "SimplexWitness.Parallelotope.Odd.affine_odd_grid_profile_iff"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 clean compilation and standalone leanchecker replay. Both directions of the finite grid, labeled cell, and affine witness criteria are verified. Kernel reduction checks the construction rows and local signed sums."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.Odd.odd_profile_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.Odd.odd_grid_profile_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.Odd.affine_odd_grid_profile_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "priority": {
+    "assessment": "Alpert et al. give the earlier planar model. Grytczuk et al. and Kisielewicz study partitions induced by infinite discrete cube tilings. Priority is provisional for the exact finite profile characterization and its affine witness application.",
+    "planar_cell_model": "https://doi.org/10.2140/agt.2023.23.2593",
+    "cube_tiling_partitions": "https://arxiv.org/abs/2611.12239",
+    "three_site_tiling_windows": "https://arxiv.org/abs/2611.09844",
+    "even_grid_profiles": "https://jacobbudnitz.com/mathematics/exact-cell-profiles-for-minimum-covering-witnesses-on-even-grids/",
+    "parallelotope_witnesses": "https://jacobbudnitz.com/mathematics/optimal-essential-covers-and-minimum-witnesses-for-parallelotopes/",
+    "corner_bound": "https://jacobbudnitz.com/mathematics/sharp-cubical-dimension-bounds-for-minimum-covering-witnesses/"
+  }
+}

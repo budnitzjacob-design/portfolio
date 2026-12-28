@@ -1,0 +1,42 @@
+{
+  "entry": {
+    "id": "square-direction-profiles-with-at-most-one-odd-width",
+    "title": "Exact Square-Direction Profiles in Grids with At Most One Odd Width",
+    "scope": "A necessary and sufficient criterion for the cube count, the square count in each orientation, and total edge and point counts on rectangular grids with at most one odd width. Subtract the square capacity of the odd boundary layer, then round up the remaining square demand in pairs separately for each normal. The other constraint is the total number of occupied sites.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/square-direction-profiles-with-at-most-one-odd-width.pdf",
+      "manuscripts/sources/square-direction-profiles-with-at-most-one-odd-width.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.sparse_width_square_bound",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.sparse_width_profiles_exact"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 clean compilation and standalone leanchecker replay. Both implications are verified for every width and count in scope."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.sparse_width_square_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.sparse_width_profiles_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the exact criterion with the odd-boundary correction. Alencar, Saldanha and Vieira give earlier parity methods and fixed-orientation mixed tilings. Pak and Yang study generalized dominoes in arbitrary regions.",
+    "rectangular_grid": "https://jacobbudnitz.com/mathematics/exact-face-packing-profiles-in-rectangular-three-dimensional-grids/",
+    "earlier_directional_result": "https://jacobbudnitz.com/mathematics/directional-face-packings-in-rectangular-grids/",
+    "thin_box_enumeration": "https://oeis.org/A359884/a359884_1.pdf",
+    "slab_and_mixed_tilings": "https://arxiv.org/abs/2407.08684",
+    "generalized_tiling_complexity": "https://mathcs.bethel.edu/yang/papers/domino.pdf"
+  }
+}

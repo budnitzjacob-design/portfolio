@@ -1,0 +1,55 @@
+{
+  "entry": {
+    "id": "exact-square-direction-profiles-in-all-odd-rectangular-grids",
+    "title": "Exact Square-Direction Profiles in All-Odd Rectangular Grids",
+    "scope": "A complete classification of prescribed cube counts, square counts by orientation, and total edge and point counts in all-odd rectangular grids. Combined with the other width parity cases, it gives an exact criterion on every rectangular grid. Below the maximum square count, single-normal and two-normal parity cuts combine with the edge and volume budgets. At the maximum, additional orientation congruences govern feasibility.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-square-direction-profiles-in-all-odd-rectangular-grids.pdf",
+      "manuscripts/sources/exact-square-direction-profiles-in-all-odd-rectangular-grids.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.unsaturated_odd_profiles_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.all_odd_profiles_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.all_odd_profiles_any_order",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.rectangular_square_profiles_exact"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 clean compilation and standalone leanchecker replay. Both implications are verified for every width and count in scope."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.unsaturated_odd_profiles_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.all_odd_profiles_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.all_odd_profiles_any_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.rectangular_square_profiles_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the exact all-odd criterion across the full range of square counts. The earlier slab and mixed-tiling literature supplies related methods.",
+    "rectangular_grid": "https://jacobbudnitz.com/mathematics/exact-face-packing-profiles-in-rectangular-three-dimensional-grids/",
+    "earlier_directional_result": "https://jacobbudnitz.com/mathematics/square-direction-profiles-with-two-odd-widths/",
+    "maximum_square_case": "https://jacobbudnitz.com/mathematics/square-directions-at-maximum-square-count-in-all-odd-grids/",
+    "thin_box_enumeration": "https://oeis.org/A359884/a359884_1.pdf",
+    "slab_and_mixed_tilings": "https://arxiv.org/abs/2407.08684",
+    "generalized_tiling_complexity": "https://mathcs.bethel.edu/yang/papers/domino.pdf"
+  }
+}

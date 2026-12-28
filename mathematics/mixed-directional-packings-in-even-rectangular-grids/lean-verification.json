@@ -1,0 +1,81 @@
+{
+  "entry": {
+    "id": "mixed-directional-packings-in-even-rectangular-grids",
+    "title": "Mixed Directional Packings in Even Rectangular Grids",
+    "scope": "An exact simultaneous criterion for prescribed cubes, points, squares by normal, and edges by axis on three-dimensional rectangular grids with even site widths. A system of 27 nonnegative face multiplicities decides feasibility. The attainable profiles of even rectangular grids depend only on volume.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/mixed-directional-packings-in-even-rectangular-grids.pdf",
+      "manuscripts/sources/mixed-directional-packings-in-even-rectangular-grids.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.balance_step",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.apply_certificate",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.basis_template",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.realize_generators",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.balanced_generates",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.mixed_even_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.mixed_even_widths",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.mixed_even_volume_invariant"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 clean compilation and standalone leanchecker replay. Both implications are verified for every width and count in scope."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.balance_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.apply_certificate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.basis_template": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.realize_generators": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.balanced_generates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.mixed_even_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.mixed_even_widths": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.mixed_even_volume_invariant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the simultaneous mixed-direction criterion on all even rectangular grids. Earlier hypercube results concern directional matchings.",
+    "rectangular_grid": "https://jacobbudnitz.com/mathematics/exact-face-packing-profiles-in-rectangular-three-dimensional-grids/",
+    "earlier_directional_result": "https://jacobbudnitz.com/mathematics/exact-directional-edge-and-cube-packings-in-rectangular-grids/",
+    "hypercube_perfect_profiles": "https://arxiv.org/abs/2404.03950",
+    "hypercube_matching_notes": "https://ktiml.mff.cuni.cz/~gregor/hypercube/hypercubes_lec8.pdf",
+    "maximum_square_case": "https://jacobbudnitz.com/mathematics/square-directions-at-maximum-square-count-in-all-odd-grids/",
+    "thin_box_enumeration": "https://oeis.org/A359884/a359884_1.pdf",
+    "slab_and_mixed_tilings": "https://arxiv.org/abs/2407.08684",
+    "generalized_tiling_complexity": "https://mathcs.bethel.edu/yang/papers/domino.pdf"
+  }
+}

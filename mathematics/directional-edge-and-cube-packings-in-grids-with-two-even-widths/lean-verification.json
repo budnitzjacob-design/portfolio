@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "id": "directional-edge-and-cube-packings-in-grids-with-two-even-widths",
+    "title": "Directional Edge and Cube Packings in Rectangular Grids with At Least Two Even Widths",
+    "scope": "An exact criterion for prescribed numbers of cubes, points, and edges in each direction on rectangular grids with at least two even widths. Volume and a single directional bound suffice below full occupancy. At full occupancy each edge direction count must be even.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/directional-edge-and-cube-packings-in-grids-with-two-even-widths.pdf",
+      "manuscripts/sources/directional-edge-and-cube-packings-in-grids-with-two-even-widths.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.full_edge_parity",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.edge_even_plan",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.choose_even_patch",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.edge_profiles_one_odd",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.edge_profiles_at_least_two_even"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 clean compilation and standalone leanchecker replay. Both implications are verified for every width and count in scope."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.full_edge_parity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.edge_even_plan": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.choose_even_patch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.edge_profiles_one_odd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.edge_profiles_at_least_two_even": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the exact rectangular profile criterion with cubes. Earlier hypercube results establish the cube-free case on the unit hypercube.",
+    "rectangular_grid": "https://jacobbudnitz.com/mathematics/exact-face-packing-profiles-in-rectangular-three-dimensional-grids/",
+    "earlier_directional_result": "https://jacobbudnitz.com/mathematics/square-direction-profiles-with-two-odd-widths/",
+    "hypercube_perfect_profiles": "https://arxiv.org/abs/2404.03950",
+    "hypercube_matching_notes": "https://ktiml.mff.cuni.cz/~gregor/hypercube/hypercubes_lec8.pdf",
+    "maximum_square_case": "https://jacobbudnitz.com/mathematics/square-directions-at-maximum-square-count-in-all-odd-grids/",
+    "thin_box_enumeration": "https://oeis.org/A359884/a359884_1.pdf",
+    "slab_and_mixed_tilings": "https://arxiv.org/abs/2407.08684",
+    "generalized_tiling_complexity": "https://mathcs.bethel.edu/yang/papers/domino.pdf"
+  }
+}

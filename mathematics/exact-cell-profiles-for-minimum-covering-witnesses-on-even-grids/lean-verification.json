@@ -1,0 +1,65 @@
+{
+  "entry": {
+    "id": "exact-cell-profiles-for-minimum-covering-witnesses-on-even-grids",
+    "title": "Exact Cell Profiles for Minimum Covering Witnesses on Even Grids",
+    "scope": "For a grid with an even number of sites along each axis, a prescribed cell profile m_a is realizable exactly when each m_a is at most the ambient dimension and the sum of 2^m_a is at most the number of grid sites. The exact maximum dimension is given at every occupancy, including for the affine minimum covering-witness model.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-cell-profiles-for-minimum-covering-witnesses-on-even-grids.pdf",
+      "manuscripts/sources/exact-cell-profiles-for-minimum-covering-witnesses-on-even-grids.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.even_grid_profile_iff",
+      "SimplexWitness.Parallelotope.affine_even_grid_profile_iff",
+      "SimplexWitness.Parallelotope.even_grid_max_dimension",
+      "SimplexWitness.Parallelotope.affine_even_grid_max_dimension",
+      "SimplexWitness.Parallelotope.odd_grid_two_squares_obstruction",
+      "SimplexWitness.Parallelotope.grid_four_side_twenty_eight_points"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 compilation and standalone leanchecker replay. Lean verifies both directions of the profile criterion, the exact maximum and the affine statements. The numerical example and odd-grid obstruction are also checked."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.even_grid_profile_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.affine_even_grid_profile_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.even_grid_max_dimension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.affine_even_grid_max_dimension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.odd_grid_two_squares_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SimplexWitness.Parallelotope.grid_four_side_twenty_eight_points": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "priority": {
+    "assessment": "The dyadic allocation uses the classical Kraft construction. Alpert et al. give the earlier planar cell model. Priority is provisional for this exact even-grid witness profile theorem and maximum-dimension formula.",
+    "kraft_thesis": "https://hdl.handle.net/1721.1/12390",
+    "planar_cell_model": "https://doi.org/10.2140/agt.2023.23.2593",
+    "parallelotope_witnesses": "https://jacobbudnitz.com/mathematics/optimal-essential-covers-and-minimum-witnesses-for-parallelotopes/",
+    "corner_bound": "https://jacobbudnitz.com/mathematics/sharp-cubical-dimension-bounds-for-minimum-covering-witnesses/"
+  }
+}

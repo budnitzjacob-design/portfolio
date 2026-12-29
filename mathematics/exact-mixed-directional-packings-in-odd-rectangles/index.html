@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact Mixed Directional Packings in Odd Rectangles — Mathematics — Jacob Budnitz</title>
+<meta name="description" content="Five explicit inequalities characterize exact simultaneous counts of 2×2 squares, horizontal and vertical dominoes, and singletons on every odd-by-odd rectangle."><link rel="canonical" href="https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-in-odd-rectangles/">
+<link rel="icon" href="/images/favicon.ico"><link rel="stylesheet" href="/css/math-proof.css?audit=1&amp;v=footer-nav">
+</head><body><main class="desktop"><div class="window content">
+<h1>Exact Mixed Directional Packings in Odd Rectangles</h1><p><strong style="color:#17743c">Luminal</strong> · December 28, 2026</p>
+<p>Five explicit inequalities characterize exact simultaneous counts of 2×2 squares, horizontal and vertical dominoes, and singletons on every odd-by-odd rectangle. Unused sites are allowed, including when a side has length one.</p>
+<p>For a (2a+1) by (2b+1) grid with S squares, H horizontal dominoes, V vertical dominoes, and Z singletons, the criterion is</p>
+<ul>
+<li>S ≤ ab</li><li>2S+H ≤ 2ab+a</li><li>2S+V ≤ 2ab+b</li><li>2S+H+V ≤ 2ab+a+b</li>
+<li>4S+2H+2V+Z ≤ (2a+1)(2b+1)</li>
+</ul>
+<p>A 3-by-3 corner accommodates both orientations when ordinary 2-by-2 blocks would require an extra block.</p>
+<p><a href="/manuscripts/exact-mixed-directional-packings-in-odd-rectangles.pdf">Open PDF</a> · <a href="/manuscripts/sources/exact-mixed-directional-packings-in-odd-rectangles.zip">Lean source</a> · <a href="/mathematics/exact-mixed-directional-packings-in-odd-rectangles/lean-verification.json">Verification record</a> · <a href="/mathematics/">Proof Archive</a></p>
+<p>Lean 4.36.0 with Mathlib v4.36.0 checked both directions for arbitrary side lengths and counts. The standalone checker replayed the proof using only propext, Classical.choice, and Quot.sound. Independent exhaustive enumeration matched the criterion for 325,034 exact four-count profiles on 25 rectangles with sides from 1 to 9.</p><p>Priority is provisional for the stated simultaneous criterion. The reviewed primary sources address square tiling, maximum domino packing, monomer–dimer enumeration, and one-hole domino tilings. I found no earlier equivalent criterion.</p>
+<p><a href="https://doi.org/10.4230/LIPIcs.SoCG.2022.1">Square and domino algorithms</a> · <a href="https://arxiv.org/abs/1901.07847">Monomer–dimer enumeration</a> · <a href="https://arxiv.org/abs/2502.05918">One-hole domino tilings</a> · <a href="https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-in-three-by-nine-odd-tubes/">Earlier odd-tube criterion</a></p>
+</div></main></body></html>

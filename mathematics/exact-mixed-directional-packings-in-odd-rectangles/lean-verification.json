@@ -1,0 +1,35 @@
+{
+  "entry": {
+    "id": "exact-mixed-directional-packings-in-odd-rectangles",
+    "title": "Exact Mixed Directional Packings in Odd Rectangles",
+    "scope": "Five explicit inequalities characterize exact simultaneous counts of 2×2 squares, horizontal and vertical dominoes, and singletons on every odd-by-odd rectangle.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-mixed-directional-packings-in-odd-rectangles.pdf",
+      "manuscripts/sources/exact-mixed-directional-packings-in-odd-rectangles.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.mixed_odd_planar_exact"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 checked both directions for arbitrary side lengths and counts. The standalone checker replayed the proof using only propext, Classical.choice, and Quot.sound. Independent exhaustive enumeration matched the criterion for 325,034 exact four-count profiles on 25 rectangles with sides from 1 to 9."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.mixed_odd_planar_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the stated simultaneous criterion. The reviewed primary sources address square tiling, maximum domino packing, monomer–dimer enumeration, and one-hole domino tilings. I found no earlier equivalent criterion.",
+    "planar_square_domino_algorithms": "https://doi.org/10.4230/LIPIcs.SoCG.2022.1",
+    "monomer_dimer_enumeration": "https://arxiv.org/abs/1901.07847",
+    "one_hole_domino_tilings": "https://arxiv.org/abs/2502.05918",
+    "earlier_finite_planar_bases": "https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-in-three-by-nine-odd-tubes/"
+  }
+}

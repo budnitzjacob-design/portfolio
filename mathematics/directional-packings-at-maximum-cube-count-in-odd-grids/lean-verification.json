@@ -1,0 +1,44 @@
+{
+  "entry": {
+    "id": "directional-packings-at-maximum-cube-count-in-odd-grids",
+    "title": "Directional Packings at Maximum Cube Count in Odd Grids",
+    "scope": "A necessary and sufficient arithmetic criterion for exact square orientations, edge directions, and singleton counts in every odd rectangular site grid at the maximum cube count.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/directional-packings-at-maximum-cube-count-in-odd-grids.pdf",
+      "manuscripts/sources/directional-packings-at-maximum-cube-count-in-odd-grids.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.MaxCubeOdd.max_cube_odd_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.MaxCubeOdd.max_cube_rectangular_parity_exact"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 verifies the full arithmetic criterion, including width one, and the parity-face equivalence for every rectangular grid at maximum cubes. The standalone checker replayed the final module. Both declarations use only propext, Classical.choice, and Quot.sound."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.MaxCubeOdd.max_cube_odd_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.MaxCubeOdd.max_cube_rectangular_parity_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the simultaneous arithmetic criterion at maximum cubes in odd grids. The reviewed primary sources address cylinder domino flips, mixed slab and domino twist, hypercube matching profiles, and tiling complexity. No equivalent criterion was located.",
+    "even_side": "https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-in-grids-with-an-even-side/",
+    "maximum_squares": "https://jacobbudnitz.com/mathematics/square-directions-at-maximum-square-count-in-all-odd-grids/",
+    "edges_only": "https://jacobbudnitz.com/mathematics/exact-directional-edge-and-cube-packings-in-rectangular-grids/",
+    "slab_twist": "https://arxiv.org/abs/2407.08684",
+    "cylinder_dominoes": "https://doi.org/10.37236/9779",
+    "hypercube_matching": "https://arxiv.org/abs/2404.03950",
+    "generalized_tiling_complexity": "https://arxiv.org/abs/1305.2154"
+  }
+}

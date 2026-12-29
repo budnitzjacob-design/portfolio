@@ -1,0 +1,37 @@
+{
+  "entry": {
+    "id": "directional-packings-with-bounded-square-counts-in-odd-grids",
+    "title": "Directional Packings with Bounded Square Counts in Odd Grids",
+    "scope": "An exact arithmetic packing criterion for every cube count in odd rectangular site grids, when each directional square count stays within the corresponding outer-face capacity.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/directional-packings-with-bounded-square-counts-in-odd-grids.pdf",
+      "manuscripts/sources/directional-packings-with-bounded-square-counts-in-odd-grids.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.BoundedSquares.bounded_squares_odd_exact"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 verifies necessity and sufficiency at all odd widths, including width one. The standalone checker replayed the proof using only propext, Classical.choice, and Quot.sound."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.BoundedSquares.bounded_squares_odd_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the arithmetic classification with the stated square-count hypothesis. The literature reviewed includes slab and domino flip invariants and general tiling complexity. No equivalent criterion was located.",
+    "maximum_cubes": "https://jacobbudnitz.com/mathematics/directional-packings-at-maximum-cube-count-in-odd-grids/",
+    "maximum_squares": "https://jacobbudnitz.com/mathematics/square-directions-at-maximum-square-count-in-all-odd-grids/",
+    "edges_only": "https://jacobbudnitz.com/mathematics/exact-directional-edge-and-cube-packings-in-rectangular-grids/",
+    "slab_twist": "https://arxiv.org/abs/2407.08684",
+    "hypercube_matching": "https://arxiv.org/abs/2404.03950",
+    "generalized_tiling_complexity": "https://arxiv.org/abs/1305.2154"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "entry": {
+    "id": "exact-pure-packet-cutoffs-for-odd-grid-signed-stocks",
+    "title": "Exact Pure-Packet Cutoffs for Odd-Grid Signed Stocks",
+    "scope": "The exact universal half-length cutoff for positive-depth pure-packet extraction in the 37-column signed-stock model, for every ordered odd cross-section.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-pure-packet-cutoffs-for-odd-grid-signed-stocks.pdf",
+      "manuscripts/sources/exact-pure-packet-cutoffs-for-odd-grid-signed-stocks.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.exact_universal_stock_cutoff",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.stock_at_exact_cutoff_without_packet",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.bounded_end_at_exact_cutoff",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.odd_tube_exact_iff_finite"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "SmallGapSAT511.coverage._native.bv_decide.ax_1_7",
+      "SmallGapSAT513.coverage._native.bv_decide.ax_1_7",
+      "SmallGapSAT77.coverage._native.bv_decide.ax_1_7",
+      "_private.SmallGapUpper511.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_eq._native.native_decide.ax_1",
+      "_private.SmallGapUpper511.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_small._native.native_decide.ax_1",
+      "_private.SmallGapUpper511.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.packet_valid._native.native_decide.ax_1",
+      "_private.SmallGapUpper513.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_eq._native.native_decide.ax_1",
+      "_private.SmallGapUpper513.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_small._native.native_decide.ax_1",
+      "_private.SmallGapUpper513.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.packet_valid._native.native_decide.ax_1",
+      "_private.SmallGapUpper77.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_eq._native.native_decide.ax_1",
+      "_private.SmallGapUpper77.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_small._native.native_decide.ax_1",
+      "_private.SmallGapUpper77.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.packet_valid._native.native_decide.ax_1",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 checked sharpness, multiset decomposition, and the geometric finite-reduction equivalence. The standalone checker replayed all four declarations. The union of their dependencies contains 3 compiler-backed LRAT checks and 9 native finite checks."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.exact_universal_stock_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "SmallGapSAT511.coverage._native.bv_decide.ax_1_7",
+      "SmallGapSAT513.coverage._native.bv_decide.ax_1_7",
+      "SmallGapSAT77.coverage._native.bv_decide.ax_1_7",
+      "_private.SmallGapUpper511.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_eq._native.native_decide.ax_1",
+      "_private.SmallGapUpper511.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_small._native.native_decide.ax_1",
+      "_private.SmallGapUpper511.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.packet_valid._native.native_decide.ax_1",
+      "_private.SmallGapUpper513.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_eq._native.native_decide.ax_1",
+      "_private.SmallGapUpper513.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_small._native.native_decide.ax_1",
+      "_private.SmallGapUpper513.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.packet_valid._native.native_decide.ax_1",
+      "_private.SmallGapUpper77.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_eq._native.native_decide.ax_1",
+      "_private.SmallGapUpper77.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_small._native.native_decide.ax_1",
+      "_private.SmallGapUpper77.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.packet_valid._native.native_decide.ax_1"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.stock_at_exact_cutoff_without_packet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.bounded_end_at_exact_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "SmallGapSAT511.coverage._native.bv_decide.ax_1_7",
+      "SmallGapSAT513.coverage._native.bv_decide.ax_1_7",
+      "SmallGapSAT77.coverage._native.bv_decide.ax_1_7",
+      "_private.SmallGapUpper511.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_eq._native.native_decide.ax_1",
+      "_private.SmallGapUpper511.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_small._native.native_decide.ax_1",
+      "_private.SmallGapUpper511.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.packet_valid._native.native_decide.ax_1",
+      "_private.SmallGapUpper513.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_eq._native.native_decide.ax_1",
+      "_private.SmallGapUpper513.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_small._native.native_decide.ax_1",
+      "_private.SmallGapUpper513.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.packet_valid._native.native_decide.ax_1",
+      "_private.SmallGapUpper77.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_eq._native.native_decide.ax_1",
+      "_private.SmallGapUpper77.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_small._native.native_decide.ax_1",
+      "_private.SmallGapUpper77.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.packet_valid._native.native_decide.ax_1"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.odd_tube_exact_iff_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "SmallGapSAT511.coverage._native.bv_decide.ax_1_7",
+      "SmallGapSAT513.coverage._native.bv_decide.ax_1_7",
+      "SmallGapSAT77.coverage._native.bv_decide.ax_1_7",
+      "_private.SmallGapUpper511.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_eq._native.native_decide.ax_1",
+      "_private.SmallGapUpper511.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_small._native.native_decide.ax_1",
+      "_private.SmallGapUpper511.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.packet_valid._native.native_decide.ax_1",
+      "_private.SmallGapUpper513.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_eq._native.native_decide.ax_1",
+      "_private.SmallGapUpper513.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_small._native.native_decide.ax_1",
+      "_private.SmallGapUpper513.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.packet_valid._native.native_decide.ax_1",
+      "_private.SmallGapUpper77.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_eq._native.native_decide.ax_1",
+      "_private.SmallGapUpper77.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.demand_small._native.native_decide.ax_1",
+      "_private.SmallGapUpper77.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.SmallGap.packet_valid._native.native_decide.ax_1"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the full threshold classification. Earlier site work proved the product range and some individual upper bounds. The primary sources reviewed cover integer-programming augmentation, hypercube matching profiles, and slab and mixed tiling invariants.",
+    "previous_product_range": "https://jacobbudnitz.com/mathematics/a-sharp-pure-packet-cutoff-for-odd-grid-signed-stocks/",
+    "even_side": "https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-in-grids-with-an-even-side/",
+    "integer_augmentation": "https://arxiv.org/abs/1904.01361",
+    "slab_mixed_flip_invariants": "https://arxiv.org/abs/2407.08684",
+    "hypercube_matching_profiles": "https://arxiv.org/abs/2404.03950"
+  }
+}

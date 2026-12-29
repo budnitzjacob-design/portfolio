@@ -1,0 +1,47 @@
+{
+  "entry": {
+    "id": "a-sharp-pure-packet-cutoff-for-odd-grid-signed-stocks",
+    "title": "A Sharp Pure-Packet Cutoff for Odd-Grid Signed Stocks",
+    "scope": "The least universal half-length cutoff for extracting a positive-depth pure packet in the 37-column signed-stock model is (a+1)(b+1) when 2 ≤ a ≤ b and ab ≥ a+b+5.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/a-sharp-pure-packet-cutoff-for-odd-grid-signed-stocks.pdf",
+      "manuscripts/sources/a-sharp-pure-packet-cutoff-for-odd-grid-signed-stocks.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.Sharp.sharp_universal_stock_cutoff",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.Sharp.sharp_bounded_end",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.Sharp.sharp_tube_exact_iff_finite"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 checked sharpness, multiset decomposition, and the geometric finite-reduction equivalence. The standalone checker replayed all three declarations. The union of their dependencies contains 0 compiler-backed LRAT checks and 0 native finite checks."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.Sharp.sharp_universal_stock_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.Sharp.sharp_bounded_end": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.Sharp.sharp_tube_exact_iff_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the exact threshold in this signed catalogue. The primary sources reviewed cover Graver-basis augmentation, hypercube matching profiles, and slab and mixed tiling invariants.",
+    "even_side": "https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-in-grids-with-an-even-side/",
+    "integer_augmentation": "https://arxiv.org/abs/1904.01361",
+    "slab_mixed_flip_invariants": "https://arxiv.org/abs/2407.08684",
+    "hypercube_matching_profiles": "https://arxiv.org/abs/2404.03950"
+  }
+}

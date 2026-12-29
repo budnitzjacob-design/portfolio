@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "id": "sharp-cutoffs-for-prescribed-pure-packet-depths",
+    "title": "Sharp Cutoffs for Prescribed Pure-Packet Depths",
+    "scope": "For every ordered odd cross-section and prescribed positive half-depth d, a universal cutoff exists exactly when the short width is one or d is even. The least finite cutoff is T(a,b)+d−1 in the 37-column signed-stock model.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/sharp-cutoffs-for-prescribed-pure-packet-depths.pdf",
+      "manuscripts/sources/sharp-cutoffs-for-prescribed-pure-packet-depths.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.exact_prescribed_depth_cutoff",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.stock_at_prescribed_depth_boundary",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.arbitrarily_long_without_odd_depth"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "SmallGapSAT511.coverage._native.bv_decide.ax_1_7",
+      "SmallGapSAT513.coverage._native.bv_decide.ax_1_7",
+      "SmallGapSAT77.coverage._native.bv_decide.ax_1_7",
+      "_private.PrescribedDepthUpper511.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.demand_eq._native.native_decide.ax_1",
+      "_private.PrescribedDepthUpper511.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.demand_small._native.native_decide.ax_1",
+      "_private.PrescribedDepthUpper511.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.packet_valid._native.native_decide.ax_1",
+      "_private.PrescribedDepthUpper513.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.demand_eq._native.native_decide.ax_1",
+      "_private.PrescribedDepthUpper513.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.demand_small._native.native_decide.ax_1",
+      "_private.PrescribedDepthUpper513.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.packet_valid._native.native_decide.ax_1",
+      "_private.PrescribedDepthUpper77.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.demand_eq._native.native_decide.ax_1",
+      "_private.PrescribedDepthUpper77.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.demand_small._native.native_decide.ax_1",
+      "_private.PrescribedDepthUpper77.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.packet_valid._native.native_decide.ax_1",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 checked the full cutoff equivalence, finite sharpness witnesses, and the unbounded odd-depth obstruction. The standalone checker replayed all three declarations. The union of their dependencies contains 3 compiler-backed LRAT checks and 9 native finite checks."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.exact_prescribed_depth_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "SmallGapSAT511.coverage._native.bv_decide.ax_1_7",
+      "SmallGapSAT513.coverage._native.bv_decide.ax_1_7",
+      "SmallGapSAT77.coverage._native.bv_decide.ax_1_7",
+      "_private.PrescribedDepthUpper511.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.demand_eq._native.native_decide.ax_1",
+      "_private.PrescribedDepthUpper511.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.demand_small._native.native_decide.ax_1",
+      "_private.PrescribedDepthUpper511.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.packet_valid._native.native_decide.ax_1",
+      "_private.PrescribedDepthUpper513.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.demand_eq._native.native_decide.ax_1",
+      "_private.PrescribedDepthUpper513.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.demand_small._native.native_decide.ax_1",
+      "_private.PrescribedDepthUpper513.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.packet_valid._native.native_decide.ax_1",
+      "_private.PrescribedDepthUpper77.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.demand_eq._native.native_decide.ax_1",
+      "_private.PrescribedDepthUpper77.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.demand_small._native.native_decide.ax_1",
+      "_private.PrescribedDepthUpper77.0.SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.packet_valid._native.native_decide.ax_1"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.stock_at_prescribed_depth_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.WideOdd.PrescribedDepth.arbitrarily_long_without_odd_depth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the complete prescribed-depth classification in this catalogue. Earlier site work determined the cutoff for some positive depth. The primary sources reviewed cover integer-programming augmentation, hypercube matching profiles, and slab and mixed tiling invariants.",
+    "previous_product_range": "https://jacobbudnitz.com/mathematics/exact-pure-packet-cutoffs-for-odd-grid-signed-stocks/",
+    "even_side": "https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-in-grids-with-an-even-side/",
+    "integer_augmentation": "https://arxiv.org/abs/1904.01361",
+    "slab_mixed_flip_invariants": "https://arxiv.org/abs/2407.08684",
+    "hypercube_matching_profiles": "https://arxiv.org/abs/2404.03950"
+  }
+}

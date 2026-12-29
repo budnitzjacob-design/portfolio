@@ -1,0 +1,36 @@
+{
+  "entry": {
+    "id": "explicit-mixed-directional-packing-criteria-for-rectangles",
+    "title": "Explicit Mixed Directional Packing Criteria for Rectangles",
+    "scope": "Five inequalities and two conditional parity requirements characterize exact simultaneous counts of 2×2 squares, horizontal and vertical dominoes, and singletons on every rectangle.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/explicit-mixed-directional-packing-criteria-for-rectangles.pdf",
+      "manuscripts/sources/explicit-mixed-directional-packing-criteria-for-rectangles.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.mixed_planar_rect_exact"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 checked both directions for arbitrary side lengths and counts. The standalone checker replayed the proof using only propext, Classical.choice, and Quot.sound. Independent exhaustive enumeration matched the criterion for 299,221 exact four-count profiles on all 81 rectangles with side lengths from 0 to 8."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.AllOdd.mixed_planar_rect_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the explicit all-parity formula. Earlier site work covers odd rectangles and the general even-side parity-count criterion. The reviewed primary sources address square tiling, maximum domino packing, monomer–dimer enumeration, and one-hole domino tilings. I found no earlier equivalent criterion.",
+    "planar_square_domino_algorithms": "https://doi.org/10.4230/LIPIcs.SoCG.2022.1",
+    "monomer_dimer_enumeration": "https://arxiv.org/abs/1901.07847",
+    "one_hole_domino_tilings": "https://arxiv.org/abs/2502.05918",
+    "earlier_odd_rectangles": "https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-in-odd-rectangles/",
+    "earlier_even_side": "https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-in-grids-with-an-even-side/"
+  }
+}

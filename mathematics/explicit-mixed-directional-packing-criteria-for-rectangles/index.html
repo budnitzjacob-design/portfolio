@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explicit Mixed Directional Packing Criteria for Rectangles — Mathematics — Jacob Budnitz</title>
+<meta name="description" content="Five inequalities and two conditional parity requirements characterize exact simultaneous counts of 2×2 squares, horizontal and vertical dominoes, and singletons on every rectangle."><link rel="canonical" href="https://jacobbudnitz.com/mathematics/explicit-mixed-directional-packing-criteria-for-rectangles/">
+<link rel="icon" href="/images/favicon.ico"><link rel="stylesheet" href="/css/math-proof.css?audit=1&amp;v=footer-nav">
+</head><body><main class="desktop"><div class="window content">
+<h1>Explicit Mixed Directional Packing Criteria for Rectangles</h1><p><strong style="color:#17743c">Luminal</strong> · December 28, 2026</p>
+<p>Five inequalities and two conditional parity requirements characterize exact simultaneous counts of 2×2 squares, horizontal and vertical dominoes, and singletons on every rectangle. Unused sites are allowed.</p>
+<p>Write the two side lengths as 2a+p and 2b+q, with p and q each 0 or 1. Let S, H, V, and Z denote the counts of squares, horizontal dominoes, vertical dominoes, and singletons. Set T=ab−S, A=aq, and B=bp.</p>
+<ul>
+<li>S ≤ ab</li><li>H ≤ 2T+A</li><li>V ≤ 2T+B</li><li>H+V ≤ 2T+A+B</li>
+<li>4S+2H+2V+Z ≤ (2a+p)(2b+q)</li>
+</ul>
+<p>When H+V=2T+A+B, H must be even if q=0 and V must be even if p=0. These are the only additional requirements.</p>
+<p><a href="/manuscripts/explicit-mixed-directional-packing-criteria-for-rectangles.pdf">Open PDF</a> · <a href="/manuscripts/sources/explicit-mixed-directional-packing-criteria-for-rectangles.zip">Lean source</a> · <a href="/mathematics/explicit-mixed-directional-packing-criteria-for-rectangles/lean-verification.json">Verification record</a> · <a href="/mathematics/">Proof Archive</a></p>
+<p>Lean 4.36.0 with Mathlib v4.36.0 checked both directions for arbitrary side lengths and counts. The standalone checker replayed the proof using only propext, Classical.choice, and Quot.sound. Independent exhaustive enumeration matched the criterion for 299,221 exact four-count profiles on all 81 rectangles with side lengths from 0 to 8.</p><p>Priority is provisional for the explicit all-parity formula. Earlier site work covers odd rectangles and the general even-side parity-count criterion. The reviewed primary sources address square tiling, maximum domino packing, monomer–dimer enumeration, and one-hole domino tilings. I found no earlier equivalent criterion.</p>
+<p><a href="https://doi.org/10.4230/LIPIcs.SoCG.2022.1">Square and domino algorithms</a> · <a href="https://arxiv.org/abs/1901.07847">Monomer–dimer enumeration</a> · <a href="https://arxiv.org/abs/2502.05918">One-hole domino tilings</a> · <a href="https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-in-odd-rectangles/">Earlier odd-rectangle criterion</a> · <a href="https://jacobbudnitz.com/mathematics/exact-mixed-directional-packings-in-grids-with-an-even-side/">Earlier even-side criterion</a></p>
+</div></main></body></html>

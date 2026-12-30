@@ -1,0 +1,50 @@
+{
+  "entry": {
+    "id": "saturated-width-three-packing-with-two-short-axis-edges",
+    "title": "Saturated Width-Three Packing with Two Short-Axis Edges",
+    "scope": "Complete directional feasibility at maximum square count on odd width-three boxes with exactly two width-three-axis edges, including the seven-layer boundary and separating cuts.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/saturated-width-three-packing-with-two-short-axis-edges.pdf",
+      "manuscripts/sources/saturated-width-three-packing-with-two-short-axis-edges.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_two_edge_feasible",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_two_edge_cut",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_two_edge_zero_impossible"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 verifies the full feasibility and cut equivalences and the zero-deficit exclusion. Standalone kernel replay passed. Checked 33614 inventory realizations and 64666 cuts, including 6086 mixed-slab allocations."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_two_edge_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_two_edge_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_two_edge_zero_impossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the exact two-edge directional classification and cut threshold. Barnes supplies the aggregate slab bound and the previous one-edge theorem supplies parity and cut constructions.",
+    "directional_cuts": "https://jacobbudnitz.com/mathematics/slab-cuts-with-prescribed-edge-directions/",
+    "seed": "https://jacobbudnitz.com/mathematics/complete-width-three-packing-with-one-short-axis-edge/",
+    "barnes": "https://doi.org/10.1016/0012-365X(94)90016-7",
+    "pak_yang": "https://mathcs.bethel.edu/yang/papers/domino.pdf",
+    "alencar_saldanha_vieira": "https://arxiv.org/abs/2407.08684",
+    "erde": "https://arxiv.org/abs/2404.03950",
+    "khan_maiti_sharma_wiese": "https://doi.org/10.4230/LIPIcs.SoCG.2021.48"
+  }
+}

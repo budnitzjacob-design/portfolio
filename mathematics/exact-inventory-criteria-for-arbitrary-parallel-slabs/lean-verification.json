@@ -1,0 +1,48 @@
+{
+  "entry": {
+    "id": "exact-inventory-criteria-for-arbitrary-parallel-slabs",
+    "title": "Exact Inventory Criteria for Arbitrary Parallel Slabs",
+    "scope": "Exact gain-only criterion for arbitrary finite parallel-slab partitions, including multiple thick odd pieces, with fixed per-piece cube counts or a fixed total.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-inventory-criteria-for-arbitrary-parallel-slabs.pdf",
+      "manuscripts/sources/exact-inventory-criteria-for-arbitrary-parallel-slabs.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.slab_stock",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.arbitrary_parallel_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.arbitrary_parallel_total_exact"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify the local inventory test and both full partition equivalences. Standalone kernel replay passed. Checked 4,349 inventories across 9 prescribed partitions."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.slab_stock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.arbitrary_parallel_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.arbitrary_parallel_total_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the gain-only allocation criterion and exact edge reserve for arbitrary prescribed parallel slabs. Earlier Luminal results treat individual slabs and restricted partitions.",
+    "prior_parallel": "https://jacobbudnitz.com/mathematics/parallel-cut-criteria-for-cubical-packing-inventories/",
+    "odd_inventory": "https://jacobbudnitz.com/mathematics/exact-packing-inventories-in-odd-boxes/",
+    "alencar_saldanha_vieira": "https://arxiv.org/html/2407.08684v2",
+    "khan_maiti_sharma_wiese": "https://doi.org/10.4230/LIPIcs.SoCG.2021.48",
+    "multidimensional_guillotine": "https://www.sciencedirect.com/science/article/pii/S0305054810000304"
+  }
+}

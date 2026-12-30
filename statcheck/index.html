@@ -3629,7 +3629,24 @@
     return false;
   }
 
-  function highlightFlagInContainer(container, tableId, locationStr, candidates, rowLabelHint = "") {
+  function findStatisticCell(table, item, row, col) {
+    if (!item || !["statcheck","ratio_ci"].includes(item.module)) return null;
+    const pre = item.calc_prefill || {};
+    const wanted = item.module === "statcheck" ? [pre.val, pre.p_reported] : [pre.est, pre.lo, pre.hi];
+    if (wanted.some(v => v == null || String(v).trim() === "")) return null;
+    const numeric = v => Number(String(v).replace(/−/g, "-").replace(",", ".").replace(/\s/g,""));
+    const matches = cell => {
+      const text = cell.textContent.replace(/−\s*/g, "-").replace(/(\d)\s*[-–—]\s*(?=[−-]?\d)/g, "$1 ");
+      const values = (text.match(/[-+]?(?:\d+(?:[.,]\d+)?|[.,]\d+)(?:e[+-]?\d+)?/ig) || []).map(numeric);
+      return values.some((_, i) => wanted.every((v,j) => values[i+j] === numeric(v)));
+    };
+    const cells = Array.from(table.querySelectorAll("tr[data-row] [data-col]")).filter(matches);
+    const sameRow = row ? cells.filter(c => c.closest("tr").dataset.row === row[1]) : [];
+    const exact = col ? sameRow.find(c => c.dataset.col === col[1]) : null;
+    return exact || (sameRow.length === 1 ? sameRow[0] : cells.length === 1 ? cells[0] : null);
+  }
+
+  function highlightFlagInContainer(container, tableId, locationStr, candidates, rowLabelHint = "", item = null) {
     container.querySelectorAll(".flag-target").forEach(el => el.classList.remove("flag-target"));
     container.querySelectorAll(".flag-cell").forEach(el => el.classList.remove("flag-cell"));
     unwrapMarks(container, "flag-hit");
@@ -3649,7 +3666,8 @@
         const targetCol = mCol ? parseInt(mCol[1], 10) : null;
         const cellNeedles = (candidates || []).filter(c => c && String(c).trim().length >= 2);
 
-        if (mRow && mCol) {
+        matchedCell = findStatisticCell(tw, item, mRow, mCol);
+        if (!matchedCell && mRow && mCol) {
           const coordCell = tw.querySelector(`tr[data-row="${mRow[1]}"] [data-col="${mCol[1]}"]`);
           // Only trust coordinate lookup when cell text matches the flagged value (or no cell-level needle exists)
           if (coordCell && (!cellNeedles.length || cellMatchesAnyNeedle(coordCell, cellNeedles))) {
@@ -3704,6 +3722,7 @@
         }
 
         if (matchedCell) {
+          tw.classList.remove("flag-target");
           matchedCell.classList.add("flag-cell");
           targetEl = matchedCell;
         }
@@ -3740,7 +3759,7 @@
       const colonIdx = beforeArm.lastIndexOf(":");
       if (colonIdx > 0) rowLabelHint = beforeArm.slice(0, colonIdx).trim();
     }
-    highlightFlagInContainer(paperScroll, item.table_id, item.location, candidates, rowLabelHint);
+    highlightFlagInContainer(paperScroll, item.table_id, item.location, candidates, rowLabelHint, item);
   }
 
   function renderPaperHtmlInto(container, paper, fallbackTitle = "", fallbackJournal = "", fallbackYear = "", fallbackNotice = "") {
@@ -4994,22 +5013,7 @@
           }
           mountGoogleSignIn(data.google_client_id, true, loginUserList, verifyServerGoogle);
 
-          const recoveryWrap = document.createElement("div");
-          recoveryWrap.id = "srvAdminRecoveryWrap";
-          recoveryWrap.style.display = "none";
-          recoveryWrap.style.marginTop = "8px";
-          loginUserList.appendChild(recoveryWrap);
-
-          if (footerRight) {
-            footerRight.innerHTML = `<span>Private Review Portal · Google Auth Enforced</span> &nbsp;·&nbsp; <button type="button" id="srvAdminRecoveryBtn" style="background:none; border:none; color:#FFE082; cursor:pointer; font-size:10.5px; text-decoration:underline; padding:0;">Admin Sign-In</button>`;
-            footerRight.querySelector("#srvAdminRecoveryBtn").addEventListener("click", () => {
-              const show = recoveryWrap.style.display === "none";
-              recoveryWrap.style.display = show ? "block" : "none";
-              if (show && !recoveryWrap.children.length) {
-                mountAdminRecoveryControl(users, recoveryWrap);
-              }
-            });
-          }
+          if (footerRight) footerRight.textContent = "Private Review Portal · Google sign-in required";
           return;
         }
         if (loginSubText) {

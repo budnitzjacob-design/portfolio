@@ -1,0 +1,44 @@
+{
+  "entry": {
+    "id": "directional-packings-and-exact-slab-cuts-in-width-three",
+    "title": "Directional Packings and Exact Slab Cuts in Width Three",
+    "scope": "Complete directional feasibility and exact separating slab cuts for saturated width-three odd grids with one short-axis edge and both long widths at least seven.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/directional-packings-and-exact-slab-cuts-in-width-three.pdf",
+      "manuscripts/sources/directional-packings-and-exact-slab-cuts-in-width-three.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_one_short_edge_feasible",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_one_short_edge_cut"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 verifies both full equivalences. Standalone kernel replay passed. The exact site audit reported the following. Checked 44112 inventories and 122976 cuts, including 8016 cuts using the mixed two-square patch."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_one_short_edge_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_one_short_edge_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the full inventory and cut criteria on the stated widths. Barnes supplies the aggregate slab bound. Primary sources on mixed tiling flips, generalized domino tilings, hypercube matching profiles, and planar guillotine packing provide the literature comparison.",
+    "directional_cuts": "https://jacobbudnitz.com/mathematics/slab-cuts-with-prescribed-edge-directions/",
+    "seed": "https://jacobbudnitz.com/mathematics/exact-slab-cuts-at-odd-short-normal-gain/",
+    "barnes": "https://doi.org/10.1016/0012-365X(94)90016-7",
+    "pak_yang": "https://mathcs.bethel.edu/yang/papers/domino.pdf",
+    "alencar_saldanha_vieira": "https://arxiv.org/abs/2407.08684",
+    "erde": "https://arxiv.org/abs/2404.03950",
+    "khan_maiti_sharma_wiese": "https://doi.org/10.4230/LIPIcs.SoCG.2021.48"
+  }
+}

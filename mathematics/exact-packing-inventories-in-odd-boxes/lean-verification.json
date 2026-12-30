@@ -1,0 +1,48 @@
+{
+  "entry": {
+    "id": "exact-packing-inventories-in-odd-boxes",
+    "title": "Exact Packing Inventories in Odd Boxes",
+    "scope": "Exact feasibility for arbitrary cube and square counts, prescribed square normals, aggregate edge counts, and singleton sites in every odd three-dimensional box.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-packing-inventories-in-odd-boxes.pdf",
+      "manuscripts/sources/exact-packing-inventories-in-odd-boxes.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.odd_aggregate_stock_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.odd_aggregate_stock_arithmetic",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.odd_square_inventory_exact"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify the full feasibility equivalence. Standalone kernel replay passed. Checked 2,884 candidate inventories across 8 odd boxes."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.odd_aggregate_stock_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.odd_aggregate_stock_arithmetic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.odd_square_inventory_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the exact unrestricted inventory criterion with aggregate edge counts. The proof uses the earlier saturated odd-box and two-odd-width results.",
+    "saturation": "https://jacobbudnitz.com/mathematics/complete-directional-packing-at-saturation-in-odd-boxes/",
+    "two_odd": "https://jacobbudnitz.com/mathematics/square-direction-profiles-with-two-odd-widths/",
+    "barnes": "https://doi.org/10.1016/0012-365X(94)90016-7",
+    "pak_yang": "https://mathcs.bethel.edu/yang/papers/domino.pdf",
+    "alencar_saldanha_vieira": "https://arxiv.org/html/2407.08684v2"
+  }
+}

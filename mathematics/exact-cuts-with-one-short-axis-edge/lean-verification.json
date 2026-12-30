@@ -1,0 +1,48 @@
+{
+  "entry": {
+    "id": "exact-cuts-with-one-short-axis-edge",
+    "title": "Exact Cuts with One Short-Axis Edge in Width-Three Odd Grids",
+    "scope": "Exact mixed directional feasibility and separating cut thickness for every width-three odd site grid with cube deficit two, maximum square count, and one short-axis edge.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-cuts-with-one-short-axis-edge.pdf",
+      "manuscripts/sources/exact-cuts-with-one-short-axis-edge.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.one_short_edge_complete",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.one_short_edge_cuts",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.short_edge_gain_bounds"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 verifies the feasibility and cut equivalences and the general square-gain inequalities. Standalone replay passed. The geometric audit independently checked 882 inventories and 3,822 cut placements."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.one_short_edge_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.one_short_edge_cuts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.short_edge_gain_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for this exact positive-short-edge classification. The reviewed primary sources concern slab flips, hypercube matching profiles and planar guillotine packing. The earlier Luminal counterexample supplies the seed.",
+    "directional_cuts": "https://jacobbudnitz.com/mathematics/slab-cuts-with-prescribed-edge-directions/",
+    "paired": "https://jacobbudnitz.com/mathematics/forced-edge-directions-at-successive-packing-maxima/",
+    "alencar_saldanha_vieira": "https://arxiv.org/abs/2407.08684",
+    "erde": "https://arxiv.org/abs/2404.03950",
+    "khan_maiti_sharma_wiese": "https://doi.org/10.4230/LIPIcs.SoCG.2021.48"
+  }
+}

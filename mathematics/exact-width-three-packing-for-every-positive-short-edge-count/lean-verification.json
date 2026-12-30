@@ -1,0 +1,50 @@
+{
+  "entry": {
+    "id": "exact-width-three-packing-for-every-positive-short-edge-count",
+    "title": "Exact Width-Three Packing for Every Positive Short-Edge Count",
+    "scope": "Complete directional feasibility at maximum square count on odd width-three boxes at every cube deficit and positive short-edge count, with the exact separating end-slab threshold.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-width-three-packing-for-every-positive-short-edge-count.pdf",
+      "manuscripts/sources/exact-width-three-packing-for-every-positive-short-edge-count.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_all_short_counts",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_all_short_cuts",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.universal_short_seeds"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 verifies the full feasibility and cut equivalences, including arbitrary positive short-edge counts. Standalone kernel replay passed. Checked 460 recursive seeds, 8748 inventory realizations, and 20700 cuts, including 1224 mixed-slab allocations."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_all_short_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_all_short_cuts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.universal_short_seeds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the complete directional classification and cut rule across positive short-edge counts. Barnes supplies the aggregate slab bound. The corner construction extends the previous fixed-count results.",
+    "directional_cuts": "https://jacobbudnitz.com/mathematics/slab-cuts-with-prescribed-edge-directions/",
+    "seed": "https://jacobbudnitz.com/mathematics/saturated-width-three-packing-with-two-short-axis-edges/",
+    "barnes": "https://doi.org/10.1016/0012-365X(94)90016-7",
+    "pak_yang": "https://mathcs.bethel.edu/yang/papers/domino.pdf",
+    "alencar_saldanha_vieira": "https://arxiv.org/abs/2407.08684",
+    "erde": "https://arxiv.org/abs/2404.03950",
+    "khan_maiti_sharma_wiese": "https://doi.org/10.4230/LIPIcs.SoCG.2021.48"
+  }
+}

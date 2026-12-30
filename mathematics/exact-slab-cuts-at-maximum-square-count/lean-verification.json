@@ -1,0 +1,61 @@
+{
+  "entry": {
+    "id": "exact-slab-cuts-at-maximum-square-count",
+    "title": "Exact Slab Cuts at Maximum Square Count for Every Cube Deficit",
+    "scope": "All even-slab thicknesses that preserve a feasible maximum-square inventory in an odd site grid, for every cube deficit. Square-normal counts and aggregate edge and singleton quotas are preserved.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-slab-cuts-at-maximum-square-count.pdf",
+      "manuscripts/sources/exact-slab-cuts-at-maximum-square-count.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.all_deficits_cut_iff",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.all_deficits_cut_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.split_odd_end_global",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.large_deficit_cut_construct",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.odd_end_necessary"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify the equivalence for actual component packings and their join into the parent grid. Standalone replay passed. Independent integer enumeration verified 20,196 parent inventories against all admissible component square allocations."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.all_deficits_cut_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.all_deficits_cut_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.split_odd_end_global": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.large_deficit_cut_construct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.odd_end_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the all-deficit cut classification. Earlier Luminal articles give the component packing criteria and the small-deficit case. The primary sources reviewed give no equivalent threshold.",
+    "all_odd_maximum": "https://jacobbudnitz.com/mathematics/square-directions-at-maximum-square-count-in-all-odd-grids/",
+    "two_odd": "https://jacobbudnitz.com/mathematics/square-direction-profiles-with-two-odd-widths/",
+    "small_deficit": "https://jacobbudnitz.com/mathematics/exact-even-slab-cuts-for-saturated-odd-grid-packings/",
+    "alencar_saldanha_vieira": "https://arxiv.org/abs/2407.08684",
+    "khan_maiti_sharma_wiese": "https://doi.org/10.4230/LIPIcs.SoCG.2021.48",
+    "pak_yang": "https://arxiv.org/abs/1305.2154"
+  }
+}

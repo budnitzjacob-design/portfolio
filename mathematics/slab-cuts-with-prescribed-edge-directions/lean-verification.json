@@ -1,0 +1,61 @@
+{
+  "entry": {
+    "id": "slab-cuts-with-prescribed-edge-directions",
+    "title": "Slab Cuts with Prescribed Edge Directions at Large Cube Deficit",
+    "scope": "A necessary thickness bound for saturated odd-grid cuts preserving edge directions at large cube deficit, an exact criterion with zero edges along the shortest axis, and an explicit noncubic inventory with no proper directional cut.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/slab-cuts-with-prescribed-edge-directions.pdf",
+      "manuscripts/sources/slab-cuts-with-prescribed-edge-directions.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.directed_end_long_axes_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.directed_end_short_axis_bound",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.saturated_strip_edge_axis",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.fixed_direction_obstruction",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.obstruction_no_axis_cut"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify the exact criterion and all three axes of the obstruction. Standalone replay passed. Independent integer enumeration checked 22,440 long-axis inventories and all placements of the 16-face example."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.directed_end_long_axes_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.directed_end_short_axis_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.saturated_strip_edge_axis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.fixed_direction_obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.obstruction_no_axis_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the exact directional cut criterion and the explicit obstruction. Earlier Luminal work supplies the aggregate cut theorem and paired parity bounds. The reviewed primary sources gave no equivalent threshold.",
+    "aggregate": "https://jacobbudnitz.com/mathematics/exact-slab-cuts-at-maximum-square-count/",
+    "paired": "https://jacobbudnitz.com/mathematics/forced-edge-directions-at-successive-packing-maxima/",
+    "small_deficit": "https://jacobbudnitz.com/mathematics/exact-edge-directions-and-slab-cuts-in-saturated-odd-grids/",
+    "alencar_saldanha_vieira": "https://arxiv.org/abs/2407.08684",
+    "erde": "https://arxiv.org/abs/2404.03950",
+    "khan_maiti_sharma_wiese": "https://doi.org/10.4230/LIPIcs.SoCG.2021.48"
+  }
+}

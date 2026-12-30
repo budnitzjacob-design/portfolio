@@ -1,0 +1,49 @@
+{
+  "entry": {
+    "id": "exact-edge-directions-and-slab-cuts-in-saturated-odd-grids",
+    "title": "Exact Edge Directions and Slab Cuts in Saturated Odd-Grid Packings",
+    "scope": "Exact simultaneous cube, square-normal, edge-direction and singleton counts on the maximum-square slice of odd site grids at small cube deficit. The same inventory is classified under every even-slab cut perpendicular to a chosen axis.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-edge-directions-and-slab-cuts-in-saturated-odd-grids.pdf",
+      "manuscripts/sources/exact-edge-directions-and-slab-cuts-in-saturated-odd-grids.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.saturated_odd_directions_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.saturated_directed_cut_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.saturated_directed_cut_iff_global"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify both equivalences and the cut characterization conditional on global feasibility. Standalone replay passed. Independent integer enumeration checked 663,360 cut inventories and exact site-mask search checked 166 small profiles."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.saturated_odd_directions_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.saturated_directed_cut_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.saturated_directed_cut_iff_global": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the exact directional classifications in the stated regime. The earlier Luminal work supplies the directional bound and aggregate packing and cut criteria. The primary sources reviewed give no equivalent mixed inventory criterion.",
+    "all_odd_maximum": "https://jacobbudnitz.com/mathematics/square-directions-at-maximum-square-count-in-all-odd-grids/",
+    "directions": "https://jacobbudnitz.com/mathematics/directional-face-packings-in-rectangular-grids/",
+    "cuts": "https://jacobbudnitz.com/mathematics/exact-even-slab-cuts-for-saturated-odd-grid-packings/",
+    "erde": "https://arxiv.org/abs/2404.03950",
+    "alencar_saldanha_vieira": "https://arxiv.org/abs/2407.08684",
+    "khan_maiti_sharma_wiese": "https://doi.org/10.4230/LIPIcs.SoCG.2021.48"
+  }
+}

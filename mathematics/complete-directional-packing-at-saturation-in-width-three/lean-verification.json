@@ -1,0 +1,44 @@
+{
+  "entry": {
+    "id": "complete-directional-packing-at-saturation-in-width-three",
+    "title": "Complete Directional Packing at Saturation in Width Three",
+    "scope": "Complete feasibility and exact end-slab cuts at maximum square count for every width-three odd box, cube deficit and short-edge count, including zero.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/complete-directional-packing-at-saturation-in-width-three.pdf",
+      "manuscripts/sources/complete-directional-packing-at-saturation-in-width-three.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_saturated_feasible",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_saturated_cut"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify both complete equivalences. Standalone kernel replay passed. Checked 6434 zero-short-edge inventories and 18134 positive-deficit cuts, including 2566 mixed-slab allocations. Checked 300 zero-deficit cuts."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_saturated_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_saturated_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the complete directional classification and cut rule. The positive-count theorem supplies the recursive construction, and the zero-short-edge extension combines prior aggregate and paired bounds.",
+    "directional_cuts": "https://jacobbudnitz.com/mathematics/slab-cuts-with-prescribed-edge-directions/",
+    "seed": "https://jacobbudnitz.com/mathematics/exact-width-three-packing-for-every-positive-short-edge-count/",
+    "barnes": "https://doi.org/10.1016/0012-365X(94)90016-7",
+    "pak_yang": "https://mathcs.bethel.edu/yang/papers/domino.pdf",
+    "alencar_saldanha_vieira": "https://arxiv.org/abs/2407.08684",
+    "erde": "https://arxiv.org/abs/2404.03950",
+    "khan_maiti_sharma_wiese": "https://doi.org/10.4230/LIPIcs.SoCG.2021.48"
+  }
+}

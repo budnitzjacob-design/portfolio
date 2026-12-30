@@ -1,0 +1,60 @@
+{
+  "entry": {
+    "id": "forced-edge-directions-at-successive-packing-maxima",
+    "title": "Forced Edge Directions at Successive Packing Maxima",
+    "scope": "The forced edge-direction profile at successive square and edge maxima in odd three-dimensional grids, for every cube deficit. Also an exact criterion below the edge maximum when the shortest axis has no edges or the two shortest widths tie.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/forced-edge-directions-at-successive-packing-maxima.pdf",
+      "manuscripts/sources/forced-edge-directions-at-successive-packing-maxima.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.all_deficits_max_edges_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.large_deficit_max_edges_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.large_deficit_long_edges_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.large_deficit_tied_edges_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.mixed_color_pair_bound"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify the equivalences and the paired-axis inequality. Standalone replay passed. Independent exact checks verified 54 local inequalities and 72 geometric inventories in the tied-width case."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.all_deficits_max_edges_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.large_deficit_max_edges_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.large_deficit_long_edges_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.large_deficit_tied_edges_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.mixed_color_pair_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the successive-maximum classification and its directional extensions. The earlier Luminal work supplies the square-normal and aggregate edge maxima. The primary sources reviewed give no equivalent mixed inventory criterion.",
+    "all_odd_maximum": "https://jacobbudnitz.com/mathematics/square-directions-at-maximum-square-count-in-all-odd-grids/",
+    "small_deficit": "https://jacobbudnitz.com/mathematics/exact-edge-directions-and-slab-cuts-in-saturated-odd-grids/",
+    "erde": "https://arxiv.org/abs/2404.03950",
+    "alencar_saldanha_vieira": "https://arxiv.org/abs/2407.08684",
+    "pak_yang": "https://arxiv.org/abs/1305.2154"
+  }
+}

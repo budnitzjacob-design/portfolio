@@ -1,0 +1,79 @@
+{
+  "entry": {
+    "id": "exact-directional-packings-with-at-most-two-square-gains",
+    "title": "Exact Directional Packings with at Most Two Square Gains",
+    "scope": "Exact inventory feasibility for any prescribed rectangular partition when at most two square normals exceed their pooled baselines. All three square-normal counts are fixed.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-directional-packings-with-at-most-two-square-gains.pdf",
+      "manuscripts/sources/exact-directional-packings-with-at-most-two-square-gains.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.two_gain_packets",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.two_gain_reserve",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.two_gain_eight_masks",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.two_gain_partition_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.placed_two_gain_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.total_two_gain_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.placed_total_two_gain_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.two_gains_force_cube"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify the arithmetic and in-place equivalences for both cube count conventions, plus a forced-placement example. Standalone kernel replay passed. Checked 12,620 fixed-allocation and 8,919 total-cube inventories across 9 cell families."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.two_gain_packets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.two_gain_reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.two_gain_eight_masks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.two_gain_partition_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.placed_two_gain_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.total_two_gain_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.placed_total_two_gain_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.two_gains_force_cube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the explicit pooled directional criterion with at most two square gains. Earlier Luminal work gives the gain-allocation criterion and the orientation-free formulas.",
+    "prior_partitions": "https://jacobbudnitz.com/mathematics/exact-packing-inventories-for-arbitrary-rectangular-partitions/",
+    "bower_michael": "https://doi.org/10.37236/1848",
+    "aggregate_formula": "https://jacobbudnitz.com/mathematics/closed-packing-formulas-for-rectangular-partitions/",
+    "alencar_saldanha_vieira": "https://arxiv.org/html/2407.08684v2",
+    "khan_maiti_sharma_wiese": "https://doi.org/10.4230/LIPIcs.SoCG.2021.48",
+    "pak_yang": "https://mathcs.bethel.edu/yang/papers/domino.pdf"
+  }
+}

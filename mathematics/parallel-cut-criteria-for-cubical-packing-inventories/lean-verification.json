@@ -1,0 +1,54 @@
+{
+  "entry": {
+    "id": "parallel-cut-criteria-for-cubical-packing-inventories",
+    "title": "Parallel Cut Criteria for Cubical Packing Inventories",
+    "scope": "Exact simultaneous parallel cuts with fixed cube counts in every even slab, with one odd piece, or with arbitrarily many single-layer pieces.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/parallel-cut-criteria-for-cubical-packing-inventories.pdf",
+      "manuscripts/sources/parallel-cut-criteria-for-cubical-packing-inventories.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.even_parallel_fixed_cubes",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.odd_parallel_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.unit_layers_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.even_and_unit_exact"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify all three feasibility equivalences. Standalone kernel replay passed. Checked 932 fixed cube allocations, 5,348 single-layer candidate inventories, and 3,656 one-odd-piece inventories."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.even_parallel_fixed_cubes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.odd_parallel_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.unit_layers_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.even_and_unit_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the exact fixed-allocation and simultaneous parallel-cut inventory criteria. Earlier Luminal work establishes the two-odd-width inventory and one-cut theorems.",
+    "one_cut": "https://jacobbudnitz.com/mathematics/exact-end-slab-cuts-for-arbitrary-odd-box-inventories/",
+    "two_odd": "https://jacobbudnitz.com/mathematics/square-direction-profiles-with-two-odd-widths/",
+    "alencar_saldanha_vieira": "https://arxiv.org/html/2407.08684v2",
+    "khan_maiti_sharma_wiese": "https://doi.org/10.4230/LIPIcs.SoCG.2021.48",
+    "multidimensional_guillotine": "https://www.sciencedirect.com/science/article/pii/S0305054810000304"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "entry": {
+    "id": "closed-packing-formulas-for-rectangular-partitions",
+    "title": "Closed Packing Formulas for Rectangular Partitions",
+    "scope": "Three explicit inequalities decide exact packing feasibility in any prescribed rectangular partition when square and edge orientations are free.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/closed-packing-formulas-for-rectangular-partitions.pdf",
+      "manuscripts/sources/closed-packing-formulas-for-rectangular-partitions.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.scalar_gain_upper",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.scalar_gain_fill",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.scalar_gain_reserve",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.triples_le_cube_capacity",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.fixed_cube_totals_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.placed_cube_totals_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.free_cube_totals_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.placed_free_totals_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.odd_even_cube_placement"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify the numerical and in-place equivalences under both cube count conventions, including an example with a forced cube placement. Standalone kernel replay passed. Checked 1,018 fixed-allocation and 676 total-cube inventories across 12 cell families."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.scalar_gain_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.scalar_gain_fill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.scalar_gain_reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.triples_le_cube_capacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.fixed_cube_totals_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.placed_cube_totals_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.free_cube_totals_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.placed_free_totals_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.odd_even_cube_placement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the three aggregate inequalities and pooling formula for a free cube allocation. Earlier Luminal work gives the orientation-specific gain-allocation criterion.",
+    "prior_partitions": "https://jacobbudnitz.com/mathematics/exact-packing-inventories-for-arbitrary-rectangular-partitions/",
+    "bower_michael": "https://doi.org/10.37236/1848",
+    "odd_inventory": "https://jacobbudnitz.com/mathematics/exact-packing-inventories-in-odd-boxes/",
+    "alencar_saldanha_vieira": "https://arxiv.org/html/2407.08684v2",
+    "khan_maiti_sharma_wiese": "https://doi.org/10.4230/LIPIcs.SoCG.2021.48",
+    "pak_yang": "https://mathcs.bethel.edu/yang/papers/domino.pdf"
+  }
+}

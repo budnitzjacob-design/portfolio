@@ -1,0 +1,42 @@
+{
+  "entry": {
+    "id": "exact-slab-cuts-at-odd-short-normal-gain",
+    "title": "Exact Slab Cuts at Odd Short-Normal Gain",
+    "scope": "Exact mixed directional feasibility and separating cut thickness for width-three odd grids at maximum squares, one short-axis edge, and odd gain in the short square normal, at any cube deficit.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-slab-cuts-at-odd-short-normal-gain.pdf",
+      "manuscripts/sources/exact-slab-cuts-at-odd-short-normal-gain.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.odd_short_gain_profile",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.odd_short_gain_split"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 verifies the packing and separating cut equivalences. Standalone replay passed. An exact site audit checked 21,372 inventories and 58,256 cuts, including 26,766 cuts assigning cube deficit to the even slab."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.odd_short_gain_profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.odd_short_gain_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the exact feasibility and cut criteria in this parity class. The reviewed primary sources concern slab flips, hypercube matching profiles, and planar guillotine packing. The earlier Luminal deficit-two result supplies the seed.",
+    "directional_cuts": "https://jacobbudnitz.com/mathematics/slab-cuts-with-prescribed-edge-directions/",
+    "seed": "https://jacobbudnitz.com/mathematics/exact-cuts-with-one-short-axis-edge/",
+    "alencar_saldanha_vieira": "https://arxiv.org/abs/2407.08684",
+    "erde": "https://arxiv.org/abs/2404.03950",
+    "khan_maiti_sharma_wiese": "https://doi.org/10.4230/LIPIcs.SoCG.2021.48"
+  }
+}

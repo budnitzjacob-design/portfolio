@@ -1,0 +1,68 @@
+{
+  "entry": {
+    "id": "exact-directional-packings-up-to-twice-the-cube-deficit",
+    "title": "Exact Directional Packings up to Twice the Cube Deficit",
+    "scope": "Exact inventory feasibility for any prescribed rectangular partition when the total square gain is at most twice the cube deficit. All three orientation counts are fixed.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-directional-packings-up-to-twice-the-cube-deficit.pdf",
+      "manuscripts/sources/exact-directional-packings-up-to-twice-the-cube-deficit.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.pooled_bulk_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.bulk_partition_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.placed_bulk_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.total_bulk_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.placed_total_bulk_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.all_three_gains_example"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify both cube-count conventions for the actual cell locations, including an example with three positive square gains. Standalone kernel replay passed. Checked 9,164 fixed-allocation and 5,591 total-cube inventories across 12 cell families."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.pooled_bulk_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.bulk_partition_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.placed_bulk_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.total_bulk_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.placed_total_bulk_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.all_three_gains_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the explicit threshold criterion and its sharp edge reserve. Earlier Luminal work gives general gain allocation and the eight-case and two-gain criteria.",
+    "prior_partitions": "https://jacobbudnitz.com/mathematics/exact-packing-inventories-for-arbitrary-rectangular-partitions/",
+    "bower_michael": "https://doi.org/10.37236/1848",
+    "aggregate_formula": "https://jacobbudnitz.com/mathematics/closed-packing-formulas-for-rectangular-partitions/",
+    "two_gains": "https://jacobbudnitz.com/mathematics/exact-directional-packings-with-at-most-two-square-gains/",
+    "alencar_saldanha_vieira": "https://arxiv.org/html/2407.08684v2",
+    "khan_maiti_sharma_wiese": "https://doi.org/10.4230/LIPIcs.SoCG.2021.48",
+    "pak_yang": "https://mathcs.bethel.edu/yang/papers/domino.pdf"
+  }
+}

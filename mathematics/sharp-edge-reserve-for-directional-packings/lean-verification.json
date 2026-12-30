@@ -1,0 +1,93 @@
+{
+  "entry": {
+    "id": "sharp-edge-reserve-for-directional-packings",
+    "title": "The Sharp Edge Reserve for Directional Packings",
+    "scope": "The exact maximum edge count for any feasible fixed cube and directional square inventory in arbitrary prescribed rectangular partitions, including above the square-gain threshold.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/sharp-edge-reserve-for-directional-packings.pdf",
+      "manuscripts/sources/sharp-edge-reserve-for-directional-packings.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.can_add_gain",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.excess_has_each_gain",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.rebalance_directional_gains",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.pooled_excess_le",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.sharp_gain_reserve",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.sharp_reserve_partition_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.sharp_placed_reserve_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.sharp_placed_total_reserve_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.sharp_placed_edge_limit",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.above_threshold_example"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify both cube-count conventions at the actual cell locations and the exact maximum in an above-threshold example. Standalone kernel replay passed. Checked 26,525 fixed-allocation and 12,555 total-cube square inventories across 14 cell families, with 868 above threshold."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.can_add_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.excess_has_each_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.rebalance_directional_gains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.pooled_excess_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.sharp_gain_reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.sharp_reserve_partition_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.sharp_placed_reserve_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.sharp_placed_total_reserve_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.sharp_placed_edge_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.above_threshold_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the exact directional edge reserve for arbitrary prescribed rectangular partitions. Earlier Luminal results give the local gain criteria and the threshold result.",
+    "prior_partitions": "https://jacobbudnitz.com/mathematics/exact-packing-inventories-for-arbitrary-rectangular-partitions/",
+    "bower_michael": "https://doi.org/10.37236/1848",
+    "aggregate_formula": "https://jacobbudnitz.com/mathematics/closed-packing-formulas-for-rectangular-partitions/",
+    "bulk": "https://jacobbudnitz.com/mathematics/exact-directional-packings-up-to-twice-the-cube-deficit/",
+    "barnes": "https://doi.org/10.1016/0012-365X(94)90016-7",
+    "alencar_saldanha_vieira": "https://arxiv.org/html/2407.08684v2",
+    "khan_maiti_sharma_wiese": "https://doi.org/10.4230/LIPIcs.SoCG.2021.48",
+    "pak_yang": "https://mathcs.bethel.edu/yang/papers/domino.pdf"
+  }
+}

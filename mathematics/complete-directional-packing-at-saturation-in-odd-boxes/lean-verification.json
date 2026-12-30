@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "id": "complete-directional-packing-at-saturation-in-odd-boxes",
+    "title": "Complete Directional Packing at Saturation in Odd Boxes",
+    "scope": "Complete directional feasibility and exact even end-slab cuts at maximum square count for every odd three-dimensional box, cube deficit, and edge-direction vector.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/complete-directional-packing-at-saturation-in-odd-boxes.pdf",
+      "manuscripts/sources/complete-directional-packing-at-saturation-in-odd-boxes.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.complete_odd_feasible",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.complete_odd_long_cut",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.complete_odd_short_cut",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.odd_positive_short_feasible",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.odd_positive_short_cut"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify the inventory and cut equivalences. Standalone kernel replay passed. Checked 704 exact frame inventories, including 616 widening steps."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.complete_odd_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.complete_odd_long_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.complete_odd_short_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.odd_positive_short_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.odd_positive_short_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the positive short-axis edge classification in arbitrary odd widths and the resulting complete directional feasibility and cut theorems. The construction extends the earlier width-three proof.",
+    "directional_cuts": "https://jacobbudnitz.com/mathematics/slab-cuts-with-prescribed-edge-directions/",
+    "width_three": "https://jacobbudnitz.com/mathematics/complete-directional-packing-at-saturation-in-width-three/",
+    "barnes": "https://doi.org/10.1016/0012-365X(94)90016-7",
+    "aggregate_slabs": "https://welt-der-geduldspiele.blogspot.com/2024/11/quader-ungerader-seitenlangen-packen.html",
+    "pak_yang": "https://mathcs.bethel.edu/yang/papers/domino.pdf",
+    "alencar_saldanha_vieira": "https://arxiv.org/abs/2407.08684",
+    "erde": "https://arxiv.org/abs/2404.03950",
+    "khan_maiti_sharma_wiese": "https://doi.org/10.4230/LIPIcs.SoCG.2021.48"
+  }
+}

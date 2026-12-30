@@ -1,0 +1,78 @@
+{
+  "entry": {
+    "id": "eight-case-packing-test-for-rectangular-partitions",
+    "title": "An Eight-Case Packing Test for Rectangular Partitions",
+    "scope": "Eight arithmetic cases decide exact inventory feasibility for any prescribed rectangular partition whose cells each have at least one even side.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/eight-case-packing-test-for-rectangular-partitions.pdf",
+      "manuscripts/sources/eight-case-packing-test-for-rectangular-partitions.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.eight_masks_only",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.nonodd_partition_eight_masks",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.nonodd_placed_eight_masks",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.nonodd_total_eight_masks",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.nonodd_placed_total_eight_masks",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.no_odd_box_iff_even_side",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.pair_type_iff_unique_even",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.two_mixed_pairs_required"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify the numerical and in-place equivalences under both cube count conventions, plus an example requiring two mixed pairs. Standalone kernel replay passed. Checked 7,798 fixed-allocation and 5,281 total-cube inventories across 8 cell families."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.eight_masks_only": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.nonodd_partition_eight_masks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.nonodd_placed_eight_masks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.nonodd_total_eight_masks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.nonodd_placed_total_eight_masks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.no_odd_box_iff_even_side": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.pair_type_iff_unique_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.two_mixed_pairs_required": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the eight-case elimination of gain allocation under either cube-count convention. Earlier Luminal work proves the gain-allocation criterion and the individual cell rules.",
+    "prior_partitions": "https://jacobbudnitz.com/mathematics/exact-packing-inventories-for-arbitrary-rectangular-partitions/",
+    "odd_inventory": "https://jacobbudnitz.com/mathematics/exact-packing-inventories-in-odd-boxes/",
+    "alencar_saldanha_vieira": "https://arxiv.org/html/2407.08684v2",
+    "khan_maiti_sharma_wiese": "https://doi.org/10.4230/LIPIcs.SoCG.2021.48",
+    "pak_yang": "https://mathcs.bethel.edu/yang/papers/domino.pdf"
+  }
+}

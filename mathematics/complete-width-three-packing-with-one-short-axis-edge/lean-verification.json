@@ -1,0 +1,44 @@
+{
+  "entry": {
+    "id": "complete-width-three-packing-with-one-short-axis-edge",
+    "title": "Complete Width-Three Packing with One Short-Axis Edge",
+    "scope": "Exact saturated directional feasibility for every cube deficit on odd boxes of width three with one width-three-axis edge, including all five-layer boundary cases and exact separating slab cuts.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/complete-width-three-packing-with-one-short-axis-edge.pdf",
+      "manuscripts/sources/complete-width-three-packing-with-one-short-axis-edge.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_all_deficits_feasible",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_all_deficits_cut"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 verifies the two full equivalences. Standalone kernel replay passed. The exact site audit reported the following. Checked 2140 positive-deficit inventories and 4040 cuts, including 208 and 208 instances of the two boundary allocations. Checked 825 zero-deficit cuts."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_all_deficits_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.width_three_all_deficits_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the complete directional classification and cut rule, including the new five-layer boundary conditions. Barnes supplies the aggregate slab bound and the preceding width-three result supplies the broad positive-deficit class.",
+    "directional_cuts": "https://jacobbudnitz.com/mathematics/slab-cuts-with-prescribed-edge-directions/",
+    "seed": "https://jacobbudnitz.com/mathematics/directional-packings-and-exact-slab-cuts-in-width-three/",
+    "barnes": "https://doi.org/10.1016/0012-365X(94)90016-7",
+    "pak_yang": "https://mathcs.bethel.edu/yang/papers/domino.pdf",
+    "alencar_saldanha_vieira": "https://arxiv.org/abs/2407.08684",
+    "erde": "https://arxiv.org/abs/2404.03950",
+    "khan_maiti_sharma_wiese": "https://doi.org/10.4230/LIPIcs.SoCG.2021.48"
+  }
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow, noarchive" />
-<title>Error Review Workbench — Research Checker</title>
+<title>RCT pilot · Confirmed hard flags — Research Checker</title>
 <script>
   window.STATCHECK_API_BASE = "https://jb-statcheck.fly.dev";
   window.STATCHECK_PDFJS_BASE = "./pdfjs";
@@ -1442,11 +1442,11 @@
 <!-- Windows XP Welcome / Log On Screen -->
 <div class="xp-login-screen" id="loginScreen">
   <div class="xp-login-top">
-    <span>Research Checker — Error Review Workbench</span>
+    <span>Research Checker — RCT pilot · Confirmed hard flags</span>
   </div>
   <div class="xp-login-mid">
     <div class="xp-login-left">
-      <div class="xp-login-brand">Error Review Workbench</div>
+      <div class="xp-login-brand">RCT pilot · Confirmed hard flags</div>
       <div class="xp-login-sub" id="loginSubText">
         To begin, click your user account and enter your passcode.<br/><br/>
         Blind reviewers review independently; disagreements are routed automatically to the Supervisor.
@@ -1465,12 +1465,12 @@
   <div class="xp-titlebar">
     <div class="xp-title-left">
       <span class="xp-app-icon">✓</span>
-      <span>Error Review Workbench</span>
+      <span>RCT pilot · Confirmed hard flags</span>
       <span class="blind-badge blind" id="blindBadge">Not signed in</span>
     </div>
     <div class="xp-title-right">
       <select id="roleSwitchSelect" class="xp-select" style="display:none; font-size:10.5px; padding:1px 5px; height:21px; border-color:#9CC2FF;" title="Switch between your authorized roles"></select>
-      <button class="xp-logoff-btn" id="logOffBtn" title="Sign out and switch account">Log Off</button>
+      <button class="xp-logoff-btn" id="pilotSwitch">100 papers ↗</button><button class="xp-logoff-btn" id="logOffBtn" title="Sign out and switch account">Log Off</button>
       <div class="xp-win-controls" aria-hidden="true">
         <div class="xp-win-btn">_</div>
         <div class="xp-win-btn">□</div>
@@ -1507,7 +1507,7 @@
         <div class="admin-section">
           <div class="admin-section-hdr">
             <span>Progress &amp; Consensus by Error Type</span>
-            <span style="font-weight:normal; font-size:10px;">Live counts across Reviewer 1, Reviewer 2, Reviewer 3, and Supervisor</span>
+            <span style="font-weight:normal; font-size:10px;">Live counts across Reviewer 1, Reviewer 2, and Supervisor</span>
           </div>
           <div style="overflow-x:auto;">
             <table class="admin-table" id="adminModulesTable">
@@ -1517,7 +1517,7 @@
                   <th class="num">Sample</th>
                   <th class="num">R1 Done</th>
                   <th class="num">R2 Done</th>
-                  <th class="num">R3 Done</th>
+                  
                   <th class="num">2+ Rev</th>
                   <th class="num">Agree %</th>
                   <th class="num">κ</th>
@@ -1560,8 +1560,6 @@
             <option value="ratio_ci">Ratio / CI</option>
             <option value="granularity">GRIM / GRIMMER</option>
             <option value="variance_homogeneity">SD Homogeneity</option>
-            <option value="fingerprint">Cloned Table</option>
-            <option value="carlisle_barnett">Table 1 Disp.</option>
           </select>
           <label style="font-weight:bold; color:#003C74;">Filter:</label>
           <select id="adminAuditFilter" class="xp-select">
@@ -1577,7 +1575,7 @@
           <div style="max-height:calc(100vh - 190px); overflow:auto;">
             <table class="admin-table" id="adminAuditTable">
               <thead>
-                <tr><th>Type</th><th>#</th><th>PMID</th><th>Flagged Error</th><th>Reviewer 1</th><th>Reviewer 2</th><th>Reviewer 3</th><th>Supervisor</th><th>Final</th></tr>
+                <tr><th>Type</th><th>#</th><th>PMID</th><th>Flagged Error</th><th>Reviewer 1</th><th>Reviewer 2</th><th>Supervisor</th><th>Final</th></tr>
               </thead>
               <tbody></tbody>
             </table>
@@ -2051,7 +2049,7 @@
     <div class="adj-strip" id="adjStrip">
       <div class="adj-rev-card" id="adjR1Card"></div>
       <div class="adj-rev-card" id="adjR2Card"></div>
-      <div class="adj-rev-card" id="adjR3Card"></div>
+      <div class="adj-rev-card" id="adjR3Card" style="display:none"></div>
       <div class="adj-rev-card" id="adjConsCard" style="font-weight:bold;"></div>
     </div>
 
@@ -2085,7 +2083,7 @@
             <span>Why was the flag incorrect?</span>
             <span style="font-weight:normal; color:#666;">Enter to finish</span>
           </div>
-          <textarea id="rejectReason" placeholder="Briefly note why this is not an error..."></textarea>
+          <textarea id="rejectReason" placeholder="Explain the correction..."></textarea>
         </div>
 
         <div class="action-buttons">
@@ -2151,6 +2149,8 @@
   function apiUrl(path) {
     if (!path) return API_BASE;
     if (/^https?:\/\//i.test(path)) return path;
+
+    if (path.startsWith("/api/review/") || path.startsWith("/api/admin/")) path = "/pilot/flags" + path;
     return API_BASE + (path.startsWith("/") ? path : "/" + path);
   }
 
@@ -2181,7 +2181,7 @@
     paperCache: {},
     pdfInfoCache: {},
     tableRowsCache: {},
-    viewMode: localStorage.getItem("rc_xp_view_mode") || "pdf",
+    viewMode: "article",
     r2ShowHighlights: localStorage.getItem("rc_xp_r2_highlights") !== "off",
     currentPaperPmid: null,
     splitOpen: false,
@@ -2437,7 +2437,7 @@
     if (isSup) {
       blindBadge.textContent = `SUPERVISOR (Tie-Breaker): ${dispName}`;
       blindBadge.className = "blind-badge adj";
-      adjFilterBtn.style.display = "inline-flex";
+      adjFilterBtn.style.display = "none";
       adjFilterBtn.textContent = state.adjFilter === "disagreements" ? "Showing: Disagreements" : "Showing: All Items";
       adjFilterBtn.classList.toggle("active", state.adjFilter === "disagreements");
       nextUnrevBtn.textContent = "Next Unresolved";
@@ -2460,6 +2460,9 @@
     renderRoleChrome();
     const isSup = state.reviewer === "supervisor";
     const mods = state.summary.modules || [];
+    for (const option of document.querySelectorAll("#adminAuditMod option")) {
+      option.hidden = option.value !== "ALL" && !mods.some(m => m.key === option.value);
+    }
     const ov = state.summary.overall || {};
 
     // Top bar buttons
@@ -2516,7 +2519,7 @@
       const kStr = cur.kappa !== null && cur.kappa !== undefined ? `κ=${cur.kappa}` : "κ=—";
       const agreeStr = cur.pct_agreement != null ? `${cur.pct_agreement}% (${kStr})` : "—";
       currentStatsGrid.innerHTML = `
-        <div class="stat-cell"><span class="stat-lbl">R1 / R2 / R3</span><span class="stat-val">${cur.r1_checked ?? 0} / ${cur.r2_checked ?? 0} / ${cur.r3_checked ?? 0}</span></div>
+        <div class="stat-cell"><span class="stat-lbl">R1 / R2</span><span class="stat-val">${cur.r1_checked ?? 0} / ${cur.r2_checked ?? 0}</span></div>
         <div class="stat-cell"><span class="stat-lbl">Pending</span><span class="stat-val amber">${cur.pending_adjudication ?? 0}</span></div>
         <div class="stat-cell"><span class="stat-lbl">Final ✓</span><span class="stat-val green">${cur.confirmed ?? 0}</span></div>
         <div class="stat-cell"><span class="stat-lbl">Final ✕</span><span class="stat-val red">${cur.rejected ?? 0}</span></div>
@@ -3912,7 +3915,7 @@
       paperScroll.innerHTML = emptyQueue
         ? '<div class="paper-loading"><strong>No errors loaded yet.</strong><br/><br/>Once the Administrator imports a review sample bundle, flagged papers will appear here automatically.</div>'
         : (state.reviewer === "supervisor" && state.adjFilter === "disagreements"
-          ? '<div class="paper-loading">No unresolved or historical disagreements in this category yet.<br/><br/>Switch to <strong>Showing: All Items</strong> to inspect all reviews.</div>'
+          ? '<div class="paper-loading">No unresolved or historical disagreements in this category yet.<br/><br/></div>'
           : '<div class="paper-loading">No errors in this category.</div>');
       statusSource.textContent = "—";
       return;
@@ -4855,7 +4858,7 @@
     if (footerRight) {
       if (IS_GITHUB_MODE) footerRight.textContent = `100% GitHub-Hosted · Private Repo: ${getSavedGhRepo()}`;
       else if (API_BASE) footerRight.textContent = `Private Review Portal · Backend: ${API_BASE}`;
-      else footerRight.textContent = "Default passcodes: rev1 / rev2 / super / admin (change in Administrator)";
+      else footerRight.textContent = "Google sign-in required";
     }
 
     if (IS_GITHUB_MODE) {
@@ -5088,6 +5091,11 @@
     }
   }
 
+
+  document.getElementById("pilotSwitch").addEventListener("click", async () => {
+    await flushPendingSave();
+    location.assign("./papers.html");
+  });
   logOffBtn.addEventListener("click", async () => {
     await flushPendingSave();
     if (IS_GITHUB_MODE) {
@@ -5152,6 +5160,9 @@
 
   async function loadAdminOverview() {
     const data = await apiGet("/api/admin/overview");
+    for (const option of document.querySelectorAll("#adminAuditMod option")) {
+      option.hidden = option.value !== "ALL" && !data.modules.some(m => m.key === option.value);
+    }
     const ov = data.overall || {};
     const hasMainDb = data.has_main_db !== false;
     const fmtCi = (r, ci) => r == null ? "—" : (ci ? `${r}% (${ci[0]}–${ci[1]}%)` : `${r}%`);
@@ -5161,7 +5172,7 @@
 
     // 1. 3 Reviewer Progress Cards
     document.getElementById("adminReviewerCards").innerHTML = (data.reviewers || []).map(r => {
-      const subLbl = r.role === "supervisor" ? `${r.checked} / ${r.total} disagreements resolved` : `${r.checked} / ${r.total} errors reviewed`;
+      const subLbl = r.role === "supervisor" ? `${r.checked} / ${r.total} disagreements resolved` : `${r.checked} / ${r.total} flags reviewed`;
       const lastStr = r.last_active ? new Date(r.last_active).toLocaleString() : "No activity yet";
       return `
         <div class="admin-rev-card">
@@ -5200,7 +5211,6 @@
         <td class="num">${m.sample_total}</td>
         <td class="num">${m.r1_checked}/${m.sample_total}</td>
         <td class="num">${m.r2_checked}/${m.sample_total}</td>
-        <td class="num">${m.r3_checked ?? 0}/${m.sample_total}</td>
         <td class="num">${m.both_reviewed}</td>
         <td class="num">${m.pct_agreement != null ? m.pct_agreement + "%" : "—"}</td>
         <td class="num">${m.kappa != null ? m.kappa : "—"}</td>
@@ -5295,7 +5305,6 @@
         <td title="${escHtml(it.expected_short)}">${escHtml(it.error_short)}</td>
         <td>${fmtBadge(it.r1_status, it.r1_reason, it.r1_note || "")}</td>
         <td>${fmtBadge(it.r2_status, it.r2_reason, it.r2_note || "")}</td>
-        <td>${fmtBadge(it.r3_status || "unreviewed", it.r3_reason || "", it.r3_note || "")}</td>
         <td>${fmtBadge(it.sup_status, it.sup_reason, it.sup_note || "")}</td>
         <td>${fmtBadge(it.final_status)}</td>
       </tr>

@@ -1522,7 +1522,7 @@
                   <th class="num">Agree %</th>
                   <th class="num">κ</th>
                   <th class="num">Disag.</th>
-                  <th class="num">Pend ⚡</th>
+                  <th class="num">Pend</th>
                   <th class="num">Final ✓</th>
                   <th class="num">Final ✕</th>
                   <th class="num">Final PPV (95% CI)</th>
@@ -2469,7 +2469,7 @@
       btn.className = "xp-btn" + (m.key === state.activeModule ? " active" : "");
       if (isSup) {
         const badgeCls = m.pending_adjudication > 0 ? "type-badge alert" : "type-badge";
-        const badgeTxt = m.disagreements > 0 ? `${m.resolved}/${m.disagreements} ⚡` : `0 ⚡`;
+        const badgeTxt = m.disagreements > 0 ? `${m.resolved}/${m.disagreements}` : `0`;
         btn.innerHTML = `<span>${escHtml(m.label)}</span><span class="${badgeCls}">${badgeTxt}</span>`;
         btn.title = `${m.label}: ${m.pending_adjudication} pending disagreements (${m.resolved}/${m.disagreements} resolved)`;
       } else {
@@ -2517,13 +2517,13 @@
       const agreeStr = cur.pct_agreement != null ? `${cur.pct_agreement}% (${kStr})` : "—";
       currentStatsGrid.innerHTML = `
         <div class="stat-cell"><span class="stat-lbl">R1 / R2 / R3</span><span class="stat-val">${cur.r1_checked ?? 0} / ${cur.r2_checked ?? 0} / ${cur.r3_checked ?? 0}</span></div>
-        <div class="stat-cell"><span class="stat-lbl">Pending ⚡</span><span class="stat-val amber">${cur.pending_adjudication ?? 0}</span></div>
+        <div class="stat-cell"><span class="stat-lbl">Pending</span><span class="stat-val amber">${cur.pending_adjudication ?? 0}</span></div>
         <div class="stat-cell"><span class="stat-lbl">Final ✓</span><span class="stat-val green">${cur.confirmed ?? 0}</span></div>
         <div class="stat-cell"><span class="stat-lbl">Final ✕</span><span class="stat-val red">${cur.rejected ?? 0}</span></div>
         <div class="stat-cell" style="grid-column:span 2;"><span class="stat-lbl">Agreement</span><span class="stat-val">${agreeStr}</span></div>
         <div class="stat-cell" style="grid-column:span 2;"><span class="stat-lbl">Final PPV</span><span class="stat-val">${fmtRateCi(cur.confirm_rate, cur.wilson_ci)}</span></div>
       `;
-      allTypesThead.innerHTML = "<tr><th>Type</th><th>Both</th><th>⚡Pend</th><th>✓</th><th>✕</th></tr>";
+      allTypesThead.innerHTML = "<tr><th>Type</th><th>Both</th><th>Pend</th><th>✓</th><th>✕</th></tr>";
       allTypesTbody.innerHTML = mods.map(m => `
         <tr class="clickable ${m.key === state.activeModule ? "current-mod" : ""}" data-mod="${escHtml(m.key)}">
           <td>${escHtml(m.label)}</td>
@@ -2576,7 +2576,7 @@
       if (isSup) {
         if (it.status === "confirmed" || it.final_status === "confirmed") { iconChar = "✓"; iconCls = "confirmed"; }
         else if (it.status === "rejected" || it.final_status === "rejected") { iconChar = "✕"; iconCls = "rejected"; }
-        else if (it.is_disagreement) { iconChar = "⚡"; iconCls = "disagreement"; }
+        else if (it.is_disagreement) { iconChar = "!"; iconCls = "disagreement"; }
       } else {
         if (it.status === "confirmed") { iconChar = "✓"; iconCls = "confirmed"; }
         else if (it.status === "rejected") { iconChar = "✕"; iconCls = "rejected"; }
@@ -2661,7 +2661,7 @@
       if (adjR3Card) adjR3Card.innerHTML = fmtRev(roleName("reviewer3"), item.r3_status || "unreviewed", item.r3_reason || "", item.r3_note || "");
       if (item.status === "confirmed") adjConsCard.innerHTML = '<span style="color:var(--xp-green);">Supervisor: Confirmed</span>';
       else if (item.status === "rejected") adjConsCard.innerHTML = '<span style="color:var(--xp-red);">Supervisor: Rejected</span>';
-      else if (item.is_disagreement) adjConsCard.innerHTML = '<span style="color:var(--xp-amber);">⚡ Tie-Break Needed</span>';
+      else if (item.is_disagreement) adjConsCard.innerHTML = '<span style="color:var(--xp-amber);">Tie-Break Needed</span>';
       else if (item.final_status === "confirmed") adjConsCard.innerHTML = '<span style="color:var(--xp-green);">Agreed: Confirmed</span>';
       else if (item.final_status === "rejected") adjConsCard.innerHTML = '<span style="color:var(--xp-red);">Agreed: Rejected</span>';
       else adjConsCard.innerHTML = '<span style="color:#666;">Waiting on Blind Reviewers</span>';
@@ -4139,7 +4139,7 @@
       if (r.bonf_k > 1) html += rowHtml(`Bonferroni (×${r.bonf_k})`, r.p_bonf_str);
       if (r.consistent !== undefined) {
         html += rowHtml("Matches reported", r.consistent ? "✓ Consistent" : `✕ Mismatch (Δ=${r.abs_diff})`, r.consistent ? "ok" : "bad");
-        if (r.decision_flip) html += rowHtml("α = 0.05 Decision", "⚡ GROSS DECISION FLIP", "bad");
+        if (r.decision_flip) html += rowHtml("α = 0.05 Decision", "GROSS DECISION FLIP", "bad");
         if (r.one_tail_match) html += rowHtml("1-Tailed Check", "Matches p/2 (possible 1-tailed)", "warn");
       }
       el.innerHTML = html;
@@ -5139,7 +5139,7 @@
 
   /* ---------- Admin Control Panel Logic ---------- */
   function fmtBadge(st, reason = "", note = "") {
-    const lbl = st === "confirmed" ? "✓ Confirmed" : st === "rejected" ? "✕ Rejected" : st === "disagreement" ? "⚡ Disagreement" : "—";
+    const lbl = st === "confirmed" ? "✓ Confirmed" : st === "rejected" ? "✕ Rejected" : st === "disagreement" ? "Disagreement" : "—";
     const cls = st === "confirmed" ? "confirmed" : st === "rejected" ? "rejected" : "unreviewed";
     const tipParts = [];
     if (reason) tipParts.push(reason);

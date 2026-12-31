@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "id": "packing-squares-and-dominoes-with-two-adjacent-forbidden-sites",
+    "title": "Packing Squares and Dominoes with Two Adjacent Forbidden Sites",
+    "scope": "Exact feasibility of prescribed square and directional domino counts in a rectangular lattice grid with both side lengths even, two orthogonally adjacent forbidden sites and optional unused sites.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/packing-squares-and-dominoes-with-two-adjacent-forbidden-sites.pdf",
+      "manuscripts/sources/packing-squares-and-dominoes-with-two-adjacent-forbidden-sites.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.surround",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.hybrid_necessary",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.choose_pattern",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.pattern_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.horizontal_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.vertical_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.four_by_four_configuration"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verified the complete equivalence in both orientations and the four-by-four example. Four new modules passed standalone kernel replay against 145 unchanged source modules. Independent enumeration checked 194 rectangle and forbidden-pair combinations and agreed on 49,118 feasible triples."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.surround": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.hybrid_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.choose_pattern": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.pattern_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.horizontal_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.vertical_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.four_by_four_configuration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the exact prescribed mixed inventory criterion. The primary sources establish dimer enumeration with fixed monomers or algorithms for single tile types.",
+    "one_site": "https://jacobbudnitz.com/mathematics/packing-squares-and-dominoes-with-one-forbidden-site/",
+    "unpunctured": "https://jacobbudnitz.com/mathematics/exact-packing-criterion-for-planar-rectangular-partitions/",
+    "allegra_fortin": "https://arxiv.org/abs/1402.5512",
+    "aamand_et_al": "https://doi.org/10.4230/LIPIcs.SoCG.2022.1"
+  }
+}

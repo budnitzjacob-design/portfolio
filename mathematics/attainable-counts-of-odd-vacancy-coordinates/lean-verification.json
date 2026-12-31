@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "id": "attainable-counts-of-odd-vacancy-coordinates",
+    "title": "The Attainable Counts of Odd Vacancy Coordinates",
+    "scope": "The exact attainable counts of vacancies whose local coordinate is odd on a chosen axis. The packing uses edges and cubes in prescribed disjoint rectangular lattice cells with individual vacancy lists, directional edge totals and cube quotas.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/attainable-counts-of-odd-vacancy-coordinates.pdf",
+      "manuscripts/sources/attainable-counts-of-odd-vacancy-coordinates.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.row_range",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.eliminate_pair",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.pair_range_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.exact_charge",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.placed_charge_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.two_box_charge_spectrum"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verified every attainable charge for actual placed packings and checked the two-cell example. Six new modules passed standalone kernel replay against 149 unchanged sources. Independent enumeration agreed on 6,000 assignment cases and 1,440 directional inventories."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.row_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.eliminate_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.pair_range_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.exact_charge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.placed_charge_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.two_box_charge_spectrum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the four-progression description and the direct endpoint formulas for the rectangular-cell packing model.",
+    "vacancy_lists": "https://jacobbudnitz.com/mathematics/exact-packing-test-for-vacancy-lists/",
+    "pinned_vacancies": "https://jacobbudnitz.com/mathematics/exact-packing-test-for-prescribed-vacancies/",
+    "hall": "https://doi.org/10.1112/jlms/s1-10.37.26",
+    "pugh": "https://www.cs.utexas.edu/~pingali/CS380C/2019/papers/pugh92omega.pdf",
+    "wu": "https://arxiv.org/pdf/cond-mat/0607647",
+    "erde": "https://arxiv.org/html/2404.03950v3"
+  }
+}

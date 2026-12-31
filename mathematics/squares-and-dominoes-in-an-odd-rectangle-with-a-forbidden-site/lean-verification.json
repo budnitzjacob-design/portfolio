@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "id": "squares-and-dominoes-in-an-odd-rectangle-with-a-forbidden-site",
+    "title": "Packing Squares and Dominoes in an Odd Rectangle with a Forbidden Site",
+    "scope": "Exact feasibility for any number of squares and dominoes in each direction in a lattice rectangle with two odd side lengths, a prescribed forbidden site, and optional additional unused sites.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/squares-and-dominoes-in-an-odd-rectangle-with-a-forbidden-site.pdf",
+      "manuscripts/sources/squares-and-dominoes-in-an-odd-rectangle-with-a-forbidden-site.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.arrange_outer",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.saturate_counts",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.center_counts",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.center_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.cut_necessary",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.punctured_odd_rectangle_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.five_by_five_examples"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verified the full equivalence for actual packings, all central patch patterns, and the two examples. Five new modules passed standalone kernel replay against 135 unchanged sources. An independent site-mask enumeration checked 321 box and site combinations."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.arrange_outer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.saturate_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.center_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.center_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.cut_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.punctured_odd_rectangle_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.five_by_five_examples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the full orientation-resolved criterion with arbitrary square counts, a prescribed forbidden site and additional unused sites.",
+    "unpunctured": "https://jacobbudnitz.com/mathematics/exact-packing-criterion-for-planar-rectangular-partitions/",
+    "wu": "https://arxiv.org/pdf/cond-mat/0607647",
+    "fisher_stephenson": "https://doi.org/10.1103/PhysRev.132.1411",
+    "byun_goddard": "https://bica.the-ica.org/Volumes/107/Reprints/BICA2025-12-Reprint.pdf"
+  }
+}

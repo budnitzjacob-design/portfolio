@@ -1,0 +1,60 @@
+{
+  "entry": {
+    "id": "four-kings",
+    "title": "Four kings, two verdicts",
+    "scope": "Lean 4.36.0 checks both decks and West’s hand by reduction. FourKings.challenge31 uses native_decide to verify all 26 exact lead totals, the heart-nine play against all six replies and the diamond-king continuation through every second lead. This trusts the compiler and runtime. The bridge model, rank compression and restriction on West’s honors are justified in the paper. C++ and DDS check the same results separately.",
+    "status": "Exact theorem checked by Lean native replay",
+    "artifacts": [
+      "manuscripts/sources/four-kings-all.pbn",
+      "manuscripts/four-kings.pdf",
+      "manuscripts/sources/four-kings-verification.zip",
+      "manuscripts/sources/four-kings.tex",
+      "manuscripts/sources/four-kings.html",
+      "manuscripts/sources/four-kings.pbn",
+      "manuscripts/sources/four-kings.csv",
+      "lean-verification/four-kings-audit.txt"
+    ]
+  },
+  "file_sha256": {
+    "manuscripts/sources/four-kings-all.pbn": "0b4cf165c505b05137753dbd9a9d9983d330b79e8308404e8b5ca5f3673dc1e2",
+    "manuscripts/four-kings.pdf": "3bda3510ee23c88e0df1fae4bac9b947861da14cb05b35227f4bd0fc8b75bb05",
+    "manuscripts/sources/four-kings-verification.zip": "285563d992c66a892da76b320ebacdbe87415bf9155f559951d6ca59570934fb",
+    "manuscripts/sources/four-kings.tex": "2abdba65039c281b8ac26c118157f3376d3a0bfa7e2c6166085ea75067057024",
+    "manuscripts/sources/four-kings.html": "c95ffacdca0fd54fc570f2c9e7d5863dee761bc7f7d5c3027ca39ae166bbd103",
+    "manuscripts/sources/four-kings.pbn": "d89f33823156b142c6711c3f1d366acffb77662d83feb2225230ef0c392ff9c4",
+    "manuscripts/sources/four-kings.csv": "a5cc797c15ee6880a7209af31c1e6801eccf3bf5e89961fb1c40ca3ed7816494",
+    "lean-verification/four-kings-audit.txt": "c893da445a58a49965a09f8917cb09bde11668e793c3033abc3feb6a9f422fc2"
+  },
+  "archive_member_sha256": {
+    "manuscripts/sources/four-kings-verification.zip": {
+      "four-kings/Kings.pbn": "d89f33823156b142c6711c3f1d366acffb77662d83feb2225230ef0c392ff9c4",
+      "four-kings/README.md": "ca91c1698d160a415d8d42ed95d102ec7a6edfb1b3cd698a44c7732e0fb154ca",
+      "four-kings/SHA256SUMS": "0aa8ed01da4745f8113e1db3a62210a93c6e9b7ffe214eda6dd222299c01dea3",
+      "four-kings/check.py": "fe86b7d4e4eb2327c73564e33502dc607b7bb241a30a940c4b6676bb39de3c5e",
+      "four-kings/deals.txt": "bbebf15444b907c66916c3afe635f72afe81e168506435ed54da65aafc8d7871",
+      "four-kings/followups.cpp": "ed06c525cfd6ef537bbf3b508f30e9badbfd22e8ed13fe6c5e3c23fe05aac0b5",
+      "four-kings/followups.txt": "a5a5cba7dc47cb974ef71019a1b0d5d1742beceb885a73470f38bceb553286f5",
+      "four-kings/four-kings-all.pbn": "0b4cf165c505b05137753dbd9a9d9983d330b79e8308404e8b5ca5f3673dc1e2",
+      "four-kings/four-kings.html": "c95ffacdca0fd54fc570f2c9e7d5863dee761bc7f7d5c3027ca39ae166bbd103",
+      "four-kings/four-kings.tex": "2abdba65039c281b8ac26c118157f3376d3a0bfa7e2c6166085ea75067057024",
+      "four-kings/leads.csv": "a5cc797c15ee6880a7209af31c1e6801eccf3bf5e89961fb1c40ca3ed7816494",
+      "four-kings/lean/KingCore.lean": "ea79641d827ac9cee270011150961eb0e9132747c62e217af5db5bacd82bd05f",
+      "four-kings/lean/Kings.lean": "acf5be115e16db29d90eb4a4975e7b229299ae106449aa3aa4450edd5b5a474b",
+      "four-kings/lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "four-kings/lean/lean.log": "9df1102109e1954fe5de7ccde5e6deb202b641a727d830127006b68ca137aef8",
+      "four-kings/lean/lean.sh": "b9487a4ff707bee2a0720148b3e39e09ac9342b582ce4107f3862b9fbe175c00",
+      "four-kings/replay.sh": "07cf373a7442fac61aa2cd94aa22d0988ccaf916b1afe46ca415616383a91c17",
+      "four-kings/replay/branches.py": "0d3cd4a7ea69356a70b92d254b5466b15b7e0d426a8e98f26c6938367ab741fa",
+      "four-kings/replay/build.py": "29d2fb5a39ecf709bf63cd188df5dbe46b771055cbad6fffe0afbbb3d00dba06",
+      "four-kings/replay/dds.py": "8a2223481710496a02d15df2303c345f6f178931874df3d77cde752d162ef051",
+      "four-kings/replay/guided.py": "f1fcbc9f91ccf67044dc6eb948d58f06a3055c688bf1eab907bedfb6b69ceafe",
+      "four-kings/replay/hunt.py": "5af84848fc9cb0d02ef72e9ce5b32e184e7be36f6f2e255b681b8d851c56d54a",
+      "four-kings/replay/lines.json": "1928c5c8a56c647266410c26ad90df835adbf77b2baf164b0e4d43d95cccefb3",
+      "four-kings/replay/lines.py": "20c31fdf14347b3b5bdc862ee7b86c52bd33ac285d3abf74fafa1e333731f61f",
+      "four-kings/replay/refine.py": "b7128d2f8aaae40f553d769aa7b032f709125312432f9e1afcea345be21c6806",
+      "four-kings/replay/template.html": "17c5471927576a32939182331026974885490b9f193d491d263a9bf0cac672f4",
+      "four-kings/thresholds.txt": "aa37be77ffc81456deacb26fbd600879af40f4caf984548c5e1f617e6f04bbab",
+      "four-kings/verify.cpp": "0f4f004bb4fd9d333ce2eef61c0d10ea94594c2208b46bcb1b60871f7c8d027f"
+    }
+  }
+}

@@ -1,0 +1,173 @@
+Four kings, two verdicts
+Release review, December 31, 2026
+
+Lean 4.36.0 checks both decks and West’s hand by reduction. FourKings.challenge31 uses native_decide to verify all 26 exact lead totals, the heart-nine play against all six replies and the diamond-king continuation through every second lead. This trusts the compiler and runtime. The bridge model, rank compression and restriction on West’s honors are justified in the paper. C++ and DDS check the same results separately.
+
+Proposition 1 and the two play decisions
+Both deals are legal and West holds K765432.K2.K2.K2. South plays 6NT. With West on lead, Deal 1 gives North–South 11 on each king and 12 on all nine other cards. The totals reverse for Deal 2. After H2 on Deal 1 only H9 preserves 12. HQ over HT or H8 over any smaller East card preserves the slam. After DK on Deal 2 only DA preserves the slam. For each East diamond, D3 or D5 followed by CA makes. No other second lead works. After DQ none works.
+
+FourKings.decks checks the 52 distinct card identifiers, four hand sizes, identical West, four kings and the suit lengths. Each allLeads test fixes each physical West card and evaluates the claimed target and one more trick. heartNine, heartReplies and diamondKing are separate checks. A completed trick removes one from the count of tricks left and subtracts one from the target precisely when the winner is North or South. For every legal choice, a declaring seat needs one successful continuation and a defending seat can refute the target with one failure. The number of unplayed cards bounds recursion. At a trick boundary an increasing bijection within each suit preserves ownership, follow-suit decisions and every comparison of ranks. Reusing the result at the same leader, target and four ordered lists of owners is therefore sound.
+
+Run sh replay.sh from the extracted four-kings directory. Then run (cd lean && sh lean.sh) with the pinned toolchain. The native_decide dependency in the axiom report is intentional. This is a native evaluation of the finite game, with the interpretation in the paper. Replaying an example continuation alone would be insufficient. The optimality of the particular complete lines selected for the viewer is checked with DDS separately.
+
+Published files
+0b4cf165c505b05137753dbd9a9d9983d330b79e8308404e8b5ca5f3673dc1e2  manuscripts/sources/four-kings-all.pbn
+3bda3510ee23c88e0df1fae4bac9b947861da14cb05b35227f4bd0fc8b75bb05  manuscripts/four-kings.pdf
+285563d992c66a892da76b320ebacdbe87415bf9155f559951d6ca59570934fb  manuscripts/sources/four-kings-verification.zip
+2abdba65039c281b8ac26c118157f3376d3a0bfa7e2c6166085ea75067057024  manuscripts/sources/four-kings.tex
+c95ffacdca0fd54fc570f2c9e7d5863dee761bc7f7d5c3027ca39ae166bbd103  manuscripts/sources/four-kings.html
+d89f33823156b142c6711c3f1d366acffb77662d83feb2225230ef0c392ff9c4  manuscripts/sources/four-kings.pbn
+a5cc797c15ee6880a7209af31c1e6801eccf3bf5e89961fb1c40ca3ed7816494  manuscripts/sources/four-kings.csv
+
+Lean declaration and dependencies
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'FourKings.decks' depends on axioms: [propext]
+'FourKings.solved' depends on axioms: [propext, Classical.choice, Quot.sound, solved._native.native_decide.ax_1_1]
+theorem FourKings.challenge31 : (valid dealA ∧ valid dealB ∧ westOK) ∧
+  (StateT.run (allLeads dealA true) ∅).fst = true ∧
+    (StateT.run (allLeads dealB false) ∅).fst = true ∧
+      (StateT.run heartNine ∅).fst = true ∧
+        (StateT.run heartReplies ∅).fst = true ∧ (StateT.run diamondKing ∅).fst = true :=
+have h := solved;
+⟨decks,
+  ⟨(Eq.mp
+              (Eq.trans
+                (Bool.and_eq_true
+                  ((StateT.run (allLeads dealA true) ∅).fst && (StateT.run (allLeads dealB false) ∅).fst &&
+                      (StateT.run heartNine ∅).fst &&
+                    (StateT.run heartReplies ∅).fst)
+                  (StateT.run diamondKing ∅).fst)
+                (congrFun'
+                  (congrArg And
+                    (Eq.trans
+                      (Bool.and_eq_true
+                        ((StateT.run (allLeads dealA true) ∅).fst && (StateT.run (allLeads dealB false) ∅).fst &&
+                          (StateT.run heartNine ∅).fst)
+                        (StateT.run heartReplies ∅).fst)
+                      (congrFun'
+                        (congrArg And
+                          (Eq.trans
+                            (Bool.and_eq_true
+                              ((StateT.run (allLeads dealA true) ∅).fst && (StateT.run (allLeads dealB false) ∅).fst)
+                              (StateT.run heartNine ∅).fst)
+                            (congrFun'
+                              (congrArg And
+                                (Bool.and_eq_true (StateT.run (allLeads dealA true) ∅).fst
+                                  (StateT.run (allLeads dealB false) ∅).fst))
+                              ((StateT.run heartNine ∅).fst = true))))
+                        ((StateT.run heartReplies ∅).fst = true))))
+                  ((StateT.run diamondKing ∅).fst = true)))
+              h).left.left.left.left,
+    ⟨(Eq.mp
+                (Eq.trans
+                  (Bool.and_eq_true
+                    ((StateT.run (allLeads dealA true) ∅).fst && (StateT.run (allLeads dealB false) ∅).fst &&
+                        (StateT.run heartNine ∅).fst &&
+                      (StateT.run heartReplies ∅).fst)
+                    (StateT.run diamondKing ∅).fst)
+                  (congrFun'
+                    (congrArg And
+                      (Eq.trans
+                        (Bool.and_eq_true
+                          ((StateT.run (allLeads dealA true) ∅).fst && (StateT.run (allLeads dealB false) ∅).fst &&
+                            (StateT.run heartNine ∅).fst)
+                          (StateT.run heartReplies ∅).fst)
+                        (congrFun'
+                          (congrArg And
+                            (Eq.trans
+                              (Bool.and_eq_true
+                                ((StateT.run (allLeads dealA true) ∅).fst && (StateT.run (allLeads dealB false) ∅).fst)
+                                (StateT.run heartNine ∅).fst)
+                              (congrFun'
+                                (congrArg And
+                                  (Bool.and_eq_true (StateT.run (allLeads dealA true) ∅).fst
+                                    (StateT.run (allLeads dealB false) ∅).fst))
+                                ((StateT.run heartNine ∅).fst = true))))
+                          ((StateT.run heartReplies ∅).fst = true))))
+                    ((StateT.run diamondKing ∅).fst = true)))
+                h).left.left.left.right,
+      ⟨(Eq.mp
+                (Eq.trans
+                  (Bool.and_eq_true
+                    ((StateT.run (allLeads dealA true) ∅).fst && (StateT.run (allLeads dealB false) ∅).fst &&
+                        (StateT.run heartNine ∅).fst &&
+                      (StateT.run heartReplies ∅).fst)
+                    (StateT.run diamondKing ∅).fst)
+                  (congrFun'
+                    (congrArg And
+                      (Eq.trans
+                        (Bool.and_eq_true
+                          ((StateT.run (allLeads dealA true) ∅).fst && (StateT.run (allLeads dealB false) ∅).fst &&
+                            (StateT.run heartNine ∅).fst)
+                          (StateT.run heartReplies ∅).fst)
+                        (congrFun'
+                          (congrArg And
+                            (Eq.trans
+                              (Bool.and_eq_true
+                                ((StateT.run (allLeads dealA true) ∅).fst && (StateT.run (allLeads dealB false) ∅).fst)
+                                (StateT.run heartNine ∅).fst)
+                              (congrFun'
+                                (congrArg And
+                                  (Bool.and_eq_true (StateT.run (allLeads dealA true) ∅).fst
+                                    (StateT.run (allLeads dealB false) ∅).fst))
+                                ((StateT.run heartNine ∅).fst = true))))
+                          ((StateT.run heartReplies ∅).fst = true))))
+                    ((StateT.run diamondKing ∅).fst = true)))
+                h).left.left.right,
+        ⟨(Eq.mp
+                (Eq.trans
+                  (Bool.and_eq_true
+                    ((StateT.run (allLeads dealA true) ∅).fst && (StateT.run (allLeads dealB false) ∅).fst &&
+                        (StateT.run heartNine ∅).fst &&
+                      (StateT.run heartReplies ∅).fst)
+                    (StateT.run diamondKing ∅).fst)
+                  (congrFun'
+                    (congrArg And
+                      (Eq.trans
+                        (Bool.and_eq_true
+                          ((StateT.run (allLeads dealA true) ∅).fst && (StateT.run (allLeads dealB false) ∅).fst &&
+                            (StateT.run heartNine ∅).fst)
+                          (StateT.run heartReplies ∅).fst)
+                        (congrFun'
+                          (congrArg And
+                            (Eq.trans
+                              (Bool.and_eq_true
+                                ((StateT.run (allLeads dealA true) ∅).fst && (StateT.run (allLeads dealB false) ∅).fst)
+                                (StateT.run heartNine ∅).fst)
+                              (congrFun'
+                                (congrArg And
+                                  (Bool.and_eq_true (StateT.run (allLeads dealA true) ∅).fst
+                                    (StateT.run (allLeads dealB false) ∅).fst))
+                                ((StateT.run heartNine ∅).fst = true))))
+                          ((StateT.run heartReplies ∅).fst = true))))
+                    ((StateT.run diamondKing ∅).fst = true)))
+                h).left.right,
+          (Eq.mp
+              (Eq.trans
+                (Bool.and_eq_true
+                  ((StateT.run (allLeads dealA true) ∅).fst && (StateT.run (allLeads dealB false) ∅).fst &&
+                      (StateT.run heartNine ∅).fst &&
+                    (StateT.run heartReplies ∅).fst)
+                  (StateT.run diamondKing ∅).fst)
+                (congrFun'
+                  (congrArg And
+                    (Eq.trans
+                      (Bool.and_eq_true
+                        ((StateT.run (allLeads dealA true) ∅).fst && (StateT.run (allLeads dealB false) ∅).fst &&
+                          (StateT.run heartNine ∅).fst)
+                        (StateT.run heartReplies ∅).fst)
+                      (congrFun'
+                        (congrArg And
+                          (Eq.trans
+                            (Bool.and_eq_true
+                              ((StateT.run (allLeads dealA true) ∅).fst && (StateT.run (allLeads dealB false) ∅).fst)
+                              (StateT.run heartNine ∅).fst)
+                            (congrFun'
+                              (congrArg And
+                                (Bool.and_eq_true (StateT.run (allLeads dealA true) ∅).fst
+                                  (StateT.run (allLeads dealB false) ∅).fst))
+                              ((StateT.run heartNine ∅).fst = true))))
+                        ((StateT.run heartReplies ∅).fst = true))))
+                  ((StateT.run diamondKing ∅).fst = true)))
+              h).right⟩⟩⟩⟩⟩
+'FourKings.challenge31' depends on axioms: [propext, Classical.choice, Quot.sound, solved._native.native_decide.ax_1_1]

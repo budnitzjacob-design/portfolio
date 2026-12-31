@@ -1,0 +1,221 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.9in,footskip=30pt]{geometry}
+
+% Align the title with the top text margin, give wrapped lines room, and match
+% title-to-author and credit-to-abstract spacing.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@}{\global\topskip14\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title position}{}}
+\patchcmd{\@settitle}{\baselineskip14\p@}{\baselineskip20\p@}{}{\PackageError{reading-edition}{Cannot adjust AMS title line spacing}{}}
+% If the last title line contains tall/deep math (e.g. \le or \R^3), uncomment:
+% \pretocmd{\@setauthors}{\vspace*{2.5pt}}{}{\PackageError{reading-edition}{Cannot position author}{}}
+\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{LuminalGreen}{HTML}{2FAA6E}
+\definecolor{ResultBlue}{HTML}{205DA1}
+\usepackage[colorlinks=true,linkcolor=ResultBlue,citecolor=black,urlcolor=black]{hyperref}
+% Use \resultref{Lemma}{lem:example} after \label{lem:example}.
+\DeclareRobustCommand{\resultref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\pdfstringdefDisableCommands{\def\resultref#1#2{#1 \ref{#2}}}
+\usepackage{fancyhdr}
+
+% Colons after theorem-like labels (Theorem, Lemma, Proposition, Corollary, etc.).
+\newtheoremstyle{archivecolon}{8pt}{8pt}{\itshape}{}{\bfseries}{:}{.5em}{}
+\newtheoremstyle{archivedefcolon}{8pt}{8pt}{\normalfont}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{archivecolon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{archivedefcolon}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% Unnumbered sections with two line spaces above and one below.
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{\baselineskip}{0.01pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.5\baselineskip}{0.01pt}{\normalsize\bfseries}}
+\makeatother
+
+% Paragraph spacing (one full line, no indent), display-equation spacing
+% (one full line above and below), and list spacing (3/4 line space before and after).
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\setlength{\skip\footins}{16pt}
+\appto\normalsize{%
+  \setlength{\abovedisplayskip}{\baselineskip}%
+  \setlength{\belowdisplayskip}{\baselineskip}%
+  \setlength{\abovedisplayshortskip}{\baselineskip}%
+  \setlength{\belowdisplayshortskip}{\baselineskip}%
+}
+\setlist[itemize,enumerate]{%
+  topsep=-0.25\baselineskip,%
+  partopsep=0pt,%
+  parsep=0.35\baselineskip,%
+  itemsep=0.25\baselineskip,%
+  leftmargin=1.8em%
+}
+
+% Centered page numbers with at least one full line of clearance above them.
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\title{\LARGE\bfseries Four kings, two verdicts}
+\author{Jacob Budnitz}
+\date{December 31, 2026}
+\makeatletter
+\renewcommand{\@setdate}{\@date\@addpunct{.}}
+\makeatother
+% Leave the AMS abstract skip intact for a full line below the credit.
+\makeatletter
+\apptocmd{\@setauthors}{%
+  \nointerlineskip
+  \vbox to 0pt{\vskip 5pt
+    \hbox to \textwidth{\hfil\normalfont\small\itshape
+      Compute sponsored by \href{https://www.luminal.com/}{\textcolor{LuminalGreen}{Luminal}}\hfil}%
+    \vss}%
+}{}{\PackageError{reading-edition}{Cannot position partnership credit}{}}
+\makeatother
+\hypersetup{pdftitle={Four kings, two verdicts},pdfauthor={Jacob Budnitz},
+ pdfsubject={A double-dummy construction for Additional Challenge 31}}
+\definecolor{redcard}{HTML}{A52A37}
+\definecolor{teal}{HTML}{14545A}
+\newcommand{\spad}{\ensuremath{\spadesuit}}
+\newcommand{\hear}{\textcolor{redcard}{\ensuremath{\heartsuit}}}
+\newcommand{\diam}{\textcolor{redcard}{\ensuremath{\diamondsuit}}}
+\newcommand{\club}{\ensuremath{\clubsuit}}
+\newcommand{\hand}[5]{%
+  \begin{tabular}{@{}l@{\hskip 3pt}l@{}}
+    \multicolumn{2}{@{}l}{\sffamily\bfseries\footnotesize\color{teal}#1}\\
+    \spad &\ifstrempty{#2}{\textemdash}{\texttt{#2}}\\
+    \hear &\texttt{#3}\\
+    \diam &\texttt{#4}\\
+    \club &\texttt{#5}
+  \end{tabular}}
+\newcommand{\west}{\hand{West}{K765432}{K2}{K2}{K2}}
+\newcommand{\board}[5]{%
+  \begin{minipage}[t]{.475\linewidth}
+  \centering\small
+  \textbf{\sffamily\strut #1}\par
+  \vspace{4pt}{\color{teal}\hrule height .7pt}\vspace{4pt}%
+  \begin{tabular*}{\linewidth}{@{}p{.31\linewidth}@{\extracolsep{\fill}}cp{.31\linewidth}@{}}
+    \multicolumn{3}{c}{\makebox[57pt][l]{#2}}\\[2pt]
+    \west&\textsf{\textbf{6NT}}&\hfill #3\\[2pt]
+    \multicolumn{3}{c}{\makebox[57pt][l]{#4}}
+  \end{tabular*}\par
+  \vspace{4pt}{\color{teal}\hrule height .7pt}\vspace{4pt}%
+  {\sffamily\small #5}
+  \end{minipage}}
+\newcommand{\www}[2]{\href{#1}{\textcolor{ResultBlue}{#2}}}
+\begin{document}
+% Leave a full line of clearance above the page number.
+\setlength{\footskip}{30pt}
+% Set display skips here because amsart resets the preamble values.
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
+\setlength{\abovedisplayshortskip}{\baselineskip}
+\setlength{\belowdisplayshortskip}{\baselineskip}
+\begin{abstract}
+South needs twelve tricks in no-trump. West holds the same thirteen cards on two deals.
+On the first, any king holds South to eleven tricks and any other lead allows exactly twelve.
+On the second, all thirteen verdicts reverse. The two deals answer Carl'Alberto Magri's
+Additional Challenge 31. With all four hands visible, a reader can try any lead and
+check the play trick by trick.
+\end{abstract}
+\maketitle
+\thispagestyle{fancy}
+\vspace{\dimexpr-3.5\baselineskip+14pt\relax}
+
+\section{Which card would you lead?}
+Magri asks for one West hand with four kings and no singleton~\cite{challenge}. His own solution is due to appear in \emph{Double Dummy Corner}. We give an independent construction.
+South declares six no-trumps (6NT) with North as dummy. Both sides play optimally
+with all hands in view. T denotes the ten and a dash denotes a void.
+
+\noindent\board{Deal 1\enspace$\cdot$\enspace Lead a king}
+{\hand{North}{Q}{AJ9}{AT987653}{Q}}
+{\hand{East}{J8}{T76543}{J4}{J73}}
+{\hand{South}{AT9}{Q8}{Q}{AT98654}}
+{King\enspace 11 tricks\qquad Other lead\enspace 12}%
+\hfill
+\board{Deal 2\enspace$\cdot$\enspace Lead low}
+{\hand{North}{QJT9}{QT43}{AJ74}{A}}
+{\hand{East}{}{J98765}{T986}{653}}
+{\hand{South}{A8}{A}{Q53}{QJT9874}}
+{King\enspace 12 tricks\qquad Other lead\enspace 11}
+
+\section{Two narrow escapes}
+\textbf{Deal 1.} West leads the \hear2. Which of dummy's three hearts keeps the slam alive?
+Only the \hear9. If East covers with the ten, South wins with the queen. Otherwise,
+South plays the eight and the nine wins. On Deal 2 the same lead forces out South's
+bare ace, with West's king still guarding the suit.
+
+\textbf{Deal 2.} West leads the \diam K. Dummy must win with the ace and South must
+play the three or five. Now there is exactly one winning lead from dummy, the \club A.
+It clears the way to run South's long clubs once West's king has gone. This works
+against each of East's four plays to the first trick.
+
+\www{https://jacobbudnitz.com/manuscripts/sources/four-kings.html}{Try all thirteen leads}
+and compare a complete line of best play on the two deals.
+\newpage
+\section{Constructing the pair}
+If West holds consecutive ranks in a suit, leading either gives the same result.
+Exchange the two cards throughout play. They never meet on one trick and no
+rank lies between them, so the exchange preserves legal moves and trick winners.
+It pairs the strategies after the two leads. Thus West cannot hold an ace or queen,
+since either would be equivalent to the adjacent king.
+
+West's six low spades form one run, leaving eight lead classes, two per suit.
+For Deal 1 we fixed the spades and varied the other suits. On Deal 2 we first
+found a layout allowing thirteen tricks on the \club K. Exchanging East's \diam5
+for South's \diam T removed the overtrick.
+
+\section{Verification}
+\begin{proposition}\label{prop:values}
+The totals under both diagrams are exact for every lead. The two
+escapes preserve twelve tricks, and the compulsory choices stated above are necessary.
+\end{proposition}
+\begin{proof}
+For a position and target $t$, ask whether North--South can still take at least $t$
+tricks. The answer is yes for $t=0$ and no when $t$ exceeds the tricks left.
+Otherwise try the legal cards, following suit when possible. Use \emph{some} on a
+declaring turn and \emph{every} on a defending turn. After four cards, the highest in
+the suit led wins and leads next. Subtract one from $t$ exactly when North or South
+wins. Induction on the cards left proves this test.
+
+Between tricks, a suit is determined for this purpose by its list of owners in
+rank order. Matching corresponding live ranks preserves every legal play and
+comparison. Thus the four lists, next leader and target suffice to reuse an answer.
+For each of the 26 leads the C++ program confirms the stated target
+and rules out one more trick. A second program tests all three heart
+responses, all six replies to the nine, and all four diamond responses. After the
+\diam A it tries all $4\cdot3$ East--South plays and all twelve second leads.
+\end{proof}
+
+DDS~\cite{dds} agrees with \resultref{Proposition}{prop:values}. In the
+\www{https://jacobbudnitz.com/manuscripts/sources/four-kings-verification.zip}{source archive},
+Lean 4.36.0 checks the decks by reduction and replays all lead totals and both
+escapes by \texttt{native\_decide}, trusting the compiler and runtime. The bridge rules
+and rank reduction are justified above.
+
+\section{Contributions and use of artificial intelligence}
+Jacob Budnitz chose bridge for investigation and directed the use of symmetry,
+reusable search programs and independent checks. OpenAI Codex designed and ran
+the searches, refined the second deal, adapted and ran the verifiers, compared
+earlier examples and drafted the manuscript and interactive replay.
+
+\begin{thebibliography}{9}
+\bibitem{challenge} C.~Magri, Additional Challenge 31, H.~Darwen (ed.),
+\www{https://www.doubledummy.net/}{Double Dummy Corner}, December 2026.
+\bibitem{dds} DDS contributors, \www{https://github.com/dds-bridge/dds}{Double Dummy Solver},
+version 2.9.0.
+\end{thebibliography}
+\end{document}

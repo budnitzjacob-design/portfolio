@@ -1,0 +1,84 @@
+{
+  "entry": {
+    "id": "exact-lattice-packing-test-for-orthogonal-rectangular-sheets",
+    "title": "An Exact Lattice Packing Test for Orthogonal Rectangular Sheets",
+    "scope": "Exact feasibility for prescribed square counts by normal, edge counts by direction, singleton counts, and cellwise square quota intervals in separated thickness-one rectangular lattice cells. All three sheet normals may occur.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-lattice-packing-test-for-orthogonal-rectangular-sheets.pdf",
+      "manuscripts/sources/exact-lattice-packing-test-for-orthogonal-rectangular-sheets.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Sheets.route_pairs",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Sheets.directions_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Sheets.group_counts_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Sheets.owned_counts",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Sheets.placed_sheets_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Sheets.seven_flags",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Sheets.arithmetic_test_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Sheets.two_flags_necessary",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Sheets.three_sheet_example"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 checked the full located-packing equivalence, the seven-case reduction, and the sharp three-sheet example. Seven source modules compiled and passed standalone kernel replay against 129 unchanged, previously checked dependencies. Direct lattice-site enumeration agreed on 412,264 inventories across 267 sheet families."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Sheets.route_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Sheets.directions_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Sheets.group_counts_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Sheets.owned_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Sheets.placed_sheets_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Sheets.seven_flags": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Sheets.arithmetic_test_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Sheets.two_flags_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Sheets.three_sheet_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the exact directional inventory criterion across the three sheet normals, the seven-case reduction, and the sharp need for two odd reservations.",
+    "planar": "https://jacobbudnitz.com/mathematics/exact-packing-criterion-for-planar-rectangular-partitions/",
+    "even_spatial": "https://jacobbudnitz.com/mathematics/arithmetic-test-for-oriented-packing-in-even-rectangular-partitions/",
+    "aamand_et_al": "https://doi.org/10.4230/LIPIcs.SoCG.2022.1",
+    "pak_yang": "https://mathcs.bethel.edu/yang/papers/domino.pdf",
+    "milet_saldanha": "https://arxiv.org/abs/1411.1793"
+  }
+}

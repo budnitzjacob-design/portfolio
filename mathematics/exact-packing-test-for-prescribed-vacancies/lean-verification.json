@@ -1,0 +1,97 @@
+{
+  "entry": {
+    "id": "exact-packing-test-for-prescribed-vacancies",
+    "title": "An Exact Packing Test for Rectangular Cells with Prescribed Vacancies",
+    "scope": "Exact feasibility for cubes and edges by axis in disjoint three-dimensional rectangular cells of arbitrary widths. Each odd-volume cell has one prescribed vacancy and every even-volume cell is filled. Cube counts obey local intervals and a global total.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-packing-test-for-prescribed-vacancies.pdf",
+      "manuscripts/sources/exact-packing-test-for-prescribed-vacancies.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.fixed_rows_iff",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyCells.cell_tag_admissible",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyCells.exact_cell_iff",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyCells.pooled_volume",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyCells.inventory_iff",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyCells.placed_cell_iff",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyCells.placed_inventory_iff",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyCells.assembly_iff",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyCells.assembled_vacancies_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyCells.volume_test_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyCells.prescribed_vacancies_can_bind"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verified both directions for the actual placed packing, the cube intervals, and the two-box example. Five new modules compiled and passed standalone kernel replay against 139 unchanged sources. Site enumeration matched 961 cube-quota inventories from 430 families of one to four cells."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.fixed_rows_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyCells.cell_tag_admissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyCells.exact_cell_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyCells.pooled_volume": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyCells.inventory_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyCells.placed_cell_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyCells.placed_inventory_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyCells.assembly_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyCells.assembled_vacancies_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyCells.volume_test_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyCells.prescribed_vacancies_can_bind": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the pooled 3D criterion with prescribed vacancies, directional edge totals, and local cube intervals.",
+    "single_box": "https://jacobbudnitz.com/mathematics/exact-directional-edge-and-cube-packings-in-rectangular-grids/",
+    "single_vacancy": "https://jacobbudnitz.com/mathematics/single-vacancy-in-odd-lattice-boxes/",
+    "saturation": "https://jacobbudnitz.com/mathematics/exact-test-for-saturated-edge-packings-in-rectangular-cells/",
+    "wu": "https://arxiv.org/abs/cond-mat/0607647",
+    "fisher_stephenson": "https://doi.org/10.1103/PhysRev.132.1411",
+    "erde": "https://arxiv.org/abs/2404.03950"
+  }
+}

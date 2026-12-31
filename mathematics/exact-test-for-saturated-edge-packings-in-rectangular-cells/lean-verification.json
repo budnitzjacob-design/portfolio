@@ -1,0 +1,91 @@
+{
+  "entry": {
+    "id": "exact-test-for-saturated-edge-packings-in-rectangular-cells",
+    "title": "An Exact Test for Saturated Edge Packings in Rectangular Lattice Cells",
+    "scope": "Exact feasibility at saturation for cubes, direction-prescribed edges, and singletons in separated three-dimensional rectangular lattice cells. Width parities are arbitrary and cube quotas are fixed cell by cell.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-test-for-saturated-edge-packings-in-rectangular-cells.pdf",
+      "manuscripts/sources/exact-test-for-saturated-edge-packings-in-rectangular-cells.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.distribute_pairs",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.compress",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.rows_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.cell_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.placed_saturation_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.flag_test_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.placed_seven_case_test",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.seven_choices",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.sample_placement",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.sample_two_repairs"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 checked both implications for actual placed packings, the seven-case reduction, and the example requiring exactly two repairs. Seven new modules compiled and passed standalone kernel replay against 128 unchanged, previously checked dependencies. Site enumeration agreed with the criterion on 35 single cells, 630 pairs, and 300 sampled triples."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.distribute_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.compress": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.rows_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.cell_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.placed_saturation_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.flag_test_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.placed_seven_case_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.seven_choices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.sample_placement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Saturated.sample_two_repairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for this pooled saturation criterion at arbitrary width parities and fixed cellwise cube quotas. The zero-to-two repair argument extends the earlier rectangular sheet method.",
+    "single_box": "https://jacobbudnitz.com/mathematics/exact-directional-edge-and-cube-packings-in-rectangular-grids/",
+    "sheets": "https://jacobbudnitz.com/mathematics/exact-lattice-packing-test-for-orthogonal-rectangular-sheets/",
+    "erde": "https://arxiv.org/abs/2404.03950",
+    "aamand_et_al": "https://doi.org/10.4230/LIPIcs.SoCG.2022.1",
+    "pak_yang": "https://mathcs.bethel.edu/yang/papers/domino.pdf",
+    "milet_saldanha": "https://arxiv.org/abs/1410.7693"
+  }
+}

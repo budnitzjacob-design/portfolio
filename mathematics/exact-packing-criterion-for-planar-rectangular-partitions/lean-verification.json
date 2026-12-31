@@ -1,0 +1,72 @@
+{
+  "entry": {
+    "id": "exact-packing-criterion-for-planar-rectangular-partitions",
+    "title": "An Exact Packing Criterion for Prescribed Planar Rectangular Partitions",
+    "scope": "An exact feasibility criterion for prescribed counts of horizontal dominoes, vertical dominoes, squares, and singletons in any given rectangular partition of a planar site grid, including per-cell square quota intervals and a global square total.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-packing-criterion-for-planar-rectangular-partitions.pdf",
+      "manuscripts/sources/exact-packing-criterion-for-planar-rectangular-partitions.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Planar.pool_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Planar.partition_fixed",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Planar.partition_total",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Planar.placed_fixed",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Planar.placed_total",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Planar.placed_range",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Planar.planar_parity_sharp"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 checked the full located-packing equivalences and the sharpness example. Six source modules compiled and passed standalone kernel replay against 124 unchanged, previously checked dependencies. Direct lattice-site enumeration agreed on 202,678 inventory decisions across 1,640 quota cases."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Planar.pool_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Planar.partition_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Planar.partition_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Planar.placed_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Planar.placed_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Planar.placed_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.Planar.planar_parity_sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the pooled mixed-inventory criterion, its saturation parity test, and its extension to cellwise square quota intervals.",
+    "local": "https://jacobbudnitz.com/mathematics/explicit-mixed-directional-packing-criteria-for-rectangles/",
+    "even_spatial": "https://jacobbudnitz.com/mathematics/arithmetic-test-for-oriented-packing-in-even-rectangular-partitions/",
+    "aamand_et_al": "https://doi.org/10.4230/LIPIcs.SoCG.2022.1",
+    "oh": "https://arxiv.org/abs/1901.07847",
+    "byun_goddard": "https://arxiv.org/abs/2502.05918"
+  }
+}

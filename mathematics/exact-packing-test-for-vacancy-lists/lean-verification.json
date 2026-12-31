@@ -1,0 +1,97 @@
+{
+  "entry": {
+    "id": "exact-packing-test-for-vacancy-lists",
+    "title": "An Exact Packing Test for Lists of Allowed Vacancies",
+    "scope": "Exact feasibility for prescribed directional edge totals and cube quotas in disjoint three-dimensional rectangular lattice cells. Each odd-volume cell must leave one site vacant from its own list. Every even-volume cell is filled.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-packing-test-for-vacancy-lists.pdf",
+      "manuscripts/sources/exact-packing-test-for-vacancy-lists.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.class_hall",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.scalar_iff",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.scalar_rows",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.four_counts_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.ranged_counts",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.phase_complete",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.halve_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.selection_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.choices_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.choices_volume_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.added_corner_can_restore_feasibility"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verified the packing equivalence, the volume equation, and the two-cell example. Five new modules passed standalone kernel replay against 144 unchanged sources. An independent audit checked 12,000 class assignment cases and 547 cube-quota inventories."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.class_hall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.scalar_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.scalar_rows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.four_counts_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.ranged_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.phase_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.halve_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.selection_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.choices_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.choices_volume_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.VacancyChoices.added_corner_can_restore_feasibility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the arbitrary-vacancy-list criterion and its reduction to two parity cases with a constant number of arithmetic comparisons after aggregating the input.",
+    "pinned_vacancies": "https://jacobbudnitz.com/mathematics/exact-packing-test-for-prescribed-vacancies/",
+    "single_vacancy": "https://jacobbudnitz.com/mathematics/single-vacancy-in-odd-lattice-boxes/",
+    "hall": "https://doi.org/10.1112/jlms/s1-10.37.26",
+    "wu": "https://arxiv.org/abs/cond-mat/0607647",
+    "priezzhev_ruelle": "https://doi.org/10.1103/PhysRevE.77.061126",
+    "erde": "https://arxiv.org/abs/2404.03950"
+  }
+}

@@ -1,0 +1,97 @@
+Optimal Sphere Coverings with 9, 13 and 32 Caps
+31 December 2026
+Lean 4.36.0 and Mathlib v4.36.0
+
+Lean 4.36.0 proves the sharp cosine and angular thresholds and strict radian bounds for all three sizes, allowing arbitrary centers. The nine declarations use only propositional extensionality, classical choice and quotient soundness. The entry modules were recompiled against cached dependencies. The degree approximations and figure are numerical.
+The audit files were run separately after Lake checked the original cache traces and the three final entry modules were recompiled. This review did not rebuild every dependency from source.
+
+Caps.dual_tammes_9_possible (B : ℝ) : Caps.possible 9 B ↔ B ≤ Caps.B9
+'Caps.dual_tammes_9_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Caps.dual_tammes_9_exact (R : ℝ) : Caps.angular 9 R ↔ Real.arccos Caps.B9 ≤ R
+'Caps.dual_tammes_9_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Caps.dual_tammes_9_radius_rad : 80073 / 100000 < Real.arccos Caps.B9 ∧ Real.arccos Caps.B9 < 80074 / 100000
+'Caps.dual_tammes_9_radius_rad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Caps.dual_tammes_13_possible (B : ℝ) : Caps.possible 13 B ↔ B ≤ Caps.B13
+'Caps.dual_tammes_13_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Caps.dual_tammes_13_exact (R : ℝ) : Caps.angular 13 R ↔ Real.arccos Caps.B13 ≤ R
+'Caps.dual_tammes_13_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Caps.dual_tammes_13_radius_rad : 64696 / 100000 < Real.arccos Caps.B13 ∧ Real.arccos Caps.B13 < 64697 / 100000
+'Caps.dual_tammes_13_radius_rad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Caps.dual_tammes_32_possible (B : ℝ) : Caps.possible 32 B ↔ B ≤ Caps.B32
+'Caps.dual_tammes_32_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Caps.dual_tammes_32_exact (R : ℝ) : Caps.angular 32 R ↔ Real.arccos Caps.B32 ≤ R
+'Caps.dual_tammes_32_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Caps.dual_tammes_32_radius_rad : 39601 / 100000 < Real.arccos Caps.B32 ∧ Real.arccos Caps.B32 < 39604 / 100000
+'Caps.dual_tammes_32_radius_rad' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SHA-256 for the source package members
+bc89afb27c0e224713544c28783d3d5623701342acb4ced1b1c90b39184d3883  Angles.lean
+fc27d549d16a5e30e7aa8626e1609584e9409a679d383a8827386d0c3bfa267d  Arc.lean
+6bca76863e758837ccddb542d55ba5ec8e5d25eea4586bdfb1532e2687531312  Audit13.lean
+975a70e42a074c2a736f410dab411dded37b58f6c05daab316fe3e3d028d4e04  Audit32.lean
+b65c985eaa2bad92d3def00e3db423d9b8efc528666f04787da6f71397497d90  Audit9.lean
+4def04a36d3b7eff6ca15c3119a6fc8bac71aaa44e0280fc7815fbb412f99483  Budget.lean
+824587af17191e1e191c18e58fd31b72b70d89d3f295692872aadce61a9e2a08  Counting.lean
+2172fce8f5929bfef1405d883a9c5e0b358963f01467096da96d61521226d0b1  Dual.lean
+6164c0b23400ca0e75ae79cb63a41177afb77022c8e1e8c2e1beb7855b9f8f17  DualTammes13.lean
+be0189392e6eca4b1e0061e5b551d04cff5e71f872ffd567e437b0ef8a72d582  DualTammes13CompTreesA.lean
+334c0a6d85c254437434c876544835e6b7ab40214daaa47c9cdef37f29f4bc2f  DualTammes13CompTreesB.lean
+7e33f8e43408dcd2585523a459d8525a79a1ab0724ef68951672f80c462eadd7  DualTammes13CompTreesC.lean
+a40f5d8157f41a3c1ef551ac43a344f094831b705f05d86e4b3c865e603d6112  DualTammes13Competitors.lean
+8c2954e3468e98b6e3f95b6721518b555ae17a66dbf96acc96e602c3c04ee573  DualTammes13DegTrees.lean
+98be82e9b471827655db251f6b327be6f53a3ae5db136af57c8f8053257e70d7  DualTammes13DegreeBounds.lean
+c2a5e9150e231e118c026891f5f3b4dc037ac452eddc747bf8c2638a9a2a6cb5  DualTammes13Graph.lean
+ce66f64bf70297f1d688429a3f443c8ace3546e846ed8ffc47c9574ee348a5cf  DualTammes13GraphCertsA.lean
+4a76347b0ae92ed54accb6afa3ef03549ce7ce5bb041bd991f3af538ce9a9a24  DualTammes13GraphCertsB.lean
+4be285fd52d2cd4806d5a349f38dd3c13f5cd49b6d4e5a08b8c36e7585ed0398  DualTammes13GraphEngine.lean
+9de1e0b039479c6c99d02e1ee855df62b471df0eecb76c990936a8fa556b0a86  DualTammes13Opt.lean
+fdaabc238aa46aa7bdd02d095b9e5edb3f14bdf90b6054489031210d197c684f  DualTammes13OptKKT.lean
+a6f825e5852cb10f02874062f2bc06101505351e590affb30f6cc9917a7a60be  DualTammes13OptTreesA.lean
+327040366fc9dd54dd664eacccb34e99e026ee54683765122ea05160af0a5871  DualTammes13OptTreesB.lean
+bed444779a338fd818bb87174a04de3112936def8ac1cb126e9c48fd734df9c4  DualTammes13PalTrees.lean
+167ab3a383d6d91a01d90782b239f6c088ad941b2fb9a64da6550a16e9ed7e66  DualTammes13Upper.lean
+a9244ec362ab858308b17c7a42bb81a5479e3a4263ad44c44efb914d4efc28b7  DualTammes32.lean
+477203c372c1c5e902bfb2abc381cb67af7f71dce226e5734a5af9f7f0cd84ff  DualTammes32Bounds.lean
+5fd11f8a6fc7e556d195948505aa9712d8ed42dcbe07ce5dd44c52f5bf3e7279  DualTammes32Faces.lean
+a87723b5e9f77eb706c4051c84de03cffacb4814afbe32dce46547d7aa88dfd8  DualTammes32Lower.lean
+5db23e09db617ef48443c9db300141e77471ffc7f64900d6845c81775029971b  DualTammes32Upper.lean
+25caff7c75d17f92fa3936a43a56f564fd2ad311dcf9bdb0a310c517fba16381  DualTammes9.lean
+e7f439a9b986677ecae3bc1b36575d85ec8aac600443b8fe95e6859bbc17ce9b  DualTammes9Bounds.lean
+fca912dd3d608d6c63b3ecb38594f9c7e2df748b5c69113719a238b49e03531a  DualTammes9CompTreesA.lean
+94daeec569048b14be5bf2c5b7d961a1da1aba6039adc8235d97294cf18bc95d  DualTammes9CompTreesB.lean
+6535a0aeec369c527150b195d733647da2533d9df1ccdbef27b79bd768fcfa4b  DualTammes9CompTreesC.lean
+3071c21b49463a0b582f16393a311520e43e552fe92e9fa6fec96da517cb4cf9  DualTammes9Competitors.lean
+31317e04149b96a2fd7827c05e98fa7ebd27b5f01282ff84c421f6c31d4bff69  DualTammes9Dual.lean
+275b40171c828ebab2acfe40a9fc1c8e8f86b58e47d4b6a41b711de5f5719186  DualTammes9Graph.lean
+2cf7d452140527548fd7a37010c8fd91e958030f903d24db505c6ac3a959b842  DualTammes9GraphCerts.lean
+c4923812ab12a7f432ae2ac86e84ef8f5aacc7fdb537104e14370c5e406d8e7c  DualTammes9TreesA.lean
+aac54376d34818401bd41564ab83b237de33e53b3fd9e54f9895440034eec39d  DualTammes9TreesB.lean
+22165f50da72a3a8e19bb6be1d8cbee808dcfab2788143cb953f6d8e0faf1569  DualTammes9TreesC.lean
+e343e32867b49d1642589073e4d8cb9b18ec2e455b1e811500e14fd654df49e2  DualTammes9Type49.lean
+2d62a601a3df50ca5fc75a58e1f611d5ee3659686e65d9d115aa77dfdd98f7fa  DualTammes9Upper.lean
+d53ba38690a2572e39505c31d7a25caea09ca0dc8e434b27c9b1922f2bee92b0  Edge.lean
+7fda61377364035f764cc494dd5397c57c463964c146ded35ae48435a964e948  Estimate.lean
+015db8ffcd5bece3e7a4e503d503f7fdfe742d82e4cd777d81ad51968f1eba33  ExactCaps.lean
+40382a074d53ff3b2bf59bbb9b105eaeada89870ea93f139fd5cab0734401b82  FaceTree.lean
+63bad2f708fb4840b6f544bb32d5d99fa369954399e8eb82aca230a700783232  FaceVerifier.lean
+3378ef8045b1fc532541b6fed1f0ddee29f87354c1cd22bc66da73901d0f3cff  FastFaceTree.lean
+cf727cee25774dc4899e53a1385015ddb354ad1fe71a115d1448a0f22c864a0c  General.lean
+c5236ed5f76a6b7eb6936e7a6410427d96fb1c950fc2f17ee1f63b235409d7a2  Groups.lean
+ecd50d5ccf140f7e0ffab5090c741691ef0ad04fa83168c839ebd7f6bcae689a  Hull.lean
+551f2696f09003e8309d97905483899ce8658cd2501e4b36910e757a518b9c34  Links.lean
+613a1e8d51892a0d152402dc1c2959ca569fa996e0f20fffb44ee5d374a0f133  Model.lean
+6e28f3b40455ee72e74947da3f60790c6c6fc920f4ec943248c08caa947210bc  NewtonCert.lean
+126c828068db721532e8517fca81224ac194ba407816a9db0f568e1fb47f2dbc  Perturb.lean
+7d06ccf5126074d0604ee4d0239854e75c898f132c17a61baaaa1088b8d3bad0  README.md
+c9175c73f1cb8e8c317b8ffdacf5c28eb70d83966954978d153d3fde06bcf4ef  Slice.lean
+955c7b644ff52e4e5172484773503b682905956fc039de571a4606caea02b45b  audit.txt
+dcaf6acc833b0eb213a1609a3f141992ea5122f446053a531d61813be5289250  figure.py
+78066b9919e5743cf5f57c612dfb6ae7eec1815fc25293507bacaa87964e7de3  geometry.py
+5db4ed3cbd491f58e607f275033c1ae8a0d191628b043d6cf09805745c55de38  geometry.txt
+d25dd38683be9766888bf892a72536fd00829a1b4e6a1d07ffa4866cd7dc460d  hulls.svg
+b8c92246419759823d35dd1d6d3e70ec904d2fc12a890a613c3ea403220a3f3e  hulls.tex
+c8067d17b5ae1a2a4d78ec2b86553036ec20b465568b4437c4d19e0cbf69ef91  lake-manifest.json
+5bc298b46a2f8c3aa7d198298ed2ca3d932651b86c9d18327bcdfc0720014d08  lakefile.toml
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+a28191b40e7fa51a8c83ff3e95df7d8dd59c58b6c13ba190d2884eda66c2a4fc  paper.tex
+9254c4cd38fcbe92d4492426244da1edcb003afe686d13bd44fa835bfba0eee8  replay.sh

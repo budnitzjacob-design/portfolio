@@ -1,0 +1,79 @@
+{
+  "entry": {
+    "id": "one-adjacent-pair-suffices-for-directional-packing",
+    "title": "One Adjacent Pair Suffices for Directional Packing in Even Rectangular Partitions",
+    "scope": "An exact criterion for prescribed cube counts, all three square orientations, all three edge directions, and singletons in any prescribed partition into even-sided rectangular cells.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/one-adjacent-pair-suffices-for-directional-packing.pdf",
+      "manuscripts/sources/one-adjacent-pair-suffices-for-directional-packing.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.fixed_cube_partition_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.free_cube_partition_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.one_pair_suffices",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.located_fixed_cube_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.located_free_cube_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.assemble_located",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.one_pair_sharp",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.located_sharp_example"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 compiled 125 modules from source. Kernel replay checked both located equivalences, the replacement theorem, assembly, and the sharpness example. Direct site enumeration matched 88 fixed-cube profile sets and 45 total-cube profile sets."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.fixed_cube_partition_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.free_cube_partition_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.one_pair_suffices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.located_fixed_cube_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.located_free_cube_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.assemble_located": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.one_pair_sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.located_sharp_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the replacement of every two double-block profiles by four single-block profiles and the resulting two-parameter classification for prescribed even rectangular partitions.",
+    "single_box": "https://jacobbudnitz.com/mathematics/mixed-directional-packings-in-even-rectangular-grids/",
+    "directional_partitions": "https://jacobbudnitz.com/mathematics/linear-time-directional-packing-in-rectangular-partitions/",
+    "erde": "https://arxiv.org/abs/2404.03950",
+    "filmus_et_al": "https://doi.org/10.37236/11862",
+    "pak_yang": "https://mathcs.bethel.edu/yang/papers/domino.pdf",
+    "bower_michael": "https://doi.org/10.37236/1848"
+  }
+}

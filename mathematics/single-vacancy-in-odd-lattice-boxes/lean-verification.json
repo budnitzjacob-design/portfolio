@@ -1,0 +1,108 @@
+{
+  "entry": {
+    "id": "single-vacancy-in-odd-lattice-boxes",
+    "title": "Where Can the Single Vacancy Be in an Odd Lattice Box?",
+    "scope": "Exact cube and directional edge packing of an arbitrary odd-sided three-dimensional lattice box with one prescribed vacant site. The theorem includes interior positions and counts all possible vacancy sites for a feasible inventory.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/single-vacancy-in-odd-lattice-boxes.pdf",
+      "manuscripts/sources/single-vacancy-in-odd-lattice-boxes.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.parity_of_hole",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.hole_cover_of_volume",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.sum_cube",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.cell_sep",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.center_arithmetic",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.center_fill",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.bits_of_test",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.outside_inventory",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.prescribed_hole_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.explicit_hole_test",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.same_parity_locations",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.exact_location_count",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.interior_example"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 checked the exact geometric criterion, the parity-class count, and the interior example. Six new modules compiled and passed standalone kernel replay against 133 unchanged sources. Direct site enumeration agreed on 1222 cube-and-vacancy cases in 47 boxes and found 7707 feasible directional profiles."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.parity_of_hole": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.hole_cover_of_volume": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.sum_cube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.cell_sep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.center_arithmetic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.center_fill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.bits_of_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.outside_inventory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.prescribed_hole_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.explicit_hole_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.same_parity_locations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.exact_location_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Hole.interior_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for this arbitrary-position three-dimensional criterion with fixed cube and directional edge counts, including the count of feasible vacancy locations.",
+    "single_box": "https://jacobbudnitz.com/mathematics/exact-directional-edge-and-cube-packings-in-rectangular-grids/",
+    "saturation": "https://jacobbudnitz.com/mathematics/exact-test-for-saturated-edge-packings-in-rectangular-cells/",
+    "wu": "https://arxiv.org/abs/cond-mat/0607647",
+    "kong": "https://doi.org/10.1103/PhysRevE.73.016106",
+    "erde": "https://arxiv.org/abs/2404.03950"
+  }
+}

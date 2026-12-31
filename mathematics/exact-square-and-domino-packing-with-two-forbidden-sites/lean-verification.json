@@ -1,0 +1,84 @@
+{
+  "entry": {
+    "id": "exact-square-and-domino-packing-with-two-forbidden-sites",
+    "title": "Exact Square and Domino Packing with Two Forbidden Sites",
+    "scope": "Exact prescribed counts of 2×2 squares and horizontal and vertical dominoes on any even-by-even rectangular grid with two distinct forbidden sites.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-square-and-domino-packing-with-two-forbidden-sites.pdf",
+      "manuscripts/sources/exact-square-and-domino-packing-with-two-forbidden-sites.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.Sat.full_coverage_necessary",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.Sat.route_dominoes",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.Sat.route_pack",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.Sat.refine_saturated",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.Sat.mirror_avoid_pair_iff",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.Sat.full_coverage_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.Sat.odd_start_four_by_four",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.Sat.saturated_two_forbidden_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.Sat.two_forbidden_mixed_exact"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify the unrestricted two-hole packing equivalence, including the parity obstruction and the global construction at full coverage. Eleven new modules passed standalone kernel replay against 173 unchanged sources. Independent enumeration agreed on 836,092 feasible inventories, including 28,144 full inventories, across 2,728 forbidden-site pairs."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.Sat.full_coverage_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.Sat.route_dominoes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.Sat.route_pack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.Sat.refine_saturated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.Sat.mirror_avoid_pair_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.Sat.full_coverage_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.Sat.odd_start_four_by_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.Sat.saturated_two_forbidden_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.Sat.two_forbidden_mixed_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the exact mixed-inventory criterion at full coverage with holes in different rows and columns. The primary sources address dimer counts with fixed monomers, orientation-weighted dimer counts in double Aztec rectangles, or algorithms for single tile types.",
+    "incomplete": "https://jacobbudnitz.com/mathematics/exact-packing-below-full-coverage-with-two-forbidden-sites/",
+    "common_line": "https://jacobbudnitz.com/mathematics/packing-squares-and-dominoes-with-two-forbidden-sites-in-one-row/",
+    "allegra_fortin": "https://arxiv.org/abs/1402.5512",
+    "aamand_et_al": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SoCG.2022.1",
+    "de_kemmeter_et_al": "https://doi.org/10.1088/1751-8121/ac7c48"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "entry": {
+    "id": "polynomial-time-directional-edge-and-cube-packing",
+    "title": "A Polynomial-Time Test for Directional Edge and Cube Packing in Rectangular Cells",
+    "scope": "Exact feasibility for global cube, directional edge and singleton totals in prescribed three-dimensional rectangular lattice cells. All widths, edge totals and cellwise cube intervals are allowed.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/polynomial-time-directional-edge-and-cube-packing.pdf",
+      "manuscripts/sources/polynomial-time-directional-edge-and-cube-packing.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.CellLinear.block_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.CellLinear.packed_iff_linear",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.CellLinear.fixed_dot_product",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.CellLinear.matrix_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.CellLinear.packed_iff_fixed_matrix",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.CellLinear.arbitrary_widths_iff_fixed_matrix",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.CellLinear.demo_placement",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.CellLinear.demo_wrong_cell",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.CellLinear.demo_no_move"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 checked both directions of the geometric equivalence with the fixed integer matrix and the example forcing the cube into the smaller cell. Four new modules compiled and passed standalone kernel replay against 133 unchanged sources. Direct site enumeration agreed with the fixed rows on 72 single-box quota cases and 2080 two-box families."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.CellLinear.block_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.CellLinear.packed_iff_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.CellLinear.fixed_dot_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.CellLinear.matrix_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.CellLinear.packed_iff_fixed_matrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.CellLinear.arbitrary_widths_iff_fixed_matrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.CellLinear.demo_placement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.CellLinear.demo_wrong_cell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.CellLinear.demo_no_move": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the arbitrary-width directional packing criterion with cube intervals and its fixed-matrix encoding. The polynomial-time bound applies the established n-fold integer programming theorem.",
+    "single_box": "https://jacobbudnitz.com/mathematics/exact-directional-edge-and-cube-packings-in-rectangular-grids/",
+    "saturation": "https://jacobbudnitz.com/mathematics/exact-test-for-saturated-edge-packings-in-rectangular-cells/",
+    "directional_squares": "https://jacobbudnitz.com/mathematics/linear-time-directional-packing-in-rectangular-partitions/",
+    "erde": "https://arxiv.org/abs/2404.03950",
+    "bower_michael": "https://doi.org/10.37236/1848",
+    "de_loera_et_al": "https://arxiv.org/abs/math/0605242",
+    "n_fold_algorithm": "https://arxiv.org/abs/1101.3267"
+  }
+}

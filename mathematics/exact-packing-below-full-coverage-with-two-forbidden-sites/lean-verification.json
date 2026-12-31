@@ -1,0 +1,89 @@
+{
+  "entry": {
+    "id": "exact-packing-below-full-coverage-with-two-forbidden-sites",
+    "title": "Exact Packing Below Full Coverage with Two Forbidden Sites",
+    "scope": "Exact square maximum and exact mixed-inventory feasibility below full coverage for two arbitrary forbidden sites in an even-by-even grid. All inventories are classified when the two forbidden sites share a checkerboard color.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-packing-below-full-coverage-with-two-forbidden-sites.pdf",
+      "manuscripts/sources/exact-packing-below-full-coverage-with-two-forbidden-sites.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.four_are_corners",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.top_squares_rigid",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.off_axis_square_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.sixteen_cells_example",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.two_forbidden_squares_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.same_block_spare",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.incomplete_packing_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.arbitrary_stripe_parity",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.arbitrary_horizontal_distance",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.common_color_packing_exact"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 checked the exact square maximum, four-corner rigidity, the incomplete packing equivalence, and the same-color equivalence. Nine new modules passed standalone kernel replay against 164 unchanged sources. Independent enumeration agreed on 807,948 feasible incomplete inventories across 2,728 forbidden-site placements."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.four_are_corners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.top_squares_rigid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.off_axis_square_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.sixteen_cells_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.two_forbidden_squares_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.same_block_spare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.incomplete_packing_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.arbitrary_stripe_parity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.arbitrary_horizontal_distance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OffAxis.common_color_packing_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the exact prescribed mixed-inventory criterion in this geometry. The reviewed primary sources establish dimer enumeration with fixed monomers or algorithms for single tile types.",
+    "common_line": "https://jacobbudnitz.com/mathematics/packing-squares-and-dominoes-with-two-forbidden-sites-in-one-row/",
+    "one_site": "https://jacobbudnitz.com/mathematics/packing-squares-and-dominoes-with-one-forbidden-site/",
+    "allegra_fortin": "https://arxiv.org/abs/1402.5512",
+    "aamand_et_al": "https://doi.org/10.4230/LIPIcs.SoCG.2022.1"
+  }
+}

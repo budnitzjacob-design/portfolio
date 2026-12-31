@@ -1,0 +1,89 @@
+{
+  "entry": {
+    "id": "packing-squares-and-dominoes-with-one-forbidden-site",
+    "title": "Packing Squares and Dominoes with One Forbidden Site",
+    "scope": "Exact feasibility of prescribed square and directional domino counts in any nonempty rectangular lattice grid with one prescribed forbidden site and optional additional unused sites.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/packing-squares-and-dominoes-with-one-forbidden-site.pdf",
+      "manuscripts/sources/packing-squares-and-dominoes-with-one-forbidden-site.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.place_patch",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.even_top",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.even_center_counts",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.even_patch_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.even_cut_necessary",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.first_even_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.one_forbidden_site_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.both_even_formula",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.even_odd_formula",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.four_by_five_counts"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verified the full equivalence for arbitrary side widths, including the explicit even-side formulas and the four-by-five example. Five new modules passed standalone kernel replay against 140 unchanged sources. Independent site-mask enumeration checked 744 rectangle and forbidden-site combinations with an even side."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.place_patch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.even_top": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.even_center_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.even_patch_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.even_cut_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.first_even_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.one_forbidden_site_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.both_even_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.even_odd_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.four_by_five_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the full mixed packing criterion with a single prescribed forbidden site, optional unused sites and arbitrary side parities.",
+    "odd_rectangles": "https://jacobbudnitz.com/mathematics/squares-and-dominoes-in-an-odd-rectangle-with-a-forbidden-site/",
+    "unpunctured": "https://jacobbudnitz.com/mathematics/exact-packing-criterion-for-planar-rectangular-partitions/",
+    "wu": "https://arxiv.org/pdf/cond-mat/0607647",
+    "aamand_et_al": "https://thomasahle.com/papers/tiling.pdf",
+    "byun_goddard": "https://bica.the-ica.org/Volumes/107/Reprints/BICA2025-12-Reprint.pdf"
+  }
+}

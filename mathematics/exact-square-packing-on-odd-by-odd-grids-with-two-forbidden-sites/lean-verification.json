@@ -1,0 +1,59 @@
+{
+  "entry": {
+    "id": "exact-square-packing-on-odd-by-odd-grids-with-two-forbidden-sites",
+    "title": "Exact Square Packing on Odd-by-Odd Grids with Two Forbidden Sites",
+    "scope": "Exact maximum number of disjoint 2×2 squares on an odd-by-odd rectangle with two distinct forbidden sites anywhere on the grid.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-square-packing-on-odd-by-odd-grids-with-two-forbidden-sites.pdf",
+      "manuscripts/sources/exact-square-packing-on-odd-by-odd-grids-with-two-forbidden-sites.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.BothOddSquare.anchor_vacancies",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.BothOddSquare.odd_grid_gap_packing",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.BothOddSquare.no_odd_line_at_top",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.BothOddSquare.both_odd_two_forbidden_squares_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.BothOddSquare.both_odd_square_maximum"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify the complete square-count equivalence. Four new modules passed standalone kernel replay against 178 unchanged sources. Independent exact enumeration agreed with the optimum on 4,978 hole pairs across 21 dimensions."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.BothOddSquare.anchor_vacancies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.BothOddSquare.odd_grid_gap_packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.BothOddSquare.no_odd_line_at_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.BothOddSquare.both_odd_two_forbidden_squares_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.BothOddSquare.both_odd_square_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the explicit coordinate criterion on an odd-by-odd rectangle. The reviewed primary sources treat maximum square packing in more general grid polygons.",
+    "even_by_even": "https://jacobbudnitz.com/mathematics/exact-square-and-domino-packing-with-two-forbidden-sites/",
+    "even_by_odd": "https://jacobbudnitz.com/mathematics/exact-square-packing-on-even-by-odd-grids-with-two-forbidden-sites/",
+    "el_khechen_et_al": "https://cccg.ca/proceedings/2009/cccg09_09.pdf",
+    "van_renssen_speckmann": "https://2011.cccg.ca/PDFschedule/papers/paper14.pdf"
+  }
+}

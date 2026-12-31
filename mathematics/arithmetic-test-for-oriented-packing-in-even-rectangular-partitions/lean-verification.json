@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "id": "arithmetic-test-for-oriented-packing-in-even-rectangular-partitions",
+    "title": "An Arithmetic Test for Oriented Packing in Even Rectangular Partitions",
+    "scope": "An exact arithmetic test for prescribed square normals, edge axes, singleton counts, and either fixed cellwise cube counts or a cube total in any prescribed even-sided rectangular partition of a three-dimensional site grid.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/arithmetic-test-for-oriented-packing-in-even-rectangular-partitions.pdf",
+      "manuscripts/sources/arithmetic-test-for-oriented-packing-in-even-rectangular-partitions.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.single_test_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.explicit_test_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.explicit_located_fixed",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.explicit_located_total",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.branch_count",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.feasible_inventory_iff"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 checked both located equivalences, the single-block normal form, and the Boolean decision procedure. Five new source modules compiled and passed standalone kernel replay against 125 unchanged, previously checked modules. Exhaustive comparison with lattice-site packings agreed on 761,784 six-direction inventories."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.single_test_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.explicit_test_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.explicit_located_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.explicit_located_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.branch_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.feasible_inventory_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the single-block normal form and the resulting bounded arithmetic criterion with both sets of directional counts prescribed.",
+    "one_pair": "https://jacobbudnitz.com/mathematics/one-adjacent-pair-suffices-for-directional-packing/",
+    "one_box": "https://jacobbudnitz.com/mathematics/mixed-directional-packings-in-even-rectangular-grids/",
+    "earlier_linear": "https://jacobbudnitz.com/mathematics/linear-time-directional-packing-in-rectangular-partitions/",
+    "erde": "https://arxiv.org/abs/2404.03950",
+    "filmus_et_al": "https://doi.org/10.37236/11862",
+    "bower_michael": "https://doi.org/10.37236/1848"
+  }
+}

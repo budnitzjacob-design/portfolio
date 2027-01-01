@@ -1,0 +1,54 @@
+{
+  "entry": {
+    "id": "exact-mixed-packing-below-full-coverage-on-even-by-odd-grids",
+    "title": "Exact Mixed Packing Below Full Coverage on Even-by-Odd Grids",
+    "scope": "Exact prescribed counts of squares and both domino orientations on even-by-odd grids with two arbitrary distinct forbidden sites and at least two unused available sites.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-mixed-packing-below-full-coverage-on-even-by-odd-grids.pdf",
+      "manuscripts/sources/exact-mixed-packing-below-full-coverage-on-even-by-odd-grids.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OddMixed.exceptional_gap_vertical_bound",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OddMixed.exceptional_slot_seed",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OddMixed.opposite_below_full_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OddMixed.even_odd_two_holes_below_full_exact"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify the complete equivalence. Sixteen added modules passed standalone kernel replay against 191 inherited sources. Independent enumeration agreed on 285,754 feasible incomplete inventories across 1,670 hole pairs in eleven dimensions."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OddMixed.exceptional_gap_vertical_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OddMixed.exceptional_slot_seed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OddMixed.opposite_below_full_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OddMixed.even_odd_two_holes_below_full_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the explicit opposite-color classification below full coverage, particularly the same-pair obstruction at odd-row saturation. The reviewed primary sources study dimer partition functions or algorithms for a single tile type.",
+    "even_rows": "https://jacobbudnitz.com/mathematics/exact-mixed-packing-with-two-same-color-holes/",
+    "even_by_even": "https://jacobbudnitz.com/mathematics/exact-packing-below-full-coverage-with-two-forbidden-sites/",
+    "first_odd": "https://jacobbudnitz.com/mathematics/exact-square-packing-on-even-by-odd-grids-with-two-forbidden-sites/",
+    "allegra_fortin": "https://arxiv.org/abs/1402.5512",
+    "aamand_et_al": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SoCG.2022.1"
+  }
+}

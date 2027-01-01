@@ -1,0 +1,61 @@
+{
+  "entry": {
+    "id": "counting-mixed-tilings-of-punctured-two-row-boards",
+    "title": "Counting Mixed Tilings of Punctured Two-Row Boards",
+    "scope": "The exact number of full tilings for each inventory of 2×2 squares, horizontal dominoes and vertical dominoes, for any deletion pattern on a two-row board.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/counting-mixed-tilings-of-punctured-two-row-boards.pdf",
+      "manuscripts/sources/counting-mixed-tilings-of-punctured-two-row-boards.zip"
+    ],
+    "declarations": [
+      "TwoRowTilings.Counts.exact_inventory_partition",
+      "TwoRowTilings.Counts.exact_inventory_coefficient",
+      "TwoRowTilings.Counts.layouts_mem",
+      "TwoRowTilings.Counts.layouts_nodup"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 checks the semiring product identity, the exact coefficient theorem, and complete, duplicate-free enumeration of legal column words. Independent cell-by-cell enumeration matches all 87,381 patterns of lengths zero through eight."
+  },
+  "axioms_by_declaration": {
+    "TwoRowTilings.Counts.exact_inventory_partition": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TwoRowTilings.Counts.exact_inventory_coefficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TwoRowTilings.Counts.layouts_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TwoRowTilings.Counts.layouts_nodup": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the explicit run factorization with all three tile counts on arbitrary punctured two-row boards.",
+    "sources": {
+      "Exact inventory classification for punctured two-row boards": "https://jacobbudnitz.com/mathematics/exact-mixed-tile-inventories-on-punctured-two-row-boards/",
+      "Read’s narrow-strip profile method": "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356261603_0024/PPN356261603_0024.pdf#page=54",
+      "Katz and Stenson’s colored strips": "https://cs.uwaterloo.ca/journals/JIS/VOL12/Stenson/stenson8.pdf",
+      "Haymaker and Robertson’s strip recurrences": "https://cs.uwaterloo.ca/journals/JIS/VOL20/Haymaker/haym2.pdf",
+      "Allegra and Fortin’s fixed-monomer dimer model": "https://arxiv.org/abs/1402.5512",
+      "Aldred, Anstee and Locke on vertex deletions": "https://www.sciencedirect.com/science/article/pii/S0012365X07001069"
+    }
+  },
+  "independent_audit": {
+    "patterns": 87381,
+    "nonzero_coefficients": 12686,
+    "tilings": 17239
+  },
+  "standalone_kernel_replay": "TwoRowCounts completed"
+}

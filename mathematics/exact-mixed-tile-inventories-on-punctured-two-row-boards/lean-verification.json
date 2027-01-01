@@ -1,0 +1,62 @@
+{
+  "entry": {
+    "id": "exact-mixed-tile-inventories-on-punctured-two-row-boards",
+    "title": "Exact Mixed Tile Inventories on Punctured Two-Row Boards",
+    "scope": "Every exact inventory of 2×2 squares and horizontal and vertical dominoes for full tilings of a two-row board with any available-cell pattern.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-mixed-tile-inventories-on-punctured-two-row-boards.pdf",
+      "manuscripts/sources/exact-mixed-tile-inventories-on-punctured-two-row-boards.zip"
+    ],
+    "declarations": [
+      "TwoRowTilings.exact_two_row_inventory",
+      "TwoRowTilings.capacity_eq_sum_half_runs",
+      "TwoRowTilings.accepts_iff_tileable",
+      "TwoRowTilings.count_tileable_patterns"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 checks the inventory equivalence, the reduction to residual runs, and the formula 2·3^(n−1) for tileable patterns of positive length. Independent cell-by-cell enumeration agrees on all 87,381 patterns of lengths zero through eight."
+  },
+  "axioms_by_declaration": {
+    "TwoRowTilings.exact_two_row_inventory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TwoRowTilings.capacity_eq_sum_half_runs": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TwoRowTilings.accepts_iff_tileable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TwoRowTilings.count_tileable_patterns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the arbitrary-pattern mixed inventory classification and support count. The cited work includes transfer recurrences on intact strips, fixed-monomer dimers, pure square tiling and maximum domino packing.",
+    "sources": {
+      "Inventory classification for three holes on odd rectangles": "https://jacobbudnitz.com/mathematics/exact-mixed-tilings-with-three-arbitrary-forbidden-sites/",
+      "Read’s profile method": "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356261603_0024/PPN356261603_0024.pdf#page=54",
+      "Katz and Stenson’s colored strips": "https://cs.uwaterloo.ca/journals/JIS/VOL12/Stenson/stenson8.pdf",
+      "Haymaker and Robertson’s strip recurrences": "https://cs.uwaterloo.ca/journals/JIS/VOL20/Haymaker/haym2.pdf",
+      "Allegra and Fortin’s fixed-monomer dimer model": "https://arxiv.org/abs/1402.5512",
+      "Aamand, Abrahamsen, Ahle and Rasmussen’s tiling and packing algorithms": "https://doi.org/10.4230/LIPIcs.SoCG.2022.1"
+    }
+  },
+  "independent_audit": {
+    "patterns": 87381,
+    "tileable": 6561,
+    "feasible_inventories": 12686
+  },
+  "standalone_kernel_replay": "TwoRowTilings completed"
+}

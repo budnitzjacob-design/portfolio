@@ -1,0 +1,92 @@
+{
+  "entry": {
+    "id": "domino-colorings-fixed-by-reflections-with-row-exchange",
+    "title": "Domino Colorings Fixed by Reflections with Row Exchange",
+    "scope": "Exact counts, for every finite labeled palette, of tileable color assignments fixed by a reflection composed with row exchange on a circular two-row ladder.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/domino-colorings-fixed-by-reflections-with-row-exchange.pdf",
+      "manuscripts/sources/domino-colorings-fixed-by-reflections-with-row-exchange.zip"
+    ],
+    "declarations": [
+      "BoundaryReflection.exact_odd_swapped_reflection",
+      "BoundaryReflection.exact_even_edge_swapped_reflection",
+      "BoundaryReflection.column_swapped_fold",
+      "BoundaryReflection.phase_weave",
+      "BoundaryReflection.weave_greedy",
+      "BoundaryReflection.colorTailCount_exact",
+      "BoundaryReflection.exact_even_column_swapped_reflection"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 checks the three fixed-count formulas, including the partition and recurrence for the alternating row choices. Independent enumeration of graph matchings checks 94 cases."
+  },
+  "axioms_by_declaration": {
+    "BoundaryReflection.exact_odd_swapped_reflection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BoundaryReflection.exact_even_edge_swapped_reflection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BoundaryReflection.column_swapped_fold": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BoundaryReflection.phase_weave": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BoundaryReflection.weave_greedy": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BoundaryReflection.colorTailCount_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BoundaryReflection.exact_even_column_swapped_reflection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the three arbitrary-palette fixed-count formulas.",
+    "sources": {
+      "DeFord on placement symmetry": "https://www.fq.math.ca/Papers1/52-5/DeFord.pdf",
+      "Lu and Wu on dimer placements": "https://arxiv.org/abs/cond-mat/0110035",
+      "Potočnik and Vidali on ladder graphs": "https://arxiv.org/abs/1802.01881",
+      "Earlier two-color full-symmetry inventories": "https://jacobbudnitz.com/mathematics/domino-colorings-up-to-all-symmetries-of-joined-ladders/",
+      "Row-preserving edge reflections": "https://jacobbudnitz.com/mathematics/domino-colorings-fixed-by-an-edge-reflection/",
+      "Row-preserving column reflections": "https://jacobbudnitz.com/mathematics/domino-colorings-fixed-by-a-column-reflection/"
+    }
+  },
+  "independent_audit": {
+    "cases": 94,
+    "max_circumference": 16,
+    "max_palette": 5
+  },
+  "finite_decisions": [],
+  "standalone_kernel_replay": [
+    "BoundaryReflection",
+    "ColorMoments",
+    "BoundaryStates",
+    "BoundaryCount",
+    "OtherAxesGeometry",
+    "GreedyHalf",
+    "GreedyCount",
+    "OtherAxisCounts",
+    "SwappedReflections",
+    "SwappedColumns",
+    "WeaveCount",
+    "SwappedColumnCount"
+  ]
+}

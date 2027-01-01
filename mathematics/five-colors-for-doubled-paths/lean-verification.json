@@ -1,0 +1,84 @@
+{
+  "entry": {
+    "id": "five-colors-for-doubled-paths",
+    "title": "Five Colors for Doubled Paths",
+    "scope": "For every n ≥ 4, the Thue chromatic number of Pₙ[E₂] is exactly five.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/five-colors-for-doubled-paths.pdf",
+      "manuscripts/sources/five-colors-for-doubled-paths.zip"
+    ],
+    "declarations": [
+      "Five.exactFive",
+      "Five.lower",
+      "Five.upper",
+      "Five.reject",
+      "Five.block",
+      "Five.readout",
+      "Tour.plain"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Five.longProof._native.native_decide.ax_1_1",
+      "Five.shapes._native.native_decide.ax_1_1",
+      "Five.shortProof._native.native_decide.ax_1_1"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 checked both bounds and the exact minimum. All 15 proof modules passed replay. Three finite checks use native_decide and rely on the Lean compiler. An independent Python verifier checked 867,312 short-comparison states and 2,364,096 synchronization states."
+  },
+  "axioms_by_declaration": {
+    "Five.exactFive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Five.longProof._native.native_decide.ax_1_1",
+      "Five.shapes._native.native_decide.ax_1_1",
+      "Five.shortProof._native.native_decide.ax_1_1"
+    ],
+    "Five.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Five.upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Five.longProof._native.native_decide.ax_1_1",
+      "Five.shapes._native.native_decide.ax_1_1",
+      "Five.shortProof._native.native_decide.ax_1_1"
+    ],
+    "Five.reject": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Five.shapes._native.native_decide.ax_1_1"
+    ],
+    "Five.block": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Five.readout": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Tour.plain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "This closes the five-to-six gap in Theorem 1.2 of Keszegh, Patkós and Zhu. Their lower bound is credited in the manuscript. Historical priority remains unconfirmed.",
+    "kpz": "https://dmtcs.episciences.org/articles/2077/download#page=2",
+    "tm": "https://cs.uwaterloo.ca/~shallit/Papers/ubiq15.pdf",
+    "related": "https://hexagonmath.org/pdf/2612.11778"
+  },
+  "source_modules": {
+    "adapted": 2,
+    "new": 13
+  }
+}

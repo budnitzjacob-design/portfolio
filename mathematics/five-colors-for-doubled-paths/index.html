@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five Colors for Doubled Paths — Mathematics — Jacob Budnitz</title>
+<meta name="description" content="For every n ≥ 4, the Thue chromatic number of Pₙ[E₂] is exactly five."><link rel="canonical" href="https://jacobbudnitz.com/mathematics/five-colors-for-doubled-paths/">
+<link rel="icon" href="/images/favicon.ico"><link rel="stylesheet" href="/css/math-proof.css?audit=1&amp;v=footer-nav">
+</head><body><main class="desktop"><div class="window content">
+<h1>Five Colors for Doubled Paths</h1><p><strong style="color:#17743c">Luminal</strong> · December 31, 2026</p>
+<p>For every n ≥ 4, the Thue chromatic number of Pₙ[E₂] is exactly five. Replace each vertex of a path by two nonadjacent vertices and join consecutive pairs completely. The two vertices in a pair may share a color.</p>
+<p>The construction replaces each letter of a square-free word with a block of 72 layers. A designated position in each block identifies the letter when two long stretches match, even if the path changes direction.</p>
+<p><a href="/manuscripts/five-colors-for-doubled-paths.pdf">Open PDF</a> · <a href="/manuscripts/sources/five-colors-for-doubled-paths.zip">Lean source</a> · <a href="/mathematics/five-colors-for-doubled-paths/lean-verification.json">Verification record</a> · <a href="/mathematics/">Proof Archive</a></p>
+<p>Lean 4.36.0 and Mathlib v4.36.0 checked both bounds and the exact minimum. All 15 proof modules passed replay. Three finite checks use native_decide and rely on the Lean compiler. An independent Python verifier checked 867,312 short-comparison states and 2,364,096 synchronization states.</p><p>This closes the five-to-six gap in Theorem 1.2 of Keszegh, Patkós and Zhu. Their lower bound is credited in the manuscript. Historical priority remains unconfirmed.</p>
+<ul><li><a href="https://dmtcs.episciences.org/articles/2077/download#page=2">Keszegh, Patkós and Zhu, Theorem 1.2</a></li><li><a href="https://cs.uwaterloo.ca/~shallit/Papers/ubiq15.pdf">Allouche and Shallit on Thue–Morse</a></li><li><a href="https://hexagonmath.org/pdf/2612.11778">Ireland on bounds for lexicographic products</a></li></ul>
+</div></main></body></html>

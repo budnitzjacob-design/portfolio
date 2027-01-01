@@ -1,0 +1,134 @@
+{
+  "entry": {
+    "id": "rotation-orbits-of-monochromatic-domino-colorings-on-ladders",
+    "title": "Rotation Orbits of Monochromatic Domino Colorings on Ladders",
+    "scope": "Exact red-cell inventories of rotational orbits of admissible red-and-blue cell assignments on circular and Möbius ladders of every length at least three.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/rotation-orbits-of-monochromatic-domino-colorings-on-ladders.pdf",
+      "manuscripts/sources/rotation-orbits-of-monochromatic-domino-colorings-on-ladders.zip"
+    ],
+    "declarations": [
+      "StripSupports.Inventory.ordinary_period_iff",
+      "StripSupports.Inventory.alternating_period_iff",
+      "StripSupports.Inventory.shift_fixed_gcd",
+      "StripSupports.Inventory.rotationAction",
+      "StripSupports.Inventory.card_fixed_lift",
+      "StripSupports.Inventory.mobius_diagonal_count",
+      "StripSupports.Inventory.exact_fixed_coeff",
+      "StripSupports.Inventory.exact_orbit_inventory",
+      "StripSupports.Inventory.rotation_sum_divisors",
+      "StripSupports.Inventory.exact_divisor_orbit_inventory"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 verifies the cyclic action, each fixed inventory, and the full divisor formula coefficient by coefficient. The five finite native decisions come from the inherited inventory and cyclic-cover classifications. Independent enumeration checks all 225 shifts at lengths three through twelve."
+  },
+  "axioms_by_declaration": {
+    "StripSupports.Inventory.ordinary_period_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.alternating_period_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.shift_fixed_gcd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.rotationAction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.card_fixed_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.mobius_diagonal_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.exact_fixed_coeff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝"
+    ],
+    "StripSupports.Inventory.exact_orbit_inventory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝"
+    ],
+    "StripSupports.Inventory.rotation_sum_divisors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.exact_divisor_orbit_inventory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the exact rotation-orbit inventory counting each admissible assignment up to the specified cyclic action.",
+    "sources": {
+      "DeFord on symmetry classes of tiling placements": "https://www.fq.math.ca/Papers1/52-5/DeFord.pdf",
+      "Project Euler 671 on a differently constrained tiling count": "https://projecteuler.net/problem=671",
+      "Lu and Wu on weighted dimer placements": "https://arxiv.org/abs/cond-mat/0110035",
+      "Earlier cyclic ladder cover theorem": "https://jacobbudnitz.com/mathematics/monochromatic-domino-tilings-in-cyclic-ladder-covers/",
+      "Earlier inventory formulas for labeled colorings": "https://jacobbudnitz.com/mathematics/color-inventories-on-circular-and-mobius-ladders/"
+    }
+  },
+  "independent_audit": {
+    "fixed_shifts": 225,
+    "length_seam_pairs": 20,
+    "min_length": 3,
+    "max_length": 12
+  },
+  "finite_decisions": [
+    "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+    "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
+    "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝",
+    "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+    "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝"
+  ],
+  "standalone_kernel_replay": [
+    "FixedPeriods",
+    "RotationAction",
+    "BinaryModel",
+    "LiftCounts",
+    "DiagonalCounts",
+    "OrbitFormula",
+    "DivisorFormula"
+  ]
+}

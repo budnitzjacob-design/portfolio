@@ -1,0 +1,82 @@
+{
+  "entry": {
+    "id": "counting-domino-tileable-subsets-of-three-and-four-row-strips",
+    "title": "Counting Domino-Tileable Subsets of Three- and Four-Row Strips",
+    "scope": "Exact recurrences and initial values for the number of domino-tileable subsets of a three- or four-row rectangular board of any length.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/counting-domino-tileable-subsets-of-three-and-four-row-strips.pdf",
+      "manuscripts/sources/counting-domino-tileable-subsets-of-three-and-four-row-strips.zip"
+    ],
+    "declarations": [
+      "StripSupports.tileable_iff",
+      "StripSupports.allPatterns_exact",
+      "StripSupports.allPatterns_nodup",
+      "StripSupports.support_recurrence3",
+      "StripSupports.support_initial3",
+      "StripSupports.support_recurrence4",
+      "StripSupports.support_initial4"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 verifies the column encoding, the enumeration without duplication, both recurrences, and the initial values. The finite certificates use kernel reduction. Independent enumeration agrees on 1,418,074 patterns across the two widths."
+  },
+  "axioms_by_declaration": {
+    "StripSupports.tileable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.allPatterns_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.allPatterns_nodup": [
+      "propext",
+      "Quot.sound"
+    ],
+    "StripSupports.support_recurrence3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.support_initial3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.support_recurrence4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.support_initial4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the two explicit all-length recurrences.",
+    "sources": {
+      "Budnitz archive two-row inventory theorem": "https://jacobbudnitz.com/mathematics/exact-mixed-tile-inventories-on-punctured-two-row-boards/",
+      "Read’s narrow-strip profile method": "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356261603_0024/PPN356261603_0024.pdf#page=54",
+      "Petrosino, Schembor and Haymaker’s frontier profiles": "https://doi.org/10.2140/involve.2020.13.861",
+      "Allegra and Fortin’s fixed-monomer dimer model": "https://arxiv.org/abs/1402.5512",
+      "Moffatt’s survey on matching delta-matroids": "https://www.cambridge.org/core/books/abs/surveys-in-combinatorics-2019/deltamatroids-for-graph-theorists/57B0B719CB46B40AAEB9AF858BDD4C96",
+      "Chen’s solution notes for the 2025 USAJMO": "https://web.evanchen.cc/exams/JMO-2025-notes.pdf#page=5"
+    }
+  },
+  "independent_audit": {
+    "patterns": 1418074,
+    "maximum_length": {
+      "3": 6,
+      "4": 5
+    }
+  },
+  "standalone_kernel_replay": "StripRecurrences completed"
+}

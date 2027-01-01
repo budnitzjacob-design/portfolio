@@ -1,0 +1,110 @@
+{
+  "entry": {
+    "id": "monochromatic-domino-tilings-in-cyclic-ladder-covers",
+    "title": "Monochromatic Domino Tilings in Cyclic Ladder Covers",
+    "scope": "Exact descent and red-cell inventories for two-color assignments pulled back from circular and Möbius ladders through any positive cyclic cover degree.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/monochromatic-domino-tilings-in-cyclic-ladder-covers.pdf",
+      "manuscripts/sources/monochromatic-domino-tilings-in-cyclic-ladder-covers.zip"
+    ],
+    "declarations": [
+      "StripSupports.Inventory.path_append",
+      "StripSupports.Inventory.path_flip",
+      "StripSupports.Inventory.accepted_cover",
+      "StripSupports.Inventory.accepted_cover_state",
+      "StripSupports.Inventory.exact_cover_descent",
+      "StripSupports.Inventory.mem_liftColorings",
+      "StripSupports.Inventory.exact_lift_inventory"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝",
+      "fifth_certificate._native.decide.ax_1_1",
+      "propext",
+      "rare_edges._native.decide.ax_1_1",
+      "trace_certificate._native.decide.ax_1_1"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 verifies the descent and the exact coefficient count. The descent uses three finite native decisions. The count also uses two decisions from the earlier inventory theorem. Independent enumeration checks 55,296 assignments."
+  },
+  "axioms_by_declaration": {
+    "StripSupports.Inventory.path_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.path_flip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.accepted_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.accepted_cover_state": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "fifth_certificate._native.decide.ax_1_1",
+      "trace_certificate._native.decide.ax_1_1"
+    ],
+    "StripSupports.Inventory.exact_cover_descent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "rare_edges._native.decide.ax_1_1",
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝"
+    ],
+    "StripSupports.Inventory.mem_liftColorings": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.exact_lift_inventory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the exact deterministic classification and weighted count of distinct pulled-back cell assignments.",
+    "sources": {
+      "Amit, Linial, Matoušek and Rozenman on graph lifts": "https://citeseerx.ist.psu.edu/document?doi=e8c4b7b75b67ca62b0da6a46f1edb36323274663",
+      "Greenhill, Janson and Ruciński on perfect matchings in random lifts": "https://web.maths.unsw.edu.au/~csg/papers/lifts.pdf",
+      "Lu and Wu on dimer placements with weighted edges": "https://arxiv.org/abs/cond-mat/0110035",
+      "Previous red-cell inventories for joined ladders": "https://jacobbudnitz.com/mathematics/color-inventories-on-circular-and-mobius-ladders/"
+    }
+  },
+  "independent_audit": {
+    "assignments": 55296,
+    "cover_cases": 24,
+    "maximum_outer_length": 12
+  },
+  "finite_decisions": [
+    "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+    "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
+    "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝",
+    "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+    "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝"
+  ],
+  "standalone_kernel_replay": [
+    "Relations",
+    "RepeatWords",
+    "CoverPeriod",
+    "CoverDescent",
+    "CoverInventory"
+  ]
+}

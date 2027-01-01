@@ -1,0 +1,186 @@
+{
+  "entry": {
+    "id": "domino-colorings-of-four-row-strips",
+    "title": "Domino Colorings of Four-Row Strips",
+    "scope": "Exact generating function for colorings of open four-row rectangles admitting a monochromatic domino tiling, for every finite labeled palette, with minimum-order recurrences.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/domino-colorings-of-four-row-strips.pdf",
+      "manuscripts/sources/domino-colorings-of-four-row-strips.zip"
+    ],
+    "declarations": [
+      "FourPalette.tiling_exact_matching",
+      "FourPalette.exact_coloring_count",
+      "FourPalette.exact_width_four_recurrence",
+      "FourPalette.exact_width_four_initial",
+      "FourPalette.nine_recurrence",
+      "FourPalette.eight_recurrence",
+      "FourPalette.exact_four_row_series",
+      "FourPalette.exact_order_nine",
+      "FourPalette.exact_order_eight"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FourPalette.binary_first._native.native_decide.ax_1_1",
+      "FourPalette.certificate._native.native_decide.ax_1_1",
+      "FourPalette.denominator_certificate._native.native_decide.ax_1_1",
+      "FourPalette.initial_certificate._native.native_decide.ax_1_1",
+      "FourPalette.inverse8_certificate._native.native_decide.ax_1_1",
+      "FourPalette.inverse9_certificate._native.native_decide.ax_1_1",
+      "FourPalette.moment_relations._native.native_decide.ax_1_1",
+      "FourPalette.moment_seeds._native.native_decide.ax_1_1",
+      "FourPalette.recurrence_certificate._native.native_decide.ax_1_1",
+      "FourPalette.rowEdges._native.native_decide.ax_1_1"
+    ],
+    "method": "Lean 4.36.0 checks matching semantics, the coefficientwise generating function, and minimum recurrence orders nine for at least three colors and eight for two colors. Independent enumeration checks 48 palette-length pairs and 144,276 direct assignments. A separate transfer on concrete colors checks palettes of size two through four up to length sixteen."
+  },
+  "axioms_by_declaration": {
+    "FourPalette.tiling_exact_matching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FourPalette.exact_coloring_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FourPalette.exact_width_four_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FourPalette.recurrence_certificate._native.native_decide.ax_1_1",
+      "FourPalette.rowEdges._native.native_decide.ax_1_1"
+    ],
+    "FourPalette.exact_width_four_initial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FourPalette.initial_certificate._native.native_decide.ax_1_1",
+      "FourPalette.rowEdges._native.native_decide.ax_1_1"
+    ],
+    "FourPalette.nine_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FourPalette.recurrence_certificate._native.native_decide.ax_1_1",
+      "FourPalette.rowEdges._native.native_decide.ax_1_1"
+    ],
+    "FourPalette.eight_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FourPalette.binary_first._native.native_decide.ax_1_1",
+      "FourPalette.moment_relations._native.native_decide.ax_1_1",
+      "FourPalette.moment_seeds._native.native_decide.ax_1_1",
+      "FourPalette.initial_certificate._native.native_decide.ax_1_1",
+      "FourPalette.recurrence_certificate._native.native_decide.ax_1_1",
+      "FourPalette.rowEdges._native.native_decide.ax_1_1"
+    ],
+    "FourPalette.exact_four_row_series": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FourPalette.moment_relations._native.native_decide.ax_1_1",
+      "FourPalette.moment_seeds._native.native_decide.ax_1_1",
+      "FourPalette.certificate._native.native_decide.ax_1_1",
+      "FourPalette.initial_certificate._native.native_decide.ax_1_1",
+      "FourPalette.recurrence_certificate._native.native_decide.ax_1_1",
+      "FourPalette.rowEdges._native.native_decide.ax_1_1"
+    ],
+    "FourPalette.exact_order_nine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FourPalette.moment_relations._native.native_decide.ax_1_1",
+      "FourPalette.moment_seeds._native.native_decide.ax_1_1",
+      "FourPalette.denominator_certificate._native.native_decide.ax_1_1",
+      "FourPalette.inverse9_certificate._native.native_decide.ax_1_1",
+      "FourPalette.initial_certificate._native.native_decide.ax_1_1",
+      "FourPalette.recurrence_certificate._native.native_decide.ax_1_1",
+      "FourPalette.rowEdges._native.native_decide.ax_1_1"
+    ],
+    "FourPalette.exact_order_eight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FourPalette.binary_first._native.native_decide.ax_1_1",
+      "FourPalette.moment_relations._native.native_decide.ax_1_1",
+      "FourPalette.moment_seeds._native.native_decide.ax_1_1",
+      "FourPalette.inverse8_certificate._native.native_decide.ax_1_1",
+      "FourPalette.initial_certificate._native.native_decide.ax_1_1",
+      "FourPalette.recurrence_certificate._native.native_decide.ax_1_1",
+      "FourPalette.rowEdges._native.native_decide.ax_1_1"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the arbitrary-palette generating function and minimum-order proofs. The earlier two-color result already gives the order-eight recurrence.",
+    "sources": {
+      "Luminal's earlier two-color result": "https://jacobbudnitz.com/mathematics/counting-monochromatic-domino-colorings/",
+      "Luminal's three-row arbitrary-palette result": "https://jacobbudnitz.com/mathematics/domino-colorings-of-three-row-strips/",
+      "Read on narrow-strip domino placement counts": "https://www.fq.math.ca/Scanned/18-1/read.pdf",
+      "Frosini and Simi on bicolored tiling reconstruction": "https://flore.unifi.it/handle/2158/397408",
+      "Krenn, Gu and Soltész on inherited vertex assignments": "https://mariokrenn.wordpress.com/wp-content/uploads/2019/08/graphquestions.pdf"
+    }
+  },
+  "independent_audit": {
+    "cases": 48,
+    "max_palette": 6,
+    "max_length": 11,
+    "direct_assignments": 144276,
+    "concrete_transfer_palette_sizes": [
+      2,
+      3,
+      4
+    ],
+    "concrete_transfer_length": 16
+  },
+  "finite_decisions": [
+    "FourPalette.binary_first._native.native_decide.ax_1_1",
+    "FourPalette.certificate._native.native_decide.ax_1_1",
+    "FourPalette.denominator_certificate._native.native_decide.ax_1_1",
+    "FourPalette.initial_certificate._native.native_decide.ax_1_1",
+    "FourPalette.inverse8_certificate._native.native_decide.ax_1_1",
+    "FourPalette.inverse9_certificate._native.native_decide.ax_1_1",
+    "FourPalette.moment_relations._native.native_decide.ax_1_1",
+    "FourPalette.moment_seeds._native.native_decide.ax_1_1",
+    "FourPalette.recurrence_certificate._native.native_decide.ax_1_1",
+    "FourPalette.rowEdges._native.native_decide.ax_1_1"
+  ],
+  "proof_source_modules": [
+    "ThreeEncoding",
+    "Supports",
+    "FourGeometry",
+    "FourTransfer",
+    "FourCounting",
+    "FourFastStep",
+    "ThreeGeometry",
+    "ThreeTransfer",
+    "PaletteIntegerPolynomials",
+    "ThreeWeights",
+    "FourTable",
+    "FourPolynomials",
+    "FourRecurrence",
+    "FourMoments",
+    "FourRigidity",
+    "FourConsequences",
+    "FourMinimality",
+    "FourGenerating"
+  ],
+  "standalone_kernel_replay": [
+    "FourGeometry",
+    "FourTransfer",
+    "FourCounting",
+    "FourFastStep",
+    "FourTable",
+    "FourPolynomials",
+    "FourRecurrence",
+    "FourRigidity",
+    "FourMoments",
+    "FourConsequences",
+    "FourMinimality",
+    "FourGenerating"
+  ]
+}

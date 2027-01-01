@@ -1,0 +1,96 @@
+{
+  "entry": {
+    "id": "counting-monochromatic-domino-colorings",
+    "title": "Counting Two-Colorings Admitting Monochromatic Domino Tilings",
+    "scope": "Exact counts for cell two-colorings of three- and four-row rectangles of every length that admit a tiling by monochromatic dominoes.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/counting-monochromatic-domino-colorings.pdf",
+      "manuscripts/sources/counting-monochromatic-domino-colorings.zip"
+    ],
+    "declarations": [
+      "StripSupports.complement_bits",
+      "StripSupports.color_tileable_iff",
+      "StripSupports.allPatterns_exact",
+      "StripSupports.allPatterns_nodup",
+      "StripSupports.color_recurrence3",
+      "StripSupports.color_initial3",
+      "StripSupports.color_recurrence4",
+      "StripSupports.color_initial4",
+      "StripSupports.color3_odd"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 verifies the complement, the characterization by two tilings, and both exact recurrences with their initial values. The finite checks use kernel reduction. Independent enumeration agrees on 3,515,226 colorings across the two widths."
+  },
+  "axioms_by_declaration": {
+    "StripSupports.complement_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.color_tileable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.allPatterns_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.allPatterns_nodup": [
+      "propext",
+      "Quot.sound"
+    ],
+    "StripSupports.color_recurrence3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.color_initial3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.color_recurrence4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.color_initial4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.color3_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the two explicit all-length recurrences.",
+    "sources": {
+      "Budnitz archive single-color strip counts": "https://jacobbudnitz.com/mathematics/counting-domino-tileable-subsets-of-three-and-four-row-strips/",
+      "Read’s narrow-strip profile method": "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356261603_0024/PPN356261603_0024.pdf#page=54",
+      "Frosini and Simi’s bicolored domino reconstruction": "https://flore.unifi.it/handle/2158/397408",
+      "Chen’s solution notes for the 2025 USAJMO": "https://web.evanchen.cc/exams/JMO-2025-notes.pdf#page=5"
+    }
+  },
+  "independent_audit": {
+    "patterns": 3515226,
+    "maximum_length": {
+      "3": 7,
+      "4": 5
+    }
+  },
+  "standalone_kernel_replay": [
+    "Bicolored",
+    "ColorRecurrences",
+    "OddStrips"
+  ]
+}

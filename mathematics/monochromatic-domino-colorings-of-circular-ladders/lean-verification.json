@@ -1,0 +1,91 @@
+{
+  "entry": {
+    "id": "monochromatic-domino-colorings-of-circular-ladders",
+    "title": "Monochromatic Domino Colorings of Circular Ladders",
+    "scope": "Closed formula for the number of two-colorings of a circular ladder of every length at least three that admit a monochromatic domino tiling.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/monochromatic-domino-colorings-of-circular-ladders.pdf",
+      "manuscripts/sources/monochromatic-domino-colorings-of-circular-ladders.zip"
+    ],
+    "declarations": [
+      "StripSupports.complement_bits",
+      "StripSupports.periodic_tileable_iff",
+      "StripSupports.allPatterns_exact",
+      "StripSupports.allPatterns_nodup",
+      "StripSupports.periodic_recurrence",
+      "StripSupports.periodic_initial",
+      "StripSupports.periodic_closed_form"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 verifies the periodic tiling predicate, the exact count recurrence and the closed formula. The finite checks use kernel reduction. An independent geometric matching search agrees at every length from three through twelve."
+  },
+  "axioms_by_declaration": {
+    "StripSupports.complement_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.periodic_tileable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.allPatterns_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.allPatterns_nodup": [
+      "propext",
+      "Quot.sound"
+    ],
+    "StripSupports.periodic_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.periodic_initial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.periodic_closed_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the closed formula for distinct colorings.",
+    "sources": {
+      "Open-strip monochromatic domino colorings": "https://jacobbudnitz.com/mathematics/counting-monochromatic-domino-colorings/",
+      "Anstöter et al. on prism perfect matchings": "https://hrcak.srce.hr/en/file/379841#page=8",
+      "Frosini and Simi on colored domino reconstruction": "https://flore.unifi.it/handle/2158/397408"
+    }
+  },
+  "independent_audit": {
+    "colors": 2,
+    "lengths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "standalone_kernel_replay": [
+    "Periodic",
+    "CylinderTables",
+    "ClosedForm"
+  ]
+}

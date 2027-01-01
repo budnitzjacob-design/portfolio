@@ -1,0 +1,59 @@
+{
+  "entry": {
+    "id": "exact-mixed-packing-with-two-forbidden-sites-on-even-by-odd-grids",
+    "title": "Exact Mixed Packing with Two Forbidden Sites on Even-by-Odd Grids",
+    "scope": "Exact counts of 2×2 squares, horizontal dominoes and vertical dominoes for every even-by-odd rectangular grid and two arbitrary distinct forbidden cells, at every coverage level.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-mixed-packing-with-two-forbidden-sites-on-even-by-odd-grids.pdf",
+      "manuscripts/sources/exact-mixed-packing-with-two-forbidden-sites-on-even-by-odd-grids.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OddMixed.distinct_row_minimum_seed",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OddMixed.opposite_inventory_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OddMixed.even_odd_two_holes_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OddMixed.even_odd_arbitrary_holes_exact"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify the full equivalence. Twenty-five added modules passed standalone kernel replay against 207 inherited sources. Exhaustive bitmask enumeration matched 158,672 opposite-color inventories across 878 placements, including 9,886 full coverings. A separate construction audit checked all 33,008 tested opposite-color hole pairs in nine dimensions."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OddMixed.distinct_row_minimum_seed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OddMixed.opposite_inventory_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OddMixed.even_odd_two_holes_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.OddMixed.even_odd_arbitrary_holes_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the exact mixed-tile criterion at full coverage, particularly simultaneous attainment of both orientation minima with squares. The earlier dimer and square-packing papers address related single-tile problems.",
+    "below_full": "https://jacobbudnitz.com/mathematics/exact-mixed-packing-below-full-coverage-on-even-by-odd-grids/",
+    "same_color": "https://jacobbudnitz.com/mathematics/exact-mixed-packing-with-two-same-color-holes/",
+    "even_by_even": "https://jacobbudnitz.com/mathematics/exact-square-and-domino-packing-with-two-forbidden-sites/",
+    "allegra_fortin": "https://arxiv.org/abs/1402.5512",
+    "aamand_et_al": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SoCG.2022.1",
+    "abrahamsen_stade": "https://arxiv.org/abs/2404.09835"
+  },
+  "source_modules": {
+    "inherited": 207,
+    "new": 25
+  }
+}

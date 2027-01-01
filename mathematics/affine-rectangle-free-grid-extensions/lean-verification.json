@@ -1,0 +1,103 @@
+{
+  "entry": {
+    "id": "affine-rectangle-free-grid-extensions",
+    "title": "Extensions of Affine Rectangle-Free Grids",
+    "scope": "All rectangle-free extensions of the finite-field affine coloring on a square of side q², and a lower bound of q changed entries for any distinct rectangle-free recoloring.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/affine-rectangle-free-grid-extensions.pdf",
+      "manuscripts/sources/affine-rectangle-free-grid-extensions.zip"
+    ],
+    "declarations": [
+      "AffineGrid.affine_rectangle_free",
+      "AffineGrid.classify_columns",
+      "AffineGrid.columns_exist",
+      "AffineGrid.no_two_sided_extension",
+      "AffineGrid.all_extensions",
+      "AffineGrid.extension_sizes",
+      "AffineGrid.perturbation_distance",
+      "AffineGrid.bordered_distance"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 checks the characterization of added columns, all extension sizes, and the distance bound for enlarged grids over every finite field. The proofs use standard axioms. Exhaustive checks independently cover fields of orders two and three."
+  },
+  "axioms_by_declaration": {
+    "AffineGrid.affine_rectangle_free": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffineGrid.classify_columns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffineGrid.columns_exist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffineGrid.no_two_sided_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffineGrid.all_extensions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffineGrid.extension_sizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffineGrid.perturbation_distance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffineGrid.bordered_distance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the full fixed-core classification and the distance bound. The sources below contain the original affine coloring, an extremal one-sided extension, and a separate five-color construction on the square of side 26.",
+    "sources": {
+      "Fenner, Gasarch, Glover and Purewal, Theorems 3.14–3.15": "https://arxiv.org/abs/1005.3750v2",
+      "Dybizbański, Dzido and Radziszowski, Theorem 7": "https://arxiv.org/abs/1303.5475",
+      "Davies, A Rectangle-Free Five-Colouring of the 26 × 26 Grid": "https://hexagonmath.org/2612.01409v1"
+    }
+  },
+  "independent_audit": {
+    "field_orders": [
+      2,
+      3
+    ],
+    "single_columns": [
+      16,
+      19683
+    ],
+    "two_sided_borders": [
+      8,
+      108
+    ],
+    "small_recolorings": [
+      16,
+      13122
+    ]
+  },
+  "finite_decisions": [],
+  "proof_source_modules": [
+    "AffineExtensions"
+  ],
+  "standalone_kernel_replay": [
+    "AffineExtensions"
+  ]
+}

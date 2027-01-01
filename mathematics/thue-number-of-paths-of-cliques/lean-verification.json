@@ -1,0 +1,171 @@
+{
+  "entry": {
+    "id": "thue-number-of-paths-of-cliques",
+    "title": "The Exact Thue Number of Long Paths of Cliques",
+    "scope": "For every n ≥ 28 and k ≥ 1, the Thue chromatic number of Pₙ[Kₖ] is exactly 4k − 1.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/thue-number-of-paths-of-cliques.pdf",
+      "manuscripts/sources/thue-number-of-paths-of-cliques.zip"
+    ],
+    "declarations": [
+      "Layers.exactOrdinary",
+      "Layers.ordinary_iff",
+      "Layers.exactClique",
+      "Layers.lowerClique",
+      "Layers.fourMinusOne",
+      "Merge.finish",
+      "Merge.blocked",
+      "Tour.plain"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Merge.longaudit._native.native_decide.ax_1_1",
+      "Merge.short010._native.native_decide.ax_1_1",
+      "Merge.short012._native.native_decide.ax_1_1",
+      "Merge.short020._native.native_decide.ax_1_1",
+      "Merge.short021._native.native_decide.ax_1_1",
+      "Merge.short101._native.native_decide.ax_1_1",
+      "Merge.short102._native.native_decide.ax_1_1",
+      "Merge.short120._native.native_decide.ax_1_1",
+      "Merge.short121._native.native_decide.ax_1_1",
+      "Merge.short201._native.native_decide.ax_1_1",
+      "Merge.short202._native.native_decide.ax_1_1",
+      "Merge.short210._native.native_decide.ax_1_1",
+      "Merge.short212._native.native_decide.ax_1_1",
+      "Merge.sizes._native.native_decide.ax_1_1",
+      "Merge.trackCheck._native.native_decide.ax_1_1"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 checked both bounds and the exact minimum. All 47 proof modules passed replay. The lower bound uses only standard axioms. The upper bound uses 15 native_decide checks that rely on the Lean compiler. Python independently verified 1,202 premises and 559 deductions. C++ independently checked the three-block comparisons and synchronization."
+  },
+  "axioms_by_declaration": {
+    "Layers.exactOrdinary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Merge.longaudit._native.native_decide.ax_1_1",
+      "Merge.short010._native.native_decide.ax_1_1",
+      "Merge.short012._native.native_decide.ax_1_1",
+      "Merge.short020._native.native_decide.ax_1_1",
+      "Merge.short021._native.native_decide.ax_1_1",
+      "Merge.short101._native.native_decide.ax_1_1",
+      "Merge.short102._native.native_decide.ax_1_1",
+      "Merge.short120._native.native_decide.ax_1_1",
+      "Merge.short121._native.native_decide.ax_1_1",
+      "Merge.short201._native.native_decide.ax_1_1",
+      "Merge.short202._native.native_decide.ax_1_1",
+      "Merge.short210._native.native_decide.ax_1_1",
+      "Merge.short212._native.native_decide.ax_1_1",
+      "Merge.sizes._native.native_decide.ax_1_1",
+      "Merge.trackCheck._native.native_decide.ax_1_1"
+    ],
+    "Layers.ordinary_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Layers.exactClique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Merge.longaudit._native.native_decide.ax_1_1",
+      "Merge.short010._native.native_decide.ax_1_1",
+      "Merge.short012._native.native_decide.ax_1_1",
+      "Merge.short020._native.native_decide.ax_1_1",
+      "Merge.short021._native.native_decide.ax_1_1",
+      "Merge.short101._native.native_decide.ax_1_1",
+      "Merge.short102._native.native_decide.ax_1_1",
+      "Merge.short120._native.native_decide.ax_1_1",
+      "Merge.short121._native.native_decide.ax_1_1",
+      "Merge.short201._native.native_decide.ax_1_1",
+      "Merge.short202._native.native_decide.ax_1_1",
+      "Merge.short210._native.native_decide.ax_1_1",
+      "Merge.short212._native.native_decide.ax_1_1",
+      "Merge.sizes._native.native_decide.ax_1_1",
+      "Merge.trackCheck._native.native_decide.ax_1_1"
+    ],
+    "Layers.lowerClique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Layers.fourMinusOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Merge.longaudit._native.native_decide.ax_1_1",
+      "Merge.short010._native.native_decide.ax_1_1",
+      "Merge.short012._native.native_decide.ax_1_1",
+      "Merge.short020._native.native_decide.ax_1_1",
+      "Merge.short021._native.native_decide.ax_1_1",
+      "Merge.short101._native.native_decide.ax_1_1",
+      "Merge.short102._native.native_decide.ax_1_1",
+      "Merge.short120._native.native_decide.ax_1_1",
+      "Merge.short121._native.native_decide.ax_1_1",
+      "Merge.short201._native.native_decide.ax_1_1",
+      "Merge.short202._native.native_decide.ax_1_1",
+      "Merge.short210._native.native_decide.ax_1_1",
+      "Merge.short212._native.native_decide.ax_1_1",
+      "Merge.sizes._native.native_decide.ax_1_1",
+      "Merge.trackCheck._native.native_decide.ax_1_1"
+    ],
+    "Merge.finish": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Merge.longaudit._native.native_decide.ax_1_1",
+      "Merge.short010._native.native_decide.ax_1_1",
+      "Merge.short012._native.native_decide.ax_1_1",
+      "Merge.short020._native.native_decide.ax_1_1",
+      "Merge.short021._native.native_decide.ax_1_1",
+      "Merge.short101._native.native_decide.ax_1_1",
+      "Merge.short102._native.native_decide.ax_1_1",
+      "Merge.short120._native.native_decide.ax_1_1",
+      "Merge.short121._native.native_decide.ax_1_1",
+      "Merge.short201._native.native_decide.ax_1_1",
+      "Merge.short202._native.native_decide.ax_1_1",
+      "Merge.short210._native.native_decide.ax_1_1",
+      "Merge.short212._native.native_decide.ax_1_1",
+      "Merge.sizes._native.native_decide.ax_1_1",
+      "Merge.trackCheck._native.native_decide.ax_1_1"
+    ],
+    "Merge.blocked": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Merge.longaudit._native.native_decide.ax_1_1",
+      "Merge.short010._native.native_decide.ax_1_1",
+      "Merge.short012._native.native_decide.ax_1_1",
+      "Merge.short020._native.native_decide.ax_1_1",
+      "Merge.short021._native.native_decide.ax_1_1",
+      "Merge.short101._native.native_decide.ax_1_1",
+      "Merge.short102._native.native_decide.ax_1_1",
+      "Merge.short120._native.native_decide.ax_1_1",
+      "Merge.short121._native.native_decide.ax_1_1",
+      "Merge.short201._native.native_decide.ax_1_1",
+      "Merge.short202._native.native_decide.ax_1_1",
+      "Merge.short210._native.native_decide.ax_1_1",
+      "Merge.short212._native.native_decide.ax_1_1",
+      "Merge.sizes._native.native_decide.ax_1_1",
+      "Merge.trackCheck._native.native_decide.ax_1_1"
+    ],
+    "Tour.plain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "This determines the value throughout the range of Theorem 1.4 of Keszegh, Patkós and Zhu. Historical priority remains unconfirmed.",
+    "kpz": "https://dmtcs.episciences.org/articles/2077/download#page=2",
+    "question": "https://dmtcs.episciences.org/articles/2077/download#page=13",
+    "tm": "https://cs.uwaterloo.ca/~shallit/Papers/ubiq15.pdf",
+    "related": "https://arxiv.org/abs/1409.5154"
+  },
+  "source_modules": {
+    "adapted_or_reused": 16,
+    "new": 31
+  }
+}

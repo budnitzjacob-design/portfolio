@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Exact Thue Number of Long Paths of Cliques — Mathematics — Jacob Budnitz</title>
+<meta name="description" content="For every n ≥ 28 and k ≥ 1, the Thue chromatic number of Pₙ[Kₖ] is exactly 4k − 1."><link rel="canonical" href="https://jacobbudnitz.com/mathematics/thue-number-of-paths-of-cliques/">
+<link rel="icon" href="/images/favicon.ico"><link rel="stylesheet" href="/css/math-proof.css?audit=1&amp;v=footer-nav">
+</head><body><main class="desktop"><div class="window content">
+<h1>The Exact Thue Number of Long Paths of Cliques</h1><p><strong style="color:#17743c">Luminal</strong> · January 1, 2027</p>
+<p>For every n ≥ 28 and k ≥ 1, the Thue chromatic number of Pₙ[Kₖ] is exactly 4k − 1. Replace each vertex of a path by a clique of size k and join consecutive cliques completely. For example, a path of 28 triangles needs exactly eleven colors to prevent a repetition on every simple path.</p>
+<p>The lower bound uses the first 28 cliques. The coloring works for paths of any length. It gives one vertex in each clique a choice of three colors and each remaining vertex its own four-color palette. A square-free word coordinates those choices, even when a path doubles back.</p>
+<p><a href="/manuscripts/thue-number-of-paths-of-cliques.pdf">Open PDF</a> · <a href="/manuscripts/sources/thue-number-of-paths-of-cliques.zip">Lean source</a> · <a href="/mathematics/thue-number-of-paths-of-cliques/lean-verification.json">Verification record</a> · <a href="/mathematics/">Proof Archive</a></p>
+<p>Lean 4.36.0 and Mathlib v4.36.0 checked both bounds and the exact minimum. All 47 proof modules passed replay. The lower bound uses only standard axioms. The upper bound uses 15 native_decide checks that rely on the Lean compiler. Python independently verified 1,202 premises and 559 deductions. C++ independently checked the three-block comparisons and synchronization.</p><p>This determines the value throughout the range of Theorem 1.4 of Keszegh, Patkós and Zhu. Historical priority remains unconfirmed.</p>
+<ul><li><a href="https://dmtcs.episciences.org/articles/2077/download#page=2">Keszegh, Patkós and Zhu, Theorem 1.4</a></li><li><a href="https://cs.uwaterloo.ca/~shallit/Papers/ubiq15.pdf">Allouche and Shallit on Thue–Morse</a></li><li><a href="https://arxiv.org/abs/1409.5154">Peterin and coauthors on lexicographic products</a></li></ul>
+</div></main></body></html>

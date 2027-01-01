@@ -1,0 +1,133 @@
+{
+  "entry": {
+    "id": "domino-coloring-orbits-of-the-cube-and-k33",
+    "title": "Domino Coloring Orbits of the Cube and K₃,₃",
+    "scope": "Exact full-automorphism orbit counts and prescribed-label multiplicity profiles of vertex colorings that admit a monochromatic domino tiling, for every finite labeled palette.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/domino-coloring-orbits-of-the-cube-and-k33.pdf",
+      "manuscripts/sources/domino-coloring-orbits-of-the-cube-and-k33.zip"
+    ],
+    "declarations": [
+      "PaletteOrbits.exact_cube_orbits",
+      "PaletteOrbits.exact_k33_orbits",
+      "PaletteOrbits.exact_cube_profile_all",
+      "PaletteOrbits.exact_k33_profile_all"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "PaletteOrbits.cubeAccepted._native.native_decide.ax_1_1",
+      "PaletteOrbits.cubeCovered._native.native_decide.ax_1_1",
+      "PaletteOrbits.cubeProfileCertificate._native.native_decide.ax_1_1",
+      "PaletteOrbits.cubeSeparate._native.native_decide.ax_1_1",
+      "PaletteOrbits.cubeTableComplete._native.native_decide.ax_1_1",
+      "PaletteOrbits.cubeTableSound._native.native_decide.ax_1_1",
+      "PaletteOrbits.k33Accepted._native.native_decide.ax_1_1",
+      "PaletteOrbits.k33Covered._native.native_decide.ax_1_1",
+      "PaletteOrbits.k33ProfileCertificate._native.native_decide.ax_1_1",
+      "PaletteOrbits.k33Separate._native.native_decide.ax_1_1",
+      "PaletteOrbits.k33TableComplete._native.native_decide.ax_1_1",
+      "PaletteOrbits.k33TableSound._native.native_decide.ax_1_1"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 checks the full totals, the geometric coordinate identifications, and the multiplicity refinement for every support size. The proof uses twelve native finite decisions. Independent matching and partition enumerations reproduce the counts."
+  },
+  "axioms_by_declaration": {
+    "PaletteOrbits.exact_cube_orbits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "PaletteOrbits.cubeAccepted._native.native_decide.ax_1_1",
+      "PaletteOrbits.cubeCovered._native.native_decide.ax_1_1",
+      "PaletteOrbits.cubeSeparate._native.native_decide.ax_1_1",
+      "PaletteOrbits.cubeTableComplete._native.native_decide.ax_1_1",
+      "PaletteOrbits.cubeTableSound._native.native_decide.ax_1_1"
+    ],
+    "PaletteOrbits.exact_k33_orbits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "PaletteOrbits.k33Accepted._native.native_decide.ax_1_1",
+      "PaletteOrbits.k33Covered._native.native_decide.ax_1_1",
+      "PaletteOrbits.k33Separate._native.native_decide.ax_1_1",
+      "PaletteOrbits.k33TableComplete._native.native_decide.ax_1_1",
+      "PaletteOrbits.k33TableSound._native.native_decide.ax_1_1"
+    ],
+    "PaletteOrbits.exact_cube_profile_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "PaletteOrbits.cubeAccepted._native.native_decide.ax_1_1",
+      "PaletteOrbits.cubeCovered._native.native_decide.ax_1_1",
+      "PaletteOrbits.cubeSeparate._native.native_decide.ax_1_1",
+      "PaletteOrbits.cubeTableComplete._native.native_decide.ax_1_1",
+      "PaletteOrbits.cubeTableSound._native.native_decide.ax_1_1",
+      "PaletteOrbits.cubeProfileCertificate._native.native_decide.ax_1_1"
+    ],
+    "PaletteOrbits.exact_k33_profile_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "PaletteOrbits.k33Accepted._native.native_decide.ax_1_1",
+      "PaletteOrbits.k33Covered._native.native_decide.ax_1_1",
+      "PaletteOrbits.k33Separate._native.native_decide.ax_1_1",
+      "PaletteOrbits.k33TableComplete._native.native_decide.ax_1_1",
+      "PaletteOrbits.k33TableSound._native.native_decide.ax_1_1",
+      "PaletteOrbits.k33ProfileCertificate._native.native_decide.ax_1_1"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the arbitrary-palette orbit formulas and the exact labeled profiles.",
+    "sources": {
+      "Potočnik and Vidali on the exceptional ladder graphs": "https://arxiv.org/abs/1802.01881",
+      "DeFord on tiling placements modulo symmetry": "https://www.fq.math.ca/Papers1/52-5/DeFord.pdf",
+      "Krenn, Gu and Soltész on assignments induced by weighted matchings": "https://mariokrenn.wordpress.com/wp-content/uploads/2019/08/graphquestions.pdf",
+      "Earlier two-color orbit inventory": "https://jacobbudnitz.com/mathematics/domino-colorings-up-to-all-symmetries-of-joined-ladders/"
+    }
+  },
+  "independent_audit": {
+    "cube_automorphisms": 48,
+    "cube_matchings": 9,
+    "k33_automorphisms": 72,
+    "k33_matchings": 6,
+    "matching_oracle_palette_sizes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "partition_oracle": "All vertex set partitions, with block stabilizers"
+  },
+  "finite_decisions": [
+    "PaletteOrbits.cubeAccepted._native.native_decide.ax_1_1",
+    "PaletteOrbits.cubeCovered._native.native_decide.ax_1_1",
+    "PaletteOrbits.cubeProfileCertificate._native.native_decide.ax_1_1",
+    "PaletteOrbits.cubeSeparate._native.native_decide.ax_1_1",
+    "PaletteOrbits.cubeTableComplete._native.native_decide.ax_1_1",
+    "PaletteOrbits.cubeTableSound._native.native_decide.ax_1_1",
+    "PaletteOrbits.k33Accepted._native.native_decide.ax_1_1",
+    "PaletteOrbits.k33Covered._native.native_decide.ax_1_1",
+    "PaletteOrbits.k33ProfileCertificate._native.native_decide.ax_1_1",
+    "PaletteOrbits.k33Separate._native.native_decide.ax_1_1",
+    "PaletteOrbits.k33TableComplete._native.native_decide.ax_1_1",
+    "PaletteOrbits.k33TableSound._native.native_decide.ax_1_1"
+  ],
+  "standalone_kernel_replay": [
+    "PaletteOrbitCore",
+    "SupportEnumeration",
+    "FiniteCertificates",
+    "ExceptionalTables",
+    "ExceptionalCounts",
+    "ProfileEnumeration",
+    "ExceptionalProfiles",
+    "UnboundedProfiles"
+  ]
+}

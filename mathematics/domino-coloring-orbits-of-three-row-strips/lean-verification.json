@@ -1,0 +1,215 @@
+{
+  "entry": {
+    "id": "domino-coloring-orbits-of-three-row-strips",
+    "title": "Domino-Coloring Orbits of Three-Row Strips",
+    "scope": "Exact counts of colorings of three-row rectangles admitting a monochromatic domino tiling, modulo every grid automorphism, for every board length and every finite labeled palette.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/domino-coloring-orbits-of-three-row-strips.pdf",
+      "manuscripts/sources/domino-coloring-orbits-of-three-row-strips.zip"
+    ],
+    "declarations": [
+      "ThreePalette.exact_grid_automorphism",
+      "ThreePalette.exact_even_grid_orbit",
+      "ThreePalette.row_fixed_count",
+      "ThreePalette.fold_fixed_count",
+      "ThreePalette.exact_three_burnside",
+      "ThreePalette.exact_full_strip_count",
+      "ThreePalette.exact_strip_orbits_odd",
+      "ThreePalette.exact_strip_orbits_empty",
+      "ThreePalette.row_mode_recurrence",
+      "ThreePalette.column_mode_recurrence",
+      "ThreePalette.half_mode_recurrence",
+      "ThreePalette.row_initial_values",
+      "ThreePalette.column_initial_values",
+      "ThreePalette.half_initial_values",
+      "ThreePalette.exact_width_three_recurrence",
+      "ThreePalette.exact_width_three_initial"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.fits_flip._native.native_decide.ax_1_1",
+      "ThreePalette.initial_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.recurrence_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.relations_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.rowEdges._native.native_decide.ax_1_1",
+      "ThreePalette.rowLetters._native.native_decide.ax_1_1",
+      "ThreePalette.seeds_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.table_edges._native.native_decide.ax_1_1",
+      "ThreePalette.table_letters._native.native_decide.ax_1_1"
+    ],
+    "method": "Lean 4.36.0 checks the geometric quotient, the fixed counts and their recurrences, all initial values, and the empty and odd-length cases. Direct enumeration covers 54 palette and length pairs and 689,894 admissible assignments."
+  },
+  "axioms_by_declaration": {
+    "ThreePalette.exact_grid_automorphism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThreePalette.exact_even_grid_orbit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.fits_flip._native.native_decide.ax_1_1"
+    ],
+    "ThreePalette.row_fixed_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.table_edges._native.native_decide.ax_1_1",
+      "ThreePalette.table_letters._native.native_decide.ax_1_1"
+    ],
+    "ThreePalette.fold_fixed_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.table_edges._native.native_decide.ax_1_1",
+      "ThreePalette.table_letters._native.native_decide.ax_1_1",
+      "ThreePalette.fits_flip._native.native_decide.ax_1_1"
+    ],
+    "ThreePalette.exact_three_burnside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.table_edges._native.native_decide.ax_1_1",
+      "ThreePalette.table_letters._native.native_decide.ax_1_1",
+      "ThreePalette.fits_flip._native.native_decide.ax_1_1"
+    ],
+    "ThreePalette.exact_full_strip_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.table_edges._native.native_decide.ax_1_1",
+      "ThreePalette.table_letters._native.native_decide.ax_1_1",
+      "ThreePalette.fits_flip._native.native_decide.ax_1_1"
+    ],
+    "ThreePalette.exact_strip_orbits_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.fits_flip._native.native_decide.ax_1_1"
+    ],
+    "ThreePalette.exact_strip_orbits_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.table_edges._native.native_decide.ax_1_1",
+      "ThreePalette.table_letters._native.native_decide.ax_1_1",
+      "ThreePalette.fits_flip._native.native_decide.ax_1_1"
+    ],
+    "ThreePalette.row_mode_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.relations_certificate._native.native_decide.ax_1_1"
+    ],
+    "ThreePalette.column_mode_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.relations_certificate._native.native_decide.ax_1_1"
+    ],
+    "ThreePalette.half_mode_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.relations_certificate._native.native_decide.ax_1_1"
+    ],
+    "ThreePalette.row_initial_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.seeds_certificate._native.native_decide.ax_1_1"
+    ],
+    "ThreePalette.column_initial_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.seeds_certificate._native.native_decide.ax_1_1"
+    ],
+    "ThreePalette.half_initial_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.seeds_certificate._native.native_decide.ax_1_1"
+    ],
+    "ThreePalette.exact_width_three_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.recurrence_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.rowEdges._native.native_decide.ax_1_1",
+      "ThreePalette.rowLetters._native.native_decide.ax_1_1"
+    ],
+    "ThreePalette.exact_width_three_initial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.initial_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.rowEdges._native.native_decide.ax_1_1",
+      "ThreePalette.rowLetters._native.native_decide.ax_1_1"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the three exact fixed-coloring recurrences and the resulting orbit enumeration.",
+    "sources": {
+      "Miller on Cartesian graph products": "https://doi.org/10.1090/S0002-9939-1970-0262116-3",
+      "Imrich on Cartesian graph products": "https://www.sciencedirect.com/science/article/pii/0095895671900086",
+      "Read on domino placement counts in narrow rectangles": "https://www.fq.math.ca/Scanned/18-1/read.pdf",
+      "Frosini and Simi on bicolored tiling reconstruction": "https://www.sciencedirect.com/science/article/pii/S0304397504001148",
+      "Krenn, Gu and Soltész on inherited vertex assignments": "https://mariokrenn.wordpress.com/wp-content/uploads/2019/08/graphquestions.pdf",
+      "Unquotiented three-row recurrence": "https://jacobbudnitz.com/mathematics/domino-colorings-of-three-row-strips/"
+    }
+  },
+  "independent_audit": {
+    "cases": 54,
+    "max_palette": 5,
+    "max_length": 14,
+    "admissible_assignments": 689894
+  },
+  "finite_decisions": [
+    "ThreePalette.fits_flip._native.native_decide.ax_1_1",
+    "ThreePalette.initial_certificate._native.native_decide.ax_1_1",
+    "ThreePalette.recurrence_certificate._native.native_decide.ax_1_1",
+    "ThreePalette.relations_certificate._native.native_decide.ax_1_1",
+    "ThreePalette.rowEdges._native.native_decide.ax_1_1",
+    "ThreePalette.rowLetters._native.native_decide.ax_1_1",
+    "ThreePalette.seeds_certificate._native.native_decide.ax_1_1",
+    "ThreePalette.table_edges._native.native_decide.ax_1_1",
+    "ThreePalette.table_letters._native.native_decide.ax_1_1"
+  ],
+  "proof_source_modules": [
+    "ThreeEncoding",
+    "Supports",
+    "ThreeGeometry",
+    "ThreeTransfer",
+    "ThreeCounting",
+    "PaletteIntegerPolynomials",
+    "ThreeWeights",
+    "ThreeTable",
+    "ThreeRecurrence",
+    "ThreeConsequences",
+    "ThreeOpen",
+    "ThreeFold",
+    "ThreeFixedTransfer",
+    "ThreeFixedCounts",
+    "ThreeGrid",
+    "ThreeBurnside",
+    "ThreeFullOrbits",
+    "ThreeSymmetryRecurrences",
+    "ThreeOrbitTheorem"
+  ],
+  "standalone_kernel_replay": [
+    "ThreeOpen",
+    "ThreeFold",
+    "ThreeFixedTransfer",
+    "ThreeFixedCounts",
+    "ThreeGrid",
+    "ThreeBurnside",
+    "ThreeFullOrbits",
+    "ThreeSymmetryRecurrences",
+    "ThreeOrbitTheorem"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "entry": {
+    "id": "color-inventories-of-domino-tileable-two-row-strips",
+    "title": "Color Inventories of Domino-Tileable Two-Row Strips",
+    "scope": "Exact inventory generating recurrence for admissible colorings of any open two-row strip with any finite palette.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/color-inventories-of-domino-tileable-two-row-strips.pdf",
+      "manuscripts/sources/color-inventories-of-domino-tileable-two-row-strips.zip"
+    ],
+    "declarations": [
+      "OpenPalette.canonical_iff",
+      "OpenPalette.colorings_exact",
+      "OpenPalette.count_zero",
+      "OpenPalette.count_one",
+      "OpenPalette.count_recurrence",
+      "OpenPalette.weighted_zero",
+      "OpenPalette.weighted_one",
+      "OpenPalette.weighted_recurrence"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 checks the canonical block correspondence, all assignments exactly once, and the weighted and unweighted recurrences. An independent geometric check reproduces every inventory coefficient in the test ranges."
+  },
+  "axioms_by_declaration": {
+    "OpenPalette.canonical_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenPalette.colorings_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenPalette.count_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenPalette.count_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenPalette.count_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenPalette.weighted_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenPalette.weighted_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenPalette.weighted_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the cell-inventory formula for distinct admissible assignments.",
+    "sources": {
+      "Benjamin and Quinn on colored Fibonacci tilings": "https://math.hmc.edu/benjamin/wp-content/uploads/sites/5/2019/06/Fibonacci-and-Lucas-Identities-through-Colored-Tilings.pdf",
+      "OEIS A002605 and the binary numerical recurrence": "https://oeis.org/A002605",
+      "Prior two-color counts on three- and four-row strips": "https://jacobbudnitz.com/mathematics/counting-monochromatic-domino-colorings/"
+    }
+  },
+  "independent_audit": {
+    "admissible_assignments": 462466,
+    "maximum_lengths": {
+      "0": 5,
+      "1": 5,
+      "2": 11,
+      "3": 8,
+      "4": 7
+    }
+  },
+  "standalone_kernel_replay": [
+    "OpenPalette"
+  ]
+}

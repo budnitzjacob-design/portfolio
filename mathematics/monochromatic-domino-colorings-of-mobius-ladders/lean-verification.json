@@ -1,0 +1,95 @@
+{
+  "entry": {
+    "id": "monochromatic-domino-colorings-of-mobius-ladders",
+    "title": "Monochromatic Domino Colorings of Möbius Ladders",
+    "scope": "Exact number of two-colorings of a Möbius ladder of any length at least three that admit a monochromatic domino tiling.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/monochromatic-domino-colorings-of-mobius-ladders.pdf",
+      "manuscripts/sources/monochromatic-domino-colorings-of-mobius-ladders.zip"
+    ],
+    "declarations": [
+      "StripSupports.complement_bits",
+      "StripSupports.swapRows_bits",
+      "StripSupports.mobius_tileable_iff",
+      "StripSupports.allPatterns_exact",
+      "StripSupports.allPatterns_nodup",
+      "StripSupports.mobius_recurrence",
+      "StripSupports.mobius_initial",
+      "StripSupports.mobius_closed_form"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 verifies the swapped seam, periodic tiling semantics, the exact count recurrence and the formula. The finite checks use kernel reduction. An independent geometric enumeration agrees at lengths three through twelve."
+  },
+  "axioms_by_declaration": {
+    "StripSupports.complement_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.swapRows_bits": [
+      "propext"
+    ],
+    "StripSupports.mobius_tileable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.allPatterns_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.allPatterns_nodup": [
+      "propext",
+      "Quot.sound"
+    ],
+    "StripSupports.mobius_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.mobius_initial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.mobius_closed_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the exact distinct-coloring formula on the twisted ladder.",
+    "sources": {
+      "Monochromatic domino colorings of circular ladders": "https://jacobbudnitz.com/mathematics/monochromatic-domino-colorings-of-circular-ladders/",
+      "De Carvalho, Lucchesi and Murty on ordinary perfect matchings": "https://www.ime.usp.br/~lucchesi/publications/clm13.pdf#page=8",
+      "Frosini and Simi on colored domino reconstruction": "https://flore.unifi.it/handle/2158/397408"
+    }
+  },
+  "independent_audit": {
+    "colors": 2,
+    "lengths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "standalone_kernel_replay": [
+    "Twisted",
+    "MobiusTables",
+    "ClosedForm"
+  ]
+}

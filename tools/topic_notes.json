@@ -1,5 +1,43 @@
 [
   {
+    "date": "2027-01-01",
+    "folder": "Ramsey theory",
+    "id": "erdos-1183-i-linear-growth",
+    "title": "Why do four ranks already give eight sets?",
+    "paragraphs": [
+      "Colour every subset of an n-element set red or blue. How many sets of one colour can we always find if we need to keep every union and intersection of two of them? A chain of n + 1 nested sets gives at least half of its members in one colour. The new paper proves that the guaranteed number grows linearly in n.",
+      "For the upper bound we colour a set by its size. Counting the sizes could miss most of a family. Take three disjoint pairs of points and allow every union of whole pairs. Eight sets have just four sizes, 0, 2, 4 and 6. If all four sizes are blue, the eight sets form a blue sublattice.",
+      "Each closed family can be described by the order ideals of a weighted partially ordered set. We count every ideal, including all those of equal weight. A construction at many scales assigns costs to ranks. It bounds the number of ideals in terms of the length and the costs on the interval they occupy. By shifting to a place where every initial sum is small and passing to a limit, we obtain one sequence of colours that works in every dimension.",
+      "This answers part (i) of Erdős–Ulam problem 1183. The proof is formalized in Lean. The exact best coefficient and the convergence of the guaranteed size divided by n remain open."
+    ],
+    "sources": [
+      [
+        "Manuscript",
+        "/mathematics/erdos-1183-i/"
+      ],
+      [
+        "Read the Lean proof",
+        "/lean-verification/erdos-1183-i.html"
+      ],
+      [
+        "Proof files",
+        "/manuscripts/sources/erdos-1183-i.zip"
+      ],
+      [
+        "December lower bound",
+        "/mathematics/erdos-1183-sublattice-lower-bound/"
+      ],
+      [
+        "Erdős, page 39",
+        "https://users.renyi.hu/~p_erdos/1978-36.pdf#page=11"
+      ],
+      [
+        "Uyar, Theorem 2",
+        "https://doi.org/10.5281/zenodo.25228116"
+      ]
+    ]
+  },
+  {
     "date": "2026-12-14",
     "folder": "Chess",
     "id": "chessboard-graphs",
@@ -102,7 +140,7 @@
     "title": "What do the Erdős partial results tell us?",
     "paragraphs": [
       "What can a finite computation prove about arbitrarily large sets? In these three papers the answer depends on how the small pieces fit together. The first gives a bound for every colouring. The other two restrict the constructions that might answer an open question.",
-      "In #1183(i), colour all subsets of an n-element set red or blue. How large a single-colour family closed under union and intersection must appear? A test of 1,041,782 terminal colour patterns on ranks through 89 gives at least 9n/14 − O(1) sets. Ramsey thinning lets us repeat the test on successive intervals and join the families. Whether the guarantee grows faster than linearly is open. The updated paper also shows that any linear obstruction must suppress long monochromatic progressions in its limiting rank patterns.",
+      "In #1183(i), colour all subsets of an n-element set red or blue. How large a single-colour family closed under union and intersection must appear? A test of 1,041,782 terminal colour patterns on ranks through 89 gives at least 9n/14 − O(1) sets. Ramsey thinning lets us repeat the test on successive intervals and join the families. The December note also gives necessary conditions on limiting rank patterns. On January 1, a second paper settled the growth question. One sequence of colours, indexed by set size, keeps every such family to at most C(n + 1) sets in dimension n.",
       "In #734, each pair of points must occur in exactly one block. Can we keep the number of blocks of each size small? Our sixteen-point example has twelve of each size from two to four. But at the corresponding 3q cap on q² points, translated columns must differ from any q reference functions on at least a third of their entries in the limit. For quadratic graphs over odd fields of order q ≥ 25, some size occurs at least 5q times. If that cap is attained, the largest graph covers at most 11/12 of the rows up to a vanishing error. Other construction methods remain possible.",
       "In #757, every four points on the line must determine at least five distances. We want many points with distinct pair sums, including doubles. An earlier eleven-point chain approaches a fraction of 5/9. Varying the blocks from three to thirteen points cannot beat that fraction when neighbours join along pairs as specified and every progression stays inside a block. The bound is stronger for thirteen-point blocks. The same paper treats other overlaps, small branching examples and two finite tests of a possible reduction. The best fraction for arbitrary sets is still unknown.",
       "A similar distinction appears in the earlier papers. For #272 a small deficit from the maximum forces a family close to the extremal example. For #778(ii) the strategy covers all board sizes from four onward. For #778(iii) a single added vertex changes the winner in certain late positions, leaving the opening position unresolved.",
@@ -111,7 +149,11 @@
     ],
     "sources": [
       [
-        "#1183(i) · Sublattices",
+        "#1183(i) · Linear upper bound",
+        "/mathematics/erdos-1183-i/"
+      ],
+      [
+        "#1183(i) · December lower bound",
         "/mathematics/erdos-1183-sublattice-lower-bound/"
       ],
       [

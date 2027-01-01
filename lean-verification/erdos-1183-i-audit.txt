@@ -1,0 +1,126 @@
+A Linear Bound for Monochromatic Sublattices
+Jacob Budnitz
+1 January 2027
+Compute sponsored by Luminal
+https://www.luminal.com/
+
+Erdős–Ulam problem 1183(i)
+https://jacobbudnitz.com/mathematics/erdos-1183-i/
+
+Lean 4.36.0 proves f(n) = Θ(n) for closure under both union and intersection, including one rank colouring for every dimension. It also proves the optimal paired bound Γn + 1 on all prefixes of a single word. Nanoda and lean4lean checked the exported proofs. The upper bound is existential. The value of Γ and convergence of f(n)/n remain open.
+
+Meaning of the theorem
+
+Colour every subset, including the empty set. A monochromatic family
+must be closed under binary union and binary intersection. There is
+no condition on containing the bottom or top of the Boolean lattice.
+For each n, minimize the largest such family size over all colourings.
+Erdos1183.erdos_1183.parts.i sets the order of this quantity to n.
+The same constant and a single infinite binary word suffice for all n
+in Erdos1183.one_rank_colouring. No distributional claim is required.
+
+The paired score is the sum of the two separate maxima. For a missing
+colour the score of that colour is zero. The coefficient Γ is the
+supremum of the minimum paired rank scores divided by n + 1. One word
+has paired score at most Γn + 1 in every dimension. This statement is
+separate from the order of the largest family of one colour.
+
+Statement and proof review
+
+The problem was compared with page 39 of the 1978 paper and with
+FormalConjectures/ErdosProblems/1183.lean at revision
+e0fc400b1cac0ea1fe28463a0f98848337c88849. See the definitions in
+Statement.lean and the independent checks in validation/StatementReview.lean,
+validation/Endpoints.lean and validation/Original.lean. The supplement is
+part of the proof. In particular FurtherChecks.intervals is the finite
+estimate used in the paper.
+
+Lean 4.36.0
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+The modular project passed an isolated build and a second Lake build
+from the extracted sources. Lake completed 2,878 jobs, with cached
+libraries matching all nine dependency revisions. Fresh dependency
+downloads were not tested. The modular build reported 113 warnings.
+The single-file proof passed with 134 warnings and 25 axiom reports.
+The modular validation produced the 46 reports below. The archive
+includes the warnings and build records.
+
+The fresh leanchecker replay included the libraries. A separate replay
+on the isolated build reconstructed 23,680 safe declarations, skipping
+32 unsafe or partial compiler helpers. Nanoda and lean4lean both accepted
+the exports for the three principal conclusions, for 24 targets including
+the companion results and for five targets from the standalone file.
+Both rejected a negative control with a changed theorem type. For the
+additional Lake comparator run on trusted local exports, the Linux
+sandbox was unavailable on macOS. This comparison is supplemental.
+
+The proof and log files below the erdos-1183-i/ directory match the
+verified project release, whose original ZIP had SHA-256
+af6a2a8fab84ce7a0693155a2203847c5bd71ca451070a3e6a300752f512b909
+The website archive includes the paper alongside that project and thus
+has its own checksum. See lean-verification/supplements/erdos-1183-i.json
+for the hashes of the web artifacts and archive members.
+
+Manuscript PDF SHA-256
+7c8516306b58b62b0e3e4c531968296d818beeda41fb0a3e64f03c8e2cfe8728
+
+Standalone Lean file SHA-256
+30b7dea9dd4c070f4e526234996e048d7a5b6052f83673a6dfbfc6bb87dc939e
+
+Lean output
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Erdos1183.erdos_1183.parts.i : (fun n => ↑(Erdos1183.f n)) =Θ[atTop] Erdos1183.erdos_1183.parts.i.answer
+Erdos1183.one_rank_colouring :
+  ∃ C w,
+    ∀ (n : ℕ) (L : Finset (Finset (Fin n))) (b : Bool),
+      (∀ A ∈ L, w A.card = b) → (∀ A ∈ L, ∀ B ∈ L, A ∪ B ∈ L ∧ A ∩ B ∈ L) → L.card ≤ C * (n + 1)
+def Erdos1183.erdos_1183.parts.i.answer : ℕ → ℝ :=
+fun n => ↑n
+'StatementReview.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementReview.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.World.Trial.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.World.Trial.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.World.Trial.full_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.World.Trial.short_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.World.Trial.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.World.Trial.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.World.row_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.World.all_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.World.ready_for_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.linear_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.linear_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.double_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.erdos_1183.parts.i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.explicit_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.Explicit.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.Explicit.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.World.certified_words_of_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.Tree.balanced_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.Tree.Certified.prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.uniform_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.Tree.one_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.universal_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.one_rank_colouring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FurtherChecks.intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FurtherChecks.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FurtherChecks.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FurtherChecks.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OriginalReview.exact_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OriginalReview.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OriginalReview.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OriginalReview.at_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.Paired.sharp_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.Paired.least_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.Paired.optimum_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1183.Paired.universal_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointReview.resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointReview.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockReview.embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockReview.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockReview.rank_iff_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalReview.least_prefix_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalReview.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalReview.linear_iff_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalReview.optimal_local' depends on axioms: [propext, Classical.choice, Quot.sound]

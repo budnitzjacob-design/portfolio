@@ -1,0 +1,110 @@
+{
+  "entry": {
+    "id": "domino-colorings-fixed-by-mobius-ladder-reflections",
+    "title": "Domino Colorings Fixed by Möbius Ladder Reflections",
+    "scope": "Exact counts of admissible color assignments fixed by all horizontal-cycle reflections of the Möbius ladder, for every finite labeled palette and every circumference at least three.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/domino-colorings-fixed-by-mobius-ladder-reflections.pdf",
+      "manuscripts/sources/domino-colorings-fixed-by-mobius-ladder-reflections.zip"
+    ],
+    "declarations": [
+      "BoundaryReflection.odd_mobius_even_fold",
+      "BoundaryReflection.odd_mobius_odd_fold",
+      "BoundaryReflection.even_mobius_even_fold",
+      "BoundaryReflection.even_mobius_odd_fold",
+      "BoundaryReflection.open_phase_weave",
+      "BoundaryReflection.openColorTailCount_exact",
+      "BoundaryReflection.exact_odd_mobius_even_shift",
+      "BoundaryReflection.exact_odd_mobius_odd_shift",
+      "BoundaryReflection.exact_even_mobius_even_shift",
+      "BoundaryReflection.exact_even_mobius_odd_shift"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 checks all four fixed-count formulas, the folded matching equivalences, and the phase correction. Independent full-graph enumeration checks 124 cases."
+  },
+  "axioms_by_declaration": {
+    "BoundaryReflection.odd_mobius_even_fold": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BoundaryReflection.odd_mobius_odd_fold": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BoundaryReflection.even_mobius_even_fold": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BoundaryReflection.even_mobius_odd_fold": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BoundaryReflection.open_phase_weave": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BoundaryReflection.openColorTailCount_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BoundaryReflection.exact_odd_mobius_even_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BoundaryReflection.exact_odd_mobius_odd_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BoundaryReflection.exact_even_mobius_even_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BoundaryReflection.exact_even_mobius_odd_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the exact arbitrary-palette fixed counts of Möbius reflections.",
+    "sources": {
+      "Lu and Wu on nonorientable dimer placements": "https://arxiv.org/pdf/cond-mat/0110035",
+      "Tesler on perfect matchings": "https://mathweb.ucsd.edu/~gptesler/matching_no3.pdf",
+      "Perkinson on Möbius tiling placements": "https://arxiv.org/abs/2611.38502",
+      "Earlier binary dihedral inventories": "https://jacobbudnitz.com/mathematics/dihedral-orbits-of-monochromatic-domino-colorings-on-ladders/",
+      "Earlier rotation counts for arbitrary palettes": "https://jacobbudnitz.com/mathematics/rotation-orbits-of-domino-colorings-with-any-palette/"
+    }
+  },
+  "independent_audit": {
+    "cases": 124,
+    "max_circumference": 16,
+    "max_palette": 5
+  },
+  "finite_decisions": [],
+  "standalone_kernel_replay": [
+    "BoundaryReflection",
+    "ColorMoments",
+    "BoundaryStates",
+    "BoundaryCount",
+    "OtherAxesGeometry",
+    "GreedyHalf",
+    "GreedyCount",
+    "OtherAxisCounts",
+    "SwappedReflections",
+    "SwappedColumns",
+    "WeaveCount",
+    "SwappedColumnCount",
+    "MobiusReflectionGeometry",
+    "FreeWeaveCount",
+    "MobiusReflectionCounts"
+  ]
+}

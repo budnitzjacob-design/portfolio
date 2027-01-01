@@ -1,0 +1,59 @@
+{
+  "entry": {
+    "id": "exact-mixed-packing-with-two-forbidden-sites-on-odd-by-odd-grids",
+    "title": "Exact Mixed Packing with Two Forbidden Sites on Odd-by-Odd Grids",
+    "scope": "Exact inventories of 2×2 squares and both domino orientations on odd-by-odd rectangles with any two distinct prescribed holes, including width or height one and all coverage levels.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/exact-mixed-packing-with-two-forbidden-sites-on-odd-by-odd-grids.pdf",
+      "manuscripts/sources/exact-mixed-packing-with-two-forbidden-sites-on-odd-by-odd-grids.zip"
+    ],
+    "declarations": [
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.BothOddMixed.both_odd_mixed_necessary",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.BothOddMixed.common_odd_row_seed",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.BothOddMixed.both_odd_mixed_positive_exact",
+      "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.BothOddMixed.both_odd_mixed_exact"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify the full equivalence. Nine added modules passed standalone kernel replay against 237 inherited sources. Independent bitmask enumeration agreed on 406,266 feasible inventories across 1,621 hole pairs in eight dimensions. A separate cell-ledger audit checked 208,934 common-line seeds."
+  },
+  "axioms_by_declaration": {
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.BothOddMixed.both_odd_mixed_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.BothOddMixed.common_odd_row_seed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.BothOddMixed.both_odd_mixed_positive_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SimplexWitness.Parallelotope.OddGrid.Rect.Mixed.PlanarHole.Two.BothOddMixed.both_odd_mixed_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the arbitrary-hole odd-by-odd mixed-inventory classification and the common-line parity-dependent constructions.",
+    "one_hole": "https://jacobbudnitz.com/mathematics/packing-squares-and-dominoes-with-one-forbidden-site/",
+    "squares": "https://jacobbudnitz.com/mathematics/exact-square-packing-on-odd-by-odd-grids-with-two-forbidden-sites/",
+    "distinct_rows": "https://jacobbudnitz.com/mathematics/exact-mixed-packing-with-two-holes-in-distinct-rows-and-columns-on-odd-by-odd-grids/",
+    "allegra_fortin": "https://arxiv.org/abs/1402.5512",
+    "aamand_et_al": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SoCG.2022.1",
+    "byun_goddard": "https://bica.the-ica.org/Volumes/107/Reprints/BICA2025-12-Reprint.pdf"
+  },
+  "source_modules": {
+    "inherited": 237,
+    "new": 9
+  }
+}

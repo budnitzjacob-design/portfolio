@@ -1,0 +1,114 @@
+{
+  "entry": {
+    "id": "domino-colorings-of-joined-ladders-with-any-palette",
+    "title": "Domino Colorings of Joined Ladders with Any Palette",
+    "scope": "Exact formulas for distinct admissible cell colorings of circular and Möbius ladders at every length at least three and with any finite palette.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/domino-colorings-of-joined-ladders-with-any-palette.pdf",
+      "manuscripts/sources/domino-colorings-of-joined-ladders-with-any-palette.zip"
+    ],
+    "declarations": [
+      "LadderQuotient.canon_advance",
+      "LadderQuotient.signed_suffix_correct",
+      "LadderQuotient.indexed_count_eq",
+      "LadderQuotient.indexed_cylinder_rec",
+      "LadderQuotient.indexed_twist_rec",
+      "LadderQuotient.exact_geometric_formula",
+      "LadderQuotient.accepts_exact",
+      "LadderQuotient.words_exact"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "LadderQuotient.initial_certificate._native.decide.ax_1_1✝",
+      "LadderQuotient.machine_certificate._native.decide.ax_1_1✝",
+      "LadderQuotient.row_certificate._native.decide.ax_1_1✝",
+      "Quot.sound",
+      "machine_certificate._native.decide.ax_1_1",
+      "propext",
+      "row_certificate._native.decide.ax_1_1"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 verifies the geometry, quotient and formulas. The theorem uses three finite decisions evaluated with decide +native. Independent geometric enumeration agrees in 60 cases across both seam types."
+  },
+  "axioms_by_declaration": {
+    "LadderQuotient.canon_advance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LadderQuotient.signed_suffix_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LadderQuotient.indexed_count_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "row_certificate._native.decide.ax_1_1"
+    ],
+    "LadderQuotient.indexed_cylinder_rec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "machine_certificate._native.decide.ax_1_1"
+    ],
+    "LadderQuotient.indexed_twist_rec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "machine_certificate._native.decide.ax_1_1"
+    ],
+    "LadderQuotient.exact_geometric_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "LadderQuotient.initial_certificate._native.decide.ax_1_1✝",
+      "LadderQuotient.row_certificate._native.decide.ax_1_1✝",
+      "LadderQuotient.machine_certificate._native.decide.ax_1_1✝"
+    ],
+    "LadderQuotient.accepts_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LadderQuotient.words_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the joined-ladder formulas for arbitrary palettes counting each admissible coloring once.",
+    "sources": {
+      "Prior two-color formula for circular ladders": "https://jacobbudnitz.com/mathematics/monochromatic-domino-colorings-of-circular-ladders/",
+      "Prior two-color formula for Möbius ladders": "https://jacobbudnitz.com/mathematics/monochromatic-domino-colorings-of-mobius-ladders/",
+      "De Carvalho, Lucchesi and Murty on ordinary perfect matchings": "https://www.ime.usp.br/~lucchesi/publications/clm13.pdf#page=8",
+      "Frosini and Simi on colored domino reconstruction": "https://flore.unifi.it/handle/2158/397408"
+    }
+  },
+  "independent_audit": {
+    "cases": 60,
+    "minimum_length": 3,
+    "maximum_lengths": {
+      "0": 6,
+      "1": 7,
+      "2": 12,
+      "3": 8,
+      "4": 7
+    }
+  },
+  "finite_decisions": [
+    "LadderQuotient.initial_certificate._native.decide.ax_1_1✝",
+    "LadderQuotient.machine_certificate._native.decide.ax_1_1✝",
+    "LadderQuotient.row_certificate._native.decide.ax_1_1✝"
+  ],
+  "standalone_kernel_replay": [
+    "LadderQuotient",
+    "WeightedLadder",
+    "IndexedTransfer",
+    "PolynomialTransfer",
+    "Formula",
+    "LadderGeometry"
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "entry": {
+    "id": "domino-colorings-up-to-all-symmetries-of-joined-ladders",
+    "title": "Domino Colorings up to All Symmetries of Joined Ladders",
+    "scope": "Exact red-cell inventories of red-and-blue cell assignments on circular and Möbius ladders of every length at least three, modulo every cell-graph automorphism. Each admissible assignment is counted once per orbit.",
+    "status": "Main theorems checked",
+    "artifacts": [
+      "manuscripts/domino-colorings-up-to-all-symmetries-of-joined-ladders.pdf",
+      "manuscripts/sources/domino-colorings-up-to-all-symmetries-of-joined-ladders.zip"
+    ],
+    "declarations": [
+      "StripSupports.Inventory.exact_swapped_rotation",
+      "StripSupports.Inventory.exact_swapped_axis_inventory",
+      "StripSupports.Inventory.exact_cylinder_symmetry_inventory",
+      "StripSupports.Inventory.prism_automorphism_affine",
+      "StripSupports.Inventory.mobius_automorphism_affine",
+      "StripSupports.Inventory.exact_prism_orbit_relation",
+      "StripSupports.Inventory.exact_mobius_orbit_relation",
+      "StripSupports.Inventory.exact_prism_divisor_inventory",
+      "StripSupports.Inventory.exact_mobius_full_inventory",
+      "StripSupports.Inventory.exact_cube_inventory",
+      "StripSupports.Inventory.exact_k33_inventory"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.mobius3_accepted_cert._native.native_decide.ax_1_1✝",
+      "StripSupports.Inventory.mobius3_coverage_cert._native.native_decide.ax_1_1✝",
+      "StripSupports.Inventory.mobius3_distinction_cert._native.native_decide.ax_1_1✝",
+      "StripSupports.Inventory.prism4_accepted_cert._native.native_decide.ax_1_1✝",
+      "StripSupports.Inventory.prism4_coverage_cert._native.native_decide.ax_1_1✝",
+      "StripSupports.Inventory.prism4_distinction_cert._native.native_decide.ax_1_1✝",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify the geometric orbit relations and both infinite inventory formulas coefficient by coefficient, including the cube and K₃,₃ exceptions. The infinite formulas use five inherited finite decisions. Each exception uses three finite decisions. Independent enumeration checks both seams at all lengths from three through twelve."
+  },
+  "axioms_by_declaration": {
+    "StripSupports.Inventory.exact_swapped_rotation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝"
+    ],
+    "StripSupports.Inventory.exact_swapped_axis_inventory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.exact_cylinder_symmetry_inventory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝"
+    ],
+    "StripSupports.Inventory.prism_automorphism_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.mobius_automorphism_affine": [
+      "propext",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.exact_prism_orbit_relation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.exact_mobius_orbit_relation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.exact_prism_divisor_inventory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝"
+    ],
+    "StripSupports.Inventory.exact_mobius_full_inventory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝"
+    ],
+    "StripSupports.Inventory.exact_cube_inventory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "StripSupports.Inventory.prism4_accepted_cert._native.native_decide.ax_1_1✝",
+      "StripSupports.Inventory.prism4_coverage_cert._native.native_decide.ax_1_1✝",
+      "StripSupports.Inventory.prism4_distinction_cert._native.native_decide.ax_1_1✝"
+    ],
+    "StripSupports.Inventory.exact_k33_inventory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "StripSupports.Inventory.mobius3_accepted_cert._native.native_decide.ax_1_1✝",
+      "StripSupports.Inventory.mobius3_coverage_cert._native.native_decide.ax_1_1✝",
+      "StripSupports.Inventory.mobius3_distinction_cert._native.native_decide.ax_1_1✝"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the exact red-cell inventory of admissible cell assignments under the full cell-graph automorphism group.",
+    "sources": {
+      "Potočnik and Vidali on girth signatures and the exceptional graphs": "https://arxiv.org/abs/1802.01881",
+      "Earlier dihedral inventory": "https://jacobbudnitz.com/mathematics/dihedral-orbits-of-monochromatic-domino-colorings-on-ladders/",
+      "DeFord on tiling placements up to symmetry": "https://www.fq.math.ca/Papers1/52-5/DeFord.pdf",
+      "Lu and Wu on dimer placements": "https://arxiv.org/abs/cond-mat/0110035",
+      "Perkinson on the Möbius placement count": "https://arxiv.org/abs/2611.38502",
+      "Project Euler 671 on a constrained tiling problem on a loop": "https://projecteuler.net/problem=671",
+      "Earlier rotation inventory": "https://jacobbudnitz.com/mathematics/rotation-orbits-of-monochromatic-domino-colorings-on-ladders/"
+    }
+  },
+  "independent_audit": {
+    "length_seam_pairs": 20,
+    "min_length": 3,
+    "max_length": 12
+  },
+  "finite_decisions": [
+    "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+    "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
+    "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝",
+    "StripSupports.Inventory.mobius3_accepted_cert._native.native_decide.ax_1_1✝",
+    "StripSupports.Inventory.mobius3_coverage_cert._native.native_decide.ax_1_1✝",
+    "StripSupports.Inventory.mobius3_distinction_cert._native.native_decide.ax_1_1✝",
+    "StripSupports.Inventory.prism4_accepted_cert._native.native_decide.ax_1_1✝",
+    "StripSupports.Inventory.prism4_coverage_cert._native.native_decide.ax_1_1✝",
+    "StripSupports.Inventory.prism4_distinction_cert._native.native_decide.ax_1_1✝",
+    "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+    "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝"
+  ],
+  "standalone_kernel_replay": [
+    "SwapRotationPeriods",
+    "CylinderRowSwap",
+    "IndependentReflectionSeam",
+    "SwappedRotationCount",
+    "SwappedReflectionTransfer",
+    "SwappedAxisInventory",
+    "CylinderSymmetryAction",
+    "CylinderSymmetryInventory",
+    "LadderRailRecognition",
+    "LadderAffineRigidity",
+    "PrismColorCoordinates",
+    "MobiusColorCoordinates",
+    "GeometricLadderOrbits",
+    "GeometricOrbitCounts",
+    "FiniteColorOrbits",
+    "ExceptionalLadderInventories",
+    "FullLadderInventory"
+  ]
+}

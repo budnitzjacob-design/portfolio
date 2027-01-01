@@ -1,0 +1,125 @@
+{
+  "entry": {
+    "id": "domino-colorings-of-three-row-strips",
+    "title": "Domino Colorings of Three-Row Strips",
+    "scope": "Exact counts of distinct vertex color assignments admitting a monochromatic domino tiling of a three-row rectangle, for every board length and every finite labeled palette.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/domino-colorings-of-three-row-strips.pdf",
+      "manuscripts/sources/domino-colorings-of-three-row-strips.zip"
+    ],
+    "declarations": [
+      "ThreePalette.tiling_exact_matching",
+      "ThreePalette.exact_coloring_count",
+      "ThreePalette.exact_width_three_recurrence",
+      "ThreePalette.exact_width_three_initial",
+      "ThreePalette.exact_width_three_odd",
+      "ThreePalette.exact_width_three_hankel",
+      "ThreePalette.exact_width_three_minimal"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.initial_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.recurrence_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.rowEdges._native.native_decide.ax_1_1",
+      "ThreePalette.rowLetters._native.native_decide.ax_1_1"
+    ],
+    "method": "Lean 4.36.0 checks the recurrence, the initial values, odd-length vanishing, and minimality for at least two colors. The proof uses four finite native decisions. Direct checks cover 50 palette and length pairs and 77,815 individual colorings."
+  },
+  "axioms_by_declaration": {
+    "ThreePalette.tiling_exact_matching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThreePalette.exact_coloring_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThreePalette.exact_width_three_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.recurrence_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.rowEdges._native.native_decide.ax_1_1",
+      "ThreePalette.rowLetters._native.native_decide.ax_1_1"
+    ],
+    "ThreePalette.exact_width_three_initial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.initial_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.rowEdges._native.native_decide.ax_1_1",
+      "ThreePalette.rowLetters._native.native_decide.ax_1_1"
+    ],
+    "ThreePalette.exact_width_three_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThreePalette.exact_width_three_hankel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.initial_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.recurrence_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.rowEdges._native.native_decide.ax_1_1",
+      "ThreePalette.rowLetters._native.native_decide.ax_1_1"
+    ],
+    "ThreePalette.exact_width_three_minimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.initial_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.recurrence_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.rowEdges._native.native_decide.ax_1_1",
+      "ThreePalette.rowLetters._native.native_decide.ax_1_1"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the arbitrary-palette cubic recurrence and its minimality.",
+    "sources": {
+      "Read on domino placement counts in narrow rectangles": "https://www.fq.math.ca/Scanned/18-1/read.pdf",
+      "Frosini and Simi on bicolored tiling reconstruction": "https://www.sciencedirect.com/science/article/pii/S0304397504001148",
+      "Krenn, Gu and Soltész on inherited vertex assignments": "https://mariokrenn.wordpress.com/wp-content/uploads/2019/08/graphquestions.pdf",
+      "Earlier Luminal binary recurrence": "https://jacobbudnitz.com/mathematics/counting-monochromatic-domino-colorings/"
+    }
+  },
+  "independent_audit": {
+    "cases": 50,
+    "max_palette": 5,
+    "max_length": 12,
+    "individual_assignments": 77815
+  },
+  "finite_decisions": [
+    "ThreePalette.initial_certificate._native.native_decide.ax_1_1",
+    "ThreePalette.recurrence_certificate._native.native_decide.ax_1_1",
+    "ThreePalette.rowEdges._native.native_decide.ax_1_1",
+    "ThreePalette.rowLetters._native.native_decide.ax_1_1"
+  ],
+  "proof_source_modules": [
+    "ThreeEncoding",
+    "Supports",
+    "ThreeGeometry",
+    "ThreeTransfer",
+    "ThreeCounting",
+    "PaletteIntegerPolynomials",
+    "ThreeWeights",
+    "ThreeTable",
+    "ThreeRecurrence",
+    "ThreeConsequences"
+  ],
+  "standalone_kernel_replay": [
+    "ThreeEncoding",
+    "ThreeGeometry",
+    "ThreeTransfer",
+    "ThreeCounting",
+    "ThreeWeights",
+    "ThreeTable",
+    "ThreeRecurrence",
+    "ThreeConsequences"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "entry": {
+    "id": "domino-colorings-fixed-by-a-column-reflection",
+    "title": "Domino Colorings Fixed by a Column Reflection",
+    "scope": "Exact counts, for every finite labeled palette, of tileable color assignments fixed by a row-preserving reflection through columns of a circular two-row ladder.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/domino-colorings-fixed-by-a-column-reflection.pdf",
+      "manuscripts/sources/domino-colorings-fixed-by-a-column-reflection.zip"
+    ],
+    "declarations": [
+      "BoundaryReflection.odd_fold",
+      "BoundaryReflection.even_vertex_fold",
+      "BoundaryReflection.odd_greedy",
+      "BoundaryReflection.even_vertex_greedy",
+      "BoundaryReflection.halfCount_exact",
+      "BoundaryReflection.exact_odd_reflection",
+      "BoundaryReflection.exact_even_column_reflection"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 checks the folding equivalence, the greedy recurrence and both fixed-count formulas. Independent enumeration of graph matchings checks 74 cases."
+  },
+  "axioms_by_declaration": {
+    "BoundaryReflection.odd_fold": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BoundaryReflection.even_vertex_fold": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BoundaryReflection.odd_greedy": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BoundaryReflection.even_vertex_greedy": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BoundaryReflection.halfCount_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BoundaryReflection.exact_odd_reflection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BoundaryReflection.exact_even_column_reflection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the arbitrary-palette fixed-set reductions and formulas.",
+    "sources": {
+      "Katz and Stenson on colored placements": "https://cs.uwaterloo.ca/journals/JIS/VOL12/Stenson/stenson8.pdf",
+      "Haymaker and Robertson on colorful rectangular tilings": "https://cs.uwaterloo.ca/journals/JIS/VOL20/Haymaker/haym2.pdf",
+      "DeFord on placement symmetry": "https://www.fq.math.ca/Papers1/52-5/DeFord.pdf",
+      "Companion count for an edge reflection": "https://jacobbudnitz.com/mathematics/domino-colorings-fixed-by-an-edge-reflection/",
+      "Earlier two-color inventories": "https://jacobbudnitz.com/mathematics/dihedral-orbits-of-monochromatic-domino-colorings-on-ladders/"
+    }
+  },
+  "independent_audit": {
+    "cases": 74,
+    "max_circumference": 18,
+    "max_palette": 5
+  },
+  "finite_decisions": [],
+  "standalone_kernel_replay": [
+    "BoundaryReflection",
+    "ColorMoments",
+    "BoundaryStates",
+    "BoundaryCount",
+    "OtherAxesGeometry",
+    "GreedyHalf",
+    "GreedyCount",
+    "OtherAxisCounts"
+  ]
+}

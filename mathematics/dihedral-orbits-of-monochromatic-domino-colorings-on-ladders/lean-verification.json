@@ -1,0 +1,144 @@
+{
+  "entry": {
+    "id": "dihedral-orbits-of-monochromatic-domino-colorings-on-ladders",
+    "title": "Dihedral Orbits of Monochromatic Domino Colorings on Ladders",
+    "scope": "Exact red-cell inventories of red-and-blue cell assignments on circular and Möbius ladders of every length at least three, modulo turns and reflections. Each admissible assignment is counted once per orbit.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/dihedral-orbits-of-monochromatic-domino-colorings-on-ladders.pdf",
+      "manuscripts/sources/dihedral-orbits-of-monochromatic-domino-colorings-on-ladders.zip"
+    ],
+    "declarations": [
+      "StripSupports.Inventory.reflect_turn_cancel",
+      "StripSupports.Inventory.accepted_mirror",
+      "StripSupports.Inventory.exact_half_word_transfer",
+      "StripSupports.Inventory.fixed_reflect_shape",
+      "StripSupports.Inventory.fixed_shift_reflect_shape",
+      "StripSupports.Inventory.exact_axis_inventory",
+      "StripSupports.Inventory.dihedralRep",
+      "StripSupports.Inventory.exact_dihedral_rotation",
+      "StripSupports.Inventory.exact_dihedral_reflection",
+      "StripSupports.Inventory.exact_dihedral_inventory",
+      "StripSupports.Inventory.reflection_axis_multiplicity",
+      "StripSupports.Inventory.exact_grouped_dihedral_inventory"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝",
+      "propext"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify the dihedral action, the fixed-coloring inventories, and the grouped orbit formula coefficient by coefficient. The main theorem uses five inherited finite native decisions. Independent enumeration verifies 225 reflected shifts and 20 dihedral orbit inventories at lengths three through twelve."
+  },
+  "axioms_by_declaration": {
+    "StripSupports.Inventory.reflect_turn_cancel": [
+      "propext"
+    ],
+    "StripSupports.Inventory.accepted_mirror": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.exact_half_word_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.fixed_reflect_shape": [
+      "propext",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.fixed_shift_reflect_shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.exact_axis_inventory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.dihedralRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.exact_dihedral_rotation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝"
+    ],
+    "StripSupports.Inventory.exact_dihedral_reflection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.exact_dihedral_inventory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝"
+    ],
+    "StripSupports.Inventory.reflection_axis_multiplicity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.exact_grouped_dihedral_inventory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the exact red-cell inventory of dihedral orbits of admissible cell assignments.",
+    "sources": {
+      "DeFord on tiling placements up to symmetry": "https://www.fq.math.ca/Papers1/52-5/DeFord.pdf",
+      "Lu and Wu on dimer placements": "https://arxiv.org/abs/cond-mat/0110035",
+      "Perkinson on the Möbius placement count": "https://arxiv.org/abs/2611.38502",
+      "Project Euler 671 on a constrained tiling problem on a loop": "https://projecteuler.net/problem=671",
+      "Earlier rotation inventory": "https://jacobbudnitz.com/mathematics/rotation-orbits-of-monochromatic-domino-colorings-on-ladders/"
+    }
+  },
+  "independent_audit": {
+    "reflected_shifts": 225,
+    "length_seam_pairs": 20,
+    "min_length": 3,
+    "max_length": 12
+  },
+  "finite_decisions": [
+    "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+    "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
+    "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝",
+    "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+    "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝"
+  ],
+  "standalone_kernel_replay": [
+    "ReflectionRelations",
+    "ReflectionTransfer",
+    "ReflectionShape",
+    "AxisInventories",
+    "DihedralRepresentation",
+    "DihedralAction",
+    "DihedralInventory",
+    "ReflectionGrouping"
+  ]
+}

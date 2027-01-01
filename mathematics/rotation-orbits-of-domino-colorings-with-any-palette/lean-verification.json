@@ -1,0 +1,115 @@
+{
+  "entry": {
+    "id": "rotation-orbits-of-domino-colorings-with-any-palette",
+    "title": "Rotation Orbits of Domino Colorings with Any Palette",
+    "scope": "Exact rotation-orbit counts for color assignments admitting a monochromatic domino tiling on circular and Möbius two-row ladders, for every finite labeled palette.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/rotation-orbits-of-domino-colorings-with-any-palette.pdf",
+      "manuscripts/sources/rotation-orbits-of-domino-colorings-with-any-palette.zip"
+    ],
+    "declarations": [
+      "StripSupports.Inventory.exact_palette_scan",
+      "StripSupports.Inventory.exact_palette_shift",
+      "StripSupports.Inventory.exact_palette_rotation_orbits",
+      "StripSupports.Inventory.basePaletteCount_formula",
+      "StripSupports.Inventory.closedPalettePeriod_exact",
+      "StripSupports.Inventory.closed_palette_rotation_orbits"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "LadderQuotient.initial_certificate._native.decide.ax_1_1✝",
+      "LadderQuotient.row_certificate._native.decide.ax_1_1✝",
+      "LadderQuotient.machine_certificate._native.decide.ax_1_1✝",
+      "merge_fits._native.decide.ax_1_1",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 verify the closed divisor formula for both seams, including the empty palette. The proof verifies the fixed-shift counts and the equivalence between the two underlying tiling criteria. Independent enumeration checks 64 cases and 573 fixed shifts."
+  },
+  "axioms_by_declaration": {
+    "StripSupports.Inventory.exact_palette_scan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "StripSupports.Inventory.exact_palette_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "merge_fits._native.decide.ax_1_1",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝"
+    ],
+    "StripSupports.Inventory.exact_palette_rotation_orbits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "merge_fits._native.decide.ax_1_1",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝"
+    ],
+    "StripSupports.Inventory.basePaletteCount_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "LadderQuotient.initial_certificate._native.decide.ax_1_1✝",
+      "LadderQuotient.row_certificate._native.decide.ax_1_1✝",
+      "LadderQuotient.machine_certificate._native.decide.ax_1_1✝"
+    ],
+    "StripSupports.Inventory.closedPalettePeriod_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "LadderQuotient.initial_certificate._native.decide.ax_1_1✝",
+      "LadderQuotient.row_certificate._native.decide.ax_1_1✝",
+      "LadderQuotient.machine_certificate._native.decide.ax_1_1✝"
+    ],
+    "StripSupports.Inventory.closed_palette_rotation_orbits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "LadderQuotient.initial_certificate._native.decide.ax_1_1✝",
+      "LadderQuotient.row_certificate._native.decide.ax_1_1✝",
+      "LadderQuotient.machine_certificate._native.decide.ax_1_1✝",
+      "merge_fits._native.decide.ax_1_1",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the exact rotation-orbit counts with arbitrary labeled palettes.",
+    "sources": {
+      "DeFord on symmetry classes of placement tilings": "https://www.fq.math.ca/Papers1/52-5/DeFord.pdf",
+      "Lu and Wu on dimers on nonorientable surfaces": "https://arxiv.org/abs/cond-mat/0110035",
+      "De Carvalho, Lucchesi and Murty on perfect matchings": "https://users.ime.usp.br/~lucchesi/publications/clm13.pdf",
+      "Earlier arbitrary-palette base counts": "https://jacobbudnitz.com/mathematics/domino-colorings-of-joined-ladders-with-any-palette/",
+      "Earlier binary rotation inventories": "https://jacobbudnitz.com/mathematics/rotation-orbits-of-monochromatic-domino-colorings-on-ladders/"
+    }
+  },
+  "independent_audit": {
+    "cases": 64,
+    "verified_shifts": 573
+  },
+  "finite_decisions": [
+    "LadderQuotient.initial_certificate._native.decide.ax_1_1✝",
+    "LadderQuotient.row_certificate._native.decide.ax_1_1✝",
+    "LadderQuotient.machine_certificate._native.decide.ax_1_1✝",
+    "merge_fits._native.decide.ax_1_1",
+    "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+    "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+    "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝"
+  ],
+  "standalone_kernel_replay": [
+    "PaletteScanBridge",
+    "PaletteRotationFibers",
+    "PaletteRotation",
+    "PaletteRotationClosed"
+  ]
+}

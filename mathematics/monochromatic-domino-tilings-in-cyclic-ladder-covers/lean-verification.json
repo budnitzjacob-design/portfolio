@@ -2,7 +2,7 @@
   "entry": {
     "id": "monochromatic-domino-tilings-in-cyclic-ladder-covers",
     "title": "Monochromatic Domino Tilings in Cyclic Ladder Covers",
-    "scope": "Exact descent and red-cell inventories for two-color assignments pulled back from circular and Möbius ladders through any positive cyclic cover degree.",
+    "scope": "Exact tileability descent for any finite palette on circular and Möbius ladder covers, with exact red-cell inventories for two colors.",
     "status": "Main theorem checked",
     "artifacts": [
       "manuscripts/monochromatic-domino-tilings-in-cyclic-ladder-covers.pdf",
@@ -15,7 +15,9 @@
       "StripSupports.Inventory.accepted_cover_state",
       "StripSupports.Inventory.exact_cover_descent",
       "StripSupports.Inventory.mem_liftColorings",
-      "StripSupports.Inventory.exact_lift_inventory"
+      "StripSupports.Inventory.exact_lift_inventory",
+      "StripSupports.Inventory.binary_of_palette",
+      "StripSupports.Inventory.exact_palette_descent"
     ],
     "axioms": [
       "Classical.choice",
@@ -26,11 +28,12 @@
       "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
       "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝",
       "fifth_certificate._native.decide.ax_1_1",
+      "merge_fits._native.decide.ax_1_1",
       "propext",
       "rare_edges._native.decide.ax_1_1",
       "trace_certificate._native.decide.ax_1_1"
     ],
-    "method": "Lean 4.36.0 with Mathlib v4.36.0 verifies the descent and the exact coefficient count. The descent uses three finite native decisions. The count also uses two decisions from the earlier inventory theorem. Independent enumeration checks 55,296 assignments."
+    "method": "Lean 4.36.0 with Mathlib v4.36.0 verifies descent for every finite palette and the red-cell coefficient count for two colors. The descent uses four finite native decisions for arbitrary palettes. The exact binary inventory uses five finite native decisions. Independent enumeration checks 79,526 assignments in 32 cover cases."
   },
   "axioms_by_declaration": {
     "StripSupports.Inventory.path_append": [
@@ -77,6 +80,21 @@
       "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝",
       "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
       "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝"
+    ],
+    "StripSupports.Inventory.binary_of_palette": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "merge_fits._native.decide.ax_1_1"
+    ],
+    "StripSupports.Inventory.exact_palette_descent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "merge_fits._native.decide.ax_1_1",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝"
     ]
   },
   "priority": {
@@ -89,22 +107,34 @@
     }
   },
   "independent_audit": {
-    "assignments": 55296,
-    "cover_cases": 24,
-    "maximum_outer_length": 12
+    "binary_assignments": 55296,
+    "binary_cases": 24,
+    "larger_palette_assignments": 24230,
+    "larger_palette_cases": 8
   },
-  "finite_decisions": [
-    "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
-    "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
-    "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝",
-    "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
-    "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝"
-  ],
+  "finite_decisions": {
+    "binary_inventory": [
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.initial_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.machine_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝"
+    ],
+    "arbitrary_palette": [
+      "StripSupports.Inventory.fifth_certificate._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.rare_edges._native.decide.ax_1_1✝",
+      "StripSupports.Inventory.trace_certificate._native.decide.ax_1_1✝",
+      "merge_fits._native.decide.ax_1_1"
+    ]
+  },
   "standalone_kernel_replay": [
     "Relations",
     "RepeatWords",
     "CoverPeriod",
     "CoverDescent",
-    "CoverInventory"
+    "CoverInventory",
+    "PaletteSupports",
+    "PaletteCovers",
+    "PaletteDescent"
   ]
 }

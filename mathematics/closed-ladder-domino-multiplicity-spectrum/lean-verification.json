@@ -1,0 +1,141 @@
+{
+  "entry": {
+    "id": "closed-ladder-domino-multiplicity-spectrum",
+    "title": "Which Domino Matching Counts Can a Closed Ladder Realize?",
+    "scope": "Complete attainable matching counts at variable circumference on simple two-row cylinders and Möbius ladders, for every finite palette.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/closed-ladder-domino-multiplicity-spectrum.pdf",
+      "manuscripts/sources/closed-ladder-domino-multiplicity-spectrum.zip"
+    ],
+    "declarations": [
+      "UniqueCyclic.global_finite_palette",
+      "UniqueCyclic.globalTest_correct",
+      "UniqueCyclic.closed_count_exact_forms",
+      "UniqueCyclic.realizes_fib_product",
+      "UniqueCyclic.realizes_fib_product_plus_one",
+      "UniqueCyclic.impossible_twenty_three",
+      "UniqueCyclic.all_below_twenty_three"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.finite_witness_check._native.native_decide.ax_1_1",
+      "UniqueCyclic.impossible_twenty_three._native.native_decide.ax_1_2",
+      "UniqueCyclic.impossible_twenty_three._native.native_decide.ax_1_4"
+    ],
+    "method": "Lean checks both directions, the bounded decision test, and the first gap at 23. Independent graph enumeration checks 46 witness colorings."
+  },
+  "axioms_by_declaration": {
+    "UniqueCyclic.global_finite_palette": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.globalTest_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.closed_count_exact_forms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.realizes_fib_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.realizes_fib_product_plus_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.impossible_twenty_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.impossible_twenty_three._native.native_decide.ax_1_2",
+      "UniqueCyclic.impossible_twenty_three._native.native_decide.ax_1_4"
+    ],
+    "UniqueCyclic.all_below_twenty_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.finite_witness_check._native.native_decide.ax_1_1"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the complete variable-circumference spectrum and its first gap. The one-color totals are classical.",
+    "sources": {
+      "Belcastro on domino placements on surfaces": "https://cs.uwaterloo.ca/journals/JIS/VOL26/Belcastro/belcastro4.pdf",
+      "McSorley on Möbius ladders": "https://doi.org/10.1016/S0012-365X(97)00086-1",
+      "Benjamin and Quinn on colored bracelet tilings": "https://math.hmc.edu/benjamin/wp-content/uploads/sites/5/2019/06/Fibonacci-and-Lucas-Identities-through-Colored-Tilings.pdf",
+      "Luminal open-strip spectrum": "https://jacobbudnitz.com/mathematics/two-row-domino-multiplicity-spectrum/",
+      "Luminal fixed-coloring evaluation": "https://jacobbudnitz.com/mathematics/domino-matching-counts-on-closed-ladders/"
+    }
+  },
+  "independent_audit": {
+    "witness_colorings": 46,
+    "palette_size": 2,
+    "counts": [
+      0,
+      22
+    ],
+    "surfaces": 2
+  },
+  "finite_decisions": [
+    "UniqueCyclic.finite_witness_check._native.native_decide.ax_1_1",
+    "UniqueCyclic.impossible_twenty_three._native.native_decide.ax_1_2",
+    "UniqueCyclic.impossible_twenty_three._native.native_decide.ax_1_4"
+  ],
+  "proof_source_modules": [
+    "CappedMatching",
+    "CappedEndpoints",
+    "CyclicClosure",
+    "ThreeEncoding",
+    "Supports",
+    "UniqueTwoGeometry",
+    "CyclicMatchingGeometry",
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CyclicEdges",
+    "CutRotation",
+    "RunFibers",
+    "FibonacciFibers",
+    "FiberSpectrum",
+    "FiberDecision",
+    "FiberResult",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "SpectrumReceipt"
+  ],
+  "standalone_kernel_replay": [
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CutRotation",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "SpectrumReceipt"
+  ]
+}

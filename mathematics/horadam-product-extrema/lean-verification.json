@@ -1,0 +1,124 @@
+{
+  "entry": {
+    "id": "horadam-product-extrema",
+    "title": "Exact Product Extrema for Horadam Recurrences",
+    "scope": "Exact attained extrema and all equality cases for fixed-length, fixed-index-sum Horadam products with positive real recurrence coefficients, nonnegative real initial values, and a positive index floor.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/horadam-product-extrema.pdf",
+      "manuscripts/sources/horadam-product-extrema.zip"
+    ],
+    "declarations": [
+      "HoradamProductExtrema.pair_difference",
+      "HoradamProductExtrema.geometric",
+      "HoradamProductExtrema.constant_product",
+      "HoradamProductExtrema.optimal_iff",
+      "HoradamProductExtrema.exact_endpoints",
+      "HoradamProductExtrema.seed_positive",
+      "HoradamProductExtrema.endpoint_equality_iff",
+      "HoradamProductExtrema.zero_seed_tail",
+      "HoradamProductExtrema.zero_seed_minimum",
+      "HoradamProductExtrema.zero_seed_maximum",
+      "HoradamProductExtrema.one_factor",
+      "HoradamProductExtrema.nonnegative_seed_extrema",
+      "HoradamProductExtrema.two_factor_flat_iff"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean checks the determinant sign rule, both attained endpoints, and every equality regime, including flat and zero-term families. Exact arithmetic audited 31,150 families and 1,337,980 products across 35 recurrences."
+  },
+  "axioms_by_declaration": {
+    "HoradamProductExtrema.pair_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamProductExtrema.geometric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamProductExtrema.constant_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamProductExtrema.optimal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamProductExtrema.exact_endpoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamProductExtrema.seed_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamProductExtrema.endpoint_equality_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamProductExtrema.zero_seed_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamProductExtrema.zero_seed_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamProductExtrema.zero_seed_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamProductExtrema.one_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamProductExtrema.nonnegative_seed_extrema": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamProductExtrema.two_factor_flat_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "The signed pair identity is classical. Priority remains provisional for the full optimizer classification, including the parity reversal and zero-term cases.",
+    "sources": {
+      "Horadam and Shannon’s determinant identity (1987), equation (4.1)": "https://purl.pt/3086/1/j-5293-b-vol44-fasc2-art4_PDF/j-5293-b-vol44-fasc2-art4_PDF_01-B-R0300/j-5293-b-vol44-fasc2-art4_0000_capa1-148_t01-B-R0300.pdf",
+      "Rabinowitz’s determinant and historical references (1999), equations (27)–(30)": "https://www.fq.math.ca/Scanned/37-2/rabinowitz2.pdf#page=6",
+      "Čerin on sums of Horadam products (2009)": "https://web.math.pmf.unizg.hr/~cerin/c171.pdf",
+      "Kimberling’s Fibonacci enclosure question (2004), p. 34": "https://www.fq.math.ca/Papers1/42-1/quartkimberling01_2004.pdf#page=7",
+      "Earlier result for Lucas recurrences initialized at zero and one": "https://jacobbudnitz.com/mathematics/lucas-product-extrema/"
+    }
+  },
+  "independent_audit": {
+    "families": 31150,
+    "products_checked": 1337980,
+    "recurrences": 35,
+    "maximum_index_sum": 34
+  },
+  "finite_decisions": [],
+  "proof_source_modules": [
+    "LucasProductExtrema",
+    "HoradamProductExtrema"
+  ],
+  "standalone_kernel_replay": [
+    "HoradamProductExtrema"
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "entry": {
+    "id": "domino-matching-counts-on-closed-ladders",
+    "title": "Counting Domino Matchings in a Colored Closed Ladder",
+    "scope": "The exact number of compatible perfect matchings of any fixed coloring of a simple two-row cylinder or Möbius ladder.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/domino-matching-counts-on-closed-ladders.pdf",
+      "manuscripts/sources/domino-matching-counts-on-closed-ladders.zip"
+    ],
+    "declarations": [
+      "UniqueCyclic.rotate_cut_once",
+      "UniqueCyclic.closedCard_rotate_prefix",
+      "UniqueCyclic.evenCard_internal_disagreement",
+      "UniqueCyclic.odd_closed_iff",
+      "UniqueCyclic.evaluate_closed",
+      "UniqueCyclic.evaluate_geometric",
+      "UniqueCyclic.edge_injective"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.fits_is_cover._native.native_decide.ax_1_1"
+    ],
+    "method": "Lean checks the full uncapped formula and the rotation bijection. Independent graph enumeration checks 446,682 colorings in 42 cases."
+  },
+  "axioms_by_declaration": {
+    "UniqueCyclic.rotate_cut_once": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.closedCard_rotate_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.evenCard_internal_disagreement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.odd_closed_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.evaluate_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.evaluate_geometric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.fits_is_cover._native.native_decide.ax_1_1"
+    ],
+    "UniqueCyclic.edge_injective": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the explicit fixed-coloring formula. The uncolored totals and their seam decomposition are classical.",
+    "sources": {
+      "Belcastro on domino placements on surfaces": "https://cs.uwaterloo.ca/journals/JIS/VOL26/Belcastro/belcastro4.pdf",
+      "McSorley on Möbius ladders": "https://doi.org/10.1016/S0012-365X(97)00086-1",
+      "Benjamin and Quinn on colored bracelet tilings": "https://math.hmc.edu/benjamin/wp-content/uploads/sites/5/2019/06/Fibonacci-and-Lucas-Identities-through-Colored-Tilings.pdf",
+      "Luminal open-strip spectrum": "https://jacobbudnitz.com/mathematics/two-row-domino-multiplicity-spectrum/",
+      "Luminal closed unique-matching series": "https://jacobbudnitz.com/mathematics/unique-domino-matchings-on-cyclic-ladders/"
+    }
+  },
+  "independent_audit": {
+    "cases": 42,
+    "colorings": 446682,
+    "palette_sizes": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "length_minimum": 3,
+    "maximum_length_by_palette": [
+      12,
+      8,
+      5,
+      4
+    ]
+  },
+  "finite_decisions": [
+    "UniqueCyclic.fits_is_cover._native.native_decide.ax_1_1"
+  ],
+  "proof_source_modules": [
+    "CappedMatching",
+    "CappedEndpoints",
+    "CyclicClosure",
+    "ThreeEncoding",
+    "Supports",
+    "UniqueTwoGeometry",
+    "CyclicMatchingGeometry",
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CyclicEdges",
+    "CutRotation",
+    "RunFibers",
+    "FibonacciFibers",
+    "FiberSpectrum",
+    "FiberDecision",
+    "FiberResult",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "EvaluationReceipt"
+  ],
+  "standalone_kernel_replay": [
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CutRotation",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "EvaluationReceipt"
+  ]
+}

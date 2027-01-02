@@ -1,0 +1,149 @@
+{
+  "entry": {
+    "id": "closed-ladder-seam-maximizers",
+    "title": "Every Maximizer of the Closed-Ladder Seam Gap",
+    "scope": "Complete equality classification and exact labeled count for the Fibonacci seam gap on two-row cylinders and Möbius ladders at every circumference n ≥ 3.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/closed-ladder-seam-maximizers.pdf",
+      "manuscripts/sources/closed-ladder-seam-maximizers.zip"
+    ],
+    "declarations": [
+      "UniqueCyclic.open_count_fib_saturation",
+      "UniqueCyclic.seam_maximizer_iff",
+      "UniqueCyclic.seam_fibonacci_maximizer_iff",
+      "UniqueCyclic.seam_maximizer_card"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean proves both directions of the classification and gives a bijection for the finite-palette count. Independent physical graph enumeration matches the entire sets and their cardinalities in 24 cases."
+  },
+  "axioms_by_declaration": {
+    "UniqueCyclic.open_count_fib_saturation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.seam_maximizer_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.seam_fibonacci_maximizer_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.seam_maximizer_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the complete equality classification and the labeled count.",
+    "sources": {
+      "Belcastro on domino placements on surfaces": "https://cs.uwaterloo.ca/journals/JIS/VOL26/Belcastro/belcastro4.pdf",
+      "Tesler on weighted matchings on surfaces": "https://mathweb.ucsd.edu/~gptesler/matching_no3.pdf",
+      "Earlier sharp seam bound": "https://jacobbudnitz.com/mathematics/closed-ladder-sharp-seam-contrast/",
+      "Krenn, Gu and Soltész on inherited vertex colorings": "https://arxiv.org/abs/1902.06023"
+    }
+  },
+  "independent_audit": {
+    "exhaustive_cases": 24,
+    "palette_sizes": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "surfaces": 2
+  },
+  "finite_decisions": [],
+  "proof_source_modules": [
+    "CappedMatching",
+    "CappedEndpoints",
+    "CyclicClosure",
+    "ThreeEncoding",
+    "Supports",
+    "UniqueTwoGeometry",
+    "CyclicMatchingGeometry",
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CyclicEdges",
+    "CutRotation",
+    "RunFibers",
+    "FibonacciFibers",
+    "FiberSpectrum",
+    "FiberDecision",
+    "FiberResult",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "TopClosedCounts",
+    "SeamContrast",
+    "OpenLadderRigidity",
+    "SeamMaximizers",
+    "SeamMaximizerCardinality"
+  ],
+  "standalone_kernel_replay": [
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CutRotation",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "TopClosedCounts",
+    "SeamContrast",
+    "OpenLadderRigidity",
+    "SeamMaximizers",
+    "SeamMaximizerCardinality"
+  ]
+}

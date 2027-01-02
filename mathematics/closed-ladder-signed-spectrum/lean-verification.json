@@ -1,0 +1,196 @@
+{
+  "entry": {
+    "id": "closed-ladder-signed-spectrum",
+    "title": "The Complete Signed Seam Spectrum of Colored Ladders",
+    "scope": "An exact Fibonacci-product membership formula for every signed difference in compatible matching counts between straight and crossed seams at every width n ≥ 3.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/closed-ladder-signed-spectrum.pdf",
+      "manuscripts/sources/closed-ladder-signed-spectrum.zip"
+    ],
+    "declarations": [
+      "UniqueCyclic.negative_seam_support",
+      "UniqueCyclic.traversing_color_preserved",
+      "UniqueCyclic.opposite_alignment_no_traversal",
+      "UniqueCyclic.interior_shift_necessary",
+      "UniqueCyclic.realizes_interior_shift",
+      "UniqueCyclic.nonnegative_signed_seam_support",
+      "UniqueCyclic.signed_seam_one_color",
+      "UniqueCyclic.signed_seam_no_color",
+      "UniqueCyclic.signed_seam_full_support",
+      "UniqueCyclic.signed_full_count_requires_three"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean verifies the full signed membership criterion, including the palette distinction. Independent physical graph enumeration matches the complete sets in 22 cases."
+  },
+  "axioms_by_declaration": {
+    "UniqueCyclic.negative_seam_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.traversing_color_preserved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.opposite_alignment_no_traversal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.interior_shift_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.realizes_interior_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.nonnegative_signed_seam_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.signed_seam_one_color": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.signed_seam_no_color": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.signed_seam_full_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.signed_full_count_requires_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the exact signed spectrum over fixed labeled colorings.",
+    "sources": {
+      "Belcastro on domino placements on surfaces": "https://cs.uwaterloo.ca/journals/JIS/VOL26/Belcastro/belcastro4.pdf",
+      "Tesler on weighted matchings on surfaces": "https://mathweb.ucsd.edu/~gptesler/matching_no3.pdf",
+      "Earlier sharp seam bound": "https://jacobbudnitz.com/mathematics/closed-ladder-sharp-seam-contrast/",
+      "Lu and Wu on dimer generating functions": "https://arxiv.org/abs/cond-mat/9906154",
+      "Earlier signed extrema": "https://jacobbudnitz.com/mathematics/closed-ladder-signed-seam-gap/"
+    }
+  },
+  "independent_audit": {
+    "exhaustive_cases": 22,
+    "palette_sizes": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "surfaces": 2
+  },
+  "finite_decisions": [],
+  "proof_source_modules": [
+    "CappedMatching",
+    "CappedEndpoints",
+    "CyclicClosure",
+    "ThreeEncoding",
+    "Supports",
+    "UniqueTwoGeometry",
+    "CyclicMatchingGeometry",
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CyclicEdges",
+    "CutRotation",
+    "RunFibers",
+    "FibonacciFibers",
+    "FiberSpectrum",
+    "FiberDecision",
+    "FiberResult",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "TopClosedCounts",
+    "SeamContrast",
+    "OpenLadderRigidity",
+    "SeamMaximizers",
+    "DirectedSeamGap",
+    "SignedSpectrumStudy",
+    "SignedShiftBudget",
+    "SignedShiftConstruction",
+    "SignedPositiveSpectrum",
+    "FullSignedSpectrum"
+  ],
+  "standalone_kernel_replay": [
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CutRotation",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "TopClosedCounts",
+    "SeamContrast",
+    "OpenLadderRigidity",
+    "SeamMaximizers",
+    "DirectedSeamGap",
+    "SignedSpectrumStudy",
+    "SignedShiftBudget",
+    "SignedShiftConstruction",
+    "SignedPositiveSpectrum",
+    "FullSignedSpectrum"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "entry": {
+    "id": "fibonacci-distinct-product-order",
+    "title": "Ordering Fibonacci Products with Distinct Indices",
+    "scope": "Strict ordering, exact attained extrema, and sharp enclosing Fibonacci indices at fixed cardinality and sum for distinct positive indices.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/fibonacci-distinct-product-order.pdf",
+      "manuscripts/sources/fibonacci-distinct-product-order.zip"
+    ],
+    "declarations": [
+      "FibonacciDistinct.fib_distinct_first_difference_order",
+      "FibonacciDistinct.fib_distinct_minimum_order",
+      "FibonacciDistinct.stair_closed",
+      "FibonacciDistinct.admissible_iff",
+      "FibonacciDistinct.distinct_product_injective",
+      "FibonacciDistinct.distinct_enclosure",
+      "FibonacciDistinct.extremalIndices_admissible",
+      "FibonacciDistinct.distinct_extrema"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean verifies the strict first-difference rule, injectivity, feasibility, the greedy extrema, and the sharp enclosing indices. Independent integer audits check 4,420 extremum instances and 630 complete product families."
+  },
+  "axioms_by_declaration": {
+    "FibonacciDistinct.fib_distinct_first_difference_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FibonacciDistinct.fib_distinct_minimum_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FibonacciDistinct.stair_closed": [
+      "propext",
+      "Quot.sound"
+    ],
+    "FibonacciDistinct.admissible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FibonacciDistinct.distinct_product_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FibonacciDistinct.distinct_enclosure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FibonacciDistinct.extremalIndices_admissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FibonacciDistinct.distinct_extrema": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Kimberling orders strictly increasing triples and poses the general enclosure question. Earlier proofs cover injectivity for distinct Fibonacci factors greater than one. Priority for the general parity order and greedy enclosure remains provisional.",
+    "sources": {
+      "Kimberling’s published ordering and enclosure question (2004)": "https://www.fq.math.ca/Papers1/42-1/quartkimberling01_2004.pdf",
+      "Israel on product distinctness (2016)": "https://mathoverflow.net/questions/238505/distinctness-of-products-of-fibonacci-numbers",
+      "Beeler on Fibonacci products of fixed-sum partitions (2017)": "https://refubium.fu-berlin.de/bitstream/fub188/10461/1/thesis.pdf#page=62",
+      "Earlier result for repeated indices": "https://jacobbudnitz.com/mathematics/fibonacci-product-extrema/"
+    }
+  },
+  "independent_audit": {
+    "extremum_cases": 4420,
+    "complete_ordered_families": 630,
+    "maximum_factors": 12,
+    "maximum_index_sum": 120
+  },
+  "finite_decisions": [],
+  "proof_source_modules": [
+    "FibonacciDistinctOrder",
+    "FibonacciProductExtrema",
+    "FibonacciDistinctExtrema"
+  ],
+  "standalone_kernel_replay": [
+    "FibonacciDistinctOrder",
+    "FibonacciProductExtrema",
+    "FibonacciDistinctExtrema"
+  ]
+}

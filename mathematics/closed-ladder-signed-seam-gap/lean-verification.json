@@ -1,0 +1,157 @@
+{
+  "entry": {
+    "id": "closed-ladder-signed-seam-gap",
+    "title": "The Signed Seam Gap on Colored Two-Row Ladders",
+    "scope": "The parity-allowed seam count minus the other count has least value −F(n−1) and greatest value F(n−1)+1 for every circumference n ≥ 3. All lower-endpoint colorings are classified and counted.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/closed-ladder-signed-seam-gap.pdf",
+      "manuscripts/sources/closed-ladder-signed-seam-gap.zip"
+    ],
+    "declarations": [
+      "UniqueCyclic.signed_seam_minimizer_iff",
+      "UniqueCyclic.signed_seam_extrema",
+      "UniqueCyclic.opposite_seam_gap_bound",
+      "UniqueCyclic.opposite_seam_gap_iff",
+      "UniqueCyclic.signed_seam_minimizer_card"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean verifies both sharp endpoints, all lower-endpoint equality cases, and the finite-palette count. A physical graph audit checks the two signed extrema and the complete negative extremal sets in 16 cases."
+  },
+  "axioms_by_declaration": {
+    "UniqueCyclic.signed_seam_minimizer_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.signed_seam_extrema": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.opposite_seam_gap_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.opposite_seam_gap_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.signed_seam_minimizer_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the exact directional extremum, its equality classification, and its labeled count.",
+    "sources": {
+      "Belcastro on domino placements on surfaces": "https://cs.uwaterloo.ca/journals/JIS/VOL26/Belcastro/belcastro4.pdf",
+      "Tesler on weighted matchings on surfaces": "https://mathweb.ucsd.edu/~gptesler/matching_no3.pdf",
+      "Earlier sharp seam bound": "https://jacobbudnitz.com/mathematics/closed-ladder-sharp-seam-contrast/",
+      "Lu and Wu on dimer generating functions": "https://arxiv.org/abs/cond-mat/9906154",
+      "Equality cases at the upper signed endpoint": "https://jacobbudnitz.com/mathematics/closed-ladder-seam-maximizers/"
+    }
+  },
+  "independent_audit": {
+    "exhaustive_cases": 16,
+    "palette_sizes": [
+      2,
+      3,
+      4
+    ],
+    "surfaces": 2
+  },
+  "finite_decisions": [],
+  "proof_source_modules": [
+    "CappedMatching",
+    "CappedEndpoints",
+    "CyclicClosure",
+    "ThreeEncoding",
+    "Supports",
+    "UniqueTwoGeometry",
+    "CyclicMatchingGeometry",
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CyclicEdges",
+    "CutRotation",
+    "RunFibers",
+    "FibonacciFibers",
+    "FiberSpectrum",
+    "FiberDecision",
+    "FiberResult",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "TopClosedCounts",
+    "SeamContrast",
+    "OpenLadderRigidity",
+    "SeamMaximizers",
+    "DirectedSeamGap",
+    "DirectedSeamCardinality"
+  ],
+  "standalone_kernel_replay": [
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CutRotation",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "TopClosedCounts",
+    "SeamContrast",
+    "OpenLadderRigidity",
+    "SeamMaximizers",
+    "DirectedSeamGap",
+    "DirectedSeamCardinality"
+  ]
+}

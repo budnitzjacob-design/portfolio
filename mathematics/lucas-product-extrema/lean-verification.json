@@ -1,0 +1,86 @@
+{
+  "entry": {
+    "id": "lucas-product-extrema",
+    "title": "Sharp Product Bounds for Positive Lucas Recurrences",
+    "scope": "Exact attained product extrema, all equality cases, and sharp enclosing indices for positive Lucas recurrences of the first kind, at any positive index floor, fixed factor count and fixed index sum, with repetitions allowed.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/lucas-product-extrema.pdf",
+      "manuscripts/sources/lucas-product-extrema.zip"
+    ],
+    "declarations": [
+      "LucasProductExtrema.admissible_iff",
+      "LucasProductExtrema.pair_difference",
+      "LucasProductExtrema.pair_order",
+      "LucasProductExtrema.optimal_iff_perm",
+      "LucasProductExtrema.exact_extrema",
+      "LucasProductExtrema.equality_iff_perm",
+      "LucasProductExtrema.sharp_enclosing_indices"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean checks feasibility, strict pair comparisons, both attained extrema, optimizer uniqueness up to permutation, and both enclosing indices. Exact integer enumeration audited 39,580 families and 9,350,840 products across 20 recurrences."
+  },
+  "axioms_by_declaration": {
+    "LucasProductExtrema.admissible_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "LucasProductExtrema.pair_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LucasProductExtrema.pair_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LucasProductExtrema.optimal_iff_perm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LucasProductExtrema.exact_extrema": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LucasProductExtrema.equality_iff_perm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LucasProductExtrema.sharp_enclosing_indices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "The recurrence and determinant method are classical. Earlier work handles the Fibonacci enclosure question and special floors. Priority remains provisional for the uniform theorem over all positive coefficients and floors, including the equality cases.",
+    "sources": {
+      "Kimberling’s Fibonacci enclosure question (2004), p. 34": "https://www.fq.math.ca/Papers1/42-1/quartkimberling01_2004.pdf#page=7",
+      "Horadam’s recurrence framework (1965)": "https://www.mathstat.dal.ca/FQ/Scanned/3-3/horadam.pdf",
+      "Knopfmacher, Tichy, Wagner and Ziegler’s graph partition transfers (2007)": "https://math.sun.ac.za/swagner/GraPartFib.pdf#page=11",
+      "Halıcı on sums of Pell products (2011)": "https://dergipark.org.tr/en/download/article-file/192748",
+      "Earlier Fibonacci solution at floors one and two": "https://jacobbudnitz.com/mathematics/fibonacci-product-extrema/"
+    }
+  },
+  "independent_audit": {
+    "families": 39580,
+    "products_checked": 9350840,
+    "coefficient_pairs": 20,
+    "maximum_index_sum": 48
+  },
+  "finite_decisions": [],
+  "proof_source_modules": [
+    "LucasProductExtrema"
+  ],
+  "standalone_kernel_replay": [
+    "LucasProductExtrema"
+  ]
+}

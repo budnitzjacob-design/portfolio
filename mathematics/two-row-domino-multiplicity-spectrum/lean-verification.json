@@ -1,0 +1,150 @@
+{
+  "entry": {
+    "id": "two-row-domino-multiplicity-spectrum",
+    "title": "Which Domino Matching Counts Can a Two-Row Strip Realize?",
+    "scope": "The attainable numbers of compatible domino perfect matchings and their shortest realizing lengths on open two-row strips over every finite labeled palette.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/two-row-domino-multiplicity-spectrum.pdf",
+      "manuscripts/sources/two-row-domino-multiplicity-spectrum.zip"
+    ],
+    "declarations": [
+      "RunFibers.tileCount_matches_geometry",
+      "RunFibers.tileCount_run_product",
+      "RunFibers.finite_palette_spectrum",
+      "RunFibers.positive_spectrum",
+      "RunFibers.all_positive_multiplicities",
+      "RunFibers.first_length",
+      "RunFibers.test_correct",
+      "RunFibers.impossible_seven",
+      "RunFibers.eight_first_at_five",
+      "RunFibers.sixty_four_first_at_ten",
+      "RunFibers.one_forty_four_first_at_eleven"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "RunFibers.eight_first_at_five._native.native_decide.ax_1_2",
+      "RunFibers.impossible_seven._native.native_decide.ax_1_1",
+      "RunFibers.one_forty_four_first_at_eleven._native.native_decide.ax_1_2",
+      "RunFibers.sixty_four_first_at_ten._native.native_decide.ax_1_2"
+    ],
+    "method": "Lean 4.36.0 checks the full palette classification, the minimum-length criterion, and the finite decision procedure. Independent enumeration checks 51 complete supports."
+  },
+  "axioms_by_declaration": {
+    "RunFibers.tileCount_matches_geometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RunFibers.tileCount_run_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RunFibers.finite_palette_spectrum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RunFibers.positive_spectrum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RunFibers.all_positive_multiplicities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RunFibers.first_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RunFibers.test_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RunFibers.impossible_seven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "RunFibers.impossible_seven._native.native_decide.ax_1_1"
+    ],
+    "RunFibers.eight_first_at_five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "RunFibers.eight_first_at_five._native.native_decide.ax_1_2"
+    ],
+    "RunFibers.sixty_four_first_at_ten": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "RunFibers.sixty_four_first_at_ten._native.native_decide.ax_1_2"
+    ],
+    "RunFibers.one_forty_four_first_at_eleven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "RunFibers.one_forty_four_first_at_eleven._native.native_decide.ax_1_2"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the attainable spectrum and the minimum-width criterion.",
+    "sources": {
+      "Oliver and Prodinger on horizontal runs in uncolored tilings": "https://www.math.tugraz.at/~prodinger/runlength-of-tiles-revised.pdf",
+      "Bouchat and Brown on Fibonacci products in depth sequences": "https://jacodesmath.com/index.php/jacodesmath/article/download/100/90/",
+      "Krenn, Gu and Soltész on inherited vertex colorings": "https://mariokrenn.wordpress.com/wp-content/uploads/2019/08/graphquestions.pdf",
+      "Luminal colorings with two, three, or four tilings": "https://jacobbudnitz.com/mathematics/domino-colorings-with-two-three-or-four-tilings/"
+    }
+  },
+  "independent_audit": {
+    "cases": 51,
+    "palette_sizes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "length_minimum": 0,
+    "maximum_length_by_palette": [
+      9,
+      12,
+      11,
+      8,
+      6
+    ],
+    "complete_supports": true
+  },
+  "finite_decisions": [
+    "RunFibers.eight_first_at_five._native.native_decide.ax_1_2",
+    "RunFibers.impossible_seven._native.native_decide.ax_1_1",
+    "RunFibers.one_forty_four_first_at_eleven._native.native_decide.ax_1_2",
+    "RunFibers.sixty_four_first_at_ten._native.native_decide.ax_1_2"
+  ],
+  "proof_source_modules": [
+    "ThreeEncoding",
+    "CappedMatching",
+    "Supports",
+    "UniqueTwoGeometry",
+    "RunFibers",
+    "FibonacciFibers",
+    "FiberSpectrum",
+    "FiberDecision",
+    "FiberResult",
+    "SpectrumProofReceipt"
+  ],
+  "standalone_kernel_replay": [
+    "RunFibers",
+    "FibonacciFibers",
+    "FiberSpectrum",
+    "FiberDecision",
+    "FiberResult",
+    "SpectrumProofReceipt"
+  ]
+}

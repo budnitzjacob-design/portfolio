@@ -1,0 +1,71 @@
+{
+  "entry": {
+    "id": "tree-diameter-thue",
+    "title": "The Thue Choice Number of Trees with Bounded Diameter",
+    "scope": "For every integer d ≥ 0, the largest Thue choice number among finite trees of diameter at most d edges is 1 + ⌈d/2⌉.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/tree-diameter-thue.pdf",
+      "manuscripts/sources/tree-diameter-thue.zip"
+    ],
+    "declarations": [
+      "Span.exactDiameter",
+      "Span.upper",
+      "Span.lower",
+      "Span.crash",
+      "Span.force",
+      "Span.cross",
+      "Span.wide"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 checked the upper bound and its minimality for every d, with arbitrary lists and every simple path. All 22 modules passed kernel replay. The theorem uses only the standard axioms."
+  },
+  "axioms_by_declaration": {
+    "Span.exactDiameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Span.upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Span.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Span.crash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Span.force": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Span.cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Span.wide": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Fiorenzi, Ochem, Ossona de Mendez and Zhu’s results imply the upper bound and equality for even diameter caps. The argument for odd caps adapts their repeated lists and reversal method to two trees joined at the roots. Wood’s Open Problem 4.8 asks about maximum degree, which is a separate question. Historical priority is unconfirmed.",
+    "sources": {
+      "Fiorenzi, Ochem, Ossona de Mendez and Zhu, Theorem 1 and Lemmas 3 and 4": "https://www.lirmm.fr/~ochem/morphisms/FiorenziOchemMendezZhu11.pdf#page=3",
+      "Wood, Nonrepetitive Graph Colouring, Open Problem 4.8": "https://arxiv.org/pdf/2009.02001#page=33"
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "entry": {
+    "id": "closed-ladder-outer-signed-spectrum",
+    "title": "The Outer Signed Spectrum of Colored Ladders",
+    "scope": "Exact signed matching gaps above the preceding width’s positive maximum in magnitude, with their order, counts, and first widths.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/closed-ladder-outer-signed-spectrum.pdf",
+      "manuscripts/sources/closed-ladder-outer-signed-spectrum.zip"
+    ],
+    "declarations": [
+      "UniqueCyclic.signed_positive_outer",
+      "UniqueCyclic.signed_negative_outer",
+      "UniqueCyclic.outer_pair_difference",
+      "UniqueCyclic.outer_pair_injective",
+      "UniqueCyclic.signed_outer_cardinality",
+      "UniqueCyclic.signed_outer_pair_widths"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean verifies both exact bands, the pair difference and distinctness, the two cardinalities, and first occurrence and persistence for each paired value. Independent physical graph enumeration checks five cases."
+  },
+  "axioms_by_declaration": {
+    "UniqueCyclic.signed_positive_outer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.signed_negative_outer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.outer_pair_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.outer_pair_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.signed_outer_cardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.signed_outer_pair_widths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the full outer-band classification, its exact cardinalities, and the width profiles of the paired values.",
+    "sources": {
+      "Belcastro on domino placements on surfaces": "https://cs.uwaterloo.ca/journals/JIS/VOL26/Belcastro/belcastro4.pdf",
+      "Tesler on weighted matchings on surfaces": "https://mathweb.ucsd.edu/~gptesler/matching_no3.pdf",
+      "Earlier width-profile theorem": "https://jacobbudnitz.com/mathematics/closed-ladder-signed-width-profiles/",
+      "Lu and Wu on dimer generating functions": "https://arxiv.org/abs/cond-mat/9906154",
+      "Earlier complete signed spectrum": "https://jacobbudnitz.com/mathematics/closed-ladder-signed-spectrum/"
+    }
+  },
+  "independent_audit": {
+    "exhaustive_cases": 5,
+    "palette_sizes": [
+      2,
+      3
+    ],
+    "surfaces": 2
+  },
+  "finite_decisions": [],
+  "proof_source_modules": [
+    "CappedMatching",
+    "CappedEndpoints",
+    "CyclicClosure",
+    "ThreeEncoding",
+    "Supports",
+    "UniqueTwoGeometry",
+    "CyclicMatchingGeometry",
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CyclicEdges",
+    "CutRotation",
+    "RunFibers",
+    "FibonacciFibers",
+    "FiberSpectrum",
+    "FiberDecision",
+    "FiberResult",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "TopClosedCounts",
+    "SeamContrast",
+    "OpenLadderRigidity",
+    "SeamMaximizers",
+    "DirectedSeamGap",
+    "SignedSpectrumStudy",
+    "SignedShiftBudget",
+    "SignedShiftConstruction",
+    "SignedPositiveSpectrum",
+    "FullSignedSpectrum",
+    "LeadingClosedCounts",
+    "BoundaryCounts",
+    "EqualityAtBoundary",
+    "PredecessorFactors",
+    "SignedWidthProfile",
+    "SignedOuterSpectrum"
+  ],
+  "standalone_kernel_replay": [
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CutRotation",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "TopClosedCounts",
+    "SeamContrast",
+    "OpenLadderRigidity",
+    "SeamMaximizers",
+    "DirectedSeamGap",
+    "SignedSpectrumStudy",
+    "SignedShiftBudget",
+    "SignedShiftConstruction",
+    "SignedPositiveSpectrum",
+    "FullSignedSpectrum",
+    "LeadingClosedCounts",
+    "BoundaryCounts",
+    "EqualityAtBoundary",
+    "PredecessorFactors",
+    "SignedWidthProfile",
+    "SignedOuterSpectrum"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "entry": {
+    "id": "biperiodic-horadam-product-search",
+    "title": "Logarithmic Search for Bi-Periodic Horadam Product Extrema",
+    "scope": "Exact logarithmic-comparison search and the full interval of optimizing parity counts for fixed-factor-count, fixed-index-sum products of positive bi-periodic Horadam recurrences.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/biperiodic-horadam-product-search.pdf",
+      "manuscripts/sources/biperiodic-horadam-product-search.zip"
+    ],
+    "declarations": [
+      "BiperiodicProductSearch.feasible_iff_position",
+      "BiperiodicProductSearch.midpoint_product",
+      "BiperiodicProductSearch.bisect_spec",
+      "BiperiodicProductSearch.search_spec",
+      "BiperiodicProductSearch.optimizer_interval",
+      "BiperiodicProductSearch.optimizingCount_spec",
+      "BiperiodicProductSearch.binary_extrema",
+      "BiperiodicProductSearch.optimal_parity_counts",
+      "BiperiodicProductSearch.value_factorization"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean verifies the multiplicative midpoint inequalities, both exact endpoints, all optimal parity counts, and the comparison bound. Exact arithmetic audited 18,504 exhaustive families and 96 larger families with up to 1,024 factors."
+  },
+  "axioms_by_declaration": {
+    "BiperiodicProductSearch.feasible_iff_position": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BiperiodicProductSearch.midpoint_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BiperiodicProductSearch.bisect_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BiperiodicProductSearch.search_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BiperiodicProductSearch.optimizer_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BiperiodicProductSearch.optimizingCount_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BiperiodicProductSearch.binary_extrema": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BiperiodicProductSearch.optimal_parity_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BiperiodicProductSearch.value_factorization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "The determinant and binary search for convex integer objectives have prior sources. Priority for the midpoint structure and the resulting exact search for these recurrence products remains provisional.",
+    "sources": {
+      "Tan and Leung’s parity-weighted determinant (2020), Theorem 4": "https://link.springer.com/article/10.1186/s13662-020-2507-4",
+      "Boyd and Vandenberghe on convex perspectives (2004), §3.2.6": "https://www.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=103",
+      "Hunkenschröder et al. on bisection of convex integer objectives (2026), §1.1": "https://link.springer.com/article/10.1007/s10107-026-02341-5",
+      "Earlier exact candidate formulas for bi-periodic Horadam products": "https://jacobbudnitz.com/mathematics/biperiodic-horadam-product-extrema/"
+    }
+  },
+  "independent_audit": {
+    "families": 18504,
+    "products_checked": 773736,
+    "recurrences": 24,
+    "candidate_values": 74976,
+    "bisection_comparisons": 61692,
+    "large_families": 96,
+    "large_candidate_values": 24288,
+    "large_bisection_comparisons": 2400,
+    "maximum_factor_count": 1024
+  },
+  "finite_decisions": [],
+  "proof_source_modules": [
+    "LucasProductExtrema",
+    "HoradamProductExtrema",
+    "BiperiodicProductExtrema",
+    "BiperiodicProductSearch"
+  ],
+  "standalone_kernel_replay": [
+    "BiperiodicProductSearch"
+  ]
+}

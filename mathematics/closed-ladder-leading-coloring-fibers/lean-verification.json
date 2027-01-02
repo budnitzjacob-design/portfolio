@@ -1,0 +1,145 @@
+{
+  "entry": {
+    "id": "closed-ladder-leading-coloring-fibers",
+    "title": "How Many Colorings Realize the Leading Matching Counts on Closed Ladders?",
+    "scope": "Exact numbers of labeled cell colorings that realize each matching count above the Lucas threshold on a two-row cylinder or Möbius ladder, at every circumference of at least three.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/closed-ladder-leading-coloring-fibers.pdf",
+      "manuscripts/sources/closed-ladder-leading-coloring-fibers.zip"
+    ],
+    "declarations": [
+      "UniqueCyclic.above_threshold_coloring_iff",
+      "UniqueCyclic.leading_product_coloring_card",
+      "UniqueCyclic.leading_rank_coloring_card",
+      "UniqueCyclic.maximum_coloring_card"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean verifies the structure of every realizing coloring and the finite cardinality bijections. An independent physical graph-matching enumerator checks 46 coloring histograms."
+  },
+  "axioms_by_declaration": {
+    "UniqueCyclic.above_threshold_coloring_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.leading_product_coloring_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.leading_rank_coloring_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.maximum_coloring_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the exact cardinalities of the labeled coloring families. The classical uncolored totals and the earlier leading-count classification are credited separately.",
+    "sources": {
+      "Belcastro on domino placements on surfaces": "https://cs.uwaterloo.ca/journals/JIS/VOL26/Belcastro/belcastro4.pdf",
+      "McSorley on Möbius ladders": "https://doi.org/10.1016/S0012-365X(97)00086-1",
+      "Krenn, Gu and Soltész on inherited vertex colorings": "https://arxiv.org/abs/1902.06023",
+      "Luminal leading matching counts": "https://jacobbudnitz.com/mathematics/closed-ladder-leading-matching-counts/"
+    }
+  },
+  "independent_audit": {
+    "coloring_fiber_histograms": 46,
+    "palette_sizes": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "surfaces": 2
+  },
+  "finite_decisions": [],
+  "proof_source_modules": [
+    "CappedMatching",
+    "CappedEndpoints",
+    "CyclicClosure",
+    "ThreeEncoding",
+    "Supports",
+    "UniqueTwoGeometry",
+    "CyclicMatchingGeometry",
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CyclicEdges",
+    "CutRotation",
+    "RunFibers",
+    "FibonacciFibers",
+    "FiberSpectrum",
+    "FiberDecision",
+    "FiberResult",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "TopClosedCounts",
+    "LeadingClosedCounts",
+    "LeadingColoringCardinality"
+  ],
+  "standalone_kernel_replay": [
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CutRotation",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "TopClosedCounts",
+    "LeadingClosedCounts",
+    "LeadingColoringCardinality"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "entry": {
+    "id": "horadam-product-order-threshold",
+    "title": "A Sharp Root Threshold for Ordering Horadam Products",
+    "scope": "Exact criterion for the smallest differing index to determine all sufficiently late products with distinct indices, equal cardinalities, and equal sums in positive-coefficient Horadam recurrences.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/horadam-product-order-threshold.pdf",
+      "manuscripts/sources/horadam-product-order-threshold.zip"
+    ],
+    "declarations": [
+      "HoradamOrderThreshold.first_offset",
+      "HoradamOrderThreshold.reversal",
+      "HoradamOrderThreshold.eventual_rule_iff",
+      "HoradamOrderThreshold.recurrence",
+      "HoradamOrderThreshold.coefficient_threshold",
+      "HoradamOrderThreshold.eventual_distinct_order_iff",
+      "HoradamOrderThreshold.representation"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean verifies both directions, including the strict reversal construction at equality, the Binet representation, and the equivalence in recurrence coefficients. The independent rational audit checks 310,768 comparisons below the boundary and 20 balanced reversal pairs at and above it."
+  },
+  "axioms_by_declaration": {
+    "HoradamOrderThreshold.first_offset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamOrderThreshold.reversal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamOrderThreshold.eventual_rule_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamOrderThreshold.recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamOrderThreshold.coefficient_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamOrderThreshold.eventual_distinct_order_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamOrderThreshold.representation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the sharp moment-constrained Horadam threshold and the strict reversals at equality. The Binet form, Fibonacci product comparisons, and related collision results have primary sources.",
+    "sources": {
+      "Kimberling (2004), Ordering of Products of Fibonacci Numbers": "https://www.fq.math.ca/Papers1/42-1/quartkimberling01_2004.pdf#page=7",
+      "Rabinowitz (1999), Theorem 6, the Horadam Binet form": "https://www.fq.math.ca/Scanned/37-2/rabinowitz2.pdf#page=4",
+      "Beeler (2017), Corollary 3.1.9, Fibonacci partition products": "https://refubium.fu-berlin.de/bitstream/fub188/10461/1/thesis.pdf#page=62",
+      "Earlier first-difference ordering for Fibonacci products": "https://jacobbudnitz.com/mathematics/fibonacci-distinct-product-order/"
+    }
+  },
+  "independent_audit": {
+    "comparisons_below_threshold": 310768,
+    "balanced_witnesses_at_and_above_threshold": 20
+  },
+  "finite_decisions": [],
+  "proof_source_modules": [
+    "HoradamOrderThreshold"
+  ],
+  "standalone_kernel_replay": [
+    "HoradamOrderThreshold"
+  ]
+}

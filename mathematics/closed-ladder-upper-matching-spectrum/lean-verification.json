@@ -1,0 +1,194 @@
+{
+  "entry": {
+    "id": "closed-ladder-upper-matching-spectrum",
+    "title": "The Exact Upper Matching Spectrum of Closed Ladders",
+    "scope": "The exact ordered list of all compatible matching counts above the open-ladder count at width n−1, together with all their labeled coloring cardinalities, for cylinders and Möbius ladders.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/closed-ladder-upper-matching-spectrum.pdf",
+      "manuscripts/sources/closed-ladder-upper-matching-spectrum.zip"
+    ],
+    "declarations": [
+      "UniqueCyclic.near_maximum_counts_exact",
+      "UniqueCyclic.near_maximum_count_list",
+      "UniqueCyclic.full_split_even_decreases",
+      "UniqueCyclic.full_split_odd_increases",
+      "UniqueCyclic.full_split_odd_lt_even",
+      "UniqueCyclic.open_ladder_cutoff_attained",
+      "UniqueCyclic.largest_below_lucas_cutoff",
+      "UniqueCyclic.above_fib_tail_coloring_iff",
+      "UniqueCyclic.full_split_coloring_card",
+      "UniqueCyclic.maximum_coloring_card"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1",
+      "UniqueCyclic.triangle_bounded._native.native_decide.ax_1_1"
+    ],
+    "method": "Lean verifies both directions of the threshold theorem, strict order, the number of values, the predecessor of the Lucas cutoff, and all labeled coloring cardinalities. Independent graph enumeration checks the order and cardinalities in 46 cases."
+  },
+  "axioms_by_declaration": {
+    "UniqueCyclic.near_maximum_counts_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1",
+      "UniqueCyclic.triangle_bounded._native.native_decide.ax_1_1"
+    ],
+    "UniqueCyclic.near_maximum_count_list": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1",
+      "UniqueCyclic.triangle_bounded._native.native_decide.ax_1_1"
+    ],
+    "UniqueCyclic.full_split_even_decreases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.full_split_odd_increases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.full_split_odd_lt_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.open_ladder_cutoff_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1"
+    ],
+    "UniqueCyclic.largest_below_lucas_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1",
+      "UniqueCyclic.triangle_bounded._native.native_decide.ax_1_1"
+    ],
+    "UniqueCyclic.above_fib_tail_coloring_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.full_split_coloring_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.maximum_coloring_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the full upper spectrum, Lucas cutoff predecessor, and the odd-split coloring cardinalities. The uncolored totals are classical.",
+    "sources": {
+      "Belcastro on domino placements on surfaces": "https://cs.uwaterloo.ca/journals/JIS/VOL26/Belcastro/belcastro4.pdf",
+      "McSorley on Möbius ladders": "https://doi.org/10.1016/S0012-365X(97)00086-1",
+      "Krenn, Gu and Soltész on inherited vertex colorings": "https://arxiv.org/abs/1902.06023",
+      "Luminal leading matching counts": "https://jacobbudnitz.com/mathematics/closed-ladder-leading-matching-counts/",
+      "Luminal leading coloring enumeration": "https://jacobbudnitz.com/mathematics/closed-ladder-leading-coloring-fibers/"
+    }
+  },
+  "independent_audit": {
+    "ordered_spectra_and_realizing_coloring_histograms": 46,
+    "palette_sizes": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "surfaces": 2
+  },
+  "finite_decisions": [
+    "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1",
+    "UniqueCyclic.triangle_bounded._native.native_decide.ax_1_1"
+  ],
+  "proof_source_modules": [
+    "CappedMatching",
+    "CappedEndpoints",
+    "CyclicClosure",
+    "ThreeEncoding",
+    "Supports",
+    "UniqueTwoGeometry",
+    "CyclicMatchingGeometry",
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CyclicEdges",
+    "CutRotation",
+    "RunFibers",
+    "FibonacciFibers",
+    "FiberSpectrum",
+    "FiberDecision",
+    "FiberResult",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "TopClosedCounts",
+    "LeadingClosedCounts",
+    "FullSplitColoringCardinality"
+  ],
+  "standalone_kernel_replay": [
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CutRotation",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "TopClosedCounts",
+    "LeadingClosedCounts",
+    "FullSplitColoringCardinality"
+  ]
+}

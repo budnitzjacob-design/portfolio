@@ -1,0 +1,168 @@
+{
+  "entry": {
+    "id": "unique-domino-matchings-in-three-row-strips",
+    "title": "Unique Domino Matchings in Three-Row Strips",
+    "scope": "Exact counts for every finite labeled palette and every open three-row rectangle with exactly one monochromatic domino tiling.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/unique-domino-matchings-in-three-row-strips.pdf",
+      "manuscripts/sources/unique-domino-matchings-in-three-row-strips.zip"
+    ],
+    "declarations": [
+      "ThreePalette.Unique.run_one_iff",
+      "ThreePalette.Unique.exact_coloring_count",
+      "ThreePalette.Unique.exact_width_three_recurrence",
+      "ThreePalette.Unique.moment_value",
+      "ThreePalette.Unique.exact_width_three_odd",
+      "ThreePalette.Unique.exact_width_three_series",
+      "ThreePalette.Unique.exact_even_order_four",
+      "ThreePalette.Unique.exact_full_order_eight"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.Unique.conv_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.inverse_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.moments_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.recurrence_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.root_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.rowEdges._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.rowLetters._native.native_decide.ax_1_1"
+    ],
+    "method": "Lean 4.36.0 checks matching multiplicities, the generating function, odd lengths, and minimum recurrence orders four in even lengths and eight in all lengths for at least two colors. Independent enumeration checks 51 palette-length pairs."
+  },
+  "axioms_by_declaration": {
+    "ThreePalette.Unique.run_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThreePalette.Unique.exact_coloring_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThreePalette.Unique.exact_width_three_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.Unique.recurrence_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.root_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.rowEdges._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.rowLetters._native.native_decide.ax_1_1"
+    ],
+    "ThreePalette.Unique.moment_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.Unique.moments_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.root_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.rowEdges._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.rowLetters._native.native_decide.ax_1_1"
+    ],
+    "ThreePalette.Unique.exact_width_three_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThreePalette.Unique.exact_width_three_series": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.Unique.moments_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.recurrence_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.root_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.rowEdges._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.rowLetters._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.conv_certificate._native.native_decide.ax_1_1"
+    ],
+    "ThreePalette.Unique.exact_even_order_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.Unique.moments_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.recurrence_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.root_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.rowEdges._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.rowLetters._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.inverse_certificate._native.native_decide.ax_1_1"
+    ],
+    "ThreePalette.Unique.exact_full_order_eight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ThreePalette.Unique.moments_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.recurrence_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.root_certificate._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.rowEdges._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.rowLetters._native.native_decide.ax_1_1",
+      "ThreePalette.Unique.inverse_certificate._native.native_decide.ax_1_1"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the exact counting formula and both minimum orders. The earlier three-row result counts assignments admitting a tiling.",
+    "sources": {
+      "Earlier Luminal three-row count": "https://jacobbudnitz.com/mathematics/domino-colorings-of-three-row-strips/",
+      "Krenn, Gu and Soltész on inherited vertex colorings": "https://mariokrenn.wordpress.com/wp-content/uploads/2019/08/graphquestions.pdf",
+      "Golumbic, Hirst and Lewenstein on uniquely restricted matchings": "https://doi.org/10.1007/s00453-001-0004-z"
+    }
+  },
+  "independent_audit": {
+    "cases": 51,
+    "palette_sizes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "maximum_width_by_palette": [
+      9,
+      9,
+      8,
+      6,
+      4,
+      4,
+      4
+    ]
+  },
+  "finite_decisions": [
+    "ThreePalette.Unique.conv_certificate._native.native_decide.ax_1_1",
+    "ThreePalette.Unique.inverse_certificate._native.native_decide.ax_1_1",
+    "ThreePalette.Unique.moments_certificate._native.native_decide.ax_1_1",
+    "ThreePalette.Unique.recurrence_certificate._native.native_decide.ax_1_1",
+    "ThreePalette.Unique.root_certificate._native.native_decide.ax_1_1",
+    "ThreePalette.Unique.rowEdges._native.native_decide.ax_1_1",
+    "ThreePalette.Unique.rowLetters._native.native_decide.ax_1_1"
+  ],
+  "proof_source_modules": [
+    "ThreeEncoding",
+    "Supports",
+    "ThreeGeometry",
+    "ThreeTransfer",
+    "ThreeCounting",
+    "UniqueGeometry",
+    "PaletteIntegerPolynomials",
+    "ThreeWeights",
+    "UniqueTransfer",
+    "UniqueTable",
+    "UniquePolynomials",
+    "FourRigidity",
+    "UniqueRecurrence",
+    "ThreeTable",
+    "ThreeRecurrence",
+    "ThreeConsequences",
+    "UniqueResults"
+  ],
+  "standalone_kernel_replay": [
+    "UniqueGeometry",
+    "UniqueTransfer",
+    "UniqueTable",
+    "UniquePolynomials",
+    "UniqueRecurrence",
+    "UniqueResults"
+  ]
+}

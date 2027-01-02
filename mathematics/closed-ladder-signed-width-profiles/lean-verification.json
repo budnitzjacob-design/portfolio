@@ -1,0 +1,188 @@
+{
+  "entry": {
+    "id": "closed-ladder-signed-width-profiles",
+    "title": "Width Profiles of Signed Gaps on Colored Ladders",
+    "scope": "Exact persistence across widths, peak transitions, and second-largest signed matching gaps for colored two-row ladders.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/closed-ladder-signed-width-profiles.pdf",
+      "manuscripts/sources/closed-ladder-signed-width-profiles.zip"
+    ],
+    "declarations": [
+      "UniqueCyclic.signed_eventual_support",
+      "UniqueCyclic.signed_runner_up",
+      "UniqueCyclic.signed_peak_transition",
+      "UniqueCyclic.binary_signed_runner_up",
+      "UniqueCyclic.signed_width_persists",
+      "UniqueCyclic.signed_width_profile",
+      "UniqueCyclic.signed_peak_disappears_once"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean verifies the complete width profile, the peak transition at every width, runner-up values for both palette regimes, and the union over widths. Independent physical graph enumeration checks 22 cases."
+  },
+  "axioms_by_declaration": {
+    "UniqueCyclic.signed_eventual_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.signed_runner_up": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.signed_peak_transition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.binary_signed_runner_up": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.signed_width_persists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.signed_width_profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.signed_peak_disappears_once": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the width profiles, peak transitions, and exact runner-up formulas.",
+    "sources": {
+      "Belcastro on domino placements on surfaces": "https://cs.uwaterloo.ca/journals/JIS/VOL26/Belcastro/belcastro4.pdf",
+      "Tesler on weighted matchings on surfaces": "https://mathweb.ucsd.edu/~gptesler/matching_no3.pdf",
+      "Earlier sharp seam bound": "https://jacobbudnitz.com/mathematics/closed-ladder-sharp-seam-contrast/",
+      "Lu and Wu on dimer generating functions": "https://arxiv.org/abs/cond-mat/9906154",
+      "Earlier complete signed spectrum": "https://jacobbudnitz.com/mathematics/closed-ladder-signed-spectrum/"
+    }
+  },
+  "independent_audit": {
+    "exhaustive_cases": 22,
+    "palette_sizes": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "surfaces": 2
+  },
+  "finite_decisions": [],
+  "proof_source_modules": [
+    "CappedMatching",
+    "CappedEndpoints",
+    "CyclicClosure",
+    "ThreeEncoding",
+    "Supports",
+    "UniqueTwoGeometry",
+    "CyclicMatchingGeometry",
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CyclicEdges",
+    "CutRotation",
+    "RunFibers",
+    "FibonacciFibers",
+    "FiberSpectrum",
+    "FiberDecision",
+    "FiberResult",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "TopClosedCounts",
+    "SeamContrast",
+    "OpenLadderRigidity",
+    "SeamMaximizers",
+    "DirectedSeamGap",
+    "SignedSpectrumStudy",
+    "SignedShiftBudget",
+    "SignedShiftConstruction",
+    "SignedPositiveSpectrum",
+    "FullSignedSpectrum",
+    "LeadingClosedCounts",
+    "BoundaryCounts",
+    "EqualityAtBoundary",
+    "PredecessorFactors",
+    "SignedWidthProfile"
+  ],
+  "standalone_kernel_replay": [
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CutRotation",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "TopClosedCounts",
+    "SeamContrast",
+    "OpenLadderRigidity",
+    "SeamMaximizers",
+    "DirectedSeamGap",
+    "SignedSpectrumStudy",
+    "SignedShiftBudget",
+    "SignedShiftConstruction",
+    "SignedPositiveSpectrum",
+    "FullSignedSpectrum",
+    "LeadingClosedCounts",
+    "BoundaryCounts",
+    "EqualityAtBoundary",
+    "PredecessorFactors",
+    "SignedWidthProfile"
+  ]
+}

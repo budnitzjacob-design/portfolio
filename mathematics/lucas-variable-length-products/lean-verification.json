@@ -1,0 +1,105 @@
+{
+  "entry": {
+    "id": "lucas-variable-length-products",
+    "title": "Three Factor Counts Suffice for Minimum Lucas Products",
+    "scope": "Exact attained extrema for products of terms of a positive integer Lucas recurrence of the first kind at a fixed index sum and positive index floor, with unrestricted factor count and repeated indices.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/lucas-variable-length-products.pdf",
+      "manuscripts/sources/lucas-variable-length-products.zip"
+    ],
+    "declarations": [
+      "LucasVariableLength.join_bound",
+      "LucasVariableLength.maximum",
+      "LucasVariableLength.maximum_equality",
+      "LucasVariableLength.balanced_ratio",
+      "LucasVariableLength.candidate_count_bound",
+      "LucasVariableLength.candidate_dominance",
+      "LucasVariableLength.minimum",
+      "LucasVariableLength.minimum_equality",
+      "LucasVariableLength.even_length_unique",
+      "LucasVariableLength.all_three_candidates_needed"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean verifies the exact endpoints, all equality cases, the reduction to at most three counts, and sharp examples for the three candidates. Independent exact enumeration checked 2,517,768 products and the candidate formula was tested against 155,280 fixed-length optima."
+  },
+  "axioms_by_declaration": {
+    "LucasVariableLength.join_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "LucasVariableLength.maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LucasVariableLength.maximum_equality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LucasVariableLength.balanced_ratio": [
+      "propext",
+      "Quot.sound"
+    ],
+    "LucasVariableLength.candidate_count_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LucasVariableLength.candidate_dominance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LucasVariableLength.minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LucasVariableLength.minimum_equality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LucasVariableLength.even_length_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LucasVariableLength.all_three_candidates_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "The addition formula and the fixed-count problem have prior sources. Priority for the unrestricted-count minimum and the three-candidate formula remains provisional.",
+    "sources": {
+      "Kimberling’s fixed-count Fibonacci product question (2004), p. 34": "https://www.fq.math.ca/Papers1/42-1/quartkimberling01_2004.pdf#page=7",
+      "Rabinowitz’s account of Horadam’s addition formula (1999), §4": "https://www.fq.math.ca/Scanned/37-2/rabinowitz2.pdf#page=3",
+      "Earlier exact fixed-count extrema and equality cases": "https://jacobbudnitz.com/mathematics/lucas-product-extrema/",
+      "Earlier distinct-index factor-count separation for Fibonacci products": "https://jacobbudnitz.com/mathematics/fibonacci-products-by-factor-count/"
+    }
+  },
+  "independent_audit": {
+    "families": 6048,
+    "products_checked": 2517768,
+    "recurrences": 24,
+    "large_families": 1536,
+    "fixed_length_optima": 155280,
+    "maximum_index_sum": 1024
+  },
+  "finite_decisions": [],
+  "proof_source_modules": [
+    "LucasProductExtrema",
+    "LucasVariableLength"
+  ],
+  "standalone_kernel_replay": [
+    "LucasVariableLength"
+  ]
+}

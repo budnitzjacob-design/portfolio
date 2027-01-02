@@ -1,0 +1,103 @@
+{
+  "entry": {
+    "id": "horadam-critical-factor-count",
+    "title": "How Many Factors Can Reverse Horadam Product Order?",
+    "scope": "Sharp leading growth of the minimum reversal size at the critical Horadam root ratio, an exact sign distinction there, and fixed-factor-count strict reversals above the threshold.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/horadam-critical-factor-count.pdf",
+      "manuscripts/sources/horadam-critical-factor-count.zip"
+    ],
+    "declarations": [
+      "HoradamOrderThreshold.first_offset",
+      "HoradamOrderThreshold.reversal_at_length",
+      "HoradamOrderThreshold.critical_bounded_order",
+      "HoradamOrderThreshold.critical_minimum_bounds",
+      "HoradamOrderThreshold.critical_negative_order",
+      "HoradamOrderThreshold.supercritical_fixed_count",
+      "HoradamOrderThreshold.reversal_recurrence_bridge",
+      "HoradamOrderThreshold.criticalScale_log_bounds",
+      "HoradamOrderThreshold.canonical_critical",
+      "HoradamOrderThreshold.supercritical_late_recurrence"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean verifies the critical interval of width six, the negative-correction case, the bounded-count ordering rule, and fixed-count reversals above the threshold. An exact audit checked 10,127 comparisons and 106 witness pairs."
+  },
+  "axioms_by_declaration": {
+    "HoradamOrderThreshold.first_offset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamOrderThreshold.reversal_at_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamOrderThreshold.critical_bounded_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamOrderThreshold.critical_minimum_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamOrderThreshold.critical_negative_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamOrderThreshold.supercritical_fixed_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamOrderThreshold.reversal_recurrence_bridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamOrderThreshold.criticalScale_log_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamOrderThreshold.canonical_critical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HoradamOrderThreshold.supercritical_late_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority is provisional for the quantitative critical factor count and the fixed-count classification. The classical Binet form, Fibonacci triple ordering, and the previous uniform threshold are credited separately.",
+    "sources": {
+      "Horadam (1965), equations (1.5)–(1.7), the root form": "https://www.fq.math.ca/Scanned/3-3/horadam.pdf#page=1",
+      "Kimberling (2004), §3, fixed-sum Fibonacci triple order": "https://www.fq.math.ca/Papers1/42-1/quartkimberling01_2004.pdf#page=4",
+      "Beeler (2017), Corollary 3.1.9, Fibonacci partition products": "https://refubium.fu-berlin.de/bitstream/fub188/10461/1/thesis.pdf#page=62",
+      "Earlier threshold uniform over all factor counts": "https://jacobbudnitz.com/mathematics/horadam-product-order-threshold/"
+    }
+  },
+  "independent_audit": {
+    "exact_comparisons": 10127,
+    "critical_witness_pairs": 81,
+    "supercritical_witness_pairs": 25
+  },
+  "finite_decisions": [],
+  "proof_source_modules": [
+    "HoradamOrderThreshold"
+  ],
+  "standalone_kernel_replay": [
+    "HoradamOrderThreshold"
+  ]
+}

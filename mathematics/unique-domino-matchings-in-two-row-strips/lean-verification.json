@@ -1,0 +1,157 @@
+{
+  "entry": {
+    "id": "unique-domino-matchings-in-two-row-strips",
+    "title": "Unique Domino Matchings in Two-Row Strips",
+    "scope": "Exact counts for every finite labeled palette and every open two-row rectangle with exactly one monochromatic domino tiling.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/unique-domino-matchings-in-two-row-strips.pdf",
+      "manuscripts/sources/unique-domino-matchings-in-two-row-strips.zip"
+    ],
+    "declarations": [
+      "TwoPalette.run_one_iff",
+      "TwoPalette.exact_coloring_count",
+      "TwoPalette.exact_width_two_recurrence",
+      "TwoPalette.moment_value",
+      "TwoPalette.exact_two_row_series",
+      "TwoPalette.exact_order_three"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "TwoPalette.bezout_certificate._native.native_decide.ax_1_1",
+      "TwoPalette.certificate._native.native_decide.ax_1_1",
+      "TwoPalette.denominator_size._native.native_decide.ax_1_1",
+      "TwoPalette.exact_order_three._native.native_decide.ax_1_1",
+      "TwoPalette.forward_coeff._native.native_decide.ax_1_1",
+      "TwoPalette.moments_certificate._native.native_decide.ax_1_1",
+      "TwoPalette.recurrence_certificate._native.native_decide.ax_1_1",
+      "TwoPalette.root_certificate._native.native_decide.ax_1_1",
+      "TwoPalette.rowEdges._native.native_decide.ax_1_1"
+    ],
+    "method": "Lean 4.36.0 checks the exact matching count, generating function, and minimum order three for every palette of at least two colors. Independent enumeration checks 62 palette-length pairs."
+  },
+  "axioms_by_declaration": {
+    "TwoPalette.run_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TwoPalette.exact_coloring_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TwoPalette.exact_width_two_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "TwoPalette.recurrence_certificate._native.native_decide.ax_1_1",
+      "TwoPalette.root_certificate._native.native_decide.ax_1_1",
+      "TwoPalette.rowEdges._native.native_decide.ax_1_1"
+    ],
+    "TwoPalette.moment_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "TwoPalette.moments_certificate._native.native_decide.ax_1_1",
+      "TwoPalette.root_certificate._native.native_decide.ax_1_1",
+      "TwoPalette.rowEdges._native.native_decide.ax_1_1"
+    ],
+    "TwoPalette.exact_two_row_series": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "TwoPalette.moments_certificate._native.native_decide.ax_1_1",
+      "TwoPalette.recurrence_certificate._native.native_decide.ax_1_1",
+      "TwoPalette.root_certificate._native.native_decide.ax_1_1",
+      "TwoPalette.rowEdges._native.native_decide.ax_1_1",
+      "TwoPalette.certificate._native.native_decide.ax_1_1"
+    ],
+    "TwoPalette.exact_order_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "TwoPalette.denominator_size._native.native_decide.ax_1_1",
+      "TwoPalette.exact_order_three._native.native_decide.ax_1_1",
+      "TwoPalette.forward_coeff._native.native_decide.ax_1_1",
+      "TwoPalette.bezout_certificate._native.native_decide.ax_1_1",
+      "TwoPalette.moments_certificate._native.native_decide.ax_1_1",
+      "TwoPalette.recurrence_certificate._native.native_decide.ax_1_1",
+      "TwoPalette.root_certificate._native.native_decide.ax_1_1",
+      "TwoPalette.rowEdges._native.native_decide.ax_1_1",
+      "TwoPalette.certificate._native.native_decide.ax_1_1"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the explicit two-row formula and minimum order.",
+    "sources": {
+      "Luminal three-row unique matching count": "https://jacobbudnitz.com/mathematics/unique-domino-matchings-in-three-row-strips/",
+      "Luminal four-row unique matching count": "https://jacobbudnitz.com/mathematics/unique-domino-matchings-in-four-row-strips/",
+      "Krenn, Gu and Soltész on inherited vertex colorings": "https://mariokrenn.wordpress.com/wp-content/uploads/2019/08/graphquestions.pdf",
+      "Golumbic, Hirst and Lewenstein on uniquely restricted matchings": "https://doi.org/10.1007/s00453-001-0004-z"
+    }
+  },
+  "independent_audit": {
+    "cases": 62,
+    "palette_sizes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "maximum_width_by_palette": [
+      9,
+      9,
+      11,
+      8,
+      7,
+      6,
+      5
+    ]
+  },
+  "finite_decisions": [
+    "TwoPalette.bezout_certificate._native.native_decide.ax_1_1",
+    "TwoPalette.certificate._native.native_decide.ax_1_1",
+    "TwoPalette.denominator_size._native.native_decide.ax_1_1",
+    "TwoPalette.exact_order_three._native.native_decide.ax_1_1",
+    "TwoPalette.forward_coeff._native.native_decide.ax_1_1",
+    "TwoPalette.moments_certificate._native.native_decide.ax_1_1",
+    "TwoPalette.recurrence_certificate._native.native_decide.ax_1_1",
+    "TwoPalette.root_certificate._native.native_decide.ax_1_1",
+    "TwoPalette.rowEdges._native.native_decide.ax_1_1"
+  ],
+  "proof_source_modules": [
+    "ThreeEncoding",
+    "CappedMatching",
+    "Supports",
+    "UniqueTwoGeometry",
+    "ThreeGeometry",
+    "ThreeTransfer",
+    "PaletteIntegerPolynomials",
+    "ThreeWeights",
+    "UniqueTwoTransfer",
+    "UniqueTwoTable",
+    "UniqueTwoPolynomials",
+    "FourRigidity",
+    "UniqueTwoRecurrence",
+    "UniqueTwoResults",
+    "SeriesRigidity",
+    "TwoSeriesCertificate",
+    "UniqueTwoOrder"
+  ],
+  "standalone_kernel_replay": [
+    "UniqueTwoGeometry",
+    "UniqueTwoTransfer",
+    "UniqueTwoTable",
+    "UniqueTwoPolynomials",
+    "UniqueTwoRecurrence",
+    "UniqueTwoResults",
+    "TwoSeriesCertificate",
+    "UniqueTwoOrder"
+  ]
+}

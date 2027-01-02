@@ -1,0 +1,155 @@
+{
+  "entry": {
+    "id": "closed-ladder-fibonacci-cutoff-predecessor",
+    "title": "The Predecessor of the Open-Ladder Matching Count on Closed Ladders",
+    "scope": "The largest attainable compatible matching count strictly below Fₙ on every two-row cylinder and Möbius ladder with at least two colors.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/closed-ladder-fibonacci-cutoff-predecessor.pdf",
+      "manuscripts/sources/closed-ladder-fibonacci-cutoff-predecessor.zip"
+    ],
+    "declarations": [
+      "UniqueCyclic.predecessor_open_cutoff_large",
+      "UniqueCyclic.predecessor_open_cutoff_binary",
+      "UniqueCyclic.predecessor_open_cutoff",
+      "UniqueCyclic.predecessor_requires_three_colors"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1",
+      "short_predecessors._native.native_decide.ax_1_1"
+    ],
+    "method": "Lean verifies attainable predecessor formulas for every circumference and palette size in scope, plus the strict need for three colors at the ternary predecessor from circumference eight. Independent graph enumeration checks 46 cases."
+  },
+  "axioms_by_declaration": {
+    "UniqueCyclic.predecessor_open_cutoff_large": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1"
+    ],
+    "UniqueCyclic.predecessor_open_cutoff_binary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1"
+    ],
+    "UniqueCyclic.predecessor_open_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1",
+      "short_predecessors._native.native_decide.ax_1_1"
+    ],
+    "UniqueCyclic.predecessor_requires_three_colors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the exact predecessor formulas and palette separation. The uncolored totals are classical.",
+    "sources": {
+      "Belcastro on domino placements on surfaces": "https://cs.uwaterloo.ca/journals/JIS/VOL26/Belcastro/belcastro4.pdf",
+      "McSorley on Möbius ladders": "https://doi.org/10.1016/S0012-365X(97)00086-1",
+      "de Carvalho, Lucchesi and Murty on bipartite matching counts": "https://www.ime.usp.br/~lucchesi/publications/clm13.pdf",
+      "Luminal upper matching spectrum": "https://jacobbudnitz.com/mathematics/closed-ladder-upper-matching-spectrum/"
+    }
+  },
+  "independent_audit": {
+    "predecessor_checks": 46,
+    "palette_sizes": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "surfaces": 2
+  },
+  "finite_decisions": [
+    "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1",
+    "short_predecessors._native.native_decide.ax_1_1"
+  ],
+  "proof_source_modules": [
+    "CappedMatching",
+    "CappedEndpoints",
+    "CyclicClosure",
+    "ThreeEncoding",
+    "Supports",
+    "UniqueTwoGeometry",
+    "CyclicMatchingGeometry",
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CyclicEdges",
+    "CutRotation",
+    "RunFibers",
+    "FibonacciFibers",
+    "FiberSpectrum",
+    "FiberDecision",
+    "FiberResult",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "TopClosedCounts",
+    "LeadingClosedCounts",
+    "BoundaryCounts"
+  ],
+  "standalone_kernel_replay": [
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CutRotation",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "TopClosedCounts",
+    "LeadingClosedCounts",
+    "BoundaryCounts"
+  ]
+}

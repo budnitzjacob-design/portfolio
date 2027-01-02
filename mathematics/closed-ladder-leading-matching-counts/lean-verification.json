@@ -1,0 +1,211 @@
+{
+  "entry": {
+    "id": "closed-ladder-leading-matching-counts",
+    "title": "The Largest Attainable Domino Matching Counts on Closed Ladders",
+    "scope": "The exact ordered list of attainable matching counts above the Lucas threshold on each fixed two-row cylinder or Möbius ladder, for all circumferences of at least three and palettes of at least two colors.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/closed-ladder-leading-matching-counts.pdf",
+      "manuscripts/sources/closed-ladder-leading-matching-counts.zip"
+    ],
+    "declarations": [
+      "UniqueCyclic.top_three_counts_all",
+      "UniqueCyclic.top_three_counts",
+      "UniqueCyclic.top_two_counts",
+      "UniqueCyclic.palette_three_saturates",
+      "UniqueCyclic.top_counts_match_graph_audit",
+      "UniqueCyclic.leading_count_list",
+      "UniqueCyclic.leading_counts_exact",
+      "UniqueCyclic.leadingFibProduct_decreases",
+      "UniqueCyclic.leadingFibProduct_lt_classical",
+      "UniqueCyclic.leading_counts_match_graph_audit"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1",
+      "UniqueCyclic.leading_counts_match_graph_audit._native.native_decide.ax_1_1",
+      "UniqueCyclic.third_closed_small._native.native_decide.ax_1_1",
+      "UniqueCyclic.top_counts_match_graph_audit._native.native_decide.ax_1_1",
+      "UniqueCyclic.triangle_bounded._native.native_decide.ax_1_1"
+    ],
+    "method": "Lean verifies length, strict order, and both directions of threshold membership. Independent graph enumeration checks the ordered list in 46 spectra and the top three counts in 44."
+  },
+  "axioms_by_declaration": {
+    "UniqueCyclic.top_three_counts_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1",
+      "UniqueCyclic.third_closed_small._native.native_decide.ax_1_1",
+      "UniqueCyclic.triangle_bounded._native.native_decide.ax_1_1"
+    ],
+    "UniqueCyclic.top_three_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1",
+      "UniqueCyclic.triangle_bounded._native.native_decide.ax_1_1"
+    ],
+    "UniqueCyclic.top_two_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1",
+      "UniqueCyclic.triangle_bounded._native.native_decide.ax_1_1"
+    ],
+    "UniqueCyclic.palette_three_saturates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1"
+    ],
+    "UniqueCyclic.top_counts_match_graph_audit": [
+      "UniqueCyclic.top_counts_match_graph_audit._native.native_decide.ax_1_1"
+    ],
+    "UniqueCyclic.leading_count_list": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1",
+      "UniqueCyclic.triangle_bounded._native.native_decide.ax_1_1"
+    ],
+    "UniqueCyclic.leading_counts_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1",
+      "UniqueCyclic.triangle_bounded._native.native_decide.ax_1_1"
+    ],
+    "UniqueCyclic.leadingFibProduct_decreases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.leadingFibProduct_lt_classical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.leading_counts_match_graph_audit": [
+      "UniqueCyclic.leading_counts_match_graph_audit._native.native_decide.ax_1_1"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the threshold classification and ordered leading counts. The uncolored maximum and the Fibonacci–Lucas product identity are classical.",
+    "sources": {
+      "Belcastro on domino placements on surfaces": "https://cs.uwaterloo.ca/journals/JIS/VOL26/Belcastro/belcastro4.pdf",
+      "McSorley on Möbius ladders": "https://doi.org/10.1016/S0012-365X(97)00086-1",
+      "Li, Sun, and Cui on uncolored extremizers among 3-connected cubic graphs": "https://arxiv.org/abs/2612.43547",
+      "Horak and Kim on uncolored extrema in connected cubic graphs": "https://doi.org/10.1002/jgt.22759",
+      "Luminal fixed-circumference spectrum": "https://jacobbudnitz.com/mathematics/closed-ladder-fixed-circumference-spectrum/"
+    }
+  },
+  "independent_audit": {
+    "threshold_comparisons": 46,
+    "top_three_comparisons": 44,
+    "complete_underlying_spectra": 86,
+    "palette_sizes": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "surfaces": 2
+  },
+  "finite_decisions": [
+    "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1",
+    "UniqueCyclic.leading_counts_match_graph_audit._native.native_decide.ax_1_1",
+    "UniqueCyclic.third_closed_small._native.native_decide.ax_1_1",
+    "UniqueCyclic.top_counts_match_graph_audit._native.native_decide.ax_1_1",
+    "UniqueCyclic.triangle_bounded._native.native_decide.ax_1_1"
+  ],
+  "proof_source_modules": [
+    "CappedMatching",
+    "CappedEndpoints",
+    "CyclicClosure",
+    "ThreeEncoding",
+    "Supports",
+    "UniqueTwoGeometry",
+    "CyclicMatchingGeometry",
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CyclicEdges",
+    "CutRotation",
+    "RunFibers",
+    "FibonacciFibers",
+    "FiberSpectrum",
+    "FiberDecision",
+    "FiberResult",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "FixedSpectrumAudit",
+    "FixedPublicationReceipt",
+    "TopClosedCounts",
+    "TopCountsPublicationReceipt",
+    "LeadingClosedCounts",
+    "LeadingGraphAudit",
+    "LeadingPublicationReceipt"
+  ],
+  "standalone_kernel_replay": [
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CutRotation",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "FixedSpectrumAudit",
+    "FixedPublicationReceipt",
+    "TopClosedCounts",
+    "TopCountsPublicationReceipt",
+    "LeadingClosedCounts",
+    "LeadingGraphAudit",
+    "LeadingPublicationReceipt"
+  ]
+}

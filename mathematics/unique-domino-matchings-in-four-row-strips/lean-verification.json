@@ -1,0 +1,222 @@
+{
+  "entry": {
+    "id": "unique-domino-matchings-in-four-row-strips",
+    "title": "Unique Domino Matchings in Four-Row Strips",
+    "scope": "Exact counts for every finite labeled palette and every open four-row rectangle with exactly one monochromatic domino tiling.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/unique-domino-matchings-in-four-row-strips.pdf",
+      "manuscripts/sources/unique-domino-matchings-in-four-row-strips.zip"
+    ],
+    "declarations": [
+      "FourPalette.Unique.run_one_iff",
+      "FourPalette.Unique.exact_coloring_count",
+      "FourPalette.Unique.exact_width_four_recurrence",
+      "FourPalette.Unique.moment_value",
+      "FourPalette.Unique.exact_four_row_series",
+      "FourPalette.Unique.exact_binary_recurrence",
+      "FourPalette.Unique.exact_order_nineteen",
+      "FourPalette.Unique.exact_order_twenty_two",
+      "FourPalette.Unique.exact_generic_recurrence"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FourPalette.Unique.binary_high_zero._native.native_decide.ax_1_1",
+      "FourPalette.Unique.binary_identity_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.binary_lead_nonzero._native.native_decide.ax_1_1",
+      "FourPalette.Unique.binary_numerator_high_zero._native.native_decide.ax_1_1",
+      "FourPalette.Unique.certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.denominator_size._native.native_decide.ax_1_1",
+      "FourPalette.Unique.finite_nonzero._native.native_decide.ax_1_1",
+      "FourPalette.Unique.forward_coeff._native.native_decide.ax_1_1",
+      "FourPalette.Unique.generic_identity_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.moments_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.recurrence_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.root_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.rowEdges._native.native_decide.ax_1_1",
+      "FourPalette.Unique.shifted_positive._native.native_decide.ax_1_1",
+      "FourPalette.Unique.threshold_ge_three._native.native_decide.ax_1_1"
+    ],
+    "method": "Lean 4.36.0 checks matching multiplicities, the generating function and the minimum orders nineteen for two colors and twenty-two for at least three colors. Independent enumeration checks 40 palette-length pairs."
+  },
+  "axioms_by_declaration": {
+    "FourPalette.Unique.run_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FourPalette.Unique.exact_coloring_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FourPalette.Unique.exact_width_four_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FourPalette.Unique.recurrence_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.root_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.rowEdges._native.native_decide.ax_1_1"
+    ],
+    "FourPalette.Unique.moment_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FourPalette.Unique.moments_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.root_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.rowEdges._native.native_decide.ax_1_1"
+    ],
+    "FourPalette.Unique.exact_four_row_series": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FourPalette.Unique.moments_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.recurrence_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.root_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.rowEdges._native.native_decide.ax_1_1",
+      "FourPalette.Unique.certificate._native.native_decide.ax_1_1"
+    ],
+    "FourPalette.Unique.exact_binary_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FourPalette.Unique.denominator_size._native.native_decide.ax_1_1",
+      "FourPalette.Unique.forward_coeff._native.native_decide.ax_1_1",
+      "FourPalette.Unique.binary_high_zero._native.native_decide.ax_1_1",
+      "FourPalette.Unique.binary_numerator_high_zero._native.native_decide.ax_1_1",
+      "FourPalette.Unique.moments_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.recurrence_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.root_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.rowEdges._native.native_decide.ax_1_1",
+      "FourPalette.Unique.certificate._native.native_decide.ax_1_1"
+    ],
+    "FourPalette.Unique.exact_order_nineteen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FourPalette.Unique.denominator_size._native.native_decide.ax_1_1",
+      "FourPalette.Unique.forward_coeff._native.native_decide.ax_1_1",
+      "FourPalette.Unique.binary_high_zero._native.native_decide.ax_1_1",
+      "FourPalette.Unique.binary_identity_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.binary_lead_nonzero._native.native_decide.ax_1_1",
+      "FourPalette.Unique.moments_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.recurrence_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.root_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.rowEdges._native.native_decide.ax_1_1",
+      "FourPalette.Unique.certificate._native.native_decide.ax_1_1"
+    ],
+    "FourPalette.Unique.exact_order_twenty_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FourPalette.Unique.denominator_size._native.native_decide.ax_1_1",
+      "FourPalette.Unique.forward_coeff._native.native_decide.ax_1_1",
+      "FourPalette.Unique.finite_nonzero._native.native_decide.ax_1_1",
+      "FourPalette.Unique.generic_identity_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.shifted_positive._native.native_decide.ax_1_1",
+      "FourPalette.Unique.threshold_ge_three._native.native_decide.ax_1_1",
+      "FourPalette.Unique.moments_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.recurrence_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.root_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.rowEdges._native.native_decide.ax_1_1",
+      "FourPalette.Unique.certificate._native.native_decide.ax_1_1"
+    ],
+    "FourPalette.Unique.exact_generic_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FourPalette.Unique.recurrence_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.root_certificate._native.native_decide.ax_1_1",
+      "FourPalette.Unique.rowEdges._native.native_decide.ax_1_1"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the exact counting formula and the stated minimum orders. Earlier papers cover existence of a tiling and the unique-tiling count at height three.",
+    "sources": {
+      "Earlier Luminal four-row count": "https://jacobbudnitz.com/mathematics/domino-colorings-of-four-row-strips/",
+      "Luminal three-row unique matching count": "https://jacobbudnitz.com/mathematics/unique-domino-matchings-in-three-row-strips/",
+      "Krenn, Gu and Soltész on inherited vertex colorings": "https://mariokrenn.wordpress.com/wp-content/uploads/2019/08/graphquestions.pdf",
+      "Golumbic, Hirst and Lewenstein on uniquely restricted matchings": "https://doi.org/10.1007/s00453-001-0004-z"
+    }
+  },
+  "independent_audit": {
+    "cases": 40,
+    "palette_sizes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "maximum_width_by_palette": [
+      6,
+      6,
+      6,
+      5,
+      4,
+      3,
+      3
+    ]
+  },
+  "finite_decisions": [
+    "FourPalette.Unique.binary_high_zero._native.native_decide.ax_1_1",
+    "FourPalette.Unique.binary_identity_certificate._native.native_decide.ax_1_1",
+    "FourPalette.Unique.binary_lead_nonzero._native.native_decide.ax_1_1",
+    "FourPalette.Unique.binary_numerator_high_zero._native.native_decide.ax_1_1",
+    "FourPalette.Unique.certificate._native.native_decide.ax_1_1",
+    "FourPalette.Unique.denominator_size._native.native_decide.ax_1_1",
+    "FourPalette.Unique.finite_nonzero._native.native_decide.ax_1_1",
+    "FourPalette.Unique.forward_coeff._native.native_decide.ax_1_1",
+    "FourPalette.Unique.generic_identity_certificate._native.native_decide.ax_1_1",
+    "FourPalette.Unique.moments_certificate._native.native_decide.ax_1_1",
+    "FourPalette.Unique.recurrence_certificate._native.native_decide.ax_1_1",
+    "FourPalette.Unique.root_certificate._native.native_decide.ax_1_1",
+    "FourPalette.Unique.rowEdges._native.native_decide.ax_1_1",
+    "FourPalette.Unique.shifted_positive._native.native_decide.ax_1_1",
+    "FourPalette.Unique.threshold_ge_three._native.native_decide.ax_1_1"
+  ],
+  "proof_source_modules": [
+    "ThreeEncoding",
+    "Supports",
+    "FourGeometry",
+    "FourTransfer",
+    "FourCounting",
+    "CappedMatching",
+    "UniqueFourGeometry",
+    "ThreeGeometry",
+    "ThreeTransfer",
+    "PaletteIntegerPolynomials",
+    "ThreeWeights",
+    "UniqueFourTransfer",
+    "UniqueFourTable",
+    "UniqueFourPolynomials",
+    "FourRigidity",
+    "UniqueFourRecurrence",
+    "UniqueFourResults",
+    "SeriesRigidity",
+    "SeriesCertificate",
+    "BinaryBezoutData",
+    "UniqueFourOrder",
+    "GenericBezoutData",
+    "UniqueFourGenericOrder"
+  ],
+  "standalone_kernel_replay": [
+    "CappedMatching",
+    "UniqueFourGeometry",
+    "UniqueFourTransfer",
+    "UniqueFourTable",
+    "UniqueFourPolynomials",
+    "UniqueFourRecurrence",
+    "UniqueFourResults",
+    "SeriesRigidity",
+    "SeriesCertificate",
+    "BinaryBezoutData",
+    "UniqueFourOrder",
+    "GenericBezoutData",
+    "UniqueFourGenericOrder"
+  ]
+}

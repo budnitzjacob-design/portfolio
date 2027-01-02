@@ -1,0 +1,73 @@
+{
+  "entry": {
+    "id": "tree-order-thue",
+    "title": "The Thue Choice Number of Trees of Order N",
+    "scope": "Among trees on N vertices, the largest Thue choice number grows as Θ(√log N).",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/tree-order-thue.pdf",
+      "manuscripts/sources/tree-order-thue.zip"
+    ],
+    "declarations": [
+      "Priced.exactOrder",
+      "Priced.padIff",
+      "Priced.sharp",
+      "Priced.least",
+      "Priced.lower",
+      "Priced.repetition",
+      "OrderBound.byOrder"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 checked both bounds for the same least sufficient list size M(N) over trees on at most N vertices. All 31 modules passed kernel replay with only standard axioms. For L = ⌊log₂ N⌋ ≥ 10400, the theorem gives L < 2600 M(N)² and M(N)² ≤ 4 × 5120² (1 + L). Lean also verified that adding leaves gives the same maximum for exactly N vertices. The asymptotic notation summarizes the integer inequalities."
+  },
+  "axioms_by_declaration": {
+    "Priced.exactOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Priced.padIff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Priced.sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Priced.least": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Priced.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Priced.repetition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OrderBound.byOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Fiorenzi, Ochem, Ossona de Mendez and Zhu proved a lower bound of order √(log N / log log N). The construction here builds on their suffix reversal argument. Wood’s Open Problem 4.8 concerns maximum degree. This paper determines the growth rate by vertex count. Exact values and the best constants remain undetermined here. Historical priority is unconfirmed.",
+    "sources": {
+      "Fiorenzi, Ochem, Ossona de Mendez and Zhu, Theorem 1, Corollary 2 and Lemma 3": "https://www.lirmm.fr/~ochem/morphisms/FiorenziOchemMendezZhu11.pdf#page=3",
+      "Kozik and Micek, Nonrepetitive choice number of trees": "https://arxiv.org/pdf/1207.5155#page=2",
+      "Wood, Nonrepetitive Graph Colouring, Open Problem 4.8": "https://arxiv.org/pdf/2009.02001#page=33",
+      "Luminal, A Logarithmic Bound for Nonrepetitive List Coloring of Trees": "https://jacobbudnitz.com/mathematics/nonrepetitive-tree-lists/"
+    }
+  }
+}

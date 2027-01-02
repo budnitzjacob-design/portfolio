@@ -1,0 +1,113 @@
+{
+  "entry": {
+    "id": "biperiodic-horadam-product-extrema",
+    "title": "Exact Product Extrema for Bi-Periodic Horadam Recurrences",
+    "scope": "Exact attained minimum and maximum for products of a bi-periodic Horadam sequence at fixed factor count, index sum and positive index floor, with repetitions, positive coefficients, and a nonnegative first and positive second initial value.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/biperiodic-horadam-product-extrema.pdf",
+      "manuscripts/sources/biperiodic-horadam-product-extrema.zip"
+    ],
+    "declarations": [
+      "BiperiodicProductExtrema.alternating_parameters",
+      "BiperiodicProductExtrema.term_recurrence",
+      "BiperiodicProductExtrema.block_optimal_iff",
+      "BiperiodicProductExtrema.indexCandidate_mem",
+      "BiperiodicProductExtrema.dominates_by_candidate",
+      "BiperiodicProductExtrema.exact_extrema",
+      "BiperiodicProductExtrema.recurrence_representation",
+      "BiperiodicProductExtrema.candidate_count_bound",
+      "BiperiodicProductExtrema.parity_class_optimal_iff",
+      "BiperiodicProductExtrema.feasible_iff",
+      "BiperiodicProductExtrema.flat_class"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean verifies the alternating representation, both sharp extrema, parity-class feasibility, uniqueness within the strict classes, and equality within flat classes. Exact arithmetic audited 18,504 families and 773,736 products over 24 recurrences."
+  },
+  "axioms_by_declaration": {
+    "BiperiodicProductExtrema.alternating_parameters": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BiperiodicProductExtrema.term_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BiperiodicProductExtrema.block_optimal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BiperiodicProductExtrema.indexCandidate_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BiperiodicProductExtrema.dominates_by_candidate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BiperiodicProductExtrema.exact_extrema": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BiperiodicProductExtrema.recurrence_representation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BiperiodicProductExtrema.candidate_count_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BiperiodicProductExtrema.parity_class_optimal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BiperiodicProductExtrema.feasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BiperiodicProductExtrema.flat_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Tan and Leung already give the alternating recurrence and parity-weighted determinant. Priority for the parity-class optimizer and the full finite candidate formula remains provisional.",
+    "sources": {
+      "Tan and Leung’s parity-weighted determinant (2020), Theorem 4": "https://link.springer.com/article/10.1186/s13662-020-2507-4",
+      "Ascaño and Gueco’s bi-periodic Fibonacci–Horadam matrix (2021)": "https://math.colgate.edu/~integers/v29/v29.pdf",
+      "Rabinowitz’s classical determinant references (1999), equations (27)–(30)": "https://www.fq.math.ca/Scanned/37-2/rabinowitz2.pdf#page=6",
+      "Earlier result for constant coefficients": "https://jacobbudnitz.com/mathematics/horadam-product-extrema/"
+    }
+  },
+  "independent_audit": {
+    "families": 18504,
+    "products_checked": 773736,
+    "recurrences": 24,
+    "parity_class_comparisons": 74976,
+    "maximum_index_sum": 33
+  },
+  "finite_decisions": [],
+  "proof_source_modules": [
+    "LucasProductExtrema",
+    "HoradamProductExtrema",
+    "BiperiodicProductExtrema"
+  ],
+  "standalone_kernel_replay": [
+    "BiperiodicProductExtrema"
+  ]
+}

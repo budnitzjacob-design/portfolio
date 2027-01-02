@@ -1,0 +1,66 @@
+{
+  "entry": {
+    "id": "nonrepetitive-tree-lists",
+    "title": "A Logarithmic Bound for Nonrepetitive List Coloring of Trees",
+    "scope": "For every finite tree of maximum degree at most Δ, lists of size O(log Δ / log log Δ) suffice to avoid repetitions on all simple paths.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/nonrepetitive-tree-lists.pdf",
+      "manuscripts/sources/nonrepetitive-tree-lists.zip"
+    ],
+    "declarations": [
+      "TreeLists.Ordered.logTree",
+      "TreeLists.Ordered.upper",
+      "TreeLists.Ordered.invert",
+      "TreeLists.Ordered.place",
+      "DepthSchedule.align",
+      "TreeLists.Ordered.sparseTrees"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 checked the complete upper bound for arbitrary lists on finite trees. All 37 modules passed kernel replay using only standard axioms. The formal statement gives the integer bound with factor 2¹⁶⁰⁰. The matching lower bound comes from the literature and is outside this formalization."
+  },
+  "axioms_by_declaration": {
+    "TreeLists.Ordered.logTree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeLists.Ordered.upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeLists.Ordered.invert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeLists.Ordered.place": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DepthSchedule.align": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeLists.Ordered.sparseTrees": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "The upper bound matches the lower order from Fiorenzi, Ochem, Ossona de Mendez and Zhu, as recorded by Kozik and Micek. This determines the order of growth in Wood’s Open Problem 4.8. The exact maximum and the optimal leading constant remain undetermined here. Historical priority is unconfirmed.",
+    "sources": {
+      "Wood, Nonrepetitive Graph Colouring, Open Problem 4.8": "https://arxiv.org/pdf/2009.02001#page=33",
+      "Fiorenzi, Ochem, Ossona de Mendez and Zhu, Theorem 1": "https://www.lirmm.fr/~ochem/morphisms/FiorenziOchemMendezZhu11.pdf#page=3",
+      "Kozik and Micek, Theorems 3 and 4": "https://arxiv.org/pdf/1207.5155#page=2"
+    }
+  }
+}

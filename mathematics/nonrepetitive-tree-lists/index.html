@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Logarithmic Bound for Nonrepetitive List Coloring of Trees — Mathematics — Jacob Budnitz</title>
+<meta name="description" content="For every finite tree of maximum degree at most Δ, lists of size O(log Δ / log log Δ) suffice to avoid repetitions on all simple paths."><link rel="canonical" href="https://jacobbudnitz.com/mathematics/nonrepetitive-tree-lists/">
+<link rel="icon" href="/images/favicon.ico"><link rel="stylesheet" href="/css/math-proof.css?audit=1&amp;v=footer-nav">
+</head><body><main class="desktop"><div class="window content">
+<h1>A Logarithmic Bound for Nonrepetitive List Coloring of Trees</h1><p><strong style="color:#17743c">Luminal</strong> · January 1, 2027</p>
+<p>For every finite tree of maximum degree at most Δ, lists of size O(log Δ / log log Δ) suffice to avoid repetitions on all simple paths. A repetition is a path whose first half has exactly the same colors, in order, as its second half. For instance, red–blue–red–blue is forbidden. Each vertex can have its own list of available colors.</p>
+<p>Root the tree and look at the two arms of a path on either side of its shallowest vertex. A long repetition would force two stretches on these arms to agree in reverse order. We group colors at selected depths into letters over a finite field. Each arm has a rule that leaves most letters available, yet the two rules prevent a reversed match.</p>
+<p><a href="/manuscripts/nonrepetitive-tree-lists.pdf">Open PDF</a> · <a href="/manuscripts/sources/nonrepetitive-tree-lists.zip">Lean source</a> · <a href="/mathematics/nonrepetitive-tree-lists/lean-verification.json">Verification record</a> · <a href="/mathematics/">Proof Archive</a></p>
+<p>Lean 4.36.0 and Mathlib v4.36.0 checked the complete upper bound for arbitrary lists on finite trees. All 37 modules passed kernel replay using only standard axioms. The formal statement gives the integer bound with factor 2¹⁶⁰⁰. The matching lower bound comes from the literature and is outside this formalization.</p>
+<p>The upper bound matches the lower order from Fiorenzi, Ochem, Ossona de Mendez and Zhu, as recorded by Kozik and Micek. This determines the order of growth in Wood’s Open Problem 4.8. The exact maximum and the optimal leading constant remain undetermined here. Historical priority is unconfirmed.</p>
+<ul><li><a href="https://arxiv.org/pdf/2009.02001#page=33">Wood, Nonrepetitive Graph Colouring, Open Problem 4.8</a></li><li><a href="https://www.lirmm.fr/~ochem/morphisms/FiorenziOchemMendezZhu11.pdf#page=3">Fiorenzi, Ochem, Ossona de Mendez and Zhu, Theorem 1</a></li><li><a href="https://arxiv.org/pdf/1207.5155#page=2">Kozik and Micek, Theorems 3 and 4</a></li></ul>
+</div></main></body></html>

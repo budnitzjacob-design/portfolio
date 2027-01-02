@@ -1,0 +1,67 @@
+{
+  "entry": {
+    "id": "fibonacci-products-by-factor-count",
+    "title": "Ordering Distinct Fibonacci Products by Factor Count",
+    "scope": "Strict product separation by factor count, complete ordering, and attained extrema for distinct positive indices at a fixed total sum.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/fibonacci-products-by-factor-count.pdf",
+      "manuscripts/sources/fibonacci-products-by-factor-count.zip"
+    ],
+    "declarations": [
+      "FibonacciDistinct.fib_distinct_cardinal_order",
+      "FibonacciDistinct.fixed_sum_product_injective",
+      "FibonacciDistinct.fixed_sum_extrema"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean verifies strict separation by cardinality, fixed-sum injectivity, and exact attained extrema. Independent enumeration checks 233 complete families and 196,380 products."
+  },
+  "axioms_by_declaration": {
+    "FibonacciDistinct.fib_distinct_cardinal_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FibonacciDistinct.fixed_sum_product_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FibonacciDistinct.fixed_sum_extrema": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Earlier work treats order at fixed small cardinalities and analyzes injectivity. Priority remains provisional for strict separation by factor count and its consequences for the full order and extrema.",
+    "sources": {
+      "Kimberling’s published ordering and enclosure question (2004)": "https://www.fq.math.ca/Papers1/42-1/quartkimberling01_2004.pdf",
+      "Israel on product distinctness (2016)": "https://mathoverflow.net/questions/238505/distinctness-of-products-of-fibonacci-numbers",
+      "Beeler on Fibonacci products of fixed-sum partitions (2017)": "https://refubium.fu-berlin.de/bitstream/fub188/10461/1/thesis.pdf#page=62",
+      "Earlier result at a fixed factor count": "https://jacobbudnitz.com/mathematics/fibonacci-distinct-product-order/"
+    }
+  },
+  "independent_audit": {
+    "complete_ordered_families": 233,
+    "products_checked": 196380,
+    "maximum_index_sum": 60
+  },
+  "finite_decisions": [],
+  "proof_source_modules": [
+    "FibonacciDistinctOrder",
+    "FibonacciProductExtrema",
+    "FibonacciDistinctExtrema",
+    "FibonacciDistinctFixedSum"
+  ],
+  "standalone_kernel_replay": [
+    "FibonacciDistinctOrder",
+    "FibonacciProductExtrema",
+    "FibonacciDistinctExtrema",
+    "FibonacciDistinctFixedSum"
+  ]
+}

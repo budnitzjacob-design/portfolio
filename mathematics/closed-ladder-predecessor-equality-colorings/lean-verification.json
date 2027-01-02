@@ -1,0 +1,175 @@
+{
+  "entry": {
+    "id": "closed-ladder-predecessor-equality-colorings",
+    "title": "Equality Colorings at the Fibonacci Cutoff on Closed Ladders",
+    "scope": "All labeled colorings realizing the uniform Fibonacci-cutoff predecessor on two-row cylinders and Möbius ladders, from circumference seven with at least three colors and eight with two.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/closed-ladder-predecessor-equality-colorings.pdf",
+      "manuscripts/sources/closed-ladder-predecessor-equality-colorings.zip"
+    ],
+    "declarations": [
+      "UniqueCyclic.exact_grouped_factors",
+      "UniqueCyclic.exact_grouped_budget",
+      "UniqueCyclic.ternary_exact_factor_lengths",
+      "UniqueCyclic.binary_exact_factor_lengths",
+      "UniqueCyclic.ternary_predecessor_geometry",
+      "UniqueCyclic.binary_predecessor_geometry",
+      "UniqueCyclic.ternary_predecessor_same_colorings",
+      "UniqueCyclic.binary_predecessor_same_colorings"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean verifies the equality characterization in both directions and identifies the same labeled families for both seams. Independent graph matching enumeration compares all realizing colorings in 16 cases."
+  },
+  "axioms_by_declaration": {
+    "UniqueCyclic.exact_grouped_factors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.exact_grouped_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.ternary_exact_factor_lengths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.binary_exact_factor_lengths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.ternary_predecessor_geometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.binary_predecessor_geometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.ternary_predecessor_same_colorings": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.binary_predecessor_same_colorings": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the exact compatible-matching equality families.",
+    "sources": {
+      "Belcastro on domino placements on surfaces": "https://cs.uwaterloo.ca/journals/JIS/VOL26/Belcastro/belcastro4.pdf",
+      "McSorley on Möbius ladders": "https://doi.org/10.1016/S0012-365X(97)00086-1",
+      "de Carvalho, Lucchesi and Murty on bipartite matching counts": "https://www.ime.usp.br/~lucchesi/publications/clm13.pdf",
+      "Krenn, Gu and Soltész on inherited vertex colorings": "https://arxiv.org/abs/1902.06023",
+      "Luminal predecessor theorem": "https://jacobbudnitz.com/mathematics/closed-ladder-fibonacci-cutoff-predecessor/"
+    }
+  },
+  "independent_audit": {
+    "complete_equality_families": 16,
+    "palette_sizes": [
+      2,
+      3,
+      4
+    ],
+    "surfaces": 2
+  },
+  "finite_decisions": [],
+  "proof_source_modules": [
+    "CappedMatching",
+    "CappedEndpoints",
+    "CyclicClosure",
+    "ThreeEncoding",
+    "Supports",
+    "UniqueTwoGeometry",
+    "CyclicMatchingGeometry",
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CyclicEdges",
+    "CutRotation",
+    "RunFibers",
+    "FibonacciFibers",
+    "FiberSpectrum",
+    "FiberDecision",
+    "FiberResult",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "TopClosedCounts",
+    "LeadingClosedCounts",
+    "BoundaryCounts",
+    "EqualityAtBoundary",
+    "PredecessorFactors",
+    "PredecessorGeometry"
+  ],
+  "standalone_kernel_replay": [
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CutRotation",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "TopClosedCounts",
+    "LeadingClosedCounts",
+    "BoundaryCounts",
+    "EqualityAtBoundary",
+    "PredecessorFactors",
+    "PredecessorGeometry"
+  ]
+}

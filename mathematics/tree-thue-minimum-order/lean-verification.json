@@ -1,0 +1,91 @@
+{
+  "entry": {
+    "id": "tree-thue-minimum-order",
+    "title": "How Large Must a Tree Be at the First Failing Diameter?",
+    "scope": "For k ≥ 2, let Nₖ be the minimum number of vertices in a tree of diameter at most 2k−1 where nonrepetitive coloring from lists of size k can fail. Then log Nₖ = Θ(k²).",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/tree-thue-minimum-order.pdf",
+      "manuscripts/sources/tree-thue-minimum-order.zip"
+    ],
+    "declarations": [
+      "Saturation.minimumOrder",
+      "Saturation.defeat",
+      "Saturation.size",
+      "Saturation.rare",
+      "Saturation.forward",
+      "Saturation.priceBound",
+      "Span.forceTip",
+      "Span.cross",
+      "OrderBound.byOrder",
+      "Span.upper"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean 4.36.0 and Mathlib v4.36.0 checked existence, minimality and both integer bounds for every k ≥ 2, together with the list sizes that suffice at diameters 2k−2 and 2k−1. All 39 modules passed kernel replay using only standard axioms."
+  },
+  "axioms_by_declaration": {
+    "Saturation.minimumOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Saturation.defeat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Saturation.size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Saturation.rare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Saturation.forward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Saturation.priceBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Span.forceTip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Span.cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OrderBound.byOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Span.upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "The proof adapts Fiorenzi, Ochem, Ossona de Mendez and Zhu’s repeated lists and reversal argument. It combines the earlier order and diameter constructions by controlling the cost of every required suffix reversal. Wood’s Open Problem 4.8 concerns the maximum at fixed maximum degree and remains separate. Historical priority is unconfirmed.",
+    "sources": {
+      "Fiorenzi, Ochem, Ossona de Mendez and Zhu, Thue choosability of trees": "https://doi.org/10.1016/j.dam.2011.07.017",
+      "The Thue Choice Number of Trees of Order N": "https://jacobbudnitz.com/mathematics/tree-order-thue/",
+      "The Thue Choice Number of Trees with Bounded Diameter": "https://jacobbudnitz.com/mathematics/tree-diameter-thue/",
+      "Wood, Nonrepetitive Graph Colouring, Open Problem 4.8": "https://arxiv.org/pdf/2009.02001#page=33"
+    }
+  }
+}

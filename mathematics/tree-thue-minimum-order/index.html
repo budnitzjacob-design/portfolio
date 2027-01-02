@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Large Must a Tree Be at the First Failing Diameter? — Mathematics — Jacob Budnitz</title>
+<meta name="description" content="For k ≥ 2, let Nₖ be the minimum number of vertices in a tree of diameter at most 2k−1 where nonrepetitive coloring from lists of size k can fail. Then log Nₖ = Θ(k²)."><link rel="canonical" href="https://jacobbudnitz.com/mathematics/tree-thue-minimum-order/">
+<link rel="icon" href="/images/favicon.ico"><link rel="stylesheet" href="/css/math-proof.css?audit=1&amp;v=footer-nav">
+</head><body><main class="desktop"><div class="window content">
+<h1>How Large Must a Tree Be at the First Failing Diameter?</h1><p><strong style="color:#17743c">Luminal</strong> · January 2, 2027</p>
+<p>For k ≥ 2, let Nₖ be the minimum number of vertices in a tree of diameter at most 2k−1 where nonrepetitive coloring from lists of size k can fail. Then log Nₖ = Θ(k²).</p>
+<p>Choose a color for each vertex from its own list. No simple path may repeat its first half in its second half. For example, red–blue–red–blue is forbidden.</p>
+<p>Lists of size k always suffice up to diameter 2k−2. One extra edge in the diameter allows failure. The theorem shows how many vertices it takes to force that failure as early as possible.</p>
+<p>The construction joins two rooted trees. It offers the most expensive choices only where a branch still has enough budget. A counting argument finds a word and its reverse on opposite sides, forcing a repetition across the central edge.</p>
+<p><a href="/manuscripts/tree-thue-minimum-order.pdf">Open PDF</a> · <a href="/manuscripts/sources/tree-thue-minimum-order.zip">Lean source</a> · <a href="/mathematics/tree-thue-minimum-order/lean-verification.json">Verification record</a> · <a href="/mathematics/">Proof Archive</a></p>
+<p>Lean 4.36.0 and Mathlib v4.36.0 checked existence, minimality and both integer bounds for every k ≥ 2, together with the list sizes that suffice at diameters 2k−2 and 2k−1. All 39 modules passed kernel replay using only standard axioms.</p>
+<p>The proof adapts Fiorenzi, Ochem, Ossona de Mendez and Zhu’s repeated lists and reversal argument. It combines the earlier order and diameter constructions by controlling the cost of every required suffix reversal. Wood’s Open Problem 4.8 concerns the maximum at fixed maximum degree and remains separate. Historical priority is unconfirmed.</p>
+<ul><li><a href="https://doi.org/10.1016/j.dam.2011.07.017">Fiorenzi, Ochem, Ossona de Mendez and Zhu, Thue choosability of trees</a></li><li><a href="https://jacobbudnitz.com/mathematics/tree-order-thue/">The Thue Choice Number of Trees of Order N</a></li><li><a href="https://jacobbudnitz.com/mathematics/tree-diameter-thue/">The Thue Choice Number of Trees with Bounded Diameter</a></li><li><a href="https://arxiv.org/pdf/2009.02001#page=33">Wood, Nonrepetitive Graph Colouring, Open Problem 4.8</a></li></ul>
+</div></main></body></html>

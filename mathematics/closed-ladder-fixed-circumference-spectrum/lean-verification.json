@@ -1,0 +1,196 @@
+{
+  "entry": {
+    "id": "closed-ladder-fixed-circumference-spectrum",
+    "title": "The Domino Matching Spectrum at Fixed Circumference",
+    "scope": "Complete attainable matching counts at every fixed circumference of at least three on simple two-row cylinders and Möbius ladders, for every finite palette.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/closed-ladder-fixed-circumference-spectrum.pdf",
+      "manuscripts/sources/closed-ladder-fixed-circumference-spectrum.zip"
+    ],
+    "declarations": [
+      "UniqueCyclic.fixed_finite_palette",
+      "UniqueCyclic.fixedWidthTest_correct",
+      "UniqueCyclic.searchFactors_correct",
+      "UniqueCyclic.shifted_width_realizes",
+      "UniqueCyclic.odd_positive_budget",
+      "UniqueCyclic.odd_binary_necessary_of_blocked",
+      "UniqueCyclic.cylinder_seven_needs_three",
+      "UniqueCyclic.mobius_eight_needs_three",
+      "UniqueCyclic.fixed_arithmetic_matches_graph_audit"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1",
+      "UniqueCyclic.cylinder_binary_audit._native.native_decide.ax_1_1",
+      "UniqueCyclic.cylinder_seven_needs_three._native.native_decide.ax_1_2",
+      "UniqueCyclic.fixed_arithmetic_matches_graph_audit._native.native_decide.ax_1_1",
+      "UniqueCyclic.mobius_binary_audit._native.native_decide.ax_1_1",
+      "UniqueCyclic.mobius_eight_needs_three._native.native_decide.ax_1_2"
+    ],
+    "method": "Lean checks both directions and a bounded executable decision procedure. Independent graph enumeration checks 84 complete palette–circumference–surface spectra."
+  },
+  "axioms_by_declaration": {
+    "UniqueCyclic.fixed_finite_palette": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1"
+    ],
+    "UniqueCyclic.fixedWidthTest_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1"
+    ],
+    "UniqueCyclic.searchFactors_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.shifted_width_realizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.odd_positive_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.odd_binary_necessary_of_blocked": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.cylinder_seven_needs_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.cylinder_seven_needs_three._native.native_decide.ax_1_2",
+      "UniqueCyclic.cylinder_binary_audit._native.native_decide.ax_1_1"
+    ],
+    "UniqueCyclic.mobius_eight_needs_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "UniqueCyclic.mobius_eight_needs_three._native.native_decide.ax_1_2",
+      "UniqueCyclic.mobius_binary_audit._native.native_decide.ax_1_1"
+    ],
+    "UniqueCyclic.fixed_arithmetic_matches_graph_audit": [
+      "propext",
+      "Quot.sound",
+      "UniqueCyclic.fixed_arithmetic_matches_graph_audit._native.native_decide.ax_1_1"
+    ]
+  },
+  "priority": {
+    "assessment": "Priority remains provisional for the complete prescribed-circumference spectrum. The one-color totals are classical.",
+    "sources": {
+      "Belcastro on domino placements on surfaces": "https://cs.uwaterloo.ca/journals/JIS/VOL26/Belcastro/belcastro4.pdf",
+      "McSorley on Möbius ladders": "https://doi.org/10.1016/S0012-365X(97)00086-1",
+      "Benjamin and Quinn on colored bracelet tilings": "https://math.hmc.edu/benjamin/wp-content/uploads/sites/5/2019/06/Fibonacci-and-Lucas-Identities-through-Colored-Tilings.pdf",
+      "Luminal variable-circumference spectrum": "https://jacobbudnitz.com/mathematics/closed-ladder-domino-multiplicity-spectrum/",
+      "Luminal open-strip spectrum": "https://jacobbudnitz.com/mathematics/two-row-domino-multiplicity-spectrum/",
+      "Luminal fixed-coloring evaluation": "https://jacobbudnitz.com/mathematics/domino-matching-counts-on-closed-ladders/"
+    }
+  },
+  "independent_audit": {
+    "complete_spectra": 84,
+    "palette_sizes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "surfaces": 2
+  },
+  "finite_decisions": [
+    "UniqueCyclic.binary_triangle_exclusion._native.native_decide.ax_1_1",
+    "UniqueCyclic.cylinder_binary_audit._native.native_decide.ax_1_1",
+    "UniqueCyclic.cylinder_seven_needs_three._native.native_decide.ax_1_2",
+    "UniqueCyclic.fixed_arithmetic_matches_graph_audit._native.native_decide.ax_1_1",
+    "UniqueCyclic.mobius_binary_audit._native.native_decide.ax_1_1",
+    "UniqueCyclic.mobius_eight_needs_three._native.native_decide.ax_1_2"
+  ],
+  "proof_source_modules": [
+    "CappedMatching",
+    "CappedEndpoints",
+    "CyclicClosure",
+    "ThreeEncoding",
+    "Supports",
+    "UniqueTwoGeometry",
+    "CyclicMatchingGeometry",
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CyclicEdges",
+    "CutRotation",
+    "RunFibers",
+    "FibonacciFibers",
+    "FiberSpectrum",
+    "FiberDecision",
+    "FiberResult",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "FixedSpectrumAudit",
+    "FixedPublicationReceipt"
+  ],
+  "standalone_kernel_replay": [
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CutRotation",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "FixedSpectrumAudit",
+    "FixedPublicationReceipt"
+  ]
+}

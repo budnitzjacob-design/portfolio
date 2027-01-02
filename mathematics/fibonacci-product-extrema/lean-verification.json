@@ -1,0 +1,74 @@
+{
+  "entry": {
+    "id": "fibonacci-product-extrema",
+    "title": "Sharp Fibonacci Bounds for Products of Fixed Length and Index Sum",
+    "scope": "Exact attained minimum and maximum products and the sharp enclosing Fibonacci indices for Kimberling’s fixed-length, fixed-index-sum problem with repeated indices.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/fibonacci-product-extrema.pdf",
+      "manuscripts/sources/fibonacci-product-extrema.zip"
+    ],
+    "declarations": [
+      "FibonacciProductExtrema.enclosing_indices_one",
+      "FibonacciProductExtrema.enclosing_indices_two",
+      "FibonacciProductExtrema.fibCeil_bound",
+      "FibonacciProductExtrema.extrema_one",
+      "FibonacciProductExtrema.extrema_two"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean verifies both attained extrema, both sharp enclosing-index statements, and the upper-index search bound. An independent enumerative recurrence checks 2,403 cases."
+  },
+  "axioms_by_declaration": {
+    "FibonacciProductExtrema.enclosing_indices_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FibonacciProductExtrema.enclosing_indices_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FibonacciProductExtrema.fibCeil_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FibonacciProductExtrema.extrema_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FibonacciProductExtrema.extrema_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "The general enclosing-index question is posed on page 34 of Kimberling (2004). Priority for the attained-extrema formulas in the repeated-index family remains provisional.",
+    "sources": {
+      "Kimberling’s published question on page 34 (2004)": "https://www.fq.math.ca/Papers1/42-1/quartkimberling01_2004.pdf#page=7"
+    }
+  },
+  "independent_audit": {
+    "exhaustive_cases": 2403,
+    "minimum_index_conventions": [
+      1,
+      2
+    ],
+    "maximum_factors": 18,
+    "maximum_index_sum": 80
+  },
+  "finite_decisions": [],
+  "proof_source_modules": [
+    "FibonacciProductExtrema"
+  ],
+  "standalone_kernel_replay": [
+    "FibonacciProductExtrema"
+  ]
+}

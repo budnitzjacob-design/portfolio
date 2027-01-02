@@ -1,0 +1,186 @@
+{
+  "entry": {
+    "id": "closed-ladder-three-factor-band",
+    "title": "An Exact Three-Factor Band for Colored Ladders",
+    "scope": "Exact positive and negative matching gaps above the three-factor threshold, with triple order, cardinality, and first widths.",
+    "status": "Main theorem checked",
+    "artifacts": [
+      "manuscripts/closed-ladder-three-factor-band.pdf",
+      "manuscripts/sources/closed-ladder-three-factor-band.zip"
+    ],
+    "declarations": [
+      "UniqueCyclic.triple_min_index_order",
+      "UniqueCyclic.triple_index_injective",
+      "UniqueCyclic.signed_negative_triple_band",
+      "UniqueCyclic.signed_positive_triple_band",
+      "UniqueCyclic.signed_triple_widths",
+      "UniqueCyclic.full_triple_cardinality"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Lean verifies both refined spectra, the strict triple ordering, distinctness, triple cardinality, and first occurrence and persistence with both signs. Independent physical graph enumeration checks four cases."
+  },
+  "axioms_by_declaration": {
+    "UniqueCyclic.triple_min_index_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.triple_index_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.signed_negative_triple_band": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.signed_positive_triple_band": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.signed_triple_widths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UniqueCyclic.full_triple_cardinality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "priority": {
+    "assessment": "Kimberling previously ordered fixed-sum Fibonacci triples with strictly increasing indices. Priority remains provisional for the signed-ladder classification and triple width profiles.",
+    "sources": {
+      "Kimberling on ordered Fibonacci products (2004)": "https://www.fq.math.ca/Papers1/42-1/quartkimberling01_2004.pdf",
+      "Earlier outer signed spectrum": "https://jacobbudnitz.com/mathematics/closed-ladder-outer-signed-spectrum/",
+      "Belcastro on domino placements on surfaces": "https://cs.uwaterloo.ca/journals/JIS/VOL26/Belcastro/belcastro4.pdf",
+      "Tesler on weighted matchings on surfaces": "https://mathweb.ucsd.edu/~gptesler/matching_no3.pdf",
+      "Earlier width-profile theorem": "https://jacobbudnitz.com/mathematics/closed-ladder-signed-width-profiles/",
+      "Lu and Wu on dimer generating functions": "https://arxiv.org/abs/cond-mat/9906154",
+      "Earlier complete signed spectrum": "https://jacobbudnitz.com/mathematics/closed-ladder-signed-spectrum/"
+    }
+  },
+  "independent_audit": {
+    "exhaustive_cases": 4,
+    "palette_sizes": [
+      2,
+      3
+    ],
+    "surfaces": 2
+  },
+  "finite_decisions": [],
+  "proof_source_modules": [
+    "CappedMatching",
+    "CappedEndpoints",
+    "CyclicClosure",
+    "ThreeEncoding",
+    "Supports",
+    "UniqueTwoGeometry",
+    "CyclicMatchingGeometry",
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CyclicEdges",
+    "CutRotation",
+    "RunFibers",
+    "FibonacciFibers",
+    "FiberSpectrum",
+    "FiberDecision",
+    "FiberResult",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "TopClosedCounts",
+    "SeamContrast",
+    "OpenLadderRigidity",
+    "SeamMaximizers",
+    "DirectedSeamGap",
+    "SignedSpectrumStudy",
+    "SignedShiftBudget",
+    "SignedShiftConstruction",
+    "SignedPositiveSpectrum",
+    "FullSignedSpectrum",
+    "LeadingClosedCounts",
+    "BoundaryCounts",
+    "EqualityAtBoundary",
+    "PredecessorFactors",
+    "SignedWidthProfile",
+    "SignedOuterSpectrum",
+    "SignedTripleSpectrum"
+  ],
+  "standalone_kernel_replay": [
+    "ClosedCutParity",
+    "BlockedSeam",
+    "CutRotation",
+    "RotateFibers",
+    "OddPlacements",
+    "SeamCounts",
+    "ClosedEvaluation",
+    "ClosedSpectrumBounds",
+    "ClosedCountForms",
+    "FibonacciConstructions",
+    "GlobalLadderSpectrum",
+    "FixedWidthBounds",
+    "FixedWidthConstructions",
+    "FixedWidthParity",
+    "BinaryWidth",
+    "SmallWitnessData",
+    "ClosedRelabel",
+    "FirstMissing",
+    "FixedPaletteExamples",
+    "FixedWidthReceipt",
+    "OddRunConstraints",
+    "FixedOddConstruction",
+    "OddWidthSpecial",
+    "OddWidthNecessity",
+    "OddBinaryConstruction",
+    "OddBinaryNecessity",
+    "FixedOddSpectrum",
+    "FixedSpectrumDecision",
+    "TopClosedCounts",
+    "SeamContrast",
+    "OpenLadderRigidity",
+    "SeamMaximizers",
+    "DirectedSeamGap",
+    "SignedSpectrumStudy",
+    "SignedShiftBudget",
+    "SignedShiftConstruction",
+    "SignedPositiveSpectrum",
+    "FullSignedSpectrum",
+    "LeadingClosedCounts",
+    "BoundaryCounts",
+    "EqualityAtBoundary",
+    "PredecessorFactors",
+    "SignedWidthProfile",
+    "SignedOuterSpectrum",
+    "SignedTripleSpectrum"
+  ]
+}
